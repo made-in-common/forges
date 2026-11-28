@@ -246,6 +246,8 @@ describe('explorer code', () => {
     expect(calls).toEqual([
       { owner: undefined, name: undefined },
     ])
+    expect(explorerCode(operation, forge, input).text).toContain('repos.fork(repo)')
+    expect(explorerCode(operation, forge, { ...input, targetOwner: 'acme' }).text).toContain(`repos.fork(repo, { owner: 'acme' })`)
   })
 
   it('passes credentials only when the call needs them', () => {

@@ -135,6 +135,42 @@ describe('repos.create and repos.fork', () => {
       ])
     })
 
+    it('reads the account for each write, so a token function that changes hands moves the endpoint with it', async () => {
+      let login = 'alice'
+      const served = fixtureFetch([], {
+        'POST https://api.github.com/user/repos': {
+          status: 201,
+          body: githubRepo('alice', 'widgets'),
+        },
+        'POST https://api.github.com/orgs/alice/repos': {
+          status: 201,
+          body: githubRepo('alice', 'widgets'),
+        },
+      })
+      const fetch: FetchLike = async (input, init) => input === 'https://api.github.com/user'
+        ? new Response(JSON.stringify({ login, id: 1 }), {
+            status: 200,
+            headers: { 'content-type': 'application/json' },
+          })
+        : served.fetch(input, init)
+      const forge = github({
+        auth: {
+          type: 'token',
+          token: () => `token-of-${login}`,
+        },
+        fetch,
+      })
+
+      await forge.repos.create(namespaceRef(forge, 'alice'), { name: 'widgets' })
+      login = 'bob'
+      await forge.repos.create(namespaceRef(forge, 'alice'), { name: 'widgets' })
+
+      expect(served.calls.map(call => call.url)).toEqual([
+        'https://api.github.com/user/repos',
+        'https://api.github.com/orgs/alice/repos',
+      ])
+    })
+
     it('lets an installation create and fork in an organisation only', async () => {
       const { fetch, calls } = serve(
         documented('GET', 'https://api.github.com/users/acme', 200, { login: 'acme', type: 'Organization' }),

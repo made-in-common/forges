@@ -1057,7 +1057,8 @@ function setupForgejo({ options, origin, fetcher: baseFetcher, baseUrl }: Provid
         if (input.visibility === 'internal') {
           throw new UnsupportedOperationError(`${origin.forge} creates public or private repositories only`, context)
         }
-        const path = (await currentUser()).login.toLowerCase() === owner.owner.toLowerCase()
+        // A write reads the account afresh, since a token function can sign in as someone else since the cached read.
+        const path = (await readUser('/user', options?.signal)).login.toLowerCase() === owner.owner.toLowerCase()
           ? '/user/repos'
           : `/orgs/${encodeURIComponent(owner.owner)}/repos`
         const { data } = await fetcher.json<ForgejoRepositoryDetail>(path, {
@@ -1072,7 +1073,7 @@ function setupForgejo({ options, origin, fetcher: baseFetcher, baseUrl }: Provid
       }),
       // The fork is cloned before the response, though the status is `202`.
       fork: verb(true, async (repo, options = {}) => {
-        const organization = options.owner && options.owner.toLowerCase() !== (await currentUser()).login.toLowerCase()
+        const organization = options.owner && options.owner.toLowerCase() !== (await readUser('/user', options.signal)).login.toLowerCase()
           ? options.owner
           : undefined
         const { data } = await fetcher.json<ForgejoRepositoryDetail>(`${repoPath(repo)}/forks`, {

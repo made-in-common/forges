@@ -1480,15 +1480,18 @@ function setupGitHub(ctx: GitHubContext, profile: GitHubProfile): GitHubSpec {
   }
 
   /** Whether `owner` is the signed-in account rather than an organisation; an installation acts as no account. */
-  async function isViewer(owner: string): Promise<boolean> {
-    return auth.type === 'token' && !installation && (await viewerLogin()).toLowerCase() === owner.toLowerCase()
+  async function isViewer(owner: string, login: () => Promise<string> = viewerLogin): Promise<boolean> {
+    return auth.type === 'token' && !installation && (await login()).toLowerCase() === owner.toLowerCase()
   }
+
+  /** A write reads the account afresh, since a token function can sign in as someone else since the cached read. */
+  const currentLogin = (signal?: AbortSignal) => async () => (await fetcher.json<GitHubUserDetail>('/user', { signal })).data.login
 
   async function createRepo(owner: RepoRef, input: RepoInput, options?: BaseOptions): Promise<CreatedRepo> {
     if (installation) {
       await requireOrganisation(owner.owner, options?.signal)
     }
-    const path = await isViewer(owner.owner)
+    const path = await isViewer(owner.owner, currentLogin(options?.signal))
       ? '/user/repos'
       : `/orgs/${encodeURIComponent(owner.owner)}/repos`
     const { data } = await fetcher.json<GitHubRepositoryDetail>(path, {
@@ -1513,7 +1516,7 @@ function setupGitHub(ctx: GitHubContext, profile: GitHubProfile): GitHubSpec {
     if (installation) {
       await requireOrganisation(options.owner, options.signal)
     }
-    const organization = options.owner && !await isViewer(options.owner)
+    const organization = options.owner && !await isViewer(options.owner, currentLogin(options.signal))
       ? options.owner
       : undefined
     const { data } = await fetcher.json<GitHubRepositoryDetail>(`${repoPath(repo)}/forks`, {

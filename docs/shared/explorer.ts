@@ -892,7 +892,16 @@ export const EXPLORER_OPERATIONS: ExplorerOperation[] = [
   operation('repos.fork', {
     returns: 'CreatedRepo',
     fields: fields('targetOwner', 'targetName'),
-    args: ({ value }) => `repo, { owner: ${value('targetOwner')}, name: ${value('targetName')} }`,
+    // An empty field is left out, so the code copied from the page forks to the same default as Run does.
+    args: ({ value, input }) => {
+      const options = [
+        input.targetOwner && `owner: ${value('targetOwner')}`,
+        input.targetName && `name: ${value('targetName')}`,
+      ].filter(Boolean)
+      return options.length
+        ? `repo, { ${options.join(', ')} }`
+        : 'repo'
+    },
     run: (p, input, { repo }) => p.repos.fork(repo, { owner: input.targetOwner || undefined, name: input.targetName || undefined }),
   }),
   operation('repos.addCollaborator', {

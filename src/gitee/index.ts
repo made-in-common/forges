@@ -1074,6 +1074,11 @@ function giteeScopesFor(verb: ForgeVerb): VerbScopes {
       token: ['issues', 'pull_requests', 'notes'],
     }
   }
+  if (verb === 'repos.create' || verb === 'repos.fork') {
+    return {
+      token: ['projects', 'user_info'],
+    }
+  }
   return {
     token: ['projects'],
   }

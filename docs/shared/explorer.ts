@@ -893,7 +893,7 @@ export const EXPLORER_OPERATIONS: ExplorerOperation[] = [
     returns: 'CreatedRepo',
     fields: fields('targetOwner', 'targetName'),
     args: ({ value }) => `repo, { owner: ${value('targetOwner')}, name: ${value('targetName')} }`,
-    run: (p, input, { repo }) => p.repos.fork(repo, { owner: input.targetOwner, name: input.targetName }),
+    run: (p, input, { repo }) => p.repos.fork(repo, { owner: input.targetOwner || undefined, name: input.targetName || undefined }),
   }),
   operation('repos.addCollaborator', {
     returns: 'AddCollaboratorResult',

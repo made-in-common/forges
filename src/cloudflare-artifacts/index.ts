@@ -109,10 +109,18 @@ function setupArtifacts({ options, origin, fetcher }: ProviderContext<Cloudflare
   }
 
   /** The repository token is a git credential, not forge data, so it never leaves the provider, not even in `raw`. */
-  async function created(namespace: string, path: string, body: Record<string, unknown>, signal?: AbortSignal): Promise<CreatedRepo> {
+  async function created(namespace: string, path: string, body: Record<string, unknown>, signal?: AbortSignal, parent?: RepoRef): Promise<CreatedRepo> {
     const { token: _token, ...raw } = (await fetcher.json<ArtifactsEnvelope<ArtifactsCreatedRepository>>(path, { method: 'POST', json: body, signal })).data.result
+    const repo = toRepo(origin, namespace, raw)
     return {
-      repo: toRepo(origin, namespace, raw),
+      // The fork response names no source, so the parent comes from the call.
+      repo: parent
+        ? {
+            ...repo,
+            isFork: true,
+            parent: { ...origin, owner: parent.owner, name: parent.name },
+          }
+        : repo,
       status: raw.status === undefined || raw.status === 'ready'
         ? 'ready'
         : 'pending',
@@ -405,7 +413,7 @@ function setupArtifacts({ options, origin, fetcher }: ProviderContext<Cloudflare
         if (forkOptions.name === undefined || forkOptions.name === repo.name) {
           throw new UnsupportedOperationError('A fork on Cloudflare Artifacts sits beside its source, so it needs a name of its own', origin)
         }
-        return created(repo.owner, `${repoPath(repo)}/fork`, { name: forkOptions.name }, forkOptions.signal)
+        return created(repo.owner, `${repoPath(repo)}/fork`, { name: forkOptions.name }, forkOptions.signal, repo)
       }),
     },
     threads: {

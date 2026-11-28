@@ -1167,10 +1167,8 @@ const GITLAB: ProviderDefinition<GitLabOptions, undefined, true> = {
           signal: options?.signal,
         })).data)),
         create: verb(true, async (owner, input, options) => {
-          const viewer = await viewerLogin()
-          const namespace = viewer?.toLowerCase() === owner.owner.toLowerCase()
-            ? undefined
-            : owner.externalId ?? (await fetcher.json<{ id: number }>(`/namespaces/${encodeURIComponent(owner.owner)}`, { signal: options?.signal })).data.id
+          // The namespace is always named, a personal one too, so a credential that changes hands cannot move the project.
+          const namespace = owner.externalId ?? (await fetcher.json<{ id: number }>(`/namespaces/${encodeURIComponent(owner.owner)}`, { signal: options?.signal })).data.id
           const { data } = await fetcher.json<GitLabProjectDetail>('/projects', {
             method: 'POST',
             json: {

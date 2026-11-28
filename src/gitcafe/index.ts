@@ -68,7 +68,7 @@ function setupGitCafe({ options, instance, origin: context, fetcher, baseUrl }: 
   })
 
   /** A finished admission is read back whole; one still running has only its name, owner and visibility to show. */
-  async function admitted(admission: GitCafeAdmission, signal?: AbortSignal): Promise<CreatedRepo> {
+  async function admitted(admission: GitCafeAdmission, signal?: AbortSignal, parent?: RepoRef): Promise<CreatedRepo> {
     const ref: RepoRef = {
       forge: FORGE,
       instance,
@@ -86,7 +86,13 @@ function setupGitCafe({ options, instance, origin: context, fetcher, baseUrl }: 
       repo: {
         ref,
         visibility: admission.visibility ?? 'private',
-        isFork: false,
+        isFork: Boolean(parent),
+        parent: parent && {
+          forge: FORGE,
+          instance,
+          owner: parent.owner,
+          name: parent.name,
+        },
         isArchived: false,
         topics: [],
         raw: admission,
@@ -527,7 +533,7 @@ function setupGitCafe({ options, instance, origin: context, fetcher, baseUrl }: 
           json: { owner, name: forkOptions.name },
           signal: forkOptions.signal,
         })
-        return admitted(data, forkOptions.signal)
+        return admitted(data, forkOptions.signal, repo)
       }),
       labelsPage: verb(true, (repo, listOptions = {}) => listed(`${repoPath(repo)}/labels`, listOptions, (raw: GitCafeLabel) => toLabel(raw))),
       createLabel: verb('unverified', async (repo, label, writeOptions) => toLabel((await fetcher.json<GitCafeLabel>(`${repoPath(repo)}/labels`, {

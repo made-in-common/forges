@@ -232,6 +232,22 @@ describe('explorer code', () => {
     expect(text.slice(literal.start, literal.end)).toBe(`'a\\uE000b\\uE001c\\uE002\\'d\\\\'`)
   })
 
+  it('leaves cleared fork fields out of the call, so the forge picks the account and the name', async () => {
+    const operation = EXPLORER_OPERATIONS.find(entry => entry.verb === 'repos.fork')!
+    const forge = EXPLORER_FORGES[0]!
+    const calls: unknown[] = []
+    const provider = {
+      repos: {
+        fork: async (_repo: unknown, options: unknown) => calls.push(options),
+      },
+    } as unknown as forges.ForgeProvider
+    const input = { ...forge.sample, targetOwner: '', targetName: '' }
+    await operation.run!(provider, input, explorerRefs(github(), input))
+    expect(calls).toEqual([
+      { owner: undefined, name: undefined },
+    ])
+  })
+
   it('passes credentials only when the call needs them', () => {
     const forge = EXPLORER_FORGES[0]!
     const operation = EXPLORER_OPERATIONS.find(entry => entry.verb === 'repos.collaborators')!

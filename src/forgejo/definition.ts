@@ -1696,6 +1696,12 @@ function forgejoScopesFor(verb: ForgeVerb): VerbScopes {
       ],
     }
   }
+  if (verb === 'repos.create' || verb === 'repos.fork') {
+    return {
+      token: ['read:user', 'write:repository', 'write:organization'],
+      note: '`write:organization` only for a repository or fork that goes to an organisation',
+    }
+  }
   if (group === 'threads' || group === 'repos' || group === 'contents' || group === 'releases' || group === 'checks' || group === 'ci') {
     return {
       token: [

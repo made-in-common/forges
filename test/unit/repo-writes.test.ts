@@ -135,6 +135,29 @@ describe('repos.create and repos.fork', () => {
       ])
     })
 
+    it('lets an installation create and fork in an organisation only', async () => {
+      const { fetch, calls } = serve(
+        documented('GET', 'https://api.github.com/users/acme', 200, { login: 'acme', type: 'Organization' }),
+        documented('GET', 'https://api.github.com/users/octocat', 200, { login: 'octocat', type: 'User' }),
+        documented('POST', 'https://api.github.com/orgs/acme/repos', 201, githubRepo('acme', 'widgets')),
+      )
+      const forge = github({
+        auth: { type: 'token', token: 'ghs_installation' },
+        fetch,
+      })
+      const repo = {
+        forge: 'github',
+        instance: 'github.com',
+        owner: 'acme',
+        name: 'widgets',
+      }
+
+      expect((await forge.repos.create(namespaceRef(forge, 'acme'), { name: 'widgets' })).repo.ref.owner).toBe('acme')
+      await expect(forge.repos.create(namespaceRef(forge, 'octocat'), { name: 'widgets' })).rejects.toBeInstanceOf(UnsupportedOperationError)
+      await expect(forge.repos.fork(repo)).rejects.toBeInstanceOf(UnsupportedOperationError)
+      expect(calls.filter(call => call.method === 'POST').map(call => call.url)).toEqual(['https://api.github.com/orgs/acme/repos'])
+    })
+
     it('refuses both without credentials, before any request', async () => {
       const { fetch, calls } = serve()
       const forge = github({ fetch })
@@ -290,9 +313,9 @@ describe('repos.create and repos.fork', () => {
       ...extra,
     })
 
-    it('creates in the signed-in account without a namespace, and in a group by its id', async () => {
+    it('names the namespace every time, the signed-in account\'s own too', async () => {
       const { fetch, calls } = serve(
-        documented('GET', `${api}/user`, 200, { id: 1, username: 'grace' }),
+        documented('GET', `${api}/namespaces/grace`, 200, { id: 7, full_path: 'grace', kind: 'user' }),
         documented('GET', `${api}/namespaces/acme%2Fplatform`, 200, { id: 42, full_path: 'acme/platform', kind: 'group' }),
         documented('POST', `${api}/projects`, 201, project('acme/platform/widgets', { import_status: 'none' })),
       )
@@ -308,9 +331,10 @@ describe('repos.create and repos.fork', () => {
         status: 'ready',
       })
       expect(bodies(calls)).toEqual([
-        { name: 'widgets', visibility: 'private' },
+        { name: 'widgets', namespace_id: 7, visibility: 'private' },
         { name: 'widgets', namespace_id: 42 },
       ])
+      expect(calls.map(call => call.url)).not.toContain(`${api}/user`)
     })
 
     it('reads a fork\'s readiness from `import_status`', async () => {
@@ -392,7 +416,12 @@ describe('repos.create and repos.fork', () => {
         },
         status: 'ready',
       })
-      expect(fork.repo.ref.name).toBe('starter-repo-copy')
+      expect(fork.repo).toMatchObject({
+        ref: { name: 'starter-repo-copy' },
+        isFork: true,
+        parent: { owner: 'default', name: 'starter-repo' },
+      })
+      expect(created.repo.isFork).toBe(false)
       expect(JSON.stringify([created, fork])).not.toContain('art_v1_')
       expect(bodies(calls)).toEqual([
         { name: 'starter-repo', description: 'Automation' },
@@ -544,6 +573,8 @@ describe('repos.create and repos.fork', () => {
       expect(fork).toMatchObject({
         repo: {
           ref: { owner: 'grace', name: 'widgets' },
+          isFork: true,
+          parent: { owner: 'acme', name: 'widgets' },
         },
         status: 'pending',
       })
@@ -576,19 +607,22 @@ describe('repos.create and repos.fork', () => {
       ])
     })
 
-    it('forks into the account\'s own workspace when no owner is given', async () => {
+    it('forks into the workspace it names, and guesses none', async () => {
       const { fetch, calls } = serve(
-        documented('GET', `${api}/user`, 200, { uuid: '{u1}', username: 'grace' }),
         documented('POST', `${api}/repositories/acme/widgets/forks`, 201, bitbucketRepo('grace', 'widgets', {
           parent: bitbucketRepo('acme', 'widgets'),
         })),
       )
-      const fork = await bitbucket({ auth, fetch }).repos.fork({
+      const forge = bitbucket({ auth, fetch })
+      const repo = {
         forge: 'bitbucket',
         instance: 'bitbucket.org',
         owner: 'acme',
         name: 'widgets',
-      })
+      }
+      const fork = await forge.repos.fork(repo, { owner: 'grace' })
+      // A username need not be a workspace slug.
+      await expect(forge.repos.fork(repo)).rejects.toBeInstanceOf(UnsupportedOperationError)
 
       expect(fork).toMatchObject({
         repo: {

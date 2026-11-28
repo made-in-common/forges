@@ -1471,12 +1471,23 @@ function setupGitHub(ctx: GitHubContext, profile: GitHubProfile): GitHubSpec {
   /** The authenticated login, read once and reused; reactions are deleted by id, so removing one needs it. */
   const viewerLogin = memo(async () => (await fetcher.json<GitHubUserDetail>('/user')).data.login)
 
+  /** An installation acts as no account, so it reaches only an organisation's repository endpoints. */
+  async function requireOrganisation(owner: string | undefined, signal?: AbortSignal): Promise<void> {
+    const type = owner && (await fetcher.json<{ type?: string }>(`/users/${encodeURIComponent(owner)}`, { signal })).data.type
+    if (type !== 'Organization') {
+      throw new UnsupportedOperationError('A GitHub App installation creates and forks repositories in an organisation only; name one as the owner', context)
+    }
+  }
+
   /** Whether `owner` is the signed-in account rather than an organisation; an installation acts as no account. */
   async function isViewer(owner: string): Promise<boolean> {
     return auth.type === 'token' && !installation && (await viewerLogin()).toLowerCase() === owner.toLowerCase()
   }
 
   async function createRepo(owner: RepoRef, input: RepoInput, options?: BaseOptions): Promise<CreatedRepo> {
+    if (installation) {
+      await requireOrganisation(owner.owner, options?.signal)
+    }
     const path = await isViewer(owner.owner)
       ? '/user/repos'
       : `/orgs/${encodeURIComponent(owner.owner)}/repos`
@@ -1499,6 +1510,9 @@ function setupGitHub(ctx: GitHubContext, profile: GitHubProfile): GitHubSpec {
 
   /** GitHub copies a fork's git data in the background, so it answers before the branches exist. */
   async function forkRepo(repo: RepoRef, options: ForkOptions = {}): Promise<CreatedRepo> {
+    if (installation) {
+      await requireOrganisation(options.owner, options.signal)
+    }
     const organization = options.owner && !await isViewer(options.owner)
       ? options.owner
       : undefined

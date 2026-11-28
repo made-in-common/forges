@@ -780,9 +780,12 @@ const BITBUCKET: ProviderDefinition<BitbucketOptions, undefined, true> = {
             status: 'ready',
           }
         }),
-        // A fork names its workspace; without one, it goes to the account's own.
+        // A username need not be a workspace slug, so the workspace is never guessed from the account.
         fork: verb(true, async (repo, forkOptions = {}) => {
-          const workspace = forkOptions.owner ?? (await fetcher.json<BitbucketUser>('/user', { signal: forkOptions.signal })).data.username
+          const workspace = forkOptions.owner
+          if (!workspace) {
+            throw new UnsupportedOperationError('A Bitbucket fork needs the workspace it goes to as `owner`', context)
+          }
           const { data } = await fetcher.json<BitbucketRepositoryDetail>(`${repoPathOf(repo)}/forks`, {
             method: 'POST',
             json: {
@@ -1080,9 +1083,14 @@ function bitbucketScopesFor(verb: ForgeVerb): VerbScopes {
         }
   }
   const write = WRITE_VERBS.has(verb)
-  if (verb === 'repos.create' || verb === 'repos.fork') {
+  if (verb === 'repos.create') {
     return {
       token: ['repository:admin'],
+    }
+  }
+  if (verb === 'repos.fork') {
+    return {
+      token: ['repository:write'],
     }
   }
   if (group === 'threads') {

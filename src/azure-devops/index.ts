@@ -1207,9 +1207,15 @@ function setupAzure({ options, instance, origin: context, fetcher, baseUrl }: Pr
           note: 'Read projects and their teams',
         }
       }
-      if (verb === 'repos.create' || verb === 'repos.fork') {
+      if (verb === 'repos.create') {
         return {
           token: ['vso.code_manage'],
+        }
+      }
+      if (verb === 'repos.fork') {
+        return {
+          token: ['vso.code_manage', 'vso.project'],
+          note: 'The fork reads the project it goes to, which takes `vso.project`',
         }
       }
       return {

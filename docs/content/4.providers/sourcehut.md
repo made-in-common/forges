@@ -97,6 +97,8 @@ Because a Sourcehut webhook sends the result of a GraphQL query that you registe
 | `repos.byOwner` | ✅ | ❌ |
 | `repos.labels` | emulated | ❌ |
 | `repos.createLabel` | ❌ | ❌ |
+| `repos.create` | ❌ | ❌ |
+| `repos.fork` | ∅ | ∅ |
 | `repos.milestones` | ❌ | ❌ |
 | `repos.issueTypes` | ❌ | ❌ |
 | `repos.collaborators` | ✅ | ❌ |

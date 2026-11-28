@@ -532,6 +532,7 @@ function setupSourcehut(ctx: ProviderContext<SourcehutOptions, undefined>): Prov
     notApplicable: [
       'users.sponsorable',
       'users.sponsorableMany',
+      'repos.fork',
     ],
     users: {
       get: verb(true, async (login, options) => {

@@ -766,6 +766,36 @@ const BITBUCKET: ProviderDefinition<BitbucketOptions, undefined, true> = {
         }),
         listPage: verb(true, (listOptions = {}) => memberRepos(listOptions)),
         byOwnerPage: verb(true, ownerReposPage),
+        create: verb(true, async (owner, input, options) => {
+          if (input.visibility === 'internal') {
+            throw new UnsupportedOperationError('Bitbucket creates public or private repositories only', context)
+          }
+          const { data } = await fetcher.json<BitbucketRepositoryDetail>(repoPathOf({ ...owner, name: input.name }), {
+            method: 'POST',
+            json: { scm: 'git', description: input.description, is_private: input.visibility && input.visibility !== 'public' },
+            signal: options?.signal,
+          })
+          return {
+            repo: toRepo(instance, data),
+            status: 'ready',
+          }
+        }),
+        // A fork names its workspace; without one, it goes to the account's own.
+        fork: verb(true, async (repo, forkOptions = {}) => {
+          const workspace = forkOptions.owner ?? (await fetcher.json<BitbucketUser>('/user', { signal: forkOptions.signal })).data.username
+          const { data } = await fetcher.json<BitbucketRepositoryDetail>(`${repoPathOf(repo)}/forks`, {
+            method: 'POST',
+            json: {
+              name: forkOptions.name,
+              workspace: { slug: workspace },
+            },
+            signal: forkOptions.signal,
+          })
+          return {
+            repo: toRepo(instance, data),
+            status: 'pending',
+          }
+        }),
       },
       search: {
         threadsPage: verb(true, searchThreadsPage),
@@ -1050,6 +1080,11 @@ function bitbucketScopesFor(verb: ForgeVerb): VerbScopes {
         }
   }
   const write = WRITE_VERBS.has(verb)
+  if (verb === 'repos.create' || verb === 'repos.fork') {
+    return {
+      token: ['repository:admin'],
+    }
+  }
   if (group === 'threads') {
     return {
       token: [

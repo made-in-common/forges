@@ -21,12 +21,14 @@ import type {
   CompareOptions,
   Comparison,
   ContributorStats,
+  CreatedRepo,
   Cursor,
   EventFeedOptions,
   FileContent,
   FileOptions,
   ForgeEventInput,
   ForgeWarning,
+  ForkOptions,
   GetManyResult,
   Installation,
   ListOptions,
@@ -45,6 +47,7 @@ import type {
   Release,
   ReleaseUpdate,
   Repo,
+  RepoInput,
   RepoRef,
   RepoRole,
   RepoSearchQuery,
@@ -1468,6 +1471,48 @@ function setupGitHub(ctx: GitHubContext, profile: GitHubProfile): GitHubSpec {
   /** The authenticated login, read once and reused; reactions are deleted by id, so removing one needs it. */
   const viewerLogin = memo(async () => (await fetcher.json<GitHubUserDetail>('/user')).data.login)
 
+  /** Whether `owner` is the signed-in account rather than an organisation; an installation acts as no account. */
+  async function isViewer(owner: string): Promise<boolean> {
+    return auth.type === 'token' && !installation && (await viewerLogin()).toLowerCase() === owner.toLowerCase()
+  }
+
+  async function createRepo(owner: RepoRef, input: RepoInput, options?: BaseOptions): Promise<CreatedRepo> {
+    const path = await isViewer(owner.owner)
+      ? '/user/repos'
+      : `/orgs/${encodeURIComponent(owner.owner)}/repos`
+    const { data } = await fetcher.json<GitHubRepositoryDetail>(path, {
+      method: 'POST',
+      json: {
+        name: input.name,
+        description: input.description,
+        visibility: input.visibility,
+        // GitBucket reads only `private`.
+        private: input.visibility && input.visibility !== 'public',
+      },
+      signal: options?.signal,
+    })
+    return {
+      repo: toRepo(context, data),
+      status: 'ready',
+    }
+  }
+
+  /** GitHub copies a fork's git data in the background, so it answers before the branches exist. */
+  async function forkRepo(repo: RepoRef, options: ForkOptions = {}): Promise<CreatedRepo> {
+    const organization = options.owner && !await isViewer(options.owner)
+      ? options.owner
+      : undefined
+    const { data } = await fetcher.json<GitHubRepositoryDetail>(`${repoPath(repo)}/forks`, {
+      method: 'POST',
+      json: { organization, name: options.name },
+      signal: options.signal,
+    })
+    return {
+      repo: toRepo(context, data),
+      status: 'pending',
+    }
+  }
+
   /** `/users/{owner}/repos` serves organisations too, but lists only public repositories. */
   async function ownerReposPage(owner: RepoRef, query: OwnerRepoQuery = {}): Promise<Page<Repo>> {
     const visibility = query.visibility === 'all'
@@ -1498,7 +1543,7 @@ function setupGitHub(ctx: GitHubContext, profile: GitHubProfile): GitHubSpec {
         throw error
       }
     }
-    if (auth.type === 'token' && !installation && (await viewerLogin()).toLowerCase() === owner.owner.toLowerCase()) {
+    if (await isViewer(owner.owner)) {
       return read('/user/repos', {
         affiliation: 'owner',
         visibility: visibility === 'internal'
@@ -2702,6 +2747,8 @@ function setupGitHub(ctx: GitHubContext, profile: GitHubProfile): GitHubSpec {
         json: { name: label.name, color: label.colour, description: label.description },
         signal: options?.signal,
       })).data)),
+      create: verb(true, createRepo),
+      fork: verb(true, forkRepo),
       milestonesPage: verb(true, milestonesPage),
       issueTypes: verb(!anonymous && !enterprise, async (repo, options) => {
         const { data } = await fetcher.json<GitHubIssueType[]>(`${repoPath(repo)}/issue-types`, { signal: options?.signal })
@@ -3374,6 +3421,15 @@ function githubScopesFor(verb: ForgeVerb): VerbScopes {
     return {
       token: ['repo'],
       permissions: { metadata: 'read' },
+    }
+  }
+  if (verb === 'repos.create' || verb === 'repos.fork') {
+    return {
+      token: ['repo', 'public_repo'],
+      permissions: verb === 'repos.fork'
+        ? { contents: 'read', administration: 'write' }
+        : { administration: 'write' },
+      note: 'A fine-grained token can take `Repository creation: write` in place of `administration: write`. A GitHub App needs an installation on the account that gets the repository, with access to all its repositories',
     }
   }
   if (verb === 'repos.branchRules') {

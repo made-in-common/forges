@@ -877,6 +877,24 @@ export const EXPLORER_OPERATIONS: ExplorerOperation[] = [
     args: ({ value }) => `repo, { name: ${value('labelName')}, colour: ${value('colour')} }`,
     run: (p, input, { repo }) => p.repos.createLabel(repo, { name: input.labelName, colour: input.colour }),
   }),
+  operation('repos.create', {
+    returns: 'CreatedRepo',
+    uses: 'none',
+    fields: fields('owner', 'name'),
+    args: ({ origin, value }) => `{ ${origin}, owner: ${value('owner')}, name: '', kind: 'namespace' }, { name: ${value('name')} }`,
+    run: (p, input, { origin }) => p.repos.create({
+      ...origin,
+      owner: input.owner,
+      name: '',
+      kind: 'namespace',
+    }, { name: input.name }),
+  }),
+  operation('repos.fork', {
+    returns: 'CreatedRepo',
+    fields: fields('targetOwner', 'targetName'),
+    args: ({ value }) => `repo, { owner: ${value('targetOwner')}, name: ${value('targetName')} }`,
+    run: (p, input, { repo }) => p.repos.fork(repo, { owner: input.targetOwner, name: input.targetName }),
+  }),
   operation('repos.addCollaborator', {
     returns: 'AddCollaboratorResult',
     fields: fields('login', 'role'),

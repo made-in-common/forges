@@ -42,6 +42,15 @@ export interface GitCafeProfile {
   avatarUrl: string | null
 }
 
+/** How far GitCafe got making a repository or a fork, which it does in the background. */
+export interface GitCafeAdmission {
+  repoId: string
+  state: 'pending' | 'running' | 'outcome_unknown' | 'complete' | 'blocked'
+  owner: string
+  name: string
+  visibility?: 'public' | 'private'
+}
+
 export interface GitCafeRepository {
   id: string
   owner: string

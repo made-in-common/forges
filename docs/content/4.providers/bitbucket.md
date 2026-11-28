@@ -120,6 +120,8 @@ Bitbucket doesn't keep a delivery log, so `webhooks.deliveries()` and `webhooks.
 | `repos.byOwner` | ✅ | ✅ |
 | `repos.labels` | ∅ | ∅ |
 | `repos.createLabel` | ∅ | ∅ |
+| `repos.create` | ✅ | ❌ |
+| `repos.fork` | ✅ | ❌ |
 | `repos.milestones` | ∅ | ∅ |
 | `repos.issueTypes` | ∅ | ∅ |
 | `repos.collaborators` | ❌ | ❌ |

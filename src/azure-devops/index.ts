@@ -723,6 +723,45 @@ function setupAzure({ options, instance, origin: context, fetcher, baseUrl }: Pr
           ...rateLimitPart(response),
         }
       }),
+      // A repository's visibility is its project's, so none is set on the repository.
+      create: verb(true, async (owner, input, writeOptions) => {
+        if (input.visibility || input.description) {
+          throw new UnsupportedOperationError('Azure DevOps takes a repository\'s visibility from its project and keeps no description', context)
+        }
+        const { data } = await fetcher.json<AzureRepository>(`${projectPath(owner)}/git/repositories`, {
+          method: 'POST',
+          json: { name: input.name },
+          signal: writeOptions?.signal,
+        })
+        return {
+          repo: toRepo(instance, scope(owner).org, data),
+          status: 'ready',
+        }
+      }),
+      // The fork copies its refs in the background, through the `forkSyncOperation` it links to.
+      fork: verb(true, async (repo, forkOptions = {}) => {
+        const { data: parent } = await fetcher.json<AzureRepository>(repoPath(repo), { signal: forkOptions.signal })
+        const target = forkOptions.owner
+          ? { ...repo, owner: forkOptions.owner }
+          : repo
+        const { data: project } = await fetcher.json<{ id: string }>(`/${enc(scope(target).org)}/_apis/projects/${enc(scope(target).project)}`, { signal: forkOptions.signal })
+        const { data } = await fetcher.json<AzureRepository>(`/${enc(scope(target).org)}/_apis/git/repositories`, {
+          method: 'POST',
+          json: {
+            name: forkOptions.name ?? repo.name,
+            project: { id: project.id },
+            parentRepository: {
+              id: parent.id,
+              project: { id: parent.project.id },
+            },
+          },
+          signal: forkOptions.signal,
+        })
+        return {
+          repo: toRepo(instance, scope(target).org, data),
+          status: 'pending',
+        }
+      }),
       byOwnerPage: verb(true, async (owner, query = {}) => {
         const { data, response } = await fetcher.json<{ value: AzureRepository[] }>(`${projectPath(owner)}/git/repositories`, { signal: query.signal })
         const items = data.value.map(raw => toRepo(instance, scope(owner).org, raw))
@@ -1166,6 +1205,11 @@ function setupAzure({ options, instance, origin: context, fetcher, baseUrl }: Pr
         return {
           token: ['vso.project'],
           note: 'Read projects and their teams',
+        }
+      }
+      if (verb === 'repos.create' || verb === 'repos.fork') {
+        return {
+          token: ['vso.code_manage'],
         }
       }
       return {

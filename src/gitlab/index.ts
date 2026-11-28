@@ -1166,6 +1166,39 @@ const GITLAB: ProviderDefinition<GitLabOptions, undefined, true> = {
           },
           signal: options?.signal,
         })).data)),
+        create: verb(true, async (owner, input, options) => {
+          const viewer = await viewerLogin()
+          const namespace = viewer?.toLowerCase() === owner.owner.toLowerCase()
+            ? undefined
+            : owner.externalId ?? (await fetcher.json<{ id: number }>(`/namespaces/${encodeURIComponent(owner.owner)}`, { signal: options?.signal })).data.id
+          const { data } = await fetcher.json<GitLabProjectDetail>('/projects', {
+            method: 'POST',
+            json: {
+              name: input.name,
+              namespace_id: namespace,
+              description: input.description,
+              visibility: input.visibility,
+            },
+            signal: options?.signal,
+          })
+          return {
+            repo: toRepo(instance, data),
+            status: 'ready',
+          }
+        }),
+        fork: verb(true, async (repo, options = {}) => {
+          const { data } = await fetcher.json<GitLabProjectDetail>(`${projectPath(repo)}/fork`, {
+            method: 'POST',
+            json: { namespace_path: options.owner, name: options.name, path: options.name },
+            signal: options.signal,
+          })
+          return {
+            repo: toRepo(instance, data),
+            status: data.import_status === 'finished'
+              ? 'ready'
+              : 'pending',
+          }
+        }),
         milestonesPage: verb(!anonymous, milestonesPage),
         collaboratorsPage: verb(!anonymous, (repo, listOptions = {}) => list(`${projectPath(repo)}/members/all`, listOptions, (raw: GitLabMember) => ({
           actor: toActor(instance, raw)!,

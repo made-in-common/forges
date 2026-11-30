@@ -7,7 +7,7 @@
     "status": 200,
     "headers": {
       "link": "<https://gitea.com/api/v1/users/gitea/repos?limit=3&page=2>; rel=\"next\",<https://gitea.com/api/v1/users/gitea/repos?limit=3&page=20>; rel=\"last\"",
-      "x-total-count": "59"
+      "x-total-count": "60"
     },
     "body": [
       {
@@ -25,7 +25,7 @@
           "location": "Git Universe",
           "website": "https://gitea.com",
           "description": "Git with a cup of tea",
-          "followers_count": 143,
+          "followers_count": 145,
           "following_count": 0,
           "starred_repos_count": 0,
           "username": "gitea"
@@ -117,7 +117,7 @@
           "location": "Git Universe",
           "website": "https://gitea.com",
           "description": "Git with a cup of tea",
-          "followers_count": 143,
+          "followers_count": 145,
           "following_count": 0,
           "starred_repos_count": 0,
           "username": "gitea"
@@ -209,7 +209,7 @@
           "location": "Git Universe",
           "website": "https://gitea.com",
           "description": "Git with a cup of tea",
-          "followers_count": 143,
+          "followers_count": 145,
           "following_count": 0,
           "starred_repos_count": 0,
           "username": "gitea"
@@ -232,7 +232,7 @@
         "clone_url": "https://gitea.com/gitea/tea.git",
         "original_url": "",
         "website": "https://gitea.com/gitea/cli",
-        "stars_count": 279,
+        "stars_count": 280,
         "forks_count": 152,
         "watchers_count": 76,
         "branch_count": 10,

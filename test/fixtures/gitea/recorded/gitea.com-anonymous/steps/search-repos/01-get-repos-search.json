@@ -6,8 +6,8 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://gitea.com/api/v1/repos/search?limit=3&page=2&q=cli>; rel=\"next\",<https://gitea.com/api/v1/repos/search?limit=3&page=119&q=cli>; rel=\"last\"",
-      "x-total-count": "356"
+      "link": "<https://gitea.com/api/v1/repos/search?limit=3&page=2&q=cli>; rel=\"next\",<https://gitea.com/api/v1/repos/search?limit=3&page=121&q=cli>; rel=\"last\"",
+      "x-total-count": "363"
     },
     "body": {
       "ok": true,

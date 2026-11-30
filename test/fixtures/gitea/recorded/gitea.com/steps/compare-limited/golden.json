@@ -1,5 +1,5 @@
 {
-  "base": "5f51226031e3b86a5bc06c4efea8eaaaaf995366492bc2e3c7908b3ccf20bbe7",
+  "base": "b5f9df9aa4aa3153d5e21c57bbbeed7d95bd8f726c0849d030a5acd24ddf7112",
   "head": "main",
   "aheadBy": 4,
   "commits": [
@@ -13,24 +13,23 @@
           "owner": "gitea",
           "name": "cli"
         },
-        "sha": "fb49fb39e4fdc353af5147ded9ae8e21736d28d9944b116d9402c30b85cdb7b0"
+        "sha": "76e2ba0387347990ed29fe4d62a9f34c7cca7606e6c32e102bcc255808cdb525"
       },
-      "sha": "fb49fb39e4fdc353af5147ded9ae8e21736d28d9944b116d9402c30b85cdb7b0",
-      "message": "fix(auth): shut down the OAuth callback server gracefully (#130)\n\nWait for callback responses before closing connections to avoid\nintermittent browser EOF errors. Bound shutdown to one second\nand cover active responses, forced closure after cancellation,\nand the complete browser response.\n\nAssisted-by: pi:gpt-6.1-sol\nCo-authored-by: bircni <redacted@example.invalid>\nReviewed-on: https://gitea.com/gitea/cli/pulls/130\nReviewed-by: bircni <redacted@example.invalid>\nCo-authored-by: Matěj Cepl <redacted@example.invalid>\n",
+      "sha": "76e2ba0387347990ed29fe4d62a9f34c7cca7606e6c32e102bcc255808cdb525",
+      "message": "feat(webhook): allow setting a name for a webhook (#136)\n\nfixes #135\n\nAssisted by: Claude Code\n\nReviewed-on: https://gitea.com/gitea/cli/pulls/136\nReviewed-by: bircni <redacted@example.invalid>\nCo-authored-by: techknowlogick <redacted@example.invalid>\n",
       "author": {
         "actor": {
           "forge": "gitea",
           "instance": "gitea.com",
-          "login": "mcepl",
-          "id": "71724",
-          "name": "Matěj Cepl",
-          "avatarUrl": "https://gitea.com/avatars/d3a20bec8951854eb1db68a111438a2a",
-          "url": "https://gitea.com/mcepl",
+          "login": "techknowlogick",
+          "id": "9",
+          "avatarUrl": "https://gitea.com/avatars/9b588dd0b384d6f6ae841c5d62302033",
+          "url": "https://gitea.com/techknowlogick",
           "isBotHint": false
         },
-        "name": "Matěj Cepl",
+        "name": "techknowlogick",
         "email": "redacted@example.invalid",
-        "date": "2026-11-20T17:50:38.000Z"
+        "date": "2026-11-27T17:15:23.000Z"
       },
       "committer": {
         "actor": {
@@ -45,16 +44,16 @@
         },
         "name": "bircni",
         "email": "redacted@example.invalid",
-        "date": "2026-11-20T17:50:38.000Z"
+        "date": "2026-11-27T17:15:23.000Z"
       },
       "parents": [
-        "2c36ce96a1efd1bcd06264b2f62160c49feb6fe32705c78264c45c8bd3442d25"
+        "5e749c3f423d7a79fc4930690b1b66ef5a6279f11f952f20adf9c93c72249d82"
       ],
-      "url": "https://gitea.com/gitea/cli/commit/fb49fb39e4fdc353af5147ded9ae8e21736d28d9944b116d9402c30b85cdb7b0",
+      "url": "https://gitea.com/gitea/cli/commit/76e2ba0387347990ed29fe4d62a9f34c7cca7606e6c32e102bcc255808cdb525",
       "stats": {
-        "additions": 40,
-        "deletions": 2,
-        "total": 42
+        "additions": 81,
+        "deletions": 8,
+        "total": 89
       }
     },
     {
@@ -67,10 +66,10 @@
           "owner": "gitea",
           "name": "cli"
         },
-        "sha": "2c36ce96a1efd1bcd06264b2f62160c49feb6fe32705c78264c45c8bd3442d25"
+        "sha": "5e749c3f423d7a79fc4930690b1b66ef5a6279f11f952f20adf9c93c72249d82"
       },
-      "sha": "2c36ce96a1efd1bcd06264b2f62160c49feb6fe32705c78264c45c8bd3442d25",
-      "message": "fix: fix issue, pull request, commit and status edge cases (#120)\n\n`gt issue create --blocked-by/--blocking` created the issue and then failed on a missing dependency; missing issues are now refused first. Pin, unpin and unlock acted again on items already in that state; like lock and gh, they now report it and change nothing, and issue and pull request JSON gains `locked` (and `pinned` for pull requests). Merging a pull request blocked by an open dependency surfaced a bare server error; it now names the blocking issues, and `gt pr view` tells a deleted head branch or open blockers apart from conflicts. `gt pr checks --required` named the head branch instead of the base branch. `gt commit pr` printed nothing without `--json` and failed on abbreviated SHAs. `gt status --json` printed `mentions: null`. `gt pr review --pending` named the wrong flag in its body error, `gt pr review reply` checked an empty body only after a request, and `gt time cancel` asked to discard a stopwatch that was not running.\n\nReviewed-on: https://gitea.com/gitea/cli/pulls/120\n",
+      "sha": "5e749c3f423d7a79fc4930690b1b66ef5a6279f11f952f20adf9c93c72249d82",
+      "message": "feat(config): add update_notifier setting (#134)\n\nTurning the update notification off needed `GITEA_CLI_NO_UPDATE_NOTIFIER` in the shell profile, which is easy to miss and not persistent for people who installed gt with a package manager. `gt config set update_notifier disabled` now turns the release check off as well; the environment variable keeps working and shows up as the source in `gt config get update_notifier --show-source`.\n\nCloses https://gitea.com/gitea/cli/issues/133\n\nReviewed-on: https://gitea.com/gitea/cli/pulls/134\nReviewed-by: silverwind <redacted@example.invalid>\n",
       "author": {
         "actor": {
           "forge": "gitea",
@@ -84,7 +83,7 @@
         },
         "name": "bircni",
         "email": "redacted@example.invalid",
-        "date": "2026-11-18T20:14:31.000Z"
+        "date": "2026-11-27T16:56:57.000Z"
       },
       "committer": {
         "actor": {
@@ -99,16 +98,16 @@
         },
         "name": "bircni",
         "email": "redacted@example.invalid",
-        "date": "2026-11-18T20:14:31.000Z"
+        "date": "2026-11-27T16:56:57.000Z"
       },
       "parents": [
-        "b5f9df9aa4aa3153d5e21c57bbbeed7d95bd8f726c0849d030a5acd24ddf7112"
+        "fb49fb39e4fdc353af5147ded9ae8e21736d28d9944b116d9402c30b85cdb7b0"
       ],
-      "url": "https://gitea.com/gitea/cli/commit/2c36ce96a1efd1bcd06264b2f62160c49feb6fe32705c78264c45c8bd3442d25",
+      "url": "https://gitea.com/gitea/cli/commit/5e749c3f423d7a79fc4930690b1b66ef5a6279f11f952f20adf9c93c72249d82",
       "stats": {
-        "additions": 352,
-        "deletions": 161,
-        "total": 513
+        "additions": 44,
+        "deletions": 23,
+        "total": 67
       }
     }
   ],

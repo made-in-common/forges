@@ -10,36 +10,35 @@
         "name": "cli"
       },
       "kind": "pull_request",
-      "number": "130",
-      "externalId": "524809"
+      "number": "136",
+      "externalId": "528173"
     },
     "kind": "pull_request",
-    "title": "fix(auth): shut down the OAuth callback server gracefully",
-    "body": "Wait for callback responses before closing connections to avoid\r\nintermittent browser EOF errors. Bound shutdown to one second\r\nand cover active responses, forced closure after cancellation,\r\nand the complete browser response.\r\n\r\nAssisted-by: pi:gpt-6.1-sol",
+    "title": "feat(webhook): allow setting a name for a webhook",
+    "body": "fixes #135\r\n\r\nAssisted by: Claude Code",
     "state": "merged",
     "stateRaw": "closed",
     "isDraft": false,
     "author": {
       "forge": "gitea",
       "instance": "gitea.com",
-      "login": "mcepl",
-      "id": "71724",
-      "name": "Matěj Cepl",
-      "avatarUrl": "https://gitea.com/avatars/d3a20bec8951854eb1db68a111438a2a",
-      "url": "https://gitea.com/mcepl",
+      "login": "techknowlogick",
+      "id": "9",
+      "avatarUrl": "https://gitea.com/avatars/9b588dd0b384d6f6ae841c5d62302033",
+      "url": "https://gitea.com/techknowlogick",
       "isBotHint": false
     },
     "assignees": [],
     "reviewers": [],
     "labels": [],
-    "url": "https://gitea.com/gitea/cli/pulls/130",
-    "createdAt": "2026-11-19T23:05:42.000Z",
-    "updatedAt": "2026-11-20T17:50:39.000Z",
-    "closedAt": "2026-11-20T17:50:39.000Z",
-    "mergedAt": "2026-11-20T17:50:39.000Z",
-    "lastActivityAt": "2026-11-20T17:50:39.000Z",
+    "url": "https://gitea.com/gitea/cli/pulls/136",
+    "createdAt": "2026-11-27T16:40:06.000Z",
+    "updatedAt": "2026-11-27T17:15:24.000Z",
+    "closedAt": "2026-11-27T17:15:24.000Z",
+    "mergedAt": "2026-11-27T17:15:24.000Z",
+    "lastActivityAt": "2026-11-27T17:15:24.000Z",
     "locked": false,
-    "commentCount": 1
+    "commentCount": 0
   },
   "read": {
     "ref": {
@@ -52,23 +51,22 @@
         "name": "cli"
       },
       "kind": "pull_request",
-      "number": "130",
-      "externalId": "213728"
+      "number": "136",
+      "externalId": "215708"
     },
     "kind": "pull_request",
-    "title": "fix(auth): shut down the OAuth callback server gracefully",
-    "body": "Wait for callback responses before closing connections to avoid\r\nintermittent browser EOF errors. Bound shutdown to one second\r\nand cover active responses, forced closure after cancellation,\r\nand the complete browser response.\r\n\r\nAssisted-by: pi:gpt-6.1-sol",
+    "title": "feat(webhook): allow setting a name for a webhook",
+    "body": "fixes #135\r\n\r\nAssisted by: Claude Code",
     "state": "merged",
     "stateRaw": "closed",
     "isDraft": false,
     "author": {
       "forge": "gitea",
       "instance": "gitea.com",
-      "login": "mcepl",
-      "id": "71724",
-      "name": "Matěj Cepl",
-      "avatarUrl": "https://gitea.com/avatars/d3a20bec8951854eb1db68a111438a2a",
-      "url": "https://gitea.com/mcepl",
+      "login": "techknowlogick",
+      "id": "9",
+      "avatarUrl": "https://gitea.com/avatars/9b588dd0b384d6f6ae841c5d62302033",
+      "url": "https://gitea.com/techknowlogick",
       "isBotHint": false
     },
     "assignees": [],
@@ -89,11 +87,11 @@
       }
     ],
     "labels": [],
-    "url": "https://gitea.com/gitea/cli/pulls/130",
-    "createdAt": "2026-11-19T23:05:42.000Z",
-    "updatedAt": "2026-11-20T17:50:39.000Z",
-    "closedAt": "2026-11-20T17:50:39.000Z",
-    "mergedAt": "2026-11-20T17:50:39.000Z",
+    "url": "https://gitea.com/gitea/cli/pulls/136",
+    "createdAt": "2026-11-27T16:40:06.000Z",
+    "updatedAt": "2026-11-27T17:15:24.000Z",
+    "closedAt": "2026-11-27T17:15:24.000Z",
+    "mergedAt": "2026-11-27T17:15:24.000Z",
     "mergedBy": {
       "forge": "gitea",
       "instance": "gitea.com",
@@ -104,31 +102,31 @@
       "url": "https://gitea.com/bircni",
       "isBotHint": false
     },
-    "lastActivityAt": "2026-11-20T17:50:39.000Z",
+    "lastActivityAt": "2026-11-27T17:15:24.000Z",
     "locked": false,
-    "commentCount": 1,
+    "commentCount": 0,
     "branches": {
       "head": {
-        "ref": "oauth_callback-graceful-shutdown",
-        "sha": "ce89dfd3d16616ea48e76f41131c36f772e7b4800b7be7480a44b422a0d76c1e",
+        "ref": "refs/pull/136/head",
+        "sha": "56caa92a60ca835c01fdbdca1ae2820fb9b3075474f95274ed463b9003d29418",
         "repo": {
           "forge": "gitea",
           "instance": "gitea.com",
-          "owner": "mcepl",
+          "owner": "gitea",
           "name": "cli",
-          "externalId": "152663"
+          "externalId": "148011"
         }
       },
       "base": {
         "ref": "main",
-        "sha": "fb49fb39e4fdc353af5147ded9ae8e21736d28d9944b116d9402c30b85cdb7b0"
+        "sha": "76e2ba0387347990ed29fe4d62a9f34c7cca7606e6c32e102bcc255808cdb525"
       },
-      "mergeCommitSha": "fb49fb39e4fdc353af5147ded9ae8e21736d28d9944b116d9402c30b85cdb7b0"
+      "mergeCommitSha": "76e2ba0387347990ed29fe4d62a9f34c7cca7606e6c32e102bcc255808cdb525"
     },
     "stats": {
-      "additions": 40,
-      "deletions": 2,
-      "changedFileCount": 3
+      "additions": 81,
+      "deletions": 8,
+      "changedFileCount": 5
     },
     "checks": {
       "state": "success",

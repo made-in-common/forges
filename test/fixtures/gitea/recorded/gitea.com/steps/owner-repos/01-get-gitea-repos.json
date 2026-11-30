@@ -7,7 +7,7 @@
     "status": 200,
     "headers": {
       "link": "<https://gitea.com/api/v1/users/gitea/repos?limit=3&page=2>; rel=\"next\",<https://gitea.com/api/v1/users/gitea/repos?limit=3&page=25>; rel=\"last\"",
-      "x-total-count": "74"
+      "x-total-count": "75"
     },
     "body": [
       {
@@ -25,7 +25,7 @@
           "location": "Git Universe",
           "website": "https://gitea.com",
           "description": "Git with a cup of tea",
-          "followers_count": 143,
+          "followers_count": 145,
           "following_count": 0,
           "starred_repos_count": 0,
           "username": "gitea"
@@ -117,7 +117,7 @@
           "location": "Git Universe",
           "website": "https://gitea.com",
           "description": "Git with a cup of tea",
-          "followers_count": 143,
+          "followers_count": 145,
           "following_count": 0,
           "starred_repos_count": 0,
           "username": "gitea"

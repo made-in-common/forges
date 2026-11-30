@@ -688,11 +688,73 @@
       },
       "source": "poll",
       "action": "other"
+    },
+    {
+      "forge": "forgejo",
+      "instance": "codeberg.org",
+      "id": "28579780",
+      "kind": "referenced",
+      "kindRaw": "issue_ref",
+      "summary": "vitaliytv referenced this from #15407",
+      "occurredAt": "2026-11-26T13:05:56.000Z",
+      "actor": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "login": "vitaliytv",
+        "id": "1326733",
+        "name": "Vitalii Tverdokhlib",
+        "avatarUrl": "https://codeberg.org/avatars/15be5c55d7e7a289e7d3dcfa3f44b82d05dca1f26d409c42e84e2cc0492ecc85",
+        "url": "https://codeberg.org/vitaliytv",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "owner": "forgejo",
+        "name": "forgejo"
+      },
+      "thread": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "owner": "forgejo",
+          "name": "forgejo"
+        },
+        "kind": "issue",
+        "number": "14613"
+      },
+      "detail": {
+        "type": "referenced",
+        "from": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "repo": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "owner": "forgejo",
+            "name": "forgejo",
+            "externalId": "73144"
+          },
+          "kind": "issue",
+          "number": "15407"
+        },
+        "fromRepo": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "owner": "forgejo",
+          "name": "forgejo",
+          "externalId": "73144"
+        }
+      },
+      "source": "poll",
+      "action": "other"
     }
   ],
   "rateLimit": {
     "limit": 2000,
-    "remaining": 1958,
+    "remaining": 1959,
     "resetAt": "<now>",
     "resource": "baseline"
   }

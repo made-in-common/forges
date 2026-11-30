@@ -30,10 +30,11 @@
       "updatedAt": "2026-10-09T11:02:01.000Z"
     }
   ],
-  "etag": "W/\"5b65cbef8c194c37d1a9dfccd5caf1e603b7b2ca29617ce4ba9d3c1c8bab207f\"",
+  "etag": "W/\"3637572aa90f7c236b67ce01d81f73c42003f7b59e659b11ae26854c4dcb2579\"",
   "rateLimit": {
     "limit": 500,
     "remaining": 499,
-    "resetAt": "<now>"
+    "resetAt": "<now>",
+    "resource": "webhook_deliveries"
   }
 }

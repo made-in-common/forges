@@ -10,7 +10,7 @@
           "owner": "forgejo",
           "name": "runner"
         },
-        "id": "427640",
+        "id": "433607",
         "run": {
           "forge": "forgejo",
           "instance": "code.forgejo.org",
@@ -20,13 +20,13 @@
             "owner": "forgejo",
             "name": "runner"
           },
-          "id": "201406"
+          "id": "203110"
         }
       },
       "name": "arm64",
-      "state": "failure",
-      "stateRaw": "failure",
-      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24188/jobs/0/attempt/1"
+      "state": "neutral",
+      "stateRaw": "skipped",
+      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24613/jobs/0/attempt/1"
     },
     {
       "ref": {
@@ -38,7 +38,7 @@
           "owner": "forgejo",
           "name": "runner"
         },
-        "id": "427641",
+        "id": "433608",
         "run": {
           "forge": "forgejo",
           "instance": "code.forgejo.org",
@@ -48,13 +48,13 @@
             "owner": "forgejo",
             "name": "runner"
           },
-          "id": "201406"
+          "id": "203110"
         }
       },
       "name": "Build Forgejo Runner",
-      "state": "success",
-      "stateRaw": "success",
-      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24188/jobs/1/attempt/1"
+      "state": "neutral",
+      "stateRaw": "skipped",
+      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24613/jobs/1/attempt/1"
     },
     {
       "ref": {
@@ -66,7 +66,7 @@
           "owner": "forgejo",
           "name": "runner"
         },
-        "id": "427642",
+        "id": "433609",
         "run": {
           "forge": "forgejo",
           "instance": "code.forgejo.org",
@@ -76,13 +76,13 @@
             "owner": "forgejo",
             "name": "runner"
           },
-          "id": "201406"
+          "id": "203110"
         }
       },
       "name": "Build unsupported platforms",
       "state": "neutral",
       "stateRaw": "skipped",
-      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24188/jobs/2/attempt/1"
+      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24613/jobs/2/attempt/1"
     },
     {
       "ref": {
@@ -94,7 +94,7 @@
           "owner": "forgejo",
           "name": "runner"
         },
-        "id": "427643",
+        "id": "433610",
         "run": {
           "forge": "forgejo",
           "instance": "code.forgejo.org",
@@ -104,13 +104,13 @@
             "owner": "forgejo",
             "name": "runner"
           },
-          "id": "201406"
+          "id": "203110"
         }
       },
       "name": "Run exec tests with Docker (docker-latest)",
-      "state": "success",
-      "stateRaw": "success",
-      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24188/jobs/3/attempt/1"
+      "state": "neutral",
+      "stateRaw": "skipped",
+      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24613/jobs/3/attempt/1"
     },
     {
       "ref": {
@@ -122,7 +122,7 @@
           "owner": "forgejo",
           "name": "runner"
         },
-        "id": "427644",
+        "id": "433611",
         "run": {
           "forge": "forgejo",
           "instance": "code.forgejo.org",
@@ -132,13 +132,13 @@
             "owner": "forgejo",
             "name": "runner"
           },
-          "id": "201406"
+          "id": "203110"
         }
       },
       "name": "Run integration tests with Docker (docker-latest)",
-      "state": "failure",
-      "stateRaw": "failure",
-      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24188/jobs/4/attempt/1"
+      "state": "neutral",
+      "stateRaw": "skipped",
+      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24613/jobs/4/attempt/1"
     },
     {
       "ref": {
@@ -150,7 +150,7 @@
           "owner": "forgejo",
           "name": "runner"
         },
-        "id": "427645",
+        "id": "433612",
         "run": {
           "forge": "forgejo",
           "instance": "code.forgejo.org",
@@ -160,13 +160,13 @@
             "owner": "forgejo",
             "name": "runner"
           },
-          "id": "201406"
+          "id": "203110"
         }
       },
       "name": "Run integration tests with Docker (docker-stable)",
-      "state": "failure",
-      "stateRaw": "failure",
-      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24188/jobs/5/attempt/1"
+      "state": "neutral",
+      "stateRaw": "skipped",
+      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24613/jobs/5/attempt/1"
     },
     {
       "ref": {
@@ -178,7 +178,7 @@
           "owner": "forgejo",
           "name": "runner"
         },
-        "id": "427646",
+        "id": "433613",
         "run": {
           "forge": "forgejo",
           "instance": "code.forgejo.org",
@@ -188,13 +188,13 @@
             "owner": "forgejo",
             "name": "runner"
           },
-          "id": "201406"
+          "id": "203110"
         }
       },
       "name": "Run integration tests with Podman",
-      "state": "success",
-      "stateRaw": "success",
-      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24188/jobs/6/attempt/1"
+      "state": "neutral",
+      "stateRaw": "skipped",
+      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24613/jobs/6/attempt/1"
     },
     {
       "ref": {
@@ -206,7 +206,7 @@
           "owner": "forgejo",
           "name": "runner"
         },
-        "id": "427647",
+        "id": "433614",
         "run": {
           "forge": "forgejo",
           "instance": "code.forgejo.org",
@@ -216,13 +216,13 @@
             "owner": "forgejo",
             "name": "runner"
           },
-          "id": "201406"
+          "id": "203110"
         }
       },
       "name": "validate mocks",
       "state": "neutral",
       "stateRaw": "skipped",
-      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24188/jobs/7/attempt/1"
+      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24613/jobs/7/attempt/1"
     },
     {
       "ref": {
@@ -234,7 +234,7 @@
           "owner": "forgejo",
           "name": "runner"
         },
-        "id": "427648",
+        "id": "433615",
         "run": {
           "forge": "forgejo",
           "instance": "code.forgejo.org",
@@ -244,13 +244,13 @@
             "owner": "forgejo",
             "name": "runner"
           },
-          "id": "201406"
+          "id": "203110"
         }
       },
       "name": "validate pre-commit-hooks file",
       "state": "neutral",
       "stateRaw": "skipped",
-      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24188/jobs/8/attempt/1"
+      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24613/jobs/8/attempt/1"
     }
   ]
 }

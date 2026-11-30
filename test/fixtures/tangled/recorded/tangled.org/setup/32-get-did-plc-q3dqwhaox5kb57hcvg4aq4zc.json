@@ -1,0 +1,38 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://plc.directory/did:plc:q3dqwhaox5kb57hcvg4aq4zc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "etag": "\"bafyreigzsqv2ovcf2hwpl74nbj4eia5qdi3q7vwlevqmtjk5zjpvdnhmzy\""
+    },
+    "body": {
+      "@context": [
+        "https://www.w3.org/ns/did/v1",
+        "https://w3id.org/security/multikey/v1",
+        "https://w3id.org/security/suites/secp256k1-2019/v1"
+      ],
+      "id": "did:plc:q3dqwhaox5kb57hcvg4aq4zc",
+      "alsoKnownAs": [
+        "at://secluded.site"
+      ],
+      "verificationMethod": [
+        {
+          "id": "did:plc:q3dqwhaox5kb57hcvg4aq4zc#atproto",
+          "type": "Multikey",
+          "controller": "did:plc:q3dqwhaox5kb57hcvg4aq4zc",
+          "publicKeyMultibase": "zQ3shb9mT9nPeHZrSpHQukAAGiaYQLbsoxoJHc9sosjyXwES8"
+        }
+      ],
+      "service": [
+        {
+          "id": "#atproto_pds",
+          "type": "AtprotoPersonalDataServer",
+          "serviceEndpoint": "https://sequeste.red"
+        }
+      ]
+    }
+  }
+}

@@ -6,13 +6,13 @@
     "variables": {
       "o0": "h3js",
       "n0": "h3",
-      "k0": 1585,
+      "k0": 1684,
       "o1": "h3js",
       "n1": "h3",
-      "k1": 1583,
+      "k1": 1683,
       "o2": "h3js",
       "n2": "h3",
-      "k2": 1579
+      "k2": 1681
     }
   },
   "response": {
@@ -20,7 +20,7 @@
     "headers": {
       "x-ratelimit-limit": "5000",
       "x-ratelimit-remaining": "4999",
-      "x-ratelimit-reset": "1792388363",
+      "x-ratelimit-reset": "1796016645",
       "x-ratelimit-resource": "graphql"
     },
     "body": {
@@ -28,25 +28,25 @@
         "t0": {
           "issueOrPullRequest": {
             "__typename": "PullRequest",
-            "id": "PR_kwDOErHI988AAAABH0aNdg",
-            "number": 1585,
-            "title": "fix(static): normalize indexNames joining to prevent double slash at root",
-            "body": "Resolves #1584\n\n### Description\n\nIn `src/utils/static.ts`, `idSearchPaths` currently builds candidate asset IDs with `${id}${suffix}`.\n\nBecause `originalId` for root `GET /` is `\"/\"`:\n- Default `indexNames: [\"/index.html\"]`: Requesting root `GET /` produces candidate ID `\"//index.html\"` (an invalid double-slash path that fails lookups against canonical asset maps or storage systems).\n- Relative `indexNames: [\"index.html\"]`: Requesting a subfolder like `GET /docs` produces `\"/docsindex.html\"` (missing the path separator).\n\nThis patch normalizes the join boundary in `idSearchPaths` so that:\n- Any leading slashes on index names are stripped before joining.\n- If `id` is `\"/\"`, the root index becomes `\"/index.html\"`.\n- If `id` is a subpath like `\"/docs\"`, the directory index becomes `\"/docs/index.html\"`.\n\n### Checklist\n- [x] Code passes `pnpm lint`\n- [x] Code passes `pnpm test`\n- [x] Automated tests added covering root `/`, subpaths, and both leading/non-leading slash `indexNames`\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Fixed static index-file resolution when the configured index path begins with `/`, including requests to the site root and subdirectories with or without a trailing slash.\n  * Static file requests can resolve `/about` to `/about.html` when `.html` is configured as an extension fallback.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+            "id": "PR_kwDOErHI988AAAABSfOl0A",
+            "number": 1684,
+            "title": "docs: show how to reuse an auth check in middleware and handlers",
+            "body": "Closes #1374.\n\n## Summary\n\n- Document the shared auth check pattern suggested in the issue. The example uses `requireBasicAuth()` from both a scoped `app.use()` wrapper and an individual route handler.\n- Show that the wrapper can be exported directly from a scanned Nitro v3 middleware file.\n\n## Verification\n\n- Type-checked the three documented TypeScript examples.\n- Ran the extracted examples against H3 v2. Both protected routes return 401 with a Basic challenge for missing or invalid credentials and 200 with valid credentials. An unrelated route remains public.\n- Built a Nitro v3 fixture and verified the scanned middleware export and file-based route over HTTP.\n- Ran Oxfmt and built the docs with the frozen lockfile. Checked the generated section, code blocks, and link to the security reference. The build reported four existing `automd` warnings in utility pages.\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Documentation**\n  * Expanded the middleware guide with examples of reusing an authentication check across middleware and individual route handlers.\n  * Clarified that missing or invalid credentials result in an HTTP 401 response.\n  * Added guidance on how Nitro v3 applies a default-exported scanned middleware across routes.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
             "state": "OPEN",
             "isDraft": false,
-            "createdAt": "2026-10-11T14:13:38Z",
-            "updatedAt": "2026-10-17T12:36:56Z",
+            "createdAt": "2026-11-28T02:08:01Z",
+            "updatedAt": "2026-11-28T02:09:59Z",
             "closedAt": null,
             "mergedAt": null,
-            "url": "https://github.com/h3js/h3/pull/1585",
+            "url": "https://github.com/h3js/h3/pull/1684",
             "locked": false,
             "author": {
               "__typename": "User",
-              "login": "TalhaHunter101",
-              "avatarUrl": "https://avatars.githubusercontent.com/u/51529912?u=7c266ae6e8c832b5ccd3516d8f71264107f3056c&v=4",
-              "url": "https://github.com/TalhaHunter101",
-              "databaseId": 51529912,
-              "name": "Talha Shafeeq"
+              "login": "07rjain",
+              "avatarUrl": "https://avatars.githubusercontent.com/u/37180068?v=4",
+              "url": "https://github.com/07rjain",
+              "databaseId": 37180068,
+              "name": "Rishabh Bothra"
             },
             "authorAssociation": "NONE",
             "mergedBy": null,
@@ -57,44 +57,220 @@
               "nodes": []
             },
             "comments": {
-              "totalCount": 3
+              "totalCount": 1
             },
             "participants": {
               "nodes": [
                 {
                   "__typename": "User",
-                  "login": "TalhaHunter101",
-                  "avatarUrl": "https://avatars.githubusercontent.com/u/51529912?u=7c266ae6e8c832b5ccd3516d8f71264107f3056c&v=4",
-                  "url": "https://github.com/TalhaHunter101",
-                  "databaseId": 51529912,
-                  "name": "Talha Shafeeq"
-                },
-                {
-                  "__typename": "User",
-                  "login": "pi0x",
-                  "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?u=880c7e98a9e910cc2184cf6ed383350bed41cb08&v=4",
-                  "url": "https://github.com/pi0x",
-                  "databaseId": 286783767,
-                  "name": "pi0x"
+                  "login": "07rjain",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/37180068?v=4",
+                  "url": "https://github.com/07rjain",
+                  "databaseId": 37180068,
+                  "name": "Rishabh Bothra"
                 }
               ]
             },
             "milestone": null,
             "viewerSubscription": "UNSUBSCRIBED",
-            "headRefName": "fix/serve-static-index-paths",
-            "headRefOid": "1f015e42ba1d94d728192f09b6358bcb3bfb4149",
+            "headRefName": "docs/reusable-auth-middleware",
+            "headRefOid": "5cfcb191c67bee8a48056c42f0cb0b5f5b98dede",
             "baseRefName": "main",
-            "baseRefOid": "d8d726f065b60b6d9fbb5c2799c9251c647ffda9",
+            "baseRefOid": "2f29b875617e8daf39d25118f7474fd4c24fbfe1",
             "headRepository": {
-              "databaseId": 1414411073,
+              "databaseId": 1475077896,
               "name": "h3",
               "owner": {
-                "login": "TalhaHunter101"
+                "login": "07rjain"
               }
             },
             "mergeCommit": null,
-            "additions": 46,
-            "deletions": 1,
+            "additions": 52,
+            "deletions": 0,
+            "changedFiles": 1,
+            "commits": {
+              "totalCount": 1,
+              "nodes": [
+                {
+                  "commit": {
+                    "statusCheckRollup": {
+                      "state": "SUCCESS",
+                      "contexts": {
+                        "totalCount": 3,
+                        "checkRunCountsByState": [
+                          {
+                            "state": "ACTION_REQUIRED",
+                            "count": 0
+                          },
+                          {
+                            "state": "CANCELLED",
+                            "count": 0
+                          },
+                          {
+                            "state": "COMPLETED",
+                            "count": 0
+                          },
+                          {
+                            "state": "FAILURE",
+                            "count": 0
+                          },
+                          {
+                            "state": "IN_PROGRESS",
+                            "count": 0
+                          },
+                          {
+                            "state": "NEUTRAL",
+                            "count": 0
+                          },
+                          {
+                            "state": "PENDING",
+                            "count": 0
+                          },
+                          {
+                            "state": "QUEUED",
+                            "count": 0
+                          },
+                          {
+                            "state": "SKIPPED",
+                            "count": 0
+                          },
+                          {
+                            "state": "STALE",
+                            "count": 0
+                          },
+                          {
+                            "state": "STARTUP_FAILURE",
+                            "count": 0
+                          },
+                          {
+                            "state": "SUCCESS",
+                            "count": 3
+                          },
+                          {
+                            "state": "TIMED_OUT",
+                            "count": 0
+                          },
+                          {
+                            "state": "WAITING",
+                            "count": 0
+                          }
+                        ],
+                        "statusContextCountsByState": [
+                          {
+                            "state": "EXPECTED",
+                            "count": 0
+                          },
+                          {
+                            "state": "ERROR",
+                            "count": 0
+                          },
+                          {
+                            "state": "FAILURE",
+                            "count": 0
+                          },
+                          {
+                            "state": "PENDING",
+                            "count": 0
+                          },
+                          {
+                            "state": "SUCCESS",
+                            "count": 0
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "reviewRequests": {
+              "nodes": [
+                {
+                  "requestedReviewer": {
+                    "__typename": "User",
+                    "login": "pi0",
+                    "databaseId": 5158436,
+                    "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
+                    "url": "https://github.com/pi0"
+                  }
+                }
+              ]
+            },
+            "timelineItems": {
+              "nodes": [
+                {
+                  "createdAt": "2026-11-28T02:08:02Z",
+                  "requestedReviewer": {
+                    "__typename": "User",
+                    "login": "pi0"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "t1": {
+          "issueOrPullRequest": {
+            "__typename": "PullRequest",
+            "id": "PR_kwDOErHI988AAAABSfJVzA",
+            "number": 1683,
+            "title": "docs: explain the H3 and Nitro ecosystem",
+            "body": "Closes #1104.\n\n## Summary\n\n- Add the Ecosystem guide at `/guide/basics/ecosystem` and link to it from Getting Started.\n- Explain running H3 v2 directly, its required and optional dependencies, and what Nitro v3 adds. The Mermaid diagram shows those relationships.\n\n## Verification\n\n- Built the production docs from a frozen install using pnpm 11.22.0.\n- Checked the navigation order and used Chromium to open the page from Getting Started, verify the standalone route returns HTTP 200, and render the diagram at desktop and mobile widths in light and dark modes.\n- Ran Oxfmt on both changed Markdown files. The docs build reported the same `automd` warnings in four existing utility pages.\n\nGemini 4 Neon and Codex assisted with drafting, review, and verification.\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Documentation**\n  * Added an H3 ecosystem guide covering related tools, runtime options, testing, and deployment capabilities.\n  * Added a link to the guide from the documentation overview.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+            "state": "OPEN",
+            "isDraft": false,
+            "createdAt": "2026-11-28T01:57:22Z",
+            "updatedAt": "2026-11-28T02:35:55Z",
+            "closedAt": null,
+            "mergedAt": null,
+            "url": "https://github.com/h3js/h3/pull/1683",
+            "locked": false,
+            "author": {
+              "__typename": "User",
+              "login": "07rjain",
+              "avatarUrl": "https://avatars.githubusercontent.com/u/37180068?v=4",
+              "url": "https://github.com/07rjain",
+              "databaseId": 37180068,
+              "name": "Rishabh Bothra"
+            },
+            "authorAssociation": "NONE",
+            "mergedBy": null,
+            "assignees": {
+              "nodes": []
+            },
+            "labels": {
+              "nodes": []
+            },
+            "comments": {
+              "totalCount": 1
+            },
+            "participants": {
+              "nodes": [
+                {
+                  "__typename": "User",
+                  "login": "07rjain",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/37180068?v=4",
+                  "url": "https://github.com/07rjain",
+                  "databaseId": 37180068,
+                  "name": "Rishabh Bothra"
+                }
+              ]
+            },
+            "milestone": null,
+            "viewerSubscription": "UNSUBSCRIBED",
+            "headRefName": "docs/h3-ecosystem",
+            "headRefOid": "2a926d19167aae05723c5edc99e93ebf90c49dae",
+            "baseRefName": "main",
+            "baseRefOid": "2f29b875617e8daf39d25118f7474fd4c24fbfe1",
+            "headRepository": {
+              "databaseId": 1475077896,
+              "name": "h3",
+              "owner": {
+                "login": "07rjain"
+              }
+            },
+            "mergeCommit": null,
+            "additions": 93,
+            "deletions": 0,
             "changedFiles": 2,
             "commits": {
               "totalCount": 3,
@@ -152,7 +328,7 @@
                           },
                           {
                             "state": "SUCCESS",
-                            "count": 2
+                            "count": 3
                           },
                           {
                             "state": "TIMED_OUT",
@@ -182,7 +358,7 @@
                           },
                           {
                             "state": "SUCCESS",
-                            "count": 1
+                            "count": 0
                           }
                         ]
                       }
@@ -207,191 +383,7 @@
             "timelineItems": {
               "nodes": [
                 {
-                  "createdAt": "2026-10-11T14:13:39Z",
-                  "requestedReviewer": {
-                    "__typename": "User",
-                    "login": "pi0"
-                  }
-                }
-              ]
-            }
-          }
-        },
-        "t1": {
-          "issueOrPullRequest": {
-            "__typename": "PullRequest",
-            "id": "PR_kwDOErHI988AAAABHzAV3Q",
-            "number": 1583,
-            "title": "docs: fix file paths in static assets example",
-            "body": "Resolves #1578\n\nThe \"Read files\" example mounts the handler at `/public/**`, but `serveStatic` passes the full request path as `id` (e.g. `/public/index.html`). So `join(\"public\", id)` looks for `public/public/index.html` and every request returns 404. The text also says to open `http://localhost:3000`, which isn't matched by `/public/**`.\n\nChanges:\n- Strip the `/public` prefix from `id` before joining it with the directory.\n- Point readers to `http://localhost:3000/public/`, after the full example.\n\nI checked both versions against h3 2.0.2 with a `public/index.html` file:\n\n| Path | Before | After |\n| --- | --- | --- |\n| `/` | 404 | 404 (outside the mount, expected) |\n| `/public/` | 404 | 200 |\n| `/public/index.html` | 404 | 200 |\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n## Summary by CodeRabbit\n\n* **Documentation**\n  * Updated the static assets example to show creating `public/index.html` before opening `/public/` in a browser.\n  * Clarified that `/public` is removed from request paths before they’re used to read files or look up file metadata.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
-            "state": "OPEN",
-            "isDraft": false,
-            "createdAt": "2026-10-11T09:57:49Z",
-            "updatedAt": "2026-10-16T19:22:11Z",
-            "closedAt": null,
-            "mergedAt": null,
-            "url": "https://github.com/h3js/h3/pull/1583",
-            "locked": false,
-            "author": {
-              "__typename": "User",
-              "login": "aaronanish-t",
-              "avatarUrl": "https://avatars.githubusercontent.com/u/217176403?v=4",
-              "url": "https://github.com/aaronanish-t",
-              "databaseId": 217176403,
-              "name": "Aaron Anish Thadathil"
-            },
-            "authorAssociation": "NONE",
-            "mergedBy": null,
-            "assignees": {
-              "nodes": []
-            },
-            "labels": {
-              "nodes": []
-            },
-            "comments": {
-              "totalCount": 2
-            },
-            "participants": {
-              "nodes": [
-                {
-                  "__typename": "User",
-                  "login": "aaronanish-t",
-                  "avatarUrl": "https://avatars.githubusercontent.com/u/217176403?v=4",
-                  "url": "https://github.com/aaronanish-t",
-                  "databaseId": 217176403,
-                  "name": "Aaron Anish Thadathil"
-                }
-              ]
-            },
-            "milestone": null,
-            "viewerSubscription": "UNSUBSCRIBED",
-            "headRefName": "docs/fix-static-assets-example",
-            "headRefOid": "36270b8a285744ad4dc5af707112523676ebb9f6",
-            "baseRefName": "main",
-            "baseRefOid": "66cfb8a357b6285451bad498c2c40002601fae98",
-            "headRepository": {
-              "databaseId": 1414188488,
-              "name": "h3",
-              "owner": {
-                "login": "aaronanish-t"
-              }
-            },
-            "mergeCommit": null,
-            "additions": 8,
-            "deletions": 3,
-            "changedFiles": 1,
-            "commits": {
-              "totalCount": 2,
-              "nodes": [
-                {
-                  "commit": {
-                    "statusCheckRollup": {
-                      "state": "SUCCESS",
-                      "contexts": {
-                        "totalCount": 3,
-                        "checkRunCountsByState": [
-                          {
-                            "state": "ACTION_REQUIRED",
-                            "count": 0
-                          },
-                          {
-                            "state": "CANCELLED",
-                            "count": 0
-                          },
-                          {
-                            "state": "COMPLETED",
-                            "count": 0
-                          },
-                          {
-                            "state": "FAILURE",
-                            "count": 0
-                          },
-                          {
-                            "state": "IN_PROGRESS",
-                            "count": 0
-                          },
-                          {
-                            "state": "NEUTRAL",
-                            "count": 0
-                          },
-                          {
-                            "state": "PENDING",
-                            "count": 0
-                          },
-                          {
-                            "state": "QUEUED",
-                            "count": 0
-                          },
-                          {
-                            "state": "SKIPPED",
-                            "count": 0
-                          },
-                          {
-                            "state": "STALE",
-                            "count": 0
-                          },
-                          {
-                            "state": "STARTUP_FAILURE",
-                            "count": 0
-                          },
-                          {
-                            "state": "SUCCESS",
-                            "count": 2
-                          },
-                          {
-                            "state": "TIMED_OUT",
-                            "count": 0
-                          },
-                          {
-                            "state": "WAITING",
-                            "count": 0
-                          }
-                        ],
-                        "statusContextCountsByState": [
-                          {
-                            "state": "EXPECTED",
-                            "count": 0
-                          },
-                          {
-                            "state": "ERROR",
-                            "count": 0
-                          },
-                          {
-                            "state": "FAILURE",
-                            "count": 0
-                          },
-                          {
-                            "state": "PENDING",
-                            "count": 0
-                          },
-                          {
-                            "state": "SUCCESS",
-                            "count": 1
-                          }
-                        ]
-                      }
-                    }
-                  }
-                }
-              ]
-            },
-            "reviewRequests": {
-              "nodes": [
-                {
-                  "requestedReviewer": {
-                    "__typename": "User",
-                    "login": "pi0",
-                    "databaseId": 5158436,
-                    "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
-                    "url": "https://github.com/pi0"
-                  }
-                }
-              ]
-            },
-            "timelineItems": {
-              "nodes": [
-                {
-                  "createdAt": "2026-10-11T09:57:50Z",
+                  "createdAt": "2026-11-28T01:57:23Z",
                   "requestedReviewer": {
                     "__typename": "User",
                     "login": "pi0"
@@ -404,25 +396,25 @@
         "t2": {
           "issueOrPullRequest": {
             "__typename": "PullRequest",
-            "id": "PR_kwDOErHI988AAAABHvErmg",
-            "number": 1579,
-            "title": "docs(static): mount serveStatic example at the root",
-            "body": "Fixes #1578\n\n`serveStatic` passes the full request path as `id`, so with `app.use(\"/public/**\")` a request to `/public/index.html` reads `public/public/index.html`, and `/` never matches the route at all. the example 404s on every path, while the text says to open http://localhost:3000.\n\nmounted it at `/**` so it serves `public/` at the root like the text says, and added a tip with `withBase` for serving under a prefix.\n\nran the example against main:\n\n```\napp.use(\"/public/**\")   / -> 404 | /index.html -> 404 | /public/index.html -> 404\napp.use(\"/**\")          / -> 200 | /index.html -> 200\nwithBase(\"/public\")     /public/ -> 200 | /public/index.html -> 200 | /public/nope.txt -> 404\n```\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n## Summary by CodeRabbit\n\n* **Documentation**\n  * Updated static asset examples to match all request paths.\n  * Added guidance on using the full request path and removing the `/public` prefix when serving files from that directory.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+            "id": "PR_kwDOErHI988AAAABSN9HbQ",
+            "number": 1681,
+            "title": "fix(response): percent-encode non-ASCII characters in `redirect` location",
+            "body": "`redirect()` puts `location` into the `Location` header as given. Header values are byte strings, so a location with characters above U+00FF makes `new Headers()` throw and the request fails with a 500:\n\n```js\napp.get(\"/a\", () => redirect(\"/日本語\"));\napp.get(\"/b\", () => redirect(\"/search?q=€\"));\napp.post(\"/c\", (event) => redirectBack(event, { fallback: \"/ホーム\" }));\napp.use(routeRules({ \"/old\": { redirect: \"/新しい\" } }));\n```\n\n```\nTypeError: Cannot convert argument to a ByteString because the character at index 1 has a value of 26085 which is greater than 255.\n{\"status\":500,\"unhandled\":true,\"message\":\"HTTPError\"}\n```\n\n`redirectBack` (non-ASCII fallback) and the `redirect` route rule both go through `redirect()`, so they fail the same way. Characters from U+0080 to U+00FF do not throw, but go out as raw Latin-1 bytes (`/café` is sent as `/caf` plus byte 0xE9), which clients do not read as UTF-8.\n\nRoot cause: the location string is passed to the headers unchanged, with no encoding of characters outside ASCII.\n\nFix: at the top of `redirect()`, each run of non-ASCII characters is percent-encoded as UTF-8 with `encodeURI`:\n\n```ts\nlocation = location.replace(/[\\u0080-\\uFFFF]+/g, (chars) => encodeURI(chars.toWellFormed()));\n```\n\nASCII is kept exactly as given, so existing `%XX` escapes are not encoded twice and a literal `%`, spaces or `\"<>&` are left alone. Lone surrogates become `%EF%BF%BD` through `toWellFormed()` (available on the supported Node.js 20.19+). The meta refresh body uses the encoded location and still goes through `escapeHtml`.\n\n| location | before | after |\n| --- | --- | --- |\n| `https://example.com/a?b=c#d` | same | same |\n| `/日本語` | 500 | `/%E6%97%A5%E6%9C%AC%E8%AA%9E` |\n| `/search?q=€` | 500 | `/search?q=%E2%82%AC` |\n| `/😀` | 500 | `/%F0%9F%98%80` |\n| `/x` + lone `\\uD800` + `y` | 500 | `/x%EF%BF%BDy` |\n| `/café` | raw byte 0xE9 | `/caf%C3%A9` |\n| `/a%20b%E2%82%AC`, `/100%`, `/a b` | same | same |\n| `https://bücher.example/ü` | raw byte 0xFC | `https://b%C3%BCcher.example/%C3%BC` (parses as `xn--bcher-kva.example`) |\n\nThe one behavior change for locations that worked before: characters from U+0080 to U+00FF are now percent-encoded as UTF-8 instead of being sent as raw bytes.\n\nTest: `test/utils.test.ts` redirects to `/日本語?q=café&x=%20` and checks status 302, `Location: /%E6%97%A5%E6%9C%AC%E8%AA%9E?q=caf%C3%A9&x=%20` and the HTML body, in both web and node modes. Without the source change it fails with `expected 500 to be 302`.\n\nRan `vitest run` on this branch and on main: 3320 passed on the branch, and the only failure on both sides is the existing `bundle size (defineHandler)` check (7045 > 7040, same size with and without this change). Also `oxlint .` (no diagnostics), `tsc --noEmit` and `oxfmt --check` on the changed files.\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Redirect locations containing non-ASCII characters are now safely percent-encoded in the response header and HTML body. Existing URL escapes are preserved, and ampersands are correctly escaped in the HTML.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
             "state": "OPEN",
             "isDraft": false,
-            "createdAt": "2026-10-10T20:06:27Z",
-            "updatedAt": "2026-10-17T12:00:47Z",
+            "createdAt": "2026-11-26T21:44:55Z",
+            "updatedAt": "2026-11-26T21:48:02Z",
             "closedAt": null,
             "mergedAt": null,
-            "url": "https://github.com/h3js/h3/pull/1579",
+            "url": "https://github.com/h3js/h3/pull/1681",
             "locked": false,
             "author": {
               "__typename": "User",
-              "login": "harshit-d3v",
-              "avatarUrl": "https://avatars.githubusercontent.com/u/106448130?u=d2482b6352c4e136f3cb863718857fda6dc6575b&v=4",
-              "url": "https://github.com/harshit-d3v",
-              "databaseId": 106448130,
-              "name": "Harshit Prakash"
+              "login": "kwy404",
+              "avatarUrl": "https://avatars.githubusercontent.com/u/64209066?u=4622590701c77ef5196ea40ad013f2379a0d98b6&v=4",
+              "url": "https://github.com/kwy404",
+              "databaseId": 64209066,
+              "name": "Alexandre Kohler"
             },
             "authorAssociation": "CONTRIBUTOR",
             "mergedBy": null,
@@ -433,62 +425,46 @@
               "nodes": []
             },
             "comments": {
-              "totalCount": 4
+              "totalCount": 1
             },
             "participants": {
               "nodes": [
                 {
                   "__typename": "User",
-                  "login": "harshit-d3v",
-                  "avatarUrl": "https://avatars.githubusercontent.com/u/106448130?u=d2482b6352c4e136f3cb863718857fda6dc6575b&v=4",
-                  "url": "https://github.com/harshit-d3v",
-                  "databaseId": 106448130,
-                  "name": "Harshit Prakash"
-                },
-                {
-                  "__typename": "User",
-                  "login": "pi0x",
-                  "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?u=880c7e98a9e910cc2184cf6ed383350bed41cb08&v=4",
-                  "url": "https://github.com/pi0x",
-                  "databaseId": 286783767,
-                  "name": "pi0x"
-                },
-                {
-                  "__typename": "User",
-                  "login": "pi0",
-                  "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
-                  "url": "https://github.com/pi0",
-                  "databaseId": 5158436,
-                  "name": "Pooya Parsa"
+                  "login": "kwy404",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/64209066?u=4622590701c77ef5196ea40ad013f2379a0d98b6&v=4",
+                  "url": "https://github.com/kwy404",
+                  "databaseId": 64209066,
+                  "name": "Alexandre Kohler"
                 }
               ]
             },
             "milestone": null,
             "viewerSubscription": "UNSUBSCRIBED",
-            "headRefName": "docs/serve-static-root",
-            "headRefOid": "09b5e0d12fe54e085febe2d634627bf2ed4395e4",
+            "headRefName": "fix/redirect-non-ascii-location",
+            "headRefOid": "686c36fbebf6591581bfbe0d24842fb266610468",
             "baseRefName": "main",
-            "baseRefOid": "927fe98fc477720e91cdb7f96b239956d55b10c6",
+            "baseRefOid": "2f29b875617e8daf39d25118f7474fd4c24fbfe1",
             "headRepository": {
-              "databaseId": 1413617363,
+              "databaseId": 1386581025,
               "name": "h3",
               "owner": {
-                "login": "harshit-d3v"
+                "login": "kwy404"
               }
             },
             "mergeCommit": null,
-            "additions": 9,
-            "deletions": 2,
-            "changedFiles": 1,
+            "additions": 13,
+            "deletions": 0,
+            "changedFiles": 2,
             "commits": {
               "totalCount": 1,
               "nodes": [
                 {
                   "commit": {
                     "statusCheckRollup": {
-                      "state": "SUCCESS",
+                      "state": "FAILURE",
                       "contexts": {
-                        "totalCount": 8,
+                        "totalCount": 6,
                         "checkRunCountsByState": [
                           {
                             "state": "ACTION_REQUIRED",
@@ -504,7 +480,7 @@
                           },
                           {
                             "state": "FAILURE",
-                            "count": 0
+                            "count": 1
                           },
                           {
                             "state": "IN_PROGRESS",
@@ -524,7 +500,7 @@
                           },
                           {
                             "state": "SKIPPED",
-                            "count": 0
+                            "count": 1
                           },
                           {
                             "state": "STALE",
@@ -536,7 +512,7 @@
                           },
                           {
                             "state": "SUCCESS",
-                            "count": 7
+                            "count": 4
                           },
                           {
                             "state": "TIMED_OUT",
@@ -566,7 +542,7 @@
                           },
                           {
                             "state": "SUCCESS",
-                            "count": 1
+                            "count": 0
                           }
                         ]
                       }
@@ -589,7 +565,15 @@
               ]
             },
             "timelineItems": {
-              "nodes": []
+              "nodes": [
+                {
+                  "createdAt": "2026-11-26T21:44:56Z",
+                  "requestedReviewer": {
+                    "__typename": "User",
+                    "login": "pi0"
+                  }
+                }
+              ]
             }
           }
         }

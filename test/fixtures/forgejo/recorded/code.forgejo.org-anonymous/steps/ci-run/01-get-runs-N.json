@@ -1,14 +1,14 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/actions/runs/201406"
+    "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/actions/runs/203110"
   },
   "response": {
     "status": 200,
     "headers": {},
     "body": {
-      "id": 201406,
-      "title": "test-multi-platform",
+      "id": 203110,
+      "title": "test: fix container network tests failing on Windows",
       "repository": {
         "id": 2,
         "owner": {
@@ -38,7 +38,7 @@
         "template": false,
         "parent": null,
         "mirror": false,
-        "size": 18504,
+        "size": 17687,
         "language": "Go",
         "languages_url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/languages",
         "html_url": "https://code.forgejo.org/forgejo/runner",
@@ -49,15 +49,15 @@
         "original_url": "",
         "website": "https://forgejo.org/docs/latest/admin/actions/",
         "stars_count": 122,
-        "forks_count": 130,
-        "watchers_count": 70,
-        "open_issues_count": 60,
-        "open_pr_counter": 18,
+        "forks_count": 132,
+        "watchers_count": 68,
+        "open_issues_count": 62,
+        "open_pr_counter": 23,
         "release_counter": 102,
         "default_branch": "main",
         "archived": false,
         "created_at": "2023-03-16T16:06:37Z",
-        "updated_at": "2026-11-20T01:54:05Z",
+        "updated_at": "2026-11-27T02:02:48Z",
         "archived_at": "1970-01-01T00:00:00Z",
         "permissions": {
           "admin": false,
@@ -103,41 +103,40 @@
         ]
       },
       "workflow_id": "test-multi-platform.yml",
-      "index_in_repo": 24188,
+      "index_in_repo": 24613,
       "trigger_user": {
-        "id": -2,
-        "login": "forgejo-actions",
+        "id": 1580,
+        "login": "aahlenst",
         "source_id": 0,
-        "full_name": "Forgejo Actions",
+        "full_name": "Andreas Ahlenstorf",
         "email": "redacted@example.invalid",
-        "avatar_url": "https://code.forgejo.org/assets/img/avatar_default.png",
-        "html_url": "https://code.forgejo.org/forgejo-actions",
+        "avatar_url": "https://code.forgejo.org/avatars/5d71ade99e3af4a5a8754763e636be96c46044cd6bad6d1a16762e3116ec1542",
+        "html_url": "https://code.forgejo.org/aahlenst",
         "active": false,
-        "location": "",
-        "pronouns": "",
-        "website": "",
+        "location": "Switzerland",
+        "pronouns": "he/him",
+        "website": "https://aahlenst.dev/",
         "description": "",
         "followers_count": 0,
         "following_count": 0,
         "starred_repos_count": 0,
-        "username": "forgejo-actions"
+        "username": "aahlenst"
       },
-      "ScheduleID": 6031,
-      "prettyref": "main",
+      "ScheduleID": 0,
+      "prettyref": "#1823",
       "is_ref_deleted": false,
-      "commit_sha": "dcd6b485a7ac9b96cbfbd1ef1e1d133afc31e2eb",
-      "is_fork_pull_request": false,
+      "commit_sha": "bf90aca3ed28475bd87ba8e566e282a07f365eca",
+      "is_fork_pull_request": true,
       "need_approval": false,
       "approved_by": 0,
-      "event": "push",
-      "trigger_event": "schedule",
-      "status": "failure",
-      "started": "2026-11-20T12:00:29Z",
-      "stopped": "2026-11-20T12:58:07Z",
-      "created": "2026-11-20T12:00:16Z",
-      "updated": "2026-11-20T12:58:07Z",
-      "duration": 3458000000000,
-      "html_url": "https://code.forgejo.org/forgejo/runner/actions/runs/24188"
+      "event": "pull_request",
+      "trigger_event": "pull_request",
+      "status": "skipped",
+      "started": null,
+      "stopped": "2026-11-29T21:13:31Z",
+      "created": "2026-11-29T21:13:31Z",
+      "updated": "2026-11-29T21:13:31Z",
+      "html_url": "https://code.forgejo.org/forgejo/runner/actions/runs/24613"
     }
   }
 }

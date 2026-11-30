@@ -10,16 +10,16 @@
           "owner": "forgejo",
           "name": "runner"
         },
-        "id": "201406"
+        "id": "202830"
       },
       "name": "test-multi-platform.yml",
       "state": "failure",
       "stateRaw": "failure",
-      "number": "24188",
+      "number": "24599",
       "eventRaw": "schedule",
       "branch": "main",
-      "sha": "dcd6b485a7ac9b96cbfbd1ef1e1d133afc31e2eb",
-      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24188",
+      "sha": "e2b3cb2221bd75a5eda8a6eb5e49b754d8d1e4dc",
+      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24599",
       "actor": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
@@ -30,9 +30,9 @@
         "url": "https://code.forgejo.org/forgejo-actions",
         "isBotHint": true
       },
-      "createdAt": "2026-11-20T12:00:16.000Z",
-      "startedAt": "2026-11-20T12:00:29.000Z",
-      "completedAt": "2026-11-20T12:58:07.000Z"
+      "createdAt": "2026-11-27T12:00:16.000Z",
+      "startedAt": "2026-11-27T12:00:30.000Z",
+      "completedAt": "2026-11-27T13:01:24.000Z"
     },
     {
       "ref": {
@@ -44,50 +44,16 @@
           "owner": "forgejo",
           "name": "runner"
         },
-        "id": "201263"
+        "id": "202767"
       },
       "name": "test.yml",
       "state": "failure",
       "stateRaw": "failure",
-      "number": "24168",
+      "number": "24578",
       "eventRaw": "push",
       "branch": "main",
-      "sha": "0e61343d1cb98d2a381d0d18f34aea408e66e4d2",
-      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24168",
-      "actor": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "login": "viceice",
-        "id": "8",
-        "name": "Michael Kriese",
-        "avatarUrl": "https://code.forgejo.org/avatars/3da6c3c7dde0a4bb3db897f012f99e64684eaebeefbe49621b0ac43c18702c9b",
-        "url": "https://code.forgejo.org/viceice",
-        "isBotHint": false
-      },
-      "createdAt": "2026-11-19T13:18:10.000Z",
-      "startedAt": "2026-11-19T13:18:10.000Z",
-      "completedAt": "2026-11-19T13:35:26.000Z"
-    },
-    {
-      "ref": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "repo": {
-          "forge": "forgejo",
-          "instance": "code.forgejo.org",
-          "owner": "forgejo",
-          "name": "runner"
-        },
-        "id": "200944"
-      },
-      "name": "cascade-forgejo.yml",
-      "state": "failure",
-      "stateRaw": "failure",
-      "number": "24129",
-      "eventRaw": "push",
-      "branch": "main",
-      "sha": "649b2e5eba37f03e14e7dbbbc2079fbad2e3e03e",
-      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24129",
+      "sha": "5f2dc97813fafe05068b9057fd6a716b8abd5b96",
+      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24578",
       "actor": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
@@ -98,12 +64,46 @@
         "url": "https://code.forgejo.org/mfenniak",
         "isBotHint": false
       },
-      "createdAt": "2026-11-17T21:32:23.000Z",
-      "startedAt": "2026-11-17T21:32:24.000Z",
-      "completedAt": "2026-11-17T21:41:48.000Z"
+      "createdAt": "2026-11-27T01:07:10.000Z",
+      "startedAt": "2026-11-27T01:07:10.000Z",
+      "completedAt": "2026-11-27T01:28:55.000Z"
+    },
+    {
+      "ref": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "code.forgejo.org",
+          "owner": "forgejo",
+          "name": "runner"
+        },
+        "id": "202762"
+      },
+      "name": "cascade-forgejo.yml",
+      "state": "failure",
+      "stateRaw": "cancelled",
+      "number": "24573",
+      "eventRaw": "push",
+      "branch": "main",
+      "sha": "5f2dc97813fafe05068b9057fd6a716b8abd5b96",
+      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24573",
+      "actor": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "login": "mfenniak",
+        "id": "1324",
+        "name": "Mathieu Fenniak",
+        "avatarUrl": "https://code.forgejo.org/avatars/02690dbc4a237b1617d46226d6132729cd0a2534d161edd6f7788708b68654c8",
+        "url": "https://code.forgejo.org/mfenniak",
+        "isBotHint": false
+      },
+      "createdAt": "2026-11-27T01:07:10.000Z",
+      "startedAt": "2026-11-27T01:07:10.000Z",
+      "completedAt": "2026-11-27T01:48:33.000Z"
     }
   ],
-  "total": 970,
+  "total": 1005,
   "cursor": {
     "nextUrl": "https://code.forgejo.org/api/v1/repos/forgejo/runner/actions/runs?status=failure&status=cancelled&ref=refs%2Fheads%2Fmain&page=2&limit=3"
   }

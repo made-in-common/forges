@@ -1,22 +1,22 @@
 {
   "items": [
     {
-      "name": "main",
-      "sha": "fb49fb39e4fdc353af5147ded9ae8e21736d28d9944b116d9402c30b85cdb7b0",
-      "isProtected": true
+      "name": "renovate/dependencies",
+      "sha": "4259fa8bb1642d73c65d999c43408fdd1360a9fe0d99e8be17da2a17e946d298",
+      "isProtected": false
     },
     {
-      "name": "build/go-1.27.4",
-      "sha": "abe3788c2105090a59e04c6938fbf75d436b9e393817f142b248d5d267cc42ff",
+      "name": "fix/live-review-bugs",
+      "sha": "8b7850baffdb9826ac57bd60442c71606c5d2aa8c239446c52bce4c1ada40ec4",
       "isProtected": false
     },
     {
       "name": "feat/skill-command",
-      "sha": "e34b66903fa2db878f62833d547be2c18721888d164c69c11e1fd7213db2821f",
+      "sha": "51b4743b40ae21d6ce2da831e5d3711818fa0932ca46b5229af2203ba8968931",
       "isProtected": false
     }
   ],
-  "total": 5,
+  "total": 6,
   "cursor": {
     "nextUrl": "https://gitea.com/api/v1/repos/gitea/cli/branches?limit=3&page=2"
   }

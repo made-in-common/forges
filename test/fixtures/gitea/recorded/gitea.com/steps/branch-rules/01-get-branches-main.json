@@ -9,13 +9,13 @@
     "body": {
       "name": "main",
       "commit": {
-        "id": "fb49fb39e4fdc353af5147ded9ae8e21736d28d9944b116d9402c30b85cdb7b0",
-        "message": "fix(auth): shut down the OAuth callback server gracefully (#130)\n\nWait for callback responses before closing connections to avoid\nintermittent browser EOF errors. Bound shutdown to one second\nand cover active responses, forced closure after cancellation,\nand the complete browser response.\n\nAssisted-by: pi:gpt-6.1-sol\nCo-authored-by: bircni <redacted@example.invalid>\nReviewed-on: https://gitea.com/gitea/cli/pulls/130\nReviewed-by: bircni <redacted@example.invalid>\nCo-authored-by: Matěj Cepl <redacted@example.invalid>\n",
-        "url": "https://gitea.com/gitea/cli/commit/fb49fb39e4fdc353af5147ded9ae8e21736d28d9944b116d9402c30b85cdb7b0",
+        "id": "76e2ba0387347990ed29fe4d62a9f34c7cca7606e6c32e102bcc255808cdb525",
+        "message": "feat(webhook): allow setting a name for a webhook (#136)\n\nfixes #135\n\nAssisted by: Claude Code\n\nReviewed-on: https://gitea.com/gitea/cli/pulls/136\nReviewed-by: bircni <redacted@example.invalid>\nCo-authored-by: techknowlogick <redacted@example.invalid>\n",
+        "url": "https://gitea.com/gitea/cli/commit/76e2ba0387347990ed29fe4d62a9f34c7cca7606e6c32e102bcc255808cdb525",
         "author": {
-          "name": "Matěj Cepl",
+          "name": "techknowlogick",
           "email": "redacted@example.invalid",
-          "username": "mcepl"
+          "username": "techknowlogick"
         },
         "committer": {
           "name": "bircni",
@@ -29,7 +29,7 @@
           "signer": null,
           "payload": ""
         },
-        "timestamp": "2026-11-20T17:50:38Z",
+        "timestamp": "2026-11-27T17:15:23Z",
         "added": null,
         "removed": null,
         "modified": null

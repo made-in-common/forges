@@ -1,27 +1,27 @@
 {
   "items": [
     {
-      "name": "v1.123.0",
-      "sha": "5686d7484e65cb08b6e3b92f86d2ccffb415bdc0"
+      "name": "v1.133.0",
+      "sha": "093bdd1b82d84dd066eefc9fac91d382e3128899"
     },
     {
-      "name": "v1.122.0",
-      "sha": "89d0008af1df78a62f5b446fb9b1bfc479771279"
+      "name": "v1.132.0",
+      "sha": "00f5b8fe102e1a07471aadd5a2e44f6ff1befeeb"
     },
     {
-      "name": "v1.121.0",
-      "sha": "4d447cc6c19858928884626d802c8f7b7c5f799e"
+      "name": "v1.131.0",
+      "sha": "206ebab4fc3fa590b720d2885ac890c195c46650"
     }
   ],
-  "total": 167,
+  "total": 177,
   "cursor": {
     "nextUrl": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/repository/tags?id=gitlab-org%2Fcli&order_by=updated&page=2&per_page=3&sort=desc",
-    "etag": "W/\"60dc712b4e700bf3b12baf2988b8a25a\""
+    "etag": "W/\"829b666ed6642d9336a2e6de8166e402\""
   },
-  "etag": "W/\"60dc712b4e700bf3b12baf2988b8a25a\"",
+  "etag": "W/\"829b666ed6642d9336a2e6de8166e402\"",
   "rateLimit": {
     "limit": 500,
-    "remaining": 443,
+    "remaining": 441,
     "resetAt": "<now>",
     "resource": "throttle_unauthenticated_api"
   }

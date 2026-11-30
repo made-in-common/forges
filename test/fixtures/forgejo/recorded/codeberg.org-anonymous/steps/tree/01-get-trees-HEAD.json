@@ -6,13 +6,13 @@
   "response": {
     "status": 200,
     "headers": {
-      "ratelimit": "\"baseline\";r=1868;t=600",
+      "ratelimit": "\"baseline\";r=1869;t=600",
       "ratelimit-policy": "\"baseline\";q=2000;w=600",
       "x-total-count": "68"
     },
     "body": {
-      "sha": "9ddd410a13b7dff70f3d9f883375518420b90240",
-      "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/trees/9ddd410a13b7dff70f3d9f883375518420b90240",
+      "sha": "dd832abf2a57debf93e33b262efbb50d4a82e751",
+      "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/trees/dd832abf2a57debf93e33b262efbb50d4a82e751",
       "tree": [
         {
           "path": ".air.toml",
@@ -26,9 +26,9 @@
           "path": ".deadcode-out",
           "mode": "100644",
           "type": "blob",
-          "size": 6000,
-          "sha": "7bd0b555ef30bbfe32f06bdc0604f0907da8f07d",
-          "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/blobs/7bd0b555ef30bbfe32f06bdc0604f0907da8f07d"
+          "size": 6054,
+          "sha": "f367f276cba8802a28161ada76f666c3e834282b",
+          "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/blobs/f367f276cba8802a28161ada76f666c3e834282b"
         },
         {
           "path": ".devcontainer",

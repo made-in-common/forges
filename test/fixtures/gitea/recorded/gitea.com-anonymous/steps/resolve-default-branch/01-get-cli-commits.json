@@ -6,34 +6,34 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://gitea.com/api/v1/repos/gitea/cli/commits?limit=1&page=2&sha=main&stat=false>; rel=\"next\",<https://gitea.com/api/v1/repos/gitea/cli/commits?limit=1&page=841&sha=main&stat=false>; rel=\"last\"",
-      "x-total": "841",
-      "x-total-count": "841",
+      "link": "<https://gitea.com/api/v1/repos/gitea/cli/commits?limit=1&page=2&sha=main&stat=false>; rel=\"next\",<https://gitea.com/api/v1/repos/gitea/cli/commits?limit=1&page=843&sha=main&stat=false>; rel=\"last\"",
+      "x-total": "843",
+      "x-total-count": "843",
       "x-page": "1"
     },
     "body": [
       {
-        "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/fb49fb39e4fdc353af5147ded9ae8e21736d28d9944b116d9402c30b85cdb7b0",
-        "sha": "fb49fb39e4fdc353af5147ded9ae8e21736d28d9944b116d9402c30b85cdb7b0",
-        "created": "2026-11-20T17:50:38Z",
-        "html_url": "https://gitea.com/gitea/cli/commit/fb49fb39e4fdc353af5147ded9ae8e21736d28d9944b116d9402c30b85cdb7b0",
+        "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/76e2ba0387347990ed29fe4d62a9f34c7cca7606e6c32e102bcc255808cdb525",
+        "sha": "76e2ba0387347990ed29fe4d62a9f34c7cca7606e6c32e102bcc255808cdb525",
+        "created": "2026-11-27T17:15:23Z",
+        "html_url": "https://gitea.com/gitea/cli/commit/76e2ba0387347990ed29fe4d62a9f34c7cca7606e6c32e102bcc255808cdb525",
         "commit": {
-          "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/fb49fb39e4fdc353af5147ded9ae8e21736d28d9944b116d9402c30b85cdb7b0",
+          "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/76e2ba0387347990ed29fe4d62a9f34c7cca7606e6c32e102bcc255808cdb525",
           "author": {
-            "name": "Matěj Cepl",
+            "name": "techknowlogick",
             "email": "redacted@example.invalid",
-            "date": "2026-11-20T17:50:38Z"
+            "date": "2026-11-27T17:15:23Z"
           },
           "committer": {
             "name": "bircni",
             "email": "redacted@example.invalid",
-            "date": "2026-11-20T17:50:38Z"
+            "date": "2026-11-27T17:15:23Z"
           },
-          "message": "fix(auth): shut down the OAuth callback server gracefully (#130)\n\nWait for callback responses before closing connections to avoid\nintermittent browser EOF errors. Bound shutdown to one second\nand cover active responses, forced closure after cancellation,\nand the complete browser response.\n\nAssisted-by: pi:gpt-6.1-sol\nCo-authored-by: bircni <redacted@example.invalid>\nReviewed-on: https://gitea.com/gitea/cli/pulls/130\nReviewed-by: bircni <redacted@example.invalid>\nCo-authored-by: Matěj Cepl <redacted@example.invalid>\n",
+          "message": "feat(webhook): allow setting a name for a webhook (#136)\n\nfixes #135\n\nAssisted by: Claude Code\n\nReviewed-on: https://gitea.com/gitea/cli/pulls/136\nReviewed-by: bircni <redacted@example.invalid>\nCo-authored-by: techknowlogick <redacted@example.invalid>\n",
           "tree": {
-            "url": "https://gitea.com/api/v1/repos/gitea/cli/git/trees/98bd6e5c27c2b8e5bca8ea3f2f6b18b0c6772870513f6bcedc77ac66c38ad3b0",
-            "sha": "98bd6e5c27c2b8e5bca8ea3f2f6b18b0c6772870513f6bcedc77ac66c38ad3b0",
-            "created": "2026-11-20T17:50:38Z"
+            "url": "https://gitea.com/api/v1/repos/gitea/cli/git/trees/170eb7953d27e2563e54b780cbb273ecd957f8ccfa8bc4b0ed2124559ee28ca5",
+            "sha": "170eb7953d27e2563e54b780cbb273ecd957f8ccfa8bc4b0ed2124559ee28ca5",
+            "created": "2026-11-27T17:15:23Z"
           },
           "verification": {
             "verified": false,
@@ -44,22 +44,22 @@
           }
         },
         "author": {
-          "id": 71724,
-          "login": "mcepl",
+          "id": 9,
+          "login": "techknowlogick",
           "type": "User",
           "source_id": 0,
-          "full_name": "Matěj Cepl",
+          "full_name": "",
           "email": "redacted@example.invalid",
-          "avatar_url": "https://gitea.com/avatars/d3a20bec8951854eb1db68a111438a2a",
-          "html_url": "https://gitea.com/mcepl",
+          "avatar_url": "https://gitea.com/avatars/9b588dd0b384d6f6ae841c5d62302033",
+          "html_url": "https://gitea.com/techknowlogick",
           "active": false,
           "location": "",
-          "website": "",
+          "website": "https://techknowlogick.com",
           "description": "",
-          "followers_count": 1,
-          "following_count": 0,
-          "starred_repos_count": 0,
-          "username": "mcepl"
+          "followers_count": 15,
+          "following_count": 1,
+          "starred_repos_count": 51,
+          "username": "techknowlogick"
         },
         "committer": {
           "id": 173651,
@@ -81,22 +81,30 @@
         },
         "parents": [
           {
-            "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/2c36ce96a1efd1bcd06264b2f62160c49feb6fe32705c78264c45c8bd3442d25",
-            "sha": "2c36ce96a1efd1bcd06264b2f62160c49feb6fe32705c78264c45c8bd3442d25",
+            "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/5e749c3f423d7a79fc4930690b1b66ef5a6279f11f952f20adf9c93c72249d82",
+            "sha": "5e749c3f423d7a79fc4930690b1b66ef5a6279f11f952f20adf9c93c72249d82",
             "created": "0001-01-01T00:00:00Z"
           }
         ],
         "files": [
           {
-            "filename": "internal/app/auth_test.go",
+            "filename": "internal/app/validation_test.go",
             "status": "modified"
           },
           {
-            "filename": "internal/auth/oauth.go",
+            "filename": "internal/app/webhooks.go",
             "status": "modified"
           },
           {
-            "filename": "internal/auth/oauth_test.go",
+            "filename": "internal/app/webhooks_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/webhooks.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/webhooks_test.go",
             "status": "modified"
           }
         ],

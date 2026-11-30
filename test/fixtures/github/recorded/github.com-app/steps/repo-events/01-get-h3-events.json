@@ -7,223 +7,24 @@
     "status": 200,
     "headers": {
       "link": "<https://api.github.com/repositories/313641207/events?per_page=10&page=2>; rel=\"next\", <https://api.github.com/repositories/313641207/events?per_page=10&page=30>; rel=\"last\"",
-      "etag": "W/\"a69be1497ec312b3488911fe2326e1dd8d22668efd540fcff5f68973c2a0d8c2\"",
+      "etag": "W/\"3462acba80465b8fc09470fbe1d9abcfedc52bf5630747d4fd2777dbb4c58ffa\"",
       "x-ratelimit-limit": "5000",
-      "x-ratelimit-remaining": "4969",
-      "x-ratelimit-reset": "1792388362",
+      "x-ratelimit-remaining": "4960",
+      "x-ratelimit-reset": "1796016642",
       "x-ratelimit-resource": "core",
       "x-poll-interval": "60"
     },
     "body": [
       {
-        "id": "24493068302",
-        "type": "PushEvent",
-        "actor": {
-          "id": 5158436,
-          "login": "pi0",
-          "display_login": "pi0",
-          "gravatar_id": "",
-          "url": "https://api.github.com/users/pi0",
-          "avatar_url": "https://avatars.githubusercontent.com/u/5158436?"
-        },
-        "repo": {
-          "id": 313641207,
-          "name": "h3js/h3",
-          "url": "https://api.github.com/repos/h3js/h3"
-        },
-        "payload": {
-          "repository_id": 313641207,
-          "push_id": 46815135342,
-          "ref": "refs/heads/main",
-          "head": "d8d726f065b60b6d9fbb5c2799c9251c647ffda9",
-          "before": "badc762899af14ec024ee18dd2cc930bfb97e160"
-        },
-        "public": true,
-        "created_at": "2026-10-17T12:13:11Z",
-        "org": {
-          "id": 208435796,
-          "login": "h3js",
-          "gravatar_id": "",
-          "url": "https://api.github.com/orgs/h3js",
-          "avatar_url": "https://avatars.githubusercontent.com/u/208435796?"
-        }
-      },
-      {
-        "id": "24463597672",
-        "type": "PushEvent",
-        "actor": {
-          "id": 5158436,
-          "login": "pi0",
-          "display_login": "pi0",
-          "gravatar_id": "",
-          "url": "https://api.github.com/users/pi0",
-          "avatar_url": "https://avatars.githubusercontent.com/u/5158436?"
-        },
-        "repo": {
-          "id": 313641207,
-          "name": "h3js/h3",
-          "url": "https://api.github.com/repos/h3js/h3"
-        },
-        "payload": {
-          "repository_id": 313641207,
-          "push_id": 46868702575,
-          "ref": "refs/heads/main",
-          "head": "b64166ae78a68dd15c41e5bdf21af4d235804876",
-          "before": "7150b0e1476a63daeae2abdff0040a34cc5ff4ae"
-        },
-        "public": true,
-        "created_at": "2026-10-18T02:39:52Z",
-        "org": {
-          "id": 208435796,
-          "login": "h3js",
-          "gravatar_id": "",
-          "url": "https://api.github.com/orgs/h3js",
-          "avatar_url": "https://avatars.githubusercontent.com/u/208435796?"
-        }
-      },
-      {
-        "id": "24460174861",
-        "type": "PushEvent",
-        "actor": {
-          "id": 5158436,
-          "login": "pi0",
-          "display_login": "pi0",
-          "gravatar_id": "",
-          "url": "https://api.github.com/users/pi0",
-          "avatar_url": "https://avatars.githubusercontent.com/u/5158436?"
-        },
-        "repo": {
-          "id": 313641207,
-          "name": "h3js/h3",
-          "url": "https://api.github.com/repos/h3js/h3"
-        },
-        "payload": {
-          "repository_id": 313641207,
-          "push_id": 46867513914,
-          "ref": "refs/heads/main",
-          "head": "b48b480030becd6507485429dada6d6612fb1084",
-          "before": "d8d726f065b60b6d9fbb5c2799c9251c647ffda9"
-        },
-        "public": true,
-        "created_at": "2026-10-18T02:16:19Z",
-        "org": {
-          "id": 208435796,
-          "login": "h3js",
-          "gravatar_id": "",
-          "url": "https://api.github.com/orgs/h3js",
-          "avatar_url": "https://avatars.githubusercontent.com/u/208435796?"
-        }
-      },
-      {
-        "id": "24460092963",
-        "type": "CreateEvent",
-        "actor": {
-          "id": 286783767,
-          "login": "pi0x",
-          "display_login": "pi0x",
-          "gravatar_id": "",
-          "url": "https://api.github.com/users/pi0x",
-          "avatar_url": "https://avatars.githubusercontent.com/u/286783767?"
-        },
-        "repo": {
-          "id": 313641207,
-          "name": "h3js/h3",
-          "url": "https://api.github.com/repos/h3js/h3"
-        },
-        "payload": {
-          "ref": "build/no-docs",
-          "ref_type": "branch",
-          "full_ref": "refs/heads/build/no-docs",
-          "master_branch": "main",
-          "description": "⚡️ Minimal H(TTP) framework built for high performance and portability ",
-          "pusher_type": "user"
-        },
-        "public": true,
-        "created_at": "2026-10-18T02:14:45Z",
-        "org": {
-          "id": 208435796,
-          "login": "h3js",
-          "gravatar_id": "",
-          "url": "https://api.github.com/orgs/h3js",
-          "avatar_url": "https://avatars.githubusercontent.com/u/208435796?"
-        }
-      },
-      {
-        "id": "24454128873",
-        "type": "PushEvent",
-        "actor": {
-          "id": 286783767,
-          "login": "pi0x",
-          "display_login": "pi0x",
-          "gravatar_id": "",
-          "url": "https://api.github.com/users/pi0x",
-          "avatar_url": "https://avatars.githubusercontent.com/u/286783767?"
-        },
-        "repo": {
-          "id": 313641207,
-          "name": "h3js/h3",
-          "url": "https://api.github.com/repos/h3js/h3"
-        },
-        "payload": {
-          "repository_id": 313641207,
-          "push_id": 46907242110,
-          "ref": "refs/heads/main",
-          "head": "48d650be89422cd5d06f4cd7a02fcbf4300d96df",
-          "before": "b64166ae78a68dd15c41e5bdf21af4d235804876"
-        },
-        "public": true,
-        "created_at": "2026-10-18T14:00:07Z",
-        "org": {
-          "id": 208435796,
-          "login": "h3js",
-          "gravatar_id": "",
-          "url": "https://api.github.com/orgs/h3js",
-          "avatar_url": "https://avatars.githubusercontent.com/u/208435796?"
-        }
-      },
-      {
-        "id": "24440951808",
-        "type": "PushEvent",
-        "actor": {
-          "id": 5158436,
-          "login": "pi0",
-          "display_login": "pi0",
-          "gravatar_id": "",
-          "url": "https://api.github.com/users/pi0",
-          "avatar_url": "https://avatars.githubusercontent.com/u/5158436?"
-        },
-        "repo": {
-          "id": 313641207,
-          "name": "h3js/h3",
-          "url": "https://api.github.com/repos/h3js/h3"
-        },
-        "payload": {
-          "repository_id": 313641207,
-          "push_id": 46867609543,
-          "ref": "refs/heads/main",
-          "head": "2084ecaa855273b2971a10d1a858ecd2188b3df0",
-          "before": "b48b480030becd6507485429dada6d6612fb1084"
-        },
-        "public": true,
-        "created_at": "2026-10-18T02:18:11Z",
-        "org": {
-          "id": 208435796,
-          "login": "h3js",
-          "gravatar_id": "",
-          "url": "https://api.github.com/orgs/h3js",
-          "avatar_url": "https://avatars.githubusercontent.com/u/208435796?"
-        }
-      },
-      {
-        "id": "17538452289",
+        "id": "21678870642",
         "type": "WatchEvent",
         "actor": {
-          "id": 13837582,
-          "login": "auxcoder",
-          "display_login": "auxcoder",
+          "id": 66368404,
+          "login": "vandersoncostasantos",
+          "display_login": "vandersoncostasantos",
           "gravatar_id": "",
-          "url": "https://api.github.com/users/auxcoder",
-          "avatar_url": "https://avatars.githubusercontent.com/u/13837582?"
+          "url": "https://api.github.com/users/vandersoncostasantos",
+          "avatar_url": "https://avatars.githubusercontent.com/u/66368404?"
         },
         "repo": {
           "id": 313641207,
@@ -234,7 +35,7 @@
           "action": "started"
         },
         "public": true,
-        "created_at": "2026-10-18T15:38:13Z",
+        "created_at": "2026-11-30T01:25:21Z",
         "org": {
           "id": 208435796,
           "login": "h3js",
@@ -244,15 +45,15 @@
         }
       },
       {
-        "id": "24437338319",
-        "type": "PushEvent",
+        "id": "21672996780",
+        "type": "WatchEvent",
         "actor": {
-          "id": 286783767,
-          "login": "pi0x",
-          "display_login": "pi0x",
+          "id": 25136754,
+          "login": "serious-angel",
+          "display_login": "serious-angel",
           "gravatar_id": "",
-          "url": "https://api.github.com/users/pi0x",
-          "avatar_url": "https://avatars.githubusercontent.com/u/286783767?"
+          "url": "https://api.github.com/users/serious-angel",
+          "avatar_url": "https://avatars.githubusercontent.com/u/25136754?"
         },
         "repo": {
           "id": 313641207,
@@ -260,14 +61,10 @@
           "url": "https://api.github.com/repos/h3js/h3"
         },
         "payload": {
-          "repository_id": 313641207,
-          "push_id": 46868654675,
-          "ref": "refs/heads/main",
-          "head": "7150b0e1476a63daeae2abdff0040a34cc5ff4ae",
-          "before": "2084ecaa855273b2971a10d1a858ecd2188b3df0"
+          "action": "started"
         },
         "public": true,
-        "created_at": "2026-10-18T02:38:52Z",
+        "created_at": "2026-11-29T23:36:06Z",
         "org": {
           "id": 208435796,
           "login": "h3js",
@@ -277,15 +74,15 @@
         }
       },
       {
-        "id": "17534179457",
-        "type": "IssuesEvent",
+        "id": "21657517990",
+        "type": "IssueCommentEvent",
         "actor": {
-          "id": 286783767,
-          "login": "pi0x",
-          "display_login": "pi0x",
+          "id": 191621194,
+          "login": "magndotcc",
+          "display_login": "magndotcc",
           "gravatar_id": "",
-          "url": "https://api.github.com/users/pi0x",
-          "avatar_url": "https://avatars.githubusercontent.com/u/286783767?"
+          "url": "https://api.github.com/users/magndotcc",
+          "avatar_url": "https://avatars.githubusercontent.com/u/191621194?"
         },
         "repo": {
           "id": 313641207,
@@ -293,66 +90,63 @@
           "url": "https://api.github.com/repos/h3js/h3"
         },
         "payload": {
-          "action": "closed",
+          "action": "created",
           "issue": {
-            "url": "https://api.github.com/repos/h3js/h3/issues/1603",
+            "url": "https://api.github.com/repos/h3js/h3/issues/1648",
             "repository_url": "https://api.github.com/repos/h3js/h3",
-            "labels_url": "https://api.github.com/repos/h3js/h3/issues/1603/labels{/name}",
-            "comments_url": "https://api.github.com/repos/h3js/h3/issues/1603/comments",
-            "events_url": "https://api.github.com/repos/h3js/h3/issues/1603/events",
-            "html_url": "https://github.com/h3js/h3/issues/1603",
-            "id": 5910138351,
-            "node_id": "I_kwDOErHI988AAAABYEWN7w",
-            "number": 1603,
-            "title": "rules: `**` in `redirect`/`proxy` targets ignores named catch-all keys (`/**:name`)",
+            "labels_url": "https://api.github.com/repos/h3js/h3/issues/1648/labels{/name}",
+            "comments_url": "https://api.github.com/repos/h3js/h3/issues/1648/comments",
+            "events_url": "https://api.github.com/repos/h3js/h3/issues/1648/events",
+            "html_url": "https://github.com/h3js/h3/pull/1648",
+            "id": 6339924627,
+            "node_id": "PR_kwDOErHI988AAAABOg-OJg",
+            "number": 1648,
+            "title": "fix(response): merge `Vary` instead of overwriting it when merging prepared headers",
             "user": {
-              "login": "pi0x",
-              "id": 286783767,
+              "login": "magndotcc",
+              "id": 191621194,
               "node_id": "REDACTED",
-              "avatar_url": "https://avatars.githubusercontent.com/u/286783767?v=4",
+              "avatar_url": "https://avatars.githubusercontent.com/u/191621194?v=4",
               "gravatar_id": "",
-              "url": "https://api.github.com/users/pi0x",
-              "html_url": "https://github.com/pi0x",
-              "followers_url": "https://api.github.com/users/pi0x/followers",
-              "following_url": "https://api.github.com/users/pi0x/following{/other_user}",
-              "gists_url": "https://api.github.com/users/pi0x/gists{/gist_id}",
-              "starred_url": "https://api.github.com/users/pi0x/starred{/owner}{/repo}",
-              "subscriptions_url": "https://api.github.com/users/pi0x/subscriptions",
-              "organizations_url": "https://api.github.com/users/pi0x/orgs",
-              "repos_url": "https://api.github.com/users/pi0x/repos",
-              "events_url": "https://api.github.com/users/pi0x/events{/privacy}",
-              "received_events_url": "https://api.github.com/users/pi0x/received_events",
+              "url": "https://api.github.com/users/magndotcc",
+              "html_url": "https://github.com/magndotcc",
+              "followers_url": "https://api.github.com/users/magndotcc/followers",
+              "following_url": "https://api.github.com/users/magndotcc/following{/other_user}",
+              "gists_url": "https://api.github.com/users/magndotcc/gists{/gist_id}",
+              "starred_url": "https://api.github.com/users/magndotcc/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/magndotcc/subscriptions",
+              "organizations_url": "https://api.github.com/users/magndotcc/orgs",
+              "repos_url": "https://api.github.com/users/magndotcc/repos",
+              "events_url": "https://api.github.com/users/magndotcc/events{/privacy}",
+              "received_events_url": "https://api.github.com/users/magndotcc/received_events",
               "type": "User",
               "user_view_type": "public",
               "site_admin": false
             },
             "labels": [],
-            "state": "closed",
+            "state": "open",
             "locked": false,
             "assignees": [],
             "milestone": null,
-            "comments": 0,
-            "created_at": "2026-10-18T13:43:03Z",
-            "updated_at": "2026-10-18T14:00:08Z",
-            "closed_at": "2026-10-18T14:00:08Z",
+            "comments": 2,
+            "created_at": "2026-11-12T00:36:30Z",
+            "updated_at": "2026-11-29T18:33:19Z",
+            "closed_at": null,
             "assignee": null,
             "issue_field_values": [],
             "type": null,
             "active_lock_reason": null,
-            "sub_issues_summary": {
-              "total": 0,
-              "completed": 0,
-              "percent_completed": 0
+            "draft": false,
+            "pull_request": {
+              "url": "https://api.github.com/repos/h3js/h3/pulls/1648",
+              "html_url": "https://github.com/h3js/h3/pull/1648",
+              "diff_url": "https://github.com/h3js/h3/pull/1648.diff",
+              "patch_url": "https://github.com/h3js/h3/pull/1648.patch",
+              "merged_at": null
             },
-            "issue_dependencies_summary": {
-              "blocked_by": 0,
-              "total_blocked_by": 0,
-              "blocking": 0,
-              "total_blocking": 0
-            },
-            "body": "In route rules, a `**` in a `redirect` or `proxy` target is only filled in when the rule key ends in a plain `/**`. A named catch-all (`/**:path`) gets no `base`, so `to` is resolved inconsistently: a trailing `/**` appends the whole request path, and a `**` anywhere else is left literal.\n\nRequest `/old/a/b` (h3 2.0.3, same code on main in `src/rules/normalize.ts`):\n\n| Rule key | `redirect` | Location |\n| --- | --- | --- |\n| `/old/**` | `/new/**` | `/new/a/b` |\n| `/old/**:path` | `/new/**` | `/new/old/a/b` |\n| `/old/**` | `/new?from=**` | `/new?from=a/b` |\n| `/old/**:path` | `/new?from=**` | `/new?from=**` |\n\nTreating a trailing `/**:name` like `/**` when setting `base` for `redirect` and `proxy` would fix it. The current output doesn't match the docs either way, so this reads as a bug fix rather than a breaking change. Nitro's platform presets already emit `/new/a/b` for this rule (nitrojs/nitro#4707).\n\n_Reported with AI assistance._\n",
+            "body": "Claude Opus 5.5 in Claude Code, on behalf of Magnus\n\nFixes #1642\n\nWhen a handler returns a `Response` (or throws an `HTTPError` with its own headers), h3 merges the headers staged on `event.res.headers` / `event.res.errHeaders` into it. Every header except `set-cookie` was merged with `set`, so a `Vary` staged by middleware replaced the response's own `Vary`. With the example from the issue, `Vary: Cookie` from the handler was lost and only `Accept-Encoding` was sent, which lets a shared cache hand one user's response to another.\n\nNow, when both sides have a `Vary`, the staged entries are added to the response's own list, skipping names it already has (compared case-insensitively). If only one side has a `Vary`, nothing changes. The same merge is used for error headers, so `errHeaders` and `HTTPError.headers` are combined the same way.\n\nTests: two new cases in `test/app.test.ts` (a returned `Response` and a thrown `HTTPError`, both in web and node modes). They fail on `main` and pass with this change. The full vitest suite, `oxlint`, `oxfmt --check` and `tsc --noEmit` pass.\n\nThe bundle-size budgets in `test/bench/bundle.test.ts` are raised. The extra branch adds about 150 bytes, and the `defineHandler` budget already failed on `main` (7045 > 7040). New sizes: `H3Core` 8012 B (gzip 3220), `defineHandler` 7204 B (gzip 2942).\n\nWritten by an agent (Claude Code, claude-opus-5-5).\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Prepared `Vary` headers are now combined with headers from handler responses and thrown HTTP errors. Existing entries are preserved, and duplicates are avoided even when capitalization differs. Comma-separated values are handled individually, so each applicable `Vary` value appears once in the resulting response.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
             "reactions": {
-              "url": "https://api.github.com/repos/h3js/h3/issues/1603/reactions",
+              "url": "https://api.github.com/repos/h3js/h3/issues/1648/reactions",
               "total_count": 0,
               "+1": 0,
               "-1": 0,
@@ -363,99 +157,42 @@
               "rocket": 0,
               "eyes": 0
             },
-            "timeline_url": "https://api.github.com/repos/h3js/h3/issues/1603/timeline",
+            "timeline_url": "https://api.github.com/repos/h3js/h3/issues/1648/timeline",
             "performed_via_github_app": null,
-            "state_reason": "completed",
-            "pinned_comment": null
-          }
-        },
-        "public": true,
-        "created_at": "2026-10-18T14:00:08Z",
-        "org": {
-          "id": 208435796,
-          "login": "h3js",
-          "gravatar_id": "",
-          "url": "https://api.github.com/orgs/h3js",
-          "avatar_url": "https://avatars.githubusercontent.com/u/208435796?"
-        }
-      },
-      {
-        "id": "17533452039",
-        "type": "IssuesEvent",
-        "actor": {
-          "id": 286783767,
-          "login": "pi0x",
-          "display_login": "pi0x",
-          "gravatar_id": "",
-          "url": "https://api.github.com/users/pi0x",
-          "avatar_url": "https://avatars.githubusercontent.com/u/286783767?"
-        },
-        "repo": {
-          "id": 313641207,
-          "name": "h3js/h3",
-          "url": "https://api.github.com/repos/h3js/h3"
-        },
-        "payload": {
-          "action": "opened",
-          "issue": {
-            "url": "https://api.github.com/repos/h3js/h3/issues/1603",
-            "repository_url": "https://api.github.com/repos/h3js/h3",
-            "labels_url": "https://api.github.com/repos/h3js/h3/issues/1603/labels{/name}",
-            "comments_url": "https://api.github.com/repos/h3js/h3/issues/1603/comments",
-            "events_url": "https://api.github.com/repos/h3js/h3/issues/1603/events",
-            "html_url": "https://github.com/h3js/h3/issues/1603",
-            "id": 5910138351,
-            "node_id": "I_kwDOErHI988AAAABYEWN7w",
-            "number": 1603,
-            "title": "rules: `**` in `redirect`/`proxy` targets ignores named catch-all keys (`/**:name`)",
+            "state_reason": null
+          },
+          "comment": {
+            "url": "https://api.github.com/repos/h3js/h3/issues/comments/7260575013",
+            "html_url": "https://github.com/h3js/h3/pull/1648#issuecomment-7260575013",
+            "issue_url": "https://api.github.com/repos/h3js/h3/issues/1648",
+            "id": 7260575013,
+            "node_id": "IC_kwDOErHI988AAAABsMOVJQ",
             "user": {
-              "login": "pi0x",
-              "id": 286783767,
+              "login": "magndotcc",
+              "id": 191621194,
               "node_id": "REDACTED",
-              "avatar_url": "https://avatars.githubusercontent.com/u/286783767?v=4",
+              "avatar_url": "https://avatars.githubusercontent.com/u/191621194?v=4",
               "gravatar_id": "",
-              "url": "https://api.github.com/users/pi0x",
-              "html_url": "https://github.com/pi0x",
-              "followers_url": "https://api.github.com/users/pi0x/followers",
-              "following_url": "https://api.github.com/users/pi0x/following{/other_user}",
-              "gists_url": "https://api.github.com/users/pi0x/gists{/gist_id}",
-              "starred_url": "https://api.github.com/users/pi0x/starred{/owner}{/repo}",
-              "subscriptions_url": "https://api.github.com/users/pi0x/subscriptions",
-              "organizations_url": "https://api.github.com/users/pi0x/orgs",
-              "repos_url": "https://api.github.com/users/pi0x/repos",
-              "events_url": "https://api.github.com/users/pi0x/events{/privacy}",
-              "received_events_url": "https://api.github.com/users/pi0x/received_events",
+              "url": "https://api.github.com/users/magndotcc",
+              "html_url": "https://github.com/magndotcc",
+              "followers_url": "https://api.github.com/users/magndotcc/followers",
+              "following_url": "https://api.github.com/users/magndotcc/following{/other_user}",
+              "gists_url": "https://api.github.com/users/magndotcc/gists{/gist_id}",
+              "starred_url": "https://api.github.com/users/magndotcc/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/magndotcc/subscriptions",
+              "organizations_url": "https://api.github.com/users/magndotcc/orgs",
+              "repos_url": "https://api.github.com/users/magndotcc/repos",
+              "events_url": "https://api.github.com/users/magndotcc/events{/privacy}",
+              "received_events_url": "https://api.github.com/users/magndotcc/received_events",
               "type": "User",
               "user_view_type": "public",
               "site_admin": false
             },
-            "labels": [],
-            "state": "closed",
-            "locked": false,
-            "assignees": [],
-            "milestone": null,
-            "comments": 0,
-            "created_at": "2026-10-18T13:43:03Z",
-            "updated_at": "2026-10-18T14:00:08Z",
-            "closed_at": "2026-10-18T14:00:08Z",
-            "assignee": null,
-            "issue_field_values": [],
-            "type": null,
-            "active_lock_reason": null,
-            "sub_issues_summary": {
-              "total": 0,
-              "completed": 0,
-              "percent_completed": 0
-            },
-            "issue_dependencies_summary": {
-              "blocked_by": 0,
-              "total_blocked_by": 0,
-              "blocking": 0,
-              "total_blocking": 0
-            },
-            "body": "In route rules, a `**` in a `redirect` or `proxy` target is only filled in when the rule key ends in a plain `/**`. A named catch-all (`/**:path`) gets no `base`, so `to` is resolved inconsistently: a trailing `/**` appends the whole request path, and a `**` anywhere else is left literal.\n\nRequest `/old/a/b` (h3 2.0.3, same code on main in `src/rules/normalize.ts`):\n\n| Rule key | `redirect` | Location |\n| --- | --- | --- |\n| `/old/**` | `/new/**` | `/new/a/b` |\n| `/old/**:path` | `/new/**` | `/new/old/a/b` |\n| `/old/**` | `/new?from=**` | `/new?from=a/b` |\n| `/old/**:path` | `/new?from=**` | `/new?from=**` |\n\nTreating a trailing `/**:name` like `/**` when setting `base` for `redirect` and `proxy` would fix it. The current output doesn't match the docs either way, so this reads as a bug fix rather than a breaking change. Nitro's platform presets already emit `/new/a/b` for this rule (nitrojs/nitro#4707).\n\n_Reported with AI assistance._\n",
+            "created_at": "2026-11-29T18:33:19Z",
+            "updated_at": "2026-11-29T18:33:19Z",
+            "body": "Claude Opus 5.5 in Claude Code, on behalf of Magnus\n\nFriendly ping, @pi0: this has been open for about two weeks. It's a small change (duplicate `Vary` entries when merging prepared headers), tests pass and CodeRabbit had nothing left to flag. Happy to change anything if you'd like it done differently.",
             "reactions": {
-              "url": "https://api.github.com/repos/h3js/h3/issues/1603/reactions",
+              "url": "https://api.github.com/repos/h3js/h3/issues/comments/7260575013/reactions",
               "total_count": 0,
               "+1": 0,
               "-1": 0,
@@ -466,14 +203,215 @@
               "rocket": 0,
               "eyes": 0
             },
-            "timeline_url": "https://api.github.com/repos/h3js/h3/issues/1603/timeline",
             "performed_via_github_app": null,
-            "state_reason": "completed",
-            "pinned_comment": null
+            "minimized": null
           }
         },
         "public": true,
-        "created_at": "2026-10-18T13:43:04Z",
+        "created_at": "2026-11-29T18:33:19Z",
+        "org": {
+          "id": 208435796,
+          "login": "h3js",
+          "gravatar_id": "",
+          "url": "https://api.github.com/orgs/h3js",
+          "avatar_url": "https://avatars.githubusercontent.com/u/208435796?"
+        }
+      },
+      {
+        "id": "21655580181",
+        "type": "WatchEvent",
+        "actor": {
+          "id": 360274703,
+          "login": "antoine-sim2",
+          "display_login": "antoine-sim2",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/antoine-sim2",
+          "avatar_url": "https://avatars.githubusercontent.com/u/360274703?"
+        },
+        "repo": {
+          "id": 313641207,
+          "name": "h3js/h3",
+          "url": "https://api.github.com/repos/h3js/h3"
+        },
+        "payload": {
+          "action": "started"
+        },
+        "public": true,
+        "created_at": "2026-11-29T17:55:56Z",
+        "org": {
+          "id": 208435796,
+          "login": "h3js",
+          "gravatar_id": "",
+          "url": "https://api.github.com/orgs/h3js",
+          "avatar_url": "https://avatars.githubusercontent.com/u/208435796?"
+        }
+      },
+      {
+        "id": "21648008759",
+        "type": "WatchEvent",
+        "actor": {
+          "id": 362015961,
+          "login": "cobalt-tim",
+          "display_login": "cobalt-tim",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/cobalt-tim",
+          "avatar_url": "https://avatars.githubusercontent.com/u/362015961?"
+        },
+        "repo": {
+          "id": 313641207,
+          "name": "h3js/h3",
+          "url": "https://api.github.com/repos/h3js/h3"
+        },
+        "payload": {
+          "action": "started"
+        },
+        "public": true,
+        "created_at": "2026-11-29T15:31:00Z",
+        "org": {
+          "id": 208435796,
+          "login": "h3js",
+          "gravatar_id": "",
+          "url": "https://api.github.com/orgs/h3js",
+          "avatar_url": "https://avatars.githubusercontent.com/u/208435796?"
+        }
+      },
+      {
+        "id": "21634164764",
+        "type": "WatchEvent",
+        "actor": {
+          "id": 357545506,
+          "login": "brooks-rory8",
+          "display_login": "brooks-rory8",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/brooks-rory8",
+          "avatar_url": "https://avatars.githubusercontent.com/u/357545506?"
+        },
+        "repo": {
+          "id": 313641207,
+          "name": "h3js/h3",
+          "url": "https://api.github.com/repos/h3js/h3"
+        },
+        "payload": {
+          "action": "started"
+        },
+        "public": true,
+        "created_at": "2026-11-29T10:44:17Z",
+        "org": {
+          "id": 208435796,
+          "login": "h3js",
+          "gravatar_id": "",
+          "url": "https://api.github.com/orgs/h3js",
+          "avatar_url": "https://avatars.githubusercontent.com/u/208435796?"
+        }
+      },
+      {
+        "id": "21629299379",
+        "type": "WatchEvent",
+        "actor": {
+          "id": 359333239,
+          "login": "lsimon-hq",
+          "display_login": "lsimon-hq",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/lsimon-hq",
+          "avatar_url": "https://avatars.githubusercontent.com/u/359333239?"
+        },
+        "repo": {
+          "id": 313641207,
+          "name": "h3js/h3",
+          "url": "https://api.github.com/repos/h3js/h3"
+        },
+        "payload": {
+          "action": "started"
+        },
+        "public": true,
+        "created_at": "2026-11-29T08:51:16Z",
+        "org": {
+          "id": 208435796,
+          "login": "h3js",
+          "gravatar_id": "",
+          "url": "https://api.github.com/orgs/h3js",
+          "avatar_url": "https://avatars.githubusercontent.com/u/208435796?"
+        }
+      },
+      {
+        "id": "21623721330",
+        "type": "WatchEvent",
+        "actor": {
+          "id": 361693434,
+          "login": "harryhugh2",
+          "display_login": "harryhugh2",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/harryhugh2",
+          "avatar_url": "https://avatars.githubusercontent.com/u/361693434?"
+        },
+        "repo": {
+          "id": 313641207,
+          "name": "h3js/h3",
+          "url": "https://api.github.com/repos/h3js/h3"
+        },
+        "payload": {
+          "action": "started"
+        },
+        "public": true,
+        "created_at": "2026-11-29T06:30:28Z",
+        "org": {
+          "id": 208435796,
+          "login": "h3js",
+          "gravatar_id": "",
+          "url": "https://api.github.com/orgs/h3js",
+          "avatar_url": "https://avatars.githubusercontent.com/u/208435796?"
+        }
+      },
+      {
+        "id": "21594834739",
+        "type": "WatchEvent",
+        "actor": {
+          "id": 24852451,
+          "login": "s6s8",
+          "display_login": "s6s8",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/s6s8",
+          "avatar_url": "https://avatars.githubusercontent.com/u/24852451?"
+        },
+        "repo": {
+          "id": 313641207,
+          "name": "h3js/h3",
+          "url": "https://api.github.com/repos/h3js/h3"
+        },
+        "payload": {
+          "action": "started"
+        },
+        "public": true,
+        "created_at": "2026-11-28T18:58:25Z",
+        "org": {
+          "id": 208435796,
+          "login": "h3js",
+          "gravatar_id": "",
+          "url": "https://api.github.com/orgs/h3js",
+          "avatar_url": "https://avatars.githubusercontent.com/u/208435796?"
+        }
+      },
+      {
+        "id": "21585583387",
+        "type": "WatchEvent",
+        "actor": {
+          "id": 38554774,
+          "login": "DauzTroublemaker",
+          "display_login": "DauzTroublemaker",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/DauzTroublemaker",
+          "avatar_url": "https://avatars.githubusercontent.com/u/38554774?"
+        },
+        "repo": {
+          "id": 313641207,
+          "name": "h3js/h3",
+          "url": "https://api.github.com/repos/h3js/h3"
+        },
+        "payload": {
+          "action": "started"
+        },
+        "public": true,
+        "created_at": "2026-11-28T15:57:12Z",
         "org": {
           "id": 208435796,
           "login": "h3js",

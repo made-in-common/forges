@@ -1,39 +1,39 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/compare/1a13355998e2e0183e74d0221e0504564ca21e6c...forgejo?files=false"
+    "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/compare/eba733b4f08dd94dda9eea84cb3f6d93a498ee00...forgejo?files=false"
   },
   "response": {
     "status": 200,
     "headers": {
-      "ratelimit": "\"git_op\";r=240;t=600, \"baseline\";r=1927;t=600",
+      "ratelimit": "\"git_op\";r=240;t=600, \"baseline\";r=1928;t=600",
       "ratelimit-policy": "\"git_op\";q=250;w=600, \"baseline\";q=2000;w=600"
     },
     "body": {
       "total_commits": 4,
       "commits": [
         {
-          "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/9ddd410a13b7dff70f3d9f883375518420b90240",
-          "sha": "9ddd410a13b7dff70f3d9f883375518420b90240",
-          "created": "2026-11-21T19:35:16+01:00",
-          "html_url": "https://codeberg.org/forgejo/forgejo/commit/9ddd410a13b7dff70f3d9f883375518420b90240",
+          "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/dd832abf2a57debf93e33b262efbb50d4a82e751",
+          "sha": "dd832abf2a57debf93e33b262efbb50d4a82e751",
+          "created": "2026-11-29T11:51:22+01:00",
+          "html_url": "https://codeberg.org/forgejo/forgejo/commit/dd832abf2a57debf93e33b262efbb50d4a82e751",
           "commit": {
-            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/9ddd410a13b7dff70f3d9f883375518420b90240",
+            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/dd832abf2a57debf93e33b262efbb50d4a82e751",
             "author": {
-              "name": "patka",
+              "name": "xeni",
               "email": "redacted@example.invalid",
-              "date": "2026-11-21T19:35:16+01:00"
+              "date": "2026-11-29T11:51:22+01:00"
             },
             "committer": {
-              "name": "Mathieu Fenniak",
+              "name": "Andreas Ahlenstorf",
               "email": "redacted@example.invalid",
-              "date": "2026-11-21T19:35:16+01:00"
+              "date": "2026-11-29T11:51:22+01:00"
             },
-            "message": "fix(ci): actually run the e2e tests affected by a PR as intended (#15319)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15319\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>\n",
+            "message": "Replace instances of gendered language (#15437)\n\nThis is a minor pr, which replaces instances of unnecessarily gendered words with gender neutral alternatives.\n\n## Checklist\n\n### Compliance\n\n- [x] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\n\n### Documentation\n\n- [ ] I created a pull request [to the documentation](https://codeberg.org/forgejo/docs) to explain to Forgejo users how to use this change.\n- [x] I did not document these changes and I do not expect someone else to do it.\n\n### Release notes\n\n- [ ] This change will be noticed by a Forgejo user or admin (feature, bug fix, performance, etc.). I suggest to include a release note for this change.\n- [x] This change is not visible to a Forgejo user or admin (refactor, dependency upgrade, etc.). I think there is no need to add a release note for this change.\n\n*The decision if the pull request will be shown in the release notes is up to the mergers / release team.*\n\nThe content of the `release-notes/<pull request number>.md` file will serve as the basis for the release notes. If the file does not exist, the title of the pull request will be used instead.\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15437\nReviewed-by: Andreas Ahlenstorf <redacted@example.invalid>\nReviewed-by: crystal <redacted@example.invalid>\n",
             "tree": {
-              "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/trees/9ddd410a13b7dff70f3d9f883375518420b90240",
-              "sha": "9ddd410a13b7dff70f3d9f883375518420b90240",
-              "created": "2026-11-21T19:35:16+01:00"
+              "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/trees/dd832abf2a57debf93e33b262efbb50d4a82e751",
+              "sha": "dd832abf2a57debf93e33b262efbb50d4a82e751",
+              "created": "2026-11-29T11:51:22+01:00"
             },
             "verification": {
               "verified": false,
@@ -44,22 +44,103 @@
             }
           },
           "author": {
-            "id": 260884,
-            "login": "patka",
+            "id": 466150,
+            "login": "xeni",
             "source_id": 0,
             "full_name": "",
             "email": "redacted@example.invalid",
-            "avatar_url": "https://codeberg.org/avatars/91307d3c0c0620f7e516783d7a0244d02552fb80b54ec466aef4119253bb933f",
-            "html_url": "https://codeberg.org/patka",
+            "avatar_url": "https://codeberg.org/avatars/e7343662882d8fb3e6701a52cc2f5c8052693b5c733755c26de810916f29365f",
+            "html_url": "https://codeberg.org/xeni",
             "active": false,
             "location": "",
-            "pronouns": "",
+            "pronouns": "she/her",
             "website": "",
+            "description": "No AI ever!",
+            "followers_count": 6,
+            "following_count": 5,
+            "starred_repos_count": 9,
+            "username": "xeni"
+          },
+          "committer": {
+            "id": 468676,
+            "login": "aahlenst",
+            "source_id": 0,
+            "full_name": "Andreas Ahlenstorf",
+            "email": "redacted@example.invalid",
+            "avatar_url": "https://codeberg.org/avatars/d15066c8d70752866771e90b9204536d",
+            "html_url": "https://codeberg.org/aahlenst",
+            "active": false,
+            "location": "Switzerland",
+            "pronouns": "he/him",
+            "website": "https://aahlenst.dev/",
             "description": "",
-            "followers_count": 0,
+            "followers_count": 5,
             "following_count": 0,
-            "starred_repos_count": 6,
-            "username": "patka"
+            "starred_repos_count": 0,
+            "username": "aahlenst"
+          },
+          "parents": [
+            {
+              "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/08f8259a95e6633b05bc0c92a74aed87f7748331",
+              "sha": "08f8259a95e6633b05bc0c92a74aed87f7748331",
+              "created": "0001-01-01T00:00:00Z"
+            }
+          ],
+          "files": null,
+          "stats": {
+            "total": 12,
+            "additions": 6,
+            "deletions": 6
+          }
+        },
+        {
+          "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/08f8259a95e6633b05bc0c92a74aed87f7748331",
+          "sha": "08f8259a95e6633b05bc0c92a74aed87f7748331",
+          "created": "2026-11-28T01:02:34+01:00",
+          "html_url": "https://codeberg.org/forgejo/forgejo/commit/08f8259a95e6633b05bc0c92a74aed87f7748331",
+          "commit": {
+            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/08f8259a95e6633b05bc0c92a74aed87f7748331",
+            "author": {
+              "name": "Mathieu Fenniak",
+              "email": "redacted@example.invalid",
+              "date": "2026-11-28T01:02:34+01:00"
+            },
+            "committer": {
+              "name": "Mathieu Fenniak",
+              "email": "redacted@example.invalid",
+              "date": "2026-11-28T01:02:34+01:00"
+            },
+            "message": "fix: prevent nil pointer dereference in LFSPointerFiles when backend repository is unavailable (#15425)\n\nFixes #15419 in two ways:\n\nFix 1: A `nil` `ctx.Repo.GitRepo` causes a 404.  Tested manually by moving the git repositories out of the correct location and attempting to access `{owner}/{repo}/settings/lfs/pointers`, and verifying a 404.\n\nFix 2: any panic from `lfs.SearchPointerBlobs` causes a logged panic error rather than escaping to interrupt the process.  In the absence of fix 1, the same manual test causes this log output, the page loads (empty), and the process continues to operate.\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15425\nReviewed-by: Panagiotis \"Ivory\" Vasilopoulos <redacted@example.invalid>\nReviewed-by: Michael Kriese <redacted@example.invalid>\n",
+            "tree": {
+              "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/trees/08f8259a95e6633b05bc0c92a74aed87f7748331",
+              "sha": "08f8259a95e6633b05bc0c92a74aed87f7748331",
+              "created": "2026-11-28T01:02:34+01:00"
+            },
+            "verification": {
+              "verified": false,
+              "reason": "gpg.error.not_signed_commit",
+              "signature": "",
+              "signer": null,
+              "payload": ""
+            }
+          },
+          "author": {
+            "id": 222642,
+            "login": "mfenniak",
+            "source_id": 0,
+            "full_name": "Mathieu Fenniak",
+            "email": "redacted@example.invalid",
+            "avatar_url": "https://codeberg.org/avatars/561ee781e72bbbfd2865db7b4ba4fbf50f64da3d3cb0f4e1897b6da25224a2a7",
+            "html_url": "https://codeberg.org/mfenniak",
+            "active": false,
+            "location": "Calgary, Alberta, Canada",
+            "pronouns": "he/him",
+            "website": "https://mathieu.fenniak.net/",
+            "description": "Open Source Software Developer. My hobbies include poorly maintaining too many bicycles, running distances that are too far, GM-ing TTRPGs, and, well, more software development obviously.",
+            "followers_count": 22,
+            "following_count": 0,
+            "starred_repos_count": 4,
+            "username": "mfenniak"
           },
           "committer": {
             "id": 222642,
@@ -81,40 +162,40 @@
           },
           "parents": [
             {
-              "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/71d3fb8767dc89a14b283b6d3e08c91a66d52525",
-              "sha": "71d3fb8767dc89a14b283b6d3e08c91a66d52525",
+              "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/2cd77d5a656efd78022cb286b9babf5323eca3cb",
+              "sha": "2cd77d5a656efd78022cb286b9babf5323eca3cb",
               "created": "0001-01-01T00:00:00Z"
             }
           ],
           "files": null,
           "stats": {
-            "total": 35,
-            "additions": 17,
-            "deletions": 18
+            "total": 16,
+            "additions": 15,
+            "deletions": 1
           }
         },
         {
-          "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/71d3fb8767dc89a14b283b6d3e08c91a66d52525",
-          "sha": "71d3fb8767dc89a14b283b6d3e08c91a66d52525",
-          "created": "2026-11-21T14:05:07+01:00",
-          "html_url": "https://codeberg.org/forgejo/forgejo/commit/71d3fb8767dc89a14b283b6d3e08c91a66d52525",
+          "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/2cd77d5a656efd78022cb286b9babf5323eca3cb",
+          "sha": "2cd77d5a656efd78022cb286b9babf5323eca3cb",
+          "created": "2026-11-27T20:55:22+01:00",
+          "html_url": "https://codeberg.org/forgejo/forgejo/commit/2cd77d5a656efd78022cb286b9babf5323eca3cb",
           "commit": {
-            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/71d3fb8767dc89a14b283b6d3e08c91a66d52525",
+            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/2cd77d5a656efd78022cb286b9babf5323eca3cb",
             "author": {
-              "name": "jona sander",
+              "name": "oliverpool",
               "email": "redacted@example.invalid",
-              "date": "2026-11-21T14:05:07+01:00"
+              "date": "2026-11-27T20:55:22+01:00"
             },
             "committer": {
-              "name": "0ko",
+              "name": "Robert Wolff",
               "email": "redacted@example.invalid",
-              "date": "2026-11-21T14:05:07+01:00"
+              "date": "2026-11-27T20:55:22+01:00"
             },
-            "message": "fix(ui): keep trailing parts of list items right-aligned on wrap (#15093)\n\nIn issue lists, the trailing block (assignees, comment count, tracked time) is rendered at the left edge of its own line when the title and labels are long enough to fill the whole row. It should stay right-aligned like in rows where everything fits on one line.\n\n`.flex-item-header` uses `flex-wrap: wrap`. When the title and labels fill the row, `.flex-item-trailing` wraps onto a new line. It has `flex-grow: 0`, so it sits at the start of that line and `justify-content: end` has no effect. The fix adds `margin-inline-start: auto` to `.flex-item .flex-item-trailing`, which pushes it to the right in both cases.\n\nThe rule is in the shared `flex-list.css`, so it also applies to other lists that use `flex-item-trailing`. Rows where the trailing block does not wrap look the same as before.\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15093\nReviewed-by: 0ko <redacted@example.invalid>\n",
+            "message": "chore(backporting): inherit labels from original PR (#15421)\n\ntarget-branch-pattern should be skipped since https://github.com/kiegroup/git-backporting/pull/249\nSo all labels will be inherited, except `backport/v...` labels.\n\n## Checklist\n\nThe [contributor guide](https://forgejo.org/docs/next/contributor/) contains information that will be helpful to first time contributors. All work and communication must conform to Forgejo's [AI Agreement](https://codeberg.org/forgejo/governance/src/branch/main/AIAgreement.md). There also are a few [conditions for merging Pull Requests in Forgejo repositories](https://codeberg.org/forgejo/governance/src/branch/main/PullRequestsAgreement.md). You are also welcome to join the [Forgejo development chatroom](https://matrix.to/#/#forgejo-development:matrix.org).\n\n### Compliance\n\n- [x] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\n\n### Documentation\n\n- [ ] I created a pull request [to the documentation](https://codeberg.org/forgejo/docs) to explain to Forgejo users how to use this change.\n- [x] I did not document these changes and I do not expect someone else to do it.\n\n### Release notes\n\n- [ ] This change will be noticed by a Forgejo user or admin (feature, bug fix, performance, etc.). I suggest to include a release note for this change.\n- [x] This change is not visible to a Forgejo user or admin (refactor, dependency upgrade, etc.). I think there is no need to add a release note for this change.\n\n*The decision if the pull request will be shown in the release notes is up to the mergers / release team.*\n\nThe content of the `release-notes/<pull request number>.md` file will serve as the basis for the release notes. If the file does not exist, the title of the pull request will be used instead.\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15421\nReviewed-by: Robert Wolff <redacted@example.invalid>\n",
             "tree": {
-              "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/trees/71d3fb8767dc89a14b283b6d3e08c91a66d52525",
-              "sha": "71d3fb8767dc89a14b283b6d3e08c91a66d52525",
-              "created": "2026-11-21T14:05:07+01:00"
+              "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/trees/2cd77d5a656efd78022cb286b9babf5323eca3cb",
+              "sha": "2cd77d5a656efd78022cb286b9babf5323eca3cb",
+              "created": "2026-11-27T20:55:22+01:00"
             },
             "verification": {
               "verified": false,
@@ -125,45 +206,45 @@
             }
           },
           "author": {
-            "id": 1613132,
-            "login": "jona-es",
+            "id": 32636,
+            "login": "oliverpool",
             "source_id": 0,
             "full_name": "",
             "email": "redacted@example.invalid",
-            "avatar_url": "https://codeberg.org/avatars/3ddb872d36066430231b45fdb6f1009e",
-            "html_url": "https://codeberg.org/jona-es",
+            "avatar_url": "https://codeberg.org/avatars/85a61c808f10b51542b6639704b97f26",
+            "html_url": "https://codeberg.org/oliverpool",
             "active": false,
-            "location": "",
-            "pronouns": "",
-            "website": "",
-            "description": "",
-            "followers_count": 0,
+            "location": "Bad Tölz, Bavaria, Germany",
+            "pronouns": "he/him",
+            "website": "https://code.pfad.fr",
+            "description": "French software developer living in the German Alps.",
+            "followers_count": 13,
             "following_count": 0,
-            "starred_repos_count": 0,
-            "username": "jona-es"
+            "starred_repos_count": 7,
+            "username": "oliverpool"
           },
           "committer": {
-            "id": 35856,
-            "login": "0ko",
+            "id": 55597,
+            "login": "mahlzahn",
             "source_id": 0,
-            "full_name": "",
+            "full_name": "Robert Wolff",
             "email": "redacted@example.invalid",
-            "avatar_url": "https://codeberg.org/avatars/679e72b1ca263a192b488b84af24e10c4f32e2c3f46eb2baa7928c986ba460ef",
-            "html_url": "https://codeberg.org/0ko",
+            "avatar_url": "https://codeberg.org/avatars/38aaf335c256be75baad14a954801bfeb7aea344f7dadc3e699a683f535fab6a",
+            "html_url": "https://codeberg.org/mahlzahn",
             "active": false,
             "location": "",
             "pronouns": "",
             "website": "",
-            "description": "Hi! I do things related to Forgejo<br><button><p>⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀<img src=\"0ko/me/raw/f\" height=\"128\"/><pre class=\"code-block is-loading\"></pre>![](0ko/me/raw/g \"Gopher (has ur IP)\")</button><br>[**Contact**](0ko/me/src/c.md) ◦ [**Donate**](0ko/me/src/d.md)",
-            "followers_count": 37,
-            "following_count": 28,
-            "starred_repos_count": 31,
-            "username": "0ko"
+            "description": "[⁂](https://symbol.fediverse.info) <a rel=\"me\" href=\"https://nerdculture.de/@mahlzahn\">@mahlzahn@nerdculture.de</a>",
+            "followers_count": 26,
+            "following_count": 3,
+            "starred_repos_count": 44,
+            "username": "mahlzahn"
           },
           "parents": [
             {
-              "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/5c3c081e6566a94028d37a733a282c299c20ff6b",
-              "sha": "5c3c081e6566a94028d37a733a282c299c20ff6b",
+              "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/6be373d5ebb126765ed462033eccf036dad7b1d2",
+              "sha": "6be373d5ebb126765ed462033eccf036dad7b1d2",
               "created": "0001-01-01T00:00:00Z"
             }
           ],
@@ -175,27 +256,27 @@
           }
         },
         {
-          "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/5c3c081e6566a94028d37a733a282c299c20ff6b",
-          "sha": "5c3c081e6566a94028d37a733a282c299c20ff6b",
-          "created": "2026-11-21T12:47:44+01:00",
-          "html_url": "https://codeberg.org/forgejo/forgejo/commit/5c3c081e6566a94028d37a733a282c299c20ff6b",
+          "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/6be373d5ebb126765ed462033eccf036dad7b1d2",
+          "sha": "6be373d5ebb126765ed462033eccf036dad7b1d2",
+          "created": "2026-11-27T12:20:45+01:00",
+          "html_url": "https://codeberg.org/forgejo/forgejo/commit/6be373d5ebb126765ed462033eccf036dad7b1d2",
           "commit": {
-            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/5c3c081e6566a94028d37a733a282c299c20ff6b",
+            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/6be373d5ebb126765ed462033eccf036dad7b1d2",
             "author": {
               "name": "Mathieu Fenniak",
               "email": "redacted@example.invalid",
-              "date": "2026-11-21T12:47:44+01:00"
+              "date": "2026-11-27T12:20:45+01:00"
             },
             "committer": {
               "name": "Andreas Ahlenstorf",
               "email": "redacted@example.invalid",
-              "date": "2026-11-21T12:47:44+01:00"
+              "date": "2026-11-27T12:20:45+01:00"
             },
-            "message": "fix: API pagination in `/repos/{owner}/{repo}/pulls/{index}/reviews` (#15354)\n\nFixes a bug in pagination in the API `/repos/{owner}/{repo}/pulls/{index}/reviews`: if a review is found in the database in state pending, it would be omitted from the return value after the pagination is applied, resulting in pagination returning an unexpected number of records.\n\nThis issue was identified by code analysis on possible API issues that will arise from enforcing pagination in the API (#13960).\n\n### Compliance\n\n- [x] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\n\n### Tests for Go changes\n\n- I added test coverage for Go changes...\n  - [ ] in their respective `*_test.go` for unit tests.\n  - [x] in the `tests/integration` directory if it involves interactions with a live Forgejo server.\n- I ran...\n  - [x] `make pr-go` before pushing\n\n### Documentation\n\n- [ ] I created a pull request [to the documentation](https://codeberg.org/forgejo/docs) to explain to Forgejo users how to use this change.\n- [x] I did not document these changes and I do not expect someone else to do it.\n\n### Release notes\n\n- [x] This change will be noticed by a Forgejo user or admin (feature, bug fix, performance, etc.). I suggest to include a release note for this change.\n- [ ] This change is not visible to a Forgejo user or admin (refactor, dependency upgrade, etc.). I think there is no need to add a release note for this change.\n\n<!--start release-notes-assistant-->\n\n## Release notes\n<!--URL:https://codeberg.org/forgejo/forgejo-->\n- Bug fixes\n  - [PR](https://codeberg.org/forgejo/forgejo/pulls/15354): <!--number 15354 --><!--line 0 --><!--description QVBJIHBhZ2luYXRpb24gaW4gYC9yZXBvcy97b3duZXJ9L3tyZXBvfS9wdWxscy97aW5kZXh9L3Jldmlld3Ng-->API pagination in `/repos/{owner}/{repo}/pulls/{index}/reviews`<!--description-->\n<!--end release-notes-assistant-->\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15354\nReviewed-by: Andreas Ahlenstorf <redacted@example.invalid>\n",
+            "message": "fix: provide capability to rebuild the 'access' table online (#15397)\n\nThe bug #14980 was found as a regression to changes in how the `access` table is recalculated.  The recalculation itself was fixed in #15099, but no mechanism was provided to fix the incorrectly calculated data.  This PR provides that mechanism.\n\nA new cron job is added, which is disabled by default (and likely should remain disabled) but can be triggered at-will by a Forgejo admin:\n\n![image](/attachments/631ef4a3-925a-4965-9858-9382950e40c7)\n\nWhile running, the cron job outputs info-level logging indicating its progress:\n```\n2026/11/25 09:20:42 ...erm/access/access.go:252:RecalculateAllAccesses() [I] RecalculateAllAccesses: Starting\n2026/11/25 09:20:42 ...erm/access/access.go:279:func1() [I] RecalculateAllAccesses: Finished 100 / 364 repositories\n2026/11/25 09:20:42 ...erm/access/access.go:279:func1() [I] RecalculateAllAccesses: Finished 200 / 364 repositories\n2026/11/25 09:20:42 ...erm/access/access.go:279:func1() [I] RecalculateAllAccesses: Finished 300 / 364 repositories\n2026/11/25 09:20:42 ...erm/access/access.go:286:RecalculateAllAccesses() [I] RecalculateAllAccesses: Complete\n```\n\nThis capability should be safe to run online as it simply performs the same work that would occur if you added a collaborator to a repository, but, to all repositories one after another.  It runs individual transactions for each repo being updated.\n\nManually tested by deleting the entire contents of the `access` table and running the rebuild job:\n```\nmfenniak=> delete from access;\nDELETE 651\nmfenniak=> select count(*) from access;\n count\n-------\n     0\n(1 row)\n\n# (run cron job)\n\nmfenniak=> select count(*) from access;\n count\n-------\n   651\n(1 row)\n```\n\n### Compliance\n\n- [x] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\n\n### Tests for Go changes\n\n- I added test coverage for Go changes...\n  - [ ] in their respective `*_test.go` for unit tests.\n  - [ ] in the `tests/integration` directory if it involves interactions with a live Forgejo server.\n- I ran...\n  - [x] `make pr-go` before pushing\n\n### Documentation\n\n- [ ] I created a pull request [to the documentation](https://codeberg.org/forgejo/docs) to explain to Forgejo users how to use this change.\n- [x] I did not document these changes and I do not expect someone else to do it.\n\n### Release notes\n\n- [x] This change will be noticed by a Forgejo user or admin (feature, bug fix, performance, etc.). I suggest to include a release note for this change.\n- [ ] This change is not visible to a Forgejo user or admin (refactor, dependency upgrade, etc.). I think there is no need to add a release note for this change.\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15397\nReviewed-by: Andreas Ahlenstorf <redacted@example.invalid>\n",
             "tree": {
-              "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/trees/5c3c081e6566a94028d37a733a282c299c20ff6b",
-              "sha": "5c3c081e6566a94028d37a733a282c299c20ff6b",
-              "created": "2026-11-21T12:47:44+01:00"
+              "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/trees/6be373d5ebb126765ed462033eccf036dad7b1d2",
+              "sha": "6be373d5ebb126765ed462033eccf036dad7b1d2",
+              "created": "2026-11-27T12:20:45+01:00"
             },
             "verification": {
               "verified": false,
@@ -243,97 +324,16 @@
           },
           "parents": [
             {
-              "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/14d5fd7a36ba536e235f87e79df8bb6ecc562ada",
-              "sha": "14d5fd7a36ba536e235f87e79df8bb6ecc562ada",
+              "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/eba733b4f08dd94dda9eea84cb3f6d93a498ee00",
+              "sha": "eba733b4f08dd94dda9eea84cb3f6d93a498ee00",
               "created": "0001-01-01T00:00:00Z"
             }
           ],
           "files": null,
           "stats": {
-            "total": 122,
-            "additions": 85,
-            "deletions": 37
-          }
-        },
-        {
-          "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/14d5fd7a36ba536e235f87e79df8bb6ecc562ada",
-          "sha": "14d5fd7a36ba536e235f87e79df8bb6ecc562ada",
-          "created": "2026-11-21T12:33:18+01:00",
-          "html_url": "https://codeberg.org/forgejo/forgejo/commit/14d5fd7a36ba536e235f87e79df8bb6ecc562ada",
-          "commit": {
-            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/14d5fd7a36ba536e235f87e79df8bb6ecc562ada",
-            "author": {
-              "name": "Mathieu Fenniak",
-              "email": "redacted@example.invalid",
-              "date": "2026-11-21T12:33:18+01:00"
-            },
-            "committer": {
-              "name": "Andreas Ahlenstorf",
-              "email": "redacted@example.invalid",
-              "date": "2026-11-21T12:33:18+01:00"
-            },
-            "message": "fix: API pagination in `/repos/{owner}/{repo}/issues/{index}/timeline` (#15352)\n\nFixes two bugs in pagination in the API `/repos/{owner}/{repo}/issues/{index}/timeline`:\n- Cross-reference comments from other issues and pull requests were filtered for visibility to the remote repository *after* the pagination, resulting in pagination returning an unexpected number of records\n- The `X-Total-Count` header was set to the number of records being returned in the page, not the number of records present in the API query.\n\nThese issues were identified by code analysis on possible API issues that will arise from enforcing pagination in the API (#13960).\n\nThe new implementation performs fewer queries for repositories.  Following the reimplementation of the filtering logic for the API, a refactor to use the same method was implemented for the UI to take advantage of the performance change and align the implementations.\n\n### Compliance\n\n- [x] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\n\n### Tests for Go changes\n\n- I added test coverage for Go changes...\n  - [ ] in their respective `*_test.go` for unit tests.\n  - [x] in the `tests/integration` directory if it involves interactions with a live Forgejo server.\n- I ran...\n  - [x] `make pr-go` before pushing\n\n### Documentation\n\n- [ ] I created a pull request [to the documentation](https://codeberg.org/forgejo/docs) to explain to Forgejo users how to use this change.\n- [x] I did not document these changes and I do not expect someone else to do it.\n\n### Release notes\n\n- [x] This change will be noticed by a Forgejo user or admin (feature, bug fix, performance, etc.). I suggest to include a release note for this change.\n- [ ] This change is not visible to a Forgejo user or admin (refactor, dependency upgrade, etc.). I think there is no need to add a release note for this change.\n\n<!--start release-notes-assistant-->\n\n## Release notes\n<!--URL:https://codeberg.org/forgejo/forgejo-->\n- Bug fixes\n  - [PR](https://codeberg.org/forgejo/forgejo/pulls/15352): <!--number 15352 --><!--line 0 --><!--description QVBJIHBhZ2luYXRpb24gaW4gYC9yZXBvcy97b3duZXJ9L3tyZXBvfS9pc3N1ZXMve2luZGV4fS90aW1lbGluZWA=-->API pagination in `/repos/{owner}/{repo}/issues/{index}/timeline`<!--description-->\n<!--end release-notes-assistant-->\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15352\nReviewed-by: Andreas Ahlenstorf <redacted@example.invalid>\n",
-            "tree": {
-              "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/trees/14d5fd7a36ba536e235f87e79df8bb6ecc562ada",
-              "sha": "14d5fd7a36ba536e235f87e79df8bb6ecc562ada",
-              "created": "2026-11-21T12:33:18+01:00"
-            },
-            "verification": {
-              "verified": false,
-              "reason": "gpg.error.not_signed_commit",
-              "signature": "",
-              "signer": null,
-              "payload": ""
-            }
-          },
-          "author": {
-            "id": 222642,
-            "login": "mfenniak",
-            "source_id": 0,
-            "full_name": "Mathieu Fenniak",
-            "email": "redacted@example.invalid",
-            "avatar_url": "https://codeberg.org/avatars/561ee781e72bbbfd2865db7b4ba4fbf50f64da3d3cb0f4e1897b6da25224a2a7",
-            "html_url": "https://codeberg.org/mfenniak",
-            "active": false,
-            "location": "Calgary, Alberta, Canada",
-            "pronouns": "he/him",
-            "website": "https://mathieu.fenniak.net/",
-            "description": "Open Source Software Developer. My hobbies include poorly maintaining too many bicycles, running distances that are too far, GM-ing TTRPGs, and, well, more software development obviously.",
-            "followers_count": 22,
-            "following_count": 0,
-            "starred_repos_count": 4,
-            "username": "mfenniak"
-          },
-          "committer": {
-            "id": 468676,
-            "login": "aahlenst",
-            "source_id": 0,
-            "full_name": "Andreas Ahlenstorf",
-            "email": "redacted@example.invalid",
-            "avatar_url": "https://codeberg.org/avatars/d15066c8d70752866771e90b9204536d",
-            "html_url": "https://codeberg.org/aahlenst",
-            "active": false,
-            "location": "Switzerland",
-            "pronouns": "he/him",
-            "website": "https://aahlenst.dev/",
-            "description": "",
-            "followers_count": 5,
-            "following_count": 0,
-            "starred_repos_count": 0,
-            "username": "aahlenst"
-          },
-          "parents": [
-            {
-              "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/1a13355998e2e0183e74d0221e0504564ca21e6c",
-              "sha": "1a13355998e2e0183e74d0221e0504564ca21e6c",
-              "created": "0001-01-01T00:00:00Z"
-            }
-          ],
-          "files": null,
-          "stats": {
-            "total": 262,
-            "additions": 205,
-            "deletions": 57
+            "total": 74,
+            "additions": 72,
+            "deletions": 2
           }
         }
       ],

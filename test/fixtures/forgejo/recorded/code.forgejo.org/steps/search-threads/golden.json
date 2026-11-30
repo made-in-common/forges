@@ -11,39 +11,37 @@
           "name": "runner"
         },
         "kind": "pull_request",
-        "number": "1800",
-        "externalId": "15532"
+        "number": "1823",
+        "externalId": "15714"
       },
       "kind": "pull_request",
-      "title": "fix: update lxc-helpers to v1.1.4",
-      "body": "see https://code.forgejo.org/forgejo/lxc-helpers/releases/tag/v1.1.4\n\n## Checklist\n\n### Compliance\n\n- [x] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\n\n---\n\n<!--start release-notes-assistant-->\n<!--URL:https://code.forgejo.org/forgejo/runner-->\n- bug fixes\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1800): <!--number 1800 --><!--line 0 --><!--description Zml4OiB1cGRhdGUgbHhjLWhlbHBlcnMgdG8gdjEuMS40-->fix: update lxc-helpers to v1.1.4<!--description-->\n<!--end release-notes-assistant-->\n",
-      "state": "merged",
+      "title": "test: fix container network tests failing on Windows",
+      "body": "Two tests failed on Windows that I could not fix downstream.\nThe issue is that the `host` and `bridge` network are not default networks available on Windows.\nThe equivalent is the `nat` network.\n\nI made two changes:\n\n1. I extracted the hard-coded `bridge` into a OS-dependent variable, I think this one is straight forward. I am uncertain on the name, the best I could find is `defaultNetwork`.\n2. The second failing test used `host` as the network. My interpretation is that this test mixes default/existing networks with user-defined networks, so I assumed that substituting the newly defined `defaultNetwork` for `\"host\"` preserves the semantics.\n\nLet me know what you think.\n\n<!--start release-notes-assistant-->\n<!--URL:https://code.forgejo.org/forgejo/runner-->\n- other\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1823): <!--number 1823 --><!--line 0 --><!--description dGVzdDogZml4IGNvbnRhaW5lciBuZXR3b3JrIHRlc3RzIGZhaWxpbmcgb24gV2luZG93cw==-->test: fix container network tests failing on Windows<!--description-->\n<!--end release-notes-assistant-->\n",
+      "state": "closed",
       "stateRaw": "closed",
       "isDraft": false,
       "author": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
-        "login": "viceice",
-        "id": "8",
-        "name": "Michael Kriese",
-        "avatarUrl": "https://code.forgejo.org/avatars/3da6c3c7dde0a4bb3db897f012f99e64684eaebeefbe49621b0ac43c18702c9b",
-        "url": "https://code.forgejo.org/viceice",
+        "login": "Crown0815",
+        "id": "208",
+        "avatarUrl": "https://code.forgejo.org/avatars/511759b90be6bb884b014dc36473cb2c2be532472e9d32a2a5c87f346277f37b",
+        "url": "https://code.forgejo.org/Crown0815",
         "isBotHint": false
       },
       "assignees": [],
       "reviewers": [],
       "labels": [],
-      "url": "https://code.forgejo.org/forgejo/runner/pulls/1800",
-      "createdAt": "2026-11-18T15:31:14.000Z",
-      "updatedAt": "2026-11-20T00:01:07.000Z",
-      "closedAt": "2026-11-19T13:18:07.000Z",
-      "mergedAt": "2026-11-19T13:18:07.000Z",
-      "lastActivityAt": "2026-11-20T00:01:07.000Z",
+      "url": "https://code.forgejo.org/forgejo/runner/pulls/1823",
+      "createdAt": "2026-11-27T21:44:12.000Z",
+      "updatedAt": "2026-11-29T21:13:30.000Z",
+      "closedAt": "2026-11-29T21:13:30.000Z",
+      "lastActivityAt": "2026-11-29T21:13:30.000Z",
       "locked": false,
-      "commentCount": 8
+      "commentCount": 10
     }
   ],
-  "total": 1209,
+  "total": 1235,
   "cursor": {
     "nextUrl": "https://code.forgejo.org/api/v1/repos/issues/search?limit=3&owner=forgejo&page=2&q=fix&state=all"
   }

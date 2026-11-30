@@ -1,0 +1,29 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.tangled.org/xrpc/org.tangled.track.getTickets?uris=at%3A%2F%2Fdid%3Aplc%3Aps3zkftskhezsryx2empuk2p%2Forg.tangled.track.ticket%2F9"
+  },
+  "response": {
+    "status": 200,
+    "headers": {},
+    "body": {
+      "items": [
+        {
+          "cid": "bafyreiblmsbonnxehpvwmf2iktc2q5dripmq2e33yo5tgnxhvrzph5spki",
+          "uri": "at://did:plc:ps3zkftskhezsryx2empuk2p/org.tangled.track.ticket/9",
+          "value": {
+            "$type": "org.tangled.track.ticket",
+            "createdAt": "2026-11-30T01:33:45Z",
+            "state": "completed",
+            "targetBranch": "main",
+            "title": {
+              "$type": "org.tangled.markup.markdown#inline",
+              "text": "docs(agents): plan directives are plan-mode-only; no build-mode task without one"
+            },
+            "x-tngl-editor": "did:plc:mbrvwopzgb5vtl3g6bj756mm"
+          }
+        }
+      ]
+    }
+  }
+}

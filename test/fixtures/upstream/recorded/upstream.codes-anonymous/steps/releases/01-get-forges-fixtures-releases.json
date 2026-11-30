@@ -6,11 +6,13 @@
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"24589f01f2795b8aeecf9697027e0d6c2c9985b4\"",
+      "etag": "W/\"51cada298af5eee968bd46348cf221cf6ebdbc75\"",
       "x-ratelimit-limit": "1000",
-      "x-ratelimit-remaining": "804",
-      "x-ratelimit-reset": "1794698428",
-      "x-ratelimit-resource": "core"
+      "x-ratelimit-remaining": "944",
+      "x-ratelimit-reset": "1796016609",
+      "x-ratelimit-resource": "core",
+      "ratelimit": "\"core\";r=944;t=3474",
+      "ratelimit-policy": "\"core\";q=1000;w=3600"
     },
     "body": [
       {
@@ -44,7 +46,7 @@
           "type": "User",
           "site_admin": false
         },
-        "html_url": "https://upstream.codes/upstream_forges_bot/forges-fixtures/releases",
+        "html_url": "https://upstream.codes/upstream_forges_bot/forges-fixtures/releases/53f88431-2f80-406b-9d7d-42de3aba06c1",
         "url": "https://api.upstream.codes/api/v3/repos/upstream_forges_bot/forges-fixtures/releases/2624562683860212",
         "assets_url": "https://api.upstream.codes/api/v3/repos/upstream_forges_bot/forges-fixtures/releases/2624562683860212/assets",
         "upload_url": "https://api.upstream.codes/api/v3/repos/upstream_forges_bot/forges-fixtures/releases/2624562683860212/assets{?name,label}",

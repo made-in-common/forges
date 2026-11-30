@@ -1,65 +1,64 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://gitea.com/api/v1/repos/gitea/cli/actions/runs/1287616"
+    "url": "https://gitea.com/api/v1/repos/gitea/cli/actions/runs/1347499"
   },
   "response": {
     "status": 200,
     "headers": {},
     "body": {
-      "id": 1287616,
-      "url": "https://gitea.com/api/v1/repos/gitea/cli/actions/runs/1287616",
+      "id": 1347499,
+      "url": "https://gitea.com/api/v1/repos/gitea/cli/actions/runs/1347499",
       "previous_attempt_url": null,
-      "html_url": "https://gitea.com/gitea/cli/actions/runs/1287616",
-      "jobs_url": "https://gitea.com/api/v1/repos/gitea/cli/actions/runs/1287616/jobs",
-      "logs_url": "https://gitea.com/api/v1/repos/gitea/cli/actions/runs/1287616/logs",
-      "artifacts_url": "https://gitea.com/api/v1/repos/gitea/cli/actions/runs/1287616/artifacts",
-      "cancel_url": "https://gitea.com/api/v1/repos/gitea/cli/actions/runs/1287616/cancel",
-      "rerun_url": "https://gitea.com/api/v1/repos/gitea/cli/actions/runs/1287616/rerun",
-      "display_title": "fix(auth): shut down the OAuth callback server gracefully (#130)",
-      "path": "release-nightly.yml@refs/heads/main",
-      "event": "push",
+      "html_url": "https://gitea.com/gitea/cli/actions/runs/1347499",
+      "jobs_url": "https://gitea.com/api/v1/repos/gitea/cli/actions/runs/1347499/jobs",
+      "logs_url": "https://gitea.com/api/v1/repos/gitea/cli/actions/runs/1347499/logs",
+      "artifacts_url": "https://gitea.com/api/v1/repos/gitea/cli/actions/runs/1347499/artifacts",
+      "cancel_url": "https://gitea.com/api/v1/repos/gitea/cli/actions/runs/1347499/cancel",
+      "rerun_url": "https://gitea.com/api/v1/repos/gitea/cli/actions/runs/1347499/rerun",
+      "display_title": "chore(deps): update dependencies",
+      "path": "test-pr.yml@refs/pull/138/head",
+      "event": "pull_request",
       "run_attempt": 1,
-      "run_number": 660,
+      "run_number": 683,
       "repository_id": 0,
-      "head_sha": "fb49fb39e4fdc353af5147ded9ae8e21736d28d9944b116d9402c30b85cdb7b0",
-      "head_branch": "main",
+      "head_sha": "4259fa8bb1642d73c65d999c43408fdd1360a9fe0d99e8be17da2a17e946d298",
       "status": "completed",
       "actor": {
-        "id": 173651,
-        "login": "bircni",
+        "id": 44044,
+        "login": "renovate-bot",
         "type": "User",
         "source_id": 0,
-        "full_name": "bircni",
+        "full_name": "Renovate Bot",
         "email": "redacted@example.invalid",
-        "avatar_url": "https://gitea.com/avatars/9b753b6bef510146768e173e70a1a3904a76262c3a0b95e6579d06976650f3d4",
-        "html_url": "https://gitea.com/bircni",
+        "avatar_url": "https://gitea.com/avatars/a7012524a51bf2c579579dca81161ad6d64bc1cc3ea8e16098d9cbec42a84216",
+        "html_url": "https://gitea.com/renovate-bot",
         "active": false,
         "location": "",
-        "website": "",
+        "website": "https://renovatebot.com/",
         "description": "",
-        "followers_count": 0,
-        "following_count": 2,
-        "starred_repos_count": 2,
-        "username": "bircni"
+        "followers_count": 1,
+        "following_count": 0,
+        "starred_repos_count": 0,
+        "username": "renovate-bot"
       },
       "trigger_actor": {
-        "id": 173651,
-        "login": "bircni",
+        "id": 44044,
+        "login": "renovate-bot",
         "type": "User",
         "source_id": 0,
-        "full_name": "bircni",
+        "full_name": "Renovate Bot",
         "email": "redacted@example.invalid",
-        "avatar_url": "https://gitea.com/avatars/9b753b6bef510146768e173e70a1a3904a76262c3a0b95e6579d06976650f3d4",
-        "html_url": "https://gitea.com/bircni",
+        "avatar_url": "https://gitea.com/avatars/a7012524a51bf2c579579dca81161ad6d64bc1cc3ea8e16098d9cbec42a84216",
+        "html_url": "https://gitea.com/renovate-bot",
         "active": false,
         "location": "",
-        "website": "",
+        "website": "https://renovatebot.com/",
         "description": "",
-        "followers_count": 0,
-        "following_count": 2,
-        "starred_repos_count": 2,
-        "username": "bircni"
+        "followers_count": 1,
+        "following_count": 0,
+        "starred_repos_count": 0,
+        "username": "renovate-bot"
       },
       "repository": {
         "id": 148011,
@@ -76,7 +75,7 @@
           "location": "Git Universe",
           "website": "https://gitea.com",
           "description": "Git with a cup of tea",
-          "followers_count": 143,
+          "followers_count": 145,
           "following_count": 0,
           "starred_repos_count": 0,
           "username": "gitea"
@@ -89,7 +88,7 @@
         "fork": false,
         "template": false,
         "mirror": false,
-        "size": 82012,
+        "size": 82844,
         "language": "Go",
         "languages_url": "https://gitea.com/api/v1/repos/gitea/cli/languages",
         "html_url": "https://gitea.com/gitea/cli",
@@ -99,17 +98,17 @@
         "clone_url": "https://gitea.com/gitea/cli.git",
         "original_url": "",
         "website": "",
-        "stars_count": 25,
-        "forks_count": 9,
+        "stars_count": 31,
+        "forks_count": 10,
         "watchers_count": 61,
-        "branch_count": 5,
+        "branch_count": 6,
         "open_issues_count": 6,
-        "open_pr_counter": 1,
+        "open_pr_counter": 3,
         "release_counter": 6,
         "default_branch": "main",
         "archived": false,
         "created_at": "2026-10-18T18:45:00Z",
-        "updated_at": "2026-11-20T17:50:40Z",
+        "updated_at": "2026-11-30T00:04:21Z",
         "archived_at": "1970-01-01T00:00:00Z",
         "permissions": {
           "admin": false,
@@ -160,11 +159,35 @@
         ]
       },
       "conclusion": "success",
-      "pull_requests": [],
-      "created_at": "2026-11-20T17:50:40Z",
-      "updated_at": "2026-11-20T17:56:40Z",
-      "started_at": "2026-11-20T17:51:45Z",
-      "completed_at": "2026-11-20T17:56:40Z"
+      "pull_requests": [
+        {
+          "id": 217457,
+          "number": 138,
+          "url": "https://gitea.com/api/v1/repos/gitea/cli/pulls/138",
+          "head": {
+            "ref": "renovate/dependencies",
+            "sha": "4259fa8bb1642d73c65d999c43408fdd1360a9fe0d99e8be17da2a17e946d298",
+            "repo": {
+              "id": 148011,
+              "url": "https://gitea.com/api/v1/repos/gitea/cli",
+              "name": "cli"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "76e2ba0387347990ed29fe4d62a9f34c7cca7606e6c32e102bcc255808cdb525",
+            "repo": {
+              "id": 148011,
+              "url": "https://gitea.com/api/v1/repos/gitea/cli",
+              "name": "cli"
+            }
+          }
+        }
+      ],
+      "created_at": "2026-11-30T00:04:22Z",
+      "updated_at": "2026-11-30T00:23:57Z",
+      "started_at": "2026-11-30T00:04:36Z",
+      "completed_at": "2026-11-30T00:23:57Z"
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "base": "c07a9b3669dc64d498273d47ce0e6974718792f1",
+  "base": "f7f6bd615a786c00df52abef00902e66e8ae6432",
   "head": "main",
   "aheadBy": 4,
   "commits": [
@@ -13,23 +13,24 @@
           "owner": "forgejo",
           "name": "runner"
         },
-        "sha": "dcd6b485a7ac9b96cbfbd1ef1e1d133afc31e2eb"
+        "sha": "e2b3cb2221bd75a5eda8a6eb5e49b754d8d1e4dc"
       },
-      "sha": "dcd6b485a7ac9b96cbfbd1ef1e1d133afc31e2eb",
-      "message": "fix: set container daemon socket to \"-\" if the default socket is not available (#1784)\n\nFixes https://code.forgejo.org/forgejo/runner/issues/1073\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1784\nReviewed-by: Andreas Ahlenstorf <redacted@example.invalid>\n",
+      "sha": "e2b3cb2221bd75a5eda8a6eb5e49b754d8d1e4dc",
+      "message": "chore: exempt `cascading-pr` from \"AI\" compliance check (#1818)\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1818\nReviewed-by: Michael Kriese <redacted@example.invalid>\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>\n",
       "author": {
         "actor": {
           "forge": "forgejo",
           "instance": "code.forgejo.org",
-          "login": "clouds666",
-          "id": "2606",
-          "avatarUrl": "https://code.forgejo.org/avatars/d8ab7a0caddc8610cd8daadfa322236b186e9849931336e32a31e994faae81db",
-          "url": "https://code.forgejo.org/clouds666",
+          "login": "aahlenst",
+          "id": "1580",
+          "name": "Andreas Ahlenstorf",
+          "avatarUrl": "https://code.forgejo.org/avatars/5d71ade99e3af4a5a8754763e636be96c46044cd6bad6d1a16762e3116ec1542",
+          "url": "https://code.forgejo.org/aahlenst",
           "isBotHint": false
         },
-        "name": "Clouds",
+        "name": "Andreas Ahlenstorf",
         "email": "redacted@example.invalid",
-        "date": "2026-11-20T01:54:03.000Z"
+        "date": "2026-11-27T01:48:30.000Z"
       },
       "committer": {
         "actor": {
@@ -44,16 +45,16 @@
         },
         "name": "Mathieu Fenniak",
         "email": "redacted@example.invalid",
-        "date": "2026-11-20T01:54:03.000Z"
+        "date": "2026-11-27T01:48:30.000Z"
       },
       "parents": [
-        "0e61343d1cb98d2a381d0d18f34aea408e66e4d2"
+        "5f2dc97813fafe05068b9057fd6a716b8abd5b96"
       ],
-      "url": "https://code.forgejo.org/forgejo/runner/commit/dcd6b485a7ac9b96cbfbd1ef1e1d133afc31e2eb",
+      "url": "https://code.forgejo.org/forgejo/runner/commit/e2b3cb2221bd75a5eda8a6eb5e49b754d8d1e4dc",
       "stats": {
-        "additions": 24,
+        "additions": 1,
         "deletions": 1,
-        "total": 25
+        "total": 2
       }
     },
     {
@@ -66,10 +67,10 @@
           "owner": "forgejo",
           "name": "runner"
         },
-        "sha": "0e61343d1cb98d2a381d0d18f34aea408e66e4d2"
+        "sha": "5f2dc97813fafe05068b9057fd6a716b8abd5b96"
       },
-      "sha": "0e61343d1cb98d2a381d0d18f34aea408e66e4d2",
-      "message": "fix: update lxc-helpers to v1.1.4 (#1800)\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1800\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>\n",
+      "sha": "5f2dc97813fafe05068b9057fd6a716b8abd5b96",
+      "message": "test: fix flakyness in tests (#1817)\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1817\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>\n",
       "author": {
         "actor": {
           "forge": "forgejo",
@@ -83,31 +84,31 @@
         },
         "name": "Michael Kriese",
         "email": "redacted@example.invalid",
-        "date": "2026-11-19T13:18:07.000Z"
+        "date": "2026-11-27T01:07:08.000Z"
       },
       "committer": {
         "actor": {
           "forge": "forgejo",
           "instance": "code.forgejo.org",
-          "login": "viceice",
-          "id": "8",
-          "name": "Michael Kriese",
-          "avatarUrl": "https://code.forgejo.org/avatars/3da6c3c7dde0a4bb3db897f012f99e64684eaebeefbe49621b0ac43c18702c9b",
-          "url": "https://code.forgejo.org/viceice",
+          "login": "mfenniak",
+          "id": "1324",
+          "name": "Mathieu Fenniak",
+          "avatarUrl": "https://code.forgejo.org/avatars/02690dbc4a237b1617d46226d6132729cd0a2534d161edd6f7788708b68654c8",
+          "url": "https://code.forgejo.org/mfenniak",
           "isBotHint": false
         },
-        "name": "Michael Kriese",
+        "name": "Mathieu Fenniak",
         "email": "redacted@example.invalid",
-        "date": "2026-11-19T13:18:07.000Z"
+        "date": "2026-11-27T01:07:08.000Z"
       },
       "parents": [
-        "649b2e5eba37f03e14e7dbbbc2079fbad2e3e03e"
+        "f41ca906a5223720e7ac15fde11804c0899fb50d"
       ],
-      "url": "https://code.forgejo.org/forgejo/runner/commit/0e61343d1cb98d2a381d0d18f34aea408e66e4d2",
+      "url": "https://code.forgejo.org/forgejo/runner/commit/5f2dc97813fafe05068b9057fd6a716b8abd5b96",
       "stats": {
-        "additions": 25,
-        "deletions": 2,
-        "total": 27
+        "additions": 1,
+        "deletions": 0,
+        "total": 1
       }
     }
   ],

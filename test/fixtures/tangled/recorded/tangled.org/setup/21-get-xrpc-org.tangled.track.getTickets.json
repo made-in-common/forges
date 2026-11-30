@@ -1,0 +1,33 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.tangled.org/xrpc/org.tangled.track.getTickets?uris=at%3A%2F%2Fdid%3Aplc%3Amnfsgqhjrebz5jdw5obnkzt4%2Forg.tangled.track.ticket%2F1050"
+  },
+  "response": {
+    "status": 200,
+    "headers": {},
+    "body": {
+      "items": [
+        {
+          "cid": "bafyreib54nw2kegxfkxi7sfziw4lwciuoyenhzfdce7kxqgbiwmscupkqe",
+          "uri": "at://did:plc:mnfsgqhjrebz5jdw5obnkzt4/org.tangled.track.ticket/1050",
+          "value": {
+            "$type": "org.tangled.track.ticket",
+            "body": {
+              "$type": "org.tangled.markup.markdown",
+              "text": "Lighting and collateral damage were behind debug toggles that defaulted off, so missions never had darkness, smashed fixtures or furniture collateral. Both now ship on; the debug menu still switches each off for a run.\n\n- `LightingEnabled` and `PropsEnabled` default on. The unit-test harness keeps them off so tests of other systems keep the view they were written against; mission tests that need to see a spawned target run at daylight.\n- Missions still default to night: only lit cells show people, which is the design.\n- The route report's lit map now enables lighting instead of toggling the new default off, and the facility row runs the shipped lighting.\n\nBalance (`scripts/balance-report.sh --seeds 8`, completed runs):\n\n| map | before | after |\n|---|---:|---:|\n| facility | 70/168 (42%) | 53/168 (32%) |\n| floors-1-4 (lights off) | 0/168 | 0/168 |\n| floors-1-4-lit | 1/168 | 2/168 |\n\nNo run stalls (0 stuck) before or after, and every fresh archetype still clears the facility in the route-report gate.\n\nVerified with `scripts/ci.sh --affected`, `scripts/wasm-test.sh`, and `cargo nextest run -p protokill` (803 passed).\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n"
+            },
+            "createdAt": "2026-11-29T16:06:01Z",
+            "state": "completed",
+            "targetBranch": "main",
+            "title": {
+              "$type": "org.tangled.markup.markdown#inline",
+              "text": "feat(senses): run lighting and collateral in every mission"
+            },
+            "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
+          }
+        }
+      ]
+    }
+  }
+}

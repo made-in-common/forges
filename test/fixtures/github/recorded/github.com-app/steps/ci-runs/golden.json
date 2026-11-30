@@ -10,108 +10,108 @@
           "owner": "h3js",
           "name": "h3"
         },
-        "id": "39134083187"
-      },
-      "name": "publish",
-      "state": "failure",
-      "stateRaw": "completed",
-      "number": "95",
-      "eventRaw": "workflow_run",
-      "branch": "main",
-      "sha": "48d650be89422cd5d06f4cd7a02fcbf4300d96df",
-      "url": "https://github.com/h3js/h3/actions/runs/39134083187",
-      "actor": {
-        "forge": "github",
-        "instance": "github.com",
-        "login": "pi0x",
-        "id": "286783767",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?v=4",
-        "url": "https://github.com/pi0x",
-        "typeRaw": "User",
-        "isBotHint": false
-      },
-      "createdAt": "2026-10-18T14:00:56.000Z",
-      "startedAt": "2026-10-18T14:00:56.000Z",
-      "completedAt": "2026-10-18T14:01:18.000Z"
-    },
-    {
-      "ref": {
-        "forge": "github",
-        "instance": "github.com",
-        "repo": {
-          "forge": "github",
-          "instance": "github.com",
-          "owner": "h3js",
-          "name": "h3"
-        },
-        "id": "39134017969"
-      },
-      "name": "ci",
-      "state": "success",
-      "stateRaw": "completed",
-      "number": "4797",
-      "eventRaw": "push",
-      "branch": "main",
-      "sha": "48d650be89422cd5d06f4cd7a02fcbf4300d96df",
-      "url": "https://github.com/h3js/h3/actions/runs/39134017969",
-      "actor": {
-        "forge": "github",
-        "instance": "github.com",
-        "login": "pi0x",
-        "id": "286783767",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?v=4",
-        "url": "https://github.com/pi0x",
-        "typeRaw": "User",
-        "isBotHint": false
-      },
-      "createdAt": "2026-10-18T14:00:09.000Z",
-      "startedAt": "2026-10-18T14:00:09.000Z",
-      "completedAt": "2026-10-18T14:00:54.000Z"
-    },
-    {
-      "ref": {
-        "forge": "github",
-        "instance": "github.com",
-        "repo": {
-          "forge": "github",
-          "instance": "github.com",
-          "owner": "h3js",
-          "name": "h3"
-        },
-        "id": "39134017655"
+        "id": "46098698337"
       },
       "name": "autofix.ci",
-      "state": "success",
+      "state": "failure",
       "stateRaw": "completed",
-      "number": "4304",
-      "eventRaw": "push",
-      "branch": "main",
-      "sha": "48d650be89422cd5d06f4cd7a02fcbf4300d96df",
-      "url": "https://github.com/h3js/h3/actions/runs/39134017655",
+      "number": "4408",
+      "eventRaw": "pull_request",
+      "branch": "docs/h3-ecosystem",
+      "sha": "2a926d19167aae05723c5edc99e93ebf90c49dae",
+      "url": "https://github.com/h3js/h3/actions/runs/46098698337",
       "actor": {
         "forge": "github",
         "instance": "github.com",
-        "login": "pi0x",
-        "id": "286783767",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?v=4",
-        "url": "https://github.com/pi0x",
+        "login": "07rjain",
+        "id": "37180068",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/37180068?v=4",
+        "url": "https://github.com/07rjain",
         "typeRaw": "User",
         "isBotHint": false
       },
-      "createdAt": "2026-10-18T14:00:09.000Z",
-      "startedAt": "2026-10-18T14:00:09.000Z",
-      "completedAt": "2026-10-18T14:00:26.000Z"
+      "createdAt": "2026-11-28T02:33:54.000Z",
+      "startedAt": "2026-11-28T02:33:54.000Z",
+      "completedAt": "2026-11-28T02:33:54.000Z"
+    },
+    {
+      "ref": {
+        "forge": "github",
+        "instance": "github.com",
+        "repo": {
+          "forge": "github",
+          "instance": "github.com",
+          "owner": "h3js",
+          "name": "h3"
+        },
+        "id": "46098698284"
+      },
+      "name": "ci",
+      "state": "failure",
+      "stateRaw": "completed",
+      "number": "4901",
+      "eventRaw": "pull_request",
+      "branch": "docs/h3-ecosystem",
+      "sha": "2a926d19167aae05723c5edc99e93ebf90c49dae",
+      "url": "https://github.com/h3js/h3/actions/runs/46098698284",
+      "actor": {
+        "forge": "github",
+        "instance": "github.com",
+        "login": "07rjain",
+        "id": "37180068",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/37180068?v=4",
+        "url": "https://github.com/07rjain",
+        "typeRaw": "User",
+        "isBotHint": false
+      },
+      "createdAt": "2026-11-28T02:33:54.000Z",
+      "startedAt": "2026-11-28T02:33:54.000Z",
+      "completedAt": "2026-11-28T02:33:54.000Z"
+    },
+    {
+      "ref": {
+        "forge": "github",
+        "instance": "github.com",
+        "repo": {
+          "forge": "github",
+          "instance": "github.com",
+          "owner": "h3js",
+          "name": "h3"
+        },
+        "id": "46096839901"
+      },
+      "name": "autofix.ci",
+      "state": "failure",
+      "stateRaw": "completed",
+      "number": "4407",
+      "eventRaw": "pull_request",
+      "branch": "docs/h3-ecosystem",
+      "sha": "24ed0fd727d51ad838fa128731082feb4a49c34d",
+      "url": "https://github.com/h3js/h3/actions/runs/46096839901",
+      "actor": {
+        "forge": "github",
+        "instance": "github.com",
+        "login": "07rjain",
+        "id": "37180068",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/37180068?v=4",
+        "url": "https://github.com/07rjain",
+        "typeRaw": "User",
+        "isBotHint": false
+      },
+      "createdAt": "2026-11-28T02:11:35.000Z",
+      "startedAt": "2026-11-28T02:11:35.000Z",
+      "completedAt": "2026-11-28T02:11:35.000Z"
     }
   ],
-  "total": 3106,
+  "total": 2589,
   "cursor": {
     "nextUrl": "https://api.github.com/repositories/313641207/actions/runs?per_page=3&page=2",
-    "etag": "W/\"96d048d28bd43f87ba2646db36b0d1fa13ab6022f6e735aecd758f66a9c9872b\""
+    "etag": "W/\"0e86c09abcd6ae423c63f6e24567418e7a15b37f1518c4f86bebfd80b55c2db6\""
   },
-  "etag": "W/\"96d048d28bd43f87ba2646db36b0d1fa13ab6022f6e735aecd758f66a9c9872b\"",
+  "etag": "W/\"0e86c09abcd6ae423c63f6e24567418e7a15b37f1518c4f86bebfd80b55c2db6\"",
   "rateLimit": {
     "limit": 5000,
-    "remaining": 4961,
+    "remaining": 4952,
     "resetAt": "<now>",
     "resource": "core"
   }

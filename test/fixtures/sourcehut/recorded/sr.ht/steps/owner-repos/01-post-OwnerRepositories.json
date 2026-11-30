@@ -17,13 +17,13 @@
       "data": {
         "user": {
           "repositories": {
-            "cursor": "gAAAAABq1ztn8BDES-xVXhr1tM4kpcGVR7uRrypmvoMOVFwUK8q54LqT8GKc0Wfia_KWGGThRUNoZl62ZrKVYbO0MzhSkVPJBBESOr_6xFZucT0LRTLWGqck0OLzgXo03Zj64Vd_Dpl0u1COl1bUnKuzwe--wJThCw==",
+            "cursor": "gAAAAABrDPvZKfQ-HX6poaMHmUuz8FyMfgbwisLl26gVXCxi9DI0kVB9RyHXwT5BIZaMpCzoKlCfBiWlfsl8tl9CtB_rR_rtjQ3AeXh0V1uD5aRjsjyszi6m4d72amQoIDYJo90aIXmfTgk68DiMzJCfu1ZCm2iwcw==",
             "results": [
               {
                 "id": 557862,
                 "rid": "06g54tddzns453p8npt38j9570",
                 "created": "2026-08-30T11:24:12.665697Z",
-                "updated": "2026-10-20T09:35:29.527698Z",
+                "updated": "2026-11-29T17:39:37.808869Z",
                 "owner": {
                   "canonicalName": "~sircmpwn",
                   "id": 3,
@@ -39,15 +39,15 @@
                 "visibility": "PUBLIC",
                 "HEAD": {
                   "name": "refs/heads/main",
-                  "target": "f1ecbf2626639b9c24f78ece219b0b714d3c31d3"
+                  "target": "6e54b074d54d64f93dc230187828b0218acf857e"
                 },
                 "access": "RO"
               },
               {
-                "id": 126,
-                "rid": "06dy9xv8w5s9n3hty5w9sjcxfm",
-                "created": "2018-06-09T01:16:11.199595Z",
-                "updated": "2026-10-20T09:13:38.460315Z",
+                "id": 40974,
+                "rid": "06dy9xv7rszwx105s6c4gnnjtr",
+                "created": "2021-01-22T16:55:07.334951Z",
+                "updated": "2026-11-29T17:37:02.081078Z",
                 "owner": {
                   "canonicalName": "~sircmpwn",
                   "id": 3,
@@ -58,20 +58,20 @@
                   "location": "Netherlands",
                   "bio": "I write code."
                 },
-                "name": "lists.sr.ht",
-                "description": "sr.ht mailing list service",
+                "name": "hare",
+                "description": "The Hare programming language",
                 "visibility": "PUBLIC",
                 "HEAD": {
                   "name": "refs/heads/master",
-                  "target": "89340e184e593712c17ca810ca8c1f2ebf841ece"
+                  "target": "4039bd64dfb728daa4b07670c699f106a066c28c"
                 },
                 "access": "RO"
               },
               {
-                "id": 56,
-                "rid": "06dy9xvcznw5x01ay15622y1zm",
-                "created": "2017-11-14T01:06:57.488813Z",
-                "updated": "2026-10-20T09:09:16.066676Z",
+                "id": 1,
+                "rid": "06dy9xvcrnr3k1j7011q71243m",
+                "created": "2017-04-02T18:07:01.232203Z",
+                "updated": "2026-11-29T08:35:15.923117Z",
                 "owner": {
                   "canonicalName": "~sircmpwn",
                   "id": 3,
@@ -82,12 +82,12 @@
                   "location": "Netherlands",
                   "bio": "I write code."
                 },
-                "name": "sr.ht-apkbuilds",
-                "description": "Alpine packages for sr.ht",
+                "name": "git.sr.ht",
+                "description": "sr.ht git services",
                 "visibility": "PUBLIC",
                 "HEAD": {
                   "name": "refs/heads/master",
-                  "target": "545789b49e0a5930f536f087963907472cb0e7c3"
+                  "target": "8d1eda7595f5d35b9d3f82e309166832f6ab96d6"
                 },
                 "access": "RO"
               }

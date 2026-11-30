@@ -6,49 +6,49 @@
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"3101d590e62ac7a5749b053fc24d58ae\"",
+      "etag": "W/\"04d04f027af1a7ecf51ec9cea165692d\"",
       "ratelimit-limit": "500",
-      "ratelimit-remaining": "442",
-      "ratelimit-reset": "1792384860",
+      "ratelimit-remaining": "440",
+      "ratelimit-reset": "1796013180",
       "ratelimit-name": "throttle_unauthenticated_api"
     },
     "body": {
-      "id": "e74ebf81debb9e3d1eec70a7e4a82a15031315ad",
-      "short_id": "e74ebf81",
-      "created_at": "2026-10-19T12:02:22.000+10:00",
+      "id": "2e820aff5e820b3ec9499534ec08f721a5fec72b",
+      "short_id": "2e820aff",
+      "created_at": "2026-11-30T13:36:21.000+10:00",
       "parent_ids": [
-        "5573de7d6e2fcca141eacf6052ec746bf245bf0a",
-        "d5034f1360ab44a22989cd0d4c97f1bf97214759"
+        "2a18e6b1091db99055ea5cd3c638bd481445a407",
+        "134e511d9c6cd39932ce56d67324676e8adb8e38"
       ],
-      "title": "Merge branch '8593-issue-list-date-filters' into 'main'",
-      "message": "Merge branch '8593-issue-list-date-filters' into 'main'\n\nfeat(issue): add date filters to issue list\n\nSee merge request https://gitlab.com/gitlab-org/cli/-/merge_requests/4063\n\nMerged-by: Jay McCure <redacted@example.invalid>\nApproved-by: GitLab Duo <redacted@example.invalid>\nApproved-by: Jay McCure <redacted@example.invalid>\nReviewed-by: GitLab Duo <redacted@example.invalid>\nCo-authored-by: Hamza Hassanain <redacted@example.invalid>",
+      "title": "Merge branch '8593-date-only-relative-values' into 'main'",
+      "message": "Merge branch '8593-date-only-relative-values' into 'main'\n\nfeat(list): accept relative dates in date flags\n\nCloses #8593\n\nSee merge request https://gitlab.com/gitlab-org/cli/-/merge_requests/4307\n\nMerged-by: Jay McCure <redacted@example.invalid>\nApproved-by: GitLab Duo <redacted@example.invalid>\nApproved-by: Jay McCure <redacted@example.invalid>\nCo-authored-by: Hamza Hassanain <redacted@example.invalid>",
       "author_name": "Jay McCure",
       "author_email": "redacted@example.invalid",
-      "authored_date": "2026-10-19T12:02:22.000+10:00",
+      "authored_date": "2026-11-30T13:36:21.000+10:00",
       "committer_name": "GitLab",
       "committer_email": "redacted@example.invalid",
-      "committed_date": "2026-10-19T12:02:22.000+10:00",
+      "committed_date": "2026-11-30T13:36:21.000+10:00",
       "trailers": {},
       "extended_trailers": {},
-      "web_url": "https://gitlab.com/gitlab-org/cli/-/commit/e74ebf81debb9e3d1eec70a7e4a82a15031315ad",
+      "web_url": "https://gitlab.com/gitlab-org/cli/-/commit/2e820aff5e820b3ec9499534ec08f721a5fec72b",
       "stats": {
-        "additions": 203,
-        "deletions": 1,
-        "total": 204
+        "additions": 923,
+        "deletions": 79,
+        "total": 1002
       },
       "status": "success",
       "project_id": 34675721,
       "last_pipeline": {
-        "id": 2961304567,
-        "iid": 15538,
+        "id": 3130264686,
+        "iid": 19380,
         "project_id": 34675721,
-        "sha": "e74ebf81debb9e3d1eec70a7e4a82a15031315ad",
+        "sha": "2e820aff5e820b3ec9499534ec08f721a5fec72b",
         "ref": "main",
         "status": "success",
         "source": "push",
-        "created_at": "2026-10-19T02:02:25.218Z",
-        "updated_at": "2026-10-19T02:21:35.568Z",
-        "web_url": "https://gitlab.com/gitlab-org/cli/-/pipelines/2961304567"
+        "created_at": "2026-11-30T03:36:24.957Z",
+        "updated_at": "2026-11-30T03:47:08.877Z",
+        "web_url": "https://gitlab.com/gitlab-org/cli/-/pipelines/3130264686"
       }
     }
   }

@@ -10,6 +10,167 @@
           "owner": "gitea",
           "name": "cli"
         },
+        "sha": "76e2ba0387347990ed29fe4d62a9f34c7cca7606e6c32e102bcc255808cdb525"
+      },
+      "sha": "76e2ba0387347990ed29fe4d62a9f34c7cca7606e6c32e102bcc255808cdb525",
+      "message": "feat(webhook): allow setting a name for a webhook (#136)\n\nfixes #135\n\nAssisted by: Claude Code\n\nReviewed-on: https://gitea.com/gitea/cli/pulls/136\nReviewed-by: bircni <redacted@example.invalid>\nCo-authored-by: techknowlogick <redacted@example.invalid>\n",
+      "author": {
+        "actor": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "login": "techknowlogick",
+          "id": "9",
+          "avatarUrl": "https://gitea.com/avatars/9b588dd0b384d6f6ae841c5d62302033",
+          "url": "https://gitea.com/techknowlogick",
+          "isBotHint": false
+        },
+        "name": "techknowlogick",
+        "email": "redacted@example.invalid",
+        "date": "2026-11-27T17:15:23.000Z"
+      },
+      "committer": {
+        "actor": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "login": "bircni",
+          "id": "173651",
+          "name": "bircni",
+          "avatarUrl": "https://gitea.com/avatars/9b753b6bef510146768e173e70a1a3904a76262c3a0b95e6579d06976650f3d4",
+          "url": "https://gitea.com/bircni",
+          "isBotHint": false
+        },
+        "name": "bircni",
+        "email": "redacted@example.invalid",
+        "date": "2026-11-27T17:15:23.000Z"
+      },
+      "parents": [
+        "5e749c3f423d7a79fc4930690b1b66ef5a6279f11f952f20adf9c93c72249d82"
+      ],
+      "url": "https://gitea.com/gitea/cli/commit/76e2ba0387347990ed29fe4d62a9f34c7cca7606e6c32e102bcc255808cdb525",
+      "stats": {
+        "additions": 81,
+        "deletions": 8,
+        "total": 89
+      },
+      "files": [
+        {
+          "path": "internal/app/validation_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/webhooks.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/webhooks_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/webhooks.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/webhooks_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "sha": "5e749c3f423d7a79fc4930690b1b66ef5a6279f11f952f20adf9c93c72249d82"
+      },
+      "sha": "5e749c3f423d7a79fc4930690b1b66ef5a6279f11f952f20adf9c93c72249d82",
+      "message": "feat(config): add update_notifier setting (#134)\n\nTurning the update notification off needed `GITEA_CLI_NO_UPDATE_NOTIFIER` in the shell profile, which is easy to miss and not persistent for people who installed gt with a package manager. `gt config set update_notifier disabled` now turns the release check off as well; the environment variable keeps working and shows up as the source in `gt config get update_notifier --show-source`.\n\nCloses https://gitea.com/gitea/cli/issues/133\n\nReviewed-on: https://gitea.com/gitea/cli/pulls/134\nReviewed-by: silverwind <redacted@example.invalid>\n",
+      "author": {
+        "actor": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "login": "bircni",
+          "id": "173651",
+          "name": "bircni",
+          "avatarUrl": "https://gitea.com/avatars/9b753b6bef510146768e173e70a1a3904a76262c3a0b95e6579d06976650f3d4",
+          "url": "https://gitea.com/bircni",
+          "isBotHint": false
+        },
+        "name": "bircni",
+        "email": "redacted@example.invalid",
+        "date": "2026-11-27T16:56:57.000Z"
+      },
+      "committer": {
+        "actor": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "login": "bircni",
+          "id": "173651",
+          "name": "bircni",
+          "avatarUrl": "https://gitea.com/avatars/9b753b6bef510146768e173e70a1a3904a76262c3a0b95e6579d06976650f3d4",
+          "url": "https://gitea.com/bircni",
+          "isBotHint": false
+        },
+        "name": "bircni",
+        "email": "redacted@example.invalid",
+        "date": "2026-11-27T16:56:57.000Z"
+      },
+      "parents": [
+        "fb49fb39e4fdc353af5147ded9ae8e21736d28d9944b116d9402c30b85cdb7b0"
+      ],
+      "url": "https://gitea.com/gitea/cli/commit/5e749c3f423d7a79fc4930690b1b66ef5a6279f11f952f20adf9c93c72249d82",
+      "stats": {
+        "additions": 44,
+        "deletions": 23,
+        "total": 67
+      },
+      "files": [
+        {
+          "path": "internal/app/app.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/config.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/upgrade.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/upgrade_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/settings/store.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
         "sha": "fb49fb39e4fdc353af5147ded9ae8e21736d28d9944b116d9402c30b85cdb7b0"
       },
       "sha": "fb49fb39e4fdc353af5147ded9ae8e21736d28d9944b116d9402c30b85cdb7b0",
@@ -70,366 +231,9 @@
           "statusRaw": "modified"
         }
       ]
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "sha": "2c36ce96a1efd1bcd06264b2f62160c49feb6fe32705c78264c45c8bd3442d25"
-      },
-      "sha": "2c36ce96a1efd1bcd06264b2f62160c49feb6fe32705c78264c45c8bd3442d25",
-      "message": "fix: fix issue, pull request, commit and status edge cases (#120)\n\n`gt issue create --blocked-by/--blocking` created the issue and then failed on a missing dependency; missing issues are now refused first. Pin, unpin and unlock acted again on items already in that state; like lock and gh, they now report it and change nothing, and issue and pull request JSON gains `locked` (and `pinned` for pull requests). Merging a pull request blocked by an open dependency surfaced a bare server error; it now names the blocking issues, and `gt pr view` tells a deleted head branch or open blockers apart from conflicts. `gt pr checks --required` named the head branch instead of the base branch. `gt commit pr` printed nothing without `--json` and failed on abbreviated SHAs. `gt status --json` printed `mentions: null`. `gt pr review --pending` named the wrong flag in its body error, `gt pr review reply` checked an empty body only after a request, and `gt time cancel` asked to discard a stopwatch that was not running.\n\nReviewed-on: https://gitea.com/gitea/cli/pulls/120\n",
-      "author": {
-        "actor": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "login": "bircni",
-          "id": "173651",
-          "name": "bircni",
-          "avatarUrl": "https://gitea.com/avatars/9b753b6bef510146768e173e70a1a3904a76262c3a0b95e6579d06976650f3d4",
-          "url": "https://gitea.com/bircni",
-          "isBotHint": false
-        },
-        "name": "bircni",
-        "email": "redacted@example.invalid",
-        "date": "2026-11-18T20:14:31.000Z"
-      },
-      "committer": {
-        "actor": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "login": "bircni",
-          "id": "173651",
-          "name": "bircni",
-          "avatarUrl": "https://gitea.com/avatars/9b753b6bef510146768e173e70a1a3904a76262c3a0b95e6579d06976650f3d4",
-          "url": "https://gitea.com/bircni",
-          "isBotHint": false
-        },
-        "name": "bircni",
-        "email": "redacted@example.invalid",
-        "date": "2026-11-18T20:14:31.000Z"
-      },
-      "parents": [
-        "b5f9df9aa4aa3153d5e21c57bbbeed7d95bd8f726c0849d030a5acd24ddf7112"
-      ],
-      "url": "https://gitea.com/gitea/cli/commit/2c36ce96a1efd1bcd06264b2f62160c49feb6fe32705c78264c45c8bd3442d25",
-      "stats": {
-        "additions": 352,
-        "deletions": 161,
-        "total": 513
-      },
-      "files": [
-        {
-          "path": "internal/app/commits.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/app/commits_test.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/app/discussion_view.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/app/discussion_view_test.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/app/dry_run_test.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/app/dry_run_writes_test.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/app/issue_actions.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/app/issue_actions_integration_test.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/app/issue_actions_test.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/app/issue_edit.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/app/issues.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/app/list_options_integration_test.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/app/list_options_test.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/app/pull_actions.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/app/pull_actions_integration_test.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/app/pull_actions_test.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/app/pull_mutations.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/app/pull_mutations_test.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/app/pull_options_integration_test.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/app/pull_options_test.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/app/pull_review.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/app/pulls.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/app/testdata/schema.json.txt",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/app/time.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/app/time_stopwatch_test.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/app/validation_test.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/services/checks.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/services/commits.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/services/issue_dependencies.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/services/issues.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/services/pulls.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/services/raw.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/services/status.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/services/status_test.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/services/time.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        }
-      ]
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "sha": "b5f9df9aa4aa3153d5e21c57bbbeed7d95bd8f726c0849d030a5acd24ddf7112"
-      },
-      "sha": "b5f9df9aa4aa3153d5e21c57bbbeed7d95bd8f726c0849d030a5acd24ddf7112",
-      "message": "fix: harden extensions, debug output, artifact names and Actions values (#119)\n\nLocal extensions ran whatever was at their recorded path. gt now follows links and refuses the target unless it is a regular file owned by the user or root that not every user can write to or replace. Group-writable files stay allowed for user-private groups. A missing one points to `gt extension remove`, and `gt extension list` marks it.\n\nThe commit an extension install resolves was printed and passed to git unchecked. It must now be a full commit ID.\n\n`--debug` printed transport errors, which can quote server text, unfiltered.\n\n`gt run download` used artifact names as directory names with weaker checks than `--zip`, and stopped on a bad name only after writing earlier artifacts. All names are now checked first.\n\n`secret set` and `variable set` silently changed values that were not UTF-8. They now refuse them.\n\nReviewed-on: https://gitea.com/gitea/cli/pulls/119\n",
-      "author": {
-        "actor": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "login": "bircni",
-          "id": "173651",
-          "name": "bircni",
-          "avatarUrl": "https://gitea.com/avatars/9b753b6bef510146768e173e70a1a3904a76262c3a0b95e6579d06976650f3d4",
-          "url": "https://gitea.com/bircni",
-          "isBotHint": false
-        },
-        "name": "bircni",
-        "email": "redacted@example.invalid",
-        "date": "2026-11-18T20:13:13.000Z"
-      },
-      "committer": {
-        "actor": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "login": "bircni",
-          "id": "173651",
-          "name": "bircni",
-          "avatarUrl": "https://gitea.com/avatars/9b753b6bef510146768e173e70a1a3904a76262c3a0b95e6579d06976650f3d4",
-          "url": "https://gitea.com/bircni",
-          "isBotHint": false
-        },
-        "name": "bircni",
-        "email": "redacted@example.invalid",
-        "date": "2026-11-18T20:13:13.000Z"
-      },
-      "parents": [
-        "b90bf8934e11e8c8f0dff9267f75d430441d27487bf0a098777a0d4c3f899095"
-      ],
-      "url": "https://gitea.com/gitea/cli/commit/b5f9df9aa4aa3153d5e21c57bbbeed7d95bd8f726c0849d030a5acd24ddf7112",
-      "stats": {
-        "additions": 194,
-        "deletions": 33,
-        "total": 227
-      },
-      "files": [
-        {
-          "path": "internal/app/action_values.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/app/artifacts.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/app/artifacts_test.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/app/extension_commands.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/app/extension_install.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/app/extensions.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/app/extensions_test.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/app/testdata/schema.json.txt",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/app/validation_test.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/extensions/run_unix.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/extensions/run_windows.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/extensions/verify.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/transport/client_test.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/transport/debug.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        }
-      ]
     }
   ],
-  "total": 841,
+  "total": 843,
   "cursor": {
     "nextUrl": "https://gitea.com/api/v1/repos/gitea/cli/commits?limit=3&page=2"
   }

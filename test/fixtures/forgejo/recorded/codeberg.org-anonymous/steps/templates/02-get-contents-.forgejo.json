@@ -6,7 +6,7 @@
   "response": {
     "status": 200,
     "headers": {
-      "ratelimit": "\"baseline\";r=1907;t=600",
+      "ratelimit": "\"baseline\";r=1908;t=600",
       "ratelimit-policy": "\"baseline\";q=2000;w=600"
     },
     "body": [
@@ -189,9 +189,9 @@
       {
         "name": "workflows",
         "path": ".forgejo/workflows",
-        "sha": "6ed03112fe8b24dd66a4c96aad4f9940a364733f",
-        "last_commit_sha": "9ddd410a13b7dff70f3d9f883375518420b90240",
-        "last_commit_when": "2026-11-21T19:35:16+01:00",
+        "sha": "772572a6f184a7c0e4f3cfce3d1518ea81cac1b1",
+        "last_commit_sha": "2cd77d5a656efd78022cb286b9babf5323eca3cb",
+        "last_commit_when": "2026-11-27T20:55:22+01:00",
         "type": "dir",
         "size": 0,
         "encoding": null,
@@ -199,12 +199,12 @@
         "target": null,
         "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/contents/.forgejo/workflows?ref=forgejo",
         "html_url": "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/.forgejo/workflows",
-        "git_url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/blobs/6ed03112fe8b24dd66a4c96aad4f9940a364733f",
+        "git_url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/blobs/772572a6f184a7c0e4f3cfce3d1518ea81cac1b1",
         "download_url": null,
         "submodule_git_url": null,
         "_links": {
           "self": "https://codeberg.org/api/v1/repos/forgejo/forgejo/contents/.forgejo/workflows?ref=forgejo",
-          "git": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/blobs/6ed03112fe8b24dd66a4c96aad4f9940a364733f",
+          "git": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/blobs/772572a6f184a7c0e4f3cfce3d1518ea81cac1b1",
           "html": "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/.forgejo/workflows"
         }
       }

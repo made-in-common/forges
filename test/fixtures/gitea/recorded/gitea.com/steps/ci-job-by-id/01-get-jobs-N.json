@@ -1,121 +1,152 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://gitea.com/api/v1/repos/gitea/cli/actions/jobs/1847474"
+    "url": "https://gitea.com/api/v1/repos/gitea/cli/actions/jobs/1982862"
   },
   "response": {
     "status": 200,
     "headers": {},
     "body": {
-      "id": 1847474,
-      "url": "https://gitea.com/api/v1/repos/gitea/cli/actions/jobs/1847474",
-      "html_url": "https://gitea.com/gitea/cli/actions/runs/1287616/jobs/1847474",
-      "run_id": 1287616,
-      "run_url": "https://gitea.com/api/v1/repos/gitea/cli/actions/runs/1287616",
-      "name": "goreleaser",
+      "id": 1982862,
+      "url": "https://gitea.com/api/v1/repos/gitea/cli/actions/jobs/1982862",
+      "html_url": "https://gitea.com/gitea/cli/actions/runs/1347499/jobs/1982862",
+      "run_id": 1347499,
+      "run_url": "https://gitea.com/api/v1/repos/gitea/cli/actions/runs/1347499",
+      "name": "Lint Build And Unit Coverage",
       "labels": [
         "ubuntu-latest"
       ],
       "run_attempt": 1,
-      "head_sha": "fb49fb39e4fdc353af5147ded9ae8e21736d28d9944b116d9402c30b85cdb7b0",
-      "head_branch": "main",
+      "head_sha": "4259fa8bb1642d73c65d999c43408fdd1360a9fe0d99e8be17da2a17e946d298",
       "status": "completed",
       "conclusion": "success",
-      "runner_id": 4769,
-      "runner_name": "d-gitea-com-gitea-org-0002",
+      "runner_id": 4768,
+      "runner_name": "d-gitea-com-gitea-org-0001",
       "steps": [
         {
           "name": "Set up job",
           "number": 0,
           "status": "completed",
           "conclusion": "success",
-          "started_at": "2026-11-20T17:51:47Z",
-          "completed_at": "2026-11-20T17:51:47Z"
+          "started_at": "2026-11-30T00:04:36Z",
+          "completed_at": "2026-11-30T00:04:36Z"
         },
         {
           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
           "number": 1,
           "status": "completed",
           "conclusion": "success",
-          "started_at": "2026-11-20T17:51:47Z",
-          "completed_at": "2026-11-20T17:51:50Z"
-        },
-        {
-          "name": "Run git fetch --force --tags",
-          "number": 2,
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-11-20T17:51:50Z",
-          "completed_at": "2026-11-20T17:51:50Z"
-        },
-        {
-          "name": "check R2 configuration",
-          "number": 3,
-          "status": "completed",
-          "conclusion": "success",
-          "started_at": "2026-11-20T17:51:50Z",
-          "completed_at": "2026-11-20T17:51:50Z"
+          "started_at": "2026-11-30T00:04:36Z",
+          "completed_at": "2026-11-30T00:04:37Z"
         },
         {
           "name": "Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
+          "number": 2,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T00:04:37Z",
+          "completed_at": "2026-11-30T00:04:45Z"
+        },
+        {
+          "name": "Clean",
+          "number": 3,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T00:04:45Z",
+          "completed_at": "2026-11-30T00:04:46Z"
+        },
+        {
+          "name": "Vet",
           "number": 4,
           "status": "completed",
           "conclusion": "success",
-          "started_at": "2026-11-20T17:51:50Z",
-          "completed_at": "2026-11-20T17:52:19Z"
+          "started_at": "2026-11-30T00:04:46Z",
+          "completed_at": "2026-11-30T00:05:11Z"
         },
         {
-          "name": "import gpg",
+          "name": "Lint",
           "number": 5,
           "status": "completed",
           "conclusion": "success",
-          "started_at": "2026-11-20T17:52:19Z",
-          "completed_at": "2026-11-20T17:52:20Z"
+          "started_at": "2026-11-30T00:05:11Z",
+          "completed_at": "2026-11-30T00:05:42Z"
         },
         {
-          "name": "goreleaser",
+          "name": "Check deadcode",
           "number": 6,
           "status": "completed",
           "conclusion": "success",
-          "started_at": "2026-11-20T17:52:20Z",
-          "completed_at": "2026-11-20T17:53:41Z"
+          "started_at": "2026-11-30T00:05:42Z",
+          "completed_at": "2026-11-30T00:05:46Z"
         },
         {
-          "name": "Post import gpg",
+          "name": "Check tidy",
           "number": 7,
           "status": "completed",
           "conclusion": "success",
-          "started_at": "2026-11-20T17:53:41Z",
-          "completed_at": "2026-11-20T17:53:41Z"
+          "started_at": "2026-11-30T00:05:46Z",
+          "completed_at": "2026-11-30T00:05:47Z"
         },
         {
-          "name": "Post Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
+          "name": "Check formatting",
           "number": 8,
           "status": "completed",
           "conclusion": "success",
-          "started_at": "2026-11-20T17:53:41Z",
-          "completed_at": "2026-11-20T17:53:42Z"
+          "started_at": "2026-11-30T00:05:47Z",
+          "completed_at": "2026-11-30T00:05:49Z"
         },
         {
-          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "name": "Build",
           "number": 9,
           "status": "completed",
           "conclusion": "success",
-          "started_at": "2026-11-20T17:53:42Z",
-          "completed_at": "2026-11-20T17:53:42Z"
+          "started_at": "2026-11-30T00:05:49Z",
+          "completed_at": "2026-11-30T00:05:50Z"
         },
         {
-          "name": "Complete job",
+          "name": "Vet the other release systems",
           "number": 10,
           "status": "completed",
           "conclusion": "success",
-          "started_at": "2026-11-20T17:53:42Z",
-          "completed_at": "2026-11-20T17:53:53Z"
+          "started_at": "2026-11-30T00:05:50Z",
+          "completed_at": "2026-11-30T00:07:03Z"
+        },
+        {
+          "name": "Unit test and coverage",
+          "number": 11,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T00:07:04Z",
+          "completed_at": "2026-11-30T00:09:56Z"
+        },
+        {
+          "name": "Post Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
+          "number": 12,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T00:09:56Z",
+          "completed_at": "2026-11-30T00:10:03Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 13,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T00:10:03Z",
+          "completed_at": "2026-11-30T00:10:05Z"
+        },
+        {
+          "name": "Complete job",
+          "number": 14,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-30T00:10:05Z",
+          "completed_at": "2026-11-30T00:10:08Z"
         }
       ],
-      "created_at": "2026-11-20T17:50:40Z",
-      "started_at": "2026-11-20T17:51:45Z",
-      "completed_at": "2026-11-20T17:53:53Z"
+      "created_at": "2026-11-30T00:04:22Z",
+      "started_at": "2026-11-30T00:04:36Z",
+      "completed_at": "2026-11-30T00:10:08Z"
     }
   }
 }

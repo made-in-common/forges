@@ -10,36 +10,46 @@
         "name": "runner"
       },
       "kind": "pull_request",
-      "number": "1800",
-      "externalId": "15532"
+      "number": "1820",
+      "externalId": "15675"
     },
     "kind": "pull_request",
-    "title": "fix: update lxc-helpers to v1.1.4",
-    "body": "see https://code.forgejo.org/forgejo/lxc-helpers/releases/tag/v1.1.4\n\n## Checklist\n\n### Compliance\n\n- [x] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\n\n---\n\n<!--start release-notes-assistant-->\n<!--URL:https://code.forgejo.org/forgejo/runner-->\n- bug fixes\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1800): <!--number 1800 --><!--line 0 --><!--description Zml4OiB1cGRhdGUgbHhjLWhlbHBlcnMgdG8gdjEuMS40-->fix: update lxc-helpers to v1.1.4<!--description-->\n<!--end release-notes-assistant-->\n",
+    "title": "Update https://data.forgejo.org/actions/cascading-pr action to v2.5.0",
+    "body": "This PR contains the following updates:\n\n| Package | Type | Update | Change |\n|---|---|---|---|\n| [https://data.forgejo.org/actions/cascading-pr](https://code.forgejo.org/actions/cascading-pr) | action | minor | `v2.3.2` → `v2.5.0` |\n\n---\n\n### Release Notes\n\n<details>\n<summary>actions/cascading-pr (https://data.forgejo.org/actions/cascading-pr)</summary>\n\n### [`v2.5.0`](https://code.forgejo.org/actions/cascading-pr/releases/tag/v2.5.0)\n\n[Compare Source](https://code.forgejo.org/actions/cascading-pr/compare/v2.4.0...v2.5.0)\n\n<!--start release-notes-assistant-->\n\n<!--URL:https://code.forgejo.org/actions/cascading-pr-->\n\n- features\n  - [PR](https://code.forgejo.org/actions/cascading-pr/pulls/73): <!--number 73 --><!--line 0 --><!--description ZmVhdDogcmV1c2UgdGhlIGNhc2NhZGUgY29tbWl0IHdoZW4gdGhlIG9yaWdpbiBjb21taXQgaXMgdW5jaGFuZ2Vk-->feat: reuse the cascade commit when the origin commit is unchanged<!--description-->\n- bug fixes\n  - [PR](https://code.forgejo.org/actions/cascading-pr/pulls/72): <!--number 72 --><!--line 0 --><!--description Zml4OiBrZWVwIHRoZSBjYXNjYWRlIFBSIHdoZW4gd2FpdGluZyBmb3IgaXRzIHN0YXR1cyB0aW1lcyBvdXQ=-->fix: keep the cascade PR when waiting for its status times out<!--description-->\n  - [PR](https://code.forgejo.org/actions/cascading-pr/pulls/71): <!--number 71 --><!--line 0 --><!--description Zml4OiBhbHdheXMgYnVpbGQgdGhlIGNhc2NhZGUgYnJhbmNoIGZyb20gdGhlIGRlc3RpbmF0aW9uIGJhc2U=-->fix: always build the cascade branch from the destination base<!--description-->\n\n<!--end release-notes-assistant-->\n\n### [`v2.4.0`](https://code.forgejo.org/actions/cascading-pr/releases/tag/v2.4.0)\n\n[Compare Source](https://code.forgejo.org/actions/cascading-pr/compare/v2.3.2...v2.4.0)\n\n<!--start release-notes-assistant-->\n\n<!--URL:https://code.forgejo.org/actions/cascading-pr-->\n\n- features\n  - [PR](https://code.forgejo.org/actions/cascading-pr/pulls/70): <!--number 70 --><!--line 0 --><!--description ZmVhdDogY2xvc2UgcHJzIGJ5IGRlZmF1bHQ=-->feat: close prs by default<!--description-->\n- other\n  - [PR](https://code.forgejo.org/actions/cascading-pr/pulls/69): <!--number 69 --><!--line 0 --><!--description VXBkYXRlIGh0dHBzOi8vY29kZS5mb3JnZWpvLm9yZy9hY3Rpb25zL3NldHVwLWZvcmdlam8gYWN0aW9uIHRvIHYzLjIuOA==-->Update <https://code.forgejo.org/actions/setup-forgejo> action to v3.2.8<!--description-->\n  - [PR](https://code.forgejo.org/actions/cascading-pr/pulls/68): <!--number 68 --><!--line 0 --><!--description VXBkYXRlIGh0dHBzOi8vY29kZS5mb3JnZWpvLm9yZy9hY3Rpb25zL3NldHVwLWZvcmdlam8gYWN0aW9uIHRvIHYzLjIuNw==-->Update <https://code.forgejo.org/actions/setup-forgejo> action to v3.2.7<!--description-->\n  - [PR](https://code.forgejo.org/actions/cascading-pr/pulls/67): <!--number 67 --><!--line 0 --><!--description VXBkYXRlIGh0dHBzOi8vY29kZS5mb3JnZWpvLm9yZy9hY3Rpb25zL3NldHVwLWZvcmdlam8gYWN0aW9uIHRvIHYzLjIuNg==-->Update <https://code.forgejo.org/actions/setup-forgejo> action to v3.2.6<!--description-->\n  - [PR](https://code.forgejo.org/actions/cascading-pr/pulls/65): <!--number 65 --><!--line 0 --><!--description VXBkYXRlIGh0dHBzOi8vZGF0YS5mb3JnZWpvLm9yZy9hY3Rpb25zL2Zvcmdlam8tcmVsZWFzZSBhY3Rpb24gdG8gdjIuMTMuNA==-->Update <https://data.forgejo.org/actions/forgejo-release> action to v2.13.4<!--description-->\n  - [PR](https://code.forgejo.org/actions/cascading-pr/pulls/64): <!--number 64 --><!--line 0 --><!--description VXBkYXRlIGFjdGlvbnMvZm9yZ2Vqby1yZWxlYXNlIHRvIHYyLjEzLjE=-->Update actions/forgejo-release to v2.13.1<!--description-->\n  - [PR](https://code.forgejo.org/actions/cascading-pr/pulls/63): <!--number 63 --><!--line 0 --><!--description VXBkYXRlIGFjdGlvbnMvZm9yZ2Vqby1yZWxlYXNlIHRvIHYyLjEzLjA=-->Update actions/forgejo-release to v2.13.0<!--description-->\n  - [PR](https://code.forgejo.org/actions/cascading-pr/pulls/61): <!--number 61 --><!--line 0 --><!--description UGluIGRlcGVuZGVuY2llcw==-->Pin dependencies<!--description-->\n  - [PR](https://code.forgejo.org/actions/cascading-pr/pulls/62): <!--number 62 --><!--line 0 --><!--description VXBkYXRlIGh0dHBzOi8vY29kZS5mb3JnZWpvLm9yZy9hY3Rpb25zL3NldHVwLWZvcmdlam8gYWN0aW9uIHRvIHYzLjIuMA==-->Update <https://code.forgejo.org/actions/setup-forgejo> action to v3.2.0<!--description-->\n  - [PR](https://code.forgejo.org/actions/cascading-pr/pulls/60): <!--number 60 --><!--line 0 --><!--description VXBkYXRlIGh0dHBzOi8vY29kZS5mb3JnZWpvLm9yZy9hY3Rpb25zL3NldHVwLWZvcmdlam8gYWN0aW9uIHRvIHYzLjEuMTI=-->Update <https://code.forgejo.org/actions/setup-forgejo> action to v3.1.12<!--description-->\n  - [PR](https://code.forgejo.org/actions/cascading-pr/pulls/59): <!--number 59 --><!--line 0 --><!--description VXBkYXRlIGh0dHBzOi8vZGF0YS5mb3JnZWpvLm9yZy9hY3Rpb25zL2Zvcmdlam8tcmVsZWFzZSBhY3Rpb24gdG8gdjIuMTIuMQ==-->Update <https://data.forgejo.org/actions/forgejo-release> action to v2.12.1<!--description-->\n\n<!--end release-notes-assistant-->\n\n</details>\n\n---\n\n### Configuration\n\n📅 **Schedule**: (UTC)\n\n- Branch creation\n  - Between 12:00 AM and 03:59 AM (`* 0-3 * * *`)\n- Automerge\n  - Between 12:00 AM and 03:59 AM (`* 0-3 * * *`)\n\n🚦 **Automerge**: Enabled.\n\n♻ **Rebasing**: Whenever PR is behind base branch, or you tick the rebase/retry checkbox.\n\n🔕 **Ignore**: Close this PR and you won't be reminded about this update again.\n\n---\n\n - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box\n\n---\n\nThis PR has been generated by [Renovate Operator](https://github.com/mogenius/renovate-operator).\n<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NC4yNjIuMiIsInVwZGF0ZWRJblZlciI6IjQ0LjI2Mi4yIiwidGFyZ2V0QnJhbmNoIjoibWFpbiIsImxhYmVscyI6WyJLaW5kL0RlcGVuZGVuY3lVcGRhdGUiLCJydW4tZW5kLXRvLWVuZC10ZXN0cyJdfQ==-->\n",
     "state": "merged",
     "stateRaw": "closed",
     "isDraft": false,
     "author": {
       "forge": "forgejo",
       "instance": "code.forgejo.org",
-      "login": "viceice",
-      "id": "8",
-      "name": "Michael Kriese",
-      "avatarUrl": "https://code.forgejo.org/avatars/3da6c3c7dde0a4bb3db897f012f99e64684eaebeefbe49621b0ac43c18702c9b",
-      "url": "https://code.forgejo.org/viceice",
+      "login": "viceice-bot",
+      "id": "163",
+      "avatarUrl": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
+      "url": "https://code.forgejo.org/viceice-bot",
       "isBotHint": false
     },
     "assignees": [],
     "reviewers": [],
-    "labels": [],
-    "url": "https://code.forgejo.org/forgejo/runner/pulls/1800",
-    "createdAt": "2026-11-18T15:31:14.000Z",
-    "updatedAt": "2026-11-20T00:01:07.000Z",
-    "closedAt": "2026-11-19T13:18:07.000Z",
-    "mergedAt": "2026-11-19T13:18:07.000Z",
-    "lastActivityAt": "2026-11-20T00:01:07.000Z",
+    "labels": [
+      {
+        "name": "Kind/DependencyUpdate",
+        "colour": "fbca04",
+        "description": "for pull requests that are created by renovate when updating a dependency"
+      },
+      {
+        "name": "run-end-to-end-tests",
+        "colour": "70c24a",
+        "description": "Run https://code.forgejo.org/forgejo/end-to-end with a runner compiled from this pull request"
+      }
+    ],
+    "url": "https://code.forgejo.org/forgejo/runner/pulls/1820",
+    "createdAt": "2026-11-26T18:02:41.000Z",
+    "updatedAt": "2026-11-26T19:23:18.000Z",
+    "closedAt": "2026-11-26T19:23:17.000Z",
+    "mergedAt": "2026-11-26T19:23:17.000Z",
+    "lastActivityAt": "2026-11-26T19:23:18.000Z",
     "locked": false,
-    "commentCount": 8
+    "commentCount": 2
   },
   "read": {
     "ref": {
@@ -52,23 +62,22 @@
         "name": "runner"
       },
       "kind": "pull_request",
-      "number": "1800",
-      "externalId": "12927"
+      "number": "1820",
+      "externalId": "13061"
     },
     "kind": "pull_request",
-    "title": "fix: update lxc-helpers to v1.1.4",
-    "body": "see https://code.forgejo.org/forgejo/lxc-helpers/releases/tag/v1.1.4\n\n## Checklist\n\n### Compliance\n\n- [x] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\n\n---\n\n<!--start release-notes-assistant-->\n<!--URL:https://code.forgejo.org/forgejo/runner-->\n- bug fixes\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1800): <!--number 1800 --><!--line 0 --><!--description Zml4OiB1cGRhdGUgbHhjLWhlbHBlcnMgdG8gdjEuMS40-->fix: update lxc-helpers to v1.1.4<!--description-->\n<!--end release-notes-assistant-->\n",
+    "title": "Update https://data.forgejo.org/actions/cascading-pr action to v2.5.0",
+    "body": "This PR contains the following updates:\n\n| Package | Type | Update | Change |\n|---|---|---|---|\n| [https://data.forgejo.org/actions/cascading-pr](https://code.forgejo.org/actions/cascading-pr) | action | minor | `v2.3.2` → `v2.5.0` |\n\n---\n\n### Release Notes\n\n<details>\n<summary>actions/cascading-pr (https://data.forgejo.org/actions/cascading-pr)</summary>\n\n### [`v2.5.0`](https://code.forgejo.org/actions/cascading-pr/releases/tag/v2.5.0)\n\n[Compare Source](https://code.forgejo.org/actions/cascading-pr/compare/v2.4.0...v2.5.0)\n\n<!--start release-notes-assistant-->\n\n<!--URL:https://code.forgejo.org/actions/cascading-pr-->\n\n- features\n  - [PR](https://code.forgejo.org/actions/cascading-pr/pulls/73): <!--number 73 --><!--line 0 --><!--description ZmVhdDogcmV1c2UgdGhlIGNhc2NhZGUgY29tbWl0IHdoZW4gdGhlIG9yaWdpbiBjb21taXQgaXMgdW5jaGFuZ2Vk-->feat: reuse the cascade commit when the origin commit is unchanged<!--description-->\n- bug fixes\n  - [PR](https://code.forgejo.org/actions/cascading-pr/pulls/72): <!--number 72 --><!--line 0 --><!--description Zml4OiBrZWVwIHRoZSBjYXNjYWRlIFBSIHdoZW4gd2FpdGluZyBmb3IgaXRzIHN0YXR1cyB0aW1lcyBvdXQ=-->fix: keep the cascade PR when waiting for its status times out<!--description-->\n  - [PR](https://code.forgejo.org/actions/cascading-pr/pulls/71): <!--number 71 --><!--line 0 --><!--description Zml4OiBhbHdheXMgYnVpbGQgdGhlIGNhc2NhZGUgYnJhbmNoIGZyb20gdGhlIGRlc3RpbmF0aW9uIGJhc2U=-->fix: always build the cascade branch from the destination base<!--description-->\n\n<!--end release-notes-assistant-->\n\n### [`v2.4.0`](https://code.forgejo.org/actions/cascading-pr/releases/tag/v2.4.0)\n\n[Compare Source](https://code.forgejo.org/actions/cascading-pr/compare/v2.3.2...v2.4.0)\n\n<!--start release-notes-assistant-->\n\n<!--URL:https://code.forgejo.org/actions/cascading-pr-->\n\n- features\n  - [PR](https://code.forgejo.org/actions/cascading-pr/pulls/70): <!--number 70 --><!--line 0 --><!--description ZmVhdDogY2xvc2UgcHJzIGJ5IGRlZmF1bHQ=-->feat: close prs by default<!--description-->\n- other\n  - [PR](https://code.forgejo.org/actions/cascading-pr/pulls/69): <!--number 69 --><!--line 0 --><!--description VXBkYXRlIGh0dHBzOi8vY29kZS5mb3JnZWpvLm9yZy9hY3Rpb25zL3NldHVwLWZvcmdlam8gYWN0aW9uIHRvIHYzLjIuOA==-->Update <https://code.forgejo.org/actions/setup-forgejo> action to v3.2.8<!--description-->\n  - [PR](https://code.forgejo.org/actions/cascading-pr/pulls/68): <!--number 68 --><!--line 0 --><!--description VXBkYXRlIGh0dHBzOi8vY29kZS5mb3JnZWpvLm9yZy9hY3Rpb25zL3NldHVwLWZvcmdlam8gYWN0aW9uIHRvIHYzLjIuNw==-->Update <https://code.forgejo.org/actions/setup-forgejo> action to v3.2.7<!--description-->\n  - [PR](https://code.forgejo.org/actions/cascading-pr/pulls/67): <!--number 67 --><!--line 0 --><!--description VXBkYXRlIGh0dHBzOi8vY29kZS5mb3JnZWpvLm9yZy9hY3Rpb25zL3NldHVwLWZvcmdlam8gYWN0aW9uIHRvIHYzLjIuNg==-->Update <https://code.forgejo.org/actions/setup-forgejo> action to v3.2.6<!--description-->\n  - [PR](https://code.forgejo.org/actions/cascading-pr/pulls/65): <!--number 65 --><!--line 0 --><!--description VXBkYXRlIGh0dHBzOi8vZGF0YS5mb3JnZWpvLm9yZy9hY3Rpb25zL2Zvcmdlam8tcmVsZWFzZSBhY3Rpb24gdG8gdjIuMTMuNA==-->Update <https://data.forgejo.org/actions/forgejo-release> action to v2.13.4<!--description-->\n  - [PR](https://code.forgejo.org/actions/cascading-pr/pulls/64): <!--number 64 --><!--line 0 --><!--description VXBkYXRlIGFjdGlvbnMvZm9yZ2Vqby1yZWxlYXNlIHRvIHYyLjEzLjE=-->Update actions/forgejo-release to v2.13.1<!--description-->\n  - [PR](https://code.forgejo.org/actions/cascading-pr/pulls/63): <!--number 63 --><!--line 0 --><!--description VXBkYXRlIGFjdGlvbnMvZm9yZ2Vqby1yZWxlYXNlIHRvIHYyLjEzLjA=-->Update actions/forgejo-release to v2.13.0<!--description-->\n  - [PR](https://code.forgejo.org/actions/cascading-pr/pulls/61): <!--number 61 --><!--line 0 --><!--description UGluIGRlcGVuZGVuY2llcw==-->Pin dependencies<!--description-->\n  - [PR](https://code.forgejo.org/actions/cascading-pr/pulls/62): <!--number 62 --><!--line 0 --><!--description VXBkYXRlIGh0dHBzOi8vY29kZS5mb3JnZWpvLm9yZy9hY3Rpb25zL3NldHVwLWZvcmdlam8gYWN0aW9uIHRvIHYzLjIuMA==-->Update <https://code.forgejo.org/actions/setup-forgejo> action to v3.2.0<!--description-->\n  - [PR](https://code.forgejo.org/actions/cascading-pr/pulls/60): <!--number 60 --><!--line 0 --><!--description VXBkYXRlIGh0dHBzOi8vY29kZS5mb3JnZWpvLm9yZy9hY3Rpb25zL3NldHVwLWZvcmdlam8gYWN0aW9uIHRvIHYzLjEuMTI=-->Update <https://code.forgejo.org/actions/setup-forgejo> action to v3.1.12<!--description-->\n  - [PR](https://code.forgejo.org/actions/cascading-pr/pulls/59): <!--number 59 --><!--line 0 --><!--description VXBkYXRlIGh0dHBzOi8vZGF0YS5mb3JnZWpvLm9yZy9hY3Rpb25zL2Zvcmdlam8tcmVsZWFzZSBhY3Rpb24gdG8gdjIuMTIuMQ==-->Update <https://data.forgejo.org/actions/forgejo-release> action to v2.12.1<!--description-->\n\n<!--end release-notes-assistant-->\n\n</details>\n\n---\n\n### Configuration\n\n📅 **Schedule**: (UTC)\n\n- Branch creation\n  - Between 12:00 AM and 03:59 AM (`* 0-3 * * *`)\n- Automerge\n  - Between 12:00 AM and 03:59 AM (`* 0-3 * * *`)\n\n🚦 **Automerge**: Enabled.\n\n♻ **Rebasing**: Whenever PR is behind base branch, or you tick the rebase/retry checkbox.\n\n🔕 **Ignore**: Close this PR and you won't be reminded about this update again.\n\n---\n\n - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box\n\n---\n\nThis PR has been generated by [Renovate Operator](https://github.com/mogenius/renovate-operator).\n<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NC4yNjIuMiIsInVwZGF0ZWRJblZlciI6IjQ0LjI2Mi4yIiwidGFyZ2V0QnJhbmNoIjoibWFpbiIsImxhYmVscyI6WyJLaW5kL0RlcGVuZGVuY3lVcGRhdGUiLCJydW4tZW5kLXRvLWVuZC10ZXN0cyJdfQ==-->\n",
     "state": "merged",
     "stateRaw": "closed",
     "isDraft": false,
     "author": {
       "forge": "forgejo",
       "instance": "code.forgejo.org",
-      "login": "viceice",
-      "id": "8",
-      "name": "Michael Kriese",
-      "avatarUrl": "https://code.forgejo.org/avatars/3da6c3c7dde0a4bb3db897f012f99e64684eaebeefbe49621b0ac43c18702c9b",
-      "url": "https://code.forgejo.org/viceice",
+      "login": "viceice-bot",
+      "id": "163",
+      "avatarUrl": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
+      "url": "https://code.forgejo.org/viceice-bot",
       "isBotHint": false
     },
     "assignees": [],
@@ -77,54 +86,50 @@
         "actor": {
           "forge": "forgejo",
           "instance": "code.forgejo.org",
-          "login": "aahlenst",
-          "id": "1580",
-          "name": "Andreas Ahlenstorf",
-          "avatarUrl": "https://code.forgejo.org/avatars/5d71ade99e3af4a5a8754763e636be96c46044cd6bad6d1a16762e3116ec1542",
-          "url": "https://code.forgejo.org/aahlenst",
-          "isBotHint": false
-        },
-        "state": "pending",
-        "stateRaw": "requested"
-      },
-      {
-        "actor": {
-          "forge": "forgejo",
-          "instance": "code.forgejo.org",
-          "login": "mfenniak",
-          "id": "1324",
-          "name": "Mathieu Fenniak",
-          "avatarUrl": "https://code.forgejo.org/avatars/02690dbc4a237b1617d46226d6132729cd0a2534d161edd6f7788708b68654c8",
-          "url": "https://code.forgejo.org/mfenniak",
+          "login": "viceice",
+          "id": "8",
+          "name": "Michael Kriese",
+          "avatarUrl": "https://code.forgejo.org/avatars/3da6c3c7dde0a4bb3db897f012f99e64684eaebeefbe49621b0ac43c18702c9b",
+          "url": "https://code.forgejo.org/viceice",
           "isBotHint": false
         },
         "state": "pending",
         "stateRaw": "requested"
       }
     ],
-    "labels": [],
-    "url": "https://code.forgejo.org/forgejo/runner/pulls/1800",
-    "createdAt": "2026-11-18T15:31:14.000Z",
-    "updatedAt": "2026-11-20T00:01:07.000Z",
-    "closedAt": "2026-11-19T13:18:07.000Z",
-    "mergedAt": "2026-11-19T13:18:07.000Z",
+    "labels": [
+      {
+        "name": "Kind/DependencyUpdate",
+        "colour": "fbca04",
+        "description": "for pull requests that are created by renovate when updating a dependency"
+      },
+      {
+        "name": "run-end-to-end-tests",
+        "colour": "70c24a",
+        "description": "Run https://code.forgejo.org/forgejo/end-to-end with a runner compiled from this pull request"
+      }
+    ],
+    "url": "https://code.forgejo.org/forgejo/runner/pulls/1820",
+    "createdAt": "2026-11-26T18:02:41.000Z",
+    "updatedAt": "2026-11-26T19:23:18.000Z",
+    "closedAt": "2026-11-26T19:23:17.000Z",
+    "mergedAt": "2026-11-26T19:23:17.000Z",
     "mergedBy": {
       "forge": "forgejo",
       "instance": "code.forgejo.org",
-      "login": "viceice",
-      "id": "8",
-      "name": "Michael Kriese",
-      "avatarUrl": "https://code.forgejo.org/avatars/3da6c3c7dde0a4bb3db897f012f99e64684eaebeefbe49621b0ac43c18702c9b",
-      "url": "https://code.forgejo.org/viceice",
+      "login": "viceice-bot",
+      "id": "163",
+      "avatarUrl": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
+      "url": "https://code.forgejo.org/viceice-bot",
       "isBotHint": false
     },
-    "lastActivityAt": "2026-11-20T00:01:07.000Z",
+    "lastActivityAt": "2026-11-26T19:23:18.000Z",
     "locked": false,
-    "commentCount": 8,
+    "commentCount": 2,
     "branches": {
       "head": {
-        "ref": "refs/pull/1800/head",
-        "sha": "b9c761e2dc808e6e3a46ba46b3a796d3b1c7474b",
+        "ref": "refs/pull/1820/head",
+        "sha": "ae09a50bd69d4ff595da972cea9d4d9ef3638cb5",
         "repo": {
           "forge": "forgejo",
           "instance": "code.forgejo.org",
@@ -135,14 +140,14 @@
       },
       "base": {
         "ref": "main",
-        "sha": "dcd6b485a7ac9b96cbfbd1ef1e1d133afc31e2eb"
+        "sha": "e2b3cb2221bd75a5eda8a6eb5e49b754d8d1e4dc"
       },
-      "mergeCommitSha": "0e61343d1cb98d2a381d0d18f34aea408e66e4d2"
+      "mergeCommitSha": "b9186ec78aa9a53760be236470e97dbe7b300111"
     },
     "stats": {
-      "additions": 0,
-      "deletions": 0,
-      "changedFileCount": 0
+      "additions": 2,
+      "deletions": 2,
+      "changedFileCount": 2
     },
     "checks": {
       "state": "unknown",

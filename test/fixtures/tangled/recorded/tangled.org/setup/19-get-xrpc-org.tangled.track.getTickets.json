@@ -1,7 +1,7 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://api.tangled.org/xrpc/org.tangled.track.getTickets?uris=at%3A%2F%2Fdid%3Aplc%3Ab3nregwt745h6xytpqmmavpi%2Forg.tangled.track.ticket%2F176"
+    "url": "https://api.tangled.org/xrpc/org.tangled.track.getTickets?uris=at%3A%2F%2Fdid%3Aplc%3Amnfsgqhjrebz5jdw5obnkzt4%2Forg.tangled.track.ticket%2F1046"
   },
   "response": {
     "status": 200,
@@ -9,22 +9,35 @@
     "body": {
       "items": [
         {
-          "cid": "bafyreihqo4cuboq2oiv77ennbi2gcxssmpfyasgpc4q7z5fgocjt44472u",
-          "uri": "at://did:plc:b3nregwt745h6xytpqmmavpi/org.tangled.track.ticket/176",
+          "cid": "bafyreib3k5ftwwktfuis2ntx236r7y6rgi4nof275sysnl6nwvrxpu6e6m",
+          "uri": "at://did:plc:mnfsgqhjrebz5jdw5obnkzt4/org.tangled.track.ticket/1046",
           "value": {
             "$type": "org.tangled.track.ticket",
             "body": {
               "$type": "org.tangled.markup.markdown",
-              "text": "The microvm workflows resolved `github:nixos/nixpkgs/nixos-unstable` during spindle setup, which calls api.github.com anonymously from the shared runner IP and fails with 403 once that quota is gone; deploy-microvm has not published an image since. Floating via `https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz` keeps unstable without touching GitHub. test-postgres.yml runs on this PR on the same engine, so a green run proves the ref."
+              "blobs": [
+                {
+                  "$type": "org.tangled.markup.embed.image",
+                  "image": {
+                    "$type": "blob",
+                    "mimeType": "image/png",
+                    "ref": {
+                      "$link": "bafkreiecxsh37yokugofp6logieodal3kdtchrql74bojlth6v7xb5kife"
+                    },
+                    "size": 36013
+                  }
+                }
+              ],
+              "text": "A finished or unwanted runner blocked making a new one until its death settled. The debug menu now has a Delete runner action: on the service it sends a delete action that marks the runner dead and frees the owner's slot at once (the store never deletes a runner), and a local run starts fresh.\n\n![Debug menu showing Delete runner](https://tangled.org/blob/did:plc:mnfsgqhjrebz5jdw5obnkzt4/bafkreiecxsh37yokugofp6logieodal3kdtchrql74bojlth6v7xb5kife)\n"
             },
-            "createdAt": "2026-11-21T17:43:37Z",
+            "createdAt": "2026-11-29T15:36:17Z",
             "state": "completed",
             "targetBranch": "main",
             "title": {
               "$type": "org.tangled.markup.markdown#inline",
-              "text": "ci: float nixpkgs via the channel tarball to dodge github api rate limits"
+              "text": "feat(debug): delete the current runner from the debug menu"
             },
-            "x-tngl-editor": "did:plc:r5bee2hexwjtmhkfmfu2tphx"
+            "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
           }
         }
       ]

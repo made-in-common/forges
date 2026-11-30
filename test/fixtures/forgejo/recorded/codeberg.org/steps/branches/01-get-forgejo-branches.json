@@ -6,61 +6,18 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://codeberg.org/api/v1/repos/forgejo/forgejo/branches?limit=3&page=2>; rel=\"next\",<https://codeberg.org/api/v1/repos/forgejo/forgejo/branches?limit=3&page=11>; rel=\"last\"",
-      "ratelimit": "\"baseline\";r=1934;t=600",
+      "link": "<https://codeberg.org/api/v1/repos/forgejo/forgejo/branches?limit=3&page=2>; rel=\"next\",<https://codeberg.org/api/v1/repos/forgejo/forgejo/branches?limit=3&page=12>; rel=\"last\"",
+      "ratelimit": "\"baseline\";r=1935;t=600",
       "ratelimit-policy": "\"baseline\";q=2000;w=600",
-      "x-total-count": "33"
+      "x-total-count": "34"
     },
     "body": [
       {
-        "name": "forgejo",
+        "name": "renovate/forgejo-swagger-ui-dist-5.x",
         "commit": {
-          "id": "9ddd410a13b7dff70f3d9f883375518420b90240",
-          "message": "fix(ci): actually run the e2e tests affected by a PR as intended (#15319)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15319\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>\n",
-          "url": "https://codeberg.org/forgejo/forgejo/commit/9ddd410a13b7dff70f3d9f883375518420b90240",
-          "author": {
-            "name": "patka",
-            "email": "redacted@example.invalid",
-            "username": "patka"
-          },
-          "committer": {
-            "name": "Mathieu Fenniak",
-            "email": "redacted@example.invalid",
-            "username": "mfenniak"
-          },
-          "verification": {
-            "verified": false,
-            "reason": "gpg.error.not_signed_commit",
-            "signature": "",
-            "signer": null,
-            "payload": ""
-          },
-          "timestamp": "2026-11-21T19:35:16+01:00",
-          "added": null,
-          "removed": null,
-          "modified": null
-        },
-        "protected": true,
-        "required_approvals": 1,
-        "enable_status_check": true,
-        "status_check_contexts": [
-          "testing / frontend-checks (pull_request)",
-          "testing / backend-checks (pull_request)",
-          "testing / test-unit (pull_request)",
-          "testing / test-pgsql (pull_request)",
-          "testing / test-sqlite (pull_request)",
-          "testing / test-mysql (pull_request)"
-        ],
-        "user_can_push": false,
-        "user_can_merge": false,
-        "effective_branch_protection_name": ""
-      },
-      {
-        "name": "renovate/forgejo-github.com-sourcegraph-zoekt-digest",
-        "commit": {
-          "id": "0cef832ac142eec7bda967e4e0073df224bfe505",
-          "message": "Update github.com/sourcegraph/zoekt digest to b55ce72\n",
-          "url": "https://codeberg.org/forgejo/forgejo/commit/0cef832ac142eec7bda967e4e0073df224bfe505",
+          "id": "f218841a825fd5f7650a4961a6702fce0f0add09",
+          "message": "Update dependency swagger-ui-dist to v5.36.0\n",
+          "url": "https://codeberg.org/forgejo/forgejo/commit/f218841a825fd5f7650a4961a6702fce0f0add09",
           "author": {
             "name": "Renovate Bot",
             "email": "redacted@example.invalid",
@@ -74,15 +31,15 @@
           "verification": {
             "verified": true,
             "reason": "viceice-bot / 8AC4BEEB5900F976",
-            "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQT3nQW3uNw+hzJoFlCKxL7rWQD5dgUCawC4JgAKCRCKxL7rWQD5\ndjdrAQCeaDwprGucSwkLYz4nihN69cGMCPXBKSiSQ6GOv/0PSQD/VTwD5GxyyBf0\nRm3u3SSOTiavoJHBf3tvp60AtunnfQw=\n=TlMy\n-----END PGP SIGNATURE-----\n",
+            "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQT3nQW3uNw+hzJoFlCKxL7rWQD5dgUCawy++gAKCRCKxL7rWQD5\nduvKAQDV5wh/nNgut7kFY3d+4tDKuPY0kqKuVbsiGaV1uCBDNwD/YfFAXWoNRjZU\nuJgpwhwFD6tnYrpmV8LohzBXRCFUkQU=\n=ELcT\n-----END PGP SIGNATURE-----\n",
             "signer": {
               "name": "viceice-bot",
               "email": "redacted@example.invalid",
               "username": ""
             },
-            "payload": "tree 9a8806b0ec68f745ee78f9593f681c13c1731986\nparent 1a13355998e2e0183e74d0221e0504564ca21e6c\nauthor Renovate Bot <redacted@example.invalid> 1795209254 +0000\ncommitter Renovate Bot <redacted@example.invalid> 1795209254 +0000\n\nUpdate github.com/sourcegraph/zoekt digest to b55ce72\n"
+            "payload": "tree 7210a8b71e5563ec75453a7d165979531b7d2f22\nparent dd832abf2a57debf93e33b262efbb50d4a82e751\nauthor Renovate Bot <redacted@example.invalid> 1795997434 +0000\ncommitter Renovate Bot <redacted@example.invalid> 1795997434 +0000\n\nUpdate dependency swagger-ui-dist to v5.36.0\n"
           },
-          "timestamp": "2026-11-20T21:14:14Z",
+          "timestamp": "2026-11-30T00:10:34Z",
           "added": null,
           "removed": null,
           "modified": null
@@ -96,20 +53,60 @@
         "effective_branch_protection_name": ""
       },
       {
-        "name": "v17.0/forgejo",
+        "name": "renovate/forgejo-chart.js-4.x",
         "commit": {
-          "id": "0f10ccb6b9dd36ed8f0da165c3ba45e7825c36dd",
-          "message": "[v17.0/forgejo] perf: don't compute commit status twice on notifications subscription page (#15337)\n\n**Backport:** https://codeberg.org/forgejo/forgejo/pulls/15296\n\nCo-authored-by: patka <redacted@example.invalid>\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15337\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>\n",
-          "url": "https://codeberg.org/forgejo/forgejo/commit/0f10ccb6b9dd36ed8f0da165c3ba45e7825c36dd",
+          "id": "80028d3e6d72aa9cc191d22791be17ee420d1998",
+          "message": "Update dependency chart.js to v4.6.2\n",
+          "url": "https://codeberg.org/forgejo/forgejo/commit/80028d3e6d72aa9cc191d22791be17ee420d1998",
           "author": {
-            "name": "forgejo-backport-action",
+            "name": "Renovate Bot",
             "email": "redacted@example.invalid",
-            "username": "forgejo-backport-action"
+            "username": "viceice-bot"
           },
           "committer": {
-            "name": "Mathieu Fenniak",
+            "name": "Renovate Bot",
             "email": "redacted@example.invalid",
-            "username": "mfenniak"
+            "username": "viceice-bot"
+          },
+          "verification": {
+            "verified": true,
+            "reason": "viceice-bot / 8AC4BEEB5900F976",
+            "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQT3nQW3uNw+hzJoFlCKxL7rWQD5dgUCawy+8QAKCRCKxL7rWQD5\ndj1tAQCQIziuM2MLrtnBWk3/DXiMF4Dka7/2VpNqXXRa6H5CTQEA3S5m9nquX674\nUTeHsVypYZ0P2AmCzyXUoSmRTEnLrAM=\n=QXcJ\n-----END PGP SIGNATURE-----\n",
+            "signer": {
+              "name": "viceice-bot",
+              "email": "redacted@example.invalid",
+              "username": ""
+            },
+            "payload": "tree 810484414c789c8d3153b5ff0253f62d26e50420\nparent dd832abf2a57debf93e33b262efbb50d4a82e751\nauthor Renovate Bot <redacted@example.invalid> 1795997425 +0000\ncommitter Renovate Bot <redacted@example.invalid> 1795997425 +0000\n\nUpdate dependency chart.js to v4.6.2\n"
+          },
+          "timestamp": "2026-11-30T00:10:25Z",
+          "added": null,
+          "removed": null,
+          "modified": null
+        },
+        "protected": false,
+        "required_approvals": 0,
+        "enable_status_check": false,
+        "status_check_contexts": [],
+        "user_can_push": false,
+        "user_can_merge": false,
+        "effective_branch_protection_name": ""
+      },
+      {
+        "name": "forgejo",
+        "commit": {
+          "id": "dd832abf2a57debf93e33b262efbb50d4a82e751",
+          "message": "Replace instances of gendered language (#15437)\n\nThis is a minor pr, which replaces instances of unnecessarily gendered words with gender neutral alternatives.\n\n## Checklist\n\n### Compliance\n\n- [x] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\n\n### Documentation\n\n- [ ] I created a pull request [to the documentation](https://codeberg.org/forgejo/docs) to explain to Forgejo users how to use this change.\n- [x] I did not document these changes and I do not expect someone else to do it.\n\n### Release notes\n\n- [ ] This change will be noticed by a Forgejo user or admin (feature, bug fix, performance, etc.). I suggest to include a release note for this change.\n- [x] This change is not visible to a Forgejo user or admin (refactor, dependency upgrade, etc.). I think there is no need to add a release note for this change.\n\n*The decision if the pull request will be shown in the release notes is up to the mergers / release team.*\n\nThe content of the `release-notes/<pull request number>.md` file will serve as the basis for the release notes. If the file does not exist, the title of the pull request will be used instead.\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15437\nReviewed-by: Andreas Ahlenstorf <redacted@example.invalid>\nReviewed-by: crystal <redacted@example.invalid>\n",
+          "url": "https://codeberg.org/forgejo/forgejo/commit/dd832abf2a57debf93e33b262efbb50d4a82e751",
+          "author": {
+            "name": "xeni",
+            "email": "redacted@example.invalid",
+            "username": "xeni"
+          },
+          "committer": {
+            "name": "Andreas Ahlenstorf",
+            "email": "redacted@example.invalid",
+            "username": "aahlenst"
           },
           "verification": {
             "verified": false,
@@ -118,7 +115,7 @@
             "signer": null,
             "payload": ""
           },
-          "timestamp": "2026-11-19T22:31:59+01:00",
+          "timestamp": "2026-11-29T11:51:22+01:00",
           "added": null,
           "removed": null,
           "modified": null

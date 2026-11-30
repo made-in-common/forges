@@ -10,7 +10,7 @@
           "owner": "gitea",
           "name": "cli"
         },
-        "id": "1847474",
+        "id": "1982862",
         "run": {
           "forge": "gitea",
           "instance": "gitea.com",
@@ -20,15 +20,15 @@
             "owner": "gitea",
             "name": "cli"
           },
-          "id": "1287616"
+          "id": "1347499"
         }
       },
-      "name": "goreleaser",
+      "name": "Lint Build And Unit Coverage",
       "state": "success",
       "stateRaw": "completed",
-      "url": "https://gitea.com/gitea/cli/actions/runs/1287616/jobs/1847474",
-      "startedAt": "2026-11-20T17:51:45.000Z",
-      "completedAt": "2026-11-20T17:53:53.000Z"
+      "url": "https://gitea.com/gitea/cli/actions/runs/1347499/jobs/1982862",
+      "startedAt": "2026-11-30T00:04:36.000Z",
+      "completedAt": "2026-11-30T00:10:08.000Z"
     },
     {
       "ref": {
@@ -40,7 +40,7 @@
           "owner": "gitea",
           "name": "cli"
         },
-        "id": "1847475",
+        "id": "1982863",
         "run": {
           "forge": "gitea",
           "instance": "gitea.com",
@@ -50,16 +50,49 @@
             "owner": "gitea",
             "name": "cli"
           },
-          "id": "1287616"
+          "id": "1347499"
         }
       },
-      "name": "release-image",
+      "name": "Unit Test On Windows",
       "state": "success",
       "stateRaw": "completed",
-      "url": "https://gitea.com/gitea/cli/actions/runs/1287616/jobs/1847475",
-      "startedAt": "2026-11-20T17:51:46.000Z",
-      "completedAt": "2026-11-20T17:56:40.000Z"
+      "url": "https://gitea.com/gitea/cli/actions/runs/1347499/jobs/1982863",
+      "startedAt": "2026-11-30T00:05:22.000Z",
+      "completedAt": "2026-11-30T00:23:57.000Z"
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "id": "1982864",
+        "run": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1347499"
+        }
+      },
+      "name": "Integration Test",
+      "state": "success",
+      "stateRaw": "completed",
+      "url": "https://gitea.com/gitea/cli/actions/runs/1347499/jobs/1982864",
+      "startedAt": "2026-11-30T00:10:10.000Z",
+      "completedAt": "2026-11-30T00:13:29.000Z"
     }
   ],
-  "total": 2
+  "total": 3,
+  "cursor": {
+    "nextUrl": "https://gitea.com/api/v1/repos/gitea/cli/actions/runs/1347499/jobs?page=2&limit=3"
+  }
 }

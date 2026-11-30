@@ -1,22 +1,22 @@
 {
   "items": [
     {
+      "name": "renovate/forgejo-runner-service-yq-4.x",
+      "sha": "fa3b3735aea96b6f2c4778961264e75ecaca4a63",
+      "isProtected": false
+    },
+    {
       "name": "main",
-      "sha": "dcd6b485a7ac9b96cbfbd1ef1e1d133afc31e2eb",
+      "sha": "e2b3cb2221bd75a5eda8a6eb5e49b754d8d1e4dc",
       "isProtected": true
     },
     {
-      "name": "support-v12.13.x",
-      "sha": "4140a19a2e1d1d865bbe5b9e7ee13e00c8c5f6a9",
-      "isProtected": false
-    },
-    {
-      "name": "validate-1460",
-      "sha": "1d4ec9e82fc6e6d3305898b3243d134a7ee6fafb",
+      "name": "test/flakyness",
+      "sha": "2faa5f502c82b882b5bc03375c574b7d3f5947d5",
       "isProtected": false
     }
   ],
-  "total": 9,
+  "total": 14,
   "cursor": {
     "nextUrl": "https://code.forgejo.org/api/v1/repos/forgejo/runner/branches?limit=3&page=2"
   }

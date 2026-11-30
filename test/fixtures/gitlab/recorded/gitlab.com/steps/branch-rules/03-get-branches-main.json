@@ -6,33 +6,33 @@
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"307b3f77f0c21801c4a209e836899366\"",
+      "etag": "W/\"3c898d939c9aa27a640ec8d2d2127d9b\"",
       "ratelimit-limit": "100",
-      "ratelimit-remaining": "79",
-      "ratelimit-reset": "1792696500",
+      "ratelimit-remaining": "80",
+      "ratelimit-reset": "1796013060",
       "ratelimit-name": "burst_traffic_per_user_free_plan"
     },
     "body": {
       "name": "main",
       "commit": {
-        "id": "503d977285cf4cbf48f5d0f5f9b192b2225d9d9c",
-        "short_id": "503d9772",
-        "created_at": "2026-10-22T13:58:28.000+01:00",
+        "id": "2e820aff5e820b3ec9499534ec08f721a5fec72b",
+        "short_id": "2e820aff",
+        "created_at": "2026-11-30T13:36:21.000+10:00",
         "parent_ids": [
-          "d7aa4d626add598c235a8bd88a168bbd9aee14f5",
-          "d6eb0bd2dc01a4fe4fba1b518543cbda82092d8b"
+          "2a18e6b1091db99055ea5cd3c638bd481445a407",
+          "134e511d9c6cd39932ce56d67324676e8adb8e38"
         ],
-        "title": "Merge branch 'df-go-1-coordinates' into 'main'",
-        "message": "Merge branch 'df-go-1-coordinates' into 'main'\n\nfeat(df): check golang PURLs in glab df package\n\nSee merge request https://gitlab.com/gitlab-org/cli/-/merge_requests/4167\n\nMerged-by: Hannah Baker <redacted@example.invalid>\nApproved-by: GitLab Duo <redacted@example.invalid>\nApproved-by: Hannah Baker <redacted@example.invalid>\nCo-authored-by: Arpit Gogia <redacted@example.invalid>",
-        "author_name": "Hannah Baker",
+        "title": "Merge branch '8593-date-only-relative-values' into 'main'",
+        "message": "Merge branch '8593-date-only-relative-values' into 'main'\n\nfeat(list): accept relative dates in date flags\n\nCloses #8593\n\nSee merge request https://gitlab.com/gitlab-org/cli/-/merge_requests/4307\n\nMerged-by: Jay McCure <redacted@example.invalid>\nApproved-by: GitLab Duo <redacted@example.invalid>\nApproved-by: Jay McCure <redacted@example.invalid>\nCo-authored-by: Hamza Hassanain <redacted@example.invalid>",
+        "author_name": "Jay McCure",
         "author_email": "redacted@example.invalid",
-        "authored_date": "2026-10-22T13:58:28.000+01:00",
+        "authored_date": "2026-11-30T13:36:21.000+10:00",
         "committer_name": "GitLab",
         "committer_email": "redacted@example.invalid",
-        "committed_date": "2026-10-22T13:58:28.000+01:00",
+        "committed_date": "2026-11-30T13:36:21.000+10:00",
         "trailers": {},
         "extended_trailers": {},
-        "web_url": "https://gitlab.com/gitlab-org/cli/-/commit/503d977285cf4cbf48f5d0f5f9b192b2225d9d9c"
+        "web_url": "https://gitlab.com/gitlab-org/cli/-/commit/2e820aff5e820b3ec9499534ec08f721a5fec72b"
       },
       "merged": false,
       "protected": true,

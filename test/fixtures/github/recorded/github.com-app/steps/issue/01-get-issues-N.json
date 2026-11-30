@@ -6,10 +6,11 @@
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"7a482cbedca959280f6d4c787d3d2d3c1d4fc8a295792a243385d305855507b5\"",
+      "etag": "W/\"606a8ff03b2900dba538614f17165fde45ecae8fcccec0d44ae7441875766b9a\"",
       "x-ratelimit-limit": "5000",
-      "x-ratelimit-remaining": "4985",
-      "x-ratelimit-reset": "1791738329"
+      "x-ratelimit-remaining": "4974",
+      "x-ratelimit-reset": "1796016642",
+      "x-ratelimit-resource": "core"
     },
     "body": {
       "url": "https://api.github.com/repos/h3js/h3/issues/1558",
@@ -56,6 +57,7 @@
       "author_association": "CONTRIBUTOR",
       "issue_field_values": [],
       "type": null,
+      "status": null,
       "active_lock_reason": null,
       "sub_issues_summary": {
         "total": 0,

@@ -11,22 +11,22 @@
           "name": "h3"
         },
         "kind": "issue",
-        "number": "1584",
-        "externalId": "I_kwDOErHI988AAAABWdEgsQ"
+        "number": "1678",
+        "externalId": "I_kwDOErHI988AAAABiVp4Eg"
       },
       "kind": "issue",
-      "title": "fix(static): serveStatic generates invalid double-slash root index path (//index.html) and concatenates subfolder paths without slash when relative indexNames are used",
-      "body": "### Description\n\nIn `src/utils/static.ts`, `idSearchPaths` generates the candidate paths by directly concatenating `id` and `suffix`:\n\n```ts\nfunction idSearchPaths(id: string, encodings: string[], indexNames: string[]) {\n  const ids: { id: string; assetId: string }[] = [];\n\n  for (const suffix of [\"\", ...indexNames]) {\n    const assetId = `${id}${suffix}`;\n    for (const encoding of [...encodings, \"\"]) {\n      ids.push({ id: `${assetId}${encoding}`, assetId });\n    }\n  }\n\n  return ids;\n}\n```\n\nBecause `originalId` for root `GET /` is normalized by `withoutTrailingSlash(\"/\")` which returns `\"/\"`:\n\n1. **Root double slash with default `indexNames: [\"/index.html\"]`: **\n   When requesting root `GET /`, `id` is `\"/\"` and `suffix` is `\"/index.html\"`. The resulting candidate asset ID is:\n   ```\n   \"//index.html\"\n   ```\n   This is a non-canonical leading separator run (which `isCanonicalPath(\"//index.html\")` flags as `false`). For backends keyed by canonical asset paths (such as in-memory stores, maps, or storage drivers expecting `\"/index.html\"`), looking up `\"//index.html\"` fails and returns `404`.\n\n2. **Missing separator for subdirectories when `indexNames` entries lack a leading slash (e.g. `[\"index.html\"]`)**:\n   If an application configures relative index names such as `indexNames: [\"index.html\"]`:\n   - For root `GET /`, `id` is `\"/\"` + `\"index.html\"` = `\"/index.html\"`\n   - For subdirectories like `GET /docs`, `id` is `\"/docs\"` + `\"index.html\"` = `\"/docsindex.html\"`!\n   \nAs a result, there is no configuration of `indexNames` that works for both root and subdirectories.\n\n### Reproduction\n\n```ts\nimport { H3, serveStatic } from \"h3\";\n\nconst app = new H3();\nconst assets = {\n  \"/index.html\": { size: 10, mtime: Date.now() },\n};\n\napp.all(\"/**\", (event) => {\n  return serveStatic(event, {\n    getMeta: (id) => assets[id],\n    getContents: (id) => \"hello\",\n    indexNames: [\"/index.html\"],\n  });\n});\n\nconst res = await app.fetch(new Request(\"http://localhost/\"));\nconsole.log(res.status); // 404 (getMeta was called with \"//index.html\")\n```\n\n### Expected Behavior\n\n`idSearchPaths` should normalize the directory-index join on a single slash boundary regardless of whether `id` is root `\"/\"` or a subdirectory, and regardless of whether `indexNames` entries have a leading slash:\n\n- `GET /` with `\"/index.html\"` or `\"index.html\"` -> `\"/index.html\"`\n- `GET /docs` with `\"/index.html\"` or `\"index.html\"` -> `\"/docs/index.html\"`\n\n### Proposed Fix\n\n```ts\nfunction idSearchPaths(id: string, encodings: string[], indexNames: string[]) {\n  const ids: { id: string; assetId: string }[] = [];\n\n  for (const suffix of [\"\", ...indexNames]) {\n    const assetId = suffix\n      ? `${id === \"/\" ? \"\" : id}/${suffix.replace(/^\\/+/, \"\")}`\n      : id;\n    for (const encoding of [...encodings, \"\"]) {\n      ids.push({ id: `${assetId}${encoding}`, assetId });\n    }\n  }\n\n  return ids;\n}\n```",
+      "title": "The v1-to-v2 guide points to a removed router method and retains the old lazy option",
+      "body": "### Describe the change\n\nThe v2 routing migration section recommends `router.add(method, path)`. The v2 `H3` instance does not have an `add` method, so this migration throws. The v1 router's `add` and `use` were aliases with the signature `(path, handler, method?)`.\n\nThe guide also carries `{ lazy: true }` into the new `app.use()` example, but the v2 middleware options do not accept it. The `defineLazyEventHandler` wrapper performs lazy loading by itself.\n\nPlease direct single-method migrations to `app.on(method, path, handler)`, show how to preserve method arrays or omitted methods, and remove the obsolete option from the lazy handler example.\n\nI checked this on the current v2 source with Node.js 24: the old call throws, the replacement route methods return the expected response, and the lazy loader runs once across two requests.\n\n### URLs\n\n- https://h3.dev/migration#h3-and-router\n- https://h3.dev/guide/basics/routing#adding-routes\n- https://h3.dev/guide/basics/handler#lazy-handlers\n\n### Additional information\n\n- [x] Would you be willing to help?",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
       "author": {
         "forge": "github",
         "instance": "github.com",
-        "login": "TalhaHunter101",
-        "id": "51529912",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/51529912?v=4",
-        "url": "https://github.com/TalhaHunter101",
+        "login": "chengzuopeng",
+        "id": "32048561",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/32048561?v=4",
+        "url": "https://github.com/chengzuopeng",
         "typeRaw": "User",
         "isBotHint": false
       },
@@ -34,11 +34,17 @@
       "authorAssociationRaw": "NONE",
       "assignees": [],
       "reviewers": [],
-      "labels": [],
-      "url": "https://github.com/h3js/h3/issues/1584",
-      "createdAt": "2026-10-11T14:13:28.000Z",
-      "updatedAt": "2026-10-11T14:13:28.000Z",
-      "lastActivityAt": "2026-10-11T14:13:28.000Z",
+      "labels": [
+        {
+          "name": "documentation",
+          "colour": "0075ca",
+          "description": "Improvements or additions to documentation"
+        }
+      ],
+      "url": "https://github.com/h3js/h3/issues/1678",
+      "createdAt": "2026-11-25T07:21:12.000Z",
+      "updatedAt": "2026-11-25T07:21:12.000Z",
+      "lastActivityAt": "2026-11-25T07:21:12.000Z",
       "locked": false,
       "commentCount": 0,
       "reactions": {
@@ -48,13 +54,12 @@
     }
   ],
   "cursor": {
-    "nextUrl": "https://api.github.com/repositories/313641207/issues?state=open&sort=created&direction=desc&per_page=3&after=Y3Vyc29yOnYyOpLPAAABoSplrUjPAAAAAVm1EII%3D&page=2",
-    "etag": "W/\"2aadd66e260687baf9ad73939e4a4b4fbe21a980809a51fdc71fa3ae92d87efc\""
+    "nextUrl": "https://api.github.com/repositories/313641207/issues?state=open&sort=created&direction=desc&per_page=3&after=Y3Vyc29yOnYyOpLPAAABohGUdkDPAAAAAYlaeBI%3D&page=3",
+    "etag": "W/\"3d0a6d3aaec629ab3c376196ec958069d03bdde15ee10a3c38b9b88573edb2b5\""
   },
-  "etag": "W/\"2aadd66e260687baf9ad73939e4a4b4fbe21a980809a51fdc71fa3ae92d87efc\"",
   "rateLimit": {
     "limit": 60,
-    "remaining": 21,
+    "remaining": 11,
     "resetAt": "<now>",
     "resource": "core"
   }

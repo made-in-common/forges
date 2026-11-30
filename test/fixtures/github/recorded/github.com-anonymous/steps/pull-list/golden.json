@@ -11,22 +11,22 @@
           "name": "h3"
         },
         "kind": "pull_request",
-        "number": "1585",
-        "externalId": "PR_kwDOErHI988AAAABH0aNdg"
+        "number": "1684",
+        "externalId": "PR_kwDOErHI988AAAABSfOl0A"
       },
       "kind": "pull_request",
-      "title": "fix(static): normalize indexNames joining to prevent double slash at root",
-      "body": "Resolves #1584\n\n### Description\n\nIn `src/utils/static.ts`, `idSearchPaths` currently builds candidate asset IDs with `${id}${suffix}`.\n\nBecause `originalId` for root `GET /` is `\"/\"`:\n- Default `indexNames: [\"/index.html\"]`: Requesting root `GET /` produces candidate ID `\"//index.html\"` (an invalid double-slash path that fails lookups against canonical asset maps or storage systems).\n- Relative `indexNames: [\"index.html\"]`: Requesting a subfolder like `GET /docs` produces `\"/docsindex.html\"` (missing the path separator).\n\nThis patch normalizes the join boundary in `idSearchPaths` so that:\n- Any leading slashes on index names are stripped before joining.\n- If `id` is `\"/\"`, the root index becomes `\"/index.html\"`.\n- If `id` is a subpath like `\"/docs\"`, the directory index becomes `\"/docs/index.html\"`.\n\n### Checklist\n- [x] Code passes `pnpm lint`\n- [x] Code passes `pnpm test`\n- [x] Automated tests added covering root `/`, subpaths, and both leading/non-leading slash `indexNames`\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Fixed static index-file resolution when the configured index path begins with `/`, including requests to the site root and subdirectories with or without a trailing slash.\n  * Static file requests can resolve `/about` to `/about.html` when `.html` is configured as an extension fallback.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+      "title": "docs: show how to reuse an auth check in middleware and handlers",
+      "body": "Closes #1374.\n\n## Summary\n\n- Document the shared auth check pattern suggested in the issue. The example uses `requireBasicAuth()` from both a scoped `app.use()` wrapper and an individual route handler.\n- Show that the wrapper can be exported directly from a scanned Nitro v3 middleware file.\n\n## Verification\n\n- Type-checked the three documented TypeScript examples.\n- Ran the extracted examples against H3 v2. Both protected routes return 401 with a Basic challenge for missing or invalid credentials and 200 with valid credentials. An unrelated route remains public.\n- Built a Nitro v3 fixture and verified the scanned middleware export and file-based route over HTTP.\n- Ran Oxfmt and built the docs with the frozen lockfile. Checked the generated section, code blocks, and link to the security reference. The build reported four existing `automd` warnings in utility pages.\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Documentation**\n  * Expanded the middleware guide with examples of reusing an authentication check across middleware and individual route handlers.\n  * Clarified that missing or invalid credentials result in an HTTP 401 response.\n  * Added guidance on how Nitro v3 applies a default-exported scanned middleware across routes.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
       "author": {
         "forge": "github",
         "instance": "github.com",
-        "login": "TalhaHunter101",
-        "id": "51529912",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/51529912?v=4",
-        "url": "https://github.com/TalhaHunter101",
+        "login": "07rjain",
+        "id": "37180068",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/37180068?v=4",
+        "url": "https://github.com/07rjain",
         "typeRaw": "User",
         "isBotHint": false
       },
@@ -50,28 +50,28 @@
         }
       ],
       "labels": [],
-      "url": "https://github.com/h3js/h3/pull/1585",
-      "createdAt": "2026-10-11T14:13:38.000Z",
-      "updatedAt": "2026-10-17T12:36:56.000Z",
-      "lastActivityAt": "2026-10-17T12:36:56.000Z",
+      "url": "https://github.com/h3js/h3/pull/1684",
+      "createdAt": "2026-11-28T02:08:01.000Z",
+      "updatedAt": "2026-11-28T02:09:59.000Z",
+      "lastActivityAt": "2026-11-28T02:09:59.000Z",
       "locked": false,
       "branches": {
         "head": {
-          "ref": "fix/serve-static-index-paths",
-          "sha": "1f015e42ba1d94d728192f09b6358bcb3bfb4149",
+          "ref": "docs/reusable-auth-middleware",
+          "sha": "5cfcb191c67bee8a48056c42f0cb0b5f5b98dede",
           "repo": {
             "forge": "github",
             "instance": "github.com",
-            "owner": "TalhaHunter101",
+            "owner": "07rjain",
             "name": "h3",
-            "externalId": "1414411073"
+            "externalId": "1475077896"
           }
         },
         "base": {
           "ref": "main",
-          "sha": "d8d726f065b60b6d9fbb5c2799c9251c647ffda9"
+          "sha": "2f29b875617e8daf39d25118f7474fd4c24fbfe1"
         },
-        "mergeCommitSha": "6e3c41dde57bcd6585a3ae6b8bf2b0fb640d31f0"
+        "mergeCommitSha": "247aeaf1dcebab68761127d297bdbd7c66d348c6"
       }
     },
     {
@@ -85,22 +85,22 @@
           "name": "h3"
         },
         "kind": "pull_request",
-        "number": "1583",
-        "externalId": "PR_kwDOErHI988AAAABHzAV3Q"
+        "number": "1683",
+        "externalId": "PR_kwDOErHI988AAAABSfJVzA"
       },
       "kind": "pull_request",
-      "title": "docs: fix file paths in static assets example",
-      "body": "Resolves #1578\n\nThe \"Read files\" example mounts the handler at `/public/**`, but `serveStatic` passes the full request path as `id` (e.g. `/public/index.html`). So `join(\"public\", id)` looks for `public/public/index.html` and every request returns 404. The text also says to open `http://localhost:3000`, which isn't matched by `/public/**`.\n\nChanges:\n- Strip the `/public` prefix from `id` before joining it with the directory.\n- Point readers to `http://localhost:3000/public/`, after the full example.\n\nI checked both versions against h3 2.0.2 with a `public/index.html` file:\n\n| Path | Before | After |\n| --- | --- | --- |\n| `/` | 404 | 404 (outside the mount, expected) |\n| `/public/` | 404 | 200 |\n| `/public/index.html` | 404 | 200 |\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n## Summary by CodeRabbit\n\n* **Documentation**\n  * Updated the static assets example to show creating `public/index.html` before opening `/public/` in a browser.\n  * Clarified that `/public` is removed from request paths before they’re used to read files or look up file metadata.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+      "title": "docs: explain the H3 and Nitro ecosystem",
+      "body": "Closes #1104.\n\n## Summary\n\n- Add the Ecosystem guide at `/guide/basics/ecosystem` and link to it from Getting Started.\n- Explain running H3 v2 directly, its required and optional dependencies, and what Nitro v3 adds. The Mermaid diagram shows those relationships.\n\n## Verification\n\n- Built the production docs from a frozen install using pnpm 11.22.0.\n- Checked the navigation order and used Chromium to open the page from Getting Started, verify the standalone route returns HTTP 200, and render the diagram at desktop and mobile widths in light and dark modes.\n- Ran Oxfmt on both changed Markdown files. The docs build reported the same `automd` warnings in four existing utility pages.\n\nGemini 4 Neon and Codex assisted with drafting, review, and verification.\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Documentation**\n  * Added an H3 ecosystem guide covering related tools, runtime options, testing, and deployment capabilities.\n  * Added a link to the guide from the documentation overview.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
       "author": {
         "forge": "github",
         "instance": "github.com",
-        "login": "aaronanish-t",
-        "id": "217176403",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/217176403?v=4",
-        "url": "https://github.com/aaronanish-t",
+        "login": "07rjain",
+        "id": "37180068",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/37180068?v=4",
+        "url": "https://github.com/07rjain",
         "typeRaw": "User",
         "isBotHint": false
       },
@@ -124,28 +124,28 @@
         }
       ],
       "labels": [],
-      "url": "https://github.com/h3js/h3/pull/1583",
-      "createdAt": "2026-10-11T09:57:49.000Z",
-      "updatedAt": "2026-10-16T19:22:11.000Z",
-      "lastActivityAt": "2026-10-16T19:22:11.000Z",
+      "url": "https://github.com/h3js/h3/pull/1683",
+      "createdAt": "2026-11-28T01:57:22.000Z",
+      "updatedAt": "2026-11-28T02:35:55.000Z",
+      "lastActivityAt": "2026-11-28T02:35:55.000Z",
       "locked": false,
       "branches": {
         "head": {
-          "ref": "docs/fix-static-assets-example",
-          "sha": "36270b8a285744ad4dc5af707112523676ebb9f6",
+          "ref": "docs/h3-ecosystem",
+          "sha": "2a926d19167aae05723c5edc99e93ebf90c49dae",
           "repo": {
             "forge": "github",
             "instance": "github.com",
-            "owner": "aaronanish-t",
+            "owner": "07rjain",
             "name": "h3",
-            "externalId": "1414188488"
+            "externalId": "1475077896"
           }
         },
         "base": {
           "ref": "main",
-          "sha": "66cfb8a357b6285451bad498c2c40002601fae98"
+          "sha": "2f29b875617e8daf39d25118f7474fd4c24fbfe1"
         },
-        "mergeCommitSha": "f7117cc0b35ce750123a8ea888f259cca90489a4"
+        "mergeCommitSha": "7408fa6eee77a080399246f8aa4e968dbacf545b"
       }
     },
     {
@@ -159,22 +159,22 @@
           "name": "h3"
         },
         "kind": "pull_request",
-        "number": "1579",
-        "externalId": "PR_kwDOErHI988AAAABHvErmg"
+        "number": "1681",
+        "externalId": "PR_kwDOErHI988AAAABSN9HbQ"
       },
       "kind": "pull_request",
-      "title": "docs(static): mount serveStatic example at the root",
-      "body": "Fixes #1578\n\n`serveStatic` passes the full request path as `id`, so with `app.use(\"/public/**\")` a request to `/public/index.html` reads `public/public/index.html`, and `/` never matches the route at all. the example 404s on every path, while the text says to open http://localhost:3000.\n\nmounted it at `/**` so it serves `public/` at the root like the text says, and added a tip with `withBase` for serving under a prefix.\n\nran the example against main:\n\n```\napp.use(\"/public/**\")   / -> 404 | /index.html -> 404 | /public/index.html -> 404\napp.use(\"/**\")          / -> 200 | /index.html -> 200\nwithBase(\"/public\")     /public/ -> 200 | /public/index.html -> 200 | /public/nope.txt -> 404\n```\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n## Summary by CodeRabbit\n\n* **Documentation**\n  * Updated static asset examples to match all request paths.\n  * Added guidance on using the full request path and removing the `/public` prefix when serving files from that directory.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+      "title": "fix(response): percent-encode non-ASCII characters in `redirect` location",
+      "body": "`redirect()` puts `location` into the `Location` header as given. Header values are byte strings, so a location with characters above U+00FF makes `new Headers()` throw and the request fails with a 500:\n\n```js\napp.get(\"/a\", () => redirect(\"/日本語\"));\napp.get(\"/b\", () => redirect(\"/search?q=€\"));\napp.post(\"/c\", (event) => redirectBack(event, { fallback: \"/ホーム\" }));\napp.use(routeRules({ \"/old\": { redirect: \"/新しい\" } }));\n```\n\n```\nTypeError: Cannot convert argument to a ByteString because the character at index 1 has a value of 26085 which is greater than 255.\n{\"status\":500,\"unhandled\":true,\"message\":\"HTTPError\"}\n```\n\n`redirectBack` (non-ASCII fallback) and the `redirect` route rule both go through `redirect()`, so they fail the same way. Characters from U+0080 to U+00FF do not throw, but go out as raw Latin-1 bytes (`/café` is sent as `/caf` plus byte 0xE9), which clients do not read as UTF-8.\n\nRoot cause: the location string is passed to the headers unchanged, with no encoding of characters outside ASCII.\n\nFix: at the top of `redirect()`, each run of non-ASCII characters is percent-encoded as UTF-8 with `encodeURI`:\n\n```ts\nlocation = location.replace(/[\\u0080-\\uFFFF]+/g, (chars) => encodeURI(chars.toWellFormed()));\n```\n\nASCII is kept exactly as given, so existing `%XX` escapes are not encoded twice and a literal `%`, spaces or `\"<>&` are left alone. Lone surrogates become `%EF%BF%BD` through `toWellFormed()` (available on the supported Node.js 20.19+). The meta refresh body uses the encoded location and still goes through `escapeHtml`.\n\n| location | before | after |\n| --- | --- | --- |\n| `https://example.com/a?b=c#d` | same | same |\n| `/日本語` | 500 | `/%E6%97%A5%E6%9C%AC%E8%AA%9E` |\n| `/search?q=€` | 500 | `/search?q=%E2%82%AC` |\n| `/😀` | 500 | `/%F0%9F%98%80` |\n| `/x` + lone `\\uD800` + `y` | 500 | `/x%EF%BF%BDy` |\n| `/café` | raw byte 0xE9 | `/caf%C3%A9` |\n| `/a%20b%E2%82%AC`, `/100%`, `/a b` | same | same |\n| `https://bücher.example/ü` | raw byte 0xFC | `https://b%C3%BCcher.example/%C3%BC` (parses as `xn--bcher-kva.example`) |\n\nThe one behavior change for locations that worked before: characters from U+0080 to U+00FF are now percent-encoded as UTF-8 instead of being sent as raw bytes.\n\nTest: `test/utils.test.ts` redirects to `/日本語?q=café&x=%20` and checks status 302, `Location: /%E6%97%A5%E6%9C%AC%E8%AA%9E?q=caf%C3%A9&x=%20` and the HTML body, in both web and node modes. Without the source change it fails with `expected 500 to be 302`.\n\nRan `vitest run` on this branch and on main: 3320 passed on the branch, and the only failure on both sides is the existing `bundle size (defineHandler)` check (7045 > 7040, same size with and without this change). Also `oxlint .` (no diagnostics), `tsc --noEmit` and `oxfmt --check` on the changed files.\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Redirect locations containing non-ASCII characters are now safely percent-encoded in the response header and HTML body. Existing URL escapes are preserved, and ampersands are correctly escaped in the HTML.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
       "author": {
         "forge": "github",
         "instance": "github.com",
-        "login": "harshit-d3v",
-        "id": "106448130",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/106448130?v=4",
-        "url": "https://github.com/harshit-d3v",
+        "login": "kwy404",
+        "id": "64209066",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/64209066?v=4",
+        "url": "https://github.com/kwy404",
         "typeRaw": "User",
         "isBotHint": false
       },
@@ -198,40 +198,40 @@
         }
       ],
       "labels": [],
-      "url": "https://github.com/h3js/h3/pull/1579",
-      "createdAt": "2026-10-10T20:06:27.000Z",
-      "updatedAt": "2026-10-17T12:00:47.000Z",
-      "lastActivityAt": "2026-10-17T12:00:47.000Z",
+      "url": "https://github.com/h3js/h3/pull/1681",
+      "createdAt": "2026-11-26T21:44:55.000Z",
+      "updatedAt": "2026-11-26T21:48:02.000Z",
+      "lastActivityAt": "2026-11-26T21:48:02.000Z",
       "locked": false,
       "branches": {
         "head": {
-          "ref": "docs/serve-static-root",
-          "sha": "09b5e0d12fe54e085febe2d634627bf2ed4395e4",
+          "ref": "fix/redirect-non-ascii-location",
+          "sha": "686c36fbebf6591581bfbe0d24842fb266610468",
           "repo": {
             "forge": "github",
             "instance": "github.com",
-            "owner": "harshit-d3v",
+            "owner": "kwy404",
             "name": "h3",
-            "externalId": "1413617363"
+            "externalId": "1386581025"
           }
         },
         "base": {
           "ref": "main",
-          "sha": "927fe98fc477720e91cdb7f96b239956d55b10c6"
+          "sha": "2f29b875617e8daf39d25118f7474fd4c24fbfe1"
         },
-        "mergeCommitSha": "1029012d24c7e2762354fe903ca3f76503e0176f"
+        "mergeCommitSha": "1ebf9835d9d4875650f307adc98d6480aa4ecbe1"
       }
     }
   ],
-  "total": 21,
+  "total": 51,
   "cursor": {
     "nextUrl": "https://api.github.com/repositories/313641207/pulls?state=open&sort=created&direction=desc&per_page=3&page=2",
-    "etag": "W/\"7728157a47d9808e5a60c535b2ca8c39ef7145689a9ea2111ae9855f04f39fe5\""
+    "etag": "\"54c600fd5e6aaa5b0b148342a467f83e10b6619ccd2305950d0ad053c78108bb\""
   },
-  "etag": "W/\"7728157a47d9808e5a60c535b2ca8c39ef7145689a9ea2111ae9855f04f39fe5\"",
+  "etag": "\"54c600fd5e6aaa5b0b148342a467f83e10b6619ccd2305950d0ad053c78108bb\"",
   "rateLimit": {
     "limit": 60,
-    "remaining": 37,
+    "remaining": 28,
     "resetAt": "<now>",
     "resource": "core"
   }

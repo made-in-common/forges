@@ -11,6 +11,49 @@
           "name": "h3"
         },
         "kind": "discussion",
+        "number": "1682",
+        "externalId": "D_kwDOErHI984AriDD"
+      },
+      "kind": "discussion",
+      "title": "Build provenance for crossws v0.4.17 and bundled ws",
+      "body": "Hello!\r\n\r\nWe are reviewing the published crossws@0.4.17 npm package as part of a software supply chain provenance assessment.\r\n\r\nCould you please clarify the exact version of ws bundled in this release and confirm whether the published npm package was built from source commit `9b16059ed8485ac6ab2b1ca577fb204b0b10a367`?\r\n\r\nFor reference, we obtained the following SHA-256 checksums from the published artifact:\r\n\r\n- npm tarball: `380e5b836c5de04c04da711717a00be1e0c51c88bdb0ed9233e058c0e5ba2719`\r\n- Bundled `dist/_chunks/libs/ws.mjs`: `bc78f9ad9e4f1576249e4e6c8cfb38a092f411215a83786c516baeb71a928eee`\r\n\r\nWe observed that the root importer in the source lockfile pins ws 8.22.0, while the complete lockfile contains multiple versions of ws. We would therefore like to confirm the exact bundled version rather than infer it from the lockfile alone.\r\n\r\nIf available, any of the following would be greatly appreciated:\r\n\r\n- A verifiable build provenance attestation.\r\n- Release build logs containing output checksums.\r\n- Source-to-output mappings or source maps.\r\n- Documented reproducible build instructions, including Node.js, pnpm, bundler versions and the build platform.\r\n\r\nThank you for your time and for maintaining crossws!",
+      "state": "open",
+      "stateRaw": "open",
+      "isDraft": false,
+      "author": {
+        "forge": "github",
+        "instance": "github.com",
+        "login": "DarrenDorr",
+        "id": "298378866",
+        "name": null,
+        "avatarUrl": "https://avatars.githubusercontent.com/u/298378866?v=4",
+        "url": "https://github.com/DarrenDorr",
+        "typeRaw": "User",
+        "isBotHint": false
+      },
+      "authorAssociation": "none",
+      "authorAssociationRaw": "NONE",
+      "assignees": [],
+      "reviewers": [],
+      "lastActivityAt": "2026-11-28T13:37:27.000Z",
+      "url": "https://github.com/orgs/h3js/discussions/1682",
+      "createdAt": "2026-11-27T09:09:10.000Z",
+      "updatedAt": "2026-11-28T13:37:27.000Z",
+      "labels": [],
+      "locked": false,
+      "commentCount": 1
+    },
+    {
+      "ref": {
+        "forge": "github",
+        "instance": "github.com",
+        "repo": {
+          "forge": "github",
+          "instance": "github.com",
+          "owner": "h3js",
+          "name": "h3"
+        },
+        "kind": "discussion",
         "number": "1600",
         "externalId": "D_kwDOErHI984AqEUg"
       },
@@ -42,52 +85,9 @@
       "labels": [],
       "locked": false,
       "commentCount": 0
-    },
-    {
-      "ref": {
-        "forge": "github",
-        "instance": "github.com",
-        "repo": {
-          "forge": "github",
-          "instance": "github.com",
-          "owner": "h3js",
-          "name": "h3"
-        },
-        "kind": "discussion",
-        "number": "1373",
-        "externalId": "D_kwDOErHI984Al4mI"
-      },
-      "kind": "discussion",
-      "title": "Idiomatic way to create a reusable auth middleware that supports both app.use() and per-route handler wrapping in H3 v2",
-      "body": "I'm building a reusable middleware library with H3 v2 and want to support two usage patterns from a single function:\r\n\r\n```ts\r\n// Pattern A: app-wide via app.use()\r\napp.use(withAuth({ role: 'user' }))\r\n\r\n// Pattern B: per-route handler wrapping (e.g. Nitro/Nuxt file routes)\r\nexport default withAuth({ role: 'user' }, async (event) => {\r\n  return event.context.authCtx\r\n})\r\n```\r\n\r\nMy current implementation returns `defineMiddleware(...)` for pattern A and `defineEventHandler({ middleware: [m], handler })` for pattern B.\r\n\r\nTwo questions:\r\n\r\n1. For pattern B, is `defineEventHandler({ middleware, handler })` the right approach, or is there a more idiomatic way to compose a pre-handler middleware with a route handler?\r\n\r\n2. For Nuxt's `server/middleware/` files, the convention is `export default defineEventHandler(...)` but pattern A returns a `Middleware` type. Is it safe/correct to export a `Middleware` directly from a Nitro server middleware file, or should it always be wrapped in `defineEventHandler`?\r\n\r\nThanks!",
-      "state": "open",
-      "stateRaw": "open",
-      "isDraft": false,
-      "author": {
-        "forge": "github",
-        "instance": "github.com",
-        "login": "targetlucked69",
-        "id": "72330740",
-        "name": "Alfred Trask",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/72330740?u=50fa4d4b7b6cc08c5a815c56a1e1144249dfbeb7&v=4",
-        "url": "https://github.com/targetlucked69",
-        "typeRaw": "User",
-        "isBotHint": false
-      },
-      "authorAssociation": "none",
-      "authorAssociationRaw": "NONE",
-      "assignees": [],
-      "reviewers": [],
-      "lastActivityAt": "2026-04-23T06:47:56.000Z",
-      "url": "https://github.com/orgs/h3js/discussions/1373",
-      "createdAt": "2026-04-22T15:24:06.000Z",
-      "updatedAt": "2026-04-23T06:47:56.000Z",
-      "labels": [],
-      "locked": false,
-      "commentCount": 1
     }
   ],
   "cursor": {
-    "token": "Y3Vyc29yOnYyOpK0MjAyNi0wNC0yMlQxNToyNDowNlrOAJeJiA=="
+    "token": "Y3Vyc29yOnYyOpK0MjAyNi0wNy0wNlQxODo0MjowMlrOAJ5pHQ=="
   }
 }

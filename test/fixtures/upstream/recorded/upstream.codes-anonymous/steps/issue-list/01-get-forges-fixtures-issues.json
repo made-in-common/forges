@@ -6,11 +6,13 @@
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"4f0bf81eeadb4a7a47fcf608f0b9bcf4e3b19d3b\"",
+      "etag": "W/\"11293faf780d30a54e9b2ecdf361f8f98b7612e1\"",
       "x-ratelimit-limit": "1000",
-      "x-ratelimit-remaining": "962",
-      "x-ratelimit-reset": "1795288348",
-      "x-ratelimit-resource": "core"
+      "x-ratelimit-remaining": "970",
+      "x-ratelimit-reset": "1796016609",
+      "x-ratelimit-resource": "core",
+      "ratelimit": "\"core\";r=970;t=3500",
+      "ratelimit-policy": "\"core\";q=1000;w=3600"
     },
     "body": [
       {
@@ -68,7 +70,7 @@
         "comments_url": "https://api.upstream.codes/api/v3/repos/upstream_forges_bot/forges-fixtures/issues/21/comments",
         "events_url": "https://api.upstream.codes/api/v3/repos/upstream_forges_bot/forges-fixtures/issues/21/events",
         "labels_url": "https://api.upstream.codes/api/v3/repos/upstream_forges_bot/forges-fixtures/issues/21/labels{/name}",
-        "author_association": "NONE",
+        "author_association": "OWNER",
         "reactions": {
           "+1": 0,
           "-1": 0,
@@ -184,7 +186,7 @@
         "comments_url": "https://api.upstream.codes/api/v3/repos/upstream_forges_bot/forges-fixtures/issues/20/comments",
         "events_url": "https://api.upstream.codes/api/v3/repos/upstream_forges_bot/forges-fixtures/issues/20/events",
         "labels_url": "https://api.upstream.codes/api/v3/repos/upstream_forges_bot/forges-fixtures/issues/20/labels{/name}",
-        "author_association": "NONE",
+        "author_association": "OWNER",
         "reactions": {
           "+1": 1,
           "-1": 0,

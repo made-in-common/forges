@@ -243,4 +243,40 @@ describe('transport security', () => {
     expect(provider.parseUrl('https://user:password@github.com/acme/widgets')).toBeUndefined()
     expect(provider.parseUrl('https://github.com/acme/widgets')?.repo.name).toBe('widgets')
   })
+
+  it('rejects unsafe cross-origin URLs before fetching', async () => {
+    const { fetcher, fetch } = recordingFetcher()
+
+    await expect(fetcher.json('http://service.example/items')).rejects.toThrow('Unsafe cross-origin request URL')
+    await expect(fetcher.json('https://127.0.0.1/items')).rejects.toThrow('Unsafe cross-origin request URL')
+    await expect(fetcher.json('https://[::1]/items')).rejects.toThrow('Unsafe cross-origin request URL')
+    expect(fetch).not.toHaveBeenCalled()
+  })
+
+  it('rejects a cross-origin redirect to a private IP before fetching it', async () => {
+    const { fetcher, fetch } = recordingFetcher(() => new Response(null, {
+      status: 302,
+      headers: { location: 'https://169.254.169.254/' },
+    }))
+
+    await expect(fetcher.stream('/asset')).rejects.toThrow('Unsafe cross-origin request URL')
+    expect(fetch).toHaveBeenCalledTimes(1)
+  })
+
+  it('does not resolve the configured base host', async () => {
+    const { fetch } = recordingFetcher()
+    const privateFetcher = createFetcher({ baseUrl: 'http://127.0.0.1:3000/api', fetch })
+
+    await expect(privateFetcher.json('/items')).resolves.toMatchObject({ data: {} })
+    expect(fetch).toHaveBeenCalledOnce()
+  })
+
+  it('rejects a hostname that resolves to loopback on Node', async () => {
+    const fetcher = createFetcher({ baseUrl: 'https://api.example' })
+
+    await expect(fetcher.json('https://localhost/items')).rejects.toMatchObject({
+      name: 'ForgeNetworkError',
+      message: 'Upstream host is not public',
+    })
+  })
 })

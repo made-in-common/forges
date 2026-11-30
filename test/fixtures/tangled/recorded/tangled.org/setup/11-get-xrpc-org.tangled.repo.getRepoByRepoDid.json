@@ -1,27 +1,28 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://api.tangled.org/xrpc/org.tangled.repo.getRepoByRepoDid?repoDid=did%3Aplc%3Axg3dbdjtnxc6thalphhgpmul"
+    "url": "https://api.tangled.org/xrpc/org.tangled.repo.getRepoByRepoDid?repoDid=did%3Aplc%3Aps3zkftskhezsryx2empuk2p"
   },
   "response": {
     "status": 200,
     "headers": {},
     "body": {
-      "cid": "bafyreicwgzi3cwj5lk55kzwrc2djbijjhoc64rfn4mzswimooin7ayr4da",
+      "cid": "bafyreiap6qag3qevbbojxereg73uw5dnznue2u4oley2xidrt3dqv6qeqm",
       "defaultBranch": "main",
-      "knot": "knot1.tangled.sh",
-      "uri": "at://did:plc:xg3dbdjtnxc6thalphhgpmul/org.tangled.repo.manifest/self",
+      "knot": "knot.tailff8179.ts.net",
+      "uri": "at://did:plc:ps3zkftskhezsryx2empuk2p/org.tangled.repo.manifest/self",
       "value": {
         "$type": "org.tangled.repo.manifest",
         "contributionPolicy": "anyone",
-        "createdAt": "2026-03-08T21:54:13.000000Z",
+        "createdAt": "2026-11-29T01:34:01Z",
         "declaration": {
-          "name": "git-remote-pds",
-          "owner": "did:plc:3nogfd4smhmbrv4wo6kl7zg2"
+          "$type": "org.tangled.repo.manifest#declaration",
+          "name": "aski",
+          "owner": "did:plc:mbrvwopzgb5vtl3g6bj756mm"
         },
-        "description": "⚘ use your pds as a git remote if you want to ⚘",
-        "spindle": "did:web:spindle.tangled.network",
-        "x-tngl-editor": "did:plc:3nogfd4smhmbrv4wo6kl7zg2"
+        "description": "A WASM-native microkernel",
+        "spindle": "did:web:spindle.tailff8179.ts.net",
+        "x-tngl-editor": "did:plc:mbrvwopzgb5vtl3g6bj756mm"
       }
     }
   }

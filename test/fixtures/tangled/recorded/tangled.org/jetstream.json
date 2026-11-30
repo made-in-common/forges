@@ -1,1028 +1,1247 @@
 {
-  "cursor": "1795281113060000",
+  "cursor": "1796002229599000",
   "messages": [
     {
-      "did": "did:plc:6py4hljsxznlr6onarh6tjy6",
-      "time_us": 1795281113353908,
-      "cursor": 27435207705,
+      "did": "did:plc:2b437farqn63yuqpmyjyzoh5",
+      "time_us": 1796002229853558,
+      "cursor": 27811430399,
       "kind": "identity",
       "identity": {
-        "did": "did:plc:6py4hljsxznlr6onarh6tjy6",
-        "seq": 35759067841,
-        "time": "2026-11-21T17:11:53.227Z"
+        "did": "did:plc:2b437farqn63yuqpmyjyzoh5",
+        "seq": 36011069877,
+        "time": "2026-11-30T01:30:29.544Z"
       }
     },
     {
-      "did": "did:plc:6py4hljsxznlr6onarh6tjy6",
-      "time_us": 1795281113398323,
-      "cursor": 27435207736,
-      "kind": "account",
-      "account": {
-        "active": true,
-        "did": "did:plc:6py4hljsxznlr6onarh6tjy6",
-        "seq": 35759067842,
-        "time": "2026-11-21T17:11:53.227Z"
-      }
-    },
-    {
-      "did": "did:plc:vujckdwomvce3etmiwssj4yv",
-      "time_us": 1795281113953797,
-      "cursor": 27435207931,
+      "did": "did:plc:2b437npoy5s5anara7x7abvy",
+      "time_us": 1796002229953225,
+      "cursor": 27811430424,
       "kind": "identity",
       "identity": {
-        "did": "did:plc:vujckdwomvce3etmiwssj4yv",
-        "seq": 35759068064,
-        "time": "2026-11-21T17:11:53.830Z"
+        "did": "did:plc:2b437npoy5s5anara7x7abvy",
+        "seq": 36011069897,
+        "time": "2026-11-30T01:30:29.662Z"
       }
     },
     {
-      "did": "did:plc:4gz5bnlcchmi22lwgkvraofj",
-      "time_us": 1795281752372077,
-      "cursor": 27435511187,
+      "did": "did:plc:2b437mygztx2hxyb74rtaxqx",
+      "time_us": 1796002230153098,
+      "cursor": 27811430488,
+      "kind": "identity",
+      "identity": {
+        "did": "did:plc:2b437mygztx2hxyb74rtaxqx",
+        "seq": 36011069961,
+        "time": "2026-11-30T01:30:29.518Z"
+      }
+    },
+    {
+      "did": "did:plc:ps3zkftskhezsryx2empuk2p",
+      "time_us": 1796002425952538,
+      "cursor": 27811512232,
       "kind": "commit",
       "commit": {
-        "rev": "3n2tmhluonj22",
+        "rev": "3n3ilndnn2x22",
         "operation": "create",
         "collection": "org.tangled.track.ticket",
-        "rkey": "11",
+        "rkey": "9",
         "record": {
           "$type": "org.tangled.track.ticket",
-          "body": {
-            "$type": "org.tangled.markup.markdown",
-            "text": "Implements iPhone Duo (foldable / dual-panel) support (resolving #9).\n\n### Changes\n- **Orientation support** (`project.yml`, `Resources/Info.plist`): Added `UIInterfaceOrientationLandscapeLeft` and `UIInterfaceOrientationLandscapeRight` alongside `UIInterfaceOrientationPortrait` so the unfolded inner display (`951×669pt`) and landscape orientation are supported.\n- **Hinge pose observation** (`Support/HingeObserver.swift`): Added `HingeObserver` and `HingeReaderView` using `UIHingeInteraction` (`iOS 27.1+`, guarded with `#available(iOS 27.1, *)`) to track `.closed`, `.partiallyOpen`, and `.fullyOpen` hinge states.\n- **Adaptive layouts** (`ListeningView.swift`, `SignInView.swift`):\n  - `ListeningView` switches to a two-column `insetGrouped` layout on wide/unfolded displays (`width >= 600`, `.regular` horizontal size class, or unfolded hinge posture), placing the listening control and `Just heard` on the left and `Heard recently` on the right, while preserving the single-column layout on the closed outer display (`466×678pt`).\n  - `SignInView` constrains the form to `maxWidth: 560` centered on wide/unfolded displays so fields and buttons do not stretch edge-to-edge.\n- **Active-scene OAuth anchor** (`Auth/OAuthBrowser.swift`): `presentationAnchor(for:)` prefers the `.foregroundActive` `UIWindowScene`'s key window.\n\n### Verification\n- `swift test` in `StamperCore/` — all 90 tests pass.\n- Built and verified on the `iPhone Duo` simulator (`iOS 27.2`, `iPhone19,4`) across `closed` (`466×678pt`, `1398×2034 @3x`), `open` (`951×669pt`, `2853×2007 @3x`), and `half-open` (`132.5°`) poses:\n  - Atmosphere OAuth sign-in (`chromextensiontest.bsky.social`) and callback redirect into `ListeningView`.\n  - Microphone permission prompt and active listening state.\n  - `Settings` sheet presentation and dismissal in unfolded mode."
-          },
-          "createdAt": "2026-11-21T17:22:32Z",
+          "createdAt": "2026-11-30T01:33:45Z",
           "state": "open",
           "targetBranch": "main",
           "title": {
             "$type": "org.tangled.markup.markdown#inline",
-            "text": "Add iPhone Duo support (#9)"
+            "text": "docs(agents): plan directives are plan-mode-only; no build-mode task without one"
           },
-          "x-tngl-editor": "did:plc:lmkzmvv6sdxntwtyxpg7fqqq"
+          "x-tngl-editor": "did:plc:mbrvwopzgb5vtl3g6bj756mm"
         },
-        "cid": "bafyreihf7m67l6nwntfnqt4q6ejstoh2jvvobqdn63pyjtxesikn6katdi"
+        "cid": "bafyreicroefhf4wejuhwqrpg2ca2gvyytmqlmnm5qnp2wzckme35blwilq"
       }
     },
     {
-      "did": "did:plc:4gz5bnlcchmi22lwgkvraofj",
-      "time_us": 1795281753054895,
-      "cursor": 27435511442,
+      "did": "did:plc:ps3zkftskhezsryx2empuk2p",
+      "time_us": 1796002426452606,
+      "cursor": 27811512418,
       "kind": "commit",
       "commit": {
-        "rev": "3n2tmhmj76z22",
+        "rev": "3n3ilne7ado22",
         "operation": "create",
         "collection": "org.tangled.review.patch",
-        "rkey": "bafyreibcppg4hxycbhariu5hxukw3r47obm767shgz4j6cxrmzdyabx33e",
+        "rkey": "bafyreihb6nu7naro2hdtmyb7tcdcbqsolxwqei5fa4gzzwqvqvrxfq4oym",
         "record": {
           "$type": "org.tangled.review.patch",
           "base": {
-            "oid": "dae1e82d0356ed07b8fe37f56cf4a4c0d1196841"
+            "$type": "org.tangled.git.oid",
+            "oid": "9a3c6127eac83e1f6bb43c7215709b3a711e9539"
           },
-          "createdAt": "2026-11-21T17:22:32Z",
+          "createdAt": "2026-11-30T01:33:46Z",
           "head": {
-            "oid": "c64fcd1979fc388aa1ad56c1b372f08a59a4e14f"
+            "$type": "org.tangled.git.oid",
+            "oid": "8184393101ee46f9ba2557ab7cbb60d081f679b6"
           },
           "source": {
-            "branch": "feat/iphone-duo-support",
-            "repo": "did:plc:5wh2ntr3wkgsadrwtkimmz3w"
+            "$type": "org.tangled.review.patch#source",
+            "branch": "r/gov-01",
+            "repo": "did:plc:ps3zkftskhezsryx2empuk2p"
           },
-          "ticket": "11",
-          "x-tngl-editor": "did:plc:lmkzmvv6sdxntwtyxpg7fqqq"
+          "ticket": "9",
+          "x-tngl-editor": "did:plc:mbrvwopzgb5vtl3g6bj756mm"
         },
-        "cid": "bafyreibcppg4hxycbhariu5hxukw3r47obm767shgz4j6cxrmzdyabx33e"
+        "cid": "bafyreihb6nu7naro2hdtmyb7tcdcbqsolxwqei5fa4gzzwqvqvrxfq4oym"
       }
     },
     {
-      "did": "did:plc:4gz5bnlcchmi22lwgkvraofj",
-      "time_us": 1795282204954294,
-      "cursor": 27435726375,
+      "did": "did:plc:ps3zkftskhezsryx2empuk2p",
+      "time_us": 1796002470352551,
+      "cursor": 27811530362,
       "kind": "commit",
       "commit": {
-        "rev": "3n2tmv3inof22",
-        "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreic3ri4dp7oml6maojqvoy6il7k2zqbdyqznyiyivq6i6n7dzz3mg4",
-        "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "oid": "dae1e82d0356ed07b8fe37f56cf4a4c0d1196841"
-          },
-          "createdAt": "2026-11-21T17:30:04Z",
-          "head": {
-            "oid": "a1749f88a64eba72ff9787026c47e7e945ea8939"
-          },
-          "source": {
-            "branch": "feat/iphone-duo-support",
-            "repo": "did:plc:5wh2ntr3wkgsadrwtkimmz3w"
-          },
-          "ticket": "11",
-          "x-tngl-editor": "did:plc:lmkzmvv6sdxntwtyxpg7fqqq"
-        },
-        "cid": "bafyreic3ri4dp7oml6maojqvoy6il7k2zqbdyqznyiyivq6i6n7dzz3mg4"
-      }
-    },
-    {
-      "did": "did:plc:4gz5bnlcchmi22lwgkvraofj",
-      "time_us": 1795282317253404,
-      "cursor": 27435781249,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tmygmssq22",
-        "operation": "create",
-        "collection": "org.tangled.feed.comment",
-        "rkey": "3n2tmygmhyjrw",
-        "record": {
-          "$type": "org.tangled.feed.comment",
-          "body": {
-            "$type": "org.tangled.markup.markdown",
-            "text": "@mmatt.net What do you think about the unfolded iPhone Duo UI layout (two-column split for Status + Heard recently with spacing across the hinge, inline nav bar, and centered sign-in form)?"
-          },
-          "createdAt": "2026-11-21T17:31:57Z",
-          "subject": {
-            "cid": "bafyreihf7m67l6nwntfnqt4q6ejstoh2jvvobqdn63pyjtxesikn6katdi",
-            "uri": "at://did:plc:4gz5bnlcchmi22lwgkvraofj/org.tangled.track.ticket/11"
-          },
-          "x-tngl-editor": "did:plc:lmkzmvv6sdxntwtyxpg7fqqq"
-        },
-        "cid": "bafyreihjnll7f4z6c7vwkbrtu445xraqukfrius5nsf4fqlfliuzbbmlvm"
-      }
-    },
-    {
-      "did": "did:plc:4gz5bnlcchmi22lwgkvraofj",
-      "time_us": 1795282542652955,
-      "cursor": 27435886541,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tn75iq5o22",
+        "rev": "3n3ilokkci722",
         "operation": "update",
+        "collection": "org.tangled.track.ticket",
+        "rkey": "9",
+        "record": {
+          "$type": "org.tangled.track.ticket",
+          "createdAt": "2026-11-30T01:33:45Z",
+          "state": "completed",
+          "targetBranch": "main",
+          "title": {
+            "$type": "org.tangled.markup.markdown#inline",
+            "text": "docs(agents): plan directives are plan-mode-only; no build-mode task without one"
+          },
+          "x-tngl-editor": "did:plc:mbrvwopzgb5vtl3g6bj756mm"
+        },
+        "cid": "bafyreiblmsbonnxehpvwmf2iktc2q5dripmq2e33yo5tgnxhvrzph5spki"
+      }
+    },
+    {
+      "did": "did:plc:akmh2xiv3o33rhjl6v3iyn6n",
+      "time_us": 1796002903874834,
+      "cursor": 27811750279,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n3im3lktkc22",
+        "operation": "create",
         "collection": "org.tangled.feed.comment",
-        "rkey": "3n2tmygmhyjrw",
+        "rkey": "3n3im3lkfhorw",
         "record": {
           "$type": "org.tangled.feed.comment",
           "body": {
             "$type": "org.tangled.markup.markdown",
-            "text": "@mmatt.net What do you think about the unfolded iPhone Duo UI layout (two-column split for Status + Heard recently)?"
+            "text": "Stable Development release `3n3ile6odre22` succeeded for `be0f9512` after protected checks `3n3ikwksdcp22`. Both testing aliases now point to `dpl_DE1zuksorLRvrWFUFFfrXxDSu1u2`; direct public readiness/health and both integration authentication-boundary contracts pass. Original accepted image remains ATCR/VCR mirror digest `sha256:3488d04b7fb8f6137edaba724159f448302ad64945649401e5dfa249a2000195`. CI verified platform import index `sha256:e1855963acf156ed8f1589927b476a3de58cd51d447947bf6b89aa482483d316`, without recompiling integrations.\n\nSchedule-scope correction: the earlier Git-only/default-namespace read did not cover this CLI deployment creator. The exact CI-user+dev scope contains one static hourly maintenance schedule, inactive. Production still has one active quarter-hour schedule. No pre-staging activation-state snapshot was captured, so prior active state is not asserted. Preview schedules start inactive; that observed state is preserved, with no enable or manual invocation. The empty-map staging regression is fixed in `5752156a`, with all330 local CI unit tests passing, preserving future static schedule definitions/states.\n\n`main` and `dev` now contain `5752156a`; compared with healthy hosted Development `be0f9512`, only the pilot CI helper/tests and verification document differ. Application, shared packages, image selection, release configuration and normal release-controller sources are identical. Final protected checks are `3n3ilsvbqd322` (dev) and `3n3ilv2mitm22` (main). Both must pass before the user-authorized Production CI release. Existing Production Web/API baseline is retained as `dpl_ESahqaqWtC2nMMQcatvzrSDxhM83`.\n"
           },
-          "createdAt": "2026-11-21T17:31:57Z",
+          "createdAt": "2026-11-30T01:41:43Z",
           "subject": {
-            "cid": "bafyreihf7m67l6nwntfnqt4q6ejstoh2jvvobqdn63pyjtxesikn6katdi",
-            "uri": "at://did:plc:4gz5bnlcchmi22lwgkvraofj/org.tangled.track.ticket/11"
+            "cid": "bafyreiffdp3c6ddazztbjejzxyuoqrzr5dqdydmq7zu3gd77knrvfm7vt4",
+            "uri": "at://did:plc:akmh2xiv3o33rhjl6v3iyn6n/org.tangled.track.ticket/385"
           },
-          "x-tngl-editor": "did:plc:lmkzmvv6sdxntwtyxpg7fqqq"
+          "x-tngl-editor": "did:plc:qy5pluw2bsuq2x6albsgkvx3"
         },
-        "cid": "bafyreiflsnjlfloaveb5tjr4mhhftjwsblf5juqepvnh65hk7nd66veocq"
+        "cid": "bafyreibgxzmikwajxdpz5jcpfxbhpuiqbnf324qstsqmnbschttv3wxe4a"
       }
     },
     {
-      "did": "did:plc:xg3dbdjtnxc6thalphhgpmul",
-      "time_us": 1795282876889708,
-      "cursor": 27436045401,
+      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
+      "time_us": 1796003110675276,
+      "cursor": 27811862226,
       "kind": "commit",
       "commit": {
-        "rev": "3n2tnj47mg322",
+        "rev": "3n3imbqqyke22",
         "operation": "create",
         "collection": "org.tangled.review.patch",
-        "rkey": "bafyreif74olly2lm6nnpbelqtahku6ucevbopjbgzkkrf47q3hhl3cfsvi",
+        "rkey": "bafyreid4vna5y3w4swfwymq6tk4nh4mg2clhs2v5ay3qprddka6cza5v64",
         "record": {
           "$type": "org.tangled.review.patch",
           "base": {
-            "oid": "f1cf329d3f7f898fd0ea9e3c81fb8bb0a72637e2"
+            "oid": "acb18bfa07713cc1370e2751e8e951d673da2319"
           },
-          "createdAt": "2026-11-21T17:41:16Z",
+          "createdAt": "2026-11-30T01:45:10Z",
           "head": {
-            "oid": "5af3b006a1a95b5bdf928231fad2e195cfae4466"
+            "oid": "f69385c73ec41f5b87f374c535fe993f73252680"
           },
           "source": {
-            "branch": "unit/grp-g4-keyring",
-            "repo": "did:plc:k4sjw2vb7n6ykh5zwzozoiz6"
+            "branch": "lighting-props-on",
+            "repo": "did:plc:mnfsgqhjrebz5jdw5obnkzt4"
           },
-          "ticket": "17",
-          "x-tngl-editor": "did:plc:qfngkejlw4ghji2myc73hbdh"
+          "ticket": "1050",
+          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
         },
-        "cid": "bafyreif74olly2lm6nnpbelqtahku6ucevbopjbgzkkrf47q3hhl3cfsvi"
+        "cid": "bafyreid4vna5y3w4swfwymq6tk4nh4mg2clhs2v5ay3qprddka6cza5v64"
       }
     },
     {
-      "did": "did:plc:b3nregwt745h6xytpqmmavpi",
-      "time_us": 1795283017852979,
-      "cursor": 27436165989,
+      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
+      "time_us": 1796003499453585,
+      "cursor": 27812188738,
       "kind": "commit",
       "commit": {
-        "rev": "3n2tnncq7fo22",
+        "rev": "3n3imndkglu22",
+        "operation": "create",
+        "collection": "org.tangled.review.patch",
+        "rkey": "bafyreiferw7ehpa7hntbw3ofbp6ub7jwcofhdthqqianvofqlnjh6nuyz4",
+        "record": {
+          "$type": "org.tangled.review.patch",
+          "base": {
+            "oid": "ace05d6c5f030fdc8efaf285906da674d5fefcc5"
+          },
+          "createdAt": "2026-11-30T01:51:39Z",
+          "head": {
+            "oid": "c4cc260f27fd4ca5225651bac53b9095c79ece12"
+          },
+          "source": {
+            "branch": "pt-debug-delete-runner",
+            "repo": "did:plc:mnfsgqhjrebz5jdw5obnkzt4"
+          },
+          "ticket": "1046",
+          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
+        },
+        "cid": "bafyreiferw7ehpa7hntbw3ofbp6ub7jwcofhdthqqianvofqlnjh6nuyz4"
+      }
+    },
+    {
+      "did": "did:plc:j5hmlfdrwkvtxm7cjmu7j2is",
+      "time_us": 1796003550093977,
+      "cursor": 27812216181,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n3imotptmh22",
+        "operation": "create",
+        "collection": "org.tangled.review.patch",
+        "rkey": "bafyreicnigb5r3pnpu3zweki7gw2agjhbdxbmoaufh4dusznsqh3khrqfe",
+        "record": {
+          "$type": "org.tangled.review.patch",
+          "base": {
+            "oid": "f1ba6fb4f95a46d4c658117a30e681a8d123f09e"
+          },
+          "createdAt": "2026-11-30T01:52:28Z",
+          "head": {
+            "oid": "4c5eab24a095dfa131f40143e3c8a8c8a5e9ffbb"
+          },
+          "source": {
+            "branch": "feat/spindle-s3-artifact-endpoint",
+            "repo": "did:plc:nt4a3vtwnvghvylseua7cqkl"
+          },
+          "ticket": "4761",
+          "x-tngl-editor": "did:plc:bomby4msfvfsco4rno2yfpg7"
+        },
+        "cid": "bafyreicnigb5r3pnpu3zweki7gw2agjhbdxbmoaufh4dusznsqh3khrqfe"
+      }
+    },
+    {
+      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
+      "time_us": 1796003593577583,
+      "cursor": 27812239047,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n3imq5bclb22",
         "operation": "create",
         "collection": "org.tangled.track.ticket",
-        "rkey": "176",
+        "rkey": "1107",
         "record": {
           "$type": "org.tangled.track.ticket",
           "body": {
             "$type": "org.tangled.markup.markdown",
-            "text": "The microvm workflows resolved `github:nixos/nixpkgs/nixos-unstable` during spindle setup, which calls api.github.com anonymously from the shared runner IP and fails with 403 once that quota is gone; deploy-microvm has not published an image since. Floating via `https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz` keeps unstable without touching GitHub. test-postgres.yml runs on this PR on the same engine, so a green run proves the ref."
+            "blobs": [
+              {
+                "$type": "org.tangled.markup.embed.image",
+                "image": {
+                  "$type": "blob",
+                  "mimeType": "image/png",
+                  "ref": {
+                    "$link": "bafkreicqcx7ybkx5lbb4qwvjbosyx6h3eoew643ssueuz72drmkfnc3fvy"
+                  },
+                  "size": 36221
+                }
+              },
+              {
+                "$type": "org.tangled.markup.embed.image",
+                "image": {
+                  "$type": "blob",
+                  "mimeType": "image/png",
+                  "ref": {
+                    "$link": "bafkreiedkpbjohgm6jm3erv2lpfs6cr34oafbgw5lxaponxjxlqvgxaqnm"
+                  },
+                  "size": 42835
+                }
+              },
+              {
+                "$type": "org.tangled.markup.embed.image",
+                "image": {
+                  "$type": "blob",
+                  "mimeType": "image/png",
+                  "ref": {
+                    "$link": "bafkreib4lkbjmzizcvgujz4khxqg36w4ip25kx6tu4zpdziq7vlrdzxf2q"
+                  },
+                  "size": 27730
+                }
+              },
+              {
+                "$type": "org.tangled.markup.embed.image",
+                "image": {
+                  "$type": "blob",
+                  "mimeType": "image/png",
+                  "ref": {
+                    "$link": "bafkreiheagyw4sl7mwux7fz6u7y6iywy36yk3ztq7yafx3tjgunw3sbbl4"
+                  },
+                  "size": 19011
+                }
+              },
+              {
+                "$type": "org.tangled.markup.embed.image",
+                "image": {
+                  "$type": "blob",
+                  "mimeType": "image/png",
+                  "ref": {
+                    "$link": "bafkreifjpcpq37gac3tlpzq4wodsph3df26fl7hc6tturpc7xchvpbhgq4"
+                  },
+                  "size": 20010
+                }
+              },
+              {
+                "$type": "org.tangled.markup.embed.image",
+                "image": {
+                  "$type": "blob",
+                  "mimeType": "image/png",
+                  "ref": {
+                    "$link": "bafkreidg43avrd7xz4fuovzyyxsgizwpdmcqnqhlnb6gbpt7httfhnkwiq"
+                  },
+                  "size": 116197
+                }
+              }
+            ],
+            "text": "P posts what the screen shows to the player's Bluesky: the runner on the runner screen, the run on its debrief, the career in the journal. The status line says \"Posting to Bluesky...\", then \"Posted to Bluesky.\" or why it failed. Posting happens only on that key and needs a signed-in player; without a session the key says \"Sign in with F1 to post to Bluesky.\"\n\n**Scopes.** Sign-in still asks only for `atproto`, the game's `rpc:sh.protokill.server.*` methods and the notification read. The first share asks, in the same consent popup, for one more grant: `repo:app.bsky.feed.post?action=create`. No `transition:generic`. Both client metadata documents declare it so each authorization can ask for a subset. The step-up keeps every scope already granted; later shares post without asking. The library revokes the session the step-up replaces, and the bridge no longer reports that swap as an expiry.\n\n**Bridge.** `window.atproto.sharePost(json)` only sends the record the Rust builders made (text and facets) and adds `createdAt`. The 7DRL's JS post builder (`web/atproto-post.js`) and the unused `createPost` and `postRunSummary` go. No tokens or keys are logged; failures surface as the error's message.\n\n**Run data.** A settled contract leaves the world view, so the screens remember the active runner's contract in progress (goal, site, mission) and the turns of the contract mission this page saw end.\n\nKeys: `P` in the Runner, Contracts (debrief) and Journal contexts; `docs/CONTROLS.md` regenerated. Mouse buttons and layout are left to the UI pass.\n\n## Review guide (auth)\n\nThe auth change is four files; everything else is the key, the screens and the debug-menu move.\n\n- `web/atproto-auth.js`: `SIGN_IN_SCOPE` (unchanged grant), `POST_SCOPE`, `stepUpToPost()` and the `onDelete` guard for the replaced session.\n- `static/client-metadata.json`, `static/client-metadata-preview.json`: the declared scope gains `repo:app.bsky.feed.post?action=create`.\n- `crates/protokill_atproto/src/auth.rs`: `share_post` sends the builder's record; the old post helpers go.\n- `crates/protokill_client/tests/browser_grant.rs`: posting is the only repo write, sign-in leaves it out, nothing broad is asked for.\n\n## Tested\n\nChromium, fresh profile, against the loopback server (`--insecure-anonymous`, with `--auth-entryway` and `--plc-url` pointing at a named testnet instance's reference PDS and PLC). Signed in with F1 as `player-one.test`, made a runner, posted it (step-up consent), took a contract, played a few turns, abandoned, posted the debrief, opened the journal and posted the career. Without a session, P says \"Sign in with F1 to post to Bluesky.\" Mouse and effects smokes pass on the release bundle. The screenshots come from build db6088478, this commit before its rebase onto the merged #1082; the diff is unchanged.\n\nSign-in consent: identity only.\n\n![sign-in consent](https://tangled.org/blob/did:plc:mnfsgqhjrebz5jdw5obnkzt4/bafkreicqcx7ybkx5lbb4qwvjbosyx6h3eoew643ssueuz72drmkfnc3fvy)\n\nFirst share: the consent adds only \"Bluesky / Repository: Publish changes\".\n\n![first share consent](https://tangled.org/blob/did:plc:mnfsgqhjrebz5jdw5obnkzt4/bafkreiedkpbjohgm6jm3erv2lpfs6cr34oafbgw5lxaponxjxlqvgxaqnm)\n\n![runner posted](https://tangled.org/blob/did:plc:mnfsgqhjrebz5jdw5obnkzt4/bafkreib4lkbjmzizcvgujz4khxqg36w4ip25kx6tu4zpdziq7vlrdzxf2q)\n\n![debrief posted](https://tangled.org/blob/did:plc:mnfsgqhjrebz5jdw5obnkzt4/bafkreiheagyw4sl7mwux7fz6u7y6iywy36yk3ztq7yafx3tjgunw3sbbl4)\n\n![journal career posted](https://tangled.org/blob/did:plc:mnfsgqhjrebz5jdw5obnkzt4/bafkreifjpcpq37gac3tlpzq4wodsph3df26fl7hc6tturpc7xchvpbhgq4)\n\nThe resulting records, read back from the PDS (the testnet has no AppView), with their facets:\n\n![resulting posts](https://tangled.org/blob/did:plc:mnfsgqhjrebz5jdw5obnkzt4/bafkreidg43avrd7xz4fuovzyyxsgizwpdmcqnqhlnb6gbpt7httfhnkwiq)\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n"
           },
-          "createdAt": "2026-11-21T17:43:37Z",
+          "createdAt": "2026-11-30T01:53:13Z",
           "state": "open",
           "targetBranch": "main",
           "title": {
             "$type": "org.tangled.markup.markdown#inline",
-            "text": "ci: float nixpkgs via the channel tarball to dodge github api rate limits"
+            "text": "feat(noosphere): post the runner, a run or the career to Bluesky"
           },
-          "x-tngl-editor": "did:plc:r5bee2hexwjtmhkfmfu2tphx"
+          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
         },
-        "cid": "bafyreidvco4exiisabdlz7leiphq4o6rvgmexidbwbg6wtjsuj755ghpde"
+        "cid": "bafyreieylht4qhwqvl24xcmjlbbefry5njpdxbglb2ivzcv3mjrjnvxyxq"
       }
     },
     {
-      "did": "did:plc:b3nregwt745h6xytpqmmavpi",
-      "time_us": 1795283018355982,
-      "cursor": 27436166200,
+      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
+      "time_us": 1796003594052797,
+      "cursor": 27812239635,
       "kind": "commit",
       "commit": {
-        "rev": "3n2tnndawhq22",
+        "rev": "3n3imq5qkw322",
         "operation": "create",
         "collection": "org.tangled.review.patch",
-        "rkey": "bafyreiaypp3f6meh63kiiucmbetayodjgkgp6zvkjanm3zv4pmmzdgu2we",
+        "rkey": "bafyreigakjdc56i5oxtc4coczjrrf7alftj7g4qegyjm74pf4vzps6wf2y",
         "record": {
           "$type": "org.tangled.review.patch",
           "base": {
-            "oid": "7648bcb3b6eaaa789a211b8056cc2750fa21bf4c"
+            "oid": "ae2ae0c4c115b7533fee26a3227922435f5f857c"
           },
-          "createdAt": "2026-11-21T17:43:38Z",
+          "createdAt": "2026-11-30T01:53:13Z",
           "head": {
-            "oid": "071003d0a91d6c275ca10f70bda6ec25f3064a66"
+            "oid": "e9768fc075f07e6a6833e2db8efa36e0922d5b21"
           },
           "source": {
-            "branch": "fix/nixpkgs-channel-tarball",
-            "repo": "did:plc:b3nregwt745h6xytpqmmavpi"
+            "branch": "share-posts",
+            "repo": "did:plc:mnfsgqhjrebz5jdw5obnkzt4"
           },
-          "ticket": "176",
-          "x-tngl-editor": "did:plc:r5bee2hexwjtmhkfmfu2tphx"
+          "ticket": "1107",
+          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
         },
-        "cid": "bafyreiaypp3f6meh63kiiucmbetayodjgkgp6zvkjanm3zv4pmmzdgu2we"
+        "cid": "bafyreigakjdc56i5oxtc4coczjrrf7alftj7g4qegyjm74pf4vzps6wf2y"
       }
     },
     {
-      "did": "did:plc:hwdjucqfadjzmonr5oafsdok",
-      "time_us": 1795283296594517,
-      "cursor": 27436299752,
+      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
+      "time_us": 1796003761353416,
+      "cursor": 27812329900,
       "kind": "commit",
       "commit": {
-        "rev": "3n2tnvmhvhf22",
+        "rev": "3n3imv5c2k522",
+        "operation": "create",
+        "collection": "org.tangled.review.patch",
+        "rkey": "bafyreicfxkb2airmolfjprtxyzshdxuus25rb5uwbq6zeetb3s65ahgyme",
+        "record": {
+          "$type": "org.tangled.review.patch",
+          "base": {
+            "oid": "3e8d9c2076ea4a47ca11ee06959b483fa1e482de"
+          },
+          "createdAt": "2026-11-30T01:56:01Z",
+          "head": {
+            "oid": "6a9f34420467dd01cd1e1bd11e0ad7a590e0ee53"
+          },
+          "source": {
+            "branch": "lighting-props-on",
+            "repo": "did:plc:mnfsgqhjrebz5jdw5obnkzt4"
+          },
+          "ticket": "1050",
+          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
+        },
+        "cid": "bafyreicfxkb2airmolfjprtxyzshdxuus25rb5uwbq6zeetb3s65ahgyme"
+      }
+    },
+    {
+      "did": "did:plc:akmh2xiv3o33rhjl6v3iyn6n",
+      "time_us": 1796003769754449,
+      "cursor": 27812334890,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n3imvfdfb522",
         "operation": "update",
+        "collection": "org.tangled.track.ticket",
+        "rkey": "385",
+        "record": {
+          "$type": "org.tangled.track.ticket",
+          "body": {
+            "$type": "org.tangled.markup.markdown",
+            "text": "## Objective\n\nPilot container deployment for one Go AppView service on Vercel, using **ATCR (atcr.io) as the canonical container registry**. Keep the Next.js frontend native and preserve the existing reader, publishing, scheduling, analytics, integrations and maintenance service boundaries.\n\nThe goal is closer parity between the artifact tested in Tangled CI and the runtime deployed to Vercel, with pinned Go/system dependencies and reproducible startup. This is a packaging experiment, not a change to backend ownership or a remedy for the scheduling lexicon bug tracked in #383.\n\n## Proposed Design\n\n- Select one representative, bounded Go service for the Development pilot and document why it is suitable. Leave the remaining services on their current deployment path until the comparison is complete.\n- Build a minimal multi-stage Linux OCI image with pinned build/runtime inputs. Reuse the portable Docker setup where appropriate, but do not ship the existing SQLite recovery utilities and tooling unless the selected runtime needs them.\n- Keep native Next.js deployment and the existing public routes, hostnames, API contracts, region and request duration policy. Configure only the pilot service to use Vercel's container runtime.\n- Preserve `RUNTIME_MODE=serverless`, external maintenance dispatch, request-scoped cleanup/telemetry and readiness-only serving. A container Function still scales down and remains subject to Function limits; do not enable persistent background timers or rely on instance affinity/local disk.\n- Preserve existing environment-specific Turso databases, Blob stores, encryption keys and runtime configuration. No schema migration, data import, datastore move or secret rotation is part of this pilot.\n\n## ATCR And Artifact Delivery\n\n- ATCR is the selected source of truth for image publication and retention. Determine and document the publishing identity/namespace and supported noninteractive authentication for Tangled CI; keep registry credentials out of images, Git and logs.\n- Publish commit-addressed tags and record immutable manifest digests. Test the built artifact and promote by digest; mutable tags alone must not select a release.\n- Before rollout, prove how Vercel consumes the ATCR artifact, including private-image authentication if required. Do not assume arbitrary external registry images can be deployed directly.\n- Vercel's documented container build flow builds and pushes images into VCR. Establish whether an ATCR image can be imported/referenced by immutable digest, what internal staging or repackaging Vercel requires, and how the deployed runtime is traced back to the tested ATCR digest. Document that distinction explicitly; do not silently replace ATCR with VCR or rebuild application source independently during promotion.\n- If a supported, auditable ATCR delivery path cannot be demonstrated, record the blocker and retain the existing Go deployment path.\n\n## CI And Rollout\n\n1. Capture the current native-Go baseline under comparable Development settings.\n2. Extend Tangled CI to build, publish and verify the pilot image, including executable startup, readiness and service-specific API tests. Keep existing required verification and exact-commit provenance gates.\n3. Deploy through the existing manual Tangled CI flow to Development only. Maintain isolated Development/Production resources and the existing alias handover checks.\n4. Compare cold-start behavior, warm p50/p95 latency, error rates, memory/CPU, image size, build/deployment duration and available cost indicators. Record the workload and measurement method; do not assume containers improve performance or cost.\n5. Rehearse rollback to the prior native-Go Development deployment and verify routes, readiness and state continuity.\n6. Record a go/no-go recommendation before expanding to other Go services. Any Production rollout follows demonstrated Development acceptance and a separate release decision.\n\n## Acceptance Criteria\n\n- [x] Pilot service and ATCR namespace/authentication approach documented.\n- [x] ATCR-to-Vercel delivery compatibility demonstrated with immutable artifact provenance.\n- [x] No independent source rebuild between artifact acceptance and promotion; any platform import/repackaging is documented and verified.\n- [x] Existing Go tests, formatting/vet, API contracts, Web checks and container/runtime smoke checks pass.\n- [ ] Development readiness, real service behavior, scale-down/restart and graceful shutdown are verified without duplicate background work.\n- [x] Existing routes, datastore/object identities and secrets remain intact.\n- [ ] Measurements and rollback rehearsal support an explicit adoption decision.\n\nRelated: #354 (consolidated Vercel Services), #355 (Tangled CI), #351 (serverless/Turso).\n\nReferences:\n- https://vercel.com/docs/functions/runtimes/container\n- https://vercel.com/docs/services\n- https://atcr.io/learn-more\n\nThis issue records the design and future implementation work; creating it does not authorize an immediate infrastructure change.\n\n\n## Release Status — 2026-11-29\n\nProduction release `5752156a` completed through Tangled CI `3n3imdste7a22` after demonstrated Development health and both exact protected-branch verification pipelines passed. Web and API aliases now serve `dpl_Hq3EQXsj3StkphxWaktsHJxwM4gy`. Public readiness/health, integration authentication boundaries, invalid-token handling, Web pages and canonical OAuth metadata passed; the initial runtime-error scan was clean.\n\nThe original accepted ATCR/VCR mirror image is pinned at `sha256:3488d04b7fb8f6137edaba724159f448302ad64945649401e5dfa249a2000195`; `latest` resolves to it. The verified Production platform import index is `sha256:1835b327f0d1ea09d1232ac302b2d718e47320fe10998f0de9769a642ab7afb1`. Only integrations uses the container runtime; the other five Go surfaces and native Next.js retain their existing runtime types.\n\nProduction retains one active quarter-hour maintenance schedule. Development has one inactive hourly schedule in the actual CI-user+branch scope; no background job was enabled or manually invoked. Remaining acceptance includes signed-in upstream behavior, explicit hosted shutdown completion and rollback rehearsal; the bounded comparison does not establish general latency or cost gains. This issue remains open for those items.\n"
+          },
+          "createdAt": "2026-11-29T18:50:06Z",
+          "state": "open",
+          "title": {
+            "$type": "org.tangled.markup.markdown#inline",
+            "text": "Pilot ATCR-backed container deployment for a Go service on Vercel"
+          },
+          "x-tngl-editor": "did:plc:qy5pluw2bsuq2x6albsgkvx3"
+        },
+        "cid": "bafyreibb4zf4ozkq3wzrtfoc6hwiyusqee2ukqdppug5viujf6ln37plm4"
+      }
+    },
+    {
+      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
+      "time_us": 1796003774153437,
+      "cursor": 27812337154,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n3imvjiiqo22",
+        "operation": "update",
+        "collection": "org.tangled.track.ticket",
+        "rkey": "1050",
+        "record": {
+          "$type": "org.tangled.track.ticket",
+          "body": {
+            "$type": "org.tangled.markup.markdown",
+            "text": "Lighting and collateral damage were behind debug toggles that defaulted off, so missions never had darkness, smashed fixtures or furniture collateral. Both now ship on; the debug menu still switches each off for a run.\n\n- `LightingEnabled` and `PropsEnabled` default on. The unit-test harness keeps them off so tests of other systems keep the view they were written against; mission tests that need to see a spawned target run at daylight.\n- Missions still default to night: only lit cells show people, which is the design.\n- The route report's lit map now enables lighting instead of toggling the new default off, and the facility row runs the shipped lighting.\n\nBalance (`scripts/balance-report.sh --seeds 8`, completed runs):\n\n| map | before | after |\n|---|---:|---:|\n| facility | 70/168 (42%) | 53/168 (32%) |\n| floors-1-4 (lights off) | 0/168 | 0/168 |\n| floors-1-4-lit | 1/168 | 2/168 |\n\nNo run stalls (0 stuck) before or after, and every fresh archetype still clears the facility in the route-report gate.\n\nVerified with `scripts/ci.sh --affected`, `scripts/wasm-test.sh`, and `cargo nextest run -p protokill` (803 passed).\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n"
+          },
+          "createdAt": "2026-11-29T16:06:01Z",
+          "state": "completed",
+          "targetBranch": "main",
+          "title": {
+            "$type": "org.tangled.markup.markdown#inline",
+            "text": "feat(senses): run lighting and collateral in every mission"
+          },
+          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
+        },
+        "cid": "bafyreib54nw2kegxfkxi7sfziw4lwciuoyenhzfdce7kxqgbiwmscupkqe"
+      }
+    },
+    {
+      "did": "did:plc:hf2cvdmuq2x7njzjbhsqvy6e",
+      "time_us": 1796003883991630,
+      "cursor": 27812397071,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n3imys7dlp22",
+        "operation": "create",
         "collection": "org.tangled.track.ticket",
         "rkey": "8",
         "record": {
           "$type": "org.tangled.track.ticket",
           "body": {
             "$type": "org.tangled.markup.markdown",
-            "text": "Hi! Cool project. Dark themes are difficult for me to read during the day and I would like to request a light theme. I would be happy to implement this myself. It does not look like this should be too difficult with a media query and there aren't very many hardcoded colors outside of the `:root` variables."
+            "blobs": [
+              {
+                "$type": "org.tangled.markup.embed.image",
+                "image": {
+                  "$type": "blob",
+                  "mimeType": "image/png",
+                  "ref": {
+                    "$link": "bafkreie7gobpkqurkwvccasesb7snsnywcxq5tsh55sv53lc5hhe5phozy"
+                  },
+                  "size": 22130
+                }
+              },
+              {
+                "$type": "org.tangled.markup.embed.image",
+                "image": {
+                  "$type": "blob",
+                  "mimeType": "image/png",
+                  "ref": {
+                    "$link": "bafkreieashdz6jg35qcgohegonfhyo2nrzbsvjr7u4zhjqcu27t6gbtngq"
+                  },
+                  "size": 25398
+                }
+              },
+              {
+                "$type": "org.tangled.markup.embed.image",
+                "image": {
+                  "$type": "blob",
+                  "mimeType": "image/png",
+                  "ref": {
+                    "$link": "bafkreife5wvmkoty7uv45mwxtok3zz4o5ligycpowtdvtdocbghx6oezh4"
+                  },
+                  "size": 32915
+                }
+              },
+              {
+                "$type": "org.tangled.markup.embed.image",
+                "image": {
+                  "$type": "blob",
+                  "mimeType": "image/png",
+                  "ref": {
+                    "$link": "bafkreidbqqn6ei2wneg6dm6bxz4fqet64xqtwp2a7qy576wrq5eczlwote"
+                  },
+                  "size": 9328
+                }
+              }
+            ],
+            "text": "It seemed like a good idea when I initially realised how they worked and it's lovely that clicking the link in the composer jumps you up to what you're replying to, but the model receiving your replies as _numbered, URI-encoded links_ is bonkers and leads the model to refer to \"Quote 34\" when idfk wtf \"Quote 34\" was! However Zed's Delta agent thingy handles replies is _amazing_.\n\nTo describe the full loop, so we understand what from it does/n't apply to D4, I highlighted a span of text from the agent and typed \"blah hi hello\" and this appeared.\n\n<img alt=\"Image\" src=\"https://tangled.org/blob/did:plc:hf2cvdmuq2x7njzjbhsqvy6e/bafkreife5wvmkoty7uv45mwxtok3zz4o5ligycpowtdvtdocbghx6oezh4\" width=\"873\" height=\"115\">\n\nThe icon at the end, which shows when hovering over the area, has this tooltip\n\n<img alt=\"Image\" src=\"https://tangled.org/blob/did:plc:hf2cvdmuq2x7njzjbhsqvy6e/bafkreidbqqn6ei2wneg6dm6bxz4fqet64xqtwp2a7qy576wrq5eczlwote\" width=\"386\" height=\"121\">\n\nPending replies are interleaved through the transcript under the text they apply too and are collected at the end in the user's composition area. After sending, one such reply looks like this from the user to the agent.\n\n<img alt=\"Image\" src=\"https://tangled.org/blob/did:plc:hf2cvdmuq2x7njzjbhsqvy6e/bafkreie7gobpkqurkwvccasesb7snsnywcxq5tsh55sv53lc5hhe5phozy\" width=\"836\" height=\"136\">\n\nWhen the agent later replied to that comment, its reply rendered beneath that component like so:\n\n<img alt=\"Image\" src=\"https://tangled.org/blob/did:plc:hf2cvdmuq2x7njzjbhsqvy6e/bafkreieashdz6jg35qcgohegonfhyo2nrzbsvjr7u4zhjqcu27t6gbtngq\" width=\"838\" height=\"166\">\n\nThen I can highlight its reply and start typing to make the reply component appear both inline and in the composer area back at step one.\n\nI don't care how Delta achieves letting the agent do replies interleaved beneath my replies' components, but that's what we want instead of vague \"Quote 34\" references or making them duplicate content like `> what it's replying to\\n\\nits reply`. If the agent seems to like short random IDs (they do), maybe we can lean into that and tell it it can do something like \n\n> [inreplyto=shortid] its many paragraph reply\n> \n> over many lines\n> \n> using md stuff like tables and headings and whatever\n> \n> [inreplyto=anothershortid] the next reply\n\nand `[inreplyto=shortid]` is all it has to prepend for d4 to render whatever it's replying to. we should use d4's existing quote renderer stuff too, but i'm not sure how to do that two-level quote nesting like Delta does and like I think we would really need for this to be useful. replies to portions of agent text are often short, like \"sure!\", so just going up a couple levels (original agent text > user reply > agent reply to user reply and user reply > agent reply to user reply > user reply to agent reply, probably not agent text > user reply > agent reply to user reply > user reply to agent reply) would be good.\n\n`[inreplyto=anothershortid]` might be bad, it's just illustrative! we should check what other harnesses do before doing our own thing here."
           },
-          "createdAt": "2026-06-21T01:45:08Z",
-          "state": "closed",
+          "createdAt": "2026-11-30T01:58:03Z",
+          "state": "open",
           "title": {
             "$type": "org.tangled.markup.markdown#inline",
-            "text": "request: light theme"
+            "text": "Fix the stupid replies-as-links approach"
           },
-          "x-tngl-editor": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
+          "x-tngl-editor": "did:plc:q3dqwhaox5kb57hcvg4aq4zc"
         },
-        "cid": "bafyreifyxktvhzwp2rrut6xwolow3qdspeqty73qjuszo5taqgdesg2v7i"
+        "cid": "bafyreifblaixxyrg3tvvsa7futq2htommlflzueeivfnjjhlgjhlilnewy"
       }
     },
     {
-      "did": "did:plc:hwdjucqfadjzmonr5oafsdok",
-      "time_us": 1795283308856676,
-      "cursor": 27436305109,
+      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
+      "time_us": 1796004190953766,
+      "cursor": 27812627655,
       "kind": "commit",
       "commit": {
-        "rev": "3n2tnvybj4k22",
+        "rev": "3n3inbwzcgb22",
+        "operation": "create",
+        "collection": "org.tangled.review.patch",
+        "rkey": "bafyreifznj75h6im7gyr3fimmculr6hyri5nw26h57kbazaiokwrizx4wi",
+        "record": {
+          "$type": "org.tangled.review.patch",
+          "base": {
+            "oid": "9cc4865a79db00f4253c48829280c3dc2b200045"
+          },
+          "createdAt": "2026-11-30T02:03:10Z",
+          "head": {
+            "oid": "6f269dcc6e8aea9018702143d38eff04d261d1dd"
+          },
+          "source": {
+            "branch": "pt-debug-delete-runner",
+            "repo": "did:plc:mnfsgqhjrebz5jdw5obnkzt4"
+          },
+          "ticket": "1046",
+          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
+        },
+        "cid": "bafyreifznj75h6im7gyr3fimmculr6hyri5nw26h57kbazaiokwrizx4wi"
+      }
+    },
+    {
+      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
+      "time_us": 1796004201453580,
+      "cursor": 27812635632,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n3incay55p22",
         "operation": "update",
         "collection": "org.tangled.track.ticket",
-        "rkey": "2",
+        "rkey": "1046",
         "record": {
           "$type": "org.tangled.track.ticket",
           "body": {
             "$type": "org.tangled.markup.markdown",
-            "text": "please allow linking to things using DIDs instead of just handles. handles are ephemeral and there is no guaranteed way to redirect. DIDs are more permanent\nin the future it would be nice to have a route to view an individual photo in a gallery (i could only find a way to link to a gallery). but that might be another request"
+            "blobs": [
+              {
+                "$type": "org.tangled.markup.embed.image",
+                "image": {
+                  "$type": "blob",
+                  "mimeType": "image/png",
+                  "ref": {
+                    "$link": "bafkreiecxsh37yokugofp6logieodal3kdtchrql74bojlth6v7xb5kife"
+                  },
+                  "size": 36013
+                }
+              }
+            ],
+            "text": "A finished or unwanted runner blocked making a new one until its death settled. The debug menu now has a Delete runner action: on the service it sends a delete action that marks the runner dead and frees the owner's slot at once (the store never deletes a runner), and a local run starts fresh.\n\n![Debug menu showing Delete runner](https://tangled.org/blob/did:plc:mnfsgqhjrebz5jdw5obnkzt4/bafkreiecxsh37yokugofp6logieodal3kdtchrql74bojlth6v7xb5kife)\n"
           },
-          "createdAt": "2026-08-06T19:28:46Z",
-          "state": "closed",
-          "title": {
-            "$type": "org.tangled.markup.markdown#inline",
-            "text": "url routes"
-          },
-          "x-tngl-editor": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
-        },
-        "cid": "bafyreiflhqy5l53bj6q3ulqrotaus7xwhatuztdiclflnqnh7l5oofwqvm"
-      }
-    },
-    {
-      "did": "did:plc:hwdjucqfadjzmonr5oafsdok",
-      "time_us": 1795283320653575,
-      "cursor": 27436310763,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tnwdjysi22",
-        "operation": "update",
-        "collection": "org.tangled.track.ticket",
-        "rkey": "4",
-        "record": {
-          "$type": "org.tangled.track.ticket",
-          "body": {
-            "$type": "org.tangled.markup.markdown",
-            "text": "I'm able to sign in and I gave all the oauth scopes the app needs. But when I try to edit my profile I get a 400 error. Checking the request, the appview is giving this error: \n\n```json\n{\"error\":\"InvalidRecord\",\"handle\":\"bwc9876.dev\"}\n```"
-          },
-          "createdAt": "2026-04-08T15:11:23Z",
-          "state": "closed",
-          "title": {
-            "$type": "org.tangled.markup.markdown#inline",
-            "text": "XRPC dev.hatk.putRecord failed: 400 white trying to update my profile"
-          },
-          "x-tngl-editor": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
-        },
-        "cid": "bafyreigvyythncz65n4a6yofbcpy57hmlz3hfpcurizsn44e6uilmvqz74"
-      }
-    },
-    {
-      "did": "did:plc:hwdjucqfadjzmonr5oafsdok",
-      "time_us": 1795283325153251,
-      "cursor": 27436312688,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tnwhrmef22",
-        "operation": "update",
-        "collection": "org.tangled.track.ticket",
-        "rkey": "5",
-        "record": {
-          "$type": "org.tangled.track.ticket",
-          "body": {
-            "$type": "org.tangled.markup.markdown",
-            "text": "I'm able to sign in and I gave all the oauth scopes the app needs. But when I try to edit my profile I get a 400 error. Checking the request, the appview is giving this error: \n\n```json\n{\"error\":\"InvalidRecord\",\"handle\":\"bwc9876.dev\"}\n```"
-          },
-          "createdAt": "2026-04-08T15:11:24Z",
-          "state": "closed",
-          "title": {
-            "$type": "org.tangled.markup.markdown#inline",
-            "text": "XRPC dev.hatk.putRecord failed: 400 white trying to update my profile"
-          },
-          "x-tngl-editor": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
-        },
-        "cid": "bafyreihpkxw6ejg4xhmqjj4uhjuied4bhqmifgy6ilauj3p3uxjmu77g3i"
-      }
-    },
-    {
-      "did": "did:plc:hwdjucqfadjzmonr5oafsdok",
-      "time_us": 1795283336454427,
-      "cursor": 27436318126,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tnwsln6f22",
-        "operation": "update",
-        "collection": "org.tangled.track.ticket",
-        "rkey": "6",
-        "record": {
-          "$type": "org.tangled.track.ticket",
-          "body": {
-            "$type": "org.tangled.markup.markdown",
-            "text": "allow people to display their likes tab on their profile. (default off still though)"
-          },
-          "createdAt": "2026-05-22T04:02:29Z",
-          "state": "closed",
-          "title": {
-            "$type": "org.tangled.markup.markdown#inline",
-            "text": "rq: show likes toggle"
-          },
-          "x-tngl-editor": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
-        },
-        "cid": "bafyreieusdvag6nnwdlbai5azmhnc3g3eqrxpzzw334hyzkvdt2paa7uda"
-      }
-    },
-    {
-      "did": "did:plc:hwdjucqfadjzmonr5oafsdok",
-      "time_us": 1795283360853563,
-      "cursor": 27436329524,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tnxjunge22",
-        "operation": "update",
-        "collection": "org.tangled.track.ticket",
-        "rkey": "9",
-        "record": {
-          "$type": "org.tangled.track.ticket",
-          "body": {
-            "$type": "org.tangled.markup.markdown",
-            "text": "I noticed there are a few specced lexicons that are unpublished. From what I've found these are:\n\n- social.grain.comment\n- social.grain.comment.defs\n- social.grain.graph.block\n- social.grain.graph.muteActor\n- social.grain.graph.unmuteActor\n- social.grain.story\n- social.grain.story.defs"
-          },
-          "createdAt": "2026-07-02T14:51:38Z",
-          "state": "closed",
-          "title": {
-            "$type": "org.tangled.markup.markdown#inline",
-            "text": "Publish recent lexicons"
-          },
-          "x-tngl-editor": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
-        },
-        "cid": "bafyreicbueev5x6mb6srs3xyfzwyn2qno4s34llboqbhi2qvx7n6jezmwe"
-      }
-    },
-    {
-      "did": "did:plc:b3nregwt745h6xytpqmmavpi",
-      "time_us": 1795283404654706,
-      "cursor": 27436350072,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tnytnjo622",
-        "operation": "update",
-        "collection": "org.tangled.track.ticket",
-        "rkey": "176",
-        "record": {
-          "$type": "org.tangled.track.ticket",
-          "body": {
-            "$type": "org.tangled.markup.markdown",
-            "text": "The microvm workflows resolved `github:nixos/nixpkgs/nixos-unstable` during spindle setup, which calls api.github.com anonymously from the shared runner IP and fails with 403 once that quota is gone; deploy-microvm has not published an image since. Floating via `https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz` keeps unstable without touching GitHub. test-postgres.yml runs on this PR on the same engine, so a green run proves the ref."
-          },
-          "createdAt": "2026-11-21T17:43:37Z",
+          "createdAt": "2026-11-29T15:36:17Z",
           "state": "completed",
           "targetBranch": "main",
           "title": {
             "$type": "org.tangled.markup.markdown#inline",
-            "text": "ci: float nixpkgs via the channel tarball to dodge github api rate limits"
+            "text": "feat(debug): delete the current runner from the debug menu"
           },
-          "x-tngl-editor": "did:plc:r5bee2hexwjtmhkfmfu2tphx"
+          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
         },
-        "cid": "bafyreihqo4cuboq2oiv77ennbi2gcxssmpfyasgpc4q7z5fgocjt44472u"
-      }
-    },
-    {
-      "did": "did:plc:j5hmlfdrwkvtxm7cjmu7j2is",
-      "time_us": 1795283967870513,
-      "cursor": 27436614950,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tojmnyxm22",
-        "operation": "create",
-        "collection": "org.tangled.track.ticket",
-        "rkey": "4818",
-        "record": {
-          "$type": "org.tangled.track.ticket",
-          "body": {
-            "$type": "org.tangled.markup.markdown",
-            "text": "Fixture paths contain ':' (DIDs), which Go module zips reject, so no\ntagged version since v1.20.0 can be fetched with go get. A go.mod in\nthe directory makes the go command leave it out of the module zip.\n\nSigned-off-by: Evan Jarrett <evan@evanjarrett.com>"
-          },
-          "createdAt": "2026-11-21T17:59:27Z",
-          "state": "open",
-          "targetBranch": "master",
-          "title": {
-            "$type": "org.tangled.markup.markdown#inline",
-            "text": "localinfra/fixtures: exclude fixtures from the module zip"
-          },
-          "x-tngl-editor": "did:plc:pddp4xt5lgnv2qsegbzzs4xg"
-        },
-        "cid": "bafyreiavzq4xpb6pbr3ds6idkwrxygpulzxfeuio65gr6zy73bal2zkdby"
-      }
-    },
-    {
-      "did": "did:plc:j5hmlfdrwkvtxm7cjmu7j2is",
-      "time_us": 1795283969553537,
-      "cursor": 27436615709,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tojodyd322",
-        "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreibwntag54n3yk5ybg2g4txov4orvjs6rzi2h6rtbl5rfeubm5xfwy",
-        "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "oid": "785e26c4e9d7faadc33b9b9b0fd23c6741b91733"
-          },
-          "createdAt": "2026-11-21T17:59:28Z",
-          "head": {
-            "oid": "4e9ffe4354f4d5c6baf218a14ffae65ae9d4f1ad"
-          },
-          "source": {
-            "branch": "fixtures-gomod",
-            "repo": "did:plc:nyv6lh3ulj7o75rzhjdi4yr7"
-          },
-          "ticket": "4818",
-          "x-tngl-editor": "did:plc:pddp4xt5lgnv2qsegbzzs4xg"
-        },
-        "cid": "bafyreibwntag54n3yk5ybg2g4txov4orvjs6rzi2h6rtbl5rfeubm5xfwy"
-      }
-    },
-    {
-      "did": "did:plc:ty33p3ngkm6wvna6lgfvcgnj",
-      "time_us": 1795284552353002,
-      "cursor": 27436904678,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tp32426x22",
-        "operation": "create",
-        "collection": "org.tangled.track.ticket",
-        "rkey": "17",
-        "record": {
-          "$type": "org.tangled.track.ticket",
-          "body": {
-            "$type": "org.tangled.markup.markdown",
-            "text": "tg and current Tangled clients find a spindle through its did:web DID and talk to it over `org.tangled.*`. Loom's embedded core v1.16 served neither: `/.well-known/did.json`, `org.tangled.spindle.describeSpindle` and `org.tangled.ci.*` all returned 404, so tg couldn't reach CI on loom.jarrett.net. Core v1.20.1 serves all of them.\n\n## Changes\n\n- **Dependency:** core >= v1.20.0 can't be fetched as a Go module, because fixture paths with `:` in them break the module zip. `tangled.org/core` is replaced with `tangled.org/evan.jarrett.net/core v1.20.1-loom.1`, which is upstream v1.20.1 plus a `localinfra/fixtures/go.mod`. Drop the replace once upstream takes that fix (branch `fixtures-gomod` on the core fork).\n- **Code:** the engine, controller and `main.go` are ported to the v1.20 API. `PipelineId` is now a TID minted by the spindle. `main` sets up the quota manager, migrates pre-v1.20 log files, and releases reservations recovered from an interrupted run.\n- **Image:** v1.20 links hydrant (Rust) through cgo. A new Dockerfile stage builds `libhydrant_ffi.a` from the hydrant version `go.mod` pins. Go builder images are bumped to 1.26.\n- **Deployment:** Helm and kustomize gain the signing key Secret mount, `SPINDLE_CONTACT_EMAIL`, the hydrant dir on the spindle PVC, and admission/admins values. The dead tap setting is removed.\n\n## Verification\n\n- `make test` and `make lint` pass, as do `helm lint` and `kubectl kustomize config/default`.\n- The amd64 image ran against envtest: `did.json`, `describeSpindle`, `org.tangled.ci.queryPipelines` and `/_health` answer, and hydrant reached plc.directory.\n- arm64: hydrant and the controller cross-compile to a static aarch64 binary. The full arm64 image is unverified, because the build machine has no qemu.\n- A v1.16 database migrates under v1.20. Only an empty one was tested.\n\n## Before deploying\n\n1. Create the signing key Secret once and keep it, because rotating it changes the spindle's identity:\n   ```bash\n   openssl ecparam -name prime256v1 -genkey -noout -out spindle-key.pem\n   kubectl create secret generic loom-spindle-key -n loom-system --from-file=spindle-key.pem=spindle-key.pem\n   ```\n   With Helm, set `spindle.signingKey.existingSecret=loom-spindle-key`.\n2. Set the contact email: `spindle.contactEmail` in Helm, or the TODO in `config/manager/manager.yaml`. The spindle won't start without it.\n3. Admission is `closed` by default: only the owner, `spindle.admins` and the allow-list get CI. v1.16 members aren't migrated.\n4. Hydrant shares the 1Gi spindle PVC; its growth is unknown.\n5. Back up `spindle.db` first.\n\nThe old `sh.tangled.*` routes are gone in v1.20.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n"
-          },
-          "createdAt": "2026-11-21T18:09:12Z",
-          "state": "open",
-          "targetBranch": "main",
-          "title": {
-            "$type": "org.tangled.markup.markdown#inline",
-            "text": "upgrade embedded spindle to tangled core v1.20.1"
-          },
-          "x-tngl-editor": "did:plc:pddp4xt5lgnv2qsegbzzs4xg"
-        },
-        "cid": "bafyreieegfpczvp4kitcgozmkpwg7dk7gcqix5yvlgxqqjjrzirybpv2om"
-      }
-    },
-    {
-      "did": "did:plc:ty33p3ngkm6wvna6lgfvcgnj",
-      "time_us": 1795284552953292,
-      "cursor": 27436904938,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tp32p3rs22",
-        "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreiamjvaex5a3eo6qqf67qjlaicxcqa4fj6fudjovwuclvwazucv3sa",
-        "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "oid": "416d557d32bae1a783ee728d16ff1f03515de87d"
-          },
-          "createdAt": "2026-11-21T18:09:12Z",
-          "head": {
-            "oid": "662b38fbd315dfb7d7cfd24268bf254f89ef7105"
-          },
-          "source": {
-            "branch": "core-v1.20",
-            "repo": "did:plc:ty33p3ngkm6wvna6lgfvcgnj"
-          },
-          "ticket": "17",
-          "x-tngl-editor": "did:plc:pddp4xt5lgnv2qsegbzzs4xg"
-        },
-        "cid": "bafyreiamjvaex5a3eo6qqf67qjlaicxcqa4fj6fudjovwuclvwazucv3sa"
-      }
-    },
-    {
-      "did": "did:plc:asn3ecgc3kdlyidtvyhqmqey",
-      "time_us": 1795285075553667,
-      "cursor": 27437153119,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tpkn3hw622",
-        "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreibmk6beqhfwlb35crksdegrcjbton5cvkpaj7u2debd2gd2va6rym",
-        "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "oid": "607d07515a51e63cb97872f0383ecba20e738389"
-          },
-          "createdAt": "2026-11-21T18:17:55Z",
-          "head": {
-            "oid": "868daa374f2d79cb9f47bc1559846b28510a8d36"
-          },
-          "source": {
-            "branch": "feat/search-tickets",
-            "repo": "did:plc:asn3ecgc3kdlyidtvyhqmqey"
-          },
-          "ticket": "2",
-          "x-tngl-editor": "did:plc:hdjmrwzdaehsvehbeocsleif"
-        },
-        "cid": "bafyreibmk6beqhfwlb35crksdegrcjbton5cvkpaj7u2debd2gd2va6rym"
-      }
-    },
-    {
-      "did": "did:plc:asn3ecgc3kdlyidtvyhqmqey",
-      "time_us": 1795285077253642,
-      "cursor": 27437153893,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tpkorpjd22",
-        "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreige44sct7m7vdpfjsjsdckmsl3ywfgkts3fdj7sqk24n4ak7rdrry",
-        "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "oid": "607d07515a51e63cb97872f0383ecba20e738389"
-          },
-          "createdAt": "2026-11-21T18:17:57Z",
-          "head": {
-            "oid": "0d2717a32c1b2be3629c42b3650a7addc5b1546b"
-          },
-          "source": {
-            "branch": "feat/list-consistency",
-            "repo": "did:plc:asn3ecgc3kdlyidtvyhqmqey"
-          },
-          "ticket": "3",
-          "x-tngl-editor": "did:plc:hdjmrwzdaehsvehbeocsleif"
-        },
-        "cid": "bafyreige44sct7m7vdpfjsjsdckmsl3ywfgkts3fdj7sqk24n4ak7rdrry"
-      }
-    },
-    {
-      "did": "did:plc:asn3ecgc3kdlyidtvyhqmqey",
-      "time_us": 1795285078853169,
-      "cursor": 27437154736,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tpkq7zq522",
-        "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreigbjywb3jpvmxzvjzz4ypeh4n5obhruzassldovsdrummpa5wv5ie",
-        "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "oid": "607d07515a51e63cb97872f0383ecba20e738389"
-          },
-          "createdAt": "2026-11-21T18:17:58Z",
-          "head": {
-            "oid": "c012607eda6da4c8130416df5efe2d349b6ce606"
-          },
-          "source": {
-            "branch": "feat/fork-and-spindle-errors",
-            "repo": "did:plc:asn3ecgc3kdlyidtvyhqmqey"
-          },
-          "ticket": "4",
-          "x-tngl-editor": "did:plc:hdjmrwzdaehsvehbeocsleif"
-        },
-        "cid": "bafyreigbjywb3jpvmxzvjzz4ypeh4n5obhruzassldovsdrummpa5wv5ie"
-      }
-    },
-    {
-      "did": "did:plc:asn3ecgc3kdlyidtvyhqmqey",
-      "time_us": 1795285080653588,
-      "cursor": 27437155545,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tpkrxp7y22",
-        "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreiho62v2uamzx3k2qn2qkmnajrzbddtvktiplmh7lgb4tsdncshffq",
-        "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "oid": "607d07515a51e63cb97872f0383ecba20e738389"
-          },
-          "createdAt": "2026-11-21T18:18:00Z",
-          "head": {
-            "oid": "9f42e3c414541603030de6dcf02f0ef8af544ded"
-          },
-          "source": {
-            "branch": "feat/api-command",
-            "repo": "did:plc:asn3ecgc3kdlyidtvyhqmqey"
-          },
-          "ticket": "5",
-          "x-tngl-editor": "did:plc:hdjmrwzdaehsvehbeocsleif"
-        },
-        "cid": "bafyreiho62v2uamzx3k2qn2qkmnajrzbddtvktiplmh7lgb4tsdncshffq"
-      }
-    },
-    {
-      "did": "did:plc:asn3ecgc3kdlyidtvyhqmqey",
-      "time_us": 1795285082352912,
-      "cursor": 27437156560,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tpktlgtd22",
-        "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreifg5pwpauug5z2dk67xlvypq3kdr6fuamzrqvldictt3lp7pj5lwa",
-        "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "oid": "607d07515a51e63cb97872f0383ecba20e738389"
-          },
-          "createdAt": "2026-11-21T18:18:02Z",
-          "head": {
-            "oid": "f206ef2e0dc6cfa1c5fdb7844869c5a2fbe4f438"
-          },
-          "source": {
-            "branch": "feat/code-search",
-            "repo": "did:plc:asn3ecgc3kdlyidtvyhqmqey"
-          },
-          "ticket": "6",
-          "x-tngl-editor": "did:plc:hdjmrwzdaehsvehbeocsleif"
-        },
-        "cid": "bafyreifg5pwpauug5z2dk67xlvypq3kdr6fuamzrqvldictt3lp7pj5lwa"
-      }
-    },
-    {
-      "did": "did:plc:asn3ecgc3kdlyidtvyhqmqey",
-      "time_us": 1795285084053935,
-      "cursor": 27437157352,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tpkv7t4d22",
-        "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreifoyih24iyctbmczpbcf5w6h54oyxhw6feb6tvfl3g4uko2ka7gle",
-        "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "oid": "607d07515a51e63cb97872f0383ecba20e738389"
-          },
-          "createdAt": "2026-11-21T18:18:03Z",
-          "head": {
-            "oid": "df5921d796738621fd17eba6c50a867079f6b938"
-          },
-          "source": {
-            "branch": "feat/ssh-key-generate",
-            "repo": "did:plc:asn3ecgc3kdlyidtvyhqmqey"
-          },
-          "ticket": "7",
-          "x-tngl-editor": "did:plc:hdjmrwzdaehsvehbeocsleif"
-        },
-        "cid": "bafyreifoyih24iyctbmczpbcf5w6h54oyxhw6feb6tvfl3g4uko2ka7gle"
-      }
-    },
-    {
-      "did": "did:plc:asn3ecgc3kdlyidtvyhqmqey",
-      "time_us": 1795285085654630,
-      "cursor": 27437158231,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tpkwrjn722",
-        "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreiddpjxcdy7exxt2ck5njcytqcno74xr7yxidz2n4yjhd2bdffoxme",
-        "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "oid": "607d07515a51e63cb97872f0383ecba20e738389"
-          },
-          "createdAt": "2026-11-21T18:18:05Z",
-          "head": {
-            "oid": "c5f49aaaa4e45a0e0d63f57fa89cac5a5fc9972f"
-          },
-          "source": {
-            "branch": "feat/profile",
-            "repo": "did:plc:asn3ecgc3kdlyidtvyhqmqey"
-          },
-          "ticket": "8",
-          "x-tngl-editor": "did:plc:hdjmrwzdaehsvehbeocsleif"
-        },
-        "cid": "bafyreiddpjxcdy7exxt2ck5njcytqcno74xr7yxidz2n4yjhd2bdffoxme"
-      }
-    },
-    {
-      "did": "did:plc:asn3ecgc3kdlyidtvyhqmqey",
-      "time_us": 1795285087453473,
-      "cursor": 27437159161,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tpkyhbjp22",
-        "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreigxw2cn7lfbipiz5wa6eqe6jpvtonook7dgmpyryzbxuqnrs5cseq",
-        "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "oid": "607d07515a51e63cb97872f0383ecba20e738389"
-          },
-          "createdAt": "2026-11-21T18:18:07Z",
-          "head": {
-            "oid": "c1df359604ec44708153cd2ecc4c02f7bdd7774b"
-          },
-          "source": {
-            "branch": "feat/pr-checks",
-            "repo": "did:plc:asn3ecgc3kdlyidtvyhqmqey"
-          },
-          "ticket": "9",
-          "x-tngl-editor": "did:plc:hdjmrwzdaehsvehbeocsleif"
-        },
-        "cid": "bafyreigxw2cn7lfbipiz5wa6eqe6jpvtonook7dgmpyryzbxuqnrs5cseq"
-      }
-    },
-    {
-      "did": "did:plc:asn3ecgc3kdlyidtvyhqmqey",
-      "time_us": 1795285089153086,
-      "cursor": 27437159938,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tpl23ibx22",
-        "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreihhylmutc52jqjaadifumfiez6c32dssaaqizbjru6bncqm4dsf5q",
-        "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "oid": "607d07515a51e63cb97872f0383ecba20e738389"
-          },
-          "createdAt": "2026-11-21T18:18:09Z",
-          "head": {
-            "oid": "be0b6601f5f073e23c6f49b6b6de5ff61916bef7"
-          },
-          "source": {
-            "branch": "feat/artifacts",
-            "repo": "did:plc:asn3ecgc3kdlyidtvyhqmqey"
-          },
-          "ticket": "10",
-          "x-tngl-editor": "did:plc:hdjmrwzdaehsvehbeocsleif"
-        },
-        "cid": "bafyreihhylmutc52jqjaadifumfiez6c32dssaaqizbjru6bncqm4dsf5q"
-      }
-    },
-    {
-      "did": "did:plc:asn3ecgc3kdlyidtvyhqmqey",
-      "time_us": 1795285097855463,
-      "cursor": 27437164107,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tplceupp22",
-        "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreibbtpsdrmfks7h3f7bdh2gnq4t5quewp5asadter2y37lcfqe632a",
-        "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "oid": "607d07515a51e63cb97872f0383ecba20e738389"
-          },
-          "createdAt": "2026-11-21T18:18:17Z",
-          "head": {
-            "oid": "868daa374f2d79cb9f47bc1559846b28510a8d36"
-          },
-          "source": {
-            "branch": "feat/search-tickets",
-            "repo": "did:plc:asn3ecgc3kdlyidtvyhqmqey"
-          },
-          "ticket": "2",
-          "x-tngl-editor": "did:plc:hdjmrwzdaehsvehbeocsleif"
-        },
-        "cid": "bafyreibbtpsdrmfks7h3f7bdh2gnq4t5quewp5asadter2y37lcfqe632a"
+        "cid": "bafyreib3k5ftwwktfuis2ntx236r7y6rgi4nof275sysnl6nwvrxpu6e6m"
       }
     },
     {
       "did": "did:plc:xtz34eivhh2bcj7pgvoipkn5",
-      "time_us": 1795285189991205,
-      "cursor": 27437221731,
+      "time_us": 1796004220992223,
+      "cursor": 27812652992,
       "kind": "commit",
       "commit": {
-        "rev": "3n2tpo276z322",
+        "rev": "3n3inctjuq222",
         "operation": "create",
         "collection": "org.tangled.track.ticket",
-        "rkey": "359",
+        "rkey": "444",
         "record": {
           "$type": "org.tangled.track.ticket",
           "body": {
             "$type": "org.tangled.markup.markdown",
-            "text": "OOM on coaxmetal 2026-11-21 19:09:49 (global, no swap): kernel task dump = 9.6 GiB agentd agents (26 omp), 7.3 GiB nix build of patched Sunshine (16 cc1plus), 5.2 GiB rustc (continuum agent cargo test). The OOM killer then killed phonetpm, dbus brokers, land-nginx-stream and agentd processes.\n\n- agentd.service: MemoryHigh 45% / MemoryMax 55% (also applies on neoprism, same module).\n- nix-daemon.service on coaxmetal: MemoryHigh 35% / MemoryMax 45%; nix.settings.cores = 4 (was 0 = all 16 per job, x max-jobs 4).\n- zramSwap (zstd, 50% of RAM): root is ZFS with no free partition; swapfiles are unsupported on ZFS and zvol swap can deadlock under memory pressure.\n\nChecked: nix eval of all four settings on coaxmetal (+ agentd on neoprism). Deploy: coaxmetal (restarts agentd and nix-daemon: running agents are interrupted, Hermes restarts too), neoprism optional."
+            "text": "Automated `nix flake update` by update-pkgs on coaxmetal.\n\n```\n• Updated input 'droid-nix':\n    'github:lassulus/droid-nix/bb08d50117568e9994b6d87c918c4c2d7b5de9b1?narHash=sha256-dRihdv0/lU0hhJchsDU%2BvhoRA29WJSIivUtgqTpqp8Y%3D' (2026-11-10)\n  → 'github:lassulus/droid-nix/1c501168ee845e6280fe2f937892e4a53124729d?narHash=sha256-RrzVhg6oLgQP%2Bb4a4/pAJssV01NAQezObw9dHvfHf/c%3D' (2026-11-29)\n• Updated input 'iets':\n    'github:numtide/iets/6999463659ccd4f74e5c72a29482f6ddf8ee3262?narHash=sha256-/LTruUfKfxcpvEdYkyQ2ibk9TPsFG%2BI/oplIZrIX3JM%3D' (2026-11-29)\n  → 'github:numtide/iets/3f4904b6d2aa92b74d97a92a92db2871d0e2499e?narHash=sha256-GRcH6KbMrYTikR3wMtyqnCYCnGbthMucVLy%2BisohBE8%3D' (2026-11-29)\n• Updated input 'llm-agents':\n    'github:numtide/llm-agents.nix/9d39dcc3927664cc69e005dae58abe4431c11f18?narHash=sha256-V3HIgV7KBvIVNFwYGTLZOj11%2B09Ucy4usKPmQJG5nmU%3D' (2026-11-29)\n  → 'github:numtide/llm-agents.nix/541bbe7336b8a40a5ed2908887fc18d983015441?narHash=sha256-R0E%2B07hyoXfifkGtHAfhS6ymJ1oE5qXGwwZ8LCE42tw%3D' (2026-11-30)\n• Updated input 'nix-index-database':\n    'github:nix-community/nix-index-database/905f3e6f1e78165e79457c0bbe7ec4b885a5fce1?narHash=sha256-p1dA8lUFQTLJfDI2gaTZQ%2BCcMKw3nxvyHNbwpVMy2rY%3D' (2026-11-22)\n  → 'github:nix-community/nix-index-database/c0407c1190fdae51c48d00ee363f04966700007d?narHash=sha256-OWdmQ/qRxmV4mm77AD/uJapJo11rqtjVoB0IZKKG21U%3D' (2026-11-29)\n• Updated input 'nixos-hardware':\n    'github:nixos/nixos-hardware/ec39df522f291a1da3bee80d3ff67d99c57a17b0?narHash=sha256-9QjYnidlKg7EtcPkr07D3epP7I1WuVBfA5nk47%2BI5dc%3D' (2026-11-26)\n  → 'github:nixos/nixos-hardware/ea392e95934155edf72f1caece1d6ba4d05cbcbb?narHash=sha256-cwreYPsXjb0jPbE1BJAugOc%2BxXi4UfH6U3WLJJ3NBdU%3D' (2026-11-29)\n• Updated input 'nixpkgs':\n    'github:nixos/nixpkgs/78cc855faf4382e44b781c23bf9f456b924ef0e2?narHash=sha256-lyvlcjA/bJySrgwKiEoIYFNkDJM6aOck6/9gGRm9He4%3D' (2026-11-27)\n  → 'github:nixos/nixpkgs/e713fda5ec9fad59317d86214b1ee646a11896ea?narHash=sha256-OKvZpNQnLc24N/vuklyiHDYmFT4ZQRb5b3Rovh1/Hkg%3D' (2026-11-29)\n• Updated input 'tincr':\n    'github:Mic92/tincr/457908ae775007e3f26fe5857a6ccab5eb4db2da?narHash=sha256-rT%2BhOB96Fp9ALxIbkfk7rWunAuULPda6aKr9%2BuGCafA%3D' (2026-11-23)\n  → 'github:Mic92/tincr/a83843e049001ded691f711dfe437ffa2af1ccbe?narHash=sha256-qw09ckT2j1YdmmdmfgDuVLogRMuX9eJSE/UTXykmazo%3D' (2026-11-29)\n```\n"
           },
-          "createdAt": "2026-11-21T18:19:49Z",
+          "createdAt": "2026-11-30T02:03:40Z",
           "state": "open",
           "targetBranch": "master",
           "title": {
             "$type": "org.tangled.markup.markdown#inline",
-            "text": "coaxmetal: memory limits for agentd and nix builds, zram swap"
+            "text": "flake.lock: update"
           },
           "x-tngl-editor": "did:plc:vhearieesyugq7ortfgncciv"
         },
-        "cid": "bafyreig2afltipdtyfnipabnjscfmee7e3tibpdbofk4hueukdgpzg45vy"
+        "cid": "bafyreigb46y35arjukr5ao4hxzaulmrkukawfrxtf3b577igfeowblocny"
       }
     },
     {
       "did": "did:plc:xtz34eivhh2bcj7pgvoipkn5",
-      "time_us": 1795285190653723,
-      "cursor": 27437222027,
+      "time_us": 1796004221854452,
+      "cursor": 27812653337,
       "kind": "commit",
       "commit": {
-        "rev": "3n2tpo2v7a422",
+        "rev": "3n3incuholr22",
         "operation": "create",
         "collection": "org.tangled.review.patch",
-        "rkey": "bafyreidzlf5zz6hpf53mm36vrlfpldcbmfb4u35kgbmhmxzn66miehyuwy",
+        "rkey": "bafyreiccfzghe3eji2s6tuyqgctwkvumnunf5ct2ggwrhlkzh4g4vza75m",
         "record": {
           "$type": "org.tangled.review.patch",
           "base": {
             "$type": "org.tangled.git.oid",
-            "oid": "7573862e0305fe855879cdf7c30d992162094224"
+            "oid": "811214de076293a72adab790752d180b78ed878a"
           },
-          "createdAt": "2026-11-21T18:19:50Z",
+          "createdAt": "2026-11-30T02:03:41Z",
           "head": {
             "$type": "org.tangled.git.oid",
-            "oid": "640577492296a828526d5a7d19a06a8ec5bb8c08"
+            "oid": "8c8a29786432b74115e41f8ff572f0dee38c5a21"
           },
           "source": {
             "$type": "org.tangled.review.patch#source",
-            "branch": "coaxmetal-memory",
+            "branch": "update/flake-lock",
             "repo": "did:plc:vmlgpyjtnkkom3eku3lvche4"
           },
-          "ticket": "359",
+          "ticket": "444",
           "x-tngl-editor": "did:plc:vhearieesyugq7ortfgncciv"
         },
-        "cid": "bafyreidzlf5zz6hpf53mm36vrlfpldcbmfb4u35kgbmhmxzn66miehyuwy"
+        "cid": "bafyreiccfzghe3eji2s6tuyqgctwkvumnunf5ct2ggwrhlkzh4g4vza75m"
       }
     },
     {
-      "did": "did:plc:xtz34eivhh2bcj7pgvoipkn5",
-      "time_us": 1795285385352724,
-      "cursor": 27437368275,
+      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
+      "time_us": 1796004434653767,
+      "cursor": 27812775200,
       "kind": "commit",
       "commit": {
-        "rev": "3n2tptuiyxs22",
-        "operation": "update",
-        "collection": "org.tangled.track.ticket",
-        "rkey": "359",
-        "record": {
-          "$type": "org.tangled.track.ticket",
-          "body": {
-            "$type": "org.tangled.markup.markdown",
-            "text": "OOM on coaxmetal 2026-11-21 19:09:49 (global, no swap): kernel task dump = 9.6 GiB agentd agents (26 omp), 7.3 GiB nix build of patched Sunshine (16 cc1plus), 5.2 GiB rustc (continuum agent cargo test). The OOM killer then killed phonetpm, dbus brokers, land-nginx-stream and agentd processes.\n\n- agentd.service: MemoryHigh 45% / MemoryMax 55% (also applies on neoprism, same module).\n- nix-daemon.service on coaxmetal: MemoryHigh 35% / MemoryMax 45%; nix.settings.cores = 4 (was 0 = all 16 per job, x max-jobs 4).\n- zramSwap (zstd, 50% of RAM): root is ZFS with no free partition; swapfiles are unsupported on ZFS and zvol swap can deadlock under memory pressure.\n\nChecked: nix eval of all four settings on coaxmetal (+ agentd on neoprism). Deploy: coaxmetal (restarts agentd and nix-daemon: running agents are interrupted, Hermes restarts too), neoprism optional."
-          },
-          "createdAt": "2026-11-21T18:19:49Z",
-          "state": "completed",
-          "targetBranch": "master",
-          "title": {
-            "$type": "org.tangled.markup.markdown#inline",
-            "text": "coaxmetal: memory limits for agentd and nix builds, zram swap"
-          },
-          "x-tngl-editor": "did:plc:6nk6tk76up7254wawocoekjr"
-        },
-        "cid": "bafyreifehf7nufsceekiolh67h3n2q2wwplq7xsudjkki2sbodrhwoqy5m"
-      }
-    },
-    {
-      "did": "did:plc:xtz34eivhh2bcj7pgvoipkn5",
-      "time_us": 1795285463953069,
-      "cursor": 27437406351,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tpw7ifja22",
-        "operation": "create",
-        "collection": "org.tangled.feed.comment",
-        "rkey": "3n2tpw7hygzzr",
-        "record": {
-          "$type": "org.tangled.feed.comment",
-          "body": {
-            "$type": "org.tangled.markup.markdown",
-            "text": "CI ✓ `640577492296`: checks and changed machines built. [run](https://github.com/lassulus/superconfig/actions/runs/44934929157)"
-          },
-          "createdAt": "2026-11-21T18:24:23Z",
-          "subject": {
-            "$type": "com.atproto.repo.strongRef",
-            "cid": "bafyreifehf7nufsceekiolh67h3n2q2wwplq7xsudjkki2sbodrhwoqy5m",
-            "uri": "at://did:plc:xtz34eivhh2bcj7pgvoipkn5/org.tangled.track.ticket/359"
-          },
-          "x-tngl-editor": "did:plc:vhearieesyugq7ortfgncciv"
-        },
-        "cid": "bafyreie2ncmzcfvcjbyfmf2r7dp5ttrmuz4jvhs2sdxjeud2vsqwwemy4q"
-      }
-    },
-    {
-      "did": "did:plc:asn3ecgc3kdlyidtvyhqmqey",
-      "time_us": 1795285679653767,
-      "cursor": 27437508623,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tq4nbpjm22",
-        "operation": "create",
-        "collection": "org.tangled.track.ticket",
-        "rkey": "11",
-        "record": {
-          "$type": "org.tangled.track.ticket",
-          "body": {
-            "$type": "org.tangled.markup.markdown",
-            "text": "tg pr update printed nothing on success, so there was no way to tell\nfrom the terminal whether a round had been submitted. Running it again\nto check submitted the same head and base as a new round, and rounds\ncan't be changed or removed, so the duplicate stays in the pull\nrequest's history.\n\npr update now prints the round number with its head and base commits,\nand JSON output gains round, head and base. Before submitting, it\ncompares the head and base with the latest round and fails with\nPullRoundUnchangedError (errors.Is ErrPullRoundUnchanged) when both\nmatch, so a repeated run is a no-op. A new base with the same head\nstill submits, since that is a rebase onto a moved target.\n\nThe MCP update_pull_request tool returns the new PullRoundResult.\n\n\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n"
-          },
-          "createdAt": "2026-11-21T18:27:59Z",
-          "state": "open",
-          "targetBranch": "master",
-          "title": {
-            "$type": "org.tangled.markup.markdown#inline",
-            "text": "app, cli: report the submitted round and refuse unchanged pr updates"
-          },
-          "x-tngl-editor": "did:plc:hdjmrwzdaehsvehbeocsleif"
-        },
-        "cid": "bafyreie4ssqxn3isyosrws2nrarmnlntv4zgfuewcd7wcojqvjhvnoc35m"
-      }
-    },
-    {
-      "did": "did:plc:asn3ecgc3kdlyidtvyhqmqey",
-      "time_us": 1795285680354035,
-      "cursor": 27437508884,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tq4nwiro22",
+        "rev": "3n3inj7etkv22",
         "operation": "create",
         "collection": "org.tangled.review.patch",
-        "rkey": "bafyreihpkad64xdiajj3zhhbqft5xqdcb53mz6cee24w7xymxzbsoody3y",
+        "rkey": "bafyreiemyxbpbfhktso6miqsd6se2uzsimjb3gtp7tfuv7c5pkwqvdonke",
         "record": {
           "$type": "org.tangled.review.patch",
           "base": {
-            "oid": "607d07515a51e63cb97872f0383ecba20e738389"
+            "oid": "3e8d9c2076ea4a47ca11ee06959b483fa1e482de"
           },
-          "createdAt": "2026-11-21T18:28:00Z",
+          "createdAt": "2026-11-30T02:07:14Z",
           "head": {
-            "oid": "974aa284491d91618649256d7ef45bac94f12741"
+            "oid": "f687c5898490b332ac7dac324ab44d92edb9c84d"
           },
           "source": {
-            "branch": "feat/pr-update-round",
-            "repo": "did:plc:asn3ecgc3kdlyidtvyhqmqey"
+            "branch": "debrief-witnesses",
+            "repo": "did:plc:mnfsgqhjrebz5jdw5obnkzt4"
           },
-          "ticket": "11",
-          "x-tngl-editor": "did:plc:hdjmrwzdaehsvehbeocsleif"
+          "ticket": "1019",
+          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
         },
-        "cid": "bafyreihpkad64xdiajj3zhhbqft5xqdcb53mz6cee24w7xymxzbsoody3y"
+        "cid": "bafyreiemyxbpbfhktso6miqsd6se2uzsimjb3gtp7tfuv7c5pkwqvdonke"
+      }
+    },
+    {
+      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
+      "time_us": 1796004894053615,
+      "cursor": 27813064104,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n3inwvkdyw22",
+        "operation": "create",
+        "collection": "org.tangled.review.patch",
+        "rkey": "bafyreifvy5jjwottp6udeqi2elqg6phnfpdo44ax2mzhlwwgqfgkcdh3om",
+        "record": {
+          "$type": "org.tangled.review.patch",
+          "base": {
+            "oid": "cc46e95bcf24b3d1164ecb638df862f14a57d856"
+          },
+          "createdAt": "2026-11-30T02:14:53Z",
+          "head": {
+            "oid": "d264db8049b43200c5f5b56d6b230d3be09c1f6a"
+          },
+          "source": {
+            "branch": "claude/quick-actions-wip",
+            "repo": "did:plc:mnfsgqhjrebz5jdw5obnkzt4"
+          },
+          "ticket": "1084",
+          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
+        },
+        "cid": "bafyreifvy5jjwottp6udeqi2elqg6phnfpdo44ax2mzhlwwgqfgkcdh3om"
+      }
+    },
+    {
+      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
+      "time_us": 1796004908554545,
+      "cursor": 27813072427,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n3inxddowx22",
+        "operation": "create",
+        "collection": "org.tangled.review.patch",
+        "rkey": "bafyreifk3fijkeprzb7yzjjlmcsfhhllzw3buithvn7qpzp7qkcgzpkryi",
+        "record": {
+          "$type": "org.tangled.review.patch",
+          "base": {
+            "oid": "1fbf45fd41f1398d70a629f4397c72adcb6a7f58"
+          },
+          "createdAt": "2026-11-30T02:15:08Z",
+          "head": {
+            "oid": "b66bfa707d3a2d12893b7e09f058b513ce8b13fa"
+          },
+          "source": {
+            "branch": "toolbots-new",
+            "repo": "did:plc:mnfsgqhjrebz5jdw5obnkzt4"
+          },
+          "ticket": "1049",
+          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
+        },
+        "cid": "bafyreifk3fijkeprzb7yzjjlmcsfhhllzw3buithvn7qpzp7qkcgzpkryi"
+      }
+    },
+    {
+      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
+      "time_us": 1796004981152819,
+      "cursor": 27813126708,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n3inzik2ok22",
+        "operation": "create",
+        "collection": "org.tangled.review.patch",
+        "rkey": "bafyreifgvmc7hx2h74lppgotdyxp5sbtrhjf7d3vcruf4eje7i6qilul4e",
+        "record": {
+          "$type": "org.tangled.review.patch",
+          "base": {
+            "oid": "ace05d6c5f030fdc8efaf285906da674d5fefcc5"
+          },
+          "createdAt": "2026-11-30T02:16:20Z",
+          "head": {
+            "oid": "088131afafb1964dc51f3e6198f6619018d24521"
+          },
+          "source": {
+            "branch": "kinetic-doors",
+            "repo": "did:plc:mnfsgqhjrebz5jdw5obnkzt4"
+          },
+          "ticket": "1094",
+          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
+        },
+        "cid": "bafyreifgvmc7hx2h74lppgotdyxp5sbtrhjf7d3vcruf4eje7i6qilul4e"
+      }
+    },
+    {
+      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
+      "time_us": 1796004988853535,
+      "cursor": 27813130748,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n3inzpv7tn22",
+        "operation": "update",
+        "collection": "org.tangled.track.ticket",
+        "rkey": "1094",
+        "record": {
+          "$type": "org.tangled.track.ticket",
+          "body": {
+            "$type": "org.tangled.markup.markdown",
+            "text": "Feeds `design/gunplay.md` §Fights are kinetic and `design/tactical-loops.md` §2 (quick actions).\n\n- **Door verbs are quick.** `core:verb.open` and `core:verb.close` carry `class: quick` in `verbs.json`, the tags the shared turn budget reads.\n- **A door's material decides a closed door.** An optional `core:material` on the door kind lets glass be seen and shot through; every other material, and a kind that names none, blocks sight and fire as before. No new door kinds: the runner's sight map, the fire line and a guard's line of sight read the same predicates.\n- **Guards use doors.** A wounded guard whose path the runner shut off shoves an unlocked door open and follows next turn, while a locked door holds. Stepping away from a runner it can see, a guard closes the door it just left; closing is a quick action, so the step still happens.\n\nTests: `door_close_is_quick`, `a_closed_door_stops_the_line_of_fire`, `door_material_chooses_sight_and_fire`, `stepping_away_widens_the_gap`.\n\nEpic: `plan/combat.md`.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n"
+          },
+          "createdAt": "2026-11-29T22:07:45Z",
+          "state": "open",
+          "targetBranch": "main",
+          "title": {
+            "$type": "org.tangled.markup.markdown#inline",
+            "text": "feat(combat): make door verbs quick and guards follow through"
+          },
+          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
+        },
+        "cid": "bafyreidgtphy7yrmgolbltvyqleeykoqu7xxklddfhgshg7xr6mbqcegtu"
+      }
+    },
+    {
+      "did": "did:plc:y34a4ik6aiepwlvzcgdv3zgu",
+      "time_us": 1796005140352701,
+      "cursor": 27813224492,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n3io6afgzl22",
+        "operation": "create",
+        "collection": "org.tangled.track.ticket",
+        "rkey": "7",
+        "record": {
+          "$type": "org.tangled.track.ticket",
+          "createdAt": "2026-11-30T02:19:00Z",
+          "state": "open",
+          "targetBranch": "main",
+          "title": {
+            "$type": "org.tangled.markup.markdown#inline",
+            "text": "fix(poster): handle missing and absolute poster image URLs"
+          },
+          "x-tngl-editor": "did:plc:hyfnbjdueyscreefkhi3p7j7"
+        },
+        "cid": "bafyreidizgnhwvokg5aupev4ro2oinziy4na4ip5wr2nyviot7d6foccyu"
+      }
+    },
+    {
+      "did": "did:plc:y34a4ik6aiepwlvzcgdv3zgu",
+      "time_us": 1796005141553394,
+      "cursor": 27813225120,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n3io6bjl7j22",
+        "operation": "create",
+        "collection": "org.tangled.review.patch",
+        "rkey": "bafyreidmtz3zhjq6qmzmr2ssvh4jy7boi64mbevvckgmepklfviibnfoui",
+        "record": {
+          "$type": "org.tangled.review.patch",
+          "base": {
+            "oid": "5b0c4167dabc062500a81d1784b8051094c081ac"
+          },
+          "createdAt": "2026-11-30T02:19:01Z",
+          "head": {
+            "oid": "4539c5fbe5d054851b9543094be42b25b50055c3"
+          },
+          "source": {
+            "branch": "poster-fix",
+            "repo": "did:plc:y34a4ik6aiepwlvzcgdv3zgu"
+          },
+          "ticket": "7",
+          "x-tngl-editor": "did:plc:hyfnbjdueyscreefkhi3p7j7"
+        },
+        "cid": "bafyreidmtz3zhjq6qmzmr2ssvh4jy7boi64mbevvckgmepklfviibnfoui"
+      }
+    },
+    {
+      "did": "did:plc:y34a4ik6aiepwlvzcgdv3zgu",
+      "time_us": 1796005411475097,
+      "cursor": 27813411195,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n3iogcydkd22",
+        "operation": "create",
+        "collection": "org.tangled.review.patch",
+        "rkey": "bafyreicqfk4lzx6n6hdz4wwxol2qfdifm6i7ke6uueajmhylhbp3spuswm",
+        "record": {
+          "$type": "org.tangled.review.patch",
+          "base": {
+            "oid": "5b0c4167dabc062500a81d1784b8051094c081ac"
+          },
+          "createdAt": "2026-11-30T02:23:31Z",
+          "head": {
+            "oid": "074a10dd257e9ad358547e66e01ab7635460734c"
+          },
+          "source": {
+            "branch": "poster-fix",
+            "repo": "did:plc:y34a4ik6aiepwlvzcgdv3zgu"
+          },
+          "ticket": "7",
+          "x-tngl-editor": "did:plc:hyfnbjdueyscreefkhi3p7j7"
+        },
+        "cid": "bafyreicqfk4lzx6n6hdz4wwxol2qfdifm6i7ke6uueajmhylhbp3spuswm"
+      }
+    },
+    {
+      "did": "did:plc:y34a4ik6aiepwlvzcgdv3zgu",
+      "time_us": 1796005570754500,
+      "cursor": 27813479987,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n3iol2uqrb22",
+        "operation": "update",
+        "collection": "org.tangled.track.ticket",
+        "rkey": "7",
+        "record": {
+          "$type": "org.tangled.track.ticket",
+          "createdAt": "2026-11-30T02:19:00Z",
+          "state": "completed",
+          "targetBranch": "main",
+          "title": {
+            "$type": "org.tangled.markup.markdown#inline",
+            "text": "fix(poster): handle missing and absolute poster image URLs"
+          },
+          "x-tngl-editor": "did:plc:hyfnbjdueyscreefkhi3p7j7"
+        },
+        "cid": "bafyreiejhsws3drbz4wzwqhztpkjdqgfdqy2hksrjqt2uqivcuwitvl2p4"
+      }
+    },
+    {
+      "did": "did:plc:z6ma6vsypx7dmqj7bevttd64",
+      "time_us": 1796005604176679,
+      "cursor": 27813493072,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n3iom2oawe22",
+        "operation": "create",
+        "collection": "org.tangled.track.ticket",
+        "rkey": "3",
+        "record": {
+          "$type": "org.tangled.track.ticket",
+          "body": {
+            "$type": "org.tangled.markup.markdown",
+            "text": "Summary\n\nAdds delegate_worker, a first-party Pi tool for delegating one coding task at a time. When the operator authorizes delegation, the parent starts a fresh worker in the same working directory, waits for it\nto finish, and returns its final answer. Files are shared; conversation history is not. The harness does not depend on pi-subagents at runtime.\n\nThe worker verifies the selected provider, model, and request configuration before sending the brief. If it cannot preserve the parent’s supported configuration or permission limits, delegation fails\nbefore dispatch. Cancellation stops the worker and its subprocesses but does not undo edits. If cleanup cannot be confirmed, the parent blocks further delegation.\n\nParallel and background workers are outside this PR.\n\nTesting\n\n- Passed nix flake check --offline, including packaged startup and integration tests, strict TypeScript checks, and Linux process cleanup tests.\n- Verified end to end that a worker edits a fixture, runs its shell check, and returns the result. A second worker starts without the first worker’s conversation.\n- Confirmed delegation manually in a scratch workspace.\n- Three independent reviewers passed the final diff with no push blockers."
+          },
+          "createdAt": "2026-11-30T02:26:43Z",
+          "state": "open",
+          "targetBranch": "main",
+          "title": {
+            "$type": "org.tangled.markup.markdown#inline",
+            "text": "feat(subagents): add foreground worker delegation"
+          },
+          "x-tngl-editor": "did:plc:3y7qwlbdixlos4qfg5smwgsb"
+        },
+        "cid": "bafyreidhmporkfuyuh4k34wttg6iehmzsnb3v3as2r3tinnpwgmewhcetq"
+      }
+    },
+    {
+      "did": "did:plc:z6ma6vsypx7dmqj7bevttd64",
+      "time_us": 1796005604853527,
+      "cursor": 27813493482,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n3iom3g6ot22",
+        "operation": "create",
+        "collection": "org.tangled.review.patch",
+        "rkey": "bafyreia56twbv5ov4fqnqzuf7dfxpa2ox4g23ivkjjabfwwnemhvlxxbpa",
+        "record": {
+          "$type": "org.tangled.review.patch",
+          "base": {
+            "oid": "63430c5ed7b09c4c5342bdde87cf0b0539dec6fd"
+          },
+          "createdAt": "2026-11-30T02:26:44Z",
+          "head": {
+            "oid": "f91ec80e127a7f186c32c26faf371b8d67bfa7b5"
+          },
+          "source": {
+            "branch": "harness-subagents",
+            "repo": "did:plc:z6ma6vsypx7dmqj7bevttd64"
+          },
+          "ticket": "3",
+          "x-tngl-editor": "did:plc:3y7qwlbdixlos4qfg5smwgsb"
+        },
+        "cid": "bafyreia56twbv5ov4fqnqzuf7dfxpa2ox4g23ivkjjabfwwnemhvlxxbpa"
+      }
+    },
+    {
+      "did": "did:plc:z6ma6vsypx7dmqj7bevttd64",
+      "time_us": 1796005617953259,
+      "cursor": 27813498502,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n3iomhuzmc22",
+        "operation": "update",
+        "collection": "org.tangled.track.ticket",
+        "rkey": "3",
+        "record": {
+          "$type": "org.tangled.track.ticket",
+          "body": {
+            "$type": "org.tangled.markup.markdown",
+            "text": "Summary\n\nAdds delegate_worker, a first-party Pi tool for delegating one coding task at a time. When the operator authorizes delegation, the parent starts a fresh worker in the same working directory, waits for it\nto finish, and returns its final answer. Files are shared; conversation history is not. The harness does not depend on pi-subagents at runtime.\n\nThe worker verifies the selected provider, model, and request configuration before sending the brief. If it cannot preserve the parent’s supported configuration or permission limits, delegation fails\nbefore dispatch. Cancellation stops the worker and its subprocesses but does not undo edits. If cleanup cannot be confirmed, the parent blocks further delegation.\n\nParallel and background workers are outside this PR.\n\nTesting\n\n- Passed nix flake check --offline, including packaged startup and integration tests, strict TypeScript checks, and Linux process cleanup tests.\n- Verified end to end that a worker edits a fixture, runs its shell check, and returns the result. A second worker starts without the first worker’s conversation.\n- Confirmed delegation manually in a scratch workspace.\n- Three independent reviewers passed the final diff with no push blockers."
+          },
+          "createdAt": "2026-11-30T02:26:43Z",
+          "state": "completed",
+          "targetBranch": "main",
+          "title": {
+            "$type": "org.tangled.markup.markdown#inline",
+            "text": "feat(subagents): add foreground worker delegation"
+          },
+          "x-tngl-editor": "did:plc:3y7qwlbdixlos4qfg5smwgsb"
+        },
+        "cid": "bafyreihxctlxx3hixo6hwjvvjon3vejwax4tqct7xmg75xh5ienpizgs3m"
+      }
+    },
+    {
+      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
+      "time_us": 1796005686855149,
+      "cursor": 27813525598,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n3ioojmucm22",
+        "operation": "create",
+        "collection": "org.tangled.review.patch",
+        "rkey": "bafyreid5zarjr42srih47vpnkylkbhg26huorjtl3uhzydyobmxvvdf6am",
+        "record": {
+          "$type": "org.tangled.review.patch",
+          "base": {
+            "oid": "d07b21d90030aa8b461080941204975964f786e3"
+          },
+          "createdAt": "2026-11-30T02:28:06Z",
+          "head": {
+            "oid": "d522e879085d4219abfec0004e4a29bedb22bbfd"
+          },
+          "source": {
+            "branch": "debrief-witnesses",
+            "repo": "did:plc:mnfsgqhjrebz5jdw5obnkzt4"
+          },
+          "ticket": "1019",
+          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
+        },
+        "cid": "bafyreid5zarjr42srih47vpnkylkbhg26huorjtl3uhzydyobmxvvdf6am"
+      }
+    },
+    {
+      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
+      "time_us": 1796005792053253,
+      "cursor": 27813596129,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n3iornvz6w22",
+        "operation": "create",
+        "collection": "org.tangled.track.ticket",
+        "rkey": "1108",
+        "record": {
+          "$type": "org.tangled.track.ticket",
+          "body": {
+            "$type": "org.tangled.markup.markdown",
+            "text": "A hand-drawn site's rooms now carry the purpose graph the planning table needs to place cards by kind instead of drawing uniformly.\n\n**Data.** Every room in `definitions/facility-rooms.json` names a `purpose`, the room it `serves` (its parent), and, for space-filling rooms, `leaf`. The facility is one tree rooted at the core: guard post → core, security office → guard post, server room → core, IT room → server room; the janitor closet sits under the lobby as a leaf.\n\n**Query.** `protokill_game_packs::site_purpose::PurposeGraph` answers `purpose(room)`, `parent(room)`, `chain(room)`, `depth(room)` (0 at the objective) and `is_leaf(room)`, plus `objective()`. `facility()` returns the facility graph; `purposes_for(file)` reads any authored rooms file. Parsing validates one root, known parents, no cycles, and no marked leaf another room serves.\n\nPart 1 of 2: part 2 gives placed cards a purpose and makes `place` weight rooms by role fit and depth. Office and warehouse graphs follow #1078.\n\nDesign: `design/planning-table.md` §2 (#1090); provenance: `design/facilities.md` §2–3.\n\nTests: `cargo nextest run -p protokill_game_packs` (6 passed); `cargo check --workspace --tests --exclude protokill_wasm_frontend --exclude protokill_microslice_kit`; `cargo nextest run -p protokill --test it -E 'test(architecture)'` (28 passed).\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n"
+          },
+          "createdAt": "2026-11-30T02:29:51Z",
+          "state": "open",
+          "targetBranch": "main",
+          "title": {
+            "$type": "org.tangled.markup.markdown#inline",
+            "text": "feat(planning): give each authored site room a purpose graph"
+          },
+          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
+        },
+        "cid": "bafyreigym7addbighfidogjbgf5cln4k4ehahh5nnokvfdcplv7hucn6ya"
+      }
+    },
+    {
+      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
+      "time_us": 1796005792554383,
+      "cursor": 27813596310,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n3ioroewtc22",
+        "operation": "create",
+        "collection": "org.tangled.review.patch",
+        "rkey": "bafyreihltq6emsxxb4y5wrgiersgxjciuiow7677gjskdmiqz77kvcrouy",
+        "record": {
+          "$type": "org.tangled.review.patch",
+          "base": {
+            "oid": "6f3666d00579abb400af8450ad32ae79d7f10982"
+          },
+          "createdAt": "2026-11-30T02:29:52Z",
+          "head": {
+            "oid": "5e43d6a0500617bbc5ff12eb3ddc7e0552ad2de5"
+          },
+          "source": {
+            "branch": "claude/site-purpose",
+            "repo": "did:plc:mnfsgqhjrebz5jdw5obnkzt4"
+          },
+          "ticket": "1108",
+          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
+        },
+        "cid": "bafyreihltq6emsxxb4y5wrgiersgxjciuiow7677gjskdmiqz77kvcrouy"
+      }
+    },
+    {
+      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
+      "time_us": 1796006001054056,
+      "cursor": 27813762674,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n3ioxvbkc722",
+        "operation": "create",
+        "collection": "org.tangled.review.patch",
+        "rkey": "bafyreihkmwyqtryov65ktoew4qhiikwb4devieyuo6fzjidpncuuftyn6u",
+        "record": {
+          "$type": "org.tangled.review.patch",
+          "base": {
+            "oid": "d07b21d90030aa8b461080941204975964f786e3"
+          },
+          "createdAt": "2026-11-30T02:33:20Z",
+          "head": {
+            "oid": "d7b02df7ce78f70353ac9d31a487041bd3a92bf9"
+          },
+          "source": {
+            "branch": "toolbots-new",
+            "repo": "did:plc:mnfsgqhjrebz5jdw5obnkzt4"
+          },
+          "ticket": "1049",
+          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
+        },
+        "cid": "bafyreihkmwyqtryov65ktoew4qhiikwb4devieyuo6fzjidpncuuftyn6u"
+      }
+    },
+    {
+      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
+      "time_us": 1796006012953935,
+      "cursor": 27813767718,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n3ioyalsqt22",
+        "operation": "update",
+        "collection": "org.tangled.track.ticket",
+        "rkey": "1049",
+        "record": {
+          "$type": "org.tangled.track.ticket",
+          "body": {
+            "$type": "org.tangled.markup.markdown",
+            "blobs": [
+              {
+                "$type": "org.tangled.markup.embed.image",
+                "image": {
+                  "$type": "blob",
+                  "mimeType": "image/png",
+                  "ref": {
+                    "$link": "bafkreie42opcyjvyan5meve5xurc6qxmo6gubuxwk2mlq5uxff3yi6tnau"
+                  },
+                  "size": 22143
+                }
+              }
+            ],
+            "text": "Toolbots now run on the new wound model end to end.\n\n- Incoming shots and melee resolve on the toolbot's own body plan; the old machine deck is deleted.\n- The old ways past a bot live on its new cards: a level-2 hit on the chassis card exposes its bus for a wired hack, and one on the sensor-head card blinds that side.\n- System stress and the power-cell escalation apply to them. A folded bot drops every tool.\n- A severed arm-like limb drops its tool once.\n- Effectors strike through the shared melee path: the effector item's profile names the wound weapon and its reach.\n- The work lamp reads the new body's condition.\n- People's heat and monster blasts still use the old model.\n\nTests: a menu attack on a toolbot lands on its body, an effector strike lands on the runner, a severed limb drops one tool, every toolbot kind carries a machine body on the System stress track, and a damaged chassis card exposes the bus while a damaged sensor-head card blinds a side.\n\n![Runner's fist dents a toolbot's front-left leg; the toolbot's hand bruises the runner](https://tangled.org/blob/did:plc:mnfsgqhjrebz5jdw5obnkzt4/bafkreie42opcyjvyan5meve5xurc6qxmo6gubuxwk2mlq5uxff3yi6tnau)\n\n*Integration build integration-2026-11-29-6: the runner's fist resolves on the toolbot's limb card, and the toolbot's hand effector resolves on the runner's body, both through the shared melee path.*\n"
+          },
+          "createdAt": "2026-11-29T15:59:39Z",
+          "state": "completed",
+          "targetBranch": "main",
+          "title": {
+            "$type": "org.tangled.markup.markdown#inline",
+            "text": "feat(scars): run toolbots on the new wound model"
+          },
+          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
+        },
+        "cid": "bafyreiezxlupwvcyikzam6t6c66qr5wvgmke37x7tnl2r67kxbojsbaczu"
+      }
+    },
+    {
+      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
+      "time_us": 1796006026296819,
+      "cursor": 27813772895,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n3ioynaxhn22",
+        "operation": "create",
+        "collection": "org.tangled.review.patch",
+        "rkey": "bafyreigv3nnuv27gjd2w7hlu5iimkt5dih3s2avnbbmymqhxuw4iea24ca",
+        "record": {
+          "$type": "org.tangled.review.patch",
+          "base": {
+            "oid": "0702d716ba0141c62a633390e574983cffee4e26"
+          },
+          "createdAt": "2026-11-30T02:33:46Z",
+          "head": {
+            "oid": "197c0bdd21e91cf676873dc591c108db24b14d94"
+          },
+          "source": {
+            "branch": "kinetic-doors",
+            "repo": "did:plc:mnfsgqhjrebz5jdw5obnkzt4"
+          },
+          "ticket": "1094",
+          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
+        },
+        "cid": "bafyreigv3nnuv27gjd2w7hlu5iimkt5dih3s2avnbbmymqhxuw4iea24ca"
+      }
+    },
+    {
+      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
+      "time_us": 1796006036155866,
+      "cursor": 27813776724,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n3ioywpdna22",
+        "operation": "update",
+        "collection": "org.tangled.track.ticket",
+        "rkey": "1094",
+        "record": {
+          "$type": "org.tangled.track.ticket",
+          "body": {
+            "$type": "org.tangled.markup.markdown",
+            "text": "Feeds `design/gunplay.md` §Fights are kinetic and `design/tactical-loops.md` §2 (quick actions).\n\n- **Door verbs are quick.** `core:verb.open` and `core:verb.close` carry `class: quick` in `verbs.json`, the tags the shared turn budget reads.\n- **A door's material decides a closed door.** An optional `core:material` on the door kind lets glass be seen and shot through; every other material, and a kind that names none, blocks sight and fire as before. No new door kinds: the runner's sight map, the fire line and a guard's line of sight read the same predicates.\n- **Guards use doors.** A wounded guard whose path the runner shut off shoves an unlocked door open and follows next turn, while a locked door holds. Stepping away from a runner it can see, a guard closes the door it just left; closing is a quick action, so the step still happens.\n\nTests: `door_close_is_quick`, `a_closed_door_stops_the_line_of_fire`, `door_material_chooses_sight_and_fire`, `stepping_away_widens_the_gap`.\n\nEpic: `plan/combat.md`.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n"
+          },
+          "createdAt": "2026-11-29T22:07:45Z",
+          "state": "completed",
+          "targetBranch": "main",
+          "title": {
+            "$type": "org.tangled.markup.markdown#inline",
+            "text": "feat(combat): make door verbs quick and guards follow through"
+          },
+          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
+        },
+        "cid": "bafyreigvdks3smhaqt74fr67b6deqg2342q4ujwltraihpajodsea4kwmu"
+      }
+    },
+    {
+      "did": "did:plc:akmh2xiv3o33rhjl6v3iyn6n",
+      "time_us": 1796006241455005,
+      "cursor": 27813859669,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n3ip72iftb22",
+        "operation": "create",
+        "collection": "org.tangled.track.ticket",
+        "rkey": "387",
+        "record": {
+          "$type": "org.tangled.track.ticket",
+          "body": {
+            "$type": "org.tangled.markup.markdown",
+            "text": "Renames the canonical image repository to `atcr.io/samclemente.me/social-wire-appview`, with the matching VCR mirror, publisher, reviewed artifact manifest and strict namespace guards. The current runtime still handles only Semble/L@tr integrations; its service identity and route ownership remain unchanged.\n\nThe already accepted `sha256:3488d04b7fb8f6137edaba724159f448302ad64945649401e5dfa249a2000195` image was copied under the new source-commit and latest tags. Raw manifest hashes match, the new VCR pull preserves complete runtime configuration and filesystem layers, and the old pull reference still resolves. Production continues serving its previously verified deployment.\n\nThe verification report also records the ATCR metadata dependency: those tabs consume the storage provider's signed scan record and SPDX/Grype blobs. The account is on the provider's free tier with scan-on-push disabled, and the image has no scan record. The provider must run discovery/backfill; CI-uploaded SBOM attachments do not populate these UI tabs.\n\nValidation: all 331 Node CI tests passed, including 66 focused publication/artifact tests; the renamed manifest's original source and live Development metadata/auth boundaries passed; actual ATCR publication and fresh VCR runtime-content comparison passed. Protected Development pipeline `3n3iow3xbmr22` has passed Go and image checks; Web verification is still running.\n\nRefs #385. Main-branch publication awaits explicit approval after automatic review rejected the direct protected-branch push. No live deployment is part of this rename PR.\n"
+          },
+          "createdAt": "2026-11-30T02:37:21Z",
+          "state": "open",
+          "targetBranch": "main",
+          "title": {
+            "$type": "org.tangled.markup.markdown#inline",
+            "text": "chore: rename the accepted container image to AppView"
+          },
+          "x-tngl-editor": "did:plc:qy5pluw2bsuq2x6albsgkvx3"
+        },
+        "cid": "bafyreige6pvir6q7b4auvg7xs6nzarthbzndzyemtfuvedkghcsljapfn4"
+      }
+    },
+    {
+      "did": "did:plc:akmh2xiv3o33rhjl6v3iyn6n",
+      "time_us": 1796006242153665,
+      "cursor": 27813859897,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n3ip7377i422",
+        "operation": "create",
+        "collection": "org.tangled.review.patch",
+        "rkey": "bafyreiasymt3beygrbf3deefwbtlsdi4lrivxuztlzcr4hg37f4qpj54oa",
+        "record": {
+          "$type": "org.tangled.review.patch",
+          "base": {
+            "oid": "5752156ac6a99d2fa70911d248cede1c59d27bd8"
+          },
+          "createdAt": "2026-11-30T02:37:22Z",
+          "head": {
+            "oid": "9a07f2189fcd429e99295ba5b9afd46edc45f986"
+          },
+          "source": {
+            "branch": "chore/remove-media-algorithmic",
+            "repo": "did:plc:akmh2xiv3o33rhjl6v3iyn6n"
+          },
+          "ticket": "387",
+          "x-tngl-editor": "did:plc:qy5pluw2bsuq2x6albsgkvx3"
+        },
+        "cid": "bafyreiasymt3beygrbf3deefwbtlsdi4lrivxuztlzcr4hg37f4qpj54oa"
       }
     }
   ]

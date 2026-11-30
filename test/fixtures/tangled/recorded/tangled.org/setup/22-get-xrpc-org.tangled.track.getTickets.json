@@ -1,0 +1,101 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.tangled.org/xrpc/org.tangled.track.getTickets?uris=at%3A%2F%2Fdid%3Aplc%3Amnfsgqhjrebz5jdw5obnkzt4%2Forg.tangled.track.ticket%2F1107"
+  },
+  "response": {
+    "status": 200,
+    "headers": {},
+    "body": {
+      "items": [
+        {
+          "cid": "bafyreieylht4qhwqvl24xcmjlbbefry5njpdxbglb2ivzcv3mjrjnvxyxq",
+          "uri": "at://did:plc:mnfsgqhjrebz5jdw5obnkzt4/org.tangled.track.ticket/1107",
+          "value": {
+            "$type": "org.tangled.track.ticket",
+            "body": {
+              "$type": "org.tangled.markup.markdown",
+              "blobs": [
+                {
+                  "$type": "org.tangled.markup.embed.image",
+                  "image": {
+                    "$type": "blob",
+                    "mimeType": "image/png",
+                    "ref": {
+                      "$link": "bafkreicqcx7ybkx5lbb4qwvjbosyx6h3eoew643ssueuz72drmkfnc3fvy"
+                    },
+                    "size": 36221
+                  }
+                },
+                {
+                  "$type": "org.tangled.markup.embed.image",
+                  "image": {
+                    "$type": "blob",
+                    "mimeType": "image/png",
+                    "ref": {
+                      "$link": "bafkreiedkpbjohgm6jm3erv2lpfs6cr34oafbgw5lxaponxjxlqvgxaqnm"
+                    },
+                    "size": 42835
+                  }
+                },
+                {
+                  "$type": "org.tangled.markup.embed.image",
+                  "image": {
+                    "$type": "blob",
+                    "mimeType": "image/png",
+                    "ref": {
+                      "$link": "bafkreib4lkbjmzizcvgujz4khxqg36w4ip25kx6tu4zpdziq7vlrdzxf2q"
+                    },
+                    "size": 27730
+                  }
+                },
+                {
+                  "$type": "org.tangled.markup.embed.image",
+                  "image": {
+                    "$type": "blob",
+                    "mimeType": "image/png",
+                    "ref": {
+                      "$link": "bafkreiheagyw4sl7mwux7fz6u7y6iywy36yk3ztq7yafx3tjgunw3sbbl4"
+                    },
+                    "size": 19011
+                  }
+                },
+                {
+                  "$type": "org.tangled.markup.embed.image",
+                  "image": {
+                    "$type": "blob",
+                    "mimeType": "image/png",
+                    "ref": {
+                      "$link": "bafkreifjpcpq37gac3tlpzq4wodsph3df26fl7hc6tturpc7xchvpbhgq4"
+                    },
+                    "size": 20010
+                  }
+                },
+                {
+                  "$type": "org.tangled.markup.embed.image",
+                  "image": {
+                    "$type": "blob",
+                    "mimeType": "image/png",
+                    "ref": {
+                      "$link": "bafkreidg43avrd7xz4fuovzyyxsgizwpdmcqnqhlnb6gbpt7httfhnkwiq"
+                    },
+                    "size": 116197
+                  }
+                }
+              ],
+              "text": "P posts what the screen shows to the player's Bluesky: the runner on the runner screen, the run on its debrief, the career in the journal. The status line says \"Posting to Bluesky...\", then \"Posted to Bluesky.\" or why it failed. Posting happens only on that key and needs a signed-in player; without a session the key says \"Sign in with F1 to post to Bluesky.\"\n\n**Scopes.** Sign-in still asks only for `atproto`, the game's `rpc:sh.protokill.server.*` methods and the notification read. The first share asks, in the same consent popup, for one more grant: `repo:app.bsky.feed.post?action=create`. No `transition:generic`. Both client metadata documents declare it so each authorization can ask for a subset. The step-up keeps every scope already granted; later shares post without asking. The library revokes the session the step-up replaces, and the bridge no longer reports that swap as an expiry.\n\n**Bridge.** `window.atproto.sharePost(json)` only sends the record the Rust builders made (text and facets) and adds `createdAt`. The 7DRL's JS post builder (`web/atproto-post.js`) and the unused `createPost` and `postRunSummary` go. No tokens or keys are logged; failures surface as the error's message.\n\n**Run data.** A settled contract leaves the world view, so the screens remember the active runner's contract in progress (goal, site, mission) and the turns of the contract mission this page saw end.\n\nKeys: `P` in the Runner, Contracts (debrief) and Journal contexts; `docs/CONTROLS.md` regenerated. Mouse buttons and layout are left to the UI pass.\n\n## Review guide (auth)\n\nThe auth change is four files; everything else is the key, the screens and the debug-menu move.\n\n- `web/atproto-auth.js`: `SIGN_IN_SCOPE` (unchanged grant), `POST_SCOPE`, `stepUpToPost()` and the `onDelete` guard for the replaced session.\n- `static/client-metadata.json`, `static/client-metadata-preview.json`: the declared scope gains `repo:app.bsky.feed.post?action=create`.\n- `crates/protokill_atproto/src/auth.rs`: `share_post` sends the builder's record; the old post helpers go.\n- `crates/protokill_client/tests/browser_grant.rs`: posting is the only repo write, sign-in leaves it out, nothing broad is asked for.\n\n## Tested\n\nChromium, fresh profile, against the loopback server (`--insecure-anonymous`, with `--auth-entryway` and `--plc-url` pointing at a named testnet instance's reference PDS and PLC). Signed in with F1 as `player-one.test`, made a runner, posted it (step-up consent), took a contract, played a few turns, abandoned, posted the debrief, opened the journal and posted the career. Without a session, P says \"Sign in with F1 to post to Bluesky.\" Mouse and effects smokes pass on the release bundle. The screenshots come from build db6088478, this commit before its rebase onto the merged #1082; the diff is unchanged.\n\nSign-in consent: identity only.\n\n![sign-in consent](https://tangled.org/blob/did:plc:mnfsgqhjrebz5jdw5obnkzt4/bafkreicqcx7ybkx5lbb4qwvjbosyx6h3eoew643ssueuz72drmkfnc3fvy)\n\nFirst share: the consent adds only \"Bluesky / Repository: Publish changes\".\n\n![first share consent](https://tangled.org/blob/did:plc:mnfsgqhjrebz5jdw5obnkzt4/bafkreiedkpbjohgm6jm3erv2lpfs6cr34oafbgw5lxaponxjxlqvgxaqnm)\n\n![runner posted](https://tangled.org/blob/did:plc:mnfsgqhjrebz5jdw5obnkzt4/bafkreib4lkbjmzizcvgujz4khxqg36w4ip25kx6tu4zpdziq7vlrdzxf2q)\n\n![debrief posted](https://tangled.org/blob/did:plc:mnfsgqhjrebz5jdw5obnkzt4/bafkreiheagyw4sl7mwux7fz6u7y6iywy36yk3ztq7yafx3tjgunw3sbbl4)\n\n![journal career posted](https://tangled.org/blob/did:plc:mnfsgqhjrebz5jdw5obnkzt4/bafkreifjpcpq37gac3tlpzq4wodsph3df26fl7hc6tturpc7xchvpbhgq4)\n\nThe resulting records, read back from the PDS (the testnet has no AppView), with their facets:\n\n![resulting posts](https://tangled.org/blob/did:plc:mnfsgqhjrebz5jdw5obnkzt4/bafkreidg43avrd7xz4fuovzyyxsgizwpdmcqnqhlnb6gbpt7httfhnkwiq)\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n"
+            },
+            "createdAt": "2026-11-30T01:53:13Z",
+            "state": "open",
+            "targetBranch": "main",
+            "title": {
+              "$type": "org.tangled.markup.markdown#inline",
+              "text": "feat(noosphere): post the runner, a run or the career to Bluesky"
+            },
+            "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
+          }
+        }
+      ]
+    }
+  }
+}

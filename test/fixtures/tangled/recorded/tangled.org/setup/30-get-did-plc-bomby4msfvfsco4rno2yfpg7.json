@@ -1,12 +1,12 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://plc.directory/did:plc:7qksav5io2s4qfg67pe7iqqk"
+    "url": "https://plc.directory/did:plc:bomby4msfvfsco4rno2yfpg7"
   },
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"215-zQrskZtCC6kJZ4i6R7/qeCbuh9I\""
+      "etag": "\"bafyreialtaohdernjmqtxellwwblzx37cq7cbywqfdjzswsumji3j26xye\""
     },
     "body": {
       "@context": [
@@ -14,16 +14,16 @@
         "https://w3id.org/security/multikey/v1",
         "https://w3id.org/security/suites/secp256k1-2019/v1"
       ],
-      "id": "did:plc:7qksav5io2s4qfg67pe7iqqk",
+      "id": "did:plc:bomby4msfvfsco4rno2yfpg7",
       "alsoKnownAs": [
-        "at://roebot.tngl.sh"
+        "at://straiforos.tngl.sh"
       ],
       "verificationMethod": [
         {
-          "id": "did:plc:7qksav5io2s4qfg67pe7iqqk#atproto",
+          "id": "did:plc:bomby4msfvfsco4rno2yfpg7#atproto",
           "type": "Multikey",
-          "controller": "did:plc:7qksav5io2s4qfg67pe7iqqk",
-          "publicKeyMultibase": "zQ3shVikfhJ2W1T64q5eqGZ3RKwoUwirCwjghYcXqTLf3e3zu"
+          "controller": "did:plc:bomby4msfvfsco4rno2yfpg7",
+          "publicKeyMultibase": "zQ3shfgvVEpTownQRgyjETkr3XwTkcy1qEE583Wey5BDHQmEH"
         }
       ],
       "service": [

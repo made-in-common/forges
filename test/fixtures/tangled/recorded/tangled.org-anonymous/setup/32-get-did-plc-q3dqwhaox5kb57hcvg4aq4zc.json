@@ -1,12 +1,12 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://plc.directory/did:plc:tas6hj2xjrqben5653v5kohk"
+    "url": "https://plc.directory/did:plc:q3dqwhaox5kb57hcvg4aq4zc"
   },
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"211-qBG/u3OWj+lF0dGuiiGEF4yOfhA\""
+      "etag": "\"bafyreigzsqv2ovcf2hwpl74nbj4eia5qdi3q7vwlevqmtjk5zjpvdnhmzy\""
     },
     "body": {
       "@context": [
@@ -14,23 +14,23 @@
         "https://w3id.org/security/multikey/v1",
         "https://w3id.org/security/suites/secp256k1-2019/v1"
       ],
-      "id": "did:plc:tas6hj2xjrqben5653v5kohk",
+      "id": "did:plc:q3dqwhaox5kb57hcvg4aq4zc",
       "alsoKnownAs": [
-        "at://mmatt.net"
+        "at://secluded.site"
       ],
       "verificationMethod": [
         {
-          "id": "did:plc:tas6hj2xjrqben5653v5kohk#atproto",
+          "id": "did:plc:q3dqwhaox5kb57hcvg4aq4zc#atproto",
           "type": "Multikey",
-          "controller": "did:plc:tas6hj2xjrqben5653v5kohk",
-          "publicKeyMultibase": "zQ3sheNgXyiBdwvpdBZmgsm877nVZRdhqDCkMWynfJzYrfa1b"
+          "controller": "did:plc:q3dqwhaox5kb57hcvg4aq4zc",
+          "publicKeyMultibase": "zQ3shb9mT9nPeHZrSpHQukAAGiaYQLbsoxoJHc9sosjyXwES8"
         }
       ],
       "service": [
         {
           "id": "#atproto_pds",
           "type": "AtprotoPersonalDataServer",
-          "serviceEndpoint": "https://evil.gay"
+          "serviceEndpoint": "https://sequeste.red"
         }
       ]
     }

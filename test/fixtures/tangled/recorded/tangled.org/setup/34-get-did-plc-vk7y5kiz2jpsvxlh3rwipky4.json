@@ -1,12 +1,12 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://plc.directory/did:plc:3nogfd4smhmbrv4wo6kl7zg2"
+    "url": "https://plc.directory/did:plc:vk7y5kiz2jpsvxlh3rwipky4"
   },
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"22c-EiJKN7SWfLJh1w/kEoshzy8q5VU\""
+      "etag": "\"bafyreifkx6hksgosl4vn2z64nsd2whg2skawxcpiue5usu7yffql2x26um\""
     },
     "body": {
       "@context": [
@@ -14,23 +14,23 @@
         "https://w3id.org/security/multikey/v1",
         "https://w3id.org/security/suites/secp256k1-2019/v1"
       ],
-      "id": "did:plc:3nogfd4smhmbrv4wo6kl7zg2",
+      "id": "did:plc:vk7y5kiz2jpsvxlh3rwipky4",
       "alsoKnownAs": [
-        "at://notplants.net"
+        "at://heretica.tngl.sh"
       ],
       "verificationMethod": [
         {
-          "id": "did:plc:3nogfd4smhmbrv4wo6kl7zg2#atproto",
+          "id": "did:plc:vk7y5kiz2jpsvxlh3rwipky4#atproto",
           "type": "Multikey",
-          "controller": "did:plc:3nogfd4smhmbrv4wo6kl7zg2",
-          "publicKeyMultibase": "zQ3shbefMip463dxZaihpnqVUBYEpckjmxSgcyW7deUnV4u9w"
+          "controller": "did:plc:vk7y5kiz2jpsvxlh3rwipky4",
+          "publicKeyMultibase": "zQ3shwRHWd9QBWTPZPbbuAPWV4GVDrvyvX7mD4Fj6vDwzA57u"
         }
       ],
       "service": [
         {
           "id": "#atproto_pds",
           "type": "AtprotoPersonalDataServer",
-          "serviceEndpoint": "https://morel.us-east.host.bsky.network"
+          "serviceEndpoint": "https://org.tngl.sh"
         }
       ]
     }

@@ -279,4 +279,34 @@ describe('transport security', () => {
       message: 'Upstream host is not public',
     })
   })
+
+  it('keeps untrusted URLs and connection details out of errors', async () => {
+    const failed = createFetcher({
+      baseUrl: 'https://api.example',
+      fetch: async () => {
+        throw new TypeError('fetch failed', {
+          cause: Object.assign(new Error('connect ECONNREFUSED 10.0.0.1:8443'), { code: 'ECONNREFUSED' }),
+        })
+      },
+    })
+    const rejected = await failed.json('https://service.example:8443/items').catch((error: unknown) => error)
+    expect(rejected).toMatchObject({ name: 'ForgeNetworkError', message: 'Upstream host could not be reached', url: undefined })
+
+    const timedOut = createFetcher({
+      baseUrl: 'https://api.example',
+      fetch: async () => {
+        throw new DOMException('The operation was aborted due to timeout', 'TimeoutError')
+      },
+    })
+    const timeout = await timedOut.json('https://service.example:8443/items').catch((error: unknown) => error)
+    expect(timeout).toMatchObject({ name: 'ForgeTimeoutError', message: 'Upstream request timed out', url: undefined })
+
+    const responded = createFetcher({
+      baseUrl: 'https://api.example',
+      fetch: async () => new Response('{}', { status: 500 }),
+    })
+    const api = await responded.json('https://service.example:8443/items').catch((error: unknown) => error)
+    expect(api).toMatchObject({ name: 'ForgeApiError', status: 500, url: undefined })
+    expect((api as Error).message).not.toContain('service.example')
+  })
 })

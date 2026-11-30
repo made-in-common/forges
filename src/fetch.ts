@@ -601,12 +601,18 @@ export function createFetcher(options: FetcherOptions): Fetcher {
         throw options_.signal.reason ?? cause
       }
       if (cause instanceof Error && (cause.name === 'TimeoutError' || cause.name === 'AbortError')) {
+        if (untrusted) {
+          throw new ForgeTimeoutError('Upstream request timed out', timeout, requestContext)
+        }
         throw new ForgeTimeoutError(
           `Request to ${url} timed out after ${timeout}ms`,
           timeout,
-          { ...options.context, url, method: options_.method ?? 'GET' },
+          requestContext,
           { cause },
         )
+      }
+      if (untrusted) {
+        throw new ForgeNetworkError('Upstream host could not be reached', requestContext)
       }
       const inner = cause instanceof Error
         ? cause.cause as { code?: unknown, message?: unknown } | undefined
@@ -620,7 +626,7 @@ export function createFetcher(options: FetcherOptions): Fetcher {
           : String(cause)}${typeof reason === 'string' && reason
           ? ` (${reason})`
           : ''}`,
-        { ...options.context, url, method: options_.method ?? 'GET' },
+        requestContext,
         { cause },
       )
     }
@@ -710,7 +716,8 @@ export function createFetcher(options: FetcherOptions): Fetcher {
 
     const text = await response.text()
     const body = text.slice(0, BODY_EXCERPT_LENGTH)
-    const context = { ...options.context, url, method: options_.method ?? 'GET' }
+    const context = requestContext
+    const targetName = untrusted ? 'an untrusted upstream' : url
 
     const credentialed = (trusted && options.authenticated) || headers.has('authorization')
     if (response.status === 401) {
@@ -723,7 +730,7 @@ export function createFetcher(options: FetcherOptions): Fetcher {
     }
 
     if (response.status === 404) {
-      throw new NotFoundError(`Nothing found at ${options_.method ?? 'GET'} ${url}, or the credential cannot see it`, 404, body, context)
+      throw new NotFoundError(`Nothing found at ${options_.method ?? 'GET'} ${targetName}, or the credential cannot see it`, 404, body, context)
     }
 
     if (isRateLimited(response, budget, text)) {
@@ -764,7 +771,7 @@ export function createFetcher(options: FetcherOptions): Fetcher {
     }
 
     throw new ForgeApiError(
-      `Forge responded with ${response.status} for ${options_.method ?? 'GET'} ${url}`,
+      `Forge responded with ${response.status} for ${options_.method ?? 'GET'} ${targetName}`,
       response.status,
       body,
       context,

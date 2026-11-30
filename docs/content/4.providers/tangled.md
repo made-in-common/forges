@@ -77,7 +77,7 @@ The index at `apiUrl` lists the records of every repository, and can lag behind 
 
 Tangled federation is public-only. PDS and notification endpoints, and knot and spindle hosts, must be public HTTPS origins: no credentials, path, query or fragment, and no IP-literal host. `did:web` identifiers are validated against their hostname, optional `%3A` port and colon-separated path before a document URL is built. Private or local federation services are not supported.
 
-Errors from these services name the upstream URL and connection failure. A public proxy should replace those errors before returning them to callers, because otherwise a caller can probe reachable hosts and ports through the proxy.
+Network failures from these untrusted services omit the upstream URL and connection details. Their error status and body excerpt can remain, so a public proxy should still map upstream errors before returning them to callers.
 
 ## Refs and numbers
 

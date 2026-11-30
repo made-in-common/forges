@@ -6,7 +6,7 @@
   "response": {
     "status": 200,
     "headers": {
-      "x-total-count": "13"
+      "x-total-count": "14"
     },
     "body": [
       {
@@ -747,7 +747,7 @@
           "is_locked": false,
           "comments": 0,
           "created_at": "2026-10-24T06:56:45Z",
-          "updated_at": "2026-11-20T09:01:19Z",
+          "updated_at": "2026-11-25T13:03:38Z",
           "closed_at": null,
           "due_date": null,
           "pull_request": {
@@ -848,7 +848,7 @@
           "is_locked": false,
           "comments": 2,
           "created_at": "2026-10-29T23:00:53Z",
-          "updated_at": "2026-10-30T23:01:29Z",
+          "updated_at": "2026-11-26T18:02:39Z",
           "closed_at": "2026-10-30T05:55:18Z",
           "due_date": null,
           "pull_request": {
@@ -862,6 +862,126 @@
             "name": "setup-forgejo",
             "owner": "actions",
             "full_name": "actions/setup-forgejo"
+          },
+          "pin_order": 0
+        },
+        "ref_comment": null,
+        "ref_action": "none",
+        "ref_commit_sha": "",
+        "review_id": 0,
+        "label": null,
+        "assignee": null,
+        "assignee_team": null,
+        "removed_assignee": false,
+        "resolve_doer": null,
+        "dependent_issue": null
+      },
+      {
+        "id": 107613,
+        "type": "pull_ref",
+        "html_url": "https://code.forgejo.org/forgejo/runner/pulls/1765#issuecomment-107613",
+        "pull_request_url": "https://code.forgejo.org/forgejo/runner/pulls/1765",
+        "issue_url": "",
+        "user": {
+          "id": 163,
+          "login": "viceice-bot",
+          "source_id": 0,
+          "full_name": "",
+          "email": "redacted@example.invalid",
+          "avatar_url": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
+          "html_url": "https://code.forgejo.org/viceice-bot",
+          "active": false,
+          "location": "",
+          "pronouns": "",
+          "website": "",
+          "description": "I'm a bot from @viceice",
+          "followers_count": 2,
+          "following_count": 1,
+          "starred_repos_count": 2,
+          "username": "viceice-bot"
+        },
+        "body": "",
+        "created_at": "2026-11-25T13:17:54Z",
+        "updated_at": "2026-11-25T13:17:54Z",
+        "old_project_id": 0,
+        "project_id": 0,
+        "old_milestone": null,
+        "milestone": null,
+        "tracked_time": null,
+        "old_title": "",
+        "new_title": "",
+        "old_ref": "",
+        "new_ref": "",
+        "ref_issue": {
+          "id": 15603,
+          "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/pulls/1810",
+          "html_url": "https://code.forgejo.org/forgejo/runner/pulls/1810",
+          "number": 1810,
+          "user": {
+            "id": 163,
+            "login": "viceice-bot",
+            "source_id": 0,
+            "full_name": "",
+            "email": "redacted@example.invalid",
+            "avatar_url": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
+            "html_url": "https://code.forgejo.org/viceice-bot",
+            "active": false,
+            "location": "",
+            "pronouns": "",
+            "website": "",
+            "description": "I'm a bot from @viceice",
+            "followers_count": 2,
+            "following_count": 1,
+            "starred_repos_count": 2,
+            "username": "viceice-bot"
+          },
+          "original_author": "",
+          "original_author_id": 0,
+          "title": "Update forgejo-runner to v13.2.2",
+          "body": "This PR contains the following updates:\n\n| Package | Update | Change |\n|---|---|---|\n| [data.forgejo.org/forgejo/runner](https://forgejo.org) ([source](https://code.forgejo.org/forgejo/runner)) | patch | `13.2.0` → `13.2.2` |\n| [forgejo/runner](https://code.forgejo.org/forgejo/runner) | patch | `13.2.0` → `13.2.2` |\n\n---\n\n### Release Notes\n\n<details>\n<summary>forgejo/runner (data.forgejo.org/forgejo/runner)</summary>\n\n### [`v13.2.2`](https://code.forgejo.org/forgejo/runner/releases/tag/v13.2.2)\n\n[Compare Source](https://code.forgejo.org/forgejo/runner/compare/v13.2.1...v13.2.2)\n\n- [User guide](https://forgejo.org/docs/next/user/actions/overview/)\n- [Administrator guide](https://forgejo.org/docs/next/admin/actions/)\n- [Container images](https://code.forgejo.org/forgejo/-/packages/container/runner/versions)\n\nRelease Notes\n\n***\n\n<!--start release-notes-assistant-->\n\n<!--URL:https://code.forgejo.org/forgejo/runner-->\n\n- bug fixes\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1793): <!--number 1793 --><!--line 0 --><!--description Zml4OiBpc29sYXRlIGNhY2hlIHdyaXRlcyBvZiBwdWxsIHJlcXVlc3QgdHJpZ2dlcmVkIHJldXNhYmxlIHdvcmtmbG93cw==-->fix: isolate cache writes of pull request triggered reusable workflows<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1800): <!--number 1800 --><!--line 0 --><!--description Zml4OiB1cGRhdGUgbHhjLWhlbHBlcnMgdG8gdjEuMS40-->fix: update lxc-helpers to v1.1.4<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1786): <!--number 1786 --><!--line 0 --><!--description Zml4KGNpKTogaW5zdGFsbCBwcmUtY29tbWl0IHZpYSBhcHQ=-->fix(ci): install pre-commit via apt<!--description-->\n- other\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1791): <!--number 1791 --><!--line 0 --><!--description dGVzdDogbWFrZSBsaW51eEJpbmQgdGVzdHMgcGFzcyBvbiBtYWNoaW5lcyB3aXRoIFNFTGludXg=-->test: make linuxBind tests pass on machines with SELinux<!--description-->\n\n<!--end release-notes-assistant-->\n\n### [`v13.2.1`](https://code.forgejo.org/forgejo/runner/releases/tag/v13.2.1)\n\n[Compare Source](https://code.forgejo.org/forgejo/runner/compare/v13.2.0...v13.2.1)\n\n- [User guide](https://forgejo.org/docs/next/user/actions/overview/)\n- [Administrator guide](https://forgejo.org/docs/next/admin/actions/)\n- [Container images](https://code.forgejo.org/forgejo/-/packages/container/runner/versions)\n\nRelease Notes\n\n***\n\n<!--start release-notes-assistant-->\n\n<!--URL:https://code.forgejo.org/forgejo/runner-->\n\n- other\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1765): <!--number 1765 --><!--line 0 --><!--description VXBkYXRlIGRlcGVuZGVuY3kgYnVpbGR4IHRvIHYwLjM3LjI=-->Update dependency buildx to v0.37.2<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1768): <!--number 1768 --><!--line 0 --><!--description VXBkYXRlIG1vZHVsZSBnaXRodWIuY29tL21vYnkvbW9ieS9jbGllbnQgdG8gdjAuNi4x-->Update module github.com/moby/moby/client to v0.6.1<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1766): <!--number 1766 --><!--line 0 --><!--description VXBkYXRlIG1vZHVsZSBnaXRodWIuY29tL2RvY2tlci9jbGkgdG8gdjI5LjguMitpbmNvbXBhdGlibGU=-->Update module github.com/docker/cli to v29.8.2+incompatible<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1764): <!--number 1764 --><!--line 0 --><!--description VXBkYXRlIGRlcGVuZGVuY3kgZm9yZ2Vqby1ydW5uZXItc2VydmljZS15cSB0byB2NC41NC4x-->Update dependency forgejo-runner-service-yq to v4.54.1<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1763): <!--number 1763 --><!--line 0 --><!--description Y2hvcmU6IHdvcmthcm91bmQgaW50ZXJtaXR0ZW50IGRvY2tlciBlcnJvciBvbiBtdWx0aXBsYXRmb3JtIHRlc3Rz-->chore: workaround intermittent docker error on multiplatform tests<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1761): <!--number 1761 --><!--line 0 --><!--description Y2hvcmU6IHVwZ3JhZGUgdGVzdCBlbnZpcm9ubWVudCBmcm9tIGJvb2t3b3JtIC0+IHRyaXhpZQ==-->chore: upgrade test environment from bookworm -> trixie<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1760): <!--number 1760 --><!--line 0 --><!--description VXBkYXRlIG1vZHVsZSBnaXRodWIuY29tL2dvbGFuZ2NpL2dvbGFuZ2NpLWxpbnQvdjIvY21kL2dvbGFuZ2NpLWxpbnQgdG8gdjIuMTQuMA==-->Update module github.com/golangci/golangci-lint/v2/cmd/golangci-lint to v2.14.0<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1756): <!--number 1756 --><!--line 0 --><!--description Y2hvcmU6IHJlcXVpcmUgQUkgQWdyZWVtZW50IGNvbmZvcm1hbmNlIHN0YXRlbWVudCBmb3IgUFJz-->chore: require AI Agreement conformance statement for PRs<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1751): <!--number 1751 --><!--line 0 --><!--description VXBkYXRlIG1vZHVsZSBnb2xhbmcub3JnL3gvdGltZSB0byB2MC4xNi4w-->Update module golang.org/x/time to v0.16.0<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1752): <!--number 1752 --><!--line 0 --><!--description VXBkYXRlIG1vZHVsZSBnb29nbGUuZ29sYW5nLm9yZy9ncnBjIHRvIHYxLjg0LjA=-->Update module google.golang.org/grpc to v1.84.0<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1754): <!--number 1754 --><!--line 0 --><!--description VXBkYXRlIGh0dHBzOi8vZGF0YS5mb3JnZWpvLm9yZy9mb3JnZWpvL2Zvcmdlam8tYnVpbGQtcHVibGlzaCBhY3Rpb24gdG8gdjUuOC4w-->Update <https://data.forgejo.org/forgejo/forgejo-build-publish> action to v5.8.0<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1753): <!--number 1753 --><!--line 0 --><!--description VXBkYXRlIGh0dHBzOi8vZGF0YS5mb3JnZWpvLm9yZy9hY3Rpb25zL3NldHVwLWZvcmdlam8gYWN0aW9uIHRvIHYzLjIuNg==-->Update <https://data.forgejo.org/actions/setup-forgejo> action to v3.2.6<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1749): <!--number 1749 --><!--line 0 --><!--description VXBkYXRlIG1vZHVsZSBnaXRodWIuY29tL3Zla3RyYS9tb2NrZXJ5L3YzIHRvIHYzLjguMA==-->Update module github.com/vektra/mockery/v3 to v3.8.0<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1748): <!--number 1748 --><!--line 0 --><!--description VXBkYXRlIGZvcmdlam8tcnVubmVyIHRvIHYxMy4yLjA=-->Update forgejo-runner to v13.2.0<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1750): <!--number 1750 --><!--line 0 --><!--description VXBkYXRlIG1vZHVsZSBnb2xhbmcub3JnL3gvdGVybSB0byB2MC40Ni4w-->Update module golang.org/x/term to v0.46.0<!--description-->\n\n<!--end release-notes-assistant-->\n\n</details>\n\n---\n\n### Configuration\n\n📅 **Schedule**: (UTC)\n\n- Branch creation\n  - Between 12:00 AM and 03:59 AM (`* 0-3 * * *`)\n- Automerge\n  - Between 12:00 AM and 03:59 AM (`* 0-3 * * *`)\n\n🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.\n\n♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.\n\n🔕 **Ignore**: Close this PR and you won't be reminded about these updates again.\n\n---\n\n - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box\n\n---\n\nThis PR has been generated by [Renovate Operator](https://github.com/mogenius/renovate-operator).\n<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NC4yNjIuMiIsInVwZGF0ZWRJblZlciI6IjQ0LjI2Mi4yIiwidGFyZ2V0QnJhbmNoIjoibWFpbiIsImxhYmVscyI6WyJLaW5kL0RlcGVuZGVuY3lVcGRhdGUiLCJydW4tZW5kLXRvLWVuZC10ZXN0cyJdfQ==-->\n",
+          "ref": "",
+          "assets": [],
+          "labels": [
+            {
+              "id": 1034,
+              "name": "Kind/DependencyUpdate",
+              "exclusive": false,
+              "is_archived": false,
+              "color": "fbca04",
+              "description": "for pull requests that are created by renovate when updating a dependency",
+              "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/labels/1034"
+            },
+            {
+              "id": 1032,
+              "name": "run-end-to-end-tests",
+              "exclusive": false,
+              "is_archived": false,
+              "color": "70c24a",
+              "description": "Run https://code.forgejo.org/forgejo/end-to-end with a runner compiled from this pull request",
+              "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/labels/1032"
+            }
+          ],
+          "milestone": null,
+          "assignee": null,
+          "assignees": null,
+          "state": "open",
+          "is_locked": false,
+          "comments": 2,
+          "created_at": "2026-11-25T13:17:54Z",
+          "updated_at": "2026-11-26T08:46:02Z",
+          "closed_at": null,
+          "due_date": null,
+          "pull_request": {
+            "merged": false,
+            "merged_at": null,
+            "draft": false,
+            "html_url": "https://code.forgejo.org/forgejo/runner/pulls/1810"
+          },
+          "repository": {
+            "id": 2,
+            "name": "runner",
+            "owner": "forgejo",
+            "full_name": "forgejo/runner"
           },
           "pin_order": 0
         },

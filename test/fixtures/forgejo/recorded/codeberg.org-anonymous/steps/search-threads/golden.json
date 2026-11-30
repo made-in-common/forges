@@ -11,47 +11,38 @@
           "name": "forgejo"
         },
         "kind": "pull_request",
-        "number": "15358",
-        "externalId": "8248838"
+        "number": "15446",
+        "externalId": "8398597"
       },
       "kind": "pull_request",
-      "title": "feat: secrets: show inherited secrets from group",
-      "body": "Hi,\r\nThis MR allows for showing the group secrets in a repo view. A bit like what gitlab does, which is rather useful.\r\n\r\n\r\nThanks and cheers\r\n\r\nScreenshot:\r\n\r\n![screenshot-light](/attachments/ab9c93b0-472f-42cb-84bb-d9f6e51d2a11)\r\n\r\n\r\n## Checklist\r\n\r\nThe [contributor guide](https://forgejo.org/docs/next/contributor/) contains information that will be helpful to first time contributors. All work and communication must conform to Forgejo's [AI Agreement](https://codeberg.org/forgejo/governance/src/branch/main/AIAgreement.md). There also are a few [conditions for merging Pull Requests in Forgejo repositories](https://codeberg.org/forgejo/governance/src/branch/main/PullRequestsAgreement.md). You are also welcome to join the [Forgejo development chatroom](https://matrix.to/#/#forgejo-development:matrix.org).\r\n\r\n### Compliance\r\n\r\n- [x] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\r\n\r\n### Tests for Go changes\r\n\r\n(can be removed for JavaScript changes)\r\n\r\n- I added test coverage for Go changes...\r\n  - [x] in their respective `*_test.go` for unit tests.\r\n  - [ ] in the `tests/integration` directory if it involves interactions with a live Forgejo server.\r\n- I ran...\r\n  - [x] `make pr-go` before pushing\r\n  - [ ] \r\n### Documentation\r\n\r\n- [ ] I created a pull request [to the documentation](https://codeberg.org/forgejo/docs) to explain to Forgejo users how to use this change.\r\n- [x] I did not document these changes and I do not expect someone else to do it.\r\n\r\n### Release notes\r\n\r\n- [x] This change will be noticed by a Forgejo user or admin (feature, bug fix, performance, etc.). I suggest to include a release note for this change.\r\n- [ ] This change is not visible to a Forgejo user or admin (refactor, dependency upgrade, etc.). I think there is no need to add a release note for this change.\r\n\r\n*The decision if the pull request will be shown in the release notes is up to the mergers / release team.*\r\n\r\nThe content of the `release-notes/<pull request number>.md` file will serve as the basis for the release notes. If the file does not exist, the title of the pull request will be used instead.\r\n",
+      "title": "centering repo no result text",
+      "body": "centering repo no result in user profile and explore\r\n\r\n![Screenshot_2026-11-30_09-02-14](/attachments/9142aff1-f461-42d7-9b40-42b55e85db54)\r\n![Screenshot_2026-11-30_09-02-33](/attachments/6c008817-8fb3-4b03-95fa-6e563c0c6662)\r\n\r\n\r\n## Checklist\r\n\r\nThe [contributor guide](https://forgejo.org/docs/next/contributor/) contains information that will be helpful to first time contributors. All work and communication must conform to Forgejo's [AI Agreement](https://codeberg.org/forgejo/governance/src/branch/main/AIAgreement.md). There also are a few [conditions for merging Pull Requests in Forgejo repositories](https://codeberg.org/forgejo/governance/src/branch/main/PullRequestsAgreement.md). You are also welcome to join the [Forgejo development chatroom](https://matrix.to/#/#forgejo-development:matrix.org).\r\n\r\n### Compliance\r\n\r\n- [x] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\r\n\r\n### Tests for Go changes\r\n\r\n(can be removed for JavaScript changes)\r\n\r\n- I added test coverage for Go changes...\r\n  - [ ] in their respective `*_test.go` for unit tests.\r\n  - [ ] in the `tests/integration` directory if it involves interactions with a live Forgejo server.\r\n- I ran...\r\n  - [ ] `make pr-go` before pushing\r\n\r\n### Tests for JavaScript changes\r\n\r\n(can be removed for Go changes)\r\n\r\n- I added test coverage for JavaScript changes...\r\n  - [ ] in `web_src/js/*.test.js` if it can be unit tested.\r\n  - [ ] in `tests/e2e/*.test.e2e.js` if it requires interactions with a live Forgejo server (see also the [developer guide for JavaScript testing](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/tests/e2e/README.md#end-to-end-tests)).\r\n\r\n### Documentation\r\n\r\n- [ ] I created a pull request [to the documentation](https://codeberg.org/forgejo/docs) to explain to Forgejo users how to use this change.\r\n- [ ] I did not document these changes and I do not expect someone else to do it.\r\n\r\n### Release notes\r\n\r\n- [x] This change will be noticed by a Forgejo user or admin (feature, bug fix, performance, etc.). I suggest to include a release note for this change.\r\n- [ ] This change is not visible to a Forgejo user or admin (refactor, dependency upgrade, etc.). I think there is no need to add a release note for this change.\r\n\r\n*The decision if the pull request will be shown in the release notes is up to the mergers / release team.*\r\n\r\nThe content of the `release-notes/<pull request number>.md` file will serve as the basis for the release notes. If the file does not exist, the title of the pull request will be used instead.\r\n",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
       "author": {
         "forge": "forgejo",
         "instance": "codeberg.org",
-        "login": "Frankkkkk",
-        "id": "169626",
-        "avatarUrl": "https://codeberg.org/avatars/6d1f0e300ef044ea69bed5ba7a39274fd84ba3954dc307d2d86533b09a97191e",
-        "url": "https://codeberg.org/Frankkkkk",
+        "login": "Cath",
+        "id": "1288250",
+        "name": "Cathrinth",
+        "avatarUrl": "https://codeberg.org/avatars/8d9c53b45ae431f1aaa1316133fff93ace63b4ccc277cc128c205fd4bcd983dc",
+        "url": "https://codeberg.org/Cath",
         "isBotHint": false
       },
       "assignees": [],
       "reviewers": [],
       "labels": [
         {
-          "name": "code/actions",
-          "colour": "eb6420",
-          "description": "Forgejo Actions feature"
-        },
-        {
-          "name": "enhancement/feature",
-          "colour": "207de5",
-          "description": "New feature"
-        },
-        {
-          "name": "test/present",
+          "name": "test/needed",
           "colour": "5319e7",
-          "description": "test has been added"
+          "description": "test should be added"
         }
       ],
-      "url": "https://codeberg.org/forgejo/forgejo/pulls/15358",
-      "createdAt": "2026-11-21T16:54:16.000Z",
-      "updatedAt": "<now>",
-      "lastActivityAt": "<now>",
+      "url": "https://codeberg.org/forgejo/forgejo/pulls/15446",
+      "createdAt": "2026-11-30T01:06:39.000Z",
+      "updatedAt": "2026-11-30T01:06:43.000Z",
+      "lastActivityAt": "2026-11-30T01:06:43.000Z",
       "locked": false,
       "commentCount": 0
     },
@@ -66,45 +57,40 @@
           "name": "forgejo"
         },
         "kind": "pull_request",
-        "number": "15357",
-        "externalId": "8246885"
+        "number": "15445",
+        "externalId": "8398003"
       },
       "kind": "pull_request",
-      "title": "fix: resolve forgejo-actions users by id",
-      "body": "**Issue**: The activity feed said \"Ghost commented on pull request XYZ\". Nobody was deleted. The comment was actually a test-results comment posted by CI, and the pull request page itself showed the author, `forgejo-actions` user, which is not stored as an account. `forgejo-actions` is only created in memory, when needed, in `models/user/user_system.go`.\n\n**Fix**: Make the feed use the lookups that know the built-in users from `user_system.go`:\n- LoadActUser: GetPossibleUserByID instead of GetUserByID.\n- LoadActUsers: GetPossibleUserByIDs instead of the direct database query.\n\nDeleted accounts still show as Ghost, because their IDs are positive and still aren't found in the table.\n\nI looked up that Gitea fixed the same bug in [go-gitea/gitea#34703](https://github.com/go-gitea/gitea/pull/34703), backported in [#34756](https://github.com/go-gitea/gitea/pull/34756), with the same change to LoadActUser. Forgejo hasn't ported it. My PR brings it to forgejo.\n\n## Checklist\n\nThe [contributor guide](https://forgejo.org/docs/next/contributor/) contains information that will be helpful to first time contributors. All work and communication must conform to Forgejo's [AI Agreement](https://codeberg.org/forgejo/governance/src/branch/main/AIAgreement.md). There also are a few [conditions for merging Pull Requests in Forgejo repositories](https://codeberg.org/forgejo/governance/src/branch/main/PullRequestsAgreement.md). You are also welcome to join the [Forgejo development chatroom](https://matrix.to/#/#forgejo-development:matrix.org).\n\n### Compliance\n\n- [X] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\n\n### Tests for Go changes\n\n(can be removed for JavaScript changes)\n\n- I added test coverage for Go changes...\n  - [X] in their respective `*_test.go` for unit tests.\n  - [ ] in the `tests/integration` directory if it involves interactions with a live Forgejo server.\n- I ran...\n  - [X] `make pr-go` before pushing\n\n### Tests for JavaScript changes\n\n(can be removed for Go changes)\n\n- I added test coverage for JavaScript changes...\n  - [ ] in `web_src/js/*.test.js` if it can be unit tested.\n  - [ ] in `tests/e2e/*.test.e2e.js` if it requires interactions with a live Forgejo server (see also the [developer guide for JavaScript testing](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/tests/e2e/README.md#end-to-end-tests)).\n\n### Documentation\n\n- [ ] I created a pull request [to the documentation](https://codeberg.org/forgejo/docs) to explain to Forgejo users how to use this change.\n- [X] I did not document these changes and I do not expect someone else to do it.\n\n### Release notes\n\n- [ ] This change will be noticed by a Forgejo user or admin (feature, bug fix, performance, etc.). I suggest to include a release note for this change.\n- [X] This change is not visible to a Forgejo user or admin (refactor, dependency upgrade, etc.). I think there is no need to add a release note for this change.\n\n*The decision if the pull request will be shown in the release notes is up to the mergers / release team.*\n\nThe content of the `release-notes/<pull request number>.md` file will serve as the basis for the release notes. If the file does not exist, the title of the pull request will be used instead.\n",
+      "title": "feat: Add support for custom external unit tabs",
+      "body": "There's a lot of new lines only because I updated octicons, it's not actually that big a change :)\n\n- Resolves #8396\n- Closes #8029 (I think?)\n\nI worked on this because it's maybe related to (or a prerequisite for) https://codeberg.org/forgejo/forgejo/pulls/15430#issuecomment-28771258\n\nI made two opinionated decisions, but they're easy to change if no one likes them I guess:\n\n- I semi-arbitrarily set the max external links to 7. Maybe some people will think it's too high, others two low. My reasoning was that if someone wanted to disable all the other units for some reason then they could still have a reasonable tab bar. _Also_, just my opinion that it _is_ the responsibility of individual repos to not go crazy, and if they do then that is what the overflow menu is for 🤷‍♂️\n\n- I also added support for custom icons which was a \"maybe\" in that issue, but I only did some preselected ones to avoid confusion. I looked through all the Octicon icons for ones which visually seemed to me like they'd indicate an external link, and I found only five:\n\n![CleanShot 2026-11-29 at 5.16.42 PM@2x](/attachments/2cd6627f-a0b8-43ca-b406-86b3356fdd39)\n\n...but I still like this approach. I wish octicons had icons similar to these for other things too, but whatever. I especially like the issues icon with an arrow, personally, and think maybe it should be used for the existing external issues link, but that's another PR (or not, because I personally want to replace external issues anyways per https://codeberg.org/forgejo/forgejo/pulls/15430#issuecomment-28790134).\n\nIn the future it might be nice to make some UI for rearranging unit tabs (like, have an external PR tracker right after the internal PR tab or something), or forcing some to _always_ be under the more menu, but that's a separate PR too IMO\n\n## Checklist\n\nThe [contributor guide](https://forgejo.org/docs/next/contributor/) contains information that will be helpful to first time contributors. All work and communication must conform to Forgejo's [AI Agreement](https://codeberg.org/forgejo/governance/src/branch/main/AIAgreement.md). There also are a few [conditions for merging Pull Requests in Forgejo repositories](https://codeberg.org/forgejo/governance/src/branch/main/PullRequestsAgreement.md). You are also welcome to join the [Forgejo development chatroom](https://matrix.to/#/#forgejo-development:matrix.org).\n\n### Compliance\n\n- [x] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\n\n### Tests for Go changes\n\n(can be removed for JavaScript changes)\n\n- I added test coverage for Go changes...\n  - [x] in their respective `*_test.go` for unit tests.\n  - [x] in the `tests/integration` directory if it involves interactions with a live Forgejo server.\n- I ran...\n  - [x] `make pr-go` before pushing\n\n### Documentation\n\n- [ ] I created a pull request [to the documentation](https://codeberg.org/forgejo/docs) to explain to Forgejo users how to use this change.\n- [ ] I did not document these changes and I do not expect someone else to do it.\n\n### Release notes\n\n- [x] This change will be noticed by a Forgejo user or admin (feature, bug fix, performance, etc.). I suggest to include a release note for this change.\n- [ ] This change is not visible to a Forgejo user or admin (refactor, dependency upgrade, etc.). I think there is no need to add a release note for this change.\n\n*The decision if the pull request will be shown in the release notes is up to the mergers / release team.*\n\nThe content of the `release-notes/<pull request number>.md` file will serve as the basis for the release notes. If the file does not exist, the title of the pull request will be used instead.\n",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
       "author": {
         "forge": "forgejo",
         "instance": "codeberg.org",
-        "login": "sarumaj",
-        "id": "1641474",
-        "name": "Dawid Ciepiela",
-        "avatarUrl": "https://codeberg.org/avatars/ffb715dd1681fec0db971867232afb2dc7915fc4209d0cb729ee65c2689847d0",
-        "url": "https://codeberg.org/sarumaj",
+        "login": "jonah",
+        "id": "2360",
+        "name": "Jonah",
+        "avatarUrl": "https://codeberg.org/avatars/28f7b26f4e78da8f220d64186fd131563b7255332f73a4be13782d29e47dba8f",
+        "url": "https://codeberg.org/jonah",
         "isBotHint": false
       },
       "assignees": [],
       "reviewers": [],
       "labels": [
         {
-          "name": "code/actions",
-          "colour": "eb6420",
-          "description": "Forgejo Actions feature"
-        },
-        {
-          "name": "test/present",
+          "name": "test/needed",
           "colour": "5319e7",
-          "description": "test has been added"
+          "description": "test should be added"
         }
       ],
-      "url": "https://codeberg.org/forgejo/forgejo/pulls/15357",
-      "createdAt": "2026-11-21T13:57:08.000Z",
-      "updatedAt": "<now>",
-      "lastActivityAt": "<now>",
+      "url": "https://codeberg.org/forgejo/forgejo/pulls/15445",
+      "createdAt": "2026-11-29T23:36:59.000Z",
+      "updatedAt": "2026-11-29T23:45:00.000Z",
+      "lastActivityAt": "2026-11-29T23:45:00.000Z",
       "locked": false,
-      "commentCount": 2
+      "commentCount": 1
     },
     {
       "ref": {
@@ -116,55 +102,49 @@
           "owner": "forgejo",
           "name": "forgejo"
         },
-        "kind": "issue",
-        "number": "15356",
-        "externalId": "8245169"
+        "kind": "pull_request",
+        "number": "15444",
+        "externalId": "8397382"
       },
-      "kind": "issue",
-      "title": "problem: add old-to-new URL redirects to Git-over-SSH",
-      "body": "### Does your problem still exist on the latest Forgejo version?\n\nYes, the problem still exists (tested on a next instance)\n\n### About your usage of Forgejo\n\nI often change naming conventions and just need to rename stuff. Git repos and orgs are no difference. Forgejo is a perfect replacement for most of the things, with just one thing missing for me: **SSH repo redirects** on repo/org name changes.\n\n### Problem description\n\nGitHub allows me to rename a repo and sets up redirect to old repo. Now, Forgejo actually supports that too, but **only for HTTPS**, not for SSH. I would like it to also work for Git-over-SSH clones, which take up a majority of my deployment scenarios. The scenario is simple:\r\n- User creates a new organisation and/or new repo.\r\n- User clones this new repo using SSH URL (Git-over-SSH).\r\n- User renames the organization or repo or both at the same time.\r\n- Fetch/push now fails until I change the URL. This can be really hard to trace down as there can be many deployments of the same repo in our company. \r\n\r\nNow, Forgejo could just redirect as it does in Git-over-HTTPS, inform the user about the repo/org name change and potentially log the redirect so admin can trace this occurence and fix it without it breaking in the meantime. \r\n\r\nOf course, if the repo/org name has been shadowed by a new one, the redirect shouldn't happen at all, as GitHub or similar services do the same.\n\n### Potential workarounds\n\nI believe the fix is fairly simple, just add a few checks to `routers/private/serv.go` and a hook to `cmd/serv.go` which fires **only when the redirect happened** (`strings.EqualFold(results.OwnerName, username` and simillar `if` for the repo itself) and:\r\n- Informs the client by sending a message like: `this repository has moved to %s/%s.\\nplease update your remote: git remote set-url origin %s\\n`\r\n- Logs the redirect so an admin can trace it or SIEM can evaluate that it happened.\n\n### Forgejo Version\n\nv17.0.2, but tested also on `1a13355` (Next, commit from `2026-11-20`) and it still behaves the same.\n\n### Other details about your environment (software names and versions)\n\nI don't think this is relevant, but:\r\nForgejo v17.0.2\r\nGit: several clients: 2.56.1 on Fedora 44, 2.47.3 on Debian 13\n\n### Solutions\n\n*Accepted solutions to address this problem will go here*\n\n\n",
+      "kind": "pull_request",
+      "title": "fix: skip label lookup when the comment has no label",
+      "body": "On my instance, every call to `GET /api/v1/repos/{owner}/{repo}/issues/{index}/timeline` logs `cannot load label 0` for each timeline row that is not a label event (milestone, issue_ref, pull_ref, comment), about 12 warnings per second, each with a useless query on the `label` table. `LoadLabel` now returns early when the comment has no label, so the warning only fires for a label that was really deleted.\r\n\r\nThe cause was found with the help of an AI tool; I wrote the change myself.\r\n\r\nSigned-off-by: Ades <redacted@example.invalid>\r\n\r\n\r\n## Checklist\r\n\r\nThe [contributor guide](https://forgejo.org/docs/next/contributor/) contains information that will be helpful to first time contributors. All work and communication must conform to Forgejo's [AI Agreement](https://codeberg.org/forgejo/governance/src/branch/main/AIAgreement.md). There also are a few [conditions for merging Pull Requests in Forgejo repositories](https://codeberg.org/forgejo/governance/src/branch/main/PullRequestsAgreement.md). You are also welcome to join the [Forgejo development chatroom](https://matrix.to/#/#forgejo-development:matrix.org).\r\n\r\n### Compliance\r\n\r\n- [x] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\r\n\r\n### Tests for Go changes\r\n\r\n(can be removed for Go changes)\r\n\r\n- I added test coverage for JavaScript changes...\r\n  - [ ] in `web_src/js/*.test.js` if it can be unit tested.\r\n  - [ ] in `tests/e2e/*.test.e2e.js` if it requires interactions with a live Forgejo server (see also the [developer guide for JavaScript testing](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/tests/e2e/README.md#end-to-end-tests)).\r\n\r\n### Documentation\r\n\r\n- [ ] I created a pull request [to the documentation](https://codeberg.org/forgejo/docs) to explain to Forgejo users how to use this change.\r\n- [x] I did not document these changes and I do not expect someone else to do it.\r\n\r\n### Release notes\r\n\r\n- [x] This change will be noticed by a Forgejo user or admin (feature, bug fix, performance, etc.). I suggest to include a release note for this change.\r\n- [ ] This change is not visible to a Forgejo user or admin (refactor, dependency upgrade, etc.). I think there is no need to add a release note for this change.\r\n\r\n*The decision if the pull request will be shown in the release notes is up to the mergers / release team.*\r\n\r\nThe content of the `release-notes/<pull request number>.md` file will serve as the basis for the release notes. If the file does not exist, the title of the pull request will be used instead.\r\n",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
       "author": {
         "forge": "forgejo",
         "instance": "codeberg.org",
-        "login": "lukastesar",
-        "id": "1669298",
-        "name": "Lukáš Tesař",
-        "avatarUrl": "https://codeberg.org/avatars/fe56430ef9f0a29e664511da7e6d6947ce871415e14167ed66a0f3e46254f89b",
-        "url": "https://codeberg.org/lukastesar",
+        "login": "Ades",
+        "id": "1693459",
+        "avatarUrl": "https://codeberg.org/avatars/841a40f6a9941506df56f6c0a4ba103abe23d8e13d807403a8993e99b66d5d68",
+        "url": "https://codeberg.org/Ades",
         "isBotHint": false
       },
       "assignees": [],
       "reviewers": [],
       "labels": [
         {
-          "name": "impact/unknown",
-          "colour": "545454",
-          "description": "Report was not yet triaged to assess impact."
-        },
-        {
-          "name": "problem",
-          "colour": "fbca04",
-          "description": "A user report about a problem. Needs to be triaged to find potential solutions."
+          "name": "test/needed",
+          "colour": "5319e7",
+          "description": "test should be added"
         }
       ],
-      "url": "https://codeberg.org/forgejo/forgejo/issues/15356",
-      "createdAt": "2026-11-21T09:48:37.000Z",
-      "updatedAt": "2026-11-21T09:48:37.000Z",
-      "lastActivityAt": "2026-11-21T09:48:37.000Z",
+      "url": "https://codeberg.org/forgejo/forgejo/pulls/15444",
+      "createdAt": "2026-11-29T22:25:35.000Z",
+      "updatedAt": "2026-11-29T22:25:36.000Z",
+      "lastActivityAt": "2026-11-29T22:25:36.000Z",
       "locked": false,
       "commentCount": 0
     }
   ],
-  "total": 6935,
+  "total": 6988,
   "cursor": {
     "nextUrl": "https://codeberg.org/api/v1/repos/issues/search?limit=3&owner=forgejo&page=2&q=fix&state=all"
   },
   "rateLimit": {
     "limit": 2000,
-    "remaining": 1852,
+    "remaining": 1853,
     "resetAt": "<now>",
     "resource": "baseline"
   }

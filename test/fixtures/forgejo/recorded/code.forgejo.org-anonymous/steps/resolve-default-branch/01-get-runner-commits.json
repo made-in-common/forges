@@ -6,34 +6,34 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://code.forgejo.org/api/v1/repos/forgejo/runner/commits?limit=1&page=2&sha=main&stat=false>; rel=\"next\",<https://code.forgejo.org/api/v1/repos/forgejo/runner/commits?limit=1&page=2500&sha=main&stat=false>; rel=\"last\"",
-      "x-total": "2500",
-      "x-total-count": "2500",
+      "link": "<https://code.forgejo.org/api/v1/repos/forgejo/runner/commits?limit=1&page=2&sha=main&stat=false>; rel=\"next\",<https://code.forgejo.org/api/v1/repos/forgejo/runner/commits?limit=1&page=2512&sha=main&stat=false>; rel=\"last\"",
+      "x-total": "2512",
+      "x-total-count": "2512",
       "x-page": "1"
     },
     "body": [
       {
-        "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/dcd6b485a7ac9b96cbfbd1ef1e1d133afc31e2eb",
-        "sha": "dcd6b485a7ac9b96cbfbd1ef1e1d133afc31e2eb",
-        "created": "2026-11-20T01:54:03Z",
-        "html_url": "https://code.forgejo.org/forgejo/runner/commit/dcd6b485a7ac9b96cbfbd1ef1e1d133afc31e2eb",
+        "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/e2b3cb2221bd75a5eda8a6eb5e49b754d8d1e4dc",
+        "sha": "e2b3cb2221bd75a5eda8a6eb5e49b754d8d1e4dc",
+        "created": "2026-11-27T01:48:30Z",
+        "html_url": "https://code.forgejo.org/forgejo/runner/commit/e2b3cb2221bd75a5eda8a6eb5e49b754d8d1e4dc",
         "commit": {
-          "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/dcd6b485a7ac9b96cbfbd1ef1e1d133afc31e2eb",
+          "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/e2b3cb2221bd75a5eda8a6eb5e49b754d8d1e4dc",
           "author": {
-            "name": "Clouds",
+            "name": "Andreas Ahlenstorf",
             "email": "redacted@example.invalid",
-            "date": "2026-11-20T01:54:03Z"
+            "date": "2026-11-27T01:48:30Z"
           },
           "committer": {
             "name": "Mathieu Fenniak",
             "email": "redacted@example.invalid",
-            "date": "2026-11-20T01:54:03Z"
+            "date": "2026-11-27T01:48:30Z"
           },
-          "message": "fix: set container daemon socket to \"-\" if the default socket is not available (#1784)\n\nFixes https://code.forgejo.org/forgejo/runner/issues/1073\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1784\nReviewed-by: Andreas Ahlenstorf <redacted@example.invalid>\n",
+          "message": "chore: exempt `cascading-pr` from \"AI\" compliance check (#1818)\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1818\nReviewed-by: Michael Kriese <redacted@example.invalid>\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>\n",
           "tree": {
-            "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/trees/dcd6b485a7ac9b96cbfbd1ef1e1d133afc31e2eb",
-            "sha": "dcd6b485a7ac9b96cbfbd1ef1e1d133afc31e2eb",
-            "created": "2026-11-20T01:54:03Z"
+            "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/trees/e2b3cb2221bd75a5eda8a6eb5e49b754d8d1e4dc",
+            "sha": "e2b3cb2221bd75a5eda8a6eb5e49b754d8d1e4dc",
+            "created": "2026-11-27T01:48:30Z"
           },
           "verification": {
             "verified": false,
@@ -44,22 +44,22 @@
           }
         },
         "author": {
-          "id": 2606,
-          "login": "clouds666",
+          "id": 1580,
+          "login": "aahlenst",
           "source_id": 0,
-          "full_name": "",
+          "full_name": "Andreas Ahlenstorf",
           "email": "redacted@example.invalid",
-          "avatar_url": "https://code.forgejo.org/avatars/d8ab7a0caddc8610cd8daadfa322236b186e9849931336e32a31e994faae81db",
-          "html_url": "https://code.forgejo.org/clouds666",
+          "avatar_url": "https://code.forgejo.org/avatars/5d71ade99e3af4a5a8754763e636be96c46044cd6bad6d1a16762e3116ec1542",
+          "html_url": "https://code.forgejo.org/aahlenst",
           "active": false,
-          "location": "",
-          "pronouns": "",
-          "website": "",
+          "location": "Switzerland",
+          "pronouns": "he/him",
+          "website": "https://aahlenst.dev/",
           "description": "",
           "followers_count": 0,
           "following_count": 0,
-          "starred_repos_count": 2,
-          "username": "clouds666"
+          "starred_repos_count": 0,
+          "username": "aahlenst"
         },
         "committer": {
           "id": 1324,
@@ -81,14 +81,14 @@
         },
         "parents": [
           {
-            "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/0e61343d1cb98d2a381d0d18f34aea408e66e4d2",
-            "sha": "0e61343d1cb98d2a381d0d18f34aea408e66e4d2",
+            "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/5f2dc97813fafe05068b9057fd6a716b8abd5b96",
+            "sha": "5f2dc97813fafe05068b9057fd6a716b8abd5b96",
             "created": "0001-01-01T00:00:00Z"
           }
         ],
         "files": [
           {
-            "filename": "internal/app/cmd/exec.go",
+            "filename": ".forgejo/workflows/pr-ai-check.yml",
             "status": "modified"
           }
         ],

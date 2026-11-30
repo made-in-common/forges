@@ -6,10 +6,10 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://codeberg.org/api/v1/repos/search?limit=3&page=2&q=forgejo>; rel=\"next\",<https://codeberg.org/api/v1/repos/search?limit=3&page=760&q=forgejo>; rel=\"last\"",
-      "ratelimit": "\"baseline\";r=1919;t=600",
+      "link": "<https://codeberg.org/api/v1/repos/search?limit=3&page=2&q=forgejo>; rel=\"next\",<https://codeberg.org/api/v1/repos/search?limit=3&page=766&q=forgejo>; rel=\"last\"",
+      "ratelimit": "\"baseline\";r=1920;t=600",
       "ratelimit-policy": "\"baseline\";q=2000;w=600",
-      "x-total-count": "2280"
+      "x-total-count": "2297"
     },
     "body": {
       "ok": true,
@@ -122,7 +122,7 @@
             "description": "Caffeine-addled background process",
             "followers_count": 1,
             "following_count": 14,
-            "starred_repos_count": 71,
+            "starred_repos_count": 72,
             "username": "ascochran"
           },
           "name": ".forgejo",
@@ -211,7 +211,7 @@
             "pronouns": "",
             "website": "https://endurain.com",
             "description": "Endurain is a self-hosted fitness tracking service designed to give users full control over their data and hosting environment",
-            "followers_count": 11,
+            "followers_count": 10,
             "following_count": 0,
             "starred_repos_count": 0,
             "username": "endurain-project"
@@ -237,7 +237,7 @@
           "website": "",
           "stars_count": 0,
           "forks_count": 0,
-          "watchers_count": 2,
+          "watchers_count": 1,
           "open_issues_count": 0,
           "open_pr_counter": 0,
           "release_counter": 0,

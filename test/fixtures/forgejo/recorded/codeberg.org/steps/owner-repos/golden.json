@@ -93,9 +93,9 @@
         "ssh": "ssh://git@codeberg.org/forgejo/forgejo.git"
       },
       "createdAt": "2022-11-06T06:24:57.000Z",
-      "updatedAt": "2026-11-21T18:35:38.000Z",
-      "openIssueCount": 1659,
-      "openPullCount": 193,
+      "updatedAt": "2026-11-30T00:10:46.000Z",
+      "openIssueCount": 1676,
+      "openPullCount": 207,
       "owner": {
         "forge": "forgejo",
         "instance": "codeberg.org",
@@ -108,9 +108,9 @@
       },
       "language": "Go",
       "homepage": "https://forgejo.org",
-      "stars": 5854,
-      "forks": 1041,
-      "watchers": 412,
+      "stars": 5877,
+      "forks": 1052,
+      "watchers": 420,
       "mergeMethods": [
         "merge",
         "squash",
@@ -156,9 +156,9 @@
         "ssh": "ssh://git@codeberg.org/forgejo/website.git"
       },
       "createdAt": "2022-11-06T09:52:25.000Z",
-      "updatedAt": "2026-11-21T08:13:06.000Z",
+      "updatedAt": "2026-11-29T23:07:02.000Z",
       "openIssueCount": 26,
-      "openPullCount": 4,
+      "openPullCount": 8,
       "owner": {
         "forge": "forgejo",
         "instance": "codeberg.org",
@@ -172,7 +172,7 @@
       "language": "Astro",
       "homepage": "https://forgejo.org",
       "stars": 45,
-      "forks": 57,
+      "forks": 58,
       "watchers": 23,
       "mergeMethods": [
         "merge",
@@ -212,7 +212,7 @@
   ],
   "rateLimit": {
     "limit": 2000,
-    "remaining": 1946,
+    "remaining": 1947,
     "resetAt": "<now>",
     "resource": "baseline"
   }

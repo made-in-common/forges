@@ -9,13 +9,13 @@
     "body": {
       "name": "main",
       "commit": {
-        "id": "dcd6b485a7ac9b96cbfbd1ef1e1d133afc31e2eb",
-        "message": "fix: set container daemon socket to \"-\" if the default socket is not available (#1784)\n\nFixes https://code.forgejo.org/forgejo/runner/issues/1073\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1784\nReviewed-by: Andreas Ahlenstorf <redacted@example.invalid>\n",
-        "url": "https://code.forgejo.org/forgejo/runner/commit/dcd6b485a7ac9b96cbfbd1ef1e1d133afc31e2eb",
+        "id": "e2b3cb2221bd75a5eda8a6eb5e49b754d8d1e4dc",
+        "message": "chore: exempt `cascading-pr` from \"AI\" compliance check (#1818)\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1818\nReviewed-by: Michael Kriese <redacted@example.invalid>\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>\n",
+        "url": "https://code.forgejo.org/forgejo/runner/commit/e2b3cb2221bd75a5eda8a6eb5e49b754d8d1e4dc",
         "author": {
-          "name": "Clouds",
+          "name": "Andreas Ahlenstorf",
           "email": "redacted@example.invalid",
-          "username": "clouds666"
+          "username": "aahlenst"
         },
         "committer": {
           "name": "Mathieu Fenniak",
@@ -29,7 +29,7 @@
           "signer": null,
           "payload": ""
         },
-        "timestamp": "2026-11-20T01:54:03Z",
+        "timestamp": "2026-11-27T01:48:30Z",
         "added": null,
         "removed": null,
         "modified": null
@@ -40,8 +40,7 @@
       "status_check_contexts": [
         "checks / Build Forgejo Runner *",
         "checks / Run exec tests *",
-        "checks / Run integration tests with *",
-        "cascade / *"
+        "checks / Run integration tests with *"
       ],
       "user_can_push": false,
       "user_can_merge": false,

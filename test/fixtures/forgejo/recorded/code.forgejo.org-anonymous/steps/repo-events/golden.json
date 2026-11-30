@@ -3,7 +3,7 @@
     {
       "forge": "forgejo",
       "instance": "code.forgejo.org",
-      "id": "1235805",
+      "id": "1254769",
       "kindRaw": "comment_issue",
       "kind": "comment",
       "action": "created",
@@ -18,7 +18,7 @@
           "externalId": "2"
         },
         "kind": "issue",
-        "number": "1524"
+        "number": "1773"
       },
       "detail": {
         "type": "comment",
@@ -36,21 +36,21 @@
               "externalId": "2"
             },
             "kind": "issue",
-            "number": "1524"
+            "number": "1773"
           },
-          "id": "107203"
+          "id": "108586"
         },
-        "body": "For people using the socket proxy `lscr.io/linuxserver/socket-proxy` we needed to add the `ALLOW_ARCHIVE=1` flag. Unfortunately I can not tell which docker version created the regression, but the flag resolved it for us while running docker `29.10.0`"
+        "body": "eleboucher's k8s plugin seems to be working great for me as well! Thanks for working on this!\r\n"
       },
-      "summary": "devydave commented on issue 1524",
-      "occurredAt": "2026-11-20T12:43:27.000Z",
+      "summary": "siretart commented on issue 1773",
+      "occurredAt": "2026-11-29T22:22:28.000Z",
       "actor": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
-        "login": "devydave",
-        "id": "3327",
-        "avatarUrl": "https://code.forgejo.org/avatars/ef110625e93561dc4e5ba62af197e134",
-        "url": "https://code.forgejo.org/devydave",
+        "login": "siretart",
+        "id": "1221",
+        "avatarUrl": "https://code.forgejo.org/avatars/4c40a5e23c9ccfd3616995c6fcde957a6a775e6503566f1ce6a8057f42b39674",
+        "url": "https://code.forgejo.org/siretart",
         "isBotHint": false
       },
       "repo": {
@@ -66,115 +66,8 @@
     {
       "forge": "forgejo",
       "instance": "code.forgejo.org",
-      "id": "1235773",
-      "kindRaw": "comment_issue",
-      "kind": "comment",
-      "action": "created",
-      "thread": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "repo": {
-          "forge": "forgejo",
-          "instance": "code.forgejo.org",
-          "owner": "forgejo",
-          "name": "runner",
-          "externalId": "2"
-        },
-        "kind": "issue",
-        "number": "1663"
-      },
-      "detail": {
-        "type": "comment",
-        "comment": {
-          "forge": "forgejo",
-          "instance": "code.forgejo.org",
-          "thread": {
-            "forge": "forgejo",
-            "instance": "code.forgejo.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "owner": "forgejo",
-              "name": "runner",
-              "externalId": "2"
-            },
-            "kind": "issue",
-            "number": "1663"
-          },
-          "id": "107202"
-        },
-        "body": "I believe I'm encountering the same issue. If I push two commits and they both get to the cache step at the same time, one will see a cache miss."
-      },
-      "summary": "Aaronjamt commented on issue 1663",
-      "occurredAt": "2026-11-20T10:12:04.000Z",
-      "actor": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "login": "Aaronjamt",
-        "id": "3222",
-        "avatarUrl": "https://code.forgejo.org/avatars/34690de4303b1e511fcfc4e36e996331f94a5f605c703955e2146ca4fcba44d3",
-        "url": "https://code.forgejo.org/Aaronjamt",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "owner": "forgejo",
-        "name": "runner",
-        "externalId": "2"
-      },
-      "isPublic": true,
-      "source": "poll"
-    },
-    {
-      "forge": "forgejo",
-      "instance": "code.forgejo.org",
-      "id": "1235525",
-      "kindRaw": "commit_repo",
-      "kind": "push",
-      "detail": {
-        "type": "push",
-        "ref": "refs/heads/main",
-        "before": "0e61343d1cb98d2a381d0d18f34aea408e66e4d2",
-        "after": "dcd6b485a7ac9b96cbfbd1ef1e1d133afc31e2eb",
-        "commitCount": 1,
-        "forced": false,
-        "commits": [
-          {
-            "sha": "dcd6b485a7ac9b96cbfbd1ef1e1d133afc31e2eb",
-            "message": "fix: set container daemon socket to \"-\" if the default socket is not available (#1784)",
-            "author": "Clouds"
-          }
-        ]
-      },
-      "summary": "mfenniak pushed 1 commit(s) to main",
-      "occurredAt": "2026-11-20T01:54:05.000Z",
-      "actor": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "login": "mfenniak",
-        "id": "1324",
-        "name": "Mathieu Fenniak",
-        "avatarUrl": "https://code.forgejo.org/avatars/02690dbc4a237b1617d46226d6132729cd0a2534d161edd6f7788708b68654c8",
-        "url": "https://code.forgejo.org/mfenniak",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "owner": "forgejo",
-        "name": "runner",
-        "externalId": "2"
-      },
-      "isPublic": true,
-      "source": "poll",
-      "action": "other"
-    },
-    {
-      "forge": "forgejo",
-      "instance": "code.forgejo.org",
-      "id": "1235495",
-      "kindRaw": "close_issue",
+      "id": "1254679",
+      "kindRaw": "close_pull_request",
       "kind": "state_change",
       "action": "closed",
       "thread": {
@@ -187,23 +80,23 @@
           "name": "runner",
           "externalId": "2"
         },
-        "kind": "issue",
-        "number": "1073"
+        "kind": "pull_request",
+        "number": "1823"
       },
       "detail": {
         "type": "state_change",
         "state": "closed"
       },
-      "summary": "mfenniak closed issue 1073",
-      "occurredAt": "2026-11-20T01:54:05.000Z",
+      "summary": "aahlenst closed pull request 1823",
+      "occurredAt": "2026-11-29T21:13:33.000Z",
       "actor": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
-        "login": "mfenniak",
-        "id": "1324",
-        "name": "Mathieu Fenniak",
-        "avatarUrl": "https://code.forgejo.org/avatars/02690dbc4a237b1617d46226d6132729cd0a2534d161edd6f7788708b68654c8",
-        "url": "https://code.forgejo.org/mfenniak",
+        "login": "aahlenst",
+        "id": "1580",
+        "name": "Andreas Ahlenstorf",
+        "avatarUrl": "https://code.forgejo.org/avatars/5d71ade99e3af4a5a8754763e636be96c46044cd6bad6d1a16762e3116ec1542",
+        "url": "https://code.forgejo.org/aahlenst",
         "isBotHint": false
       },
       "repo": {
@@ -219,56 +112,7 @@
     {
       "forge": "forgejo",
       "instance": "code.forgejo.org",
-      "id": "1235465",
-      "kindRaw": "merge_pull_request",
-      "kind": "state_change",
-      "action": "merged",
-      "thread": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "repo": {
-          "forge": "forgejo",
-          "instance": "code.forgejo.org",
-          "owner": "forgejo",
-          "name": "runner",
-          "externalId": "2"
-        },
-        "kind": "pull_request",
-        "number": "1784"
-      },
-      "threadSnapshot": {
-        "title": "fix: set container daemon socket to \"-\" if the default socket is not available"
-      },
-      "detail": {
-        "type": "state_change",
-        "state": "merged"
-      },
-      "summary": "mfenniak merged pull request 1784",
-      "occurredAt": "2026-11-20T01:54:05.000Z",
-      "actor": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "login": "mfenniak",
-        "id": "1324",
-        "name": "Mathieu Fenniak",
-        "avatarUrl": "https://code.forgejo.org/avatars/02690dbc4a237b1617d46226d6132729cd0a2534d161edd6f7788708b68654c8",
-        "url": "https://code.forgejo.org/mfenniak",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "owner": "forgejo",
-        "name": "runner",
-        "externalId": "2"
-      },
-      "isPublic": true,
-      "source": "poll"
-    },
-    {
-      "forge": "forgejo",
-      "instance": "code.forgejo.org",
-      "id": "1235131",
+      "id": "1254651",
       "kindRaw": "comment_pull",
       "kind": "comment",
       "action": "created",
@@ -283,7 +127,7 @@
           "externalId": "2"
         },
         "kind": "pull_request",
-        "number": "1800"
+        "number": "1823"
       },
       "detail": {
         "type": "comment",
@@ -301,14 +145,269 @@
               "externalId": "2"
             },
             "kind": "pull_request",
-            "number": "1800"
+            "number": "1823"
           },
-          "id": "107137"
+          "id": "108577"
         },
-        "body": "thanks. will deploy it tomorrow to our runners"
+        "body": "@Crown0815 wrote in https://code.forgejo.org/forgejo/runner/pulls/1823#issuecomment-108574:\r\n\r\n> I actually [did that](https://github.com/Crown0815/Forgejo-runner-windows-builder/blob/main/patches/Windows/default-network.patch) in the windows builder. I think fixing it in the windows builder is cleaner than fixing it here.\r\n\r\nWe have Windows users and least some are building from source. 🤷️\r\n\r\n> I would close this PR.\r\n\r\nOkay, then."
       },
-      "summary": "viceice commented on pull request 1800",
-      "occurredAt": "2026-11-19T18:47:09.000Z",
+      "summary": "aahlenst commented on pull request 1823",
+      "occurredAt": "2026-11-29T21:13:32.000Z",
+      "actor": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "login": "aahlenst",
+        "id": "1580",
+        "name": "Andreas Ahlenstorf",
+        "avatarUrl": "https://code.forgejo.org/avatars/5d71ade99e3af4a5a8754763e636be96c46044cd6bad6d1a16762e3116ec1542",
+        "url": "https://code.forgejo.org/aahlenst",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "owner": "forgejo",
+        "name": "runner",
+        "externalId": "2"
+      },
+      "isPublic": true,
+      "source": "poll"
+    },
+    {
+      "forge": "forgejo",
+      "instance": "code.forgejo.org",
+      "id": "1254583",
+      "kindRaw": "comment_pull",
+      "kind": "comment",
+      "action": "created",
+      "thread": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "code.forgejo.org",
+          "owner": "forgejo",
+          "name": "runner",
+          "externalId": "2"
+        },
+        "kind": "pull_request",
+        "number": "1823"
+      },
+      "detail": {
+        "type": "comment",
+        "comment": {
+          "forge": "forgejo",
+          "instance": "code.forgejo.org",
+          "thread": {
+            "forge": "forgejo",
+            "instance": "code.forgejo.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "owner": "forgejo",
+              "name": "runner",
+              "externalId": "2"
+            },
+            "kind": "pull_request",
+            "number": "1823"
+          },
+          "id": "108574"
+        },
+        "body": "@aahlenst wrote in https://code.forgejo.org/forgejo/runner/pulls/1823#issuecomment-108568:\n\n> @viceice wrote in #1823 (comment):\n> \n> > then we need to ensure to make a note and remember it, so if we ever update it from upstream to apply the fixes again.\n> \n> It's the same with the changes that have already been patched in. Fortunately, the tests will fail.\n> \n> I thought about placing a `.patch` file next to it, but I don't think that it would work well.\n> \n> If anyone has better ideas, please let me know.\n\nI actually [did that](https://github.com/Crown0815/Forgejo-runner-windows-builder/blob/main/patches/Windows/default-network.patch) in the windows builder. I think fixing it in the windows builder is cleaner than fixing it here. \nIt leaves the file here untouched and applies the changes only for the Windows runner case and in a minimal and obvious way.\n\nI would close this PR.\n\nWhat do you think?\n\n"
+      },
+      "summary": "Crown0815 commented on pull request 1823",
+      "occurredAt": "2026-11-29T17:20:08.000Z",
+      "actor": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "login": "Crown0815",
+        "id": "208",
+        "avatarUrl": "https://code.forgejo.org/avatars/511759b90be6bb884b014dc36473cb2c2be532472e9d32a2a5c87f346277f37b",
+        "url": "https://code.forgejo.org/Crown0815",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "owner": "forgejo",
+        "name": "runner",
+        "externalId": "2"
+      },
+      "isPublic": true,
+      "source": "poll"
+    },
+    {
+      "forge": "forgejo",
+      "instance": "code.forgejo.org",
+      "id": "1254457",
+      "kindRaw": "comment_pull",
+      "kind": "comment",
+      "action": "created",
+      "thread": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "code.forgejo.org",
+          "owner": "forgejo",
+          "name": "runner",
+          "externalId": "2"
+        },
+        "kind": "pull_request",
+        "number": "1823"
+      },
+      "detail": {
+        "type": "comment",
+        "comment": {
+          "forge": "forgejo",
+          "instance": "code.forgejo.org",
+          "thread": {
+            "forge": "forgejo",
+            "instance": "code.forgejo.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "owner": "forgejo",
+              "name": "runner",
+              "externalId": "2"
+            },
+            "kind": "pull_request",
+            "number": "1823"
+          },
+          "id": "108569"
+        },
+        "body": "Could you please add and tick the AI compliance checkbox, @Crown0815? Otherwise, I cannot merge the PR."
+      },
+      "summary": "aahlenst commented on pull request 1823",
+      "occurredAt": "2026-11-29T11:45:55.000Z",
+      "actor": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "login": "aahlenst",
+        "id": "1580",
+        "name": "Andreas Ahlenstorf",
+        "avatarUrl": "https://code.forgejo.org/avatars/5d71ade99e3af4a5a8754763e636be96c46044cd6bad6d1a16762e3116ec1542",
+        "url": "https://code.forgejo.org/aahlenst",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "owner": "forgejo",
+        "name": "runner",
+        "externalId": "2"
+      },
+      "isPublic": true,
+      "source": "poll"
+    },
+    {
+      "forge": "forgejo",
+      "instance": "code.forgejo.org",
+      "id": "1254425",
+      "kindRaw": "comment_pull",
+      "kind": "comment",
+      "action": "created",
+      "thread": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "code.forgejo.org",
+          "owner": "forgejo",
+          "name": "runner",
+          "externalId": "2"
+        },
+        "kind": "pull_request",
+        "number": "1823"
+      },
+      "detail": {
+        "type": "comment",
+        "comment": {
+          "forge": "forgejo",
+          "instance": "code.forgejo.org",
+          "thread": {
+            "forge": "forgejo",
+            "instance": "code.forgejo.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "owner": "forgejo",
+              "name": "runner",
+              "externalId": "2"
+            },
+            "kind": "pull_request",
+            "number": "1823"
+          },
+          "id": "108568"
+        },
+        "body": "@viceice wrote in https://code.forgejo.org/forgejo/runner/pulls/1823#issuecomment-108567:\r\n\r\n> then we need to ensure to make a note and remember it, so if we ever update it from upstream to apply the fixes again.\r\n\r\nIt's the same with the changes that have already been patched in. Fortunately, the tests will fail.\r\n\r\nI thought about placing a `.patch` file next to it, but I don't think that it would work well.\r\n\r\nIf anyone has better ideas, please let me know."
+      },
+      "summary": "aahlenst commented on pull request 1823",
+      "occurredAt": "2026-11-29T11:05:58.000Z",
+      "actor": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "login": "aahlenst",
+        "id": "1580",
+        "name": "Andreas Ahlenstorf",
+        "avatarUrl": "https://code.forgejo.org/avatars/5d71ade99e3af4a5a8754763e636be96c46044cd6bad6d1a16762e3116ec1542",
+        "url": "https://code.forgejo.org/aahlenst",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "owner": "forgejo",
+        "name": "runner",
+        "externalId": "2"
+      },
+      "isPublic": true,
+      "source": "poll"
+    },
+    {
+      "forge": "forgejo",
+      "instance": "code.forgejo.org",
+      "id": "1254397",
+      "kindRaw": "comment_pull",
+      "kind": "comment",
+      "action": "created",
+      "thread": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "code.forgejo.org",
+          "owner": "forgejo",
+          "name": "runner",
+          "externalId": "2"
+        },
+        "kind": "pull_request",
+        "number": "1823"
+      },
+      "detail": {
+        "type": "comment",
+        "comment": {
+          "forge": "forgejo",
+          "instance": "code.forgejo.org",
+          "thread": {
+            "forge": "forgejo",
+            "instance": "code.forgejo.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "owner": "forgejo",
+              "name": "runner",
+              "externalId": "2"
+            },
+            "kind": "pull_request",
+            "number": "1823"
+          },
+          "id": "108567"
+        },
+        "body": "@aahlenst wrote in https://code.forgejo.org/forgejo/runner/pulls/1823#issuecomment-108555:\r\n\r\n> @Crown0815 wrote in #1823 (comment):\r\n> \r\n> > What do you mean? To fix them in [moby/moby](https://github.com/moby/moby)?\r\n> \r\n> No, to forgejo/runner, because you indicated that there are more fixes. At least that's my understanding, which may be wrong.\r\n> \r\n> > I checked and it seems they do not run their tests on Windows, so it never mattered and maybe never will.\r\n> \r\n> That is unfortunate.\r\n> \r\n> Let's incorporate it, then.\r\n\r\nthen we need to ensure to make a note and remember it, so if we ever update it from upstream to apply the fixes again.\r\n\r\nI'm not against that."
+      },
+      "summary": "viceice commented on pull request 1823",
+      "occurredAt": "2026-11-29T09:47:16.000Z",
       "actor": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
@@ -332,7 +431,54 @@
     {
       "forge": "forgejo",
       "instance": "code.forgejo.org",
-      "id": "1234996",
+      "id": "1254171",
+      "kindRaw": "approve_pull_request",
+      "kind": "review",
+      "action": "submitted",
+      "thread": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "code.forgejo.org",
+          "owner": "forgejo",
+          "name": "runner",
+          "externalId": "2"
+        },
+        "kind": "pull_request",
+        "number": "1823"
+      },
+      "detail": {
+        "type": "review",
+        "state": "approved",
+        "stateRaw": "approve_pull_request"
+      },
+      "summary": "aahlenst reviewed pull request 1823 (approved)",
+      "occurredAt": "2026-11-28T20:58:05.000Z",
+      "actor": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "login": "aahlenst",
+        "id": "1580",
+        "name": "Andreas Ahlenstorf",
+        "avatarUrl": "https://code.forgejo.org/avatars/5d71ade99e3af4a5a8754763e636be96c46044cd6bad6d1a16762e3116ec1542",
+        "url": "https://code.forgejo.org/aahlenst",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "owner": "forgejo",
+        "name": "runner",
+        "externalId": "2"
+      },
+      "isPublic": true,
+      "source": "poll"
+    },
+    {
+      "forge": "forgejo",
+      "instance": "code.forgejo.org",
+      "id": "1254143",
       "kindRaw": "comment_pull",
       "kind": "comment",
       "action": "created",
@@ -347,7 +493,7 @@
           "externalId": "2"
         },
         "kind": "pull_request",
-        "number": "1800"
+        "number": "1823"
       },
       "detail": {
         "type": "comment",
@@ -365,22 +511,22 @@
               "externalId": "2"
             },
             "kind": "pull_request",
-            "number": "1800"
+            "number": "1823"
           },
-          "id": "107125"
+          "id": "108555"
         },
-        "body": "@viceice wrote in https://code.forgejo.org/forgejo/runner/pulls/1800#issuecomment-107120:\r\n\r\n> can we publish a new fix release, because we're sometimes bugged by the ipv6 issue\r\n\r\nSure, I've tagged v13.2.2 for release."
+        "body": "@Crown0815 wrote in https://code.forgejo.org/forgejo/runner/pulls/1823#issuecomment-108549:\r\n\r\n> What do you mean? To fix them in [moby/moby](https://github.com/moby/moby)?\r\n\r\nNo, to forgejo/runner, because you indicated that there are more fixes. At least that's my understanding, which may be wrong.\r\n\r\n> I checked and it seems they do not run their tests on Windows, so it never mattered and maybe never will.\r\n\r\nThat is unfortunate.\r\n\r\nLet's incorporate it, then."
       },
-      "summary": "mfenniak commented on pull request 1800",
-      "occurredAt": "2026-11-19T14:27:12.000Z",
+      "summary": "aahlenst commented on pull request 1823",
+      "occurredAt": "2026-11-28T20:57:57.000Z",
       "actor": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
-        "login": "mfenniak",
-        "id": "1324",
-        "name": "Mathieu Fenniak",
-        "avatarUrl": "https://code.forgejo.org/avatars/02690dbc4a237b1617d46226d6132729cd0a2534d161edd6f7788708b68654c8",
-        "url": "https://code.forgejo.org/mfenniak",
+        "login": "aahlenst",
+        "id": "1580",
+        "name": "Andreas Ahlenstorf",
+        "avatarUrl": "https://code.forgejo.org/avatars/5d71ade99e3af4a5a8754763e636be96c46044cd6bad6d1a16762e3116ec1542",
+        "url": "https://code.forgejo.org/aahlenst",
         "isBotHint": false
       },
       "repo": {
@@ -396,41 +542,7 @@
     {
       "forge": "forgejo",
       "instance": "code.forgejo.org",
-      "id": "1234921",
-      "kindRaw": "push_tag",
-      "kind": "ref",
-      "action": "created",
-      "detail": {
-        "type": "ref",
-        "ref": "v13.2.2",
-        "refType": "tag"
-      },
-      "summary": "mfenniak created tag v13.2.2",
-      "occurredAt": "2026-11-19T14:26:52.000Z",
-      "actor": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "login": "mfenniak",
-        "id": "1324",
-        "name": "Mathieu Fenniak",
-        "avatarUrl": "https://code.forgejo.org/avatars/02690dbc4a237b1617d46226d6132729cd0a2534d161edd6f7788708b68654c8",
-        "url": "https://code.forgejo.org/mfenniak",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "owner": "forgejo",
-        "name": "runner",
-        "externalId": "2"
-      },
-      "isPublic": true,
-      "source": "poll"
-    },
-    {
-      "forge": "forgejo",
-      "instance": "code.forgejo.org",
-      "id": "1234880",
+      "id": "1254104",
       "kindRaw": "comment_pull",
       "kind": "comment",
       "action": "created",
@@ -445,7 +557,7 @@
           "externalId": "2"
         },
         "kind": "pull_request",
-        "number": "1800"
+        "number": "1823"
       },
       "detail": {
         "type": "comment",
@@ -463,22 +575,21 @@
               "externalId": "2"
             },
             "kind": "pull_request",
-            "number": "1800"
+            "number": "1823"
           },
-          "id": "107120"
+          "id": "108549"
         },
-        "body": "can we publish a new fix release, because we're sometimes bugged by the ipv6 issue "
+        "body": "@aahlenst wrote in https://code.forgejo.org/forgejo/runner/pulls/1823#issuecomment-108486:\r\n\r\n> What's your opinion about upstreaming _all_ fixes?\r\n\r\nWhat do you mean? To fix them in [moby/moby](https://github.com/moby/moby)? \r\nI checked and it seems they do not run their tests on Windows, so it never mattered and maybe never will.\r\n\r\nI went with a different approach: I now [apply a patch](https://github.com/Crown0815/Forgejo-runner-windows-builder/blob/main/patches/Windows/default-network.patch) to the tests in my Windows build repo.\r\nIt is not a great solution, but I think given that the file is meant to remain in sync with its original from [moby/moby](https://github.com/moby/moby), it is the most reasonable solution.\r\n\r\nPlease feel free to close the PR\r\n\r\n\r\n\r\n"
       },
-      "summary": "viceice commented on pull request 1800",
-      "occurredAt": "2026-11-19T13:19:56.000Z",
+      "summary": "Crown0815 commented on pull request 1823",
+      "occurredAt": "2026-11-28T19:17:20.000Z",
       "actor": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
-        "login": "viceice",
-        "id": "8",
-        "name": "Michael Kriese",
-        "avatarUrl": "https://code.forgejo.org/avatars/3da6c3c7dde0a4bb3db897f012f99e64684eaebeefbe49621b0ac43c18702c9b",
-        "url": "https://code.forgejo.org/viceice",
+        "login": "Crown0815",
+        "id": "208",
+        "avatarUrl": "https://code.forgejo.org/avatars/511759b90be6bb884b014dc36473cb2c2be532472e9d32a2a5c87f346277f37b",
+        "url": "https://code.forgejo.org/Crown0815",
         "isBotHint": false
       },
       "repo": {
@@ -490,53 +601,9 @@
       },
       "isPublic": true,
       "source": "poll"
-    },
-    {
-      "forge": "forgejo",
-      "instance": "code.forgejo.org",
-      "id": "1234805",
-      "kindRaw": "commit_repo",
-      "kind": "push",
-      "detail": {
-        "type": "push",
-        "ref": "refs/heads/main",
-        "before": "649b2e5eba37f03e14e7dbbbc2079fbad2e3e03e",
-        "after": "0e61343d1cb98d2a381d0d18f34aea408e66e4d2",
-        "commitCount": 1,
-        "forced": false,
-        "commits": [
-          {
-            "sha": "0e61343d1cb98d2a381d0d18f34aea408e66e4d2",
-            "message": "fix: update lxc-helpers to v1.1.4 (#1800)",
-            "author": "Michael Kriese"
-          }
-        ]
-      },
-      "summary": "viceice pushed 1 commit(s) to main",
-      "occurredAt": "2026-11-19T13:18:10.000Z",
-      "actor": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "login": "viceice",
-        "id": "8",
-        "name": "Michael Kriese",
-        "avatarUrl": "https://code.forgejo.org/avatars/3da6c3c7dde0a4bb3db897f012f99e64684eaebeefbe49621b0ac43c18702c9b",
-        "url": "https://code.forgejo.org/viceice",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "owner": "forgejo",
-        "name": "runner",
-        "externalId": "2"
-      },
-      "isPublic": true,
-      "source": "poll",
-      "action": "other"
     }
   ],
-  "total": 5585,
+  "total": 5427,
   "cursor": {
     "nextUrl": "https://code.forgejo.org/api/v1/repos/forgejo/runner/activities/feeds?limit=10&page=2"
   }

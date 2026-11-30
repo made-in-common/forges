@@ -10,23 +10,24 @@
           "owner": "forgejo",
           "name": "runner"
         },
-        "sha": "dcd6b485a7ac9b96cbfbd1ef1e1d133afc31e2eb"
+        "sha": "e2b3cb2221bd75a5eda8a6eb5e49b754d8d1e4dc"
       },
-      "sha": "dcd6b485a7ac9b96cbfbd1ef1e1d133afc31e2eb",
-      "message": "fix: set container daemon socket to \"-\" if the default socket is not available (#1784)\n\nFixes https://code.forgejo.org/forgejo/runner/issues/1073\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1784\nReviewed-by: Andreas Ahlenstorf <redacted@example.invalid>\n",
+      "sha": "e2b3cb2221bd75a5eda8a6eb5e49b754d8d1e4dc",
+      "message": "chore: exempt `cascading-pr` from \"AI\" compliance check (#1818)\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1818\nReviewed-by: Michael Kriese <redacted@example.invalid>\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>\n",
       "author": {
         "actor": {
           "forge": "forgejo",
           "instance": "code.forgejo.org",
-          "login": "clouds666",
-          "id": "2606",
-          "avatarUrl": "https://code.forgejo.org/avatars/d8ab7a0caddc8610cd8daadfa322236b186e9849931336e32a31e994faae81db",
-          "url": "https://code.forgejo.org/clouds666",
+          "login": "aahlenst",
+          "id": "1580",
+          "name": "Andreas Ahlenstorf",
+          "avatarUrl": "https://code.forgejo.org/avatars/5d71ade99e3af4a5a8754763e636be96c46044cd6bad6d1a16762e3116ec1542",
+          "url": "https://code.forgejo.org/aahlenst",
           "isBotHint": false
         },
-        "name": "Clouds",
+        "name": "Andreas Ahlenstorf",
         "email": "redacted@example.invalid",
-        "date": "2026-11-20T01:54:03.000Z"
+        "date": "2026-11-27T01:48:30.000Z"
       },
       "committer": {
         "actor": {
@@ -41,20 +42,20 @@
         },
         "name": "Mathieu Fenniak",
         "email": "redacted@example.invalid",
-        "date": "2026-11-20T01:54:03.000Z"
+        "date": "2026-11-27T01:48:30.000Z"
       },
       "parents": [
-        "0e61343d1cb98d2a381d0d18f34aea408e66e4d2"
+        "5f2dc97813fafe05068b9057fd6a716b8abd5b96"
       ],
-      "url": "https://code.forgejo.org/forgejo/runner/commit/dcd6b485a7ac9b96cbfbd1ef1e1d133afc31e2eb",
+      "url": "https://code.forgejo.org/forgejo/runner/commit/e2b3cb2221bd75a5eda8a6eb5e49b754d8d1e4dc",
       "stats": {
-        "additions": 24,
+        "additions": 1,
         "deletions": 1,
-        "total": 25
+        "total": 2
       },
       "files": [
         {
-          "path": "internal/app/cmd/exec.go",
+          "path": ".forgejo/workflows/pr-ai-check.yml",
           "status": "modified",
           "statusRaw": "modified"
         }
@@ -70,10 +71,10 @@
           "owner": "forgejo",
           "name": "runner"
         },
-        "sha": "0e61343d1cb98d2a381d0d18f34aea408e66e4d2"
+        "sha": "5f2dc97813fafe05068b9057fd6a716b8abd5b96"
       },
-      "sha": "0e61343d1cb98d2a381d0d18f34aea408e66e4d2",
-      "message": "fix: update lxc-helpers to v1.1.4 (#1800)\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1800\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>\n",
+      "sha": "5f2dc97813fafe05068b9057fd6a716b8abd5b96",
+      "message": "test: fix flakyness in tests (#1817)\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1817\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>\n",
       "author": {
         "actor": {
           "forge": "forgejo",
@@ -87,107 +88,107 @@
         },
         "name": "Michael Kriese",
         "email": "redacted@example.invalid",
-        "date": "2026-11-19T13:18:07.000Z"
+        "date": "2026-11-27T01:07:08.000Z"
       },
       "committer": {
         "actor": {
           "forge": "forgejo",
           "instance": "code.forgejo.org",
-          "login": "viceice",
-          "id": "8",
-          "name": "Michael Kriese",
-          "avatarUrl": "https://code.forgejo.org/avatars/3da6c3c7dde0a4bb3db897f012f99e64684eaebeefbe49621b0ac43c18702c9b",
-          "url": "https://code.forgejo.org/viceice",
+          "login": "mfenniak",
+          "id": "1324",
+          "name": "Mathieu Fenniak",
+          "avatarUrl": "https://code.forgejo.org/avatars/02690dbc4a237b1617d46226d6132729cd0a2534d161edd6f7788708b68654c8",
+          "url": "https://code.forgejo.org/mfenniak",
           "isBotHint": false
         },
-        "name": "Michael Kriese",
+        "name": "Mathieu Fenniak",
         "email": "redacted@example.invalid",
-        "date": "2026-11-19T13:18:07.000Z"
+        "date": "2026-11-27T01:07:08.000Z"
       },
       "parents": [
-        "649b2e5eba37f03e14e7dbbbc2079fbad2e3e03e"
+        "f41ca906a5223720e7ac15fde11804c0899fb50d"
       ],
-      "url": "https://code.forgejo.org/forgejo/runner/commit/0e61343d1cb98d2a381d0d18f34aea408e66e4d2",
+      "url": "https://code.forgejo.org/forgejo/runner/commit/5f2dc97813fafe05068b9057fd6a716b8abd5b96",
       "stats": {
-        "additions": 25,
-        "deletions": 2,
+        "additions": 1,
+        "deletions": 0,
+        "total": 1
+      },
+      "files": [
+        {
+          "path": "act/runner/testdata/multi-architecture/push.yml",
+          "status": "modified",
+          "statusRaw": "modified"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "code.forgejo.org",
+          "owner": "forgejo",
+          "name": "runner"
+        },
+        "sha": "f41ca906a5223720e7ac15fde11804c0899fb50d"
+      },
+      "sha": "f41ca906a5223720e7ac15fde11804c0899fb50d",
+      "message": "Update go.opentelemetry.io/otel (indirect) to v1.47.0 [SECURITY] (#1806)\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1806\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>\n",
+      "author": {
+        "actor": {
+          "forge": "forgejo",
+          "instance": "code.forgejo.org",
+          "login": "viceice-bot",
+          "id": "163",
+          "avatarUrl": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
+          "url": "https://code.forgejo.org/viceice-bot",
+          "isBotHint": false
+        },
+        "name": "Renovate Bot",
+        "email": "redacted@example.invalid",
+        "date": "2026-11-27T00:44:59.000Z"
+      },
+      "committer": {
+        "actor": {
+          "forge": "forgejo",
+          "instance": "code.forgejo.org",
+          "login": "mfenniak",
+          "id": "1324",
+          "name": "Mathieu Fenniak",
+          "avatarUrl": "https://code.forgejo.org/avatars/02690dbc4a237b1617d46226d6132729cd0a2534d161edd6f7788708b68654c8",
+          "url": "https://code.forgejo.org/mfenniak",
+          "isBotHint": false
+        },
+        "name": "Mathieu Fenniak",
+        "email": "redacted@example.invalid",
+        "date": "2026-11-27T00:44:59.000Z"
+      },
+      "parents": [
+        "6947c0056dc310f19bd6e293848995d9fb3fdf05"
+      ],
+      "url": "https://code.forgejo.org/forgejo/runner/commit/f41ca906a5223720e7ac15fde11804c0899fb50d",
+      "stats": {
+        "additions": 15,
+        "deletions": 12,
         "total": 27
       },
       "files": [
         {
-          "path": "act/runner/lxc-helpers-lib.sh",
-          "status": "modified",
-          "statusRaw": "modified"
-        }
-      ]
-    },
-    {
-      "ref": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "repo": {
-          "forge": "forgejo",
-          "instance": "code.forgejo.org",
-          "owner": "forgejo",
-          "name": "runner"
-        },
-        "sha": "649b2e5eba37f03e14e7dbbbc2079fbad2e3e03e"
-      },
-      "sha": "649b2e5eba37f03e14e7dbbbc2079fbad2e3e03e",
-      "message": "fix: isolate cache writes of pull request triggered reusable workflows (#1793)\n\nA reusable workflow (`workflow_call`) triggered by a pull request can write cache\nentries that later trusted runs restore. `getWriteIsolationKey` assigns the pull\nrequest write isolation key only for the `pull_request` event name, but the server\nrewrites the event name of reusable jobs to `workflow_call` for input evaluation\nwhile retaining the original ref (`refs/pull/N/head`) and pull request payload in\nthe task context. A reusable job triggered by a pull request therefore falls\nthrough to the empty (trusted) isolation key and can plant cache entries that\ntrusted runs (pushes to the default branch, manual dispatch) later restore.\n\nCo-authored-by: Robin Everaars <redacted@example.invalid>\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1793\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>\n",
-      "author": {
-        "actor": {
-          "forge": "forgejo",
-          "instance": "code.forgejo.org",
-          "login": "Robinio94",
-          "id": "3278",
-          "avatarUrl": "https://code.forgejo.org/avatars/db5c8be25f5821bf2784ca7334e5dc6ec210a905e3735998957cbcd33ff4dacc",
-          "url": "https://code.forgejo.org/Robinio94",
-          "isBotHint": false
-        },
-        "name": "Robinio94",
-        "email": "redacted@example.invalid",
-        "date": "2026-11-17T21:32:23.000Z"
-      },
-      "committer": {
-        "actor": {
-          "forge": "forgejo",
-          "instance": "code.forgejo.org",
-          "login": "mfenniak",
-          "id": "1324",
-          "name": "Mathieu Fenniak",
-          "avatarUrl": "https://code.forgejo.org/avatars/02690dbc4a237b1617d46226d6132729cd0a2534d161edd6f7788708b68654c8",
-          "url": "https://code.forgejo.org/mfenniak",
-          "isBotHint": false
-        },
-        "name": "Mathieu Fenniak",
-        "email": "redacted@example.invalid",
-        "date": "2026-11-17T21:32:23.000Z"
-      },
-      "parents": [
-        "80c990d7b734abe6f09fbf31f81afd6aa6ec8473"
-      ],
-      "url": "https://code.forgejo.org/forgejo/runner/commit/649b2e5eba37f03e14e7dbbbc2079fbad2e3e03e",
-      "stats": {
-        "additions": 43,
-        "deletions": 1,
-        "total": 44
-      },
-      "files": [
-        {
-          "path": "internal/app/run/runner.go",
+          "path": "go.mod",
           "status": "modified",
           "statusRaw": "modified"
         },
         {
-          "path": "internal/app/run/runner_test.go",
+          "path": "go.sum",
           "status": "modified",
           "statusRaw": "modified"
         }
       ]
     }
   ],
-  "total": 2500,
+  "total": 2512,
   "cursor": {
     "nextUrl": "https://code.forgejo.org/api/v1/repos/forgejo/runner/commits?limit=3&page=2"
   }

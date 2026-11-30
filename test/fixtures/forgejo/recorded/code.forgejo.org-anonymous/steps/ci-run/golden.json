@@ -8,27 +8,25 @@
       "owner": "forgejo",
       "name": "runner"
     },
-    "id": "201406"
+    "id": "203110"
   },
   "name": "test-multi-platform.yml",
-  "state": "failure",
-  "stateRaw": "failure",
-  "number": "24188",
-  "eventRaw": "schedule",
-  "branch": "main",
-  "sha": "dcd6b485a7ac9b96cbfbd1ef1e1d133afc31e2eb",
-  "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24188",
+  "state": "neutral",
+  "stateRaw": "skipped",
+  "number": "24613",
+  "eventRaw": "pull_request",
+  "sha": "bf90aca3ed28475bd87ba8e566e282a07f365eca",
+  "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24613",
   "actor": {
     "forge": "forgejo",
     "instance": "code.forgejo.org",
-    "login": "forgejo-actions",
-    "id": "-2",
-    "name": "Forgejo Actions",
-    "avatarUrl": "https://code.forgejo.org/assets/img/avatar_default.png",
-    "url": "https://code.forgejo.org/forgejo-actions",
-    "isBotHint": true
+    "login": "aahlenst",
+    "id": "1580",
+    "name": "Andreas Ahlenstorf",
+    "avatarUrl": "https://code.forgejo.org/avatars/5d71ade99e3af4a5a8754763e636be96c46044cd6bad6d1a16762e3116ec1542",
+    "url": "https://code.forgejo.org/aahlenst",
+    "isBotHint": false
   },
-  "createdAt": "2026-11-20T12:00:16.000Z",
-  "startedAt": "2026-11-20T12:00:29.000Z",
-  "completedAt": "2026-11-20T12:58:07.000Z"
+  "createdAt": "2026-11-29T21:13:31.000Z",
+  "completedAt": "2026-11-29T21:13:31.000Z"
 }

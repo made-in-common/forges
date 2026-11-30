@@ -83,7 +83,8 @@
   ],
   "rateLimit": {
     "limit": 5000,
-    "remaining": 4981,
-    "resetAt": "<now>"
+    "remaining": 4972,
+    "resetAt": "<now>",
+    "resource": "core"
   }
 }

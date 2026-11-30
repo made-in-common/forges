@@ -1,0 +1,13 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://s3.fr-par.scw.cloud/fg-par-bucket-prod-app/releases/repo_033o8EKVVoQNFqACnKgHgy/rel_03550HCGkId9bt9JUwZea5/rast_03550HGmo9DTjAOdjMIbLZ?response-content-disposition=attachment%3B+filename%3D%22checksums.txt%22&response-content-type=text%2Fplain&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=REDACTED&X-Amz-Date=20261130T042944Z&X-Amz-Expires=300&X-Amz-SignedHeaders=host&X-Amz-Signature=REDACTED"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "etag": "\"47343ef1efbb9f630d79e7aa75e68fdf\""
+    },
+    "body": "9d4194e6fcafd8300234be8fc2192b79cb5829df416d49054e5c9e65cf35516d  pun-v0.3.6-linux-arm64.tar.gz\nb95883b468a9efc798b07634c3717cf4be7a690878e71f41ed64b02f945dd98e  pun-v0.3.6-linux-x86_64.tar.gz\nfe0770ce48560ac11a1904e76eaf788d75110ae625426571294aa4120438ffd0  pun-v0.3.6-macos-universal.tar.gz\n38b1be88cddc84cf3449376760ff5cf1a821c61281ff322c20d34a1f0be757e8  pun-v0.3.6-windows-x86_64.zip\n"
+  }
+}

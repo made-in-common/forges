@@ -766,6 +766,39 @@ const BITBUCKET: ProviderDefinition<BitbucketOptions, undefined, true> = {
         }),
         listPage: verb(true, (listOptions = {}) => memberRepos(listOptions)),
         byOwnerPage: verb(true, ownerReposPage),
+        create: verb(true, async (owner, input, options) => {
+          if (input.visibility === 'internal') {
+            throw new UnsupportedOperationError('Bitbucket creates public or private repositories only', context)
+          }
+          const { data } = await fetcher.json<BitbucketRepositoryDetail>(repoPathOf({ ...owner, name: input.name }), {
+            method: 'POST',
+            json: { scm: 'git', description: input.description, is_private: input.visibility && input.visibility !== 'public' },
+            signal: options?.signal,
+          })
+          return {
+            repo: toRepo(instance, data),
+            status: 'ready',
+          }
+        }),
+        // A username need not be a workspace slug, so the workspace is never guessed from the account.
+        fork: verb(true, async (repo, forkOptions = {}) => {
+          const workspace = forkOptions.owner
+          if (!workspace) {
+            throw new UnsupportedOperationError('A Bitbucket fork needs the workspace it goes to as `owner`', context)
+          }
+          const { data } = await fetcher.json<BitbucketRepositoryDetail>(`${repoPathOf(repo)}/forks`, {
+            method: 'POST',
+            json: {
+              name: forkOptions.name,
+              workspace: { slug: workspace },
+            },
+            signal: forkOptions.signal,
+          })
+          return {
+            repo: toRepo(instance, data),
+            status: 'pending',
+          }
+        }),
       },
       search: {
         threadsPage: verb(true, searchThreadsPage),
@@ -1050,6 +1083,16 @@ function bitbucketScopesFor(verb: ForgeVerb): VerbScopes {
         }
   }
   const write = WRITE_VERBS.has(verb)
+  if (verb === 'repos.create') {
+    return {
+      token: ['repository:admin'],
+    }
+  }
+  if (verb === 'repos.fork') {
+    return {
+      token: ['repository:write'],
+    }
+  }
   if (group === 'threads') {
     return {
       token: [

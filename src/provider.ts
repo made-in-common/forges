@@ -31,6 +31,7 @@ import type {
   Contributor,
   ContributorQuery,
   ContributorStats,
+  CreatedRepo,
   Cursor,
   DownloadAssetOptions,
   EventFeedOptions,
@@ -41,6 +42,7 @@ import type {
   ForgeKind,
   ForgeOrigin,
   ForgeWarning,
+  ForkOptions,
   GetManyResult,
   Installation,
   InstallationToken,
@@ -66,6 +68,7 @@ import type {
   ReleaseRef,
   ReleaseUpdate,
   Repo,
+  RepoInput,
   RepoQuery,
   RepoRef,
   RepoRole,
@@ -221,6 +224,10 @@ export interface ForgeCapabilities {
     labels: Support
     /** Support for `repos.createLabel()`. */
     createLabel: Support
+    /** Support for `repos.create()`. */
+    create: Support
+    /** Support for `repos.fork()`. */
+    fork: Support
     /** Support for `repos.milestones()`. */
     milestones: Support
     /** Support for `repos.issueTypes()`. */
@@ -1054,6 +1061,26 @@ export interface ReposApi {
   labels: (repo: RepoRef, options?: PageOptions) => ForgeListing<Label>
   /** Creates a label in a repository. A repeat rejects on most forges, because the name is taken. */
   createLabel: (repo: RepoRef, label: LabelInput, options?: BaseOptions) => Promise<Label>
+  /**
+   * Creates an empty repository. Rejects with `UnsupportedOperationError`, before any request, for a field of `input`
+   * that the forge cannot set.
+   * @param owner A namespace ref for the user or organisation that gets the repository, such as
+   * `namespaceRef(provider, 'acme')`.
+   * @example
+   * ```ts
+   * const { repo } = await provider.repos.create(namespaceRef(provider, 'acme'), { name: 'widgets', visibility: 'private' })
+   * ```
+   */
+  create: (owner: RepoRef, input: RepoInput, options?: BaseOptions) => Promise<CreatedRepo>
+  /**
+   * Forks a repository, into the authenticated account unless `options.owner` names another. Check `status` before
+   * reading the fork's contents: a `'pending'` fork can be read before its branches arrive.
+   * @example
+   * ```ts
+   * const { repo, status } = await provider.repos.fork(upstream, { owner: 'acme' })
+   * ```
+   */
+  fork: (repo: RepoRef, options?: ForkOptions) => Promise<CreatedRepo>
   /** Lists the milestones of a repository. */
   milestones: (repo: RepoRef, options?: MilestoneListOptions) => ForgeListing<Milestone>
   /** The issue types that issues in the repository can have. On GitHub, the enabled types of the account that owns it. */

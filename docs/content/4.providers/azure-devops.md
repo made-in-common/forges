@@ -147,6 +147,8 @@ for await (const team of provider.orgs.teams(project)) {
 | `repos.byOwner` | ✅ | ✅ |
 | `repos.labels` | ❌ | ❌ |
 | `repos.createLabel` | ❌ | ❌ |
+| `repos.create` | ✅ | ❌ |
+| `repos.fork` | ✅ | ❌ |
 | `repos.milestones` | ❌ | ❌ |
 | `repos.issueTypes` | ❌ | ❌ |
 | `repos.collaborators` | ❌ | ❌ |

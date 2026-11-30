@@ -607,6 +607,38 @@ function setupGitee({ options, instance, origin: context, fetcher, baseUrl }: Pr
         })
         return toLabel(data)
       }),
+      create: verb(true, async (owner, input, options) => {
+        if (input.visibility === 'internal') {
+          throw new UnsupportedOperationError('Gitee creates public or private repositories only', context)
+        }
+        const { data: viewer } = await fetcher.json<GiteeUser>('/user', { signal: options?.signal })
+        const path = viewer.login.toLowerCase() === owner.owner.toLowerCase()
+          ? '/user/repos'
+          : `/orgs/${encodeURIComponent(owner.owner)}/repos`
+        const { data } = await fetcher.json<GiteeRepository>(path, {
+          method: 'POST',
+          json: { name: input.name, description: input.description, private: input.visibility && input.visibility !== 'public' },
+          signal: options?.signal,
+        })
+        return {
+          repo: toRepo(instance, data),
+          status: 'ready',
+        }
+      }),
+      fork: verb(true, async (repo, forkOptions = {}) => {
+        const organization = forkOptions.owner && forkOptions.owner.toLowerCase() !== (await fetcher.json<GiteeUser>('/user', { signal: forkOptions.signal })).data.login.toLowerCase()
+          ? forkOptions.owner
+          : undefined
+        const { data } = await fetcher.json<GiteeRepository>(`${repoPath(repo)}/forks`, {
+          method: 'POST',
+          json: { organization, name: forkOptions.name, path: forkOptions.name },
+          signal: forkOptions.signal,
+        })
+        return {
+          repo: toRepo(instance, data),
+          status: 'pending',
+        }
+      }),
       collaboratorsPage: verb(true, async (repo, listOptions = {}) => {
         const page = await numberedPage<GiteeUser & { permissions?: { admin?: boolean, push?: boolean, pull?: boolean } }>(`${repoPath(repo)}/collaborators`, {}, listOptions)
         return {
@@ -1040,6 +1072,11 @@ function giteeScopesFor(verb: ForgeVerb): VerbScopes {
   if (group === 'threads') {
     return {
       token: ['issues', 'pull_requests', 'notes'],
+    }
+  }
+  if (verb === 'repos.create' || verb === 'repos.fork') {
+    return {
+      token: ['projects', 'user_info'],
     }
   }
   return {

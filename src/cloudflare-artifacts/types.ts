@@ -25,6 +25,11 @@ export interface ArtifactsRepository {
   status?: string
 }
 
+/** What creating, forking or importing a repository answers with: its git credential beside the repository. */
+export interface ArtifactsCreatedRepository extends ArtifactsRepository {
+  token?: string
+}
+
 export interface ArtifactsIdentity {
   name: string
   email: string

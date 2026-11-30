@@ -177,6 +177,7 @@ function setupPushin({ options, instance, origin: context, fetcher, baseUrl }: P
     notApplicable: [
       'users.sponsorable',
       'users.sponsorableMany',
+      'repos.fork',
       'webhooks.ingest',
       'threads.updateComment',
       'threads.deleteComment',
@@ -233,6 +234,24 @@ function setupPushin({ options, instance, origin: context, fetcher, baseUrl }: P
         json: { name: label.name, color: label.colour, description: label.description },
         signal: options?.signal,
       })).data)),
+      create: verb(true, async (owner, input, options) => {
+        if (input.visibility === 'internal') {
+          throw new UnsupportedOperationError('Pushin.eu creates public or private repositories only', context)
+        }
+        const { data: viewer } = await fetcher.json<PushinUser>('/user', { signal: options?.signal })
+        const path = viewer.login.toLowerCase() === owner.owner.toLowerCase()
+          ? '/user/repos'
+          : `/orgs/${encodeURIComponent(owner.owner)}/repos`
+        const { data } = await fetcher.json<PushinRepository>(path, {
+          method: 'POST',
+          json: { name: input.name, description: input.description, visibility: input.visibility },
+          signal: options?.signal,
+        })
+        return {
+          repo: toRepo({ forge: FORGE, instance }, data),
+          status: 'ready',
+        }
+      }),
       collaboratorsPage: verb(!anonymous, (repo, listOptions = {}) => list(`${repoPath(repo)}/collaborators`, listOptions, (raw: PushinCollaborator) => toCollaborator({ forge: FORGE, instance }, raw))),
       permissionFor: verb(!anonymous, async (repo, actor, options) => {
         const { data } = await fetcher.json<{ role_name: string }>(`${repoPath(repo)}/collaborators/${encodeURIComponent(actorLogin(actor))}/permission`, { signal: options?.signal })

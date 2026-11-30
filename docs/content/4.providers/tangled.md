@@ -75,6 +75,10 @@ Tangled records are stored on many servers, so the provider has to read from sev
 
 The index at `apiUrl` lists the records of every repository, and can lag behind the knot that hosts them. The provider waits for the index to have a record it just wrote, so a write is immediately visible to a read.
 
+Tangled federation is public-only. PDS and notification endpoints, and knot and spindle hosts, must be public HTTPS origins: no credentials, path, query or fragment, and no IP-literal host. `did:web` identifiers are validated against their hostname, optional `%3A` port and colon-separated path before a document URL is built. Private or local federation services are not supported.
+
+Errors from these services name the upstream URL and connection failure. A public proxy should replace those errors before returning them to callers, because otherwise a caller can probe reachable hosts and ports through the proxy.
+
 ## Refs and numbers
 
 Issues and pulls are `org.tangled.track.ticket` records, and a thread is identified by the key of its ticket record, which is the number that Tangled shows. In a `ThreadRef`, the `number` is the record key and `externalId` is the ticket's AT-URI, whose repository survives a rename. The `owner` of a repo is the DID of its owner, and `RepoRef.externalId` is the DID of the repo.

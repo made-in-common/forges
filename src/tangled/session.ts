@@ -7,6 +7,7 @@ import { AuthenticationRequiredError, ForgeApiError, TokenRevokedError } from '.
 import { createFetcher } from '../fetch.ts'
 import { degradesToWarning } from '../utils.ts'
 import { parseAtUri } from './atproto.ts'
+import { endpointOrigin, xrpcUrl } from './endpoint.ts'
 
 const ATTESTATION = 'org.tangled.graph.attestation'
 
@@ -49,12 +50,13 @@ export function createTangledSession({ options, fetcher, atproto, context }: { o
         : auth.identifier.startsWith('did:')
           ? auth.identifier
           : await atproto.resolveHandle(auth.identifier).catch(() => undefined)
-      pdsUrl = auth.pds ?? (did
+      const pds = auth.pds ?? (did
         ? (await atproto.resolveDid(did)).pds
         : undefined) ?? 'https://bsky.social'
+      pdsUrl = endpointOrigin(pds, 'PDS', context)
     }
     const { data } = await fetcher.json<Session>(
-      `${pdsUrl}/xrpc/com.atproto.server.${refresh ? 'refreshSession' : 'createSession'}`,
+      xrpcUrl(pdsUrl, `com.atproto.server.${refresh ? 'refreshSession' : 'createSession'}`),
       refresh
         ? {
             method: 'POST',
@@ -87,16 +89,17 @@ export function createTangledSession({ options, fetcher, atproto, context }: { o
   async function pdsCall<T>(nsid: string, init: RequestOptions = {}): Promise<T> {
     const auth = options.auth!
     if (auth.type === 'oauth') {
+      const pds = endpointOrigin(auth.pds, 'PDS', context)
       const client = createFetcher({
-        baseUrl: auth.pds,
+        baseUrl: pds,
         fetch: auth.fetch,
         authenticated: true,
         timeout: options.timeout,
         context,
       })
-      return (await client.json<T>(`${auth.pds.replace(/\/$/, '')}/xrpc/${nsid}`, init)).data
+      return (await client.json<T>(xrpcUrl(pds, nsid), init)).data
     }
-    const send = async (current: Session) => (await fetcher.json<T>(`${pdsUrl}/xrpc/${nsid}`, {
+    const send = async (current: Session) => (await fetcher.json<T>(xrpcUrl(pdsUrl!, nsid), {
       ...init,
       headers: { ...init.headers as Record<string, string>, authorization: `Bearer ${current.accessJwt}` },
     })).data
@@ -171,7 +174,7 @@ export function createTangledSession({ options, fetcher, atproto, context }: { o
   async function knotCall<T>(origin: string, repo: string, nsid: string, input: Record<string, unknown>, { signal, mapError }: Pick<RequestOptions, 'signal' | 'mapError'> = {}): Promise<T> {
     // A knot accepts a token for each repository it hosts, with the repo DID as its audience.
     const token = await serviceAuth(repo, nsid, signal)
-    return (await fetcher.json<T>(`${origin}/xrpc/${nsid}`, {
+    return (await fetcher.json<T>(new URL(`/xrpc/${nsid}`, origin).toString(), {
       method: 'POST',
       json: { repo, ...input },
       headers: { authorization: `Bearer ${token}` },

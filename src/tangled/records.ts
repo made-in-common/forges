@@ -45,6 +45,7 @@ import { NotFoundError, UnsupportedOperationError } from '../errors.ts'
 import { abortable } from '../fetch.ts'
 import { degradesToWarning, isFirstPage, mapConcurrent, requireThread, toDate, toWarning } from '../utils.ts'
 import { atUri, parseAtUri } from './atproto.ts'
+import { knotOrigin } from './endpoint.ts'
 import {
   COLLECTIONS,
   FORGE,
@@ -164,7 +165,7 @@ export function createTangledRecords({ options, instance, webUrl, context, atpro
 
   /** Calls a query of the knot at `origin`, which reports a missing record as a bad request. */
   async function knotQuery<T>(origin: string, nsid: string, params: XrpcParams, signal?: AbortSignal): Promise<T> {
-    return (await fetcher.json<T>(`${origin}${xrpcPath(nsid, params)}`, {
+    return (await fetcher.json<T>(new URL(xrpcPath(nsid, params), origin).toString(), {
       signal,
       mapError: error => error instanceof Error && 'status' in error && error.status === 400 && 'body' in error && /"(?:Record)?NotFound"/.test(String(error.body))
         ? new NotFoundError(error.message, 404, String(error.body), context, { cause: error })
@@ -213,9 +214,7 @@ export function createTangledRecords({ options, instance, webUrl, context, atpro
           : {},
       },
       did,
-      knot: /^https?:\/\//.test(view.knot)
-        ? view.knot.replace(/\/$/, '')
-        : `https://${view.knot}`,
+      knot: knotOrigin(view.knot, context),
       view,
     }
   }
@@ -460,10 +459,10 @@ export function createTangledRecords({ options, instance, webUrl, context, atpro
     const { decodeCar } = await import('./car.ts')
     const blocks = new Map<string, unknown>()
     for (let start = 0; start < cids.length; start += 50) {
-      const response = await fetcher.raw(`${repo.knot}${xrpcPath('com.atproto.sync.getBlocks', {
+      const response = await fetcher.raw(new URL(xrpcPath('com.atproto.sync.getBlocks', {
         did: repo.did,
         cids: cids.slice(start, start + 50),
-      })}`, { signal })
+      }), repo.knot).toString(), { signal })
       for (const [cid, block] of decodeCar(new Uint8Array(await response.arrayBuffer()))) {
         blocks.set(cid, block)
       }

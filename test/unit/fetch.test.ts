@@ -471,7 +471,7 @@ describe('streaming transport', () => {
           url,
           authorization: new Headers(init?.headers).get('authorization'),
         })
-        if (url.startsWith('https://api.example')) {
+        if (new URL(url).origin === 'https://api.example') {
           return new Response(null, {
             status: 302,
             headers: { location: 'https://cdn.example/asset.bin' },
@@ -501,7 +501,7 @@ describe('streaming transport', () => {
   it('maps a failed download from another host to a forge error', async () => {
     const fetcher = createFetcher({
       baseUrl: 'https://api.example',
-      fetch: async url => url.startsWith('https://api.example')
+      fetch: async url => new URL(url).origin === 'https://api.example'
         ? new Response(null, {
             status: 302,
             headers: { location: 'https://cdn.example/asset.bin' },
@@ -787,6 +787,16 @@ describe('credential scope', () => {
 
     expect(calls).toEqual([
       { url: 'https://evil.example/x', authorization: null },
+    ])
+  })
+
+  it('does not send the credential to a host that only starts with the base host', async () => {
+    const { fetcher, calls } = recordingFetcher()
+
+    await createRequest(fetcher)('GET', 'https://api.example.evil.example/x')
+
+    expect(calls).toEqual([
+      { url: 'https://api.example.evil.example/x', authorization: null },
     ])
   })
 

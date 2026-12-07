@@ -1,0 +1,45 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://plc.directory/did:plc:lp2lwdajhchgtga2hcrros26"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "etag": "\"bafyreiebpyfsnf7u2sv5yqh4xhfoo64pb6jszp4ircnxh3sxloc45jgfym\""
+    },
+    "body": {
+      "@context": [
+        "https://www.w3.org/ns/did/v1",
+        "https://w3id.org/security/multikey/v1",
+        "https://w3id.org/security/suites/secp256k1-2019/v1",
+        "https://w3id.org/security/suites/ecdsa-2019/v1"
+      ],
+      "id": "did:plc:lp2lwdajhchgtga2hcrros26",
+      "alsoKnownAs": [
+        "at://zip.mu.social"
+      ],
+      "verificationMethod": [
+        {
+          "id": "did:plc:lp2lwdajhchgtga2hcrros26#atproto",
+          "type": "Multikey",
+          "controller": "did:plc:lp2lwdajhchgtga2hcrros26",
+          "publicKeyMultibase": "zQ3shoFKShqjhFnrkUBf87XnZpUQsQFk9fw3mjSq1daxWG3h3"
+        },
+        {
+          "id": "did:plc:lp2lwdajhchgtga2hcrros26#atproto_kem",
+          "type": "Multikey",
+          "controller": "did:plc:lp2lwdajhchgtga2hcrros26",
+          "publicKeyMultibase": "zDnaexk9cFbhh3WCvDstsTAPnv4EQ2teoGFd5bk16CbPPdqTQ"
+        }
+      ],
+      "service": [
+        {
+          "id": "#atproto_pds",
+          "type": "AtprotoPersonalDataServer",
+          "serviceEndpoint": "https://eurosky.social"
+        }
+      ]
+    }
+  }
+}

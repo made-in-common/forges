@@ -1,7 +1,7 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://api.tangled.org/xrpc/org.tangled.track.getTickets?uris=at%3A%2F%2Fdid%3Aplc%3A4gz5bnlcchmi22lwgkvraofj%2Forg.tangled.track.ticket%2F11"
+    "url": "https://api.tangled.org/xrpc/org.tangled.track.getTickets?uris=at%3A%2F%2Fdid%3Aplc%3Adhwjwpl7fp23j5jnzcnrztwb%2Forg.tangled.track.ticket%2F53"
   },
   "response": {
     "status": 200,
@@ -9,22 +9,22 @@
     "body": {
       "items": [
         {
-          "cid": "bafyreihf7m67l6nwntfnqt4q6ejstoh2jvvobqdn63pyjtxesikn6katdi",
-          "uri": "at://did:plc:4gz5bnlcchmi22lwgkvraofj/org.tangled.track.ticket/11",
+          "cid": "bafyreid5m3wezhoysjkc2xmo4jmn4ohmi2wmw7yu5aidbugqva6ghxizri",
+          "uri": "at://did:plc:dhwjwpl7fp23j5jnzcnrztwb/org.tangled.track.ticket/53",
           "value": {
             "$type": "org.tangled.track.ticket",
             "body": {
               "$type": "org.tangled.markup.markdown",
-              "text": "Implements iPhone Duo (foldable / dual-panel) support (resolving #9).\n\n### Changes\n- **Orientation support** (`project.yml`, `Resources/Info.plist`): Added `UIInterfaceOrientationLandscapeLeft` and `UIInterfaceOrientationLandscapeRight` alongside `UIInterfaceOrientationPortrait` so the unfolded inner display (`951×669pt`) and landscape orientation are supported.\n- **Hinge pose observation** (`Support/HingeObserver.swift`): Added `HingeObserver` and `HingeReaderView` using `UIHingeInteraction` (`iOS 27.1+`, guarded with `#available(iOS 27.1, *)`) to track `.closed`, `.partiallyOpen`, and `.fullyOpen` hinge states.\n- **Adaptive layouts** (`ListeningView.swift`, `SignInView.swift`):\n  - `ListeningView` switches to a two-column `insetGrouped` layout on wide/unfolded displays (`width >= 600`, `.regular` horizontal size class, or unfolded hinge posture), placing the listening control and `Just heard` on the left and `Heard recently` on the right, while preserving the single-column layout on the closed outer display (`466×678pt`).\n  - `SignInView` constrains the form to `maxWidth: 560` centered on wide/unfolded displays so fields and buttons do not stretch edge-to-edge.\n- **Active-scene OAuth anchor** (`Auth/OAuthBrowser.swift`): `presentationAnchor(for:)` prefers the `.foregroundActive` `UIWindowScene`'s key window.\n\n### Verification\n- `swift test` in `StamperCore/` — all 90 tests pass.\n- Built and verified on the `iPhone Duo` simulator (`iOS 27.2`, `iPhone19,4`) across `closed` (`466×678pt`, `1398×2034 @3x`), `open` (`951×669pt`, `2853×2007 @3x`), and `half-open` (`132.5°`) poses:\n  - Atmosphere OAuth sign-in (`chromextensiontest.bsky.social`) and callback redirect into `ListeningView`.\n  - Microphone permission prompt and active listening state.\n  - `Settings` sheet presentation and dismissal in unfolded mode."
+              "text": "Works the ordered next-steps from `plans/NEW-FEATURES.md` (the 2026-12-07 review backlog) up to and including SSE replay.\n\n## Changes\n\n**1. Docs sync to the implementation** (`a71af28`)\n- `CONTEXT.md`: cache-schema section rewritten to match schema v4 (integer `dir_id`/`parent_id` keys, LEB128 histogram blobs, top-15-files-per-dir, `change_events` with 24 h TTL, drop-and-VACUUM policy); added `GET /api/movers`; corrected the SSE event set (`resync_required`, not `heartbeat`); documented adaptive telemetry polling.\n- Cross-platform framing (launchd / `systemd --user` / Task Scheduler; per-OS cache/config/log paths) across `CONTEXT.md`, `AGENTS.md`, `GLOSSARY.md`; Time Machine + APFS container telemetry stays marked macOS-only.\n- `DESIGN.md`: 28 themes (was 27) and the `@fontsource-variable/*` font strategy.\n- Every claim verified against source; two review-doc nuances corrected rather than copied (the 15 s \"heartbeat\" is an axum keep-alive comment, not a named event; schema-mismatch drops three tables, not all).\n\n**2. Snapshot research committed** (`c303d8a`)\n- `plans/RESEARCH-filesystem-snapshots.md` carried onto a branch off `dev` as the baseline for issues #50/#51.\n\n**3. SSE `Last-Event-ID` replay** (`4b49fd8`)\n- New `src/engine/replay.rs`: `SseReplay` ring buffer retaining 256 events with monotonic ids; `replay_since` returns retained frames after a client's last id, or a `Gap` when the history was evicted or the id is stale from a previous server lifetime.\n- `Engine::publish` assigns each event its id, buffers it, and fans a `PublishedEvent { seq, event }` to subscribers; `Engine::subscribe` now yields `PublishedEvent`.\n- `GET /api/events` stamps every frame with `id:`, replays missed events on reconnect via `Last-Event-ID`, recovers lagged clients from the ring buffer, and keeps `resync_required` as the overflow fallback. Browser `EventSource` reconnects carry `Last-Event-ID` automatically, so the frontend needs no change.\n- Tray + engine tests updated for `PublishedEvent`.\n\nAlso pruned the stale `issue-48-maximised-toggle` and `codex-snapshot-research` worktrees (housekeeping; not a diff item).\n\n## Verification\n\n- `cargo fmt --check` clean.\n- `cargo clippy --all-targets --all-features -- -D warnings` clean.\n- `cargo test`: **70 lib + 2 integration tests pass** (up from 64) — added six `SseReplay` unit tests and two SSE e2e tests (reconnect replay, eviction-triggered resync).\n- Real-server smoke on a temporary `HOME`: `/api/health` and `/api/tree` respond, and `/api/events` streams `id:`-tagged frames.\n\nNo frontend changes; no new runtime dependencies. Read-only invariant preserved."
             },
-            "createdAt": "2026-11-21T17:22:32Z",
-            "state": "open",
-            "targetBranch": "main",
+            "createdAt": "2026-12-07T13:03:21Z",
+            "state": "completed",
+            "targetBranch": "dev",
             "title": {
               "$type": "org.tangled.markup.markdown#inline",
-              "text": "Add iPhone Duo support (#9)"
+              "text": "Sync docs, commit snapshot research, and add SSE Last-Event-ID replay"
             },
-            "x-tngl-editor": "did:plc:lmkzmvv6sdxntwtyxpg7fqqq"
+            "x-tngl-editor": "did:plc:lp2lwdajhchgtga2hcrros26"
           }
         }
       ]

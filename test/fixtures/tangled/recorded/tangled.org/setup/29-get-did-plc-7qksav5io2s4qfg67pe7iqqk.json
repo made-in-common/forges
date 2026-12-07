@@ -1,12 +1,12 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://plc.directory/did:plc:r5bee2hexwjtmhkfmfu2tphx"
+    "url": "https://plc.directory/did:plc:7qksav5io2s4qfg67pe7iqqk"
   },
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"21d-KqXN5plk4znXtZMCGCu0AAUO2oU\""
+      "etag": "\"bafyreih4cuqfpkdwuxebjxx3zh2eect4lnmvmmwinve5ielxfyqvgpf3eu\""
     },
     "body": {
       "@context": [
@@ -14,23 +14,23 @@
         "https://w3id.org/security/multikey/v1",
         "https://w3id.org/security/suites/secp256k1-2019/v1"
       ],
-      "id": "did:plc:r5bee2hexwjtmhkfmfu2tphx",
+      "id": "did:plc:7qksav5io2s4qfg67pe7iqqk",
       "alsoKnownAs": [
-        "at://mokkenstorm.dev"
+        "at://roebot.tngl.sh"
       ],
       "verificationMethod": [
         {
-          "id": "did:plc:r5bee2hexwjtmhkfmfu2tphx#atproto",
+          "id": "did:plc:7qksav5io2s4qfg67pe7iqqk#atproto",
           "type": "Multikey",
-          "controller": "did:plc:r5bee2hexwjtmhkfmfu2tphx",
-          "publicKeyMultibase": "zQ3shWdD5QxddfaSx6w8yXikUbM5NaeG1fet9rbxnFrZs1wQX"
+          "controller": "did:plc:7qksav5io2s4qfg67pe7iqqk",
+          "publicKeyMultibase": "zQ3shVikfhJ2W1T64q5eqGZ3RKwoUwirCwjghYcXqTLf3e3zu"
         }
       ],
       "service": [
         {
           "id": "#atproto_pds",
           "type": "AtprotoPersonalDataServer",
-          "serviceEndpoint": "https://eurosky.social"
+          "serviceEndpoint": "https://tngl.sh"
         }
       ]
     }

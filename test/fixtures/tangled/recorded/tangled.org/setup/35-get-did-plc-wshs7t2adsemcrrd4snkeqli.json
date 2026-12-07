@@ -1,12 +1,12 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://plc.directory/did:plc:tas6hj2xjrqben5653v5kohk"
+    "url": "https://plc.directory/did:plc:wshs7t2adsemcrrd4snkeqli"
   },
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"211-qBG/u3OWj+lF0dGuiiGEF4yOfhA\""
+      "etag": "\"bafyreicdtfmbnq3pskuu5ctvnqeri72x4fn4ouoyhsmpufxfnxzndxochm\""
     },
     "body": {
       "@context": [
@@ -14,23 +14,23 @@
         "https://w3id.org/security/multikey/v1",
         "https://w3id.org/security/suites/secp256k1-2019/v1"
       ],
-      "id": "did:plc:tas6hj2xjrqben5653v5kohk",
+      "id": "did:plc:wshs7t2adsemcrrd4snkeqli",
       "alsoKnownAs": [
-        "at://mmatt.net"
+        "at://tangled.org"
       ],
       "verificationMethod": [
         {
-          "id": "did:plc:tas6hj2xjrqben5653v5kohk#atproto",
+          "id": "did:plc:wshs7t2adsemcrrd4snkeqli#atproto",
           "type": "Multikey",
-          "controller": "did:plc:tas6hj2xjrqben5653v5kohk",
-          "publicKeyMultibase": "zQ3sheNgXyiBdwvpdBZmgsm877nVZRdhqDCkMWynfJzYrfa1b"
+          "controller": "did:plc:wshs7t2adsemcrrd4snkeqli",
+          "publicKeyMultibase": "zQ3shTJZr94zT5kRPiqScwcmLJmdG4SdFR5c3bPXZRDRsf21W"
         }
       ],
       "service": [
         {
           "id": "#atproto_pds",
           "type": "AtprotoPersonalDataServer",
-          "serviceEndpoint": "https://evil.gay"
+          "serviceEndpoint": "https://oysterling.us-west.host.bsky.network"
         }
       ]
     }

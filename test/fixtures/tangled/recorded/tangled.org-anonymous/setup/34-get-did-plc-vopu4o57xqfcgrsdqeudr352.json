@@ -1,12 +1,12 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://plc.directory/did:plc:lmkzmvv6sdxntwtyxpg7fqqq"
+    "url": "https://plc.directory/did:plc:vopu4o57xqfcgrsdqeudr352"
   },
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"214-IphDHa7gSthksSsbshspfXaDd4A\""
+      "etag": "\"bafyreiflt5hdxp54birumq4bfa4o7otxr6tfiai7r2jxx75tvfyxpxq7hq\""
     },
     "body": {
       "@context": [
@@ -14,23 +14,23 @@
         "https://w3id.org/security/multikey/v1",
         "https://w3id.org/security/suites/secp256k1-2019/v1"
       ],
-      "id": "did:plc:lmkzmvv6sdxntwtyxpg7fqqq",
+      "id": "did:plc:vopu4o57xqfcgrsdqeudr352",
       "alsoKnownAs": [
-        "at://noz.am"
+        "at://hammerklavier.tngl.sh"
       ],
       "verificationMethod": [
         {
-          "id": "did:plc:lmkzmvv6sdxntwtyxpg7fqqq#atproto",
+          "id": "did:plc:vopu4o57xqfcgrsdqeudr352#atproto",
           "type": "Multikey",
-          "controller": "did:plc:lmkzmvv6sdxntwtyxpg7fqqq",
-          "publicKeyMultibase": "zQ3shSk9E7yyYaanuJ4JuWQThM4xPTp79i7Eur7aVHQFChZFi"
+          "controller": "did:plc:vopu4o57xqfcgrsdqeudr352",
+          "publicKeyMultibase": "zQ3shUJCDrwf8G4Cy9BJcxWQDSD3a8Rtg8dGDP8oAQvbkJZmG"
         }
       ],
       "service": [
         {
           "id": "#atproto_pds",
           "type": "AtprotoPersonalDataServer",
-          "serviceEndpoint": "https://eurosky.social"
+          "serviceEndpoint": "https://tngl.sh"
         }
       ]
     }

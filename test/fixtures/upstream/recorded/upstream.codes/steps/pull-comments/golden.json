@@ -29,10 +29,10 @@
         "typeRaw": "User",
         "isBotHint": false
       },
-      "authorAssociation": "none",
-      "authorAssociationRaw": "NONE",
-      "createdAt": "<now>",
-      "updatedAt": "<now>",
+      "authorAssociation": "owner",
+      "authorAssociationRaw": "OWNER",
+      "createdAt": "2026-11-21T18:14:17.560Z",
+      "updatedAt": "2026-11-21T18:14:17.560Z",
       "url": "https://upstream.codes/upstream_forges_bot/forges-fixtures/changes/21#comment-84ce9c16-0d9e-4fd8-bcb2-96a1047ba3cf",
       "reactions": {
         "total": 0,
@@ -40,10 +40,10 @@
       }
     }
   ],
-  "etag": "W/\"7414c4eb769111cabefd3dfba891810e7ce93d56\"",
+  "etag": "W/\"6780aabafcedc9a7596007554e9d9d17ebb9007f\"",
   "rateLimit": {
     "limit": 1000000,
-    "remaining": 999970,
+    "remaining": 999984,
     "resetAt": "<now>",
     "resource": "core"
   }

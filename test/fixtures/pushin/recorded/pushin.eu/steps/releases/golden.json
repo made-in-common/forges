@@ -10,27 +10,17 @@
           "owner": "pjullrich",
           "name": "pushin-cli"
         },
-        "id": "4",
-        "tag": "v0.3.2"
+        "id": "89",
+        "tag": "v0.3.8"
       },
-      "name": "Pushin CLI v0.3.2",
-      "tag": "v0.3.2",
-      "author": {
-        "forge": "pushin",
-        "instance": "pushin.eu",
-        "login": "pjullrich",
-        "id": "2",
-        "avatarUrl": "https://cdn.pushin.eu/-/avatars/u_033jgKZKCNGC2kCrD0IBBG/72d51f75",
-        "url": "https://pushin.eu/pjullrich",
-        "typeRaw": "User",
-        "isBotHint": false
-      },
-      "body": "\n### Added\n\n- `pun release` commands to list, view, create, edit, and delete releases, upload\n  assets, and download assets with size and SHA-256 verification.\n- Automatic publication of platform archives, checksums, and changelog notes\n  from `scripts/release`, with resumable uploads through `scripts/publish-release`.\n\n",
-      "url": "https://pushin.eu/pjullrich/pushin-cli/releases/tag/v0.3.2",
+      "name": "Pushin CLI v0.3.8",
+      "tag": "v0.3.8",
+      "body": "\n### Added\n\n- `pun import` now supports **GitLab, Forgejo (including Codeberg), Gitea,\n  and Tangled**. Import one repository or a batch, preview with `--dry-run`,\n  and rerun an interrupted import to resume it.\n- `pun endpoint` adds catalog entries for repository and organization\n  Actions permissions and for repository, organization, and personal\n  Actions secrets and variables.\n\n### Fixed\n\n- Imports retry Pushin API rate limits, including during multipart uploads\n  of imported release assets.\n\n",
+      "url": "https://pushin.eu/pjullrich/pushin-cli/releases/tag/v0.3.8",
       "isDraft": false,
       "isPrerelease": false,
-      "createdAt": "2026-10-13T18:21:13.398Z",
-      "publishedAt": "2026-10-13T18:22:02.268Z",
+      "createdAt": "2026-12-02T18:30:53.267Z",
+      "publishedAt": "2026-12-02T18:30:59.710Z",
       "immutable": false,
       "assets": [
         {
@@ -52,16 +42,16 @@
                 "owner": "pjullrich",
                 "name": "pushin-cli"
               },
-              "id": "4",
-              "tag": "v0.3.2"
+              "id": "89",
+              "tag": "v0.3.8"
             },
-            "id": "16"
+            "id": "395"
           },
-          "name": "pun-v0.3.2-linux-arm64.tar.gz",
-          "url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.2/pun-v0.3.2-linux-arm64.tar.gz",
+          "name": "pun-v0.3.8-linux-arm64.tar.gz",
+          "url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.8/pun-v0.3.8-linux-arm64.tar.gz",
           "contentType": "application/gzip",
-          "downloadCount": 0,
-          "size": 1754353
+          "downloadCount": 1,
+          "size": 2165492
         },
         {
           "ref": {
@@ -82,16 +72,16 @@
                 "owner": "pjullrich",
                 "name": "pushin-cli"
               },
-              "id": "4",
-              "tag": "v0.3.2"
+              "id": "89",
+              "tag": "v0.3.8"
             },
-            "id": "17"
+            "id": "396"
           },
-          "name": "pun-v0.3.2-linux-x86_64.tar.gz",
-          "url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.2/pun-v0.3.2-linux-x86_64.tar.gz",
+          "name": "pun-v0.3.8-linux-x86_64.tar.gz",
+          "url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.8/pun-v0.3.8-linux-x86_64.tar.gz",
           "contentType": "application/gzip",
-          "downloadCount": 0,
-          "size": 1856635
+          "downloadCount": 1,
+          "size": 2315481
         },
         {
           "ref": {
@@ -112,46 +102,16 @@
                 "owner": "pjullrich",
                 "name": "pushin-cli"
               },
-              "id": "4",
-              "tag": "v0.3.2"
+              "id": "89",
+              "tag": "v0.3.8"
             },
-            "id": "18"
+            "id": "398"
           },
-          "name": "pun-v0.3.2-macos-universal.tar.gz",
-          "url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.2/pun-v0.3.2-macos-universal.tar.gz",
-          "contentType": "application/gzip",
-          "downloadCount": 0,
-          "size": 3461559
-        },
-        {
-          "ref": {
-            "forge": "pushin",
-            "instance": "pushin.eu",
-            "repo": {
-              "forge": "pushin",
-              "instance": "pushin.eu",
-              "owner": "pjullrich",
-              "name": "pushin-cli"
-            },
-            "release": {
-              "forge": "pushin",
-              "instance": "pushin.eu",
-              "repo": {
-                "forge": "pushin",
-                "instance": "pushin.eu",
-                "owner": "pjullrich",
-                "name": "pushin-cli"
-              },
-              "id": "4",
-              "tag": "v0.3.2"
-            },
-            "id": "19"
-          },
-          "name": "pun-v0.3.2-windows-x86_64.zip",
-          "url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.2/pun-v0.3.2-windows-x86_64.zip",
+          "name": "pun-v0.3.8-windows-x86_64.zip",
+          "url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.8/pun-v0.3.8-windows-x86_64.zip",
           "contentType": "application/zip",
-          "downloadCount": 0,
-          "size": 1809782
+          "downloadCount": 4,
+          "size": 2219167
         },
         {
           "ref": {
@@ -172,52 +132,17 @@
                 "owner": "pjullrich",
                 "name": "pushin-cli"
               },
-              "id": "4",
-              "tag": "v0.3.2"
+              "id": "89",
+              "tag": "v0.3.8"
             },
-            "id": "20"
+            "id": "397"
           },
-          "name": "checksums.txt",
-          "url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.2/checksums.txt",
-          "contentType": "text/plain",
-          "downloadCount": 19,
-          "size": 389
-        }
-      ]
-    },
-    {
-      "ref": {
-        "forge": "pushin",
-        "instance": "pushin.eu",
-        "repo": {
-          "forge": "pushin",
-          "instance": "pushin.eu",
-          "owner": "pjullrich",
-          "name": "pushin-cli"
+          "name": "pun-v0.3.8-macos-universal.tar.gz",
+          "url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.8/pun-v0.3.8-macos-universal.tar.gz",
+          "contentType": "application/gzip",
+          "downloadCount": 2,
+          "size": 4280423
         },
-        "id": "3",
-        "tag": "v0.3.1"
-      },
-      "name": "Pushin CLI v0.3.1",
-      "tag": "v0.3.1",
-      "author": {
-        "forge": "pushin",
-        "instance": "pushin.eu",
-        "login": "pjullrich",
-        "id": "2",
-        "avatarUrl": "https://cdn.pushin.eu/-/avatars/u_033jgKZKCNGC2kCrD0IBBG/72d51f75",
-        "url": "https://pushin.eu/pjullrich",
-        "typeRaw": "User",
-        "isBotHint": false
-      },
-      "body": "### Removed\n\n- The post-import origin picker and import's `--move-origin`, `--move-all`,\n  `--select`, `--directory`, `--keep-both`, and `--revert` flags. Run\n  `pun move-origin --bulk` separately to select local checkouts and update origins.",
-      "url": "https://pushin.eu/pjullrich/pushin-cli/releases/tag/v0.3.1",
-      "isDraft": false,
-      "isPrerelease": false,
-      "createdAt": "2026-10-13T15:27:11.496Z",
-      "publishedAt": "2026-10-13T15:27:15.336Z",
-      "immutable": false,
-      "assets": [
         {
           "ref": {
             "forge": "pushin",
@@ -237,136 +162,16 @@
                 "owner": "pjullrich",
                 "name": "pushin-cli"
               },
-              "id": "3",
-              "tag": "v0.3.1"
+              "id": "89",
+              "tag": "v0.3.8"
             },
-            "id": "15"
+            "id": "399"
           },
           "name": "checksums.txt",
-          "url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.1/checksums.txt",
+          "url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.8/checksums.txt",
           "contentType": "text/plain",
           "downloadCount": 3,
           "size": 389
-        },
-        {
-          "ref": {
-            "forge": "pushin",
-            "instance": "pushin.eu",
-            "repo": {
-              "forge": "pushin",
-              "instance": "pushin.eu",
-              "owner": "pjullrich",
-              "name": "pushin-cli"
-            },
-            "release": {
-              "forge": "pushin",
-              "instance": "pushin.eu",
-              "repo": {
-                "forge": "pushin",
-                "instance": "pushin.eu",
-                "owner": "pjullrich",
-                "name": "pushin-cli"
-              },
-              "id": "3",
-              "tag": "v0.3.1"
-            },
-            "id": "11"
-          },
-          "name": "pun-v0.3.1-macos-universal.tar.gz",
-          "url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.1/pun-v0.3.1-macos-universal.tar.gz",
-          "contentType": "application/gzip",
-          "downloadCount": 1,
-          "size": 3363351
-        },
-        {
-          "ref": {
-            "forge": "pushin",
-            "instance": "pushin.eu",
-            "repo": {
-              "forge": "pushin",
-              "instance": "pushin.eu",
-              "owner": "pjullrich",
-              "name": "pushin-cli"
-            },
-            "release": {
-              "forge": "pushin",
-              "instance": "pushin.eu",
-              "repo": {
-                "forge": "pushin",
-                "instance": "pushin.eu",
-                "owner": "pjullrich",
-                "name": "pushin-cli"
-              },
-              "id": "3",
-              "tag": "v0.3.1"
-            },
-            "id": "13"
-          },
-          "name": "pun-v0.3.1-linux-arm64.tar.gz",
-          "url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.1/pun-v0.3.1-linux-arm64.tar.gz",
-          "contentType": "application/gzip",
-          "downloadCount": 1,
-          "size": 1710210
-        },
-        {
-          "ref": {
-            "forge": "pushin",
-            "instance": "pushin.eu",
-            "repo": {
-              "forge": "pushin",
-              "instance": "pushin.eu",
-              "owner": "pjullrich",
-              "name": "pushin-cli"
-            },
-            "release": {
-              "forge": "pushin",
-              "instance": "pushin.eu",
-              "repo": {
-                "forge": "pushin",
-                "instance": "pushin.eu",
-                "owner": "pjullrich",
-                "name": "pushin-cli"
-              },
-              "id": "3",
-              "tag": "v0.3.1"
-            },
-            "id": "14"
-          },
-          "name": "pun-v0.3.1-windows-x86_64.zip",
-          "url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.1/pun-v0.3.1-windows-x86_64.zip",
-          "contentType": "application/zip",
-          "downloadCount": 1,
-          "size": 1763522
-        },
-        {
-          "ref": {
-            "forge": "pushin",
-            "instance": "pushin.eu",
-            "repo": {
-              "forge": "pushin",
-              "instance": "pushin.eu",
-              "owner": "pjullrich",
-              "name": "pushin-cli"
-            },
-            "release": {
-              "forge": "pushin",
-              "instance": "pushin.eu",
-              "repo": {
-                "forge": "pushin",
-                "instance": "pushin.eu",
-                "owner": "pjullrich",
-                "name": "pushin-cli"
-              },
-              "id": "3",
-              "tag": "v0.3.1"
-            },
-            "id": "12"
-          },
-          "name": "pun-v0.3.1-linux-x86_64.tar.gz",
-          "url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.1/pun-v0.3.1-linux-x86_64.tar.gz",
-          "contentType": "application/gzip",
-          "downloadCount": 2,
-          "size": 1816633
         }
       ]
     },
@@ -380,27 +185,17 @@
           "owner": "pjullrich",
           "name": "pushin-cli"
         },
-        "id": "2",
-        "tag": "v0.3.0"
+        "id": "80",
+        "tag": "v0.3.7"
       },
-      "name": "Pushin CLI v0.3.0",
-      "tag": "v0.3.0",
-      "author": {
-        "forge": "pushin",
-        "instance": "pushin.eu",
-        "login": "pjullrich",
-        "id": "2",
-        "avatarUrl": "https://cdn.pushin.eu/-/avatars/u_033jgKZKCNGC2kCrD0IBBG/72d51f75",
-        "url": "https://pushin.eu/pjullrich",
-        "typeRaw": "User",
-        "isBotHint": false
-      },
-      "body": "### Breaking changes\n\n- Review and comment commands take integer API IDs only. Responses retain the\n  internal string primary key as `node_id`; rendered tables and confirmations\n  show the integer ID used by subsequent commands.\n  Migration: IDs printed by `pun` <= 0.2.8 were `node_id` strings and are now\n  rejected. Get the integer ID from `pun pr reviews` / `pun pr comments`.\n\n### Added\n\n- Bulk `move-origin` scans the chosen directory and its direct subfolders,\n  with a repository picker, explicit\n  path selection, non-interactive updates, and a read-only preview.\n- `move-origin --keep-both` preserves the previous origin as `github`;\n  `--revert` restores saved fetch and push URLs for any Git origin.\n- Imports offer a matching local-checkout picker after completion, with\n  `--move-all`, `--select`, `--directory`, `--keep-both`, and `--revert` options.\n- GitHub imports accept `GH_TOKEN`, taking precedence over `GITHUB_TOKEN`.\n  Empty token variables are skipped before falling back to `gh auth token`.\n\n### Changed\n\n- Remote configuration changes are staged on a temporary copy and published\n  under a brief Git config lock so a failed write leaves the config intact.\n- The origin backup keeps the last source outside Pushin through ordinary\n  Pushin retargets and reverts. Credentialed origins still replace the backup;\n  new Pushin URLs have no credentials and need no credential-specific prompt.\n- Import failures take priority over errors in the local-origin post-step,\n  with the import summary and retry hint printed last.\n- GitHub repository lookup and clone errors suggest `gh auth status` and\n  `gh repo view owner/repo` to diagnose authentication and repository access.",
-      "url": "https://pushin.eu/pjullrich/pushin-cli/releases/tag/v0.3.0",
+      "name": "Pushin CLI v0.3.7",
+      "tag": "v0.3.7",
+      "body": "\n### Fixed\n\n- `pun release upload` and `pun release create` now send assets in parts\n  directly to object storage, avoiding CDN upload timeouts and supporting\n  files up to 2 GiB.\n- Release uploads show per-file progress, retry temporary failures, and\n  attempt to cancel the upload when a transfer fails or is interrupted.\n  If completion is uncertain, the CLI preserves the upload and tells you\n  how to check the release.\n\n",
+      "url": "https://pushin.eu/pjullrich/pushin-cli/releases/tag/v0.3.7",
       "isDraft": false,
       "isPrerelease": false,
-      "createdAt": "2026-10-13T15:27:03.089Z",
-      "publishedAt": "2026-10-13T15:27:08.545Z",
+      "createdAt": "2026-12-01T15:42:06.783Z",
+      "publishedAt": "2026-12-01T15:42:15.291Z",
       "immutable": false,
       "assets": [
         {
@@ -422,15 +217,105 @@
                 "owner": "pjullrich",
                 "name": "pushin-cli"
               },
-              "id": "2",
-              "tag": "v0.3.0"
+              "id": "80",
+              "tag": "v0.3.7"
             },
-            "id": "10"
+            "id": "382"
+          },
+          "name": "pun-v0.3.7-linux-arm64.tar.gz",
+          "url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.7/pun-v0.3.7-linux-arm64.tar.gz",
+          "contentType": "application/gzip",
+          "downloadCount": 1,
+          "size": 1914477
+        },
+        {
+          "ref": {
+            "forge": "pushin",
+            "instance": "pushin.eu",
+            "repo": {
+              "forge": "pushin",
+              "instance": "pushin.eu",
+              "owner": "pjullrich",
+              "name": "pushin-cli"
+            },
+            "release": {
+              "forge": "pushin",
+              "instance": "pushin.eu",
+              "repo": {
+                "forge": "pushin",
+                "instance": "pushin.eu",
+                "owner": "pjullrich",
+                "name": "pushin-cli"
+              },
+              "id": "80",
+              "tag": "v0.3.7"
+            },
+            "id": "383"
+          },
+          "name": "pun-v0.3.7-linux-x86_64.tar.gz",
+          "url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.7/pun-v0.3.7-linux-x86_64.tar.gz",
+          "contentType": "application/gzip",
+          "downloadCount": 1,
+          "size": 2035329
+        },
+        {
+          "ref": {
+            "forge": "pushin",
+            "instance": "pushin.eu",
+            "repo": {
+              "forge": "pushin",
+              "instance": "pushin.eu",
+              "owner": "pjullrich",
+              "name": "pushin-cli"
+            },
+            "release": {
+              "forge": "pushin",
+              "instance": "pushin.eu",
+              "repo": {
+                "forge": "pushin",
+                "instance": "pushin.eu",
+                "owner": "pjullrich",
+                "name": "pushin-cli"
+              },
+              "id": "80",
+              "tag": "v0.3.7"
+            },
+            "id": "384"
+          },
+          "name": "pun-v0.3.7-macos-universal.tar.gz",
+          "url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.7/pun-v0.3.7-macos-universal.tar.gz",
+          "contentType": "application/gzip",
+          "downloadCount": 1,
+          "size": 3756896
+        },
+        {
+          "ref": {
+            "forge": "pushin",
+            "instance": "pushin.eu",
+            "repo": {
+              "forge": "pushin",
+              "instance": "pushin.eu",
+              "owner": "pjullrich",
+              "name": "pushin-cli"
+            },
+            "release": {
+              "forge": "pushin",
+              "instance": "pushin.eu",
+              "repo": {
+                "forge": "pushin",
+                "instance": "pushin.eu",
+                "owner": "pjullrich",
+                "name": "pushin-cli"
+              },
+              "id": "80",
+              "tag": "v0.3.7"
+            },
+            "id": "386"
           },
           "name": "checksums.txt",
-          "url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.0/checksums.txt",
+          "url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.7/checksums.txt",
           "contentType": "text/plain",
-          "downloadCount": 2,
+          "downloadCount": 1,
           "size": 389
         },
         {
@@ -452,106 +337,191 @@
                 "owner": "pjullrich",
                 "name": "pushin-cli"
               },
-              "id": "2",
-              "tag": "v0.3.0"
+              "id": "80",
+              "tag": "v0.3.7"
             },
-            "id": "6"
+            "id": "385"
           },
-          "name": "pun-v0.3.0-macos-universal.tar.gz",
-          "url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.0/pun-v0.3.0-macos-universal.tar.gz",
-          "contentType": "application/gzip",
-          "downloadCount": 1,
-          "size": 3371936
-        },
-        {
-          "ref": {
-            "forge": "pushin",
-            "instance": "pushin.eu",
-            "repo": {
-              "forge": "pushin",
-              "instance": "pushin.eu",
-              "owner": "pjullrich",
-              "name": "pushin-cli"
-            },
-            "release": {
-              "forge": "pushin",
-              "instance": "pushin.eu",
-              "repo": {
-                "forge": "pushin",
-                "instance": "pushin.eu",
-                "owner": "pjullrich",
-                "name": "pushin-cli"
-              },
-              "id": "2",
-              "tag": "v0.3.0"
-            },
-            "id": "7"
-          },
-          "name": "pun-v0.3.0-linux-x86_64.tar.gz",
-          "url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.0/pun-v0.3.0-linux-x86_64.tar.gz",
-          "contentType": "application/gzip",
-          "downloadCount": 1,
-          "size": 1816403
-        },
-        {
-          "ref": {
-            "forge": "pushin",
-            "instance": "pushin.eu",
-            "repo": {
-              "forge": "pushin",
-              "instance": "pushin.eu",
-              "owner": "pjullrich",
-              "name": "pushin-cli"
-            },
-            "release": {
-              "forge": "pushin",
-              "instance": "pushin.eu",
-              "repo": {
-                "forge": "pushin",
-                "instance": "pushin.eu",
-                "owner": "pjullrich",
-                "name": "pushin-cli"
-              },
-              "id": "2",
-              "tag": "v0.3.0"
-            },
-            "id": "8"
-          },
-          "name": "pun-v0.3.0-linux-arm64.tar.gz",
-          "url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.0/pun-v0.3.0-linux-arm64.tar.gz",
-          "contentType": "application/gzip",
-          "downloadCount": 1,
-          "size": 1710865
-        },
-        {
-          "ref": {
-            "forge": "pushin",
-            "instance": "pushin.eu",
-            "repo": {
-              "forge": "pushin",
-              "instance": "pushin.eu",
-              "owner": "pjullrich",
-              "name": "pushin-cli"
-            },
-            "release": {
-              "forge": "pushin",
-              "instance": "pushin.eu",
-              "repo": {
-                "forge": "pushin",
-                "instance": "pushin.eu",
-                "owner": "pjullrich",
-                "name": "pushin-cli"
-              },
-              "id": "2",
-              "tag": "v0.3.0"
-            },
-            "id": "9"
-          },
-          "name": "pun-v0.3.0-windows-x86_64.zip",
-          "url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.0/pun-v0.3.0-windows-x86_64.zip",
+          "name": "pun-v0.3.7-windows-x86_64.zip",
+          "url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.7/pun-v0.3.7-windows-x86_64.zip",
           "contentType": "application/zip",
           "downloadCount": 1,
-          "size": 1767526
+          "size": 1948072
+        }
+      ]
+    },
+    {
+      "ref": {
+        "forge": "pushin",
+        "instance": "pushin.eu",
+        "repo": {
+          "forge": "pushin",
+          "instance": "pushin.eu",
+          "owner": "pjullrich",
+          "name": "pushin-cli"
+        },
+        "id": "42",
+        "tag": "v0.3.6"
+      },
+      "name": "Pushin CLI v0.3.6",
+      "tag": "v0.3.6",
+      "body": "\n### Added\n\n- `pun endpoint` commands for listing branches and tags, dispatching a\n  workflow, and creating, completing, or cancelling a multipart release asset\n  upload. Cancelling an upload requires `--yes`.\n- `pun repo-secret`, `pun org-secret`, and `pun user-secret` commands to\n  list, set, and delete Actions secrets. Listing returns metadata only.\n- `pun repo-variable`, `pun org-variable`, and `pun user-variable` commands to\n  list, create, edit (including rename), and delete Actions variables.\n  Deleting a secret or variable requires `--yes`.\n\n",
+      "url": "https://pushin.eu/pjullrich/pushin-cli/releases/tag/v0.3.6",
+      "isDraft": false,
+      "isPrerelease": false,
+      "createdAt": "2026-11-27T18:52:33.668Z",
+      "publishedAt": "2026-11-27T18:52:36.965Z",
+      "immutable": false,
+      "assets": [
+        {
+          "ref": {
+            "forge": "pushin",
+            "instance": "pushin.eu",
+            "repo": {
+              "forge": "pushin",
+              "instance": "pushin.eu",
+              "owner": "pjullrich",
+              "name": "pushin-cli"
+            },
+            "release": {
+              "forge": "pushin",
+              "instance": "pushin.eu",
+              "repo": {
+                "forge": "pushin",
+                "instance": "pushin.eu",
+                "owner": "pjullrich",
+                "name": "pushin-cli"
+              },
+              "id": "42",
+              "tag": "v0.3.6"
+            },
+            "id": "292"
+          },
+          "name": "pun-v0.3.6-linux-x86_64.tar.gz",
+          "url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.6/pun-v0.3.6-linux-x86_64.tar.gz",
+          "contentType": "application/gzip",
+          "downloadCount": 3,
+          "size": 1994322
+        },
+        {
+          "ref": {
+            "forge": "pushin",
+            "instance": "pushin.eu",
+            "repo": {
+              "forge": "pushin",
+              "instance": "pushin.eu",
+              "owner": "pjullrich",
+              "name": "pushin-cli"
+            },
+            "release": {
+              "forge": "pushin",
+              "instance": "pushin.eu",
+              "repo": {
+                "forge": "pushin",
+                "instance": "pushin.eu",
+                "owner": "pjullrich",
+                "name": "pushin-cli"
+              },
+              "id": "42",
+              "tag": "v0.3.6"
+            },
+            "id": "291"
+          },
+          "name": "pun-v0.3.6-linux-arm64.tar.gz",
+          "url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.6/pun-v0.3.6-linux-arm64.tar.gz",
+          "contentType": "application/gzip",
+          "downloadCount": 3,
+          "size": 1876249
+        },
+        {
+          "ref": {
+            "forge": "pushin",
+            "instance": "pushin.eu",
+            "repo": {
+              "forge": "pushin",
+              "instance": "pushin.eu",
+              "owner": "pjullrich",
+              "name": "pushin-cli"
+            },
+            "release": {
+              "forge": "pushin",
+              "instance": "pushin.eu",
+              "repo": {
+                "forge": "pushin",
+                "instance": "pushin.eu",
+                "owner": "pjullrich",
+                "name": "pushin-cli"
+              },
+              "id": "42",
+              "tag": "v0.3.6"
+            },
+            "id": "294"
+          },
+          "name": "pun-v0.3.6-windows-x86_64.zip",
+          "url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.6/pun-v0.3.6-windows-x86_64.zip",
+          "contentType": "application/zip",
+          "downloadCount": 3,
+          "size": 1924133
+        },
+        {
+          "ref": {
+            "forge": "pushin",
+            "instance": "pushin.eu",
+            "repo": {
+              "forge": "pushin",
+              "instance": "pushin.eu",
+              "owner": "pjullrich",
+              "name": "pushin-cli"
+            },
+            "release": {
+              "forge": "pushin",
+              "instance": "pushin.eu",
+              "repo": {
+                "forge": "pushin",
+                "instance": "pushin.eu",
+                "owner": "pjullrich",
+                "name": "pushin-cli"
+              },
+              "id": "42",
+              "tag": "v0.3.6"
+            },
+            "id": "293"
+          },
+          "name": "pun-v0.3.6-macos-universal.tar.gz",
+          "url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.6/pun-v0.3.6-macos-universal.tar.gz",
+          "contentType": "application/gzip",
+          "downloadCount": 3,
+          "size": 3703023
+        },
+        {
+          "ref": {
+            "forge": "pushin",
+            "instance": "pushin.eu",
+            "repo": {
+              "forge": "pushin",
+              "instance": "pushin.eu",
+              "owner": "pjullrich",
+              "name": "pushin-cli"
+            },
+            "release": {
+              "forge": "pushin",
+              "instance": "pushin.eu",
+              "repo": {
+                "forge": "pushin",
+                "instance": "pushin.eu",
+                "owner": "pjullrich",
+                "name": "pushin-cli"
+              },
+              "id": "42",
+              "tag": "v0.3.6"
+            },
+            "id": "295"
+          },
+          "name": "checksums.txt",
+          "url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.6/checksums.txt",
+          "contentType": "text/plain",
+          "downloadCount": 6,
+          "size": 389
         }
       ]
     }
@@ -561,7 +531,7 @@
   },
   "rateLimit": {
     "limit": 5000,
-    "remaining": 4926,
+    "remaining": 4970,
     "resetAt": "<now>",
     "resource": "core"
   }

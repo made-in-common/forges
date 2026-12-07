@@ -1,57 +1,57 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/pipelines/2961499559"
+    "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/pipelines/3165061749"
   },
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"77873312663ecccf836278d5c4fc3198\"",
-      "ratelimit-limit": "2000",
-      "ratelimit-remaining": "1934",
-      "ratelimit-reset": "1792384800",
-      "ratelimit-name": "throttle_authenticated_api"
+      "etag": "W/\"d4d5616efb28a0cedf7f677bab6c9806\"",
+      "ratelimit-limit": "100",
+      "ratelimit-remaining": "25",
+      "ratelimit-reset": "1796658120",
+      "ratelimit-name": "burst_traffic_per_user_free_plan"
     },
     "body": {
-      "id": 2961499559,
-      "iid": 15548,
+      "id": 3165061749,
+      "iid": 20515,
       "project_id": 34675721,
-      "sha": "e74ebf81debb9e3d1eec70a7e4a82a15031315ad",
-      "ref": "refs/workloads/86279be7d1a",
-      "status": "success",
+      "sha": "5929006a6e16c107456aa2b886a5e1507f34e712",
+      "ref": "refs/workloads/942d8f88d65",
+      "status": "running",
       "source": "duo_workflow",
-      "created_at": "2026-10-19T03:47:23.987Z",
-      "updated_at": "2026-10-19T03:48:32.298Z",
-      "web_url": "https://gitlab.com/gitlab-org/cli/-/pipelines/2961499559",
+      "created_at": "2026-12-07T15:37:50.027Z",
+      "updated_at": "2026-12-07T15:37:51.349Z",
+      "web_url": "https://gitlab.com/gitlab-org/cli/-/pipelines/3165061749",
       "before_sha": "0000000000000000000000000000000000000000",
       "tag": false,
       "yaml_errors": null,
       "user": {
-        "id": 32742181,
-        "username": "duo-code-review-gitlab-org",
+        "id": 32742183,
+        "username": "duo-developer-gitlab-org",
         "public_email": null,
-        "name": "Duo Code Review",
+        "name": "Duo Developer",
         "state": "active",
         "locked": false,
-        "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/32742181/code-review-flow.png?v=1792368196",
-        "web_url": "https://gitlab.com/duo-code-review-gitlab-org"
+        "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/32742183/gitlab-duo-flow.png?v=1796601610",
+        "web_url": "https://gitlab.com/duo-developer-gitlab-org"
       },
-      "started_at": "2026-10-19T03:47:24.578Z",
-      "finished_at": "2026-10-19T03:48:32.286Z",
+      "started_at": "2026-12-07T15:37:51.348Z",
+      "finished_at": null,
       "committed_at": null,
-      "duration": 66,
-      "queued_duration": null,
+      "duration": null,
+      "queued_duration": 1,
       "coverage": null,
       "detailed_status": {
-        "icon": "status_success",
-        "text": "Passed",
-        "label": "passed",
-        "group": "success",
-        "tooltip": "passed",
+        "icon": "status_running",
+        "text": "Running",
+        "label": "running",
+        "group": "running",
+        "tooltip": "running",
         "has_details": true,
-        "details_path": "/gitlab-org/cli/-/pipelines/2961499559",
+        "details_path": "/gitlab-org/cli/-/pipelines/3165061749",
         "illustration": null,
-        "favicon": "/assets/ci_favicons/favicon_status_success-8451333011eee8ce9f2ab25dc487fe24a8758c694827a582f17f42b0a90446a2.png"
+        "favicon": "/assets/ci_favicons/favicon_status_running-cd11fae702ebfa7a1acad5bdcb71dd5dc7791121e16852e544ec22dc90acf876.png"
       },
       "archived": false,
       "name": null

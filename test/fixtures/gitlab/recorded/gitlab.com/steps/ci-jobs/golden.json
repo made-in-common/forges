@@ -10,7 +10,7 @@
           "owner": "gitlab-org",
           "name": "cli"
         },
-        "id": "17272413278",
+        "id": "18723910821",
         "run": {
           "forge": "gitlab",
           "instance": "gitlab.com",
@@ -20,24 +20,23 @@
             "owner": "gitlab-org",
             "name": "cli"
           },
-          "id": "2961499559"
+          "id": "3165061749"
         }
       },
       "name": "workload",
-      "state": "success",
-      "stateRaw": "success",
+      "state": "pending",
+      "stateRaw": "running",
       "stage": "build",
-      "url": "https://gitlab.com/gitlab-org/cli/-/jobs/17272413278",
-      "startedAt": "<now>",
-      "completedAt": "<now>"
+      "url": "https://gitlab.com/gitlab-org/cli/-/jobs/18723910821",
+      "startedAt": "<now>"
     }
   ],
   "total": 1,
-  "etag": "W/\"dc3a19b7939576947c537d861efe28e4\"",
+  "etag": "W/\"9137895fb0cfc6900286a4b1184d41a7\"",
   "rateLimit": {
-    "limit": 2000,
-    "remaining": 1933,
+    "limit": 100,
+    "remaining": 24,
     "resetAt": "<now>",
-    "resource": "throttle_authenticated_api"
+    "resource": "burst_traffic_per_user_free_plan"
   }
 }

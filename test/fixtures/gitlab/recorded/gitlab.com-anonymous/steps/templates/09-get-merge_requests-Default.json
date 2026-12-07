@@ -6,15 +6,15 @@
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"61817277fe9a8d803fc12ae8f44a403f\"",
+      "etag": "W/\"ea0f385ac7795ddb1eca20aefee8cec0\"",
       "ratelimit-limit": "500",
-      "ratelimit-remaining": "491",
-      "ratelimit-reset": "1792102080",
+      "ratelimit-remaining": "492",
+      "ratelimit-reset": "1796658180",
       "ratelimit-name": "throttle_unauthenticated_api"
     },
     "body": {
       "name": "Default",
-      "content": "## Description\n<!--- Describe your changes in detail -->\n\n%{all_commits}\n\n## Related Issues\n<!--- This project only accepts merge requests related to open issues -->\n<!--- If suggesting a new feature or change, please discuss it in an issue first -->\n<!--- If fixing a bug, there should be an issue describing it with steps to reproduce -->\nResolves #[issue_number]\n\n## How has this been tested?\n<!--- Please describe in detail how you tested your changes. -->\n<!--- Include details of your testing environment, and the tests you ran to -->\n<!--- see how your change affects other areas of the code, etc. -->\n\n## Screenshots (if appropriate):\n\n/label ~\"devops::ai clients\" ~\"group::developer clients\" ~\"category:gitlab cli\"\n/assign me\n"
+      "content": "## Description\n<!--- Describe your changes in detail -->\n\n%{all_commits}\n\n## Related Issues\n<!--- Except for trivial fixes, link an open issue -->\n<!--- If suggesting a new feature or change, please discuss it in an issue first -->\n<!--- If fixing a bug, there should be an issue describing it with steps to reproduce -->\nResolves #[issue_number]\n\n## How has this been tested?\n<!--- Show the commands you ran and their output. -->\n<!--- Text or screenshots are both fine. -->\n<!--- For a bug fix or behavior change, show the output on `main` compared to your branch. -->\n\n## Checklist\n\n- [ ] This merge request meets the [merge request expectations](https://gitlab.com/gitlab-org/cli/-/blob/main/CONTRIBUTING.md#merge-request-expectations): I am the author, it links an agreed issue I am assigned to (unless it is a trivial fix), it is small and focused, it adds tests for new behavior, it shows that it works, I ran `make check`, and I disclosed any AI-generated content.\n\n/label ~\"devops::ai clients\" ~\"group::developer clients\" ~\"category:gitlab cli\"\n/assign me\n"
     }
   }
 }

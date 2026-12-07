@@ -8,7 +8,7 @@
       "owner": "gitlab-org",
       "name": "cli"
     },
-    "id": "17272413278",
+    "id": "18723910821",
     "run": {
       "forge": "gitlab",
       "instance": "gitlab.com",
@@ -18,14 +18,13 @@
         "owner": "gitlab-org",
         "name": "cli"
       },
-      "id": "2961499559"
+      "id": "3165061749"
     }
   },
   "name": "workload",
-  "state": "success",
-  "stateRaw": "success",
+  "state": "pending",
+  "stateRaw": "running",
   "stage": "build",
-  "url": "https://gitlab.com/gitlab-org/cli/-/jobs/17272413278",
-  "startedAt": "<now>",
-  "completedAt": "<now>"
+  "url": "https://gitlab.com/gitlab-org/cli/-/jobs/18723910821",
+  "startedAt": "<now>"
 }

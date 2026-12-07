@@ -7,10 +7,10 @@
     "status": 200,
     "headers": {
       "link": "<https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/repository/commits?id=gitlab-org%2Fcli&order=default&page=2&pagination=legacy&per_page=5&ref_name=main&trailers=false>; rel=\"next\", <https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/repository/commits?id=gitlab-org%2Fcli&order=default&page=1&pagination=legacy&per_page=5&ref_name=main&trailers=false>; rel=\"first\"",
-      "etag": "W/\"e39b5d685e0c52fc0399bbec46da5bf2\"",
+      "etag": "W/\"3cfd5e0f0a1951652d8024c87bd1de4e\"",
       "ratelimit-limit": "500",
-      "ratelimit-remaining": "437",
-      "ratelimit-reset": "1792384860",
+      "ratelimit-remaining": "435",
+      "ratelimit-reset": "1796658180",
       "ratelimit-name": "throttle_unauthenticated_api",
       "x-next-page": "2",
       "x-page": "1",
@@ -18,103 +18,102 @@
     },
     "body": [
       {
-        "id": "e74ebf81debb9e3d1eec70a7e4a82a15031315ad",
-        "short_id": "e74ebf81",
-        "created_at": "2026-10-19T12:02:22.000+10:00",
+        "id": "bdbd3c86b156d0b549152a1ef036669bc03e5dcb",
+        "short_id": "bdbd3c86",
+        "created_at": "2026-12-07T15:41:35.000+00:00",
         "parent_ids": [
-          "5573de7d6e2fcca141eacf6052ec746bf245bf0a",
-          "d5034f1360ab44a22989cd0d4c97f1bf97214759"
+          "9035efcbf213ef79dbcc267a2994ef19a09b152c",
+          "0ccf5194afb0ee0b928b416d55ff7c0c4d47ca1a"
         ],
-        "title": "Merge branch '8593-issue-list-date-filters' into 'main'",
-        "message": "Merge branch '8593-issue-list-date-filters' into 'main'\n\nfeat(issue): add date filters to issue list\n\nSee merge request https://gitlab.com/gitlab-org/cli/-/merge_requests/4063\n\nMerged-by: Jay McCure <redacted@example.invalid>\nApproved-by: GitLab Duo <redacted@example.invalid>\nApproved-by: Jay McCure <redacted@example.invalid>\nReviewed-by: GitLab Duo <redacted@example.invalid>\nCo-authored-by: Hamza Hassanain <redacted@example.invalid>",
-        "author_name": "Jay McCure",
+        "title": "Merge branch '8829-df-summary-no-right-border' into 'main'",
+        "message": "Merge branch '8829-df-summary-no-right-border' into 'main'\n\nfix(df): keep the CI summary readable at any width\n\nSee merge request https://gitlab.com/gitlab-org/cli/-/merge_requests/4651\n\nMerged-by: Ryan Wells <redacted@example.invalid>\nApproved-by: GitLab Duo <redacted@example.invalid>\nApproved-by: Ryan Wells <redacted@example.invalid>\nReviewed-by: GitLab Duo <redacted@example.invalid>\nReviewed-by: Hannah Baker <redacted@example.invalid>\nCo-authored-by: Hannah Baker <redacted@example.invalid>",
+        "author_name": "Ryan Wells",
         "author_email": "redacted@example.invalid",
-        "authored_date": "2026-10-19T12:02:22.000+10:00",
+        "authored_date": "2026-12-07T15:41:35.000+00:00",
         "committer_name": "GitLab",
         "committer_email": "redacted@example.invalid",
-        "committed_date": "2026-10-19T12:02:22.000+10:00",
+        "committed_date": "2026-12-07T15:41:35.000+00:00",
         "trailers": {},
         "extended_trailers": {},
-        "web_url": "https://gitlab.com/gitlab-org/cli/-/commit/e74ebf81debb9e3d1eec70a7e4a82a15031315ad"
+        "web_url": "https://gitlab.com/gitlab-org/cli/-/commit/bdbd3c86b156d0b549152a1ef036669bc03e5dcb"
       },
       {
-        "id": "d5034f1360ab44a22989cd0d4c97f1bf97214759",
-        "short_id": "d5034f13",
-        "created_at": "2026-10-19T12:02:22.000+10:00",
+        "id": "0ccf5194afb0ee0b928b416d55ff7c0c4d47ca1a",
+        "short_id": "0ccf5194",
+        "created_at": "2026-12-07T14:03:09.000+00:00",
         "parent_ids": [
-          "a300719a2aac26acb25eee65fe08398188c99a0e"
+          "96de15269005d8f62baedf0d6b6b7b9ece8b942e"
         ],
-        "title": "feat(issue): add date filters to issue list",
-        "message": "feat(issue): add date filters to issue list\n",
-        "author_name": "Hamza Hassanain",
+        "title": "docs(df): say which verdict each accent caller passes",
+        "message": "docs(df): say which verdict each accent caller passes\n\nThe title box uses the run's worst verdict, but each row's icon uses its own\nverdict, so the comment on accent no longer says the icons share one color.\n",
+        "author_name": "Hannah Baker",
         "author_email": "redacted@example.invalid",
-        "authored_date": "2026-10-19T05:02:22.000+03:00",
-        "committer_name": "GitLab",
+        "authored_date": "2026-12-07T13:27:01.000+00:00",
+        "committer_name": "Hannah Baker",
         "committer_email": "redacted@example.invalid",
-        "committed_date": "2026-10-19T12:02:22.000+10:00",
+        "committed_date": "2026-12-07T14:03:09.000+00:00",
         "trailers": {},
         "extended_trailers": {},
-        "web_url": "https://gitlab.com/gitlab-org/cli/-/commit/d5034f1360ab44a22989cd0d4c97f1bf97214759"
+        "web_url": "https://gitlab.com/gitlab-org/cli/-/commit/0ccf5194afb0ee0b928b416d55ff7c0c4d47ca1a"
       },
       {
-        "id": "5573de7d6e2fcca141eacf6052ec746bf245bf0a",
-        "short_id": "5573de7d",
-        "created_at": "2026-10-19T11:56:01.000+10:00",
+        "id": "9035efcbf213ef79dbcc267a2994ef19a09b152c",
+        "short_id": "9035efcb",
+        "created_at": "2026-12-07T14:51:24.000+01:00",
         "parent_ids": [
-          "6f512fe3ef14c70281a68b1d9518be54ad8bf4e7",
-          "74931758500a9c66e56ca2c443a0c2a987c5923f"
+          "165212bab22a7a9ebda4c9674c452698ed0e67ca",
+          "5670a0c7db4d2c91150ba99b54cdc90b1f34be3d"
         ],
-        "title": "Merge branch 'ash2k/perf-share-http-transport' into 'main'",
-        "message": "Merge branch 'ash2k/perf-share-http-transport' into 'main'\n\nperf(api): reuse connections across API clients\n\nSee merge request https://gitlab.com/gitlab-org/cli/-/merge_requests/4139\n\nMerged-by: Jay McCure <redacted@example.invalid>\nApproved-by: GitLab Duo <redacted@example.invalid>\nApproved-by: Jay McCure <redacted@example.invalid>\nReviewed-by: GitLab Duo <redacted@example.invalid>\nCo-authored-by: Mikhail Mazurskiy <redacted@example.invalid>",
-        "author_name": "Jay McCure",
+        "title": "Merge branch '8722-fork-folder-projects' into 'main'",
+        "message": "Merge branch '8722-fork-folder-projects' into 'main'\n\nfix(minder): resolve the project of every folder the way glab resolves the repository\n\nSee merge request https://gitlab.com/gitlab-org/cli/-/merge_requests/4590\n\nMerged-by: Timo Furrer <redacted@example.invalid>\nApproved-by: GitLab Duo <redacted@example.invalid>\nApproved-by: Timo Furrer <redacted@example.invalid>\nReviewed-by: GitLab Duo <redacted@example.invalid>\nCo-authored-by: Jean van der Walt <redacted@example.invalid>",
+        "author_name": "Timo Furrer",
         "author_email": "redacted@example.invalid",
-        "authored_date": "2026-10-19T11:56:01.000+10:00",
+        "authored_date": "2026-12-07T14:51:24.000+01:00",
         "committer_name": "GitLab",
         "committer_email": "redacted@example.invalid",
-        "committed_date": "2026-10-19T11:56:01.000+10:00",
+        "committed_date": "2026-12-07T14:51:24.000+01:00",
         "trailers": {},
         "extended_trailers": {},
-        "web_url": "https://gitlab.com/gitlab-org/cli/-/commit/5573de7d6e2fcca141eacf6052ec746bf245bf0a"
+        "web_url": "https://gitlab.com/gitlab-org/cli/-/commit/9035efcbf213ef79dbcc267a2994ef19a09b152c"
       },
       {
-        "id": "6f512fe3ef14c70281a68b1d9518be54ad8bf4e7",
-        "short_id": "6f512fe3",
-        "created_at": "2026-10-19T11:14:45.000+10:00",
+        "id": "5670a0c7db4d2c91150ba99b54cdc90b1f34be3d",
+        "short_id": "5670a0c7",
+        "created_at": "2026-12-07T14:51:22.000+01:00",
         "parent_ids": [
-          "0c70d17a21abdb54ba58828aca394a582d0b3f79",
-          "fab36a75f5e21664548604036d395bf6d52276df"
+          "0729de582b64b7c860ac447b44f7d552664fae8d"
         ],
-        "title": "Merge branch 'renovate/github.com-docker-docker-credential-helpers-0.x' into 'main'",
-        "message": "Merge branch 'renovate/github.com-docker-docker-credential-helpers-0.x' into 'main'\n\nchore(deps): update module github.com/docker/docker-credential-helpers to v0.9.10\n\nSee merge request https://gitlab.com/gitlab-org/cli/-/merge_requests/4133\n\nMerged-by: Jay McCure <redacted@example.invalid>\nApproved-by: Jay McCure <redacted@example.invalid>\nCo-authored-by: GitLab Dependency Bot <redacted@example.invalid>",
-        "author_name": "Jay McCure",
+        "title": "fix(minder): resolve the project of every folder the way glab resolves the repository",
+        "message": "fix(minder): resolve the project of every folder the way glab resolves the repository\n",
+        "author_name": "Jean van der Walt",
         "author_email": "redacted@example.invalid",
-        "authored_date": "2026-10-19T11:14:45.000+10:00",
+        "authored_date": "2026-12-08T00:51:22.000+11:00",
         "committer_name": "GitLab",
         "committer_email": "redacted@example.invalid",
-        "committed_date": "2026-10-19T11:14:45.000+10:00",
+        "committed_date": "2026-12-07T14:51:22.000+01:00",
         "trailers": {},
         "extended_trailers": {},
-        "web_url": "https://gitlab.com/gitlab-org/cli/-/commit/6f512fe3ef14c70281a68b1d9518be54ad8bf4e7"
+        "web_url": "https://gitlab.com/gitlab-org/cli/-/commit/5670a0c7db4d2c91150ba99b54cdc90b1f34be3d"
       },
       {
-        "id": "0c70d17a21abdb54ba58828aca394a582d0b3f79",
-        "short_id": "0c70d17a",
-        "created_at": "2026-10-19T11:13:03.000+10:00",
+        "id": "165212bab22a7a9ebda4c9674c452698ed0e67ca",
+        "short_id": "165212ba",
+        "created_at": "2026-12-07T13:33:49.000+01:00",
         "parent_ids": [
-          "8ef1da7226ac68f855a6a5d883d51799ed02d5e4",
-          "7fae9b8f5d2b701367d71297faf83b80e7daa69e"
+          "27b57e1ae519637c39de3b703b76d2d84a91ed40",
+          "01b239a97fb58eae397731057ea527479ddf0341"
         ],
-        "title": "Merge branch 'renovate/golang.org-x-crypto-0.x' into 'main'",
-        "message": "Merge branch 'renovate/golang.org-x-crypto-0.x' into 'main'\n\nchore(deps): update module golang.org/x/crypto to v0.58.0\n\nSee merge request https://gitlab.com/gitlab-org/cli/-/merge_requests/4135\n\nMerged-by: Jay McCure <redacted@example.invalid>\nApproved-by: Jay McCure <redacted@example.invalid>\nCo-authored-by: GitLab Dependency Bot <redacted@example.invalid>",
-        "author_name": "Jay McCure",
+        "title": "Merge branch 'renovate/commitlint-format-21.x' into 'main'",
+        "message": "Merge branch 'renovate/commitlint-format-21.x' into 'main'\n\nchore(deps): update dependency @commitlint/format to ^21.3.0\n\nSee merge request https://gitlab.com/gitlab-org/cli/-/merge_requests/4663\n\nMerged-by: Tomas Vik <redacted@example.invalid>\nApproved-by: Tomas Vik <redacted@example.invalid>\nCo-authored-by: GitLab Dependency Bot <redacted@example.invalid>",
+        "author_name": "Tomas Vik",
         "author_email": "redacted@example.invalid",
-        "authored_date": "2026-10-19T11:13:03.000+10:00",
+        "authored_date": "2026-12-07T13:33:49.000+01:00",
         "committer_name": "GitLab",
         "committer_email": "redacted@example.invalid",
-        "committed_date": "2026-10-19T11:13:03.000+10:00",
+        "committed_date": "2026-12-07T13:33:49.000+01:00",
         "trailers": {},
         "extended_trailers": {},
-        "web_url": "https://gitlab.com/gitlab-org/cli/-/commit/0c70d17a21abdb54ba58828aca394a582d0b3f79"
+        "web_url": "https://gitlab.com/gitlab-org/cli/-/commit/165212bab22a7a9ebda4c9674c452698ed0e67ca"
       }
     ]
   }

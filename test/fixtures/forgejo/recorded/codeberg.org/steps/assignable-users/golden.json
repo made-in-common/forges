@@ -176,7 +176,7 @@
       "instance": "codeberg.org",
       "login": "fogti",
       "id": "215579",
-      "name": "Έλλεν Εμίλια Άννα Zscheile",
+      "name": "Έλλεν Εμίλια Άννα Τζαϊλου",
       "avatarUrl": "https://codeberg.org/avatars/1048d39743cf88572043a4cc8e595045c2c2a4c62251ee63644af5fd25dd1ded",
       "url": "https://codeberg.org/fogti",
       "isBotHint": false
@@ -253,6 +253,15 @@
       "id": "26734",
       "avatarUrl": "https://codeberg.org/avatars/44a59264e976fa585ed9f0a92abad9d7",
       "url": "https://codeberg.org/Gusted",
+      "isBotHint": false
+    },
+    {
+      "forge": "forgejo",
+      "instance": "codeberg.org",
+      "login": "hwipl",
+      "id": "626274",
+      "avatarUrl": "https://codeberg.org/avatars/c2aa56c6054f307a812107760802f22b",
+      "url": "https://codeberg.org/hwipl",
       "isBotHint": false
     },
     {
@@ -449,6 +458,15 @@
     {
       "forge": "forgejo",
       "instance": "codeberg.org",
+      "login": "patka",
+      "id": "260884",
+      "avatarUrl": "https://codeberg.org/avatars/91307d3c0c0620f7e516783d7a0244d02552fb80b54ec466aef4119253bb933f",
+      "url": "https://codeberg.org/patka",
+      "isBotHint": false
+    },
+    {
+      "forge": "forgejo",
+      "instance": "codeberg.org",
       "login": "release-team",
       "id": "70541",
       "name": "Forgejo Release Team",
@@ -557,7 +575,7 @@
   ],
   "rateLimit": {
     "limit": 2000,
-    "remaining": 1984,
+    "remaining": 1985,
     "resetAt": "<now>",
     "resource": "baseline"
   }

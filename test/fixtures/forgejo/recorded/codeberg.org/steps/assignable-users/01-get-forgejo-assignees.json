@@ -6,7 +6,7 @@
   "response": {
     "status": 200,
     "headers": {
-      "ratelimit": "\"baseline\";r=1984;t=600",
+      "ratelimit": "\"baseline\";r=1985;t=600",
       "ratelimit-policy": "\"baseline\";q=2000;w=600"
     },
     "body": [
@@ -115,7 +115,7 @@
         "description": "",
         "followers_count": 2,
         "following_count": 2,
-        "starred_repos_count": 33,
+        "starred_repos_count": 35,
         "username": "AverageHelper"
       },
       {
@@ -132,8 +132,8 @@
         "website": "",
         "description": "<a rel=\"me\" href=\"https://beosocial.de/@beowulf\"></a>Just hacking on fun things...",
         "followers_count": 21,
-        "following_count": 2,
-        "starred_repos_count": 7,
+        "following_count": 3,
+        "starred_repos_count": 8,
         "username": "Beowulf"
       },
       {
@@ -151,7 +151,7 @@
         "description": "Linux Software Developer @ [Proxmox](https://proxmox.com)",
         "followers_count": 10,
         "following_count": 11,
-        "starred_repos_count": 55,
+        "starred_repos_count": 54,
         "username": "c8h4"
       },
       {
@@ -293,7 +293,7 @@
         "pronouns": "",
         "website": "",
         "description": "",
-        "followers_count": 2,
+        "followers_count": 3,
         "following_count": 0,
         "starred_repos_count": 0,
         "username": "famfo-cb"
@@ -338,7 +338,7 @@
         "id": 215579,
         "login": "fogti",
         "source_id": 0,
-        "full_name": "Έλλεν Εμίλια Άννα Zscheile",
+        "full_name": "Έλλεν Εμίλια Άννα Τζαϊλου",
         "email": "redacted@example.invalid",
         "avatar_url": "https://codeberg.org/avatars/1048d39743cf88572043a4cc8e595045c2c2a4c62251ee63644af5fd25dd1ded",
         "html_url": "https://codeberg.org/fogti",
@@ -346,9 +346,9 @@
         "location": "",
         "pronouns": "she/her",
         "website": "",
-        "description": "mostly Rust programmer; using mostly Gentoo Linux and a few others; formerly math student at RWTH Aachen and TUC (mostly researching discrete mathematics); make more infra.",
-        "followers_count": 9,
-        "following_count": 13,
+        "description": "Rust programmer, and occasionally also using some functional languages like Haskell, OCaml, Idris2. Gentoo (proxy) maintainer. formerly math student at RWTH Aachen and TUC (mostly researching discrete mathematics); make more infra.",
+        "followers_count": 10,
+        "following_count": 16,
         "starred_repos_count": 37,
         "username": "fogti"
       },
@@ -491,10 +491,28 @@
         "pronouns": "",
         "website": "https://gusted.xyz",
         "description": "I’m aware (and the NSA is), that I’m pretty 🌈.\r\n\r\nForgejo contributor  \r\nCodeberg executive board member 2025-2026  \r\nCodeberg presidium member 2025-2027  \r\n\r\nFor more interesting repositories: https://git.gusted.xyz/Gusted",
-        "followers_count": 166,
+        "followers_count": 169,
         "following_count": 30,
-        "starred_repos_count": 104,
+        "starred_repos_count": 103,
         "username": "Gusted"
+      },
+      {
+        "id": 626274,
+        "login": "hwipl",
+        "source_id": 0,
+        "full_name": "",
+        "email": "redacted@example.invalid",
+        "avatar_url": "https://codeberg.org/avatars/c2aa56c6054f307a812107760802f22b",
+        "html_url": "https://codeberg.org/hwipl",
+        "active": false,
+        "location": "",
+        "pronouns": "",
+        "website": "",
+        "description": "",
+        "followers_count": 0,
+        "following_count": 0,
+        "starred_repos_count": 0,
+        "username": "hwipl"
       },
       {
         "id": 258926,
@@ -527,7 +545,7 @@
         "pronouns": "he/him",
         "website": "https://jakobdev.codeberg.page",
         "description": "",
-        "followers_count": 22,
+        "followers_count": 23,
         "following_count": 0,
         "starred_repos_count": 18,
         "username": "JakobDev"
@@ -618,7 +636,7 @@
         "website": "https://vivstuff.gay",
         "description": "gay lil' hacker girl\r\n\r\npfp by hoshizoralone",
         "followers_count": 5,
-        "following_count": 0,
+        "following_count": 1,
         "starred_repos_count": 2,
         "username": "Kwonunn"
       },
@@ -673,7 +691,7 @@
         "description": "[⁂](https://symbol.fediverse.info) <a rel=\"me\" href=\"https://nerdculture.de/@mahlzahn\">@mahlzahn@nerdculture.de</a>",
         "followers_count": 26,
         "following_count": 3,
-        "starred_repos_count": 44,
+        "starred_repos_count": 45,
         "username": "mahlzahn"
       },
       {
@@ -691,7 +709,7 @@
         "description": "On other forges: [:github:](https://github.lapyst.dev) [:forgejo:](https://codearq.net/mai-lapyst) :3",
         "followers_count": 2,
         "following_count": 1,
-        "starred_repos_count": 5,
+        "starred_repos_count": 6,
         "username": "Mai-Lapyst"
       },
       {
@@ -743,7 +761,7 @@
         "pronouns": "they/them",
         "website": "",
         "description": "[:forgejo:](https://msrd0.dev/msrd0) [:forgejo:](https://code.forgejo.org/msrd0) [:github:](https://github.com/msrd0) [:gitlab:](https://gitlab.com/msrd0)\r\n\r\nWuff",
-        "followers_count": 4,
+        "followers_count": 5,
         "following_count": 6,
         "starred_repos_count": 17,
         "username": "msrd0"
@@ -779,7 +797,7 @@
         "pronouns": "",
         "website": "",
         "description": "tinkerer, g(r)eek, (fl)oss dev, musician, student. likes operating systems.\r\n\r\n@codeberg core team & ex-presidium member (2025-2026) :codeberg: & @forgejo contributor :forgejo:",
-        "followers_count": 110,
+        "followers_count": 109,
         "following_count": 126,
         "starred_repos_count": 148,
         "username": "n0toose"
@@ -817,7 +835,7 @@
         "description": "French software developer living in the German Alps.",
         "followers_count": 13,
         "following_count": 0,
-        "starred_repos_count": 7,
+        "starred_repos_count": 8,
         "username": "oliverpool"
       },
       {
@@ -855,6 +873,24 @@
         "following_count": 0,
         "starred_repos_count": 1,
         "username": "patdyn"
+      },
+      {
+        "id": 260884,
+        "login": "patka",
+        "source_id": 0,
+        "full_name": "",
+        "email": "redacted@example.invalid",
+        "avatar_url": "https://codeberg.org/avatars/91307d3c0c0620f7e516783d7a0244d02552fb80b54ec466aef4119253bb933f",
+        "html_url": "https://codeberg.org/patka",
+        "active": false,
+        "location": "",
+        "pronouns": "",
+        "website": "",
+        "description": "",
+        "followers_count": 0,
+        "following_count": 0,
+        "starred_repos_count": 6,
+        "username": "patka"
       },
       {
         "id": 70541,
@@ -1015,7 +1051,7 @@
         "description": "",
         "followers_count": 0,
         "following_count": 1,
-        "starred_repos_count": 8,
+        "starred_repos_count": 9,
         "username": "Xinayder"
       },
       {
@@ -1051,7 +1087,7 @@
         "description": "Matrix @zoefinja:tchncs.de",
         "followers_count": 11,
         "following_count": 0,
-        "starred_repos_count": 0,
+        "starred_repos_count": 1,
         "username": "zoe"
       }
     ]

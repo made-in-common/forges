@@ -3,8 +3,8 @@
     {
       "forge": "forgejo",
       "instance": "code.forgejo.org",
-      "id": "1235805",
-      "kindRaw": "comment_issue",
+      "id": "1264284",
+      "kindRaw": "comment_pull",
       "kind": "comment",
       "action": "created",
       "thread": {
@@ -17,8 +17,8 @@
           "name": "runner",
           "externalId": "2"
         },
-        "kind": "issue",
-        "number": "1524"
+        "kind": "pull_request",
+        "number": "1809"
       },
       "detail": {
         "type": "comment",
@@ -35,22 +35,23 @@
               "name": "runner",
               "externalId": "2"
             },
-            "kind": "issue",
-            "number": "1524"
+            "kind": "pull_request",
+            "number": "1809"
           },
-          "id": "107203"
+          "id": "109218"
         },
-        "body": "For people using the socket proxy `lscr.io/linuxserver/socket-proxy` we needed to add the `ALLOW_ARCHIVE=1` flag. Unfortunately I can not tell which docker version created the regression, but the flag resolved it for us while running docker `29.10.0`"
+        "body": "cascading-pr updated at https://code.forgejo.org/actions/setup-forgejo/pulls/1166"
       },
-      "summary": "devydave commented on issue 1524",
-      "occurredAt": "2026-11-20T12:43:27.000Z",
+      "summary": "cascading-pr commented on pull request 1809",
+      "occurredAt": "2026-12-07T00:20:27.000Z",
       "actor": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
-        "login": "devydave",
-        "id": "3327",
-        "avatarUrl": "https://code.forgejo.org/avatars/ef110625e93561dc4e5ba62af197e134",
-        "url": "https://code.forgejo.org/devydave",
+        "login": "cascading-pr",
+        "id": "135",
+        "avatarUrl": "https://code.forgejo.org/avatars/8064d3bf1990211ec7e07d655da222db72b5abef5be1c4e807da676234528a78",
+        "url": "https://code.forgejo.org/cascading-pr",
+        "typeRaw": "user",
         "isBotHint": false
       },
       "repo": {
@@ -66,8 +67,8 @@
     {
       "forge": "forgejo",
       "instance": "code.forgejo.org",
-      "id": "1235773",
-      "kindRaw": "comment_issue",
+      "id": "1264243",
+      "kindRaw": "comment_pull",
       "kind": "comment",
       "action": "created",
       "thread": {
@@ -80,8 +81,8 @@
           "name": "runner",
           "externalId": "2"
         },
-        "kind": "issue",
-        "number": "1663"
+        "kind": "pull_request",
+        "number": "1814"
       },
       "detail": {
         "type": "comment",
@@ -98,22 +99,23 @@
               "name": "runner",
               "externalId": "2"
             },
-            "kind": "issue",
-            "number": "1663"
+            "kind": "pull_request",
+            "number": "1814"
           },
-          "id": "107202"
+          "id": "109211"
         },
-        "body": "I believe I'm encountering the same issue. If I push two commits and they both get to the cache step at the same time, one will see a cache miss."
+        "body": "cascading-pr updated at https://code.forgejo.org/actions/setup-forgejo/pulls/1162"
       },
-      "summary": "Aaronjamt commented on issue 1663",
-      "occurredAt": "2026-11-20T10:12:04.000Z",
+      "summary": "cascading-pr commented on pull request 1814",
+      "occurredAt": "2026-12-07T00:15:05.000Z",
       "actor": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
-        "login": "Aaronjamt",
-        "id": "3222",
-        "avatarUrl": "https://code.forgejo.org/avatars/34690de4303b1e511fcfc4e36e996331f94a5f605c703955e2146ca4fcba44d3",
-        "url": "https://code.forgejo.org/Aaronjamt",
+        "login": "cascading-pr",
+        "id": "135",
+        "avatarUrl": "https://code.forgejo.org/avatars/8064d3bf1990211ec7e07d655da222db72b5abef5be1c4e807da676234528a78",
+        "url": "https://code.forgejo.org/cascading-pr",
+        "typeRaw": "user",
         "isBotHint": false
       },
       "repo": {
@@ -129,34 +131,54 @@
     {
       "forge": "forgejo",
       "instance": "code.forgejo.org",
-      "id": "1235525",
+      "id": "1264156",
       "kindRaw": "commit_repo",
       "kind": "push",
       "detail": {
         "type": "push",
-        "ref": "refs/heads/main",
-        "before": "0e61343d1cb98d2a381d0d18f34aea408e66e4d2",
-        "after": "dcd6b485a7ac9b96cbfbd1ef1e1d133afc31e2eb",
-        "commitCount": 1,
+        "ref": "refs/heads/renovate/forgejo-lxc-helpers-1.x",
+        "before": "cb15e3282d2edc2251e2463dff49820c0457d911",
+        "after": "73c0793afec76bd8c6287a103839b384c1a03e68",
+        "commitCount": 15,
         "forced": false,
         "commits": [
           {
-            "sha": "dcd6b485a7ac9b96cbfbd1ef1e1d133afc31e2eb",
-            "message": "fix: set container daemon socket to \"-\" if the default socket is not available (#1784)",
-            "author": "Clouds"
+            "sha": "73c0793afec76bd8c6287a103839b384c1a03e68",
+            "message": "Update dependency forgejo/lxc-helpers to v1.1.5",
+            "author": "Renovate Bot"
+          },
+          {
+            "sha": "9de539783766c849062fbe31e62f578ef8e63333",
+            "message": "feat: merge NanoCPUs into job containers (--cpus honored) (#1781)",
+            "author": "FricoRico"
+          },
+          {
+            "sha": "49c8170cea45ed41ee3447ef3d905356bc92fca2",
+            "message": "Update forgejo-runner to v13.3.0 (#1810)",
+            "author": "Renovate Bot"
+          },
+          {
+            "sha": "141cae9de4e13c32c489d99b94bdffa38ca0a431",
+            "message": "fix: prevent the usage of unsanitized user data in step script path names (#1825)",
+            "author": "Mathieu Fenniak"
+          },
+          {
+            "sha": "bd79bf52ccd7d978be04bc50c81cb66dfd411d10",
+            "message": "fix: prevent extremely large expression parsing through actionlint (#1824)",
+            "author": "Mathieu Fenniak"
           }
         ]
       },
-      "summary": "mfenniak pushed 1 commit(s) to main",
-      "occurredAt": "2026-11-20T01:54:05.000Z",
+      "summary": "viceice-bot pushed 15 commit(s) to renovate/forgejo-lxc-helpers-1.x",
+      "occurredAt": "2026-12-07T00:04:13.000Z",
       "actor": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
-        "login": "mfenniak",
-        "id": "1324",
-        "name": "Mathieu Fenniak",
-        "avatarUrl": "https://code.forgejo.org/avatars/02690dbc4a237b1617d46226d6132729cd0a2534d161edd6f7788708b68654c8",
-        "url": "https://code.forgejo.org/mfenniak",
+        "login": "viceice-bot",
+        "id": "163",
+        "avatarUrl": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
+        "url": "https://code.forgejo.org/viceice-bot",
+        "typeRaw": "user",
         "isBotHint": false
       },
       "repo": {
@@ -173,10 +195,74 @@
     {
       "forge": "forgejo",
       "instance": "code.forgejo.org",
-      "id": "1235495",
-      "kindRaw": "close_issue",
-      "kind": "state_change",
-      "action": "closed",
+      "id": "1264086",
+      "kindRaw": "commit_repo",
+      "kind": "push",
+      "detail": {
+        "type": "push",
+        "ref": "refs/heads/renovate/forgejo-runner-service-yq-4.x",
+        "before": "fa3b3735aea96b6f2c4778961264e75ecaca4a63",
+        "after": "02be34cd17b5440a1716778aea2ecb63dcbb66d3",
+        "commitCount": 5,
+        "forced": false,
+        "commits": [
+          {
+            "sha": "02be34cd17b5440a1716778aea2ecb63dcbb66d3",
+            "message": "Update dependency forgejo-runner-service-yq to v4.54.3",
+            "author": "Renovate Bot"
+          },
+          {
+            "sha": "9de539783766c849062fbe31e62f578ef8e63333",
+            "message": "feat: merge NanoCPUs into job containers (--cpus honored) (#1781)",
+            "author": "FricoRico"
+          },
+          {
+            "sha": "49c8170cea45ed41ee3447ef3d905356bc92fca2",
+            "message": "Update forgejo-runner to v13.3.0 (#1810)",
+            "author": "Renovate Bot"
+          },
+          {
+            "sha": "141cae9de4e13c32c489d99b94bdffa38ca0a431",
+            "message": "fix: prevent the usage of unsanitized user data in step script path names (#1825)",
+            "author": "Mathieu Fenniak"
+          },
+          {
+            "sha": "bd79bf52ccd7d978be04bc50c81cb66dfd411d10",
+            "message": "fix: prevent extremely large expression parsing through actionlint (#1824)",
+            "author": "Mathieu Fenniak"
+          }
+        ]
+      },
+      "summary": "viceice-bot pushed 5 commit(s) to renovate/forgejo-runner-service-yq-4.x",
+      "occurredAt": "2026-12-07T00:04:09.000Z",
+      "actor": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "login": "viceice-bot",
+        "id": "163",
+        "avatarUrl": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
+        "url": "https://code.forgejo.org/viceice-bot",
+        "typeRaw": "user",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "owner": "forgejo",
+        "name": "runner",
+        "externalId": "2"
+      },
+      "isPublic": true,
+      "source": "poll",
+      "action": "other"
+    },
+    {
+      "forge": "forgejo",
+      "instance": "code.forgejo.org",
+      "id": "1261373",
+      "kindRaw": "comment_pull",
+      "kind": "comment",
+      "action": "created",
       "thread": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
@@ -187,15 +273,33 @@
           "name": "runner",
           "externalId": "2"
         },
-        "kind": "issue",
-        "number": "1073"
+        "kind": "pull_request",
+        "number": "1781"
       },
       "detail": {
-        "type": "state_change",
-        "state": "closed"
+        "type": "comment",
+        "comment": {
+          "forge": "forgejo",
+          "instance": "code.forgejo.org",
+          "thread": {
+            "forge": "forgejo",
+            "instance": "code.forgejo.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "owner": "forgejo",
+              "name": "runner",
+              "externalId": "2"
+            },
+            "kind": "pull_request",
+            "number": "1781"
+          },
+          "id": "109031"
+        },
+        "body": "Thanks @FricoRico!"
       },
-      "summary": "mfenniak closed issue 1073",
-      "occurredAt": "2026-11-20T01:54:05.000Z",
+      "summary": "mfenniak commented on pull request 1781",
+      "occurredAt": "2026-12-04T01:59:05.000Z",
       "actor": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
@@ -204,6 +308,7 @@
         "name": "Mathieu Fenniak",
         "avatarUrl": "https://code.forgejo.org/avatars/02690dbc4a237b1617d46226d6132729cd0a2534d161edd6f7788708b68654c8",
         "url": "https://code.forgejo.org/mfenniak",
+        "typeRaw": "user",
         "isBotHint": false
       },
       "repo": {
@@ -219,7 +324,52 @@
     {
       "forge": "forgejo",
       "instance": "code.forgejo.org",
-      "id": "1235465",
+      "id": "1261304",
+      "kindRaw": "commit_repo",
+      "kind": "push",
+      "detail": {
+        "type": "push",
+        "ref": "refs/heads/main",
+        "before": "49c8170cea45ed41ee3447ef3d905356bc92fca2",
+        "after": "9de539783766c849062fbe31e62f578ef8e63333",
+        "commitCount": 1,
+        "forced": false,
+        "commits": [
+          {
+            "sha": "9de539783766c849062fbe31e62f578ef8e63333",
+            "message": "feat: merge NanoCPUs into job containers (--cpus honored) (#1781)",
+            "author": "FricoRico"
+          }
+        ]
+      },
+      "summary": "mfenniak pushed 1 commit(s) to main",
+      "occurredAt": "2026-12-04T01:59:00.000Z",
+      "actor": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "login": "mfenniak",
+        "id": "1324",
+        "name": "Mathieu Fenniak",
+        "avatarUrl": "https://code.forgejo.org/avatars/02690dbc4a237b1617d46226d6132729cd0a2534d161edd6f7788708b68654c8",
+        "url": "https://code.forgejo.org/mfenniak",
+        "typeRaw": "user",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "owner": "forgejo",
+        "name": "runner",
+        "externalId": "2"
+      },
+      "isPublic": true,
+      "source": "poll",
+      "action": "other"
+    },
+    {
+      "forge": "forgejo",
+      "instance": "code.forgejo.org",
+      "id": "1261277",
       "kindRaw": "merge_pull_request",
       "kind": "state_change",
       "action": "merged",
@@ -234,17 +384,17 @@
           "externalId": "2"
         },
         "kind": "pull_request",
-        "number": "1784"
+        "number": "1781"
       },
       "threadSnapshot": {
-        "title": "fix: set container daemon socket to \"-\" if the default socket is not available"
+        "title": "feat: merge NanoCPUs into job containers (--cpus honored)"
       },
       "detail": {
         "type": "state_change",
         "state": "merged"
       },
-      "summary": "mfenniak merged pull request 1784",
-      "occurredAt": "2026-11-20T01:54:05.000Z",
+      "summary": "mfenniak merged pull request 1781",
+      "occurredAt": "2026-12-04T01:59:00.000Z",
       "actor": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
@@ -253,6 +403,7 @@
         "name": "Mathieu Fenniak",
         "avatarUrl": "https://code.forgejo.org/avatars/02690dbc4a237b1617d46226d6132729cd0a2534d161edd6f7788708b68654c8",
         "url": "https://code.forgejo.org/mfenniak",
+        "typeRaw": "user",
         "isBotHint": false
       },
       "repo": {
@@ -268,7 +419,55 @@
     {
       "forge": "forgejo",
       "instance": "code.forgejo.org",
-      "id": "1235131",
+      "id": "1261250",
+      "kindRaw": "approve_pull_request",
+      "kind": "review",
+      "action": "submitted",
+      "thread": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "code.forgejo.org",
+          "owner": "forgejo",
+          "name": "runner",
+          "externalId": "2"
+        },
+        "kind": "pull_request",
+        "number": "1781"
+      },
+      "detail": {
+        "type": "review",
+        "state": "approved",
+        "stateRaw": "approve_pull_request"
+      },
+      "summary": "mfenniak reviewed pull request 1781 (approved)",
+      "occurredAt": "2026-12-04T01:58:49.000Z",
+      "actor": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "login": "mfenniak",
+        "id": "1324",
+        "name": "Mathieu Fenniak",
+        "avatarUrl": "https://code.forgejo.org/avatars/02690dbc4a237b1617d46226d6132729cd0a2534d161edd6f7788708b68654c8",
+        "url": "https://code.forgejo.org/mfenniak",
+        "typeRaw": "user",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "owner": "forgejo",
+        "name": "runner",
+        "externalId": "2"
+      },
+      "isPublic": true,
+      "source": "poll"
+    },
+    {
+      "forge": "forgejo",
+      "instance": "code.forgejo.org",
+      "id": "1260917",
       "kindRaw": "comment_pull",
       "kind": "comment",
       "action": "created",
@@ -283,7 +482,7 @@
           "externalId": "2"
         },
         "kind": "pull_request",
-        "number": "1800"
+        "number": "1781"
       },
       "detail": {
         "type": "comment",
@@ -301,22 +500,22 @@
               "externalId": "2"
             },
             "kind": "pull_request",
-            "number": "1800"
+            "number": "1781"
           },
-          "id": "107137"
+          "id": "109018"
         },
-        "body": "thanks. will deploy it tomorrow to our runners"
+        "body": "@mfenniak wrote in https://code.forgejo.org/forgejo/runner/pulls/1781#issuecomment-105596:\r\n\r\n> Hi @FricoRico. This change makes sense to me; thanks for proposing it. The PR is currently failing CI because the code isn't following the standard Go formatting convention, which can be fixed by running `make fmt`.\r\n> \r\n> I'd also like to see a test added, if you have the time to add a case to `TestMergeJobOptions` that verifies this works, just so that it doesn't regress in any future change unintentionally.\r\n\r\nSorry for the late reply, I was out of office for a few weeks. I updated the PR."
       },
-      "summary": "viceice commented on pull request 1800",
-      "occurredAt": "2026-11-19T18:47:09.000Z",
+      "summary": "FricoRico commented on pull request 1781",
+      "occurredAt": "2026-12-03T16:33:59.000Z",
       "actor": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
-        "login": "viceice",
-        "id": "8",
-        "name": "Michael Kriese",
-        "avatarUrl": "https://code.forgejo.org/avatars/3da6c3c7dde0a4bb3db897f012f99e64684eaebeefbe49621b0ac43c18702c9b",
-        "url": "https://code.forgejo.org/viceice",
+        "login": "FricoRico",
+        "id": "3188",
+        "avatarUrl": "https://code.forgejo.org/avatars/10c23760678fb29dbd7b90b86beeb7d093b4c4c8413512a040668c8b31e4ba06",
+        "url": "https://code.forgejo.org/FricoRico",
+        "typeRaw": "user",
         "isBotHint": false
       },
       "repo": {
@@ -332,81 +531,17 @@
     {
       "forge": "forgejo",
       "instance": "code.forgejo.org",
-      "id": "1234996",
-      "kindRaw": "comment_pull",
-      "kind": "comment",
-      "action": "created",
-      "thread": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "repo": {
-          "forge": "forgejo",
-          "instance": "code.forgejo.org",
-          "owner": "forgejo",
-          "name": "runner",
-          "externalId": "2"
-        },
-        "kind": "pull_request",
-        "number": "1800"
-      },
-      "detail": {
-        "type": "comment",
-        "comment": {
-          "forge": "forgejo",
-          "instance": "code.forgejo.org",
-          "thread": {
-            "forge": "forgejo",
-            "instance": "code.forgejo.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "owner": "forgejo",
-              "name": "runner",
-              "externalId": "2"
-            },
-            "kind": "pull_request",
-            "number": "1800"
-          },
-          "id": "107125"
-        },
-        "body": "@viceice wrote in https://code.forgejo.org/forgejo/runner/pulls/1800#issuecomment-107120:\r\n\r\n> can we publish a new fix release, because we're sometimes bugged by the ipv6 issue\r\n\r\nSure, I've tagged v13.2.2 for release."
-      },
-      "summary": "mfenniak commented on pull request 1800",
-      "occurredAt": "2026-11-19T14:27:12.000Z",
-      "actor": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "login": "mfenniak",
-        "id": "1324",
-        "name": "Mathieu Fenniak",
-        "avatarUrl": "https://code.forgejo.org/avatars/02690dbc4a237b1617d46226d6132729cd0a2534d161edd6f7788708b68654c8",
-        "url": "https://code.forgejo.org/mfenniak",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "owner": "forgejo",
-        "name": "runner",
-        "externalId": "2"
-      },
-      "isPublic": true,
-      "source": "poll"
-    },
-    {
-      "forge": "forgejo",
-      "instance": "code.forgejo.org",
-      "id": "1234921",
+      "id": "1258915",
       "kindRaw": "push_tag",
       "kind": "ref",
       "action": "created",
       "detail": {
         "type": "ref",
-        "ref": "v13.2.2",
+        "ref": "v12.13.3",
         "refType": "tag"
       },
-      "summary": "mfenniak created tag v13.2.2",
-      "occurredAt": "2026-11-19T14:26:52.000Z",
+      "summary": "mfenniak created tag v12.13.3",
+      "occurredAt": "2026-12-02T00:49:12.000Z",
       "actor": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
@@ -415,6 +550,7 @@
         "name": "Mathieu Fenniak",
         "avatarUrl": "https://code.forgejo.org/avatars/02690dbc4a237b1617d46226d6132729cd0a2534d161edd6f7788708b68654c8",
         "url": "https://code.forgejo.org/mfenniak",
+        "typeRaw": "user",
         "isBotHint": false
       },
       "repo": {
@@ -426,117 +562,9 @@
       },
       "isPublic": true,
       "source": "poll"
-    },
-    {
-      "forge": "forgejo",
-      "instance": "code.forgejo.org",
-      "id": "1234880",
-      "kindRaw": "comment_pull",
-      "kind": "comment",
-      "action": "created",
-      "thread": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "repo": {
-          "forge": "forgejo",
-          "instance": "code.forgejo.org",
-          "owner": "forgejo",
-          "name": "runner",
-          "externalId": "2"
-        },
-        "kind": "pull_request",
-        "number": "1800"
-      },
-      "detail": {
-        "type": "comment",
-        "comment": {
-          "forge": "forgejo",
-          "instance": "code.forgejo.org",
-          "thread": {
-            "forge": "forgejo",
-            "instance": "code.forgejo.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "owner": "forgejo",
-              "name": "runner",
-              "externalId": "2"
-            },
-            "kind": "pull_request",
-            "number": "1800"
-          },
-          "id": "107120"
-        },
-        "body": "can we publish a new fix release, because we're sometimes bugged by the ipv6 issue "
-      },
-      "summary": "viceice commented on pull request 1800",
-      "occurredAt": "2026-11-19T13:19:56.000Z",
-      "actor": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "login": "viceice",
-        "id": "8",
-        "name": "Michael Kriese",
-        "avatarUrl": "https://code.forgejo.org/avatars/3da6c3c7dde0a4bb3db897f012f99e64684eaebeefbe49621b0ac43c18702c9b",
-        "url": "https://code.forgejo.org/viceice",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "owner": "forgejo",
-        "name": "runner",
-        "externalId": "2"
-      },
-      "isPublic": true,
-      "source": "poll"
-    },
-    {
-      "forge": "forgejo",
-      "instance": "code.forgejo.org",
-      "id": "1234805",
-      "kindRaw": "commit_repo",
-      "kind": "push",
-      "detail": {
-        "type": "push",
-        "ref": "refs/heads/main",
-        "before": "649b2e5eba37f03e14e7dbbbc2079fbad2e3e03e",
-        "after": "0e61343d1cb98d2a381d0d18f34aea408e66e4d2",
-        "commitCount": 1,
-        "forced": false,
-        "commits": [
-          {
-            "sha": "0e61343d1cb98d2a381d0d18f34aea408e66e4d2",
-            "message": "fix: update lxc-helpers to v1.1.4 (#1800)",
-            "author": "Michael Kriese"
-          }
-        ]
-      },
-      "summary": "viceice pushed 1 commit(s) to main",
-      "occurredAt": "2026-11-19T13:18:10.000Z",
-      "actor": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "login": "viceice",
-        "id": "8",
-        "name": "Michael Kriese",
-        "avatarUrl": "https://code.forgejo.org/avatars/3da6c3c7dde0a4bb3db897f012f99e64684eaebeefbe49621b0ac43c18702c9b",
-        "url": "https://code.forgejo.org/viceice",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "owner": "forgejo",
-        "name": "runner",
-        "externalId": "2"
-      },
-      "isPublic": true,
-      "source": "poll",
-      "action": "other"
     }
   ],
-  "total": 5593,
+  "total": 5380,
   "cursor": {
     "nextUrl": "https://code.forgejo.org/api/v1/repos/forgejo/runner/activities/feeds?limit=10&page=2"
   }

@@ -3,26 +3,26 @@
     {
       "forge": "forgejo",
       "instance": "code.forgejo.org",
-      "id": "1236373",
+      "id": "1264998",
       "kindRaw": "commit_repo",
       "kind": "push",
       "detail": {
         "type": "push",
         "ref": "refs/heads/renovate/renovate",
-        "before": "e38c461266e00b960cd22d25f53beb69b0c00c34",
-        "after": "212f2124172bb0b103a709e7f0dad35577eea820",
+        "before": "ca2ea5a442c2aa4c5b96b2b05c2d8d8141a48e57",
+        "after": "5b215fa0a0f5a1cfddd5626ad90346f1f3689226",
         "commitCount": 1,
         "forced": false,
         "commits": [
           {
-            "sha": "212f2124172bb0b103a709e7f0dad35577eea820",
-            "message": "fix(deps): update ghcr.io/renovatebot/renovate docker tag to v44.257.9",
+            "sha": "5b215fa0a0f5a1cfddd5626ad90346f1f3689226",
+            "message": "fix(deps): update ghcr.io/renovatebot/renovate docker tag to v45.19.2",
             "author": "Renovate Bot"
           }
         ]
       },
       "summary": "viceice-bot pushed 1 commit(s) to renovate/renovate",
-      "occurredAt": "2026-11-21T14:01:22.000Z",
+      "occurredAt": "<now>",
       "actor": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
@@ -30,14 +30,15 @@
         "id": "163",
         "avatarUrl": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
         "url": "https://code.forgejo.org/viceice-bot",
+        "typeRaw": "user",
         "isBotHint": false
       },
       "repo": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
-        "owner": "renovate",
-        "name": "renovate",
-        "externalId": "155"
+        "owner": "forgejo",
+        "name": "renovate-config",
+        "externalId": "316"
       },
       "isPublic": true,
       "source": "poll",
@@ -46,26 +47,26 @@
     {
       "forge": "forgejo",
       "instance": "code.forgejo.org",
-      "id": "1236346",
+      "id": "1264972",
       "kindRaw": "commit_repo",
       "kind": "push",
       "detail": {
         "type": "push",
         "ref": "refs/heads/renovate/renovate",
-        "before": "b7733aed317b8bff5dce8721f5ca3c8a82dea39b",
-        "after": "e38c461266e00b960cd22d25f53beb69b0c00c34",
+        "before": "242e22ca611b1c0faf358ea0cf85e485bbc7e260",
+        "after": "ca2ea5a442c2aa4c5b96b2b05c2d8d8141a48e57",
         "commitCount": 1,
         "forced": false,
         "commits": [
           {
-            "sha": "e38c461266e00b960cd22d25f53beb69b0c00c34",
-            "message": "fix(deps): update ghcr.io/renovatebot/renovate docker tag to v44.257.8",
+            "sha": "ca2ea5a442c2aa4c5b96b2b05c2d8d8141a48e57",
+            "message": "fix(deps): update ghcr.io/renovatebot/renovate docker tag to v45.19.1",
             "author": "Renovate Bot"
           }
         ]
       },
       "summary": "viceice-bot pushed 1 commit(s) to renovate/renovate",
-      "occurredAt": "2026-11-21T12:01:02.000Z",
+      "occurredAt": "2026-12-07T14:01:08.000Z",
       "actor": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
@@ -73,14 +74,15 @@
         "id": "163",
         "avatarUrl": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
         "url": "https://code.forgejo.org/viceice-bot",
+        "typeRaw": "user",
         "isBotHint": false
       },
       "repo": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
-        "owner": "renovate",
-        "name": "renovate",
-        "externalId": "155"
+        "owner": "forgejo",
+        "name": "renovate-config",
+        "externalId": "316"
       },
       "isPublic": true,
       "source": "poll",
@@ -89,26 +91,26 @@
     {
       "forge": "forgejo",
       "instance": "code.forgejo.org",
-      "id": "1236341",
+      "id": "1264941",
       "kindRaw": "commit_repo",
       "kind": "push",
       "detail": {
         "type": "push",
         "ref": "refs/heads/renovate/renovate",
-        "before": "856ab389b3e0d90548ecf766116ce8008c60f137",
-        "after": "b7733aed317b8bff5dce8721f5ca3c8a82dea39b",
+        "before": "8385b8dea0d542e4e3f893f4f0dd2ff18ab6d2e0",
+        "after": "242e22ca611b1c0faf358ea0cf85e485bbc7e260",
         "commitCount": 1,
         "forced": false,
         "commits": [
           {
-            "sha": "b7733aed317b8bff5dce8721f5ca3c8a82dea39b",
-            "message": "fix(deps): update ghcr.io/renovatebot/renovate docker tag to v44.257.7",
+            "sha": "242e22ca611b1c0faf358ea0cf85e485bbc7e260",
+            "message": "fix(deps): update ghcr.io/renovatebot/renovate docker tag to v45.19.0",
             "author": "Renovate Bot"
           }
         ]
       },
       "summary": "viceice-bot pushed 1 commit(s) to renovate/renovate",
-      "occurredAt": "2026-11-21T10:01:47.000Z",
+      "occurredAt": "2026-12-07T12:01:04.000Z",
       "actor": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
@@ -116,14 +118,15 @@
         "id": "163",
         "avatarUrl": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
         "url": "https://code.forgejo.org/viceice-bot",
+        "typeRaw": "user",
         "isBotHint": false
       },
       "repo": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
-        "owner": "renovate",
-        "name": "renovate",
-        "externalId": "155"
+        "owner": "forgejo",
+        "name": "renovate-config",
+        "externalId": "316"
       },
       "isPublic": true,
       "source": "poll",
@@ -132,89 +135,26 @@
     {
       "forge": "forgejo",
       "instance": "code.forgejo.org",
-      "id": "1236331",
-      "kindRaw": "commit_repo",
-      "kind": "push",
-      "detail": {
-        "type": "push",
-        "ref": "refs/heads/renovate/main-docker.io-alpine-kubectl-1.x",
-        "before": "17c888c5090740fdf156ded26205c476e8f70ce4",
-        "after": "64bd0a1901ab5b2373a8c2d09803624aa7ee4c15",
-        "commitCount": 6,
-        "forced": false,
-        "commits": [
-          {
-            "sha": "64bd0a1901ab5b2373a8c2d09803624aa7ee4c15",
-            "message": "fix(deps): update docker.io/alpine/kubectl docker tag to v1.37.2",
-            "author": "Renovate Bot"
-          },
-          {
-            "sha": "3da2c6d3ce6df01d576736f5f8cc849a1320eed7",
-            "message": "chore(deps): update pnpm to v11.28.13 (main) (#135)",
-            "author": "Renovate Bot"
-          },
-          {
-            "sha": "3b249c61b6c02e318ecf55c9edf969cb70621d49",
-            "message": "chore(deps): update dependency lint-staged to v17.6.1 (main) (#134)",
-            "author": "Renovate Bot"
-          },
-          {
-            "sha": "748cb019231ba532e74a765f505aee68b4834144",
-            "message": "chore(deps): update pnpm to v11.28.12 (main) (#133)",
-            "author": "Renovate Bot"
-          },
-          {
-            "sha": "0ddfdf171e432d550f6bf0aef5cfb1c21c605b4a",
-            "message": "chore(deps): update dependency prettier to v3.10.1 (main) (#132)",
-            "author": "Renovate Bot"
-          }
-        ]
-      },
-      "summary": "viceice-bot pushed 6 commit(s) to renovate/main-docker.io-alpine-kubectl-1.x",
-      "occurredAt": "2026-11-21T04:02:03.000Z",
-      "actor": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "login": "viceice-bot",
-        "id": "163",
-        "avatarUrl": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
-        "url": "https://code.forgejo.org/viceice-bot",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "owner": "forgejo-helm",
-        "name": "forgejo-runner",
-        "externalId": "1537"
-      },
-      "isPublic": true,
-      "source": "poll",
-      "action": "other"
-    },
-    {
-      "forge": "forgejo",
-      "instance": "code.forgejo.org",
-      "id": "1236326",
+      "id": "1264934",
       "kindRaw": "commit_repo",
       "kind": "push",
       "detail": {
         "type": "push",
         "ref": "refs/heads/renovate/renovate",
-        "before": "ebb9ae88c9beb7dd5f83ffbf4664df65b32845b3",
-        "after": "856ab389b3e0d90548ecf766116ce8008c60f137",
+        "before": "d0b81674a9a2a6e07a7e75f590dff9c18bcc048c",
+        "after": "8385b8dea0d542e4e3f893f4f0dd2ff18ab6d2e0",
         "commitCount": 1,
         "forced": false,
         "commits": [
           {
-            "sha": "856ab389b3e0d90548ecf766116ce8008c60f137",
-            "message": "fix(deps): update ghcr.io/renovatebot/renovate docker tag to v44.257.6",
+            "sha": "8385b8dea0d542e4e3f893f4f0dd2ff18ab6d2e0",
+            "message": "fix(deps): update ghcr.io/renovatebot/renovate docker tag to v45.18.2",
             "author": "Renovate Bot"
           }
         ]
       },
       "summary": "viceice-bot pushed 1 commit(s) to renovate/renovate",
-      "occurredAt": "2026-11-21T04:01:42.000Z",
+      "occurredAt": "2026-12-07T11:02:40.000Z",
       "actor": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
@@ -222,14 +162,15 @@
         "id": "163",
         "avatarUrl": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
         "url": "https://code.forgejo.org/viceice-bot",
+        "typeRaw": "user",
         "isBotHint": false
       },
       "repo": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
-        "owner": "renovate",
-        "name": "renovate",
-        "externalId": "155"
+        "owner": "forgejo",
+        "name": "renovate-config",
+        "externalId": "316"
       },
       "isPublic": true,
       "source": "poll",
@@ -238,17 +179,17 @@
     {
       "forge": "forgejo",
       "instance": "code.forgejo.org",
-      "id": "1236172",
+      "id": "1264858",
       "kindRaw": "delete_branch",
       "kind": "ref",
       "action": "deleted",
       "detail": {
         "type": "ref",
-        "ref": "renovate/actionssetup-forgejo",
+        "ref": "renovate/clouds666unkai",
         "refType": "branch"
       },
-      "summary": "viceice-bot deleted branch renovate/actionssetup-forgejo",
-      "occurredAt": "2026-11-20T23:19:48.000Z",
+      "summary": "viceice-bot deleted branch renovate/clouds666unkai",
+      "occurredAt": "2026-12-07T08:05:13.000Z",
       "actor": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
@@ -256,14 +197,15 @@
         "id": "163",
         "avatarUrl": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
         "url": "https://code.forgejo.org/viceice-bot",
+        "typeRaw": "user",
         "isBotHint": false
       },
       "repo": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
-        "owner": "actions",
-        "name": "cascading-pr",
-        "externalId": "122"
+        "owner": "f3",
+        "name": "gof3",
+        "externalId": "186"
       },
       "isPublic": true,
       "source": "poll"
@@ -271,26 +213,29 @@
     {
       "forge": "forgejo",
       "instance": "code.forgejo.org",
-      "id": "1236167",
-      "kindRaw": "commit_repo",
-      "kind": "push",
-      "detail": {
-        "type": "push",
-        "ref": "refs/heads/main",
-        "before": "1f63a07a01663f2b67208b3fd935b1c967cb65f6",
-        "after": "ec98b958c61d470ce6e30ce4ded2190b9a87a73f",
-        "commitCount": 1,
-        "forced": false,
-        "commits": [
-          {
-            "sha": "ec98b958c61d470ce6e30ce4ded2190b9a87a73f",
-            "message": "Update https://code.forgejo.org/actions/setup-forgejo action to v3.2.8 (#69)",
-            "author": "Renovate Bot"
-          }
-        ]
+      "id": "1264853",
+      "kindRaw": "close_pull_request",
+      "kind": "state_change",
+      "action": "closed",
+      "thread": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "code.forgejo.org",
+          "owner": "f3",
+          "name": "gof3",
+          "externalId": "186"
+        },
+        "kind": "pull_request",
+        "number": "823"
       },
-      "summary": "viceice-bot pushed 1 commit(s) to main",
-      "occurredAt": "2026-11-20T23:19:48.000Z",
+      "detail": {
+        "type": "state_change",
+        "state": "closed"
+      },
+      "summary": "viceice-bot closed pull request 823",
+      "occurredAt": "2026-12-07T08:05:12.000Z",
       "actor": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
@@ -298,14 +243,92 @@
         "id": "163",
         "avatarUrl": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
         "url": "https://code.forgejo.org/viceice-bot",
+        "typeRaw": "user",
         "isBotHint": false
       },
       "repo": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
-        "owner": "actions",
-        "name": "cascading-pr",
-        "externalId": "122"
+        "owner": "f3",
+        "name": "gof3",
+        "externalId": "186"
+      },
+      "isPublic": true,
+      "source": "poll"
+    },
+    {
+      "forge": "forgejo",
+      "instance": "code.forgejo.org",
+      "id": "1264549",
+      "kindRaw": "delete_branch",
+      "kind": "ref",
+      "action": "deleted",
+      "detail": {
+        "type": "ref",
+        "ref": "renovate/renovate",
+        "refType": "branch"
+      },
+      "summary": "viceice-bot deleted branch renovate/renovate",
+      "occurredAt": "2026-12-07T02:02:59.000Z",
+      "actor": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "login": "viceice-bot",
+        "id": "163",
+        "avatarUrl": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
+        "url": "https://code.forgejo.org/viceice-bot",
+        "typeRaw": "user",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "owner": "infrastructure",
+        "name": "renovate-config",
+        "externalId": "395"
+      },
+      "isPublic": true,
+      "source": "poll"
+    },
+    {
+      "forge": "forgejo",
+      "instance": "code.forgejo.org",
+      "id": "1264543",
+      "kindRaw": "commit_repo",
+      "kind": "push",
+      "detail": {
+        "type": "push",
+        "ref": "refs/heads/main",
+        "before": "376a33505bb92af092d529c1504745f2a0fd7fde",
+        "after": "9c1539d83a912256675557d2512b85dad392e80b",
+        "commitCount": 1,
+        "forced": false,
+        "commits": [
+          {
+            "sha": "9c1539d83a912256675557d2512b85dad392e80b",
+            "message": "fix(deps): update data.forgejo.org/renovate/renovate docker tag to v45.17.0 (#155)",
+            "author": "Renovate Bot"
+          }
+        ]
+      },
+      "summary": "viceice-bot pushed 1 commit(s) to main",
+      "occurredAt": "2026-12-07T02:02:59.000Z",
+      "actor": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "login": "viceice-bot",
+        "id": "163",
+        "avatarUrl": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
+        "url": "https://code.forgejo.org/viceice-bot",
+        "typeRaw": "user",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "owner": "infrastructure",
+        "name": "renovate-config",
+        "externalId": "395"
       },
       "isPublic": true,
       "source": "poll",
@@ -314,8 +337,8 @@
     {
       "forge": "forgejo",
       "instance": "code.forgejo.org",
-      "id": "1236162",
-      "kindRaw": "auto_merge_pull_request",
+      "id": "1264537",
+      "kindRaw": "merge_pull_request",
       "kind": "state_change",
       "action": "merged",
       "thread": {
@@ -324,22 +347,22 @@
         "repo": {
           "forge": "forgejo",
           "instance": "code.forgejo.org",
-          "owner": "actions",
-          "name": "cascading-pr",
-          "externalId": "122"
+          "owner": "infrastructure",
+          "name": "renovate-config",
+          "externalId": "395"
         },
         "kind": "pull_request",
-        "number": "69"
+        "number": "155"
       },
       "threadSnapshot": {
-        "title": "Update https://code.forgejo.org/actions/setup-forgejo action to v3.2.8"
+        "title": "fix(deps): update data.forgejo.org/renovate/renovate docker tag to v45.17.0"
       },
       "detail": {
         "type": "state_change",
         "state": "merged"
       },
-      "summary": "viceice-bot merged pull request 69",
-      "occurredAt": "2026-11-20T23:19:48.000Z",
+      "summary": "viceice-bot merged pull request 155",
+      "occurredAt": "2026-12-07T02:02:59.000Z",
       "actor": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
@@ -347,14 +370,15 @@
         "id": "163",
         "avatarUrl": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
         "url": "https://code.forgejo.org/viceice-bot",
+        "typeRaw": "user",
         "isBotHint": false
       },
       "repo": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
-        "owner": "actions",
-        "name": "cascading-pr",
-        "externalId": "122"
+        "owner": "infrastructure",
+        "name": "renovate-config",
+        "externalId": "395"
       },
       "isPublic": true,
       "source": "poll"
@@ -362,26 +386,47 @@
     {
       "forge": "forgejo",
       "instance": "code.forgejo.org",
-      "id": "1236157",
-      "kindRaw": "commit_repo",
-      "kind": "push",
-      "detail": {
-        "type": "push",
-        "ref": "refs/heads/renovate/actionssetup-forgejo",
-        "before": "1f63a07a01663f2b67208b3fd935b1c967cb65f6",
-        "after": "7f918d6d97865bfdbec4ae4f52a86ecc96f41ca1",
-        "commitCount": 1,
-        "forced": false,
-        "commits": [
-          {
-            "sha": "7f918d6d97865bfdbec4ae4f52a86ecc96f41ca1",
-            "message": "Update https://code.forgejo.org/actions/setup-forgejo action to v3.2.8",
-            "author": "Renovate Bot"
-          }
-        ]
+      "id": "1264531",
+      "kindRaw": "comment_pull",
+      "kind": "comment",
+      "action": "created",
+      "thread": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "code.forgejo.org",
+          "owner": "infrastructure",
+          "name": "renovate-config",
+          "externalId": "395"
+        },
+        "kind": "pull_request",
+        "number": "155"
       },
-      "summary": "viceice-bot pushed 1 commit(s) to renovate/actionssetup-forgejo",
-      "occurredAt": "2026-11-20T23:01:32.000Z",
+      "detail": {
+        "type": "comment",
+        "comment": {
+          "forge": "forgejo",
+          "instance": "code.forgejo.org",
+          "thread": {
+            "forge": "forgejo",
+            "instance": "code.forgejo.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "owner": "infrastructure",
+              "name": "renovate-config",
+              "externalId": "395"
+            },
+            "kind": "pull_request",
+            "number": "155"
+          },
+          "id": "109246"
+        },
+        "body": "### Branch automerge failure\n\nThis PR was configured for branch automerge. However, this is not possible, so it has been raised as a PR instead."
+      },
+      "summary": "viceice-bot commented on pull request 155",
+      "occurredAt": "2026-12-07T02:02:59.000Z",
       "actor": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
@@ -389,55 +434,21 @@
         "id": "163",
         "avatarUrl": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
         "url": "https://code.forgejo.org/viceice-bot",
+        "typeRaw": "user",
         "isBotHint": false
       },
       "repo": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
-        "owner": "actions",
-        "name": "cascading-pr",
-        "externalId": "122"
+        "owner": "infrastructure",
+        "name": "renovate-config",
+        "externalId": "395"
       },
       "isPublic": true,
-      "source": "poll",
-      "action": "other"
-    },
-    {
-      "forge": "forgejo",
-      "instance": "code.forgejo.org",
-      "id": "1236152",
-      "kindRaw": "commit_repo",
-      "kind": "push",
-      "detail": {
-        "type": "push",
-        "ref": "refs/heads/renovate/actionssetup-forgejo",
-        "forced": false,
-        "commits": []
-      },
-      "summary": "viceice-bot pushed to renovate/actionssetup-forgejo",
-      "occurredAt": "2026-11-20T23:01:32.000Z",
-      "actor": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "login": "viceice-bot",
-        "id": "163",
-        "avatarUrl": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
-        "url": "https://code.forgejo.org/viceice-bot",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "owner": "actions",
-        "name": "cascading-pr",
-        "externalId": "122"
-      },
-      "isPublic": true,
-      "source": "poll",
-      "action": "other"
+      "source": "poll"
     }
   ],
-  "total": 15371,
+  "total": 15789,
   "cursor": {
     "nextUrl": "https://code.forgejo.org/api/v1/users/viceice-bot/activities/feeds?only-performed-by=true&limit=10&page=2"
   }

@@ -40,6 +40,7 @@
         "id": "163",
         "avatarUrl": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
         "url": "https://code.forgejo.org/viceice-bot",
+        "typeRaw": "user",
         "isBotHint": false
       },
       "assignees": [],
@@ -53,6 +54,7 @@
             "name": "Mathieu Fenniak",
             "avatarUrl": "https://code.forgejo.org/avatars/02690dbc4a237b1617d46226d6132729cd0a2534d161edd6f7788708b68654c8",
             "url": "https://code.forgejo.org/mfenniak",
+            "typeRaw": "user",
             "isBotHint": false
           },
           "state": "pending",
@@ -73,7 +75,7 @@
       ],
       "url": "https://code.forgejo.org/forgejo/runner/pulls/1765",
       "createdAt": "2026-09-30T22:03:00.000Z",
-      "updatedAt": "2026-10-29T23:00:53.000Z",
+      "updatedAt": "2026-11-25T13:17:54.000Z",
       "closedAt": "2026-10-02T02:59:30.000Z",
       "mergedAt": "2026-10-02T02:59:30.000Z",
       "mergedBy": {
@@ -84,9 +86,10 @@
         "name": "Mathieu Fenniak",
         "avatarUrl": "https://code.forgejo.org/avatars/02690dbc4a237b1617d46226d6132729cd0a2534d161edd6f7788708b68654c8",
         "url": "https://code.forgejo.org/mfenniak",
+        "typeRaw": "user",
         "isBotHint": false
       },
-      "lastActivityAt": "2026-10-29T23:00:53.000Z",
+      "lastActivityAt": "2026-11-25T13:17:54.000Z",
       "locked": false,
       "commentCount": 3,
       "branches": {
@@ -103,7 +106,7 @@
         },
         "base": {
           "ref": "main",
-          "sha": "dcd6b485a7ac9b96cbfbd1ef1e1d133afc31e2eb"
+          "sha": "9de539783766c849062fbe31e62f578ef8e63333"
         },
         "mergeCommitSha": "c4a92ffa5e3a400ae7e9c40a2914e649eb338ad7"
       },

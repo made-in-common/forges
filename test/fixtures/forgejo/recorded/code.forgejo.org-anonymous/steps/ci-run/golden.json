@@ -8,27 +8,26 @@
       "owner": "forgejo",
       "name": "runner"
     },
-    "id": "201406"
+    "id": "204183"
   },
-  "name": "test-multi-platform.yml",
-  "state": "failure",
-  "stateRaw": "failure",
-  "number": "24188",
-  "eventRaw": "schedule",
-  "branch": "main",
-  "sha": "dcd6b485a7ac9b96cbfbd1ef1e1d133afc31e2eb",
-  "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24188",
+  "name": "test.yml",
+  "state": "success",
+  "stateRaw": "success",
+  "number": "24730",
+  "eventRaw": "pull_request",
+  "sha": "73c0793afec76bd8c6287a103839b384c1a03e68",
+  "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24730",
   "actor": {
     "forge": "forgejo",
     "instance": "code.forgejo.org",
-    "login": "forgejo-actions",
-    "id": "-2",
-    "name": "Forgejo Actions",
-    "avatarUrl": "https://code.forgejo.org/assets/img/avatar_default.png",
-    "url": "https://code.forgejo.org/forgejo-actions",
-    "isBotHint": true
+    "login": "viceice-bot",
+    "id": "163",
+    "avatarUrl": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
+    "url": "https://code.forgejo.org/viceice-bot",
+    "typeRaw": "user",
+    "isBotHint": false
   },
-  "createdAt": "2026-11-20T12:00:16.000Z",
-  "startedAt": "2026-11-20T12:00:29.000Z",
-  "completedAt": "2026-11-20T12:58:07.000Z"
+  "createdAt": "2026-12-07T00:04:13.000Z",
+  "startedAt": "2026-12-07T00:29:01.000Z",
+  "completedAt": "2026-12-07T01:14:21.000Z"
 }

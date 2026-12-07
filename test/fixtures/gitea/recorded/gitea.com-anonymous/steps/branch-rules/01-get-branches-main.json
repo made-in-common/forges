@@ -9,13 +9,13 @@
     "body": {
       "name": "main",
       "commit": {
-        "id": "fb49fb39e4fdc353af5147ded9ae8e21736d28d9944b116d9402c30b85cdb7b0",
-        "message": "fix(auth): shut down the OAuth callback server gracefully (#130)\n\nWait for callback responses before closing connections to avoid\nintermittent browser EOF errors. Bound shutdown to one second\nand cover active responses, forced closure after cancellation,\nand the complete browser response.\n\nAssisted-by: pi:gpt-6.1-sol\nCo-authored-by: bircni <redacted@example.invalid>\nReviewed-on: https://gitea.com/gitea/cli/pulls/130\nReviewed-by: bircni <redacted@example.invalid>\nCo-authored-by: Matěj Cepl <redacted@example.invalid>\n",
-        "url": "https://gitea.com/gitea/cli/commit/fb49fb39e4fdc353af5147ded9ae8e21736d28d9944b116d9402c30b85cdb7b0",
+        "id": "9cf7d40f729c96489e0257bee815d55c705b76974135ee5db14d6feefb95b773",
+        "message": "feat: add gt skill to install agent skills from repositories (preview) (#59)\n\nCo-authored-by: Lunny Xiao <redacted@example.invalid>\n",
+        "url": "https://gitea.com/gitea/cli/commit/9cf7d40f729c96489e0257bee815d55c705b76974135ee5db14d6feefb95b773",
         "author": {
-          "name": "Matěj Cepl",
+          "name": "Lunny Xiao",
           "email": "redacted@example.invalid",
-          "username": "mcepl"
+          "username": "lunny"
         },
         "committer": {
           "name": "bircni",
@@ -29,7 +29,7 @@
           "signer": null,
           "payload": ""
         },
-        "timestamp": "2026-11-20T17:50:38Z",
+        "timestamp": "2026-11-30T18:55:16Z",
         "added": null,
         "removed": null,
         "modified": null

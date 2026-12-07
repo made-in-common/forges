@@ -7,24 +7,24 @@
     "status": 200,
     "headers": {
       "link": "<https://gitea.com/api/v1/repos/gitea/cli/branches?limit=3&page=2>; rel=\"next\",<https://gitea.com/api/v1/repos/gitea/cli/branches?limit=3&page=2>; rel=\"last\"",
-      "x-total-count": "5"
+      "x-total-count": "6"
     },
     "body": [
       {
-        "name": "main",
+        "name": "renovate/dependencies",
         "commit": {
-          "id": "fb49fb39e4fdc353af5147ded9ae8e21736d28d9944b116d9402c30b85cdb7b0",
-          "message": "fix(auth): shut down the OAuth callback server gracefully (#130)\n\nWait for callback responses before closing connections to avoid\nintermittent browser EOF errors. Bound shutdown to one second\nand cover active responses, forced closure after cancellation,\nand the complete browser response.\n\nAssisted-by: pi:gpt-6.1-sol\nCo-authored-by: bircni <redacted@example.invalid>\nReviewed-on: https://gitea.com/gitea/cli/pulls/130\nReviewed-by: bircni <redacted@example.invalid>\nCo-authored-by: Matěj Cepl <redacted@example.invalid>\n",
-          "url": "https://gitea.com/gitea/cli/commit/fb49fb39e4fdc353af5147ded9ae8e21736d28d9944b116d9402c30b85cdb7b0",
+          "id": "04bb5b2de0a6a776160118f166894b92ff86ce88fa26343789092e442b2be1c3",
+          "message": "chore(deps): update dependencies\n",
+          "url": "https://gitea.com/gitea/cli/commit/04bb5b2de0a6a776160118f166894b92ff86ce88fa26343789092e442b2be1c3",
           "author": {
-            "name": "Matěj Cepl",
+            "name": "Renovate Bot",
             "email": "redacted@example.invalid",
-            "username": "mcepl"
+            "username": "renovate-bot"
           },
           "committer": {
-            "name": "bircni",
+            "name": "Renovate Bot",
             "email": "redacted@example.invalid",
-            "username": "bircni"
+            "username": "renovate-bot"
           },
           "verification": {
             "verified": false,
@@ -33,30 +33,25 @@
             "signer": null,
             "payload": ""
           },
-          "timestamp": "2026-11-20T17:50:38Z",
+          "timestamp": "2026-12-07T06:03:26Z",
           "added": null,
           "removed": null,
           "modified": null
         },
-        "protected": true,
+        "protected": false,
         "required_approvals": 0,
-        "enable_status_check": true,
-        "status_check_contexts": [
-          "Test / Lint Build And Unit Coverage (pull_request)",
-          "Test / Integration Test (pull_request)",
-          "Test / Unit Test On Windows (pull_request)",
-          "pr-title / lint-pr-title (pull_request)"
-        ],
+        "enable_status_check": false,
+        "status_check_contexts": [],
         "user_can_push": false,
         "user_can_merge": false,
         "effective_branch_protection_name": ""
       },
       {
-        "name": "build/go-1.27.4",
+        "name": "gitea-29-fixes",
         "commit": {
-          "id": "abe3788c2105090a59e04c6938fbf75d436b9e393817f142b248d5d267cc42ff",
-          "message": "build: update Go toolchain to 1.27.4\n\nAssisted-by: Claude Code:claude-opus-5-5\n",
-          "url": "https://gitea.com/gitea/cli/commit/abe3788c2105090a59e04c6938fbf75d436b9e393817f142b248d5d267cc42ff",
+          "id": "a391a67f0a6effc1d66bb425d32e228644957e75ebbcef9813412191b487c678",
+          "message": "fix: count running and custom commit statuses as pending\n\nGitea 29 adds the running commit status state and accepts custom states,\nwhich its combined status counts as pending. gt counted them as failing,\nso gt pr checks and gt commit status exited 1 while CI was still running.\n\nAlso drop the dry-run entry for the removed unadopted repositories API\nand accept the new commitstatus token scopes.\n\nAssisted-by: Claude Code:claude-opus-5-5\n",
+          "url": "https://gitea.com/gitea/cli/commit/a391a67f0a6effc1d66bb425d32e228644957e75ebbcef9813412191b487c678",
           "author": {
             "name": "bircni",
             "email": "redacted@example.invalid",
@@ -70,15 +65,15 @@
           "verification": {
             "verified": true,
             "reason": "bircni / 9BA6A5FDF1283D78",
-            "signature": "-----BEGIN PGP SIGNATURE-----\n\niQHPBAABCAA5FiEEQmEm+vLCz6G+6pICm6al/fEoPXgFAmrzXUMbFIAAAAAABAAO\nbWFudTIsMi41KzEuMTIsMCwzAAoJEJumpf3xKD14j04L/Rror+lAyH5ssqQEt9vF\nAjKc4/zsS5UFWJ82tOEqHz48fvnSpG23CLArSPzw6x3I8cNo/kllLT+9iGq2ASPa\nyA8d0mjGrbiks+yFuY/xcv1pCBq1/9CQb0FdaMwRtIjKhiTbNSbtd+WGBxECeQtj\nPYImKl2oPqzhGkv5JEla2wLYsKpF9Ecm+QHlAJLeSrvhVJ0udwXhR06OpOtWHfnx\nrUago9VzoQtJlmvjRzbwElLaPz9Bq2Ft2SImCoX4LNDVyD/Xl7fWtfJ0IMwGNxnC\n7RCAZRuqwDr+awTHRhBO7j8iludrb4zuO4cq1VvDhjLQp1vChxXmk7e3T1Vc/ep1\nvw226Ov5OvdZKFB45/K5FUbRqDXjdlr7n79LF8bP0ALMc4NN7gtUdwfPFtcGflQm\nTRLFhDXyXagA7RZpbmeIzbCgtCjBXlj9DVGkaTV3rg0E+mhLtmObjBrnh1P3pL/a\nL+z3puuQVcukSo91/DAzX171/XnxHs2laost0K+zKq2BCg==\n=KCU2\n-----END PGP SIGNATURE-----",
+            "signature": "-----BEGIN PGP SIGNATURE-----\n\niQHPBAABCAA5FiEEQmEm+vLCz6G+6pICm6al/fEoPXgFAmsSo3MbFIAAAAAABAAO\nbWFudTIsMi41KzEuMTIsMCwzAAoJEJumpf3xKD14OxcMAOTns/ghe2uqazOzj5X8\nsBQkPVRZCK0JpPyreVC56UoBx74wLFRVhFWEbGDrCGC2Tj+fMVSl0jupkj/Qi5Lx\nqHei1/H5Pw0Sd7UA3Z36OLMKe5l6W+IWP/gwLnKbWIuhQRE6u/VIBJpoMnlh7j++\nX/O0SsK0OWokAjnBjV+qKiNA22Boo6PgUIt/b+6eU2pkBkj6QTprOFMYfdEZ0ywM\nbq75ayhGyBnAtwuZK1wsxeUNXGDSwotgZu64yi7wFxdQA/tjiRP8p02C4TYY/ncJ\naS6V3GzStw18S1YwxeKx0jfqdf3D1tseXHmnEhApEYx4LBsdC5VPIlQpmxeqsFXl\ngPTfqQ5Nr7aTtC0vQZ2rtXQ0rDp/vGMXIKif5LDR4ORgWEzLH7Ck8TBeKjnrxGu/\nhi/VZN42zG2lso3faAGFUy4jakMO2/IWcgtMKD69lyENj9EaQkg1I4k5zmkfgbg7\n6PWKW6M6RU6t6Hd6wAEUq3u3SkKNPra4gOhpsug33coyXg==\n=sDcO\n-----END PGP SIGNATURE-----",
             "signer": {
               "name": "bircni",
               "email": "redacted@example.invalid",
               "username": "bircni"
             },
-            "payload": "tree e61fb76a50d86bf1cb3d0dbeee3fe36757096ad8925af680280031d45a48f14f\nparent 44a4491137259f2bae2be355137e5118749f3bd74e3bc74066cdfb65d85f390d\nauthor bircni <redacted@example.invalid> 1794334019 +0100\ncommitter bircni <redacted@example.invalid> 1794334019 +0100\n\nbuild: update Go toolchain to 1.27.4\n\nAssisted-by: Claude Code:claude-opus-5-5\n"
+            "payload": "tree 17a00b10592b5d34baf5f33e7cc3acc30f998e748fd864778528bb627189cac2\nparent 9cf7d40f729c96489e0257bee815d55c705b76974135ee5db14d6feefb95b773\nauthor bircni <redacted@example.invalid> 1796383603 +0100\ncommitter bircni <redacted@example.invalid> 1796383603 +0100\n\nfix: count running and custom commit statuses as pending\n\nGitea 29 adds the running commit status state and accepts custom states,\nwhich its combined status counts as pending. gt counted them as failing,\nso gt pr checks and gt commit status exited 1 while CI was still running.\n\nAlso drop the dry-run entry for the removed unadopted repositories API\nand accept the new commitstatus token scopes.\n\nAssisted-by: Claude Code:claude-opus-5-5\n"
           },
-          "timestamp": "2026-11-10T19:06:59+01:00",
+          "timestamp": "2026-12-04T12:26:43+01:00",
           "added": null,
           "removed": null,
           "modified": null
@@ -92,20 +87,20 @@
         "effective_branch_protection_name": ""
       },
       {
-        "name": "feat/skill-command",
+        "name": "main",
         "commit": {
-          "id": "e34b66903fa2db878f62833d547be2c18721888d164c69c11e1fd7213db2821f",
-          "message": "test: cover gt skill on a real Gitea\n\nThe integration test installs, previews, lists and updates skills of a\nrepository on the disposable Gitea 28 instance: one skill and all of\nthem, the refusal of a skill whose name does not match its directory,\nupdate with --dry-run, --pin and --unpin, the user and project scopes of\nan agent, and a skill read from a local directory.\n\nAssisted-by: Codet:agent\n",
-          "url": "https://gitea.com/gitea/cli/commit/e34b66903fa2db878f62833d547be2c18721888d164c69c11e1fd7213db2821f",
+          "id": "9cf7d40f729c96489e0257bee815d55c705b76974135ee5db14d6feefb95b773",
+          "message": "feat: add gt skill to install agent skills from repositories (preview) (#59)\n\nCo-authored-by: Lunny Xiao <redacted@example.invalid>\n",
+          "url": "https://gitea.com/gitea/cli/commit/9cf7d40f729c96489e0257bee815d55c705b76974135ee5db14d6feefb95b773",
           "author": {
             "name": "Lunny Xiao",
             "email": "redacted@example.invalid",
             "username": "lunny"
           },
           "committer": {
-            "name": "Lunny Xiao",
+            "name": "bircni",
             "email": "redacted@example.invalid",
-            "username": "lunny"
+            "username": "bircni"
           },
           "verification": {
             "verified": false,
@@ -114,15 +109,20 @@
             "signer": null,
             "payload": ""
           },
-          "timestamp": "2026-11-05T12:46:27-08:00",
+          "timestamp": "2026-11-30T18:55:16Z",
           "added": null,
           "removed": null,
           "modified": null
         },
-        "protected": false,
+        "protected": true,
         "required_approvals": 0,
-        "enable_status_check": false,
-        "status_check_contexts": [],
+        "enable_status_check": true,
+        "status_check_contexts": [
+          "Test / Lint Build And Unit Coverage (pull_request)",
+          "Test / Integration Test (pull_request)",
+          "Test / Unit Test On Windows (pull_request)",
+          "pr-title / lint-pr-title (pull_request)"
+        ],
         "user_can_push": false,
         "user_can_merge": false,
         "effective_branch_protection_name": ""

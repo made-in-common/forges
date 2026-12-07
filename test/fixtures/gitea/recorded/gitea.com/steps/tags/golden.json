@@ -1,19 +1,19 @@
 {
   "items": [
     {
+      "name": "v2.1.0",
+      "sha": "9cf7d40f729c96489e0257bee815d55c705b76974135ee5db14d6feefb95b773"
+    },
+    {
       "name": "v2.0.0",
       "sha": "2c36ce96a1efd1bcd06264b2f62160c49feb6fe32705c78264c45c8bd3442d25"
     },
     {
       "name": "v1.2.0",
       "sha": "44a4491137259f2bae2be355137e5118749f3bd74e3bc74066cdfb65d85f390d"
-    },
-    {
-      "name": "v1.1.0",
-      "sha": "44915d28a19d0504ace8b21b6eb5439c02cea16f9e493971a38c0aa35358f6ca"
     }
   ],
-  "total": 7,
+  "total": 8,
   "cursor": {
     "nextUrl": "https://gitea.com/api/v1/repos/gitea/cli/tags?limit=3&page=2"
   }

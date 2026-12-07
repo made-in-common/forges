@@ -103,7 +103,7 @@
         "fast_forward_only"
       ],
       "defaultMergeMethod": "merge",
-      "deleteBranchOnMerge": false,
+      "deleteBranchOnMerge": true,
       "features": {
         "issues": true,
         "pullRequests": true,
@@ -159,8 +159,8 @@
       "language": "Go",
       "homepage": "https://gitea.com/gitea/cli",
       "licence": "MIT",
-      "stars": 279,
-      "forks": 152,
+      "stars": 280,
+      "forks": 151,
       "watchers": 76,
       "mergeMethods": [
         "squash"
@@ -184,7 +184,7 @@
       }
     }
   ],
-  "total": 59,
+  "total": 61,
   "cursor": {
     "nextUrl": "https://gitea.com/api/v1/users/gitea/repos?limit=3&page=2"
   },

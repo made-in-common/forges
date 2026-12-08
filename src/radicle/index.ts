@@ -337,23 +337,63 @@ function setupRadicle({ origin, fetcher, baseUrl }: ProviderContext<RadicleOptio
       : page
   }
 
+  /** The newest commit of `base`'s history that `head`'s has too, and how many `base` commits come before it. */
+  async function mergeBase(repoRef: RepoRef, base: string, headHistory: Set<string>, signal?: AbortSignal): Promise<{ sha?: string, behindBy: number }> {
+    let behindBy = 0
+    for (let index = 0; ; index++) {
+      const items = await json<RadicleCommit[]>(`${repoPath(repoRef)}/commits`, { parent: base, page: index, perPage: MAX_PAGE }, signal)
+      for (const commit of items) {
+        if (headHistory.has(commit.id)) {
+          return { sha: commit.id, behindBy }
+        }
+        behindBy++
+      }
+      if (items.length < MAX_PAGE) {
+        return { behindBy }
+      }
+    }
+  }
+
   async function compare(repoRef: RepoRef, base: string, head: string, options: CompareOptions = {}): Promise<Comparison> {
-    const [baseSha, headSha] = await Promise.all([
+    const [baseSha, headSha] = (await Promise.all([
       shaOf(repoRef, base, options.signal),
       shaOf(repoRef, head, options.signal),
-    ])
-    const raw = await json<RadicleComparison>(`${repoPath(repoRef)}/diff/${baseSha}/${headSha}`, undefined, options.signal)
+    ])).map(sha => sha.toLowerCase()) as [string, string]
+    const diff = (from: string) => json<RadicleComparison>(`${repoPath(repoRef)}/diff/${from}/${headSha}`, undefined, options.signal)
+    let raw = await diff(baseSha)
+    let behindBy = 0
+    let mergeBaseSha: string | undefined = baseSha
+    // httpd walks head's history until it meets base, and returns all of it when base is not in it.
+    if (baseSha !== headSha && !raw.commits.some(commit => commit.parents.includes(baseSha))) {
+      ({ sha: mergeBaseSha, behindBy } = await mergeBase(repoRef, baseSha, new Set(raw.commits.map(commit => commit.id)), options.signal))
+      if (mergeBaseSha === headSha) {
+        raw = {
+          diff: {
+            files: [],
+            stats: { filesChanged: 0, insertions: 0, deletions: 0 },
+          },
+          commits: [],
+        }
+      }
+      else if (mergeBaseSha) {
+        raw = await diff(mergeBaseSha)
+      }
+    }
     const commits = raw.commits.map(commit => toCommit(origin, repoRef, commit, webUrl))
     return {
       base: baseSha,
       head: headSha,
       aheadBy: commits.length,
+      behindBy,
       commits: options.commitLimit === undefined
         ? commits
         : commits.slice(0, options.commitLimit),
       files: options.files === false
         ? []
         : raw.diff.files.map(toChangedFile),
+      ...mergeBaseSha
+        ? { mergeBaseSha }
+        : {},
       raw,
     }
   }

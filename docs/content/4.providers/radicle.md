@@ -61,6 +61,8 @@ Patches have revisions. `threads.files()` and `threads.commits()` read the lates
 
 httpd only accepts full commit SHAs. The provider resolves branches, tags and `HEAD` through the canonical refs agreed on by delegates. `contents.branches()` and `contents.tags()` list those refs. A name outside them rejects with `NotFoundError`.
 
+httpd diffs two commits directly and reports no merge base. When `head` does not descend from `base`, `contents.compare()` finds the merge base by paging through the history of `base`, one request per 100 commits, and compares from there.
+
 httpd reports no totals. The cursor is a page number, and a listing ends at the first short page. Each page holds at most 100 items.
 
 ## Web URLs

@@ -1,0 +1,877 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://seed.radicle.dev/api/v1/repos/rad:z2UcCU1LgMshWvXj6hXSDDrwB8q8M/commits?parent=c6d10d40f5aadaa1898f65b8d77ca524336cb1f9&page=0&perPage=100"
+  },
+  "response": {
+    "status": 200,
+    "headers": {},
+    "body": [
+      {
+        "id": "c6d10d40f5aadaa1898f65b8d77ca524336cb1f9",
+        "author": {
+          "name": "Daniel Norman",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "feat: add --latest flag to get the latest job run",
+        "description": "",
+        "parents": [
+          "d462bc66d02e984671b45dac387d45c760c562d5"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1781012845
+        }
+      },
+      {
+        "id": "d462bc66d02e984671b45dac387d45c760c562d5",
+        "author": {
+          "name": "Daniel Norman",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "feat: add support for shorthand oids in show",
+        "description": "",
+        "parents": [
+          "ea565f777c3fadc9b96e191874e05957475be310"
+        ],
+        "committer": {
+          "name": "Daniel Norman",
+          "email": "redacted@example.invalid",
+          "time": 1780315171
+        }
+      },
+      {
+        "id": "ea565f777c3fadc9b96e191874e05957475be310",
+        "author": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "chore: Release radicle-job 0.6.0",
+        "description": "",
+        "parents": [
+          "b736670212593c5da0a76b5b98737f76e5322671"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1778139924
+        }
+      },
+      {
+        "id": "b736670212593c5da0a76b5b98737f76e5322671",
+        "author": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "chore: Add test-log for automatic log output on test failures",
+        "description": "Add test-log dev-dependency and import it in the test module so that\nall #[test] functions automatically capture log output, displaying it\nonly when a test fails. Note that `RUST_LOG` needs to be set when\nrunning the tests to see the log output.",
+        "parents": [
+          "9d951a17a5a18907e1db9ef6d32a8439f3ff5f32"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1778139772
+        }
+      },
+      {
+        "id": "9d951a17a5a18907e1db9ef6d32a8439f3ff5f32",
+        "author": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "chore: Add log crate with debug and warn statements",
+        "description": "Add structured logging throughout the COB evaluation and mutation\npaths to aid debugging:\n\n- debug: job creation, root initialisation, op application, run\n  insertion, finishing, and log-setting\n- warn: no-op situations like duplicate runs, missing nodes, or\n  missing UUIDs",
+        "parents": [
+          "536de308967646831d81d2bc807f6cede24aaf99"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1778139741
+        }
+      },
+      {
+        "id": "536de308967646831d81d2bc807f6cede24aaf99",
+        "author": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "chore: Update radicle to 0.24.0",
+        "description": "Update to `radicle-0.24.0`. This update introduces the change of the\n`radicle::cob::store` API changes. The `Store` structure now requires\nan `Access` parameter. This is fulfilled by `access::ReadOnly` or\n`access::WriteAs`. `ReadOnly` is trivially constructed, and provides\nread access to `Jobs`. `WriteAs` is constructed with the signer of the\nnode, and provides read and write access to `Jobs`. Since the signer\nis provided at construction, it is no longer needed to be passed into\n`Jobs` operations.\n\nThis necessarily updates the MSRV to 1.86.0 since transitive crates\nrequired a later version.",
+        "parents": [
+          "4d37a30cb38c5d818a2169f57d28b35a943dbe5e"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1778139706
+        }
+      },
+      {
+        "id": "4d37a30cb38c5d818a2169f57d28b35a943dbe5e",
+        "author": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "MSRV: Update to 1.85.1",
+        "description": "The MSRV is found to be 1.85.1",
+        "parents": [
+          "13062baa49e022883da0508b77b5bc02e784f13d"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1774113310
+        }
+      },
+      {
+        "id": "13062baa49e022883da0508b77b5bc02e784f13d",
+        "author": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "Update to 0.5.2",
+        "description": "",
+        "parents": [
+          "b3f5b1c3bf42154bfb0d13de5a06e5822c1ce6b0"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1774112869
+        }
+      },
+      {
+        "id": "b3f5b1c3bf42154bfb0d13de5a06e5822c1ce6b0",
+        "author": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "flake: add cargo-semver-checks",
+        "description": "",
+        "parents": [
+          "8dd498f2efa92d5961f0ce612a15cc8fef52c218"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1774112571
+        }
+      },
+      {
+        "id": "8dd498f2efa92d5961f0ce612a15cc8fef52c218",
+        "author": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "radicle: Update to 0.22",
+        "description": "",
+        "parents": [
+          "8799f728bc1b2e8d1824d2e06557059f8c82127d"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1774112337
+        }
+      },
+      {
+        "id": "8799f728bc1b2e8d1824d2e06557059f8c82127d",
+        "author": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "radicle-job: Release 0.5.1",
+        "description": "",
+        "parents": [
+          "ea277ab590ba83eb3ee1868c966de2251ff1d91c"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1772786021
+        }
+      },
+      {
+        "id": "ea277ab590ba83eb3ee1868c966de2251ff1d91c",
+        "author": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "chore: explicit to chrono-0.4.42",
+        "description": "The crate uses [`DateTime::from_timestamp_secs`], which is introduced\nin 0.4.42. Be explicit about requiring that version.\n\n[`DateTime::from_timestamp_secs`]: https://docs.rs/chrono/0.4.42/chrono/struct.DateTime.html#method.from_timestamp_secs",
+        "parents": [
+          "fd69685db8265b4de888d5dcd3de8a24071d289d"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1772785858
+        }
+      },
+      {
+        "id": "fd69685db8265b4de888d5dcd3de8a24071d289d",
+        "author": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "fix: Use loop in FindByCommit::next to avoid stack overflow",
+        "description": "Use an iterative loop with `return` and `continue` to avoid stack overflow.\nA stack overflow could have occurred due to the recursion, and\npotentially many jobs.",
+        "parents": [
+          "07feea6ea1a877bc5c70f4973d13c823038f4f7e"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1772785858
+        }
+      },
+      {
+        "id": "07feea6ea1a877bc5c70f4973d13c823038f4f7e",
+        "author": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "radicle-job: Release 0.5.0",
+        "description": "",
+        "parents": [
+          "57f2ad075792d8d6a48b4e9eab5d25aa0fca6498"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1772646942
+        }
+      },
+      {
+        "id": "57f2ad075792d8d6a48b4e9eab5d25aa0fca6498",
+        "author": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "chore: update to radicle to 0.21.0",
+        "description": "Update the `radicle` crate to 0.21.0.\n\nThis requires the MSRV to be updated to 1.85.0.",
+        "parents": [
+          "e37ff3447ec38823361c71910455bec5ad74035c"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1772646675
+        }
+      },
+      {
+        "id": "e37ff3447ec38823361c71910455bec5ad74035c",
+        "author": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "cli: add timestamp to output",
+        "description": "With the Run storing the timestamp, it can be added to the CLI output\nas well.\n\nWhen pretty printing the timestamp, `chrono` is used to have a\ndate-time format.",
+        "parents": [
+          "c2697d78543ec59a072b0561edbe88e62f6c90a3"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1766934989
+        }
+      },
+      {
+        "id": "c2697d78543ec59a072b0561edbe88e62f6c90a3",
+        "author": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "lib: add timestamp to Run",
+        "description": "For each Run, the timestamp can be easily tracked using the\noperation's timestamp. This field is added to Run to provide more\ninformation to end users.",
+        "parents": [
+          "525dc9a9e43217e038aa26a1dcb082ada32f1192"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1766934918
+        }
+      },
+      {
+        "id": "525dc9a9e43217e038aa26a1dcb082ada32f1192",
+        "author": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "Release 0.4.0",
+        "description": "",
+        "parents": [
+          "1ac2251ac8b08dcbd23e3d72fde03e0485d93352"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1760957357
+        }
+      },
+      {
+        "id": "1ac2251ac8b08dcbd23e3d72fde03e0485d93352",
+        "author": {
+          "name": "Defelo",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "feat: add --version flag",
+        "description": "",
+        "parents": [
+          "8935de56d3bd09c8f512472eb811326615c53728"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1759931623
+        }
+      },
+      {
+        "id": "8935de56d3bd09c8f512472eb811326615c53728",
+        "author": {
+          "name": "Sebastian Martinez",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "chore: update radicle 0.20.0",
+        "description": "",
+        "parents": [
+          "6a23756c2ea6b1d6e23f0778ec81851db6e7df54"
+        ],
+        "committer": {
+          "name": "Sebastian Martinez",
+          "email": "redacted@example.invalid",
+          "time": 1759931172
+        }
+      },
+      {
+        "id": "6a23756c2ea6b1d6e23f0778ec81851db6e7df54",
+        "author": {
+          "name": "Lars Wirzenius",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "fix(src/bin/radicle-job.rs): add missing elided hidden lifetime",
+        "description": "The elided hidden lifetime in the return type can lead to confusion,\nand from Rust 1.89.0 the compiler warns about it by default. Avoid the\nwarning by making the elided lifetime explicit.\n\nThe release blog post explains this:\nhttps://blog.rust-lang.org/2025/08/07/Rust-1.89.0/#mismatched-lifetime-syntaxes-lint\n\nSigned-off-by: Lars Wirzenius <redacted@example.invalid>",
+        "parents": [
+          "127f2e281afcaa12aea60ca491fde01f4b642c71"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1755615068
+        }
+      },
+      {
+        "id": "127f2e281afcaa12aea60ca491fde01f4b642c71",
+        "author": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "chore: Release radicle-job version 0.3.0",
+        "description": "",
+        "parents": [
+          "19df819950d35a97039b6e20316f6cdaf66e1075"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1755254079
+        }
+      },
+      {
+        "id": "19df819950d35a97039b6e20316f6cdaf66e1075",
+        "author": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "chore: update CHANGELOG for v0.3.0",
+        "description": "",
+        "parents": [
+          "648bdb82e5c939554d0a92712a99f6c78c6a8172"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1755254040
+        }
+      },
+      {
+        "id": "648bdb82e5c939554d0a92712a99f6c78c6a8172",
+        "author": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "chore(nix): add cargo-release",
+        "description": "Adding `cargo-release` for managing crate releases",
+        "parents": [
+          "979476291c035d4bc4e3f92187fadedfc3daef65"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1755253769
+        }
+      },
+      {
+        "id": "979476291c035d4bc4e3f92187fadedfc3daef65",
+        "author": {
+          "name": "Sebastian Martinez",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "chore: radicle 0.18.0",
+        "description": "",
+        "parents": [
+          "857df23f49ecd785da280c674dfda047f62b9446"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1755248827
+        }
+      },
+      {
+        "id": "857df23f49ecd785da280c674dfda047f62b9446",
+        "author": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "chore: v0.2.0 crates release",
+        "description": "",
+        "parents": [
+          "edf0eed0a5637924e17b66ee4b3e382de2844656"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1753274888
+        }
+      },
+      {
+        "id": "edf0eed0a5637924e17b66ee4b3e382de2844656",
+        "author": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "chore: add CHANGELOG.md",
+        "description": "",
+        "parents": [
+          "b9d8df7d33df0db25f05a6696935eb0e6f82ae57"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1753274481
+        }
+      },
+      {
+        "id": "b9d8df7d33df0db25f05a6696935eb0e6f82ae57",
+        "author": {
+          "name": "Rūdolfs Ošiņš",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "chore: radicle 0.16.1",
+        "description": "Update the `radicle` dependency to `0.16.1`.",
+        "parents": [
+          "8530300d045448b7b7173d8a5280d18e493edbbb"
+        ],
+        "committer": {
+          "name": "Rūdolfs Ošiņš",
+          "email": "redacted@example.invalid",
+          "time": 1753273418
+        }
+      },
+      {
+        "id": "8530300d045448b7b7173d8a5280d18e493edbbb",
+        "author": {
+          "name": "Richard Levitte",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "feat: add --pretty to 'rad-job show'",
+        "description": "This involves moving pretty-printing of individual jobs from\ndisplay::Jobs to display::Job.\n\nSigned-off-by: Richard Levitte <redacted@example.invalid>",
+        "parents": [
+          "841ea446c09563b642ae805f3626d6eac5884e69"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1752831340
+        }
+      },
+      {
+        "id": "841ea446c09563b642ae805f3626d6eac5884e69",
+        "author": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "feat: add program to manipulate and inspect job COBs",
+        "description": "",
+        "parents": [
+          "4e85d1cef3bd6d06ed4c2ad99cf0f8701c2a32bf"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1752831318
+        }
+      },
+      {
+        "id": "4e85d1cef3bd6d06ed4c2ad99cf0f8701c2a32bf",
+        "author": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "feat: display module",
+        "description": "Adds a `display` module to hold types that are useful in tools that can display\ndata, e.g. a `rad-job` CLI",
+        "parents": [
+          "0c82a9a934564c825dbdc2d9b3d38ae314d217f0"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1752824351
+        }
+      },
+      {
+        "id": "0c82a9a934564c825dbdc2d9b3d38ae314d217f0",
+        "author": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "feat: add FindByCommit iterator",
+        "description": "Introducing a `FindByCommit` iterator, which can be constructed using\n`Jobs::find_by_commit`.\n\nThis allows the caller to supply a `git::Oid` and get back an `Iterator` of all\n`Job`s that are running for that commit.",
+        "parents": [
+          "574129a2d0008294818aa99ba99b3ad64ffdaeab"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1752824351
+        }
+      },
+      {
+        "id": "574129a2d0008294818aa99ba99b3ad64ffdaeab",
+        "author": {
+          "name": "Lars Wirzenius",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "fix: inline variable in format string",
+        "description": "This is now considered idiomatic Rust style. Found by clippy in Rust\n1.88, but will work with Rust 1.84.1.\n\nSigned-off-by: Lars Wirzenius <redacted@example.invalid>",
+        "parents": [
+          "68cac715acaa4b2a8f8a01b590f5807f0aaa2286"
+        ],
+        "committer": {
+          "name": "Lars Wirzenius",
+          "email": "redacted@example.invalid",
+          "time": 1751265428
+        }
+      },
+      {
+        "id": "68cac715acaa4b2a8f8a01b590f5807f0aaa2286",
+        "author": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "fix: add https:// to homepage",
+        "description": "",
+        "parents": [
+          "83edfbc761795beffc348ca20073c0a4d5290df1"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1749720621
+        }
+      },
+      {
+        "id": "83edfbc761795beffc348ca20073c0a4d5290df1",
+        "author": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "fix: MSRV of 1.84",
+        "description": "It would seem like the crate `base64ct` bumped their MSRV to 1.85 and added the\nnew edition:\n\n- https://github.com/RustCrypto/formats/commit/ea10f3b1337faf08f14ba3e25edde10cad2dd07e\n- https://github.com/RustCrypto/formats/pull/1859/files\n\nThis blocks us from publishing using `rust-version = 1.82`. We bump to `1.84` to\nallow us to publish the crate.",
+        "parents": [
+          "94f74a8fd209683304671c9acd40651f328b37ec"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1749720265
+        }
+      },
+      {
+        "id": "94f74a8fd209683304671c9acd40651f328b37ec",
+        "author": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "chore: add homepage and repository",
+        "description": "",
+        "parents": [
+          "5b86be0fbc94a3728fb5c7a1964648021e85c7de"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1749716455
+        }
+      },
+      {
+        "id": "5b86be0fbc94a3728fb5c7a1964648021e85c7de",
+        "author": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "chore: add README file",
+        "description": "",
+        "parents": [
+          "0ce659a60bf964bb704f0f18967c0409bb7193cd"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1749708574
+        }
+      },
+      {
+        "id": "0ce659a60bf964bb704f0f18967c0409bb7193cd",
+        "author": {
+          "name": "Lars Wirzenius",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "fix: allow accessing the log URL for a run",
+        "description": "Signed-off-by: Lars Wirzenius <redacted@example.invalid>",
+        "parents": [
+          "4512b1091fdb41ea508d3a9dc732e18aa5d263ec"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1749650908
+        }
+      },
+      {
+        "id": "4512b1091fdb41ea508d3a9dc732e18aa5d263ec",
+        "author": {
+          "name": "Lars Wirzenius",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "fix: make JobId (de)serializable",
+        "description": "This makes it easier to embed in a struct that gets serialized.\n\nSigned-off-by: Lars Wirzenius <redacted@example.invalid>",
+        "parents": [
+          "6fef4ae5309426d663129ef0d4a90753d4b366ef"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1749650754
+        }
+      },
+      {
+        "id": "6fef4ae5309426d663129ef0d4a90753d4b366ef",
+        "author": {
+          "name": "Lars Wirzenius",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "fix: drop unused type parameter C from Jobs::get_mut",
+        "description": "Signed-off-by: Lars Wirzenius <redacted@example.invalid>",
+        "parents": [
+          "524dfdb12a3c88cee5919aefd3456d55f8258f97"
+        ],
+        "committer": {
+          "name": "Lars Wirzenius",
+          "email": "redacted@example.invalid",
+          "time": 1749627892
+        }
+      },
+      {
+        "id": "524dfdb12a3c88cee5919aefd3456d55f8258f97",
+        "author": {
+          "name": "Lars Wirzenius",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "docs: document `Jobs::get` and `Jobs::get_mut`",
+        "description": "Signed-off-by: Lars Wirzenius <redacted@example.invalid>\nCo-authored-by: Fintan Halpenny <redacted@example.invalid>",
+        "parents": [
+          "1ce12295c23c773b8f828326e3bc77bc66788c30"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1749623425
+        }
+      },
+      {
+        "id": "1ce12295c23c773b8f828326e3bc77bc66788c30",
+        "author": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "refactor: introduce `JobId`",
+        "description": "Introduce a newtype `JobId` to differentiate it from the more general\n`ObjectId`.",
+        "parents": [
+          "e917ef069e1214e80eba2d3c6bd228a3bd889091"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1749623350
+        }
+      },
+      {
+        "id": "e917ef069e1214e80eba2d3c6bd228a3bd889091",
+        "author": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "fix: infallible `action`",
+        "description": "The `action` method does not actually return any errors.\n\nChange the return type to unit, and remove the unneccessary error handling.",
+        "parents": [
+          "f9d9f1f1826daa25f29ba618f98d2a0cf9ea28b6"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1749545246
+        }
+      },
+      {
+        "id": "f9d9f1f1826daa25f29ba618f98d2a0cf9ea28b6",
+        "author": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "fix: make `Transaction` private",
+        "description": "For the time being, it is better to hide the `Transaction` type since actions\nmight need to stay fine-grained.",
+        "parents": [
+          "24750667f094f31ee6e5632563c9eba94e7ac953"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1749545246
+        }
+      },
+      {
+        "id": "24750667f094f31ee6e5632563c9eba94e7ac953",
+        "author": {
+          "name": "Lars Wirzenius",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "docs: add documentation comments to all public items that lack them",
+        "description": "Some public items of the crate were undocumented. These items are now better\ndescribed in detail, and the missing docs pragma is added to catch further\nmissing items in the future.\n\nSigned-off-by: Lars Wirzenius <redacted@example.invalid>\nCo-authored-by: Fintan Halpenny <redacted@example.invalid>",
+        "parents": [
+          "256242f1ff8d8cb3a07435bea806b7d5f7f82d08"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1749545178
+        }
+      },
+      {
+        "id": "256242f1ff8d8cb3a07435bea806b7d5f7f82d08",
+        "author": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "chore: radicle 0.15",
+        "description": "Update the `radicle` dependency to `0.15`, fixing the required API changes.",
+        "parents": [
+          "7cd8b06c07612e2f29c9969add95be7c0a762d6c"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1748958955
+        }
+      },
+      {
+        "id": "7cd8b06c07612e2f29c9969add95be7c0a762d6c",
+        "author": {
+          "name": "Lars Wirzenius",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "docs: add a doc test to library, for documetation",
+        "description": "Signed-off-by: Lars Wirzenius <redacted@example.invalid>",
+        "parents": [
+          "b41229ca07af04e310b70fba24ec99f1cafc3913"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1747312955
+        }
+      },
+      {
+        "id": "b41229ca07af04e310b70fba24ec99f1cafc3913",
+        "author": {
+          "name": "Lars Wirzenius",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "build(Cargo.toml): set minimum supported Rust version",
+        "description": "Sets the MSRV for the crate. The `rust-toolchain.toml` file is dropped since\nthis is too retrictive when choosing choosing a toolchain for developing the\ncrate – uses exact semantics.\n\nIt is necessary to change the `flake.nix` to read this version from the\n`Cargo.toml` so that it can select the rust toolchain to use via `rust-overlay`.\n\nSigned-off-by: Lars Wirzenius <redacted@example.invalid>\nCo-authored-by: Fintan Halpenny <redacted@example.invalid>",
+        "parents": [
+          "1238715ff43252c9e429abafc9a9a01db7699826"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1747312810
+        }
+      },
+      {
+        "id": "1238715ff43252c9e429abafc9a9a01db7699826",
+        "author": {
+          "name": "Lars Wirzenius",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "ci(.radicle/ambient.yaml): add CI plan for Radicle CI with Ambient",
+        "description": "Signed-off-by: Lars Wirzenius <redacted@example.invalid>",
+        "parents": [
+          "8b8cb49458b8fb0a02c395fee962a409853e8501"
+        ],
+        "committer": {
+          "name": "Lars Wirzenius",
+          "email": "redacted@example.invalid",
+          "time": 1747304202
+        }
+      },
+      {
+        "id": "8b8cb49458b8fb0a02c395fee962a409853e8501",
+        "author": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "chore: update to latest radicle",
+        "description": "Use `refs/heads/master` to ensure the latest updates – including the\n`Transaction::initial` changes. This is a stop-gap until a new version of\n`radicle` is published to crates.io.",
+        "parents": [
+          "d5685cb7557203878fc9f5ba8e71e2b617ba1d2d"
+        ],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1747224192
+        }
+      },
+      {
+        "id": "d5685cb7557203878fc9f5ba8e71e2b617ba1d2d",
+        "author": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "radicle-job",
+        "description": "The genesis of the `Job` collaborative object",
+        "parents": [],
+        "committer": {
+          "name": "Fintan Halpenny",
+          "email": "redacted@example.invalid",
+          "time": 1743000740
+        }
+      }
+    ]
+  }
+}

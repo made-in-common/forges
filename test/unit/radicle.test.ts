@@ -421,6 +421,71 @@ describe('radicle', () => {
     expect(thread.lastActivityAt).toEqual(new Date(500_000))
   })
 
+  it('compares from the merge base when head does not descend from the base', async () => {
+    const [root, old, side] = [
+      '1'.repeat(40),
+      '2'.repeat(40),
+      '3'.repeat(40),
+    ]
+    const commit = (id: string, parents: string[]) => ({
+      id,
+      author: { name: 'a', email: 'a@example.invalid' },
+      summary: id,
+      description: '',
+      parents,
+      committer: { name: 'a', email: 'a@example.invalid', time: 1 },
+    })
+    const diff = (files: unknown[], commits: unknown[]) => ({
+      diff: { files, stats: {} },
+      commits,
+    })
+    const changed = {
+      status: 'added',
+      path: 'a',
+      new: { oid: head, mode: 'blob' },
+      diff: { type: 'empty' },
+    }
+    // root ← old ← head (main), and old ← side.
+    const { forge } = node({
+      [`/api/v1/repos/rad:${repo.name}`]: project,
+      [`/api/v1/repos/rad:${repo.name}/commits`]: [
+        commit(head, [old]),
+        commit(old, [root]),
+        commit(root, []),
+      ],
+      [`/api/v1/repos/rad:${repo.name}/diff/${old}/${head}`]: diff([changed], [
+        commit(head, [old]),
+      ]),
+      // Head's whole history, as httpd answers when it never meets the base.
+      [`/api/v1/repos/rad:${repo.name}/diff/${head}/${old}`]: diff([changed], [
+        commit(old, [root]),
+        commit(root, []),
+      ]),
+      [`/api/v1/repos/rad:${repo.name}/diff/${head}/${side}`]: diff([changed, changed], [
+        commit(side, [old]),
+        commit(old, [root]),
+        commit(root, []),
+      ]),
+      [`/api/v1/repos/rad:${repo.name}/diff/${old}/${side}`]: diff([changed], [
+        commit(side, [old]),
+      ]),
+    })
+    const summary = async (base: string, to: string) => {
+      const { aheadBy, behindBy, mergeBaseSha, commits, files } = await forge.contents.compare(repo, base, to)
+      return [
+        aheadBy,
+        behindBy,
+        mergeBaseSha,
+        commits.length,
+        files.length,
+      ]
+    }
+
+    expect(await summary(old, 'main')).toEqual([1, 0, old, 1, 1])
+    expect(await summary('main', old)).toEqual([0, 1, old, 0, 0])
+    expect(await summary('main', side)).toEqual([1, 1, old, 1, 1])
+  })
+
   it('counts an inline review comment edited late as activity', async () => {
     const id = '7'.repeat(40)
     const inline = {

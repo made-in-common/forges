@@ -1053,6 +1053,39 @@ function setupForgejo({ options, origin, fetcher: baseFetcher, baseUrl }: Provid
         },
         signal: options?.signal,
       })).data)),
+      create: verb(true, async (owner, input, options) => {
+        if (input.visibility === 'internal') {
+          throw new UnsupportedOperationError(`${origin.forge} creates public or private repositories only`, context)
+        }
+        // A write reads the account afresh, since a token function can sign in as someone else since the cached read.
+        const path = (await readUser('/user', options?.signal)).login.toLowerCase() === owner.owner.toLowerCase()
+          ? '/user/repos'
+          : `/orgs/${encodeURIComponent(owner.owner)}/repos`
+        const { data } = await fetcher.json<ForgejoRepositoryDetail>(path, {
+          method: 'POST',
+          json: { name: input.name, description: input.description, private: input.visibility && input.visibility !== 'public' },
+          signal: options?.signal,
+        })
+        return {
+          repo: toRepo(origin, data),
+          status: 'ready',
+        }
+      }),
+      // The fork is cloned before the response, though the status is `202`.
+      fork: verb(true, async (repo, options = {}) => {
+        const organization = options.owner && options.owner.toLowerCase() !== (await readUser('/user', options.signal)).login.toLowerCase()
+          ? options.owner
+          : undefined
+        const { data } = await fetcher.json<ForgejoRepositoryDetail>(`${repoPath(repo)}/forks`, {
+          method: 'POST',
+          json: { organization, name: options.name },
+          signal: options.signal,
+        })
+        return {
+          repo: toRepo(origin, data),
+          status: 'ready',
+        }
+      }),
       milestonesPage: verb(true, milestonesPage),
       collaboratorsPage: verb(!anonymous, (repo, listOptions = {}) => list(`${repoPath(repo)}/collaborators`, listOptions, (raw: ForgejoUser) => ({
         actor: toActor(origin, raw)!,
@@ -1662,6 +1695,12 @@ function forgejoScopesFor(verb: ForgeVerb): VerbScopes {
       token: [
         write ? 'write:organization' : 'read:organization',
       ],
+    }
+  }
+  if (verb === 'repos.create' || verb === 'repos.fork') {
+    return {
+      token: ['read:user', 'write:repository', 'write:organization'],
+      note: '`write:organization` only for a repository or fork that goes to an organisation',
     }
   }
   if (group === 'threads' || group === 'repos' || group === 'contents' || group === 'releases' || group === 'checks' || group === 'ci') {

@@ -1,10 +1,10 @@
 import type { ProviderContext, ProviderDefinition, ProviderFactoryFunction, ProviderSpec } from '../define.ts'
-import type { Actor, BaseOptions, Check, Comment, CommentRef, Cursor, ForgeEventInput, Label, ListOptions, Milestone, Page, PageOptions, ReactionContent, RepoRef, ResolvedThreadRef, ReviewComment, Thread, ThreadQuery, ThreadRef, WebhookRef } from '../model.ts'
+import type { Actor, BaseOptions, Check, Comment, CommentRef, CreatedRepo, Cursor, ForgeEventInput, Label, ListOptions, Milestone, Page, PageOptions, ReactionContent, RepoRef, ResolvedThreadRef, ReviewComment, Thread, ThreadQuery, ThreadRef, WebhookRef } from '../model.ts'
 import type { AnonymousAuth, ForgeOptionsBase, TokenAuth, VerbScopes } from '../provider.ts'
 import type { ForgeVerb } from '../supports.ts'
 import type { WebLinks } from '../web.ts'
 import type { Site } from './normalise.ts'
-import type { GitCafeBlob, GitCafeChangedFile, GitCafeCheck, GitCafeCollaborator, GitCafeCommit, GitCafeDelivery, GitCafeIssue, GitCafeIssueComment, GitCafeLabel, GitCafeMember, GitCafeMergeOperation, GitCafeMilestone, GitCafeProfile, GitCafePull, GitCafePullComment, GitCafePullStatus, GitCafeReactionGroup, GitCafeRef, GitCafeRepository, GitCafeReview, GitCafeRun, GitCafeStatus, GitCafeTreeEntry, GitCafeWebhook } from './types.ts'
+import type { GitCafeAdmission, GitCafeBlob, GitCafeChangedFile, GitCafeCheck, GitCafeCollaborator, GitCafeCommit, GitCafeDelivery, GitCafeIssue, GitCafeIssueComment, GitCafeLabel, GitCafeMember, GitCafeMergeOperation, GitCafeMilestone, GitCafeProfile, GitCafePull, GitCafePullComment, GitCafePullStatus, GitCafeReactionGroup, GitCafeRef, GitCafeRepository, GitCafeReview, GitCafeRun, GitCafeStatus, GitCafeTreeEntry, GitCafeWebhook } from './types.ts'
 import { isSha, toFileContent } from '../contents.ts'
 import { defineForgeProvider, perKind, verb } from '../define.ts'
 import { MergeBlockedError, MergeConflictError, NotFoundError, UnsupportedOperationError } from '../errors.ts'
@@ -66,6 +66,40 @@ function setupGitCafe({ options, instance, origin: context, fetcher, baseUrl }: 
     kind,
     number: String(number),
   })
+
+  /** A finished admission is read back whole; one still running has only its name, owner and visibility to show. */
+  async function admitted(admission: GitCafeAdmission, signal?: AbortSignal, parent?: RepoRef): Promise<CreatedRepo> {
+    const ref: RepoRef = {
+      forge: FORGE,
+      instance,
+      owner: admission.owner,
+      name: admission.name,
+      externalId: admission.repoId,
+    }
+    if (admission.state === 'complete') {
+      return {
+        repo: toRepo(site, (await fetcher.json<GitCafeRepository>(`${repoPath(ref)}/`, { signal })).data),
+        status: 'ready',
+      }
+    }
+    return {
+      repo: {
+        ref,
+        visibility: admission.visibility ?? 'private',
+        isFork: Boolean(parent),
+        parent: parent && {
+          forge: FORGE,
+          instance,
+          owner: parent.owner,
+          name: parent.name,
+        },
+        isArchived: false,
+        topics: [],
+        raw: admission,
+      },
+      status: 'pending',
+    }
+  }
 
   /** One page of a listing. GitCafe pages with the `next` token of the body, which browsers can read where they can't read `Link`. */
   async function listed<R, T>(path: string, page: PageOptions, map: (raw: R) => T | undefined, query: Query = {}): Promise<Page<T>> {
@@ -475,6 +509,32 @@ function setupGitCafe({ options, instance, origin: context, fetcher, baseUrl }: 
           : undefined,
       })),
       byOwnerPage: verb(true, (owner, query = {}) => listed('/explore/repos', query, (raw: GitCafeRepository) => toRepo(site, raw), { owner: owner.owner })),
+      // GitCafe has no personal repositories to create, only an organisation's.
+      create: verb(true, async (owner, input, writeOptions) => {
+        if (input.visibility === 'internal') {
+          throw new UnsupportedOperationError('GitCafe creates public or private repositories only', context)
+        }
+        const { data } = await fetcher.json<GitCafeAdmission>(`/orgs/${encodeURIComponent(owner.owner)}/repos`, {
+          method: 'POST',
+          json: {
+            name: input.name,
+            description: input.description,
+            visibility: input.visibility,
+            requestKey: `${owner.owner}/${input.name}`,
+          },
+          signal: writeOptions?.signal,
+        })
+        return admitted(data, writeOptions?.signal)
+      }),
+      fork: verb(true, async (repo, forkOptions = {}) => {
+        const owner = forkOptions.owner ?? (await fetcher.json<GitCafeProfile>('/user/profile', { signal: forkOptions.signal })).data.handle
+        const { data } = await fetcher.json<GitCafeAdmission>(`${repoPath(repo)}/fork`, {
+          method: 'POST',
+          json: { owner, name: forkOptions.name },
+          signal: forkOptions.signal,
+        })
+        return admitted(data, forkOptions.signal, repo)
+      }),
       labelsPage: verb(true, (repo, listOptions = {}) => listed(`${repoPath(repo)}/labels`, listOptions, (raw: GitCafeLabel) => toLabel(raw))),
       createLabel: verb('unverified', async (repo, label, writeOptions) => toLabel((await fetcher.json<GitCafeLabel>(`${repoPath(repo)}/labels`, {
         method: 'POST',

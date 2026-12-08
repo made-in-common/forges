@@ -843,6 +843,18 @@ describe.each(contracts)('contract: $name', (contract) => {
         (forge: ForgeProvider) => forge.repos.addCollaborator(repoRef(), 'octocat', 'write'),
       ],
       [
+        'repos.create',
+        (forge: ForgeProvider) => forge.repos.create({
+          ...repoRef(),
+          name: '',
+          kind: 'namespace',
+        }, { name: 'widgets' }),
+      ],
+      [
+        'repos.fork',
+        (forge: ForgeProvider) => forge.repos.fork(repoRef()),
+      ],
+      [
         'repos.assignableUsers',
         (forge: ForgeProvider) => forge.repos.assignableUsers(repoRef()).page(),
       ],

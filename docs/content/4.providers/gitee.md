@@ -123,6 +123,8 @@ You can manage webhooks on repositories only. Gitee doesn't keep a delivery log,
 | `repos.byOwner` | ✅ | ✅ |
 | `repos.labels` | ✅ | ✅ |
 | `repos.createLabel` | unverified | ❌ |
+| `repos.create` | ✅ | ❌ |
+| `repos.fork` | ✅ | ❌ |
 | `repos.milestones` | ❌ | ❌ |
 | `repos.issueTypes` | ❌ | ❌ |
 | `repos.collaborators` | ✅ | ✅ |

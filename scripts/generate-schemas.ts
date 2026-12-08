@@ -16,6 +16,7 @@ import { generateVerbSignatures } from './schema/verbs.ts'
 /** Model types a schema is generated for; their dependencies are included. */
 export const ROOT_TYPES = [
   'AddCollaboratorResult',
+  'CreatedRepo',
   'Branch',
   'BranchRules',
   'ChangedFile',

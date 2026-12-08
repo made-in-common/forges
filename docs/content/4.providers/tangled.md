@@ -222,6 +222,8 @@ The management methods of `webhooks` list, create, update and delete the hooks t
 | `repos.byOwner` | ✅ | ✅ |
 | `repos.labels` | ✅ | ✅ |
 | `repos.createLabel` | ✅ | ❌ |
+| `repos.create` | ❌ | ❌ |
+| `repos.fork` | ❌ | ❌ |
 | `repos.milestones` | ❌ | ❌ |
 | `repos.issueTypes` | ∅ | ∅ |
 | `repos.collaborators` | ✅ | ✅ |

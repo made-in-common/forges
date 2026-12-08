@@ -4,106 +4,117 @@
       "ref": {
         "forge": "gitlab",
         "instance": "gitlab.com",
+        "owner": "gitlab-org/modelops/applied-ml/code-suggestions",
+        "name": "ai-assist",
+        "externalId": "39903947"
+      },
+      "description": "GitLab AI Gateway is a standalone-service that will give access to AI features to all users of GitLab, no matter which instance they are using: self-managed, dedicated or GitLab.com.",
+      "defaultBranch": "main",
+      "visibility": "public",
+      "visibilityRaw": "public",
+      "isFork": false,
+      "isArchived": false,
+      "topics": [
+        "fastapi",
+        "poetry",
+        "pydantic",
+        "python",
+        "runway-workloads"
+      ],
+      "url": "https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist",
+      "cloneUrls": {
+        "https": "https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist.git",
+        "ssh": "git@gitlab.com:gitlab-org/modelops/applied-ml/code-suggestions/ai-assist.git"
+      },
+      "createdAt": "2022-10-03T09:46:11.219Z",
+      "updatedAt": "<now>",
+      "openIssueCount": 1017,
+      "stars": 66,
+      "forks": 221,
+      "mergeMethods": [
+        "merge",
+        "squash"
+      ],
+      "defaultMergeMethod": "squash",
+      "deleteBranchOnMerge": true,
+      "features": {
+        "issues": true,
+        "pullRequests": true,
+        "discussions": false,
+        "wiki": true,
+        "projects": false,
+        "releases": true
+      }
+    },
+    {
+      "ref": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "owner": "gitlab-org/ops",
+        "name": "artifact-registry",
+        "externalId": "79865069"
+      },
+      "description": "Artifact Registry service for GitLab",
+      "defaultBranch": "main",
+      "visibility": "public",
+      "visibilityRaw": "public",
+      "isFork": false,
+      "isArchived": false,
+      "topics": [
+        "Canonical",
+        "Release Platform Enabled",
+        "infra-mgmt Managed"
+      ],
+      "url": "https://gitlab.com/gitlab-org/ops/artifact-registry",
+      "cloneUrls": {
+        "https": "https://gitlab.com/gitlab-org/ops/artifact-registry.git",
+        "ssh": "git@gitlab.com:gitlab-org/ops/artifact-registry.git"
+      },
+      "createdAt": "2026-02-28T04:05:58.470Z",
+      "updatedAt": "<now>",
+      "openIssueCount": 826,
+      "stars": 7,
+      "forks": 5,
+      "mergeMethods": [
+        "merge",
+        "squash"
+      ],
+      "defaultMergeMethod": "squash",
+      "deleteBranchOnMerge": true,
+      "features": {
+        "issues": true,
+        "pullRequests": true,
+        "discussions": false,
+        "wiki": false,
+        "projects": false,
+        "releases": true
+      }
+    },
+    {
+      "ref": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
         "owner": "gitlab-org",
-        "name": "gitlab-rebased",
-        "externalId": "85606680"
+        "name": "cli",
+        "externalId": "34675721"
       },
+      "description": "A GitLab CLI tool bringing GitLab to your command line",
       "defaultBranch": "main",
       "visibility": "public",
       "visibilityRaw": "public",
       "isFork": false,
       "isArchived": false,
       "topics": [],
-      "url": "https://gitlab.com/gitlab-org/gitlab-rebased",
+      "url": "https://gitlab.com/gitlab-org/cli",
       "cloneUrls": {
-        "https": "https://gitlab.com/gitlab-org/gitlab-rebased.git",
-        "ssh": "git@gitlab.com:gitlab-org/gitlab-rebased.git"
+        "https": "https://gitlab.com/gitlab-org/cli.git",
+        "ssh": "git@gitlab.com:gitlab-org/cli.git"
       },
-      "createdAt": "2026-08-20T21:08:27.169Z",
+      "createdAt": "2022-03-21T18:49:22.691Z",
       "updatedAt": "<now>",
-      "openIssueCount": 48,
-      "stars": 2,
-      "forks": 4,
-      "mergeMethods": [
-        "merge",
-        "squash"
-      ],
-      "defaultMergeMethod": "merge",
-      "deleteBranchOnMerge": true,
-      "features": {
-        "issues": true,
-        "pullRequests": true,
-        "discussions": false,
-        "wiki": true,
-        "projects": false,
-        "releases": true
-      }
-    },
-    {
-      "ref": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "owner": "gitlab-org/developer-relations/contributor-success",
-        "name": "team-task",
-        "externalId": "39971471"
-      },
-      "description": "",
-      "defaultBranch": "main",
-      "visibility": "public",
-      "visibilityRaw": "public",
-      "isFork": false,
-      "isArchived": false,
-      "topics": [],
-      "url": "https://gitlab.com/gitlab-org/developer-relations/contributor-success/team-task",
-      "cloneUrls": {
-        "https": "https://gitlab.com/gitlab-org/developer-relations/contributor-success/team-task.git",
-        "ssh": "git@gitlab.com:gitlab-org/developer-relations/contributor-success/team-task.git"
-      },
-      "createdAt": "2022-10-05T10:35:45.116Z",
-      "updatedAt": "<now>",
-      "openIssueCount": 277,
-      "stars": 5,
-      "forks": 3,
-      "mergeMethods": [
-        "merge",
-        "squash"
-      ],
-      "defaultMergeMethod": "merge",
-      "deleteBranchOnMerge": true,
-      "features": {
-        "issues": true,
-        "pullRequests": true,
-        "discussions": false,
-        "wiki": true,
-        "projects": false,
-        "releases": true
-      }
-    },
-    {
-      "ref": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "owner": "gitlab-org/technical-writing",
-        "name": "docs-gitlab-com",
-        "externalId": "51970333"
-      },
-      "description": "The GitLab Docs website, built on Hugo.\r\n\r\nhttps://docs.gitlab.com",
-      "defaultBranch": "main",
-      "visibility": "public",
-      "visibilityRaw": "public",
-      "isFork": false,
-      "isArchived": false,
-      "topics": [],
-      "url": "https://gitlab.com/gitlab-org/technical-writing/docs-gitlab-com",
-      "cloneUrls": {
-        "https": "https://gitlab.com/gitlab-org/technical-writing/docs-gitlab-com.git",
-        "ssh": "git@gitlab.com:gitlab-org/technical-writing/docs-gitlab-com.git"
-      },
-      "createdAt": "2023-11-07T18:07:49.139Z",
-      "updatedAt": "<now>",
-      "openIssueCount": 91,
-      "stars": 56,
-      "forks": 128,
+      "openIssueCount": 262,
+      "stars": 1158,
+      "forks": 637,
       "mergeMethods": [
         "merge",
         "squash"
@@ -113,9 +124,6 @@
       "mergeCommit": {
         "merge": {
           "template": "Merge branch '%{source_branch}' into '%{target_branch}'\r\n\r\n%{title}\r\n\r\n%{issues}\r\n\r\nSee merge request %{url}\r\n\r\nMerged-by: %{merged_by}\r\n%{approved_by}\r\n%{reviewed_by}\r\n%{co_authored_by}"
-        },
-        "squash": {
-          "template": "%{first_commit}"
         }
       },
       "features": {
@@ -128,16 +136,16 @@
       }
     }
   ],
-  "total": 3762,
+  "total": 4004,
   "cursor": {
     "nextUrl": "https://gitlab.com/api/v4/groups/gitlab-org/projects?id=gitlab-org&include_ancestor_groups=false&include_subgroups=true&order_by=updated_at&owned=false&page=2&per_page=3&simple=false&sort=desc&starred=false&visibility=public&with_custom_attributes=false&with_issues_enabled=false&with_merge_requests_enabled=false&with_security_reports=false&with_shared=false",
-    "etag": "W/\"134a51fd76d72bbbcfa57d76f0063ca8\""
+    "etag": "W/\"918b667a94a321bfc1b2f3cdd7f24b54\""
   },
-  "etag": "W/\"134a51fd76d72bbbcfa57d76f0063ca8\"",
+  "etag": "W/\"918b667a94a321bfc1b2f3cdd7f24b54\"",
   "rateLimit": {
-    "limit": 1,
-    "remaining": 41,
+    "limit": 500,
+    "remaining": 454,
     "resetAt": "<now>",
-    "resource": "unauthenticated_traffic_per_ip"
+    "resource": "throttle_unauthenticated_api"
   }
 }

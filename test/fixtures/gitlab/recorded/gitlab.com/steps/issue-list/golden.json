@@ -11,12 +11,12 @@
           "name": "cli"
         },
         "kind": "issue",
-        "number": "8629",
-        "externalId": "207093591"
+        "number": "8837",
+        "externalId": "213669603"
       },
       "kind": "issue",
-      "title": "govern audit sync fails with \"Too many total parameters\" for long sessions",
-      "body": "`glab govern audit sync` batches audit events by count only (500 per request), but GitLab limits that endpoint to 5,000 JSON elements, and one event is 13 to 25 or more. So a session with more than about 200 events to upload fails with:\n\n```plaintext\ncould not post audit events: could not post audit events: POST https://gitlab.com/api/v4/projects/<id>/ai_agent/audit_events: 400 {error: Too many total parameters}\n```\n\nThe cursor doesn't move on failure, so every later sync sends the same batch and the session never finishes syncing. The error prefix is also repeated.\n\nGitLab is raising the limit in https://gitlab.com/gitlab-org/gitlab/-/merge_requests/263119, but older self-managed versions keep 5,000, so glab needs to batch by size too.\n\nDetails and the customer report: https://gitlab.com/gitlab-org/gitlab/-/work_items/634442",
+      "title": "glab artifact-registry login --dnf: carry build attribution through the refresh timer",
+      "body": "## Problem\n\n`glab artifact-registry login --dnf` does not present the CI/CD ID token. It exchanges the token stored in glab's configuration for a 12-hour token, so the token has no build attribution. `--dnf` rejects `--require-build-attribution` (and `ARTIFACT_CENTRAL_REQUIRE_BUILD_ATTRIBUTION=true`) with an error that says so. The other logins go through `artifactregistry.Obtain`, which tries the ID token first. This was left out of https://gitlab.com/gitlab-org/cli/-/work_items/8803 on purpose.\n\n## Why it is not a one-line change\n\n`--dnf` installs a systemd timer that runs `glab artifact-registry login --dnf --refresh` every 4 hours. The timer's service sets only `GLAB_CONFIG_DIR` and `GITLAB_HOST` in its environment. It has no `ARTIFACT_CENTRAL_ID_TOKEN` or `CI_JOB_TOKEN`, and the exchange refuses an ID token older than 15 minutes, so the job's token could not be reused anyway.\n\nIf `--dnf` went through `Obtain`, the first login would write an attributed token, and the first refresh would replace it with one that has no attribution (or fail, in strict mode). That would look supported and not be.\n\n## Options\n\n1. Keep `--dnf` unsupported for attribution, as it is now.\n2. Route the login through `Obtain`, and install no timer when the login is attributed (the same as `--no-refresh-timer`). The 12-hour token is then the repository's whole lifetime.\n3. Route the login through `Obtain`, and carry the attribution through the refresh, for example with a token the timer reads. This needs a new mechanism.\n\n## Acceptance\n\n- Decide between the options, with the timer's users in mind.\n- Whatever ships, `--dnf --require-build-attribution` either works end to end (the refresh included) or keeps failing with an error that names the reason.\n- The `--dnf` help and `docs/source/artifact-registry/login.md` describe it.",
       "state": "open",
       "stateRaw": "opened",
       "isDraft": false,
@@ -24,97 +24,47 @@
         {
           "forge": "gitlab",
           "instance": "gitlab.com",
-          "login": "jeanvdw",
-          "id": "27487407",
-          "name": "Jean van der Walt",
-          "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/27487407/avatar.png?v=1792383312",
-          "url": "https://gitlab.com/jeanvdw",
+          "login": "10io",
+          "id": "3983112",
+          "name": "David Fernandez",
+          "avatarUrl": "https://secure.gravatar.com/avatar/cb0a8af6da9c60fae5c07d46f671736058d54d0136be74edd924e4b9a30a9fe0?s=80&d=identicon",
+          "url": "https://gitlab.com/10io",
           "isBotHint": false
         }
       ],
       "reviewers": [],
-      "lastActivityAt": "2026-10-19T02:48:22.205Z",
+      "lastActivityAt": "2026-12-07T10:44:17.661Z",
       "author": {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "login": "jeanvdw",
-        "id": "27487407",
-        "name": "Jean van der Walt",
-        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/27487407/avatar.png?v=1792383312",
-        "url": "https://gitlab.com/jeanvdw",
+        "login": "10io",
+        "id": "3983112",
+        "name": "David Fernandez",
+        "avatarUrl": "https://secure.gravatar.com/avatar/cb0a8af6da9c60fae5c07d46f671736058d54d0136be74edd924e4b9a30a9fe0?s=80&d=identicon",
+        "url": "https://gitlab.com/10io",
         "isBotHint": false
       },
-      "url": "https://gitlab.com/gitlab-org/cli/-/work_items/8629",
-      "createdAt": "2026-10-19T02:48:20.600Z",
-      "updatedAt": "2026-10-19T02:48:22.205Z",
+      "url": "https://gitlab.com/gitlab-org/cli/-/work_items/8837",
+      "createdAt": "2026-12-07T10:15:00.366Z",
+      "updatedAt": "2026-12-07T10:44:17.661Z",
       "labels": [
         {
-          "name": "Category:AI Governance"
+          "name": "Category:Artifact Registry"
         },
         {
-          "name": "devops::security governance"
+          "name": "artifact-registry::authn"
         },
         {
-          "name": "group::ai governance"
-        },
-        {
-          "name": "section::sec"
-        },
-        {
-          "name": "type::bug"
-        }
-      ],
-      "commentCount": 0,
-      "reactions": {
-        "total": 0,
-        "counts": {}
-      }
-    },
-    {
-      "ref": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "repo": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "owner": "gitlab-org",
-          "name": "cli"
-        },
-        "kind": "issue",
-        "number": "8628",
-        "externalId": "207092717"
-      },
-      "kind": "issue",
-      "title": "feat: report pipeline status via OSC 7501 in `ci status --live`",
-      "body": "### Problem to solve\n\nAs a developer running `glab ci status --live` or `glab ci status --wait`, I want my terminal tab to show whether the pipeline is still running, has passed, or has failed, so I can switch to other work without repeatedly checking the tab.\n\n### Proposal\n\nReport pipeline state from `glab ci status --live` / `--wait` using the [Program Status Protocol (OSC 7501)](https://github.com/charmbracelet/bubbletea/releases), which recent Bubble Tea releases support:\n\n| Pipeline state | Program status | Reason |\n|---|---|---|\n| `created`, `pending`, `running` | working | e.g. `pipeline #123 running (4/12 jobs)` |\n| `success` | finished | `pipeline #123 passed` |\n| `failed` | failed | e.g. `job rspec 3/8 failed` |\n| `canceled`, `skipped` | finished/failed | pipeline status |\n| `manual` (blocked) | waiting on user | `pipeline #123 waiting on manual job` |\n\nImplementation notes:\n\n- `ci status` renders through `uilive`, not a `tea.Program`, so add a small helper in `internal/iostreams` (for example `SetProgramStatus(state, reason)`) that writes the sequence directly.\n- Emit only when output is a TTY. Never emit for `--output json`, piped output, or `GITLAB_CI`.\n- Reset the status on exit, including Ctrl+C, so a stale \"working\" indicator isn't left behind.\n- Consider an opt-out (config key in `KeySchema` or env var) while terminal support is new.\n\n### Further details\n\nOnce the helper exists, other long-running or interactive commands can reuse it in follow-ups: `ci trace`, `mr merge` waiting on pipelines, `auth login`, `stack sync` conflicts, `duo ask`, and the shared `Confirm`/`Input`/`Select` prompts and spinner.\n\n### Links / references\n\n- Bubble Tea release announcing OSC 7501 support\n- `internal/commands/ci/status/status.go`",
-      "state": "open",
-      "stateRaw": "opened",
-      "isDraft": false,
-      "assignees": [],
-      "reviewers": [],
-      "lastActivityAt": "2026-10-19T03:09:40.451Z",
-      "author": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "login": "jay_mccure",
-        "id": "11809982",
-        "name": "Jay McCure",
-        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1792376207",
-        "url": "https://gitlab.com/jay_mccure",
-        "isBotHint": false
-      },
-      "url": "https://gitlab.com/gitlab-org/cli/-/work_items/8628",
-      "createdAt": "2026-10-19T02:35:53.439Z",
-      "updatedAt": "2026-10-19T03:09:40.451Z",
-      "labels": [
-        {
-          "name": "automation:quick-win-judged"
+          "name": "backend"
         },
         {
           "name": "category:gitlab cli"
         },
         {
           "name": "devops::ai clients"
+        },
+        {
+          "name": "feature::enhancement"
         },
         {
           "name": "group::developer clients"
@@ -126,7 +76,7 @@
           "name": "type::feature"
         }
       ],
-      "commentCount": 0,
+      "commentCount": 1,
       "reactions": {
         "total": 0,
         "counts": {}
@@ -143,83 +93,145 @@
           "name": "cli"
         },
         "kind": "issue",
-        "number": "8627",
-        "externalId": "207091807"
+        "number": "8836",
+        "externalId": "213228653"
       },
       "kind": "issue",
-      "title": "Terminal background-colour query blocks every TTY command, up to 5s per query",
-      "body": "## Summary\n\nWhen stdout is a terminal, every glab command blocks on a terminal background-colour query (an OSC 11 request that waits for the terminal's reply).\n\n- `NewCmdRoot` (`internal/commands/root.go:64`) calls `f.IO().Color()` eagerly, only to colour one help string.\n- `Color()` runs `termenv.HasDarkBackground()` (`internal/iostreams/color.go:55`), which waits for the terminal to answer. Nothing caches the result, so the query runs again on every `Color()` call.\n- `termenv.HasDarkBackground()` is also called directly in `internal/iostreams/iostreams.go:373` and `internal/commands/help/help.go:31`.\n- fang runs its own query on help and error output.\n\nResult: 1 query for `glab version`, and 2 for `mr list`, `issue list` and `--help`.\n\n## Impact\n\n- Local terminal: about zero.\n- Over SSH at 50ms RTT: adds 50–100ms per command.\n- A terminal that never answers waits out `termenv.OSCTimeout` (5s) on each query: about 5s for `version` and 9s for `--help`.\n- Setting `glamour_style` or `GLAB_GLAMOUR_STYLE=dark` does not skip the query. Only `NO_COLOR` does.\n\n## Proposal\n\n1. Drop the eager `Color()` call in `NewCmdRoot`, and colour the help string lazily.\n2. Detect the background once per process and reuse the result in all call sites (`color.go`, `iostreams.go`, `help/help.go`).\n3. Honour an explicit style (`glamour_style` / `GLAB_GLAMOUR_STYLE` set to `dark` or `light`) before probing the terminal.\n4. Lower `termenv.OSCTimeout` from its 5s default.\n5. Upstream: ask fang for an option to accept a known dark/light value, so it doesn't run its own query.\n\n## Acceptance criteria\n\n- At most one background query per process, and none when the style is set explicitly or `NO_COLOR` is set.\n- A terminal that never answers does not delay commands by seconds.\n\nFound during review of https://gitlab.com/gitlab-org/cli/-/merge_requests/4139. Related: https://gitlab.com/gitlab-org/cli/-/work_items/8626 (telemetry blocks exit).",
+      "title": "Work items: `features` output shape and opt-in flags for `view` and `list`",
+      "body": "## TL;DR\n\n`glab work-items view` and `list` print every type-dependent attribute under a nested `features` object. A key is present only when the item has that feature and glab fetched it. Cheap data is in the default set, expensive data sits behind named flags (`--children`, `--linked`, `--workplan`, `--comments`). One shape for both commands, whatever glab reads underneath (GraphQL `widgets`, GraphQL `features` or REST).\n\n## Why\n\n- **Features depend on the type, and soon on the customer.** Types are converging (epics got assignees and status, tickets got the issue feature set, test cases follow) and the set of features per type becomes configurable. A customer might decide that epics don't need assignees. So anything a type can have or not have can't be a fixed top-level field. It is present or absent per item.\n- **Cost.** Children lists, linked item lists, the agent plan (object storage) and comments are expensive or long. They shouldn't be in every call or in an agent's context by default.\n- **`widgets` goes away, `features` is new.** `WorkItem.widgets` is deprecated in 19.7 and removed in 20.0 (https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275547). `features` exists since 18.9. glab has to support both for a while, so it picks one per instance and maps both to the same output.\n- **Same names as the API.** The REST API and GraphQL `features` use the same feature names, so moving the backend later doesn't change the output.\n\n## Proposal\n\n### Shape\n\nTop level holds what every work item has: `iid`, `title`, `state`, `type`, `author`, `confidential`, `namespace`, `created_at`, `updated_at`, `closed_at`, `web_url`. Everything else goes under `features`, with the API's feature names (`assignees`, `labels`, `milestone`, `status`, `start_and_due_date`, `hierarchy`, `linked_items`, `health_status`, `description`, `agent_plan`).\n\n| State | JSON |\n| --- | --- |\n| Not requested, or not available on this item | key absent |\n| Available but empty | empty value of the real shape, e.g. `\"assignees\": []` |\n| Available with data | the data |\n\n- Never `false` or `null` for a whole feature. Inside a feature, `false`, `0` and `null` are printed (no `omitempty`).\n- `features` is always present, `{}` when nothing applies, so `.features.status` always works with `--jq`.\n\n```json\n{\n  \"iid\": \"42\",\n  \"title\": \"...\",\n  \"state\": \"OPEN\",\n  \"type\": \"Issue\",\n  \"web_url\": \"https://gitlab.com/gitlab-org/cli/-/work_items/42\",\n  \"features\": {\n    \"assignees\": [{ \"username\": \"phil-wong\", \"name\": \"Phil Wong\" }],\n    \"status\": { \"name\": \"In progress\", \"category\": \"in_progress\" },\n    \"hierarchy\": { \"parent\": { \"iid\": \"8\", \"title\": \"...\", \"web_url\": \"...\" }, \"children_count\": 3 },\n    \"linked_items\": { \"blocked\": false, \"blocked_by_count\": 0, \"blocking_count\": 2 }\n  }\n}\n```\n\n### Default set and flags\n\nRule for `view`: single values, single references and counts are in the default. Lists are behind a flag.\n\n`list` stays slim: the core fields plus `status`, because status says more than `state`. No assignees, labels or parent, so no extra preloads or label batching per page.\n\n| | `list` default | `view` default | Flag (`view`) |\n| --- | --- | --- | --- |\n| `status` | yes | yes | |\n| `assignees`, `labels` | | yes | |\n| `milestone`, `start_and_due_date`, `health_status`, `description` | | yes | |\n| `hierarchy` | | parent and `children_count` | `--children` adds the children list |\n| `linked_items` | | counts and `blocked` | `--linked` adds the linked items |\n| `agent_plan` | never (one item per request) | | `--workplan` |\n| comments | | | `--comments`, `--system-logs`, `--page`, `--per-page` (same as `issue view`) |\n\nFlags name data, not API concepts. Which API glab uses stays an implementation detail.\n\n## Tasks\n\n- [ ] `view`: switch to the `features` shape and separate the `view` and `list` types. Detect per instance whether to select GraphQL `features` or `widgets` (instances before 18.9 have no `features`, `widgets` is removed in 20.0). The output shape is the same either way\n- [ ] `view`: `--children` and `--linked`\n- [ ] `view`: `--workplan` (https://gitlab.com/gitlab-org/cli/-/work_items/8828)\n- [ ] `list`: adopt the shape and add `status` to the default\n- [ ] Update the glab skill references once the shape ships\n\n## Out of scope\n\n- Writing features from glab.\n- Moving `work-items` to REST (https://gitlab.com/groups/gitlab-org/-/work_items/23916).\n\n## Links\n\n- https://gitlab.com/gitlab-org/cli/-/merge_requests/4456 (adds `work-items view`, design discussion)\n- https://gitlab.com/gitlab-org/cli/-/work_items/8828 (agent plan in `view`)\n- https://gitlab.com/gitlab-org/cli/-/work_items/8588 (REST feature names)\n- https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275547 (`widgets` deprecation)",
       "state": "open",
       "stateRaw": "opened",
       "isDraft": false,
-      "assignees": [
-        {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "login": "jay_mccure",
-          "id": "11809982",
-          "name": "Jay McCure",
-          "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1792376207",
-          "url": "https://gitlab.com/jay_mccure",
-          "isBotHint": false
-        }
-      ],
+      "assignees": [],
       "reviewers": [],
-      "lastActivityAt": "2026-10-19T02:33:16.145Z",
+      "lastActivityAt": "2026-12-07T12:18:48.106Z",
       "author": {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "login": "jay_mccure",
-        "id": "11809982",
-        "name": "Jay McCure",
-        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1792376207",
-        "url": "https://gitlab.com/jay_mccure",
+        "login": "msaleiko",
+        "id": "12977570",
+        "name": "Marc Saleiko",
+        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/12977570/avatar.png?v=1796657371",
+        "url": "https://gitlab.com/msaleiko",
         "isBotHint": false
       },
-      "url": "https://gitlab.com/gitlab-org/cli/-/work_items/8627",
-      "createdAt": "2026-10-19T02:28:20.359Z",
-      "updatedAt": "2026-10-19T02:33:16.145Z",
+      "url": "https://gitlab.com/gitlab-org/cli/-/work_items/8836",
+      "createdAt": "2026-12-04T15:27:03.564Z",
+      "updatedAt": "2026-12-07T12:18:48.106Z",
       "labels": [
         {
-          "name": "agent-experience"
+          "name": "Category:Team Planning"
+        },
+        {
+          "name": "automation:quick-win-judged"
         },
         {
           "name": "category:gitlab cli"
         },
         {
-          "name": "devops::ai clients"
+          "name": "devops::plan"
         },
         {
-          "name": "group::developer clients"
+          "name": "feature::enhancement"
         },
         {
-          "name": "maintenance::performance"
+          "name": "group::work items"
         },
         {
-          "name": "section::ai"
+          "name": "section::dev"
         },
         {
-          "name": "type::maintenance"
+          "name": "type::feature"
+        },
+        {
+          "name": "workflow::planning breakdown"
         }
       ],
-      "commentCount": 0,
+      "commentCount": 3,
+      "milestone": {
+        "id": "7324679",
+        "title": "19.8",
+        "state": "open",
+        "description": "",
+        "dueOn": "2027-01-08T00:00:00.000Z",
+        "url": "https://gitlab.com/groups/gitlab-org/-/milestones/146"
+      },
+      "reactions": {
+        "total": 0,
+        "counts": {}
+      }
+    },
+    {
+      "ref": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "repo": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "owner": "gitlab-org",
+          "name": "cli"
+        },
+        "kind": "issue",
+        "number": "8828",
+        "externalId": "212912153"
+      },
+      "kind": "issue",
+      "title": "Add `--workplan` to `glab work-items view`",
+      "body": "## Problem\n\nAgents such as Duo Developer read work items through glab. The agent plan (Workplan) is only available through `glab api graphql`, so agents guess field names and fall back to schema introspection (https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/work_items/2940). Duo Developer doesn't use the GitLab MCP server, so the MCP `get_work_item` support (https://gitlab.com/gitlab-org/gitlab/-/merge_requests/262475) doesn't reach it.\n\n`glab work-items view` (https://gitlab.com/gitlab-org/cli/-/merge_requests/4456) selects a fixed set of widgets. Adding the agent plan there would read its content from object storage and fire the plan read event on every `view`.\n\n## Proposal\n\nAdd `--workplan` to `glab work-items view`:\n\n- Without the flag, `view` doesn't request the agent plan.\n- With the flag, the JSON output has the plan under `features.agent_plan`, with `content`, `readinessScore` and `hasContent`, following the shape in https://gitlab.com/gitlab-org/cli/-/work_items/8836.\n- On a TTY, the plan content renders as markdown after the description.\n- No generic `--features` flag. This was decided in the discussion on https://gitlab.com/gitlab-org/cli/-/merge_requests/4456.\n\nExample for agents:\n\n```shell\nglab work-items view 123 --workplan --jq '.features.agent_plan.content'\n```\n\n## Implementation notes\n\n- Builds on the `features` shape from https://gitlab.com/gitlab-org/cli/-/work_items/8836, including the per-instance choice between GraphQL `features` and the deprecated `widgets` (removed in 20.0, https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275547).\n- `agent_plan` is Premium and Ultimate and needs the `workplan` flag. `content` resolves for one work item per request, so it is never added to `list`.\n\n## Out of scope\n\n- `--workplan` on `list`.\n- Writing the agent plan from glab.\n\n## Links\n\n- https://gitlab.com/gitlab-org/gitlab/-/work_items/632604 (Make it easier to retrieve Workplan from a work item)\n- https://gitlab.com/gitlab-org/cli/-/work_items/8836 (`features` output shape and opt-in flags)\n- https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/work_items/2940\n- https://gitlab.com/gitlab-org/cli/-/merge_requests/4456",
+      "state": "open",
+      "stateRaw": "opened",
+      "isDraft": false,
+      "assignees": [],
+      "reviewers": [],
+      "lastActivityAt": "2026-12-04T16:12:51.801Z",
+      "author": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "login": "msaleiko",
+        "id": "12977570",
+        "name": "Marc Saleiko",
+        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/12977570/avatar.png?v=1796657371",
+        "url": "https://gitlab.com/msaleiko",
+        "isBotHint": false
+      },
+      "url": "https://gitlab.com/gitlab-org/cli/-/work_items/8828",
+      "createdAt": "2026-12-02T17:00:32.484Z",
+      "updatedAt": "2026-12-04T16:12:51.801Z",
+      "labels": [
+        {
+          "name": "automation:ml"
+        },
+        {
+          "name": "automation:quick-win-judged"
+        },
+        {
+          "name": "feature::addition"
+        },
+        {
+          "name": "type::feature"
+        },
+        {
+          "name": "workflow::blocked"
+        }
+      ],
+      "commentCount": 4,
       "reactions": {
         "total": 0,
         "counts": {}
       }
     }
   ],
-  "total": 252,
+  "total": 262,
   "cursor": {
     "nextUrl": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/issues?id=gitlab-org%2Fcli&order_by=created_at&page=2&per_page=3&sort=desc&state=opened&with_labels_details=false",
-    "etag": "W/\"d634a1b0fcacb06d81e042fc998a0ddb\"",
+    "etag": "W/\"97a9644fb8d94b2a5501005926f29b27\"",
     "token": "0:"
   },
   "rateLimit": {
-    "limit": 2000,
-    "remaining": 1961,
+    "limit": 100,
+    "remaining": 52,
     "resetAt": "<now>",
-    "resource": "throttle_authenticated_api"
+    "resource": "burst_traffic_per_user_free_plan"
   },
-  "etag": "W/\"d634a1b0fcacb06d81e042fc998a0ddb\""
+  "etag": "W/\"97a9644fb8d94b2a5501005926f29b27\""
 }

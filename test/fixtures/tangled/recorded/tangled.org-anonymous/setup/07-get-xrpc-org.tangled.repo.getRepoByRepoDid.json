@@ -1,29 +1,29 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://api.tangled.org/xrpc/org.tangled.repo.getRepoByRepoDid?repoDid=did%3Aplc%3A4gz5bnlcchmi22lwgkvraofj"
+    "url": "https://api.tangled.org/xrpc/org.tangled.repo.getRepoByRepoDid?repoDid=did%3Aplc%3Acaa54ihrhnlxh5ff3cpcwpdx"
   },
   "response": {
     "status": 200,
     "headers": {},
     "body": {
-      "cid": "bafyreihssazg656nrp6ssgces62pe5jpfueoz6rxqwfwz5kebeb4usykke",
+      "cid": "bafyreif4bxgaps6ddcyh3vuooqwvaobdc4rqkrahmaec3z7ofaxpak3t7u",
       "defaultBranch": "main",
-      "knot": "knot1.tangled.sh",
-      "uri": "at://did:plc:4gz5bnlcchmi22lwgkvraofj/org.tangled.repo.manifest/self",
+      "knot": "knot.spaghett.ie",
+      "uri": "at://did:plc:caa54ihrhnlxh5ff3cpcwpdx/org.tangled.repo.manifest/self",
       "value": {
         "$type": "org.tangled.repo.manifest",
         "contributionPolicy": "anyone",
-        "createdAt": "2026-11-14T04:15:19Z",
+        "createdAt": "2026-12-04T16:58:42Z",
         "declaration": {
-          "name": "audio-stamper",
-          "owner": "did:plc:tas6hj2xjrqben5653v5kohk"
+          "$type": "org.tangled.repo.manifest#declaration",
+          "name": "macrobars",
+          "owner": "did:plc:dol5uk2bcu55d3a6ngaxxosd"
         },
-        "topics": [
-          "teal.fm",
-          "teal-fm"
-        ],
-        "x-tngl-editor": "did:plc:tas6hj2xjrqben5653v5kohk"
+        "description": "App for building layered World of Warcraft macros visually.",
+        "spindle": "did:web:spindle.spaghett.ie",
+        "website": "https://macrobars.finalgirl.ie/",
+        "x-tngl-editor": "did:plc:dol5uk2bcu55d3a6ngaxxosd"
       }
     }
   }

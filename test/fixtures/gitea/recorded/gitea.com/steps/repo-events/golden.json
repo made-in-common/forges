@@ -3,6 +3,382 @@
     {
       "forge": "gitea",
       "instance": "gitea.com",
+      "id": "8746142",
+      "kindRaw": "approve_pull_request",
+      "kind": "review",
+      "action": "submitted",
+      "thread": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli",
+          "externalId": "148011"
+        },
+        "kind": "pull_request",
+        "number": "137"
+      },
+      "detail": {
+        "type": "review",
+        "state": "approved",
+        "stateRaw": "approve_pull_request"
+      },
+      "summary": "lunny reviewed pull request 137 (approved)",
+      "occurredAt": "2026-11-30T05:32:28.000Z",
+      "actor": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "login": "lunny",
+        "id": "1",
+        "name": "Lunny Xiao",
+        "avatarUrl": "https://gitea.com/avatars/5739143ce171af62d1ff0baa027dacfd5e5ffe9c28b7b92fc4ed02d952ab1cc3",
+        "url": "https://gitea.com/lunny",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "owner": "gitea",
+        "name": "cli",
+        "externalId": "148011"
+      },
+      "isPublic": true,
+      "source": "poll"
+    },
+    {
+      "forge": "gitea",
+      "instance": "gitea.com",
+      "id": "8716932",
+      "kindRaw": "commit_repo",
+      "kind": "push",
+      "detail": {
+        "type": "push",
+        "ref": "refs/heads/feat/skill-command",
+        "before": "93b1b686a02de61ba4c62a5092f3e8ebcbbe062b76a2b34bea888653eee07450",
+        "after": "51b4743b40ae21d6ce2da831e5d3711818fa0932ca46b5229af2203ba8968931",
+        "commitCount": 3,
+        "forced": false,
+        "commits": [
+          {
+            "sha": "51b4743b40ae21d6ce2da831e5d3711818fa0932ca46b5229af2203ba8968931",
+            "message": "Merge branch 'main' into feat/skill-command\n",
+            "author": "Lunny Xiao"
+          },
+          {
+            "sha": "76e2ba0387347990ed29fe4d62a9f34c7cca7606e6c32e102bcc255808cdb525",
+            "message": "feat(webhook): allow setting a name for a webhook (#136)\n\nfixes #135\n\nAssisted by: Claude Code\n\nReviewed-on: https://gitea.com/gitea/cli/pulls/136\nReviewed-by: bircni <redacted@example.invalid>\nCo-authored-by: techknowlogick <redacted@example.invalid>\n",
+            "author": "techknowlogick"
+          },
+          {
+            "sha": "5e749c3f423d7a79fc4930690b1b66ef5a6279f11f952f20adf9c93c72249d82",
+            "message": "feat(config): add update_notifier setting (#134)\n\nTurning the update notification off needed `GITEA_CLI_NO_UPDATE_NOTIFIER` in the shell profile, which is easy to miss and not persistent for people who installed gt with a package manager. `gt config set update_notifier disabled` now turns the release check off as well; the environment variable keeps working and shows up as the source in `gt config get update_notifier --show-source`.\n\nCloses https://gitea.com/gitea/cli/issues/133\n\nReviewed-on: https://gitea.com/gitea/cli/pulls/134\nReviewed-by: silverwind <redacted@example.invalid>\n",
+            "author": "bircni"
+          }
+        ]
+      },
+      "summary": "lunny pushed 3 commit(s) to feat/skill-command",
+      "occurredAt": "2026-11-27T17:25:45.000Z",
+      "actor": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "login": "lunny",
+        "id": "1",
+        "name": "Lunny Xiao",
+        "avatarUrl": "https://gitea.com/avatars/5739143ce171af62d1ff0baa027dacfd5e5ffe9c28b7b92fc4ed02d952ab1cc3",
+        "url": "https://gitea.com/lunny",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "owner": "gitea",
+        "name": "cli",
+        "externalId": "148011"
+      },
+      "isPublic": true,
+      "source": "poll",
+      "action": "other"
+    },
+    {
+      "forge": "gitea",
+      "instance": "gitea.com",
+      "id": "8714803",
+      "kindRaw": "create_issue",
+      "kind": "state_change",
+      "action": "opened",
+      "thread": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli",
+          "externalId": "148011"
+        },
+        "kind": "issue",
+        "number": "135"
+      },
+      "threadSnapshot": {
+        "title": "Ability to provide a name for a webhook"
+      },
+      "detail": {
+        "type": "state_change",
+        "state": "open"
+      },
+      "summary": "MrMeeb opened issue 135",
+      "occurredAt": "2026-11-27T16:17:57.000Z",
+      "actor": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "login": "MrMeeb",
+        "id": "58864",
+        "name": "Charlie Macdonald",
+        "avatarUrl": "https://gitea.com/avatars/04ac0da475359ac4c8a2c3485877f791e27b84d6d2006441625658b221a7d840",
+        "url": "https://gitea.com/MrMeeb",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "owner": "gitea",
+        "name": "cli",
+        "externalId": "148011"
+      },
+      "isPublic": true,
+      "source": "poll"
+    },
+    {
+      "forge": "gitea",
+      "instance": "gitea.com",
+      "id": "8685861",
+      "kindRaw": "create_pull_request",
+      "kind": "state_change",
+      "action": "opened",
+      "thread": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli",
+          "externalId": "148011"
+        },
+        "kind": "pull_request",
+        "number": "132"
+      },
+      "threadSnapshot": {
+        "title": "WIP: Feat/skill command"
+      },
+      "detail": {
+        "type": "state_change",
+        "state": "open"
+      },
+      "summary": "pt_clds opened pull request 132",
+      "occurredAt": "2026-11-25T15:21:17.000Z",
+      "actor": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "login": "pt_clds",
+        "id": "273527",
+        "name": "PJ G",
+        "avatarUrl": "https://gitea.com/avatars/f8335fcde9b7a099a29da8d888d72f96ac5a14e39fa5059c95c0cf53099a0f6a",
+        "url": "https://gitea.com/pt_clds",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "owner": "gitea",
+        "name": "cli",
+        "externalId": "148011"
+      },
+      "isPublic": true,
+      "source": "poll"
+    },
+    {
+      "forge": "gitea",
+      "instance": "gitea.com",
+      "id": "8685765",
+      "kindRaw": "create_pull_request",
+      "kind": "state_change",
+      "action": "opened",
+      "thread": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli",
+          "externalId": "148011"
+        },
+        "kind": "pull_request",
+        "number": "131"
+      },
+      "threadSnapshot": {
+        "title": "WIP: build: update Go toolchain to 1.27.4"
+      },
+      "detail": {
+        "type": "state_change",
+        "state": "open"
+      },
+      "summary": "pt_clds opened pull request 131",
+      "occurredAt": "2026-11-25T15:17:27.000Z",
+      "actor": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "login": "pt_clds",
+        "id": "273527",
+        "name": "PJ G",
+        "avatarUrl": "https://gitea.com/avatars/f8335fcde9b7a099a29da8d888d72f96ac5a14e39fa5059c95c0cf53099a0f6a",
+        "url": "https://gitea.com/pt_clds",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "owner": "gitea",
+        "name": "cli",
+        "externalId": "148011"
+      },
+      "isPublic": true,
+      "source": "poll"
+    },
+    {
+      "forge": "gitea",
+      "instance": "gitea.com",
+      "id": "8653873",
+      "kindRaw": "comment_pull",
+      "kind": "comment",
+      "action": "created",
+      "thread": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli",
+          "externalId": "148011"
+        },
+        "kind": "pull_request",
+        "number": "59"
+      },
+      "detail": {
+        "type": "comment",
+        "comment": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "thread": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "repo": {
+              "forge": "gitea",
+              "instance": "gitea.com",
+              "owner": "gitea",
+              "name": "cli",
+              "externalId": "148011"
+            },
+            "kind": "pull_request",
+            "number": "59"
+          },
+          "id": "1885020"
+        },
+        "body": "Reply test: the long line is intentional for now; I'll split it in a follow-up if you prefer."
+      },
+      "summary": "lunny commented on pull request 59",
+      "occurredAt": "2026-11-23T06:36:47.000Z",
+      "actor": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "login": "lunny",
+        "id": "1",
+        "name": "Lunny Xiao",
+        "avatarUrl": "https://gitea.com/avatars/5739143ce171af62d1ff0baa027dacfd5e5ffe9c28b7b92fc4ed02d952ab1cc3",
+        "url": "https://gitea.com/lunny",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "owner": "gitea",
+        "name": "cli",
+        "externalId": "148011"
+      },
+      "isPublic": true,
+      "source": "poll"
+    },
+    {
+      "forge": "gitea",
+      "instance": "gitea.com",
+      "id": "8653774",
+      "kindRaw": "comment_pull",
+      "kind": "comment",
+      "action": "created",
+      "thread": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli",
+          "externalId": "148011"
+        },
+        "kind": "pull_request",
+        "number": "59"
+      },
+      "detail": {
+        "type": "comment",
+        "comment": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "thread": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "repo": {
+              "forge": "gitea",
+              "instance": "gitea.com",
+              "owner": "gitea",
+              "name": "cli",
+              "externalId": "148011"
+            },
+            "kind": "pull_request",
+            "number": "59"
+          },
+          "id": "1885017"
+        },
+        "body": "This AddCommand call is already one very long line; consider splitting the commands across lines so each addition is a one-line diff."
+      },
+      "summary": "lunny commented on pull request 59",
+      "occurredAt": "2026-11-23T06:34:05.000Z",
+      "actor": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "login": "lunny",
+        "id": "1",
+        "name": "Lunny Xiao",
+        "avatarUrl": "https://gitea.com/avatars/5739143ce171af62d1ff0baa027dacfd5e5ffe9c28b7b92fc4ed02d952ab1cc3",
+        "url": "https://gitea.com/lunny",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "owner": "gitea",
+        "name": "cli",
+        "externalId": "148011"
+      },
+      "isPublic": true,
+      "source": "poll"
+    },
+    {
+      "forge": "gitea",
+      "instance": "gitea.com",
       "id": "8609498",
       "kindRaw": "delete_branch",
       "kind": "ref",
@@ -128,325 +504,9 @@
       },
       "isPublic": true,
       "source": "poll"
-    },
-    {
-      "forge": "gitea",
-      "instance": "gitea.com",
-      "id": "8608699",
-      "kindRaw": "create_pull_request",
-      "kind": "state_change",
-      "action": "opened",
-      "thread": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli",
-          "externalId": "148011"
-        },
-        "kind": "pull_request",
-        "number": "129"
-      },
-      "threadSnapshot": {
-        "title": "Check for new releases hourly instead of daily"
-      },
-      "detail": {
-        "type": "state_change",
-        "state": "open"
-      },
-      "summary": "lunny opened pull request 129",
-      "occurredAt": "2026-11-19T22:34:21.000Z",
-      "actor": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "login": "lunny",
-        "id": "1",
-        "name": "Lunny Xiao",
-        "avatarUrl": "https://gitea.com/avatars/5739143ce171af62d1ff0baa027dacfd5e5ffe9c28b7b92fc4ed02d952ab1cc3",
-        "url": "https://gitea.com/lunny",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "owner": "gitea",
-        "name": "cli",
-        "externalId": "148011"
-      },
-      "isPublic": true,
-      "source": "poll"
-    },
-    {
-      "forge": "gitea",
-      "instance": "gitea.com",
-      "id": "8608643",
-      "kindRaw": "commit_repo",
-      "kind": "push",
-      "detail": {
-        "type": "push",
-        "ref": "refs/heads/update-check-hourly",
-        "before": "2c36ce96a1efd1bcd06264b2f62160c49feb6fe32705c78264c45c8bd3442d25",
-        "after": "b5964fe95f263cc16ff7efda7379254970ae51bc100f3c0ae8cb2012306f1b60",
-        "commitCount": 1,
-        "forced": false,
-        "commits": [
-          {
-            "sha": "b5964fe95f263cc16ff7efda7379254970ae51bc100f3c0ae8cb2012306f1b60",
-            "message": "Check for new releases hourly instead of daily\n",
-            "author": "Lunny Xiao"
-          }
-        ]
-      },
-      "summary": "lunny pushed 1 commit(s) to update-check-hourly",
-      "occurredAt": "2026-11-19T22:34:12.000Z",
-      "actor": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "login": "lunny",
-        "id": "1",
-        "name": "Lunny Xiao",
-        "avatarUrl": "https://gitea.com/avatars/5739143ce171af62d1ff0baa027dacfd5e5ffe9c28b7b92fc4ed02d952ab1cc3",
-        "url": "https://gitea.com/lunny",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "owner": "gitea",
-        "name": "cli",
-        "externalId": "148011"
-      },
-      "isPublic": true,
-      "source": "poll",
-      "action": "other"
-    },
-    {
-      "forge": "gitea",
-      "instance": "gitea.com",
-      "id": "8608587",
-      "kindRaw": "commit_repo",
-      "kind": "push",
-      "detail": {
-        "type": "push",
-        "ref": "refs/heads/update-check-hourly",
-        "forced": false,
-        "commits": []
-      },
-      "summary": "lunny pushed to update-check-hourly",
-      "occurredAt": "2026-11-19T22:34:11.000Z",
-      "actor": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "login": "lunny",
-        "id": "1",
-        "name": "Lunny Xiao",
-        "avatarUrl": "https://gitea.com/avatars/5739143ce171af62d1ff0baa027dacfd5e5ffe9c28b7b92fc4ed02d952ab1cc3",
-        "url": "https://gitea.com/lunny",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "owner": "gitea",
-        "name": "cli",
-        "externalId": "148011"
-      },
-      "isPublic": true,
-      "source": "poll",
-      "action": "other"
-    },
-    {
-      "forge": "gitea",
-      "instance": "gitea.com",
-      "id": "8590641",
-      "kindRaw": "approve_pull_request",
-      "kind": "review",
-      "action": "submitted",
-      "thread": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli",
-          "externalId": "148011"
-        },
-        "kind": "pull_request",
-        "number": "118"
-      },
-      "detail": {
-        "type": "review",
-        "state": "approved",
-        "stateRaw": "approve_pull_request"
-      },
-      "summary": "lunny reviewed pull request 118 (approved)",
-      "occurredAt": "2026-11-18T19:42:45.000Z",
-      "actor": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "login": "lunny",
-        "id": "1",
-        "name": "Lunny Xiao",
-        "avatarUrl": "https://gitea.com/avatars/5739143ce171af62d1ff0baa027dacfd5e5ffe9c28b7b92fc4ed02d952ab1cc3",
-        "url": "https://gitea.com/lunny",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "owner": "gitea",
-        "name": "cli",
-        "externalId": "148011"
-      },
-      "isPublic": true,
-      "source": "poll"
-    },
-    {
-      "forge": "gitea",
-      "instance": "gitea.com",
-      "id": "8589978",
-      "kindRaw": "approve_pull_request",
-      "kind": "review",
-      "action": "submitted",
-      "thread": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli",
-          "externalId": "148011"
-        },
-        "kind": "pull_request",
-        "number": "119"
-      },
-      "detail": {
-        "type": "review",
-        "state": "approved",
-        "stateRaw": "approve_pull_request"
-      },
-      "summary": "lunny reviewed pull request 119 (approved)",
-      "occurredAt": "2026-11-18T19:40:35.000Z",
-      "actor": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "login": "lunny",
-        "id": "1",
-        "name": "Lunny Xiao",
-        "avatarUrl": "https://gitea.com/avatars/5739143ce171af62d1ff0baa027dacfd5e5ffe9c28b7b92fc4ed02d952ab1cc3",
-        "url": "https://gitea.com/lunny",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "owner": "gitea",
-        "name": "cli",
-        "externalId": "148011"
-      },
-      "isPublic": true,
-      "source": "poll"
-    },
-    {
-      "forge": "gitea",
-      "instance": "gitea.com",
-      "id": "8589944",
-      "kindRaw": "approve_pull_request",
-      "kind": "review",
-      "action": "submitted",
-      "thread": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli",
-          "externalId": "148011"
-        },
-        "kind": "pull_request",
-        "number": "120"
-      },
-      "detail": {
-        "type": "review",
-        "state": "approved",
-        "stateRaw": "approve_pull_request"
-      },
-      "summary": "lunny reviewed pull request 120 (approved)",
-      "occurredAt": "2026-11-18T19:40:35.000Z",
-      "actor": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "login": "lunny",
-        "id": "1",
-        "name": "Lunny Xiao",
-        "avatarUrl": "https://gitea.com/avatars/5739143ce171af62d1ff0baa027dacfd5e5ffe9c28b7b92fc4ed02d952ab1cc3",
-        "url": "https://gitea.com/lunny",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "owner": "gitea",
-        "name": "cli",
-        "externalId": "148011"
-      },
-      "isPublic": true,
-      "source": "poll"
-    },
-    {
-      "forge": "gitea",
-      "instance": "gitea.com",
-      "id": "8589511",
-      "kindRaw": "approve_pull_request",
-      "kind": "review",
-      "action": "submitted",
-      "thread": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli",
-          "externalId": "148011"
-        },
-        "kind": "pull_request",
-        "number": "121"
-      },
-      "detail": {
-        "type": "review",
-        "state": "approved",
-        "stateRaw": "approve_pull_request"
-      },
-      "summary": "lunny reviewed pull request 121 (approved)",
-      "occurredAt": "2026-11-18T19:35:52.000Z",
-      "actor": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "login": "lunny",
-        "id": "1",
-        "name": "Lunny Xiao",
-        "avatarUrl": "https://gitea.com/avatars/5739143ce171af62d1ff0baa027dacfd5e5ffe9c28b7b92fc4ed02d952ab1cc3",
-        "url": "https://gitea.com/lunny",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "owner": "gitea",
-        "name": "cli",
-        "externalId": "148011"
-      },
-      "isPublic": true,
-      "source": "poll"
     }
   ],
-  "total": 211,
+  "total": 218,
   "cursor": {
     "nextUrl": "https://gitea.com/api/v1/repos/gitea/cli/activities/feeds?limit=10&page=2"
   }

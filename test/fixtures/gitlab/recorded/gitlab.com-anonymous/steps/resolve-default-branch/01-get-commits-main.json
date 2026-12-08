@@ -6,49 +6,49 @@
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"3101d590e62ac7a5749b053fc24d58ae\"",
+      "etag": "W/\"f47015055756c094619256f6e9ad0fdb\"",
       "ratelimit-limit": "500",
-      "ratelimit-remaining": "442",
-      "ratelimit-reset": "1792384860",
+      "ratelimit-remaining": "440",
+      "ratelimit-reset": "1796658180",
       "ratelimit-name": "throttle_unauthenticated_api"
     },
     "body": {
-      "id": "e74ebf81debb9e3d1eec70a7e4a82a15031315ad",
-      "short_id": "e74ebf81",
-      "created_at": "2026-10-19T12:02:22.000+10:00",
+      "id": "bdbd3c86b156d0b549152a1ef036669bc03e5dcb",
+      "short_id": "bdbd3c86",
+      "created_at": "2026-12-07T15:41:35.000+00:00",
       "parent_ids": [
-        "5573de7d6e2fcca141eacf6052ec746bf245bf0a",
-        "d5034f1360ab44a22989cd0d4c97f1bf97214759"
+        "9035efcbf213ef79dbcc267a2994ef19a09b152c",
+        "0ccf5194afb0ee0b928b416d55ff7c0c4d47ca1a"
       ],
-      "title": "Merge branch '8593-issue-list-date-filters' into 'main'",
-      "message": "Merge branch '8593-issue-list-date-filters' into 'main'\n\nfeat(issue): add date filters to issue list\n\nSee merge request https://gitlab.com/gitlab-org/cli/-/merge_requests/4063\n\nMerged-by: Jay McCure <redacted@example.invalid>\nApproved-by: GitLab Duo <redacted@example.invalid>\nApproved-by: Jay McCure <redacted@example.invalid>\nReviewed-by: GitLab Duo <redacted@example.invalid>\nCo-authored-by: Hamza Hassanain <redacted@example.invalid>",
-      "author_name": "Jay McCure",
+      "title": "Merge branch '8829-df-summary-no-right-border' into 'main'",
+      "message": "Merge branch '8829-df-summary-no-right-border' into 'main'\n\nfix(df): keep the CI summary readable at any width\n\nSee merge request https://gitlab.com/gitlab-org/cli/-/merge_requests/4651\n\nMerged-by: Ryan Wells <redacted@example.invalid>\nApproved-by: GitLab Duo <redacted@example.invalid>\nApproved-by: Ryan Wells <redacted@example.invalid>\nReviewed-by: GitLab Duo <redacted@example.invalid>\nReviewed-by: Hannah Baker <redacted@example.invalid>\nCo-authored-by: Hannah Baker <redacted@example.invalid>",
+      "author_name": "Ryan Wells",
       "author_email": "redacted@example.invalid",
-      "authored_date": "2026-10-19T12:02:22.000+10:00",
+      "authored_date": "2026-12-07T15:41:35.000+00:00",
       "committer_name": "GitLab",
       "committer_email": "redacted@example.invalid",
-      "committed_date": "2026-10-19T12:02:22.000+10:00",
+      "committed_date": "2026-12-07T15:41:35.000+00:00",
       "trailers": {},
       "extended_trailers": {},
-      "web_url": "https://gitlab.com/gitlab-org/cli/-/commit/e74ebf81debb9e3d1eec70a7e4a82a15031315ad",
+      "web_url": "https://gitlab.com/gitlab-org/cli/-/commit/bdbd3c86b156d0b549152a1ef036669bc03e5dcb",
       "stats": {
-        "additions": 203,
-        "deletions": 1,
-        "total": 204
+        "additions": 87,
+        "deletions": 116,
+        "total": 203
       },
-      "status": "success",
+      "status": "running",
       "project_id": 34675721,
       "last_pipeline": {
-        "id": 2961304567,
-        "iid": 15538,
+        "id": 3165080690,
+        "iid": 20516,
         "project_id": 34675721,
-        "sha": "e74ebf81debb9e3d1eec70a7e4a82a15031315ad",
+        "sha": "bdbd3c86b156d0b549152a1ef036669bc03e5dcb",
         "ref": "main",
-        "status": "success",
+        "status": "running",
         "source": "push",
-        "created_at": "2026-10-19T02:02:25.218Z",
-        "updated_at": "2026-10-19T02:21:35.568Z",
-        "web_url": "https://gitlab.com/gitlab-org/cli/-/pipelines/2961304567"
+        "created_at": "2026-12-07T15:41:38.258Z",
+        "updated_at": "2026-12-07T15:41:39.723Z",
+        "web_url": "https://gitlab.com/gitlab-org/cli/-/pipelines/3165080690"
       }
     }
   }

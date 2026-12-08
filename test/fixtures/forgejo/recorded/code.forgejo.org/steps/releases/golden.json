@@ -10,6 +10,772 @@
           "owner": "forgejo",
           "name": "runner"
         },
+        "id": "1078831",
+        "tag": "v12.13.3"
+      },
+      "name": "v12.13.3",
+      "tag": "v12.13.3",
+      "body": "- [User guide](https://forgejo.org/docs/next/user/actions/overview/)\n- [Administrator guide](https://forgejo.org/docs/next/admin/actions/)\n- [Container images](https://code.forgejo.org/forgejo/-/packages/container/runner/versions)\n\nRelease Notes\n\n---\n\n<!--start release-notes-assistant-->\n<!--URL:https://code.forgejo.org/forgejo/runner-->\n<!--end release-notes-assistant-->\n",
+      "isDraft": false,
+      "isPrerelease": false,
+      "author": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "owner": "forgejo",
+        "login": "release-team",
+        "id": "16",
+        "avatarUrl": "https://code.forgejo.org/avatars/f4ccbf2f05de8f5149dbe7150912d223829857dfa10339184a49c176fe0d2f9f",
+        "url": "https://code.forgejo.org/release-team",
+        "typeRaw": "user",
+        "isBotHint": false
+      },
+      "publishedAt": "2026-12-02T01:02:32.000Z",
+      "createdAt": "2026-12-02T01:02:32.000Z",
+      "url": "https://code.forgejo.org/forgejo/runner/releases/tag/v12.13.3",
+      "assets": [
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "code.forgejo.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "owner": "forgejo",
+              "name": "runner"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "code.forgejo.org",
+                "owner": "forgejo",
+                "name": "runner"
+              },
+              "id": "1078831",
+              "tag": "v12.13.3"
+            },
+            "id": "7133"
+          },
+          "name": "forgejo-runner-12.13.3-linux-amd64",
+          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v12.13.3/forgejo-runner-12.13.3-linux-amd64",
+          "size": 18690232,
+          "downloadCount": 1883
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "code.forgejo.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "owner": "forgejo",
+              "name": "runner"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "code.forgejo.org",
+                "owner": "forgejo",
+                "name": "runner"
+              },
+              "id": "1078831",
+              "tag": "v12.13.3"
+            },
+            "id": "7134"
+          },
+          "name": "forgejo-runner-12.13.3-linux-amd64.asc",
+          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v12.13.3/forgejo-runner-12.13.3-linux-amd64.asc",
+          "size": 228,
+          "downloadCount": 553
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "code.forgejo.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "owner": "forgejo",
+              "name": "runner"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "code.forgejo.org",
+                "owner": "forgejo",
+                "name": "runner"
+              },
+              "id": "1078831",
+              "tag": "v12.13.3"
+            },
+            "id": "7135"
+          },
+          "name": "forgejo-runner-12.13.3-linux-amd64.sha256",
+          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v12.13.3/forgejo-runner-12.13.3-linux-amd64.sha256",
+          "size": 101,
+          "downloadCount": 696
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "code.forgejo.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "owner": "forgejo",
+              "name": "runner"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "code.forgejo.org",
+                "owner": "forgejo",
+                "name": "runner"
+              },
+              "id": "1078831",
+              "tag": "v12.13.3"
+            },
+            "id": "7136"
+          },
+          "name": "forgejo-runner-12.13.3-linux-amd64.xz",
+          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v12.13.3/forgejo-runner-12.13.3-linux-amd64.xz",
+          "size": 5188036,
+          "downloadCount": 159
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "code.forgejo.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "owner": "forgejo",
+              "name": "runner"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "code.forgejo.org",
+                "owner": "forgejo",
+                "name": "runner"
+              },
+              "id": "1078831",
+              "tag": "v12.13.3"
+            },
+            "id": "7137"
+          },
+          "name": "forgejo-runner-12.13.3-linux-amd64.xz.asc",
+          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v12.13.3/forgejo-runner-12.13.3-linux-amd64.xz.asc",
+          "size": 228,
+          "downloadCount": 15
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "code.forgejo.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "owner": "forgejo",
+              "name": "runner"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "code.forgejo.org",
+                "owner": "forgejo",
+                "name": "runner"
+              },
+              "id": "1078831",
+              "tag": "v12.13.3"
+            },
+            "id": "7138"
+          },
+          "name": "forgejo-runner-12.13.3-linux-amd64.xz.sha256",
+          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v12.13.3/forgejo-runner-12.13.3-linux-amd64.xz.sha256",
+          "size": 104,
+          "downloadCount": 76
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "code.forgejo.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "owner": "forgejo",
+              "name": "runner"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "code.forgejo.org",
+                "owner": "forgejo",
+                "name": "runner"
+              },
+              "id": "1078831",
+              "tag": "v12.13.3"
+            },
+            "id": "7139"
+          },
+          "name": "forgejo-runner-12.13.3-linux-arm64",
+          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v12.13.3/forgejo-runner-12.13.3-linux-arm64",
+          "size": 17498296,
+          "downloadCount": 140
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "code.forgejo.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "owner": "forgejo",
+              "name": "runner"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "code.forgejo.org",
+                "owner": "forgejo",
+                "name": "runner"
+              },
+              "id": "1078831",
+              "tag": "v12.13.3"
+            },
+            "id": "7140"
+          },
+          "name": "forgejo-runner-12.13.3-linux-arm64.asc",
+          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v12.13.3/forgejo-runner-12.13.3-linux-arm64.asc",
+          "size": 228,
+          "downloadCount": 48
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "code.forgejo.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "owner": "forgejo",
+              "name": "runner"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "code.forgejo.org",
+                "owner": "forgejo",
+                "name": "runner"
+              },
+              "id": "1078831",
+              "tag": "v12.13.3"
+            },
+            "id": "7141"
+          },
+          "name": "forgejo-runner-12.13.3-linux-arm64.sha256",
+          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v12.13.3/forgejo-runner-12.13.3-linux-arm64.sha256",
+          "size": 101,
+          "downloadCount": 54
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "code.forgejo.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "owner": "forgejo",
+              "name": "runner"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "code.forgejo.org",
+                "owner": "forgejo",
+                "name": "runner"
+              },
+              "id": "1078831",
+              "tag": "v12.13.3"
+            },
+            "id": "7142"
+          },
+          "name": "forgejo-runner-12.13.3-linux-arm64.xz",
+          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v12.13.3/forgejo-runner-12.13.3-linux-arm64.xz",
+          "size": 4409660,
+          "downloadCount": 32
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "code.forgejo.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "owner": "forgejo",
+              "name": "runner"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "code.forgejo.org",
+                "owner": "forgejo",
+                "name": "runner"
+              },
+              "id": "1078831",
+              "tag": "v12.13.3"
+            },
+            "id": "7143"
+          },
+          "name": "forgejo-runner-12.13.3-linux-arm64.xz.asc",
+          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v12.13.3/forgejo-runner-12.13.3-linux-arm64.xz.asc",
+          "size": 228,
+          "downloadCount": 6
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "code.forgejo.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "owner": "forgejo",
+              "name": "runner"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "code.forgejo.org",
+                "owner": "forgejo",
+                "name": "runner"
+              },
+              "id": "1078831",
+              "tag": "v12.13.3"
+            },
+            "id": "7144"
+          },
+          "name": "forgejo-runner-12.13.3-linux-arm64.xz.sha256",
+          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v12.13.3/forgejo-runner-12.13.3-linux-arm64.xz.sha256",
+          "size": 104,
+          "downloadCount": 9
+        }
+      ]
+    },
+    {
+      "ref": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "code.forgejo.org",
+          "owner": "forgejo",
+          "name": "runner"
+        },
+        "id": "1078828",
+        "tag": "v13.3.0"
+      },
+      "name": "v13.3.0",
+      "tag": "v13.3.0",
+      "body": "- [User guide](https://forgejo.org/docs/next/user/actions/overview/)\n- [Administrator guide](https://forgejo.org/docs/next/admin/actions/)\n- [Container images](https://code.forgejo.org/forgejo/-/packages/container/runner/versions)\n\nRelease Notes\n\n---\n\n<!--start release-notes-assistant-->\n<!--URL:https://code.forgejo.org/forgejo/runner-->\n- features\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1813): <!--number 1813 --><!--line 0 --><!--description ZmVhdDogdXNlIGBub2RlOjIyLWJvb2t3b3JtYCBpbiBgZm9yZ2Vqby1ydW5uZXIgZXhlY2AgYnkgZGVmYXVsdCByYXRoZXIgdGhhbiBgMjAtYnVsbHNleWVg-->feat: use `node:22-bookworm` in `forgejo-runner exec` by default rather than `20-bullseye`<!--description-->\n- bug fixes\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1825): <!--number 1825 --><!--line 0 --><!--description Zml4OiBwcmV2ZW50IHRoZSB1c2FnZSBvZiB1bnNhbml0aXplZCB1c2VyIGRhdGEgaW4gc3RlcCBzY3JpcHQgcGF0aCBuYW1lcw==-->fix: prevent the usage of unsanitized user data in step script path names<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1824): <!--number 1824 --><!--line 0 --><!--description Zml4OiBwcmV2ZW50IGV4dHJlbWVseSBsYXJnZSBleHByZXNzaW9uIHBhcnNpbmcgdGhyb3VnaCBhY3Rpb25saW50-->fix: prevent extremely large expression parsing through actionlint<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1816): <!--number 1816 --><!--line 0 --><!--description Zml4OiB1cGRhdGUgbHhjLWhlbHBlcnMgdG8gdjEuMS41-->fix: update lxc-helpers to v1.1.5<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1780): <!--number 1780 --><!--line 0 --><!--description Zml4KHBsdWdpbik6IHJlbW92ZSBjdXN0b20gZGlhbGVyIGZvciB1bml4IHNvY2tldHM=-->fix(plugin): remove custom dialer for unix sockets<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1811): <!--number 1811 --><!--line 0 --><!--description Zml4OiB3b3JrYXJvdW5kIGx4YyBzdWRvIGJ1Zw==-->fix: workaround lxc sudo bug<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1802): <!--number 1802 --><!--line 0 --><!--description Zml4OiBleHBvbmVudGlhbCBncm93dGggaW4gdGhlIHJ1bm5lcidzIHNlY3JldC1tYXNrIGxpc3Qgdy8gY29tcG9zaXRlIGFjdGlvbnM=-->fix: exponential growth in the runner's secret-mask list w/ composite actions<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1784): <!--number 1784 --><!--line 0 --><!--description Zml4OiBzZXQgY29udGFpbmVyIGRhZW1vbiBzb2NrZXQgdG8gIi0iIGlmIHRoZSBkZWZhdWx0IHNvY2tldCBpcyBub3QgYXZhaWxhYmxl-->fix: set container daemon socket to \"-\" if the default socket is not available<!--description-->\n- other\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1818): <!--number 1818 --><!--line 0 --><!--description Y2hvcmU6IGV4ZW1wdCBgY2FzY2FkaW5nLXByYCBmcm9tICJBSSIgY29tcGxpYW5jZSBjaGVjaw==-->chore: exempt `cascading-pr` from \"AI\" compliance check<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1817): <!--number 1817 --><!--line 0 --><!--description dGVzdDogZml4IGZsYWt5bmVzcyBpbiB0ZXN0cw==-->test: fix flakyness in tests<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1806): <!--number 1806 --><!--line 0 --><!--description VXBkYXRlIGdvLm9wZW50ZWxlbWV0cnkuaW8vb3RlbCAoaW5kaXJlY3QpIHRvIHYxLjQ3LjAgW1NFQ1VSSVRZXQ==-->Update go.opentelemetry.io/otel (indirect) to v1.47.0 [SECURITY]<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1808): <!--number 1808 --><!--line 0 --><!--description VXBkYXRlIGdvbGFuZy5vcmcveC9uZXQgKGluZGlyZWN0KSB0byB2MC42Mi4wIFtTRUNVUklUWV0=-->Update golang.org/x/net (indirect) to v0.62.0 [SECURITY]<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1819): <!--number 1819 --><!--line 0 --><!--description VXBkYXRlIGh0dHBzOi8vZGF0YS5mb3JnZWpvLm9yZy9hY3Rpb25zL3NldHVwLWZvcmdlam8gYWN0aW9uIHRvIHYzLjIuOQ==-->Update https://data.forgejo.org/actions/setup-forgejo action to v3.2.9<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1804): <!--number 1804 --><!--line 0 --><!--description VXBkYXRlIGdvIHRvb2xjaGFpbiBkaXJlY3RpdmUgdG8gdjEuMjYuMTEgW1NFQ1VSSVRZXQ==-->Update go toolchain directive to v1.26.11 [SECURITY]<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1820): <!--number 1820 --><!--line 0 --><!--description VXBkYXRlIGh0dHBzOi8vZGF0YS5mb3JnZWpvLm9yZy9hY3Rpb25zL2Nhc2NhZGluZy1wciBhY3Rpb24gdG8gdjIuNS4w-->Update https://data.forgejo.org/actions/cascading-pr action to v2.5.0<!--description-->\n<!--end release-notes-assistant-->\n",
+      "isDraft": false,
+      "isPrerelease": false,
+      "author": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "owner": "forgejo",
+        "login": "release-team",
+        "id": "16",
+        "avatarUrl": "https://code.forgejo.org/avatars/f4ccbf2f05de8f5149dbe7150912d223829857dfa10339184a49c176fe0d2f9f",
+        "url": "https://code.forgejo.org/release-team",
+        "typeRaw": "user",
+        "isBotHint": false
+      },
+      "publishedAt": "2026-12-01T16:53:38.000Z",
+      "createdAt": "2026-12-01T16:53:38.000Z",
+      "url": "https://code.forgejo.org/forgejo/runner/releases/tag/v13.3.0",
+      "assets": [
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "code.forgejo.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "owner": "forgejo",
+              "name": "runner"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "code.forgejo.org",
+                "owner": "forgejo",
+                "name": "runner"
+              },
+              "id": "1078828",
+              "tag": "v13.3.0"
+            },
+            "id": "7113"
+          },
+          "name": "forgejo-runner-13.3.0-linux-amd64",
+          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.3.0/forgejo-runner-13.3.0-linux-amd64",
+          "size": 22347938,
+          "downloadCount": 3230
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "code.forgejo.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "owner": "forgejo",
+              "name": "runner"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "code.forgejo.org",
+                "owner": "forgejo",
+                "name": "runner"
+              },
+              "id": "1078828",
+              "tag": "v13.3.0"
+            },
+            "id": "7114"
+          },
+          "name": "forgejo-runner-13.3.0-linux-amd64.asc",
+          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.3.0/forgejo-runner-13.3.0-linux-amd64.asc",
+          "size": 228,
+          "downloadCount": 1097
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "code.forgejo.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "owner": "forgejo",
+              "name": "runner"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "code.forgejo.org",
+                "owner": "forgejo",
+                "name": "runner"
+              },
+              "id": "1078828",
+              "tag": "v13.3.0"
+            },
+            "id": "7115"
+          },
+          "name": "forgejo-runner-13.3.0-linux-amd64.sha256",
+          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.3.0/forgejo-runner-13.3.0-linux-amd64.sha256",
+          "size": 100,
+          "downloadCount": 2388
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "code.forgejo.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "owner": "forgejo",
+              "name": "runner"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "code.forgejo.org",
+                "owner": "forgejo",
+                "name": "runner"
+              },
+              "id": "1078828",
+              "tag": "v13.3.0"
+            },
+            "id": "7116"
+          },
+          "name": "forgejo-runner-13.3.0-linux-amd64.xz",
+          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.3.0/forgejo-runner-13.3.0-linux-amd64.xz",
+          "size": 6154296,
+          "downloadCount": 109
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "code.forgejo.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "owner": "forgejo",
+              "name": "runner"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "code.forgejo.org",
+                "owner": "forgejo",
+                "name": "runner"
+              },
+              "id": "1078828",
+              "tag": "v13.3.0"
+            },
+            "id": "7117"
+          },
+          "name": "forgejo-runner-13.3.0-linux-amd64.xz.asc",
+          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.3.0/forgejo-runner-13.3.0-linux-amd64.xz.asc",
+          "size": 228,
+          "downloadCount": 52
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "code.forgejo.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "owner": "forgejo",
+              "name": "runner"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "code.forgejo.org",
+                "owner": "forgejo",
+                "name": "runner"
+              },
+              "id": "1078828",
+              "tag": "v13.3.0"
+            },
+            "id": "7118"
+          },
+          "name": "forgejo-runner-13.3.0-linux-amd64.xz.sha256",
+          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.3.0/forgejo-runner-13.3.0-linux-amd64.xz.sha256",
+          "size": 103,
+          "downloadCount": 55
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "code.forgejo.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "owner": "forgejo",
+              "name": "runner"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "code.forgejo.org",
+                "owner": "forgejo",
+                "name": "runner"
+              },
+              "id": "1078828",
+              "tag": "v13.3.0"
+            },
+            "id": "7119"
+          },
+          "name": "forgejo-runner-13.3.0-linux-arm64",
+          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.3.0/forgejo-runner-13.3.0-linux-arm64",
+          "size": 20840610,
+          "downloadCount": 1275
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "code.forgejo.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "owner": "forgejo",
+              "name": "runner"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "code.forgejo.org",
+                "owner": "forgejo",
+                "name": "runner"
+              },
+              "id": "1078828",
+              "tag": "v13.3.0"
+            },
+            "id": "7120"
+          },
+          "name": "forgejo-runner-13.3.0-linux-arm64.asc",
+          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.3.0/forgejo-runner-13.3.0-linux-arm64.asc",
+          "size": 228,
+          "downloadCount": 94
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "code.forgejo.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "owner": "forgejo",
+              "name": "runner"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "code.forgejo.org",
+                "owner": "forgejo",
+                "name": "runner"
+              },
+              "id": "1078828",
+              "tag": "v13.3.0"
+            },
+            "id": "7121"
+          },
+          "name": "forgejo-runner-13.3.0-linux-arm64.sha256",
+          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.3.0/forgejo-runner-13.3.0-linux-arm64.sha256",
+          "size": 100,
+          "downloadCount": 174
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "code.forgejo.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "owner": "forgejo",
+              "name": "runner"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "code.forgejo.org",
+                "owner": "forgejo",
+                "name": "runner"
+              },
+              "id": "1078828",
+              "tag": "v13.3.0"
+            },
+            "id": "7122"
+          },
+          "name": "forgejo-runner-13.3.0-linux-arm64.xz",
+          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.3.0/forgejo-runner-13.3.0-linux-arm64.xz",
+          "size": 5237716,
+          "downloadCount": 29
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "code.forgejo.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "owner": "forgejo",
+              "name": "runner"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "code.forgejo.org",
+                "owner": "forgejo",
+                "name": "runner"
+              },
+              "id": "1078828",
+              "tag": "v13.3.0"
+            },
+            "id": "7123"
+          },
+          "name": "forgejo-runner-13.3.0-linux-arm64.xz.asc",
+          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.3.0/forgejo-runner-13.3.0-linux-arm64.xz.asc",
+          "size": 228,
+          "downloadCount": 5
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "code.forgejo.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "owner": "forgejo",
+              "name": "runner"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "code.forgejo.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "code.forgejo.org",
+                "owner": "forgejo",
+                "name": "runner"
+              },
+              "id": "1078828",
+              "tag": "v13.3.0"
+            },
+            "id": "7124"
+          },
+          "name": "forgejo-runner-13.3.0-linux-arm64.xz.sha256",
+          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.3.0/forgejo-runner-13.3.0-linux-arm64.xz.sha256",
+          "size": 103,
+          "downloadCount": 15
+        }
+      ]
+    },
+    {
+      "ref": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "code.forgejo.org",
+          "owner": "forgejo",
+          "name": "runner"
+        },
         "id": "1078580",
         "tag": "v13.2.2"
       },
@@ -26,6 +792,7 @@
         "id": "16",
         "avatarUrl": "https://code.forgejo.org/avatars/f4ccbf2f05de8f5149dbe7150912d223829857dfa10339184a49c176fe0d2f9f",
         "url": "https://code.forgejo.org/release-team",
+        "typeRaw": "user",
         "isBotHint": false
       },
       "publishedAt": "2026-11-19T14:42:21.000Z",
@@ -59,7 +826,7 @@
           "name": "forgejo-runner-13.2.2-linux-amd64",
           "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.2/forgejo-runner-13.2.2-linux-amd64",
           "size": 22311074,
-          "downloadCount": 1734
+          "downloadCount": 30287
         },
         {
           "ref": {
@@ -88,7 +855,7 @@
           "name": "forgejo-runner-13.2.2-linux-amd64.asc",
           "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.2/forgejo-runner-13.2.2-linux-amd64.asc",
           "size": 228,
-          "downloadCount": 503
+          "downloadCount": 3800
         },
         {
           "ref": {
@@ -117,7 +884,7 @@
           "name": "forgejo-runner-13.2.2-linux-amd64.sha256",
           "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.2/forgejo-runner-13.2.2-linux-amd64.sha256",
           "size": 100,
-          "downloadCount": 2076
+          "downloadCount": 14057
         },
         {
           "ref": {
@@ -146,7 +913,7 @@
           "name": "forgejo-runner-13.2.2-linux-amd64.xz",
           "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.2/forgejo-runner-13.2.2-linux-amd64.xz",
           "size": 6142260,
-          "downloadCount": 73
+          "downloadCount": 560
         },
         {
           "ref": {
@@ -175,7 +942,7 @@
           "name": "forgejo-runner-13.2.2-linux-amd64.xz.asc",
           "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.2/forgejo-runner-13.2.2-linux-amd64.xz.asc",
           "size": 228,
-          "downloadCount": 20
+          "downloadCount": 168
         },
         {
           "ref": {
@@ -204,7 +971,7 @@
           "name": "forgejo-runner-13.2.2-linux-amd64.xz.sha256",
           "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.2/forgejo-runner-13.2.2-linux-amd64.xz.sha256",
           "size": 103,
-          "downloadCount": 43
+          "downloadCount": 274
         },
         {
           "ref": {
@@ -233,7 +1000,7 @@
           "name": "forgejo-runner-13.2.2-linux-arm64",
           "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.2/forgejo-runner-13.2.2-linux-arm64",
           "size": 20840610,
-          "downloadCount": 140
+          "downloadCount": 1204
         },
         {
           "ref": {
@@ -262,7 +1029,7 @@
           "name": "forgejo-runner-13.2.2-linux-arm64.asc",
           "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.2/forgejo-runner-13.2.2-linux-arm64.asc",
           "size": 228,
-          "downloadCount": 72
+          "downloadCount": 423
         },
         {
           "ref": {
@@ -291,7 +1058,7 @@
           "name": "forgejo-runner-13.2.2-linux-arm64.sha256",
           "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.2/forgejo-runner-13.2.2-linux-arm64.sha256",
           "size": 100,
-          "downloadCount": 75
+          "downloadCount": 833
         },
         {
           "ref": {
@@ -320,7 +1087,7 @@
           "name": "forgejo-runner-13.2.2-linux-arm64.xz",
           "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.2/forgejo-runner-13.2.2-linux-arm64.xz",
           "size": 5230808,
-          "downloadCount": 37
+          "downloadCount": 88
         },
         {
           "ref": {
@@ -349,7 +1116,7 @@
           "name": "forgejo-runner-13.2.2-linux-arm64.xz.asc",
           "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.2/forgejo-runner-13.2.2-linux-arm64.xz.asc",
           "size": 228,
-          "downloadCount": 1
+          "downloadCount": 5
         },
         {
           "ref": {
@@ -378,776 +1145,12 @@
           "name": "forgejo-runner-13.2.2-linux-arm64.xz.sha256",
           "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.2/forgejo-runner-13.2.2-linux-arm64.xz.sha256",
           "size": 103,
-          "downloadCount": 10
-        }
-      ]
-    },
-    {
-      "ref": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "repo": {
-          "forge": "forgejo",
-          "instance": "code.forgejo.org",
-          "owner": "forgejo",
-          "name": "runner"
-        },
-        "id": "1077487",
-        "tag": "v13.2.1"
-      },
-      "name": "v13.2.1",
-      "tag": "v13.2.1",
-      "body": "- [User guide](https://forgejo.org/docs/next/user/actions/overview/)\n- [Administrator guide](https://forgejo.org/docs/next/admin/actions/)\n- [Container images](https://code.forgejo.org/forgejo/-/packages/container/runner/versions)\n\nRelease Notes\n\n---\n\n<!--start release-notes-assistant-->\n<!--URL:https://code.forgejo.org/forgejo/runner-->\n- other\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1765): <!--number 1765 --><!--line 0 --><!--description VXBkYXRlIGRlcGVuZGVuY3kgYnVpbGR4IHRvIHYwLjM3LjI=-->Update dependency buildx to v0.37.2<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1768): <!--number 1768 --><!--line 0 --><!--description VXBkYXRlIG1vZHVsZSBnaXRodWIuY29tL21vYnkvbW9ieS9jbGllbnQgdG8gdjAuNi4x-->Update module github.com/moby/moby/client to v0.6.1<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1766): <!--number 1766 --><!--line 0 --><!--description VXBkYXRlIG1vZHVsZSBnaXRodWIuY29tL2RvY2tlci9jbGkgdG8gdjI5LjguMitpbmNvbXBhdGlibGU=-->Update module github.com/docker/cli to v29.8.2+incompatible<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1764): <!--number 1764 --><!--line 0 --><!--description VXBkYXRlIGRlcGVuZGVuY3kgZm9yZ2Vqby1ydW5uZXItc2VydmljZS15cSB0byB2NC41NC4x-->Update dependency forgejo-runner-service-yq to v4.54.1<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1763): <!--number 1763 --><!--line 0 --><!--description Y2hvcmU6IHdvcmthcm91bmQgaW50ZXJtaXR0ZW50IGRvY2tlciBlcnJvciBvbiBtdWx0aXBsYXRmb3JtIHRlc3Rz-->chore: workaround intermittent docker error on multiplatform tests<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1761): <!--number 1761 --><!--line 0 --><!--description Y2hvcmU6IHVwZ3JhZGUgdGVzdCBlbnZpcm9ubWVudCBmcm9tIGJvb2t3b3JtIC0+IHRyaXhpZQ==-->chore: upgrade test environment from bookworm -> trixie<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1760): <!--number 1760 --><!--line 0 --><!--description VXBkYXRlIG1vZHVsZSBnaXRodWIuY29tL2dvbGFuZ2NpL2dvbGFuZ2NpLWxpbnQvdjIvY21kL2dvbGFuZ2NpLWxpbnQgdG8gdjIuMTQuMA==-->Update module github.com/golangci/golangci-lint/v2/cmd/golangci-lint to v2.14.0<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1756): <!--number 1756 --><!--line 0 --><!--description Y2hvcmU6IHJlcXVpcmUgQUkgQWdyZWVtZW50IGNvbmZvcm1hbmNlIHN0YXRlbWVudCBmb3IgUFJz-->chore: require AI Agreement conformance statement for PRs<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1751): <!--number 1751 --><!--line 0 --><!--description VXBkYXRlIG1vZHVsZSBnb2xhbmcub3JnL3gvdGltZSB0byB2MC4xNi4w-->Update module golang.org/x/time to v0.16.0<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1752): <!--number 1752 --><!--line 0 --><!--description VXBkYXRlIG1vZHVsZSBnb29nbGUuZ29sYW5nLm9yZy9ncnBjIHRvIHYxLjg0LjA=-->Update module google.golang.org/grpc to v1.84.0<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1754): <!--number 1754 --><!--line 0 --><!--description VXBkYXRlIGh0dHBzOi8vZGF0YS5mb3JnZWpvLm9yZy9mb3JnZWpvL2Zvcmdlam8tYnVpbGQtcHVibGlzaCBhY3Rpb24gdG8gdjUuOC4w-->Update https://data.forgejo.org/forgejo/forgejo-build-publish action to v5.8.0<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1753): <!--number 1753 --><!--line 0 --><!--description VXBkYXRlIGh0dHBzOi8vZGF0YS5mb3JnZWpvLm9yZy9hY3Rpb25zL3NldHVwLWZvcmdlam8gYWN0aW9uIHRvIHYzLjIuNg==-->Update https://data.forgejo.org/actions/setup-forgejo action to v3.2.6<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1749): <!--number 1749 --><!--line 0 --><!--description VXBkYXRlIG1vZHVsZSBnaXRodWIuY29tL3Zla3RyYS9tb2NrZXJ5L3YzIHRvIHYzLjguMA==-->Update module github.com/vektra/mockery/v3 to v3.8.0<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1748): <!--number 1748 --><!--line 0 --><!--description VXBkYXRlIGZvcmdlam8tcnVubmVyIHRvIHYxMy4yLjA=-->Update forgejo-runner to v13.2.0<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1750): <!--number 1750 --><!--line 0 --><!--description VXBkYXRlIG1vZHVsZSBnb2xhbmcub3JnL3gvdGVybSB0byB2MC40Ni4w-->Update module golang.org/x/term to v0.46.0<!--description-->\n<!--end release-notes-assistant-->\n",
-      "isDraft": false,
-      "isPrerelease": false,
-      "author": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "owner": "forgejo",
-        "login": "release-team",
-        "id": "16",
-        "avatarUrl": "https://code.forgejo.org/avatars/f4ccbf2f05de8f5149dbe7150912d223829857dfa10339184a49c176fe0d2f9f",
-        "url": "https://code.forgejo.org/release-team",
-        "isBotHint": false
-      },
-      "publishedAt": "2026-10-29T21:36:30.000Z",
-      "createdAt": "2026-10-29T21:36:30.000Z",
-      "url": "https://code.forgejo.org/forgejo/runner/releases/tag/v13.2.1",
-      "assets": [
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "code.forgejo.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "owner": "forgejo",
-              "name": "runner"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "code.forgejo.org",
-                "owner": "forgejo",
-                "name": "runner"
-              },
-              "id": "1077487",
-              "tag": "v13.2.1"
-            },
-            "id": "6995"
-          },
-          "name": "forgejo-runner-13.2.1-linux-amd64",
-          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.1/forgejo-runner-13.2.1-linux-amd64",
-          "size": 22306978,
-          "downloadCount": 23203
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "code.forgejo.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "owner": "forgejo",
-              "name": "runner"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "code.forgejo.org",
-                "owner": "forgejo",
-                "name": "runner"
-              },
-              "id": "1077487",
-              "tag": "v13.2.1"
-            },
-            "id": "6996"
-          },
-          "name": "forgejo-runner-13.2.1-linux-amd64.asc",
-          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.1/forgejo-runner-13.2.1-linux-amd64.asc",
-          "size": 228,
-          "downloadCount": 7084
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "code.forgejo.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "owner": "forgejo",
-              "name": "runner"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "code.forgejo.org",
-                "owner": "forgejo",
-                "name": "runner"
-              },
-              "id": "1077487",
-              "tag": "v13.2.1"
-            },
-            "id": "6997"
-          },
-          "name": "forgejo-runner-13.2.1-linux-amd64.sha256",
-          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.1/forgejo-runner-13.2.1-linux-amd64.sha256",
-          "size": 100,
-          "downloadCount": 12468
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "code.forgejo.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "owner": "forgejo",
-              "name": "runner"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "code.forgejo.org",
-                "owner": "forgejo",
-                "name": "runner"
-              },
-              "id": "1077487",
-              "tag": "v13.2.1"
-            },
-            "id": "6998"
-          },
-          "name": "forgejo-runner-13.2.1-linux-amd64.xz",
-          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.1/forgejo-runner-13.2.1-linux-amd64.xz",
-          "size": 6142560,
-          "downloadCount": 568
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "code.forgejo.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "owner": "forgejo",
-              "name": "runner"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "code.forgejo.org",
-                "owner": "forgejo",
-                "name": "runner"
-              },
-              "id": "1077487",
-              "tag": "v13.2.1"
-            },
-            "id": "6999"
-          },
-          "name": "forgejo-runner-13.2.1-linux-amd64.xz.asc",
-          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.1/forgejo-runner-13.2.1-linux-amd64.xz.asc",
-          "size": 228,
-          "downloadCount": 171
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "code.forgejo.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "owner": "forgejo",
-              "name": "runner"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "code.forgejo.org",
-                "owner": "forgejo",
-                "name": "runner"
-              },
-              "id": "1077487",
-              "tag": "v13.2.1"
-            },
-            "id": "7000"
-          },
-          "name": "forgejo-runner-13.2.1-linux-amd64.xz.sha256",
-          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.1/forgejo-runner-13.2.1-linux-amd64.xz.sha256",
-          "size": 103,
-          "downloadCount": 287
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "code.forgejo.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "owner": "forgejo",
-              "name": "runner"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "code.forgejo.org",
-                "owner": "forgejo",
-                "name": "runner"
-              },
-              "id": "1077487",
-              "tag": "v13.2.1"
-            },
-            "id": "7001"
-          },
-          "name": "forgejo-runner-13.2.1-linux-arm64",
-          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.1/forgejo-runner-13.2.1-linux-arm64",
-          "size": 20840610,
-          "downloadCount": 1733
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "code.forgejo.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "owner": "forgejo",
-              "name": "runner"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "code.forgejo.org",
-                "owner": "forgejo",
-                "name": "runner"
-              },
-              "id": "1077487",
-              "tag": "v13.2.1"
-            },
-            "id": "7002"
-          },
-          "name": "forgejo-runner-13.2.1-linux-arm64.asc",
-          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.1/forgejo-runner-13.2.1-linux-arm64.asc",
-          "size": 228,
-          "downloadCount": 511
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "code.forgejo.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "owner": "forgejo",
-              "name": "runner"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "code.forgejo.org",
-                "owner": "forgejo",
-                "name": "runner"
-              },
-              "id": "1077487",
-              "tag": "v13.2.1"
-            },
-            "id": "7003"
-          },
-          "name": "forgejo-runner-13.2.1-linux-arm64.sha256",
-          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.1/forgejo-runner-13.2.1-linux-arm64.sha256",
-          "size": 100,
-          "downloadCount": 1525
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "code.forgejo.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "owner": "forgejo",
-              "name": "runner"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "code.forgejo.org",
-                "owner": "forgejo",
-                "name": "runner"
-              },
-              "id": "1077487",
-              "tag": "v13.2.1"
-            },
-            "id": "7004"
-          },
-          "name": "forgejo-runner-13.2.1-linux-arm64.xz",
-          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.1/forgejo-runner-13.2.1-linux-arm64.xz",
-          "size": 5227584,
-          "downloadCount": 122
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "code.forgejo.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "owner": "forgejo",
-              "name": "runner"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "code.forgejo.org",
-                "owner": "forgejo",
-                "name": "runner"
-              },
-              "id": "1077487",
-              "tag": "v13.2.1"
-            },
-            "id": "7005"
-          },
-          "name": "forgejo-runner-13.2.1-linux-arm64.xz.asc",
-          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.1/forgejo-runner-13.2.1-linux-arm64.xz.asc",
-          "size": 228,
-          "downloadCount": 34
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "code.forgejo.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "owner": "forgejo",
-              "name": "runner"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "code.forgejo.org",
-                "owner": "forgejo",
-                "name": "runner"
-              },
-              "id": "1077487",
-              "tag": "v13.2.1"
-            },
-            "id": "7006"
-          },
-          "name": "forgejo-runner-13.2.1-linux-arm64.xz.sha256",
-          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.1/forgejo-runner-13.2.1-linux-arm64.xz.sha256",
-          "size": 103,
-          "downloadCount": 42
-        }
-      ]
-    },
-    {
-      "ref": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "repo": {
-          "forge": "forgejo",
-          "instance": "code.forgejo.org",
-          "owner": "forgejo",
-          "name": "runner"
-        },
-        "id": "1075119",
-        "tag": "v13.2.0"
-      },
-      "name": "v13.2.0",
-      "tag": "v13.2.0",
-      "body": "- [User guide](https://forgejo.org/docs/next/user/actions/overview/)\n- [Administrator guide](https://forgejo.org/docs/next/admin/actions/)\n- [Container images](https://code.forgejo.org/forgejo/-/packages/container/runner/versions)\n\nRelease Notes\n\n---\n\n<!--start release-notes-assistant-->\n<!--URL:https://code.forgejo.org/forgejo/runner-->\n- features\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1722): <!--number 1722 --><!--line 0 --><!--description ZmVhdDogZWZmaWNpZW50IGFjdGlvbnMgcmVwbyBmZXRjaGluZw==-->feat: efficient actions repo fetching<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1707): <!--number 1707 --><!--line 0 --><!--description ZmVhdDogVXBsb2FkIEpvYiBzdW1tYXJ5-->feat: Upload Job summary<!--description-->\n- bug fixes\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1747): <!--number 1747 --><!--line 0 --><!--description Zml4KGpvYnBhcnNlcik6IGluY29tcGxldGUgam9iIGRlZmluaXRpb24gdHJpZ2dlcnMgcHJlLWV4ZWN1dGlvbi1lcnJvciBpbnNpZGUgYSByZXVzYWJsZSB3b3JrZmxvdw==-->fix(jobparser): incomplete job definition triggers pre-execution-error inside a reusable workflow<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1744): <!--number 1744 --><!--line 0 --><!--description Zml4OiBkb24ndCBwYW5pYyB3aGVuIGN0eCBjYW5jZWxsYXRpb24gb2NjdXJzIGVhcmx5IGluIGpvYiBzdGFydHVw-->fix: don't panic when ctx cancellation occurs early in job startup<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1739): <!--number 1739 --><!--line 0 --><!--description Zml4KHBsdWdpbik6IHJlc3BlY3Qgam9iIHRpbWVvdXQgZm9yIGVudmlyb25tZW50IGxpZmV0aW1l-->fix(plugin): respect job timeout for environment lifetime<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1732): <!--number 1732 --><!--line 0 --><!--description Zml4KGNsZWFudXApOiByZW1vdmUgYSBzdGVwJ3Mgd29ya2luZyBjb3B5LCByZWdhcmRsZXNzIG9mIGlmIHRoZSBqb2IgcmFu-->fix(cleanup): remove a step's working copy, regardless of if the job ran<!--description-->\n- other\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1746): <!--number 1746 --><!--line 0 --><!--description VXBkYXRlIGRlcGVuZGVuY3kgYnVpbGR4IHRvIHYwLjM3LjE=-->Update dependency buildx to v0.37.1<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1745): <!--number 1745 --><!--line 0 --><!--description VXBkYXRlIG1vZHVsZSBnaXRodWIuY29tL2RvY2tlci9jbGkgdG8gdjI5LjguMStpbmNvbXBhdGlibGU=-->Update module github.com/docker/cli to v29.8.1+incompatible<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1733): <!--number 1733 --><!--line 0 --><!--description VXBkYXRlIG1vZHVsZSBtdmRhbi5jYy9nb2Z1bXB0IHRvIHYwLjEyLjA=-->Update module mvdan.cc/gofumpt to v0.12.0<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1735): <!--number 1735 --><!--line 0 --><!--description VXBkYXRlIG1vZHVsZSBnb2xhbmcub3JnL3gvc3lzIHRvIHYwLjQ4LjA=-->Update module golang.org/x/sys to v0.48.0<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1734): <!--number 1734 --><!--line 0 --><!--description VXBkYXRlIG1vZHVsZSBjb25uZWN0cnBjLmNvbS9jb25uZWN0IHRvIHYxLjIxLjA=-->Update module connectrpc.com/connect to v1.21.0<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1731): <!--number 1731 --><!--line 0 --><!--description VXBkYXRlIG1vZHVsZSB0YWdzLmNuY2YuaW8vY29udGFpbmVyLWRldmljZS1pbnRlcmZhY2UgdG8gdjEuMS4x-->Update module tags.cncf.io/container-device-interface to v1.1.1<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1728): <!--number 1728 --><!--line 0 --><!--description VXBkYXRlIG1vZHVsZSBnaXRodWIuY29tL21vYnkvbW9ieS9jbGllbnQgdG8gdjAuNi4w-->Update module github.com/moby/moby/client to v0.6.0<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1727): <!--number 1727 --><!--line 0 --><!--description VXBkYXRlIG1vZHVsZSBnaXRodWIuY29tL21vYnkvbW9ieS9hcGkgdG8gdjEuNTYuMA==-->Update module github.com/moby/moby/api to v1.56.0<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1723): <!--number 1723 --><!--line 0 --><!--description VXBkYXRlIGdvIHRvb2xjaGFpbiBkaXJlY3RpdmUgdG8gdjEuMjYuOA==-->Update go toolchain directive to v1.26.8<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1729): <!--number 1729 --><!--line 0 --><!--description VXBkYXRlIG1vZHVsZSBnaXRodWIuY29tL2RvY2tlci9jbGkgdG8gdjI5LjguMCtpbmNvbXBhdGlibGU=-->Update module github.com/docker/cli to v29.8.0+incompatible<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1724): <!--number 1724 --><!--line 0 --><!--description VXBkYXRlIGh0dHBzOi8vZGF0YS5mb3JnZWpvLm9yZy9hY3Rpb25zL3NldHVwLWZvcmdlam8gYWN0aW9uIHRvIHYzLjIuNQ==-->Update https://data.forgejo.org/actions/setup-forgejo action to v3.2.5<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1720): <!--number 1720 --><!--line 0 --><!--description VXBkYXRlIG1vZHVsZSBnaXRodWIuY29tL2dvbGFuZ2NpL2dvbGFuZ2NpLWxpbnQvdjIvY21kL2dvbGFuZ2NpLWxpbnQgdG8gdjIuMTMuMg==-->Update module github.com/golangci/golangci-lint/v2/cmd/golangci-lint to v2.13.2<!--description-->\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1721): <!--number 1721 --><!--line 0 --><!--description VXBkYXRlIGZvcmdlam8tcnVubmVyIHRvIHYxMy4xLjA=-->Update forgejo-runner to v13.1.0<!--description-->\n<!--end release-notes-assistant-->\n",
-      "isDraft": false,
-      "isPrerelease": false,
-      "author": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "owner": "forgejo",
-        "login": "release-team",
-        "id": "16",
-        "avatarUrl": "https://code.forgejo.org/avatars/f4ccbf2f05de8f5149dbe7150912d223829857dfa10339184a49c176fe0d2f9f",
-        "url": "https://code.forgejo.org/release-team",
-        "isBotHint": false
-      },
-      "publishedAt": "2026-09-18T21:27:02.000Z",
-      "createdAt": "2026-09-18T21:27:02.000Z",
-      "url": "https://code.forgejo.org/forgejo/runner/releases/tag/v13.2.0",
-      "assets": [
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "code.forgejo.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "owner": "forgejo",
-              "name": "runner"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "code.forgejo.org",
-                "owner": "forgejo",
-                "name": "runner"
-              },
-              "id": "1075119",
-              "tag": "v13.2.0"
-            },
-            "id": "6705"
-          },
-          "name": "forgejo-runner-13.2.0-linux-amd64",
-          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.0/forgejo-runner-13.2.0-linux-amd64",
-          "size": 22290594,
-          "downloadCount": 89331
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "code.forgejo.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "owner": "forgejo",
-              "name": "runner"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "code.forgejo.org",
-                "owner": "forgejo",
-                "name": "runner"
-              },
-              "id": "1075119",
-              "tag": "v13.2.0"
-            },
-            "id": "6706"
-          },
-          "name": "forgejo-runner-13.2.0-linux-amd64.asc",
-          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.0/forgejo-runner-13.2.0-linux-amd64.asc",
-          "size": 228,
-          "downloadCount": 9900
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "code.forgejo.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "owner": "forgejo",
-              "name": "runner"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "code.forgejo.org",
-                "owner": "forgejo",
-                "name": "runner"
-              },
-              "id": "1075119",
-              "tag": "v13.2.0"
-            },
-            "id": "6707"
-          },
-          "name": "forgejo-runner-13.2.0-linux-amd64.sha256",
-          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.0/forgejo-runner-13.2.0-linux-amd64.sha256",
-          "size": 100,
-          "downloadCount": 29074
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "code.forgejo.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "owner": "forgejo",
-              "name": "runner"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "code.forgejo.org",
-                "owner": "forgejo",
-                "name": "runner"
-              },
-              "id": "1075119",
-              "tag": "v13.2.0"
-            },
-            "id": "6708"
-          },
-          "name": "forgejo-runner-13.2.0-linux-amd64.xz",
-          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.0/forgejo-runner-13.2.0-linux-amd64.xz",
-          "size": 6136388,
-          "downloadCount": 1186
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "code.forgejo.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "owner": "forgejo",
-              "name": "runner"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "code.forgejo.org",
-                "owner": "forgejo",
-                "name": "runner"
-              },
-              "id": "1075119",
-              "tag": "v13.2.0"
-            },
-            "id": "6709"
-          },
-          "name": "forgejo-runner-13.2.0-linux-amd64.xz.asc",
-          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.0/forgejo-runner-13.2.0-linux-amd64.xz.asc",
-          "size": 228,
-          "downloadCount": 145
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "code.forgejo.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "owner": "forgejo",
-              "name": "runner"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "code.forgejo.org",
-                "owner": "forgejo",
-                "name": "runner"
-              },
-              "id": "1075119",
-              "tag": "v13.2.0"
-            },
-            "id": "6710"
-          },
-          "name": "forgejo-runner-13.2.0-linux-amd64.xz.sha256",
-          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.0/forgejo-runner-13.2.0-linux-amd64.xz.sha256",
-          "size": 103,
-          "downloadCount": 664
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "code.forgejo.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "owner": "forgejo",
-              "name": "runner"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "code.forgejo.org",
-                "owner": "forgejo",
-                "name": "runner"
-              },
-              "id": "1075119",
-              "tag": "v13.2.0"
-            },
-            "id": "6711"
-          },
-          "name": "forgejo-runner-13.2.0-linux-arm64",
-          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.0/forgejo-runner-13.2.0-linux-arm64",
-          "size": 20775074,
-          "downloadCount": 15147
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "code.forgejo.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "owner": "forgejo",
-              "name": "runner"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "code.forgejo.org",
-                "owner": "forgejo",
-                "name": "runner"
-              },
-              "id": "1075119",
-              "tag": "v13.2.0"
-            },
-            "id": "6712"
-          },
-          "name": "forgejo-runner-13.2.0-linux-arm64.asc",
-          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.0/forgejo-runner-13.2.0-linux-arm64.asc",
-          "size": 228,
-          "downloadCount": 948
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "code.forgejo.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "owner": "forgejo",
-              "name": "runner"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "code.forgejo.org",
-                "owner": "forgejo",
-                "name": "runner"
-              },
-              "id": "1075119",
-              "tag": "v13.2.0"
-            },
-            "id": "6713"
-          },
-          "name": "forgejo-runner-13.2.0-linux-arm64.sha256",
-          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.0/forgejo-runner-13.2.0-linux-arm64.sha256",
-          "size": 100,
-          "downloadCount": 3830
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "code.forgejo.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "owner": "forgejo",
-              "name": "runner"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "code.forgejo.org",
-                "owner": "forgejo",
-                "name": "runner"
-              },
-              "id": "1075119",
-              "tag": "v13.2.0"
-            },
-            "id": "6714"
-          },
-          "name": "forgejo-runner-13.2.0-linux-arm64.xz",
-          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.0/forgejo-runner-13.2.0-linux-arm64.xz",
-          "size": 5225824,
-          "downloadCount": 338
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "code.forgejo.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "owner": "forgejo",
-              "name": "runner"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "code.forgejo.org",
-                "owner": "forgejo",
-                "name": "runner"
-              },
-              "id": "1075119",
-              "tag": "v13.2.0"
-            },
-            "id": "6715"
-          },
-          "name": "forgejo-runner-13.2.0-linux-arm64.xz.asc",
-          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.0/forgejo-runner-13.2.0-linux-arm64.xz.asc",
-          "size": 228,
-          "downloadCount": 14
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "code.forgejo.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "owner": "forgejo",
-              "name": "runner"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "code.forgejo.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "code.forgejo.org",
-                "owner": "forgejo",
-                "name": "runner"
-              },
-              "id": "1075119",
-              "tag": "v13.2.0"
-            },
-            "id": "6716"
-          },
-          "name": "forgejo-runner-13.2.0-linux-arm64.xz.sha256",
-          "url": "https://code.forgejo.org/forgejo/runner/releases/download/v13.2.0/forgejo-runner-13.2.0-linux-arm64.xz.sha256",
-          "size": 103,
-          "downloadCount": 84
+          "downloadCount": 31
         }
       ]
     }
   ],
-  "total": 102,
+  "total": 104,
   "cursor": {
     "nextUrl": "https://code.forgejo.org/api/v1/repos/forgejo/runner/releases?limit=3&page=2"
   }

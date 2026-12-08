@@ -7,388 +7,17 @@
     "status": 200,
     "headers": {
       "link": "<https://api.github.com/user/28706372/events?per_page=10&page=2>; rel=\"next\", <https://api.github.com/user/28706372/events?per_page=10&page=30>; rel=\"last\"",
-      "etag": "W/\"3b416bbae297128c5fbce3203d6dc1d480fe53b44a9a6ac3e89586601ae7b023\"",
+      "etag": "W/\"3af73177e60268e1f98ee5ed9d777b822ffea8bfd7d8422de187d457c8d9aff7\"",
       "x-ratelimit-limit": "5000",
-      "x-ratelimit-remaining": "4970",
-      "x-ratelimit-reset": "1792388362",
+      "x-ratelimit-remaining": "4935",
+      "x-ratelimit-reset": "1796661683",
       "x-ratelimit-resource": "core",
       "x-poll-interval": "60"
     },
     "body": [
       {
-        "id": "17571094293",
-        "type": "IssuesEvent",
-        "actor": {
-          "id": 28706372,
-          "login": "danielroe",
-          "display_login": "danielroe",
-          "gravatar_id": "",
-          "url": "https://api.github.com/users/danielroe",
-          "avatar_url": "https://avatars.githubusercontent.com/u/28706372?"
-        },
-        "repo": {
-          "id": 878458624,
-          "name": "danielroe/beasties",
-          "url": "https://api.github.com/repos/danielroe/beasties"
-        },
-        "payload": {
-          "action": "labeled",
-          "issue": {
-            "url": "https://api.github.com/repos/danielroe/beasties/issues/460",
-            "repository_url": "https://api.github.com/repos/danielroe/beasties",
-            "labels_url": "https://api.github.com/repos/danielroe/beasties/issues/460/labels{/name}",
-            "comments_url": "https://api.github.com/repos/danielroe/beasties/issues/460/comments",
-            "events_url": "https://api.github.com/repos/danielroe/beasties/issues/460/events",
-            "html_url": "https://github.com/danielroe/beasties/issues/460",
-            "id": 5833789176,
-            "node_id": "I_kwDONFw3AM8AAAABW7iO-A",
-            "number": 460,
-            "title": "inlineFonts drops @font-face when font-family is set through a custom property",
-            "user": {
-              "login": "gildas-refacto",
-              "id": 88440299,
-              "node_id": "REDACTED",
-              "avatar_url": "https://avatars.githubusercontent.com/u/88440299?v=4",
-              "gravatar_id": "",
-              "url": "https://api.github.com/users/gildas-refacto",
-              "html_url": "https://github.com/gildas-refacto",
-              "followers_url": "https://api.github.com/users/gildas-refacto/followers",
-              "following_url": "https://api.github.com/users/gildas-refacto/following{/other_user}",
-              "gists_url": "https://api.github.com/users/gildas-refacto/gists{/gist_id}",
-              "starred_url": "https://api.github.com/users/gildas-refacto/starred{/owner}{/repo}",
-              "subscriptions_url": "https://api.github.com/users/gildas-refacto/subscriptions",
-              "organizations_url": "https://api.github.com/users/gildas-refacto/orgs",
-              "repos_url": "https://api.github.com/users/gildas-refacto/repos",
-              "events_url": "https://api.github.com/users/gildas-refacto/events{/privacy}",
-              "received_events_url": "https://api.github.com/users/gildas-refacto/received_events",
-              "type": "User",
-              "user_view_type": "public",
-              "site_admin": false
-            },
-            "labels": [
-              {
-                "id": 7656286124,
-                "node_id": "LA_kwDONFw3AM8AAAAByFmnrA",
-                "url": "https://api.github.com/repos/danielroe/beasties/labels/bug",
-                "name": "bug",
-                "color": "d73a4a",
-                "default": true,
-                "description": "Something isn't working",
-                "archived_at": null,
-                "archived_by": null
-              }
-            ],
-            "state": "open",
-            "locked": false,
-            "assignees": [],
-            "milestone": null,
-            "comments": 0,
-            "created_at": "2026-10-13T16:16:27Z",
-            "updated_at": "2026-10-19T04:24:18Z",
-            "closed_at": null,
-            "assignee": null,
-            "active_lock_reason": null,
-            "sub_issues_summary": {
-              "total": 0,
-              "completed": 0,
-              "percent_completed": 0
-            },
-            "issue_dependencies_summary": {
-              "blocked_by": 0,
-              "total_blocked_by": 0,
-              "blocking": 0,
-              "total_blocking": 0
-            },
-            "body": "With `inlineFonts: true` (and `preloadFonts: true`), beasties keeps only the `@font-face` rules whose family appears in a critical `font-family` / `font` declaration. A family written through a custom property is never resolved, so its `@font-face` rules are dropped from the inlined CSS. Tailwind v4 always sets the base font this way (`font-family: var(--default-font-family, ...)` in its preflight), so a Tailwind v4 site loses all its `@font-face` rules.\n\nThis is a regression from #422, released in 0.5.4: 0.4.3 to 0.5.3 inline the rule in the reproduction below, 0.5.4 and 0.5.5 drop it, with the classic and the compiled paths alike. `main` still collects the families with `parseFontFamilies(decl.prop, decl.value)`.\n\nReproduction:\n\n```css\n@font-face { font-family: Gotham; src: url(/fonts/g.woff2) format(\"woff2\") }\n:root { --font-secondary: Gotham, sans-serif }\nbody { font-family: var(--font-secondary) }\n```\n\n```html\n<html><head><link rel=\"stylesheet\" href=\"styles.css\"></head><body><p>text</p></body></html>\n```\n\nExpected: the `@font-face` rule is inlined, as it is with `body { font-family: Gotham, sans-serif }`. Actual: it is dropped, because `parseFontFamilies('font-family', 'var(--font-secondary)')` returns `[\"var(--font-secondary)\"]`.\n\n#452 fixed the same case for `@keyframes` named through a custom property. Following `var()` the same way for `font-family` and `font` would cover this one.\n\nSeen through Angular 22.2 (`@angular/build` and `@angular/ssr` 22.2.x depend on beasties 0.5.4): in a headless Chrome holding only the inlined critical CSS, our server-rendered page loads Gotham with beasties 0.4.3 and no font at all with 0.5.4, so its text renders in the system fallback until the full stylesheet loads.\n",
-            "reactions": {
-              "url": "https://api.github.com/repos/danielroe/beasties/issues/460/reactions",
-              "total_count": 0,
-              "+1": 0,
-              "-1": 0,
-              "laugh": 0,
-              "hooray": 0,
-              "confused": 0,
-              "heart": 0,
-              "rocket": 0,
-              "eyes": 0
-            },
-            "timeline_url": "https://api.github.com/repos/danielroe/beasties/issues/460/timeline",
-            "performed_via_github_app": null,
-            "state_reason": null,
-            "pinned_comment": null
-          },
-          "label": {
-            "id": 7656286124,
-            "node_id": "LA_kwDONFw3AM8AAAAByFmnrA",
-            "url": "https://api.github.com/repos/danielroe/beasties/labels/bug",
-            "name": "bug",
-            "color": "d73a4a",
-            "default": true,
-            "description": "Something isn't working",
-            "archived_at": null,
-            "archived_by": null
-          },
-          "labels": [
-            {
-              "id": 7656286124,
-              "node_id": "LA_kwDONFw3AM8AAAAByFmnrA",
-              "url": "https://api.github.com/repos/danielroe/beasties/labels/bug",
-              "name": "bug",
-              "color": "d73a4a",
-              "default": true,
-              "description": "Something isn't working",
-              "archived_at": null,
-              "archived_by": null
-            }
-          ]
-        },
-        "public": true,
-        "created_at": "2026-10-19T04:24:19Z"
-      },
-      {
-        "id": "24489799401",
+        "id": "29429155135",
         "type": "DeleteEvent",
-        "actor": {
-          "id": 28706372,
-          "login": "danielroe",
-          "display_login": "danielroe",
-          "gravatar_id": "",
-          "url": "https://api.github.com/users/danielroe",
-          "avatar_url": "https://avatars.githubusercontent.com/u/28706372?"
-        },
-        "repo": {
-          "id": 1403631860,
-          "name": "danielroe/forges",
-          "url": "https://api.github.com/repos/danielroe/forges"
-        },
-        "payload": {
-          "ref": "feat/event-detail",
-          "ref_type": "branch",
-          "full_ref": "refs/heads/feat/event-detail",
-          "pusher_type": "user"
-        },
-        "public": true,
-        "created_at": "2026-10-17T08:30:33Z"
-      },
-      {
-        "id": "24489465703",
-        "type": "CreateEvent",
-        "actor": {
-          "id": 28706372,
-          "login": "danielroe",
-          "display_login": "danielroe",
-          "gravatar_id": "",
-          "url": "https://api.github.com/users/danielroe",
-          "avatar_url": "https://avatars.githubusercontent.com/u/28706372?"
-        },
-        "repo": {
-          "id": 1403631860,
-          "name": "danielroe/forges",
-          "url": "https://api.github.com/repos/danielroe/forges"
-        },
-        "payload": {
-          "ref": "fix/read-state",
-          "ref_type": "branch",
-          "full_ref": "refs/heads/fix/read-state",
-          "master_branch": "main",
-          "description": "One API for every code forge.",
-          "pusher_type": "user"
-        },
-        "public": true,
-        "created_at": "2026-10-17T07:02:53Z"
-      },
-      {
-        "id": "24488903749",
-        "type": "PushEvent",
-        "actor": {
-          "id": 28706372,
-          "login": "danielroe",
-          "display_login": "danielroe",
-          "gravatar_id": "",
-          "url": "https://api.github.com/users/danielroe",
-          "avatar_url": "https://avatars.githubusercontent.com/u/28706372?"
-        },
-        "repo": {
-          "id": 1403631860,
-          "name": "danielroe/forges",
-          "url": "https://api.github.com/repos/danielroe/forges"
-        },
-        "payload": {
-          "repository_id": 1403631860,
-          "push_id": 46922192492,
-          "ref": "refs/heads/feat/simplify-names",
-          "head": "726b5447453b248e8e4a2e1a6921aae59f5c7f4b",
-          "before": "18f6fac8dd018a11537c22d19a33539be7cfe252"
-        },
-        "public": true,
-        "created_at": "2026-10-18T17:31:19Z"
-      },
-      {
-        "id": "24484731981",
-        "type": "PushEvent",
-        "actor": {
-          "id": 28706372,
-          "login": "danielroe",
-          "display_login": "danielroe",
-          "gravatar_id": "",
-          "url": "https://api.github.com/users/danielroe",
-          "avatar_url": "https://avatars.githubusercontent.com/u/28706372?"
-        },
-        "repo": {
-          "id": 1403631860,
-          "name": "danielroe/forges",
-          "url": "https://api.github.com/repos/danielroe/forges"
-        },
-        "payload": {
-          "repository_id": 1403631860,
-          "push_id": 46798084041,
-          "ref": "refs/heads/main",
-          "head": "77eb7e2e50ef17004580b164074cd09818f1025b",
-          "before": "24f3e71ab8b58c93bcb5869c9290efd59a4611dd"
-        },
-        "public": true,
-        "created_at": "2026-10-17T07:16:45Z"
-      },
-      {
-        "id": "24484731680",
-        "type": "DeleteEvent",
-        "actor": {
-          "id": 28706372,
-          "login": "danielroe",
-          "display_login": "danielroe",
-          "gravatar_id": "",
-          "url": "https://api.github.com/users/danielroe",
-          "avatar_url": "https://avatars.githubusercontent.com/u/28706372?"
-        },
-        "repo": {
-          "id": 1403631860,
-          "name": "danielroe/forges",
-          "url": "https://api.github.com/repos/danielroe/forges"
-        },
-        "payload": {
-          "ref": "feat/scope-assoc",
-          "ref_type": "branch",
-          "full_ref": "refs/heads/feat/scope-assoc",
-          "pusher_type": "user"
-        },
-        "public": true,
-        "created_at": "2026-10-17T07:16:45Z"
-      },
-      {
-        "id": "24483433086",
-        "type": "DeleteEvent",
-        "actor": {
-          "id": 28706372,
-          "login": "danielroe",
-          "display_login": "danielroe",
-          "gravatar_id": "",
-          "url": "https://api.github.com/users/danielroe",
-          "avatar_url": "https://avatars.githubusercontent.com/u/28706372?"
-        },
-        "repo": {
-          "id": 1403631860,
-          "name": "danielroe/forges",
-          "url": "https://api.github.com/repos/danielroe/forges"
-        },
-        "payload": {
-          "ref": "feat/on-rate-limit",
-          "ref_type": "branch",
-          "full_ref": "refs/heads/feat/on-rate-limit",
-          "pusher_type": "user"
-        },
-        "public": true,
-        "created_at": "2026-10-17T06:57:49Z"
-      },
-      {
-        "id": "17562591374",
-        "type": "PullRequestEvent",
-        "actor": {
-          "id": 28706372,
-          "login": "danielroe",
-          "display_login": "danielroe",
-          "gravatar_id": "",
-          "url": "https://api.github.com/users/danielroe",
-          "avatar_url": "https://avatars.githubusercontent.com/u/28706372?"
-        },
-        "repo": {
-          "id": 420050565,
-          "name": "nuxt/devtools",
-          "url": "https://api.github.com/repos/nuxt/devtools"
-        },
-        "payload": {
-          "action": "merged",
-          "number": 1123,
-          "pull_request": {
-            "url": "https://api.github.com/repos/nuxt/devtools/pulls/1123",
-            "id": 4850416527,
-            "number": 1123,
-            "head": {
-              "ref": "fix/vite-config-retriever",
-              "sha": "6a3edefca875fd519908a002a7d2b4dbd89c2abb",
-              "repo": {
-                "id": 420050565,
-                "url": "https://api.github.com/repos/nuxt/devtools",
-                "name": "devtools"
-              }
-            },
-            "base": {
-              "ref": "v3",
-              "sha": "be9a4cdd26a45489d37374f540e1b0c9e8176b5a",
-              "repo": {
-                "id": 420050565,
-                "url": "https://api.github.com/repos/nuxt/devtools",
-                "name": "devtools"
-              }
-            }
-          }
-        },
-        "public": true,
-        "created_at": "2026-10-19T01:13:54Z",
-        "org": {
-          "id": 23360933,
-          "login": "nuxt",
-          "gravatar_id": "",
-          "url": "https://api.github.com/orgs/nuxt",
-          "avatar_url": "https://avatars.githubusercontent.com/u/23360933?"
-        }
-      },
-      {
-        "id": "24480187089",
-        "type": "CreateEvent",
-        "actor": {
-          "id": 28706372,
-          "login": "danielroe",
-          "display_login": "danielroe",
-          "gravatar_id": "",
-          "url": "https://api.github.com/users/danielroe",
-          "avatar_url": "https://avatars.githubusercontent.com/u/28706372?"
-        },
-        "repo": {
-          "id": 1424177640,
-          "name": "maintainers-dev-sandbox/maintainers-dev-e2e-transfer-to",
-          "url": "https://api.github.com/repos/maintainers-dev-sandbox/maintainers-dev-e2e-transfer-to"
-        },
-        "payload": {
-          "ref": "main",
-          "ref_type": "branch",
-          "full_ref": "refs/heads/main",
-          "master_branch": "main",
-          "description": "Throwaway issues for the maintainers.dev write path e2e test",
-          "pusher_type": "user"
-        },
-        "public": true,
-        "created_at": "2026-10-18T08:57:27Z",
-        "org": {
-          "id": 344123353,
-          "login": "maintainers-dev-sandbox",
-          "gravatar_id": "",
-          "url": "https://api.github.com/orgs/maintainers-dev-sandbox",
-          "avatar_url": "https://avatars.githubusercontent.com/u/344123353?"
-        }
-      },
-      {
-        "id": "24480103292",
-        "type": "PushEvent",
         "actor": {
           "id": 28706372,
           "login": "danielroe",
@@ -403,14 +32,356 @@
           "url": "https://api.github.com/repos/nuxt/nuxt"
         },
         "payload": {
-          "repository_id": 71995937,
-          "push_id": 46889599969,
-          "ref": "refs/heads/feat/renderer-hooks",
-          "head": "68d4b0513b1ea71c0eaab0ab9c61499d91535ace",
-          "before": "36a2157dcbc3790780476787ea0a0ec48c326fcf"
+          "ref": "renovate/4.x-all-minor-patch",
+          "ref_type": "branch",
+          "full_ref": "refs/heads/renovate/4.x-all-minor-patch",
+          "pusher_type": "user"
         },
         "public": true,
-        "created_at": "2026-10-18T09:16:08Z",
+        "created_at": "2026-12-07T11:49:31Z",
+        "org": {
+          "id": 23360933,
+          "login": "nuxt",
+          "gravatar_id": "",
+          "url": "https://api.github.com/orgs/nuxt",
+          "avatar_url": "https://avatars.githubusercontent.com/u/23360933?"
+        }
+      },
+      {
+        "id": "29427432346",
+        "type": "DeleteEvent",
+        "actor": {
+          "id": 28706372,
+          "login": "danielroe",
+          "display_login": "danielroe",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/danielroe",
+          "avatar_url": "https://avatars.githubusercontent.com/u/28706372?"
+        },
+        "repo": {
+          "id": 1251643154,
+          "name": "danielroe/nuxt.fyi",
+          "url": "https://api.github.com/repos/danielroe/nuxt.fyi"
+        },
+        "payload": {
+          "ref": "renovate/all-minor-patch",
+          "ref_type": "branch",
+          "full_ref": "refs/heads/renovate/all-minor-patch",
+          "pusher_type": "user"
+        },
+        "public": true,
+        "created_at": "2026-12-07T11:35:12Z"
+      },
+      {
+        "id": "29427429813",
+        "type": "PushEvent",
+        "actor": {
+          "id": 28706372,
+          "login": "danielroe",
+          "display_login": "danielroe",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/danielroe",
+          "avatar_url": "https://avatars.githubusercontent.com/u/28706372?"
+        },
+        "repo": {
+          "id": 1251643154,
+          "name": "danielroe/nuxt.fyi",
+          "url": "https://api.github.com/repos/danielroe/nuxt.fyi"
+        },
+        "payload": {
+          "repository_id": 1251643154,
+          "push_id": 53529901084,
+          "ref": "refs/heads/main",
+          "head": "f4414880b488e7dfcee090b8da8b5160027e320f",
+          "before": "1310baaae3f1333069cbeafc9239974a10f6e60d"
+        },
+        "public": true,
+        "created_at": "2026-12-07T11:35:10Z"
+      },
+      {
+        "id": "29426951898",
+        "type": "CreateEvent",
+        "actor": {
+          "id": 28706372,
+          "login": "danielroe",
+          "display_login": "danielroe",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/danielroe",
+          "avatar_url": "https://avatars.githubusercontent.com/u/28706372?"
+        },
+        "repo": {
+          "id": 71995937,
+          "name": "nuxt/nuxt",
+          "url": "https://api.github.com/repos/nuxt/nuxt"
+        },
+        "payload": {
+          "ref": "fix/nested-schema-deps",
+          "ref_type": "branch",
+          "full_ref": "refs/heads/fix/nested-schema-deps",
+          "master_branch": "main",
+          "description": "The full-stack Vue framework.",
+          "pusher_type": "user"
+        },
+        "public": true,
+        "created_at": "2026-12-07T09:10:15Z",
+        "org": {
+          "id": 23360933,
+          "login": "nuxt",
+          "gravatar_id": "",
+          "url": "https://api.github.com/orgs/nuxt",
+          "avatar_url": "https://avatars.githubusercontent.com/u/23360933?"
+        }
+      },
+      {
+        "id": "29426940896",
+        "type": "PushEvent",
+        "actor": {
+          "id": 28706372,
+          "login": "danielroe",
+          "display_login": "danielroe",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/danielroe",
+          "avatar_url": "https://avatars.githubusercontent.com/u/28706372?"
+        },
+        "repo": {
+          "id": 878458624,
+          "name": "made-in-common/beasties",
+          "url": "https://api.github.com/repos/made-in-common/beasties"
+        },
+        "payload": {
+          "repository_id": 878458624,
+          "push_id": 53537550093,
+          "ref": "refs/heads/main",
+          "head": "60805a701e65ee8273cc7fbb4a02c527ce24e5b1",
+          "before": "f3a6470e622cddd8b5b064819bfef6857c9f08ff"
+        },
+        "public": true,
+        "created_at": "2026-12-07T12:35:59Z",
+        "org": {
+          "id": 359246012,
+          "login": "made-in-common",
+          "gravatar_id": "",
+          "url": "https://api.github.com/orgs/made-in-common",
+          "avatar_url": "https://avatars.githubusercontent.com/u/359246012?"
+        }
+      },
+      {
+        "id": "22555005930",
+        "type": "PullRequestEvent",
+        "actor": {
+          "id": 28706372,
+          "login": "danielroe",
+          "display_login": "danielroe",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/danielroe",
+          "avatar_url": "https://avatars.githubusercontent.com/u/28706372?"
+        },
+        "repo": {
+          "id": 71995937,
+          "name": "nuxt/nuxt",
+          "url": "https://api.github.com/repos/nuxt/nuxt"
+        },
+        "payload": {
+          "action": "opened",
+          "number": 37439,
+          "pull_request": {
+            "url": "https://api.github.com/repos/nuxt/nuxt/pulls/37439",
+            "id": 5693815719,
+            "number": 37439,
+            "head": {
+              "ref": "fix-builder-package-name",
+              "sha": "f9f087e8b9c82c6f283d021b197f44696ba4eaf2",
+              "repo": {
+                "id": 71995937,
+                "url": "https://api.github.com/repos/nuxt/nuxt",
+                "name": "nuxt"
+              }
+            },
+            "base": {
+              "ref": "main",
+              "sha": "56cae4adfa334fa8f43f46d7cf894731fa79eea0",
+              "repo": {
+                "id": 71995937,
+                "url": "https://api.github.com/repos/nuxt/nuxt",
+                "name": "nuxt"
+              }
+            }
+          }
+        },
+        "public": true,
+        "created_at": "2026-12-07T14:49:35Z",
+        "org": {
+          "id": 23360933,
+          "login": "nuxt",
+          "gravatar_id": "",
+          "url": "https://api.github.com/orgs/nuxt",
+          "avatar_url": "https://avatars.githubusercontent.com/u/23360933?"
+        }
+      },
+      {
+        "id": "29426594795",
+        "type": "CreateEvent",
+        "actor": {
+          "id": 28706372,
+          "login": "danielroe",
+          "display_login": "danielroe",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/danielroe",
+          "avatar_url": "https://avatars.githubusercontent.com/u/28706372?"
+        },
+        "repo": {
+          "id": 71995937,
+          "name": "nuxt/nuxt",
+          "url": "https://api.github.com/repos/nuxt/nuxt"
+        },
+        "payload": {
+          "ref": "fix-dev-cold-route-css",
+          "ref_type": "branch",
+          "full_ref": "refs/heads/fix-dev-cold-route-css",
+          "master_branch": "main",
+          "description": "The full-stack Vue framework.",
+          "pusher_type": "user"
+        },
+        "public": true,
+        "created_at": "2026-12-05T19:58:44Z",
+        "org": {
+          "id": 23360933,
+          "login": "nuxt",
+          "gravatar_id": "",
+          "url": "https://api.github.com/orgs/nuxt",
+          "avatar_url": "https://avatars.githubusercontent.com/u/23360933?"
+        }
+      },
+      {
+        "id": "22553659245",
+        "type": "PullRequestEvent",
+        "actor": {
+          "id": 28706372,
+          "login": "danielroe",
+          "display_login": "danielroe",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/danielroe",
+          "avatar_url": "https://avatars.githubusercontent.com/u/28706372?"
+        },
+        "repo": {
+          "id": 71995937,
+          "name": "nuxt/nuxt",
+          "url": "https://api.github.com/repos/nuxt/nuxt"
+        },
+        "payload": {
+          "action": "merged",
+          "number": 37436,
+          "pull_request": {
+            "url": "https://api.github.com/repos/nuxt/nuxt/pulls/37436",
+            "id": 5689905749,
+            "number": 37436,
+            "head": {
+              "ref": "fix/dev-vite-cors",
+              "sha": "85e0bf1d8c97d927ac39d26ae50fa5a39cf400ca",
+              "repo": {
+                "id": 71995937,
+                "url": "https://api.github.com/repos/nuxt/nuxt",
+                "name": "nuxt"
+              }
+            },
+            "base": {
+              "ref": "main",
+              "sha": "f5ef7d4a31211637bce844e3ae1e08f61cec391e",
+              "repo": {
+                "id": 71995937,
+                "url": "https://api.github.com/repos/nuxt/nuxt",
+                "name": "nuxt"
+              }
+            }
+          }
+        },
+        "public": true,
+        "created_at": "2026-12-07T14:24:09Z",
+        "org": {
+          "id": 23360933,
+          "login": "nuxt",
+          "gravatar_id": "",
+          "url": "https://api.github.com/orgs/nuxt",
+          "avatar_url": "https://avatars.githubusercontent.com/u/23360933?"
+        }
+      },
+      {
+        "id": "29423872394",
+        "type": "DeleteEvent",
+        "actor": {
+          "id": 28706372,
+          "login": "danielroe",
+          "display_login": "danielroe",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/danielroe",
+          "avatar_url": "https://avatars.githubusercontent.com/u/28706372?"
+        },
+        "repo": {
+          "id": 71995937,
+          "name": "nuxt/nuxt",
+          "url": "https://api.github.com/repos/nuxt/nuxt"
+        },
+        "payload": {
+          "ref": "chore/4x-minor-deps",
+          "ref_type": "branch",
+          "full_ref": "refs/heads/chore/4x-minor-deps",
+          "pusher_type": "user"
+        },
+        "public": true,
+        "created_at": "2026-12-07T11:04:42Z",
+        "org": {
+          "id": 23360933,
+          "login": "nuxt",
+          "gravatar_id": "",
+          "url": "https://api.github.com/orgs/nuxt",
+          "avatar_url": "https://avatars.githubusercontent.com/u/23360933?"
+        }
+      },
+      {
+        "id": "22549978233",
+        "type": "PullRequestEvent",
+        "actor": {
+          "id": 28706372,
+          "login": "danielroe",
+          "display_login": "danielroe",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/danielroe",
+          "avatar_url": "https://avatars.githubusercontent.com/u/28706372?"
+        },
+        "repo": {
+          "id": 71995937,
+          "name": "nuxt/nuxt",
+          "url": "https://api.github.com/repos/nuxt/nuxt"
+        },
+        "payload": {
+          "action": "opened",
+          "number": 37438,
+          "pull_request": {
+            "url": "https://api.github.com/repos/nuxt/nuxt/pulls/37438",
+            "id": 5692928135,
+            "number": 37438,
+            "head": {
+              "ref": "fix-kit-runtime-config-arrays",
+              "sha": "172b823709d07b74945a40a85085da275dbea367",
+              "repo": {
+                "id": 71995937,
+                "url": "https://api.github.com/repos/nuxt/nuxt",
+                "name": "nuxt"
+              }
+            },
+            "base": {
+              "ref": "main",
+              "sha": "f5ef7d4a31211637bce844e3ae1e08f61cec391e",
+              "repo": {
+                "id": 71995937,
+                "url": "https://api.github.com/repos/nuxt/nuxt",
+                "name": "nuxt"
+              }
+            }
+          }
+        },
+        "public": true,
+        "created_at": "2026-12-07T14:00:36Z",
         "org": {
           "id": 23360933,
           "login": "nuxt",

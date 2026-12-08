@@ -11,22 +11,22 @@
           "name": "h3"
         },
         "kind": "issue",
-        "number": "1584",
-        "externalId": "I_kwDOErHI988AAAABWdEgsQ"
+        "number": "1694",
+        "externalId": "I_kwDOErHI988AAAABk6Gptg"
       },
       "kind": "issue",
-      "title": "fix(static): serveStatic generates invalid double-slash root index path (//index.html) and concatenates subfolder paths without slash when relative indexNames are used",
-      "body": "### Description\n\nIn `src/utils/static.ts`, `idSearchPaths` generates the candidate paths by directly concatenating `id` and `suffix`:\n\n```ts\nfunction idSearchPaths(id: string, encodings: string[], indexNames: string[]) {\n  const ids: { id: string; assetId: string }[] = [];\n\n  for (const suffix of [\"\", ...indexNames]) {\n    const assetId = `${id}${suffix}`;\n    for (const encoding of [...encodings, \"\"]) {\n      ids.push({ id: `${assetId}${encoding}`, assetId });\n    }\n  }\n\n  return ids;\n}\n```\n\nBecause `originalId` for root `GET /` is normalized by `withoutTrailingSlash(\"/\")` which returns `\"/\"`:\n\n1. **Root double slash with default `indexNames: [\"/index.html\"]`: **\n   When requesting root `GET /`, `id` is `\"/\"` and `suffix` is `\"/index.html\"`. The resulting candidate asset ID is:\n   ```\n   \"//index.html\"\n   ```\n   This is a non-canonical leading separator run (which `isCanonicalPath(\"//index.html\")` flags as `false`). For backends keyed by canonical asset paths (such as in-memory stores, maps, or storage drivers expecting `\"/index.html\"`), looking up `\"//index.html\"` fails and returns `404`.\n\n2. **Missing separator for subdirectories when `indexNames` entries lack a leading slash (e.g. `[\"index.html\"]`)**:\n   If an application configures relative index names such as `indexNames: [\"index.html\"]`:\n   - For root `GET /`, `id` is `\"/\"` + `\"index.html\"` = `\"/index.html\"`\n   - For subdirectories like `GET /docs`, `id` is `\"/docs\"` + `\"index.html\"` = `\"/docsindex.html\"`!\n   \nAs a result, there is no configuration of `indexNames` that works for both root and subdirectories.\n\n### Reproduction\n\n```ts\nimport { H3, serveStatic } from \"h3\";\n\nconst app = new H3();\nconst assets = {\n  \"/index.html\": { size: 10, mtime: Date.now() },\n};\n\napp.all(\"/**\", (event) => {\n  return serveStatic(event, {\n    getMeta: (id) => assets[id],\n    getContents: (id) => \"hello\",\n    indexNames: [\"/index.html\"],\n  });\n});\n\nconst res = await app.fetch(new Request(\"http://localhost/\"));\nconsole.log(res.status); // 404 (getMeta was called with \"//index.html\")\n```\n\n### Expected Behavior\n\n`idSearchPaths` should normalize the directory-index join on a single slash boundary regardless of whether `id` is root `\"/\"` or a subdirectory, and regardless of whether `indexNames` entries have a leading slash:\n\n- `GET /` with `\"/index.html\"` or `\"index.html\"` -> `\"/index.html\"`\n- `GET /docs` with `\"/index.html\"` or `\"index.html\"` -> `\"/docs/index.html\"`\n\n### Proposed Fix\n\n```ts\nfunction idSearchPaths(id: string, encodings: string[], indexNames: string[]) {\n  const ids: { id: string; assetId: string }[] = [];\n\n  for (const suffix of [\"\", ...indexNames]) {\n    const assetId = suffix\n      ? `${id === \"/\" ? \"\" : id}/${suffix.replace(/^\\/+/, \"\")}`\n      : id;\n    for (const encoding of [...encodings, \"\"]) {\n      ids.push({ id: `${assetId}${encoding}`, assetId });\n    }\n  }\n\n  return ids;\n}\n```",
+      "title": "404 responses cost ~7x a route hit: an `HTTPError` is allocated per miss",
+      "body": "\n## Summary\n\nA missing route is one of the most common outcomes for an HTTP server — probes, bot traffic, stale clients, typos. In h3 it is also one of the most expensive paths, because `prepareResponse` allocates an `HTTPError` per request just to render it:\n\n```ts\nif (val === kNotFound) {\n  val = new HTTPError({\n    status: 404,\n    message: `Cannot find any route matching [${event.req.method}] ${event.url}`,\n  });\n}\n```\n\n`HTTPError` extends `Error`, so V8 captures a stack trace on every construction. That stack is then discarded: the only thing that renders it is `debug`, and the only consumer of the instance is `onError`.\n\n## Measurement\n\nMachine: i5-8300H (4c/8t), Fedora, `powersave` governor. Node v26.12.1.\nMethod: `perf stat -e instructions:u`, N=100,000, min of 3 repeats, minus a `null`-handler control run so the numbers are framework cost only. Requests are pre-built outside the measured region, and before/after runs are interleaved.\n\n| path | instructions / request |\n| --- | --- |\n| static route hit | 8,822 |\n| **404 (no route)** | **64,218** |\n\nThat is **7.3x** the cost of a hit. Constructor alone:\n\n| operation | instructions |\n| --- | --- |\n| `new Error()` | 15,218 |\n| `new HTTPError({ status: 404 })` | 24,260 |\n| `new HTTPError({ status: 404 })` with `Error.stackTraceLimit = 0` | 10,423 |\n\nSo roughly 13,800 instructions per request go into capturing a stack nothing reads.\n\n## Impact\n\nOn a mixed workload of 3% misses, the mixed GET path measures **14,571 instructions/request**, of which ~1,600 is 404 handling.\n\nWire-level, 404-only workload: **18,103 req/s** at 2.76 ms average latency, versus ~30,000 req/s at 1.66 ms for a static hit.\n\n## Suggested fix\n\nWhen neither `debug` nor `onError` is configured, nothing can observe the instance or its stack:\n\n- `debug` renders `error.stack` into the body\n- `onError(error, event)` receives the instance\n- `unhandled` is `undefined` for this error, so it is never logged\n\nIn that case the body can be built directly (`{\"status\":404,\"message\":\"...\"}`, identical bytes), skipping the allocation. `debug` and `onError` keep the current behaviour.\n\nWorking locally: 404 path **18,090 instructions/request (-71.8%)**, mixed GET **-15.6%**, throughput **24,843 req/s (+37.2%)** on Node and **51,058 req/s (+17.9%)** on Bun. Happy to open a PR if that direction is acceptable.\n\n## Reproduction\n\n```bash\n# any app with no matching route\noha -z 5s -c 50 http://127.0.0.1:3000/missing\nperf stat -e instructions:u node app.mjs\n```\n",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
       "author": {
         "forge": "github",
         "instance": "github.com",
-        "login": "TalhaHunter101",
-        "id": "51529912",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/51529912?v=4",
-        "url": "https://github.com/TalhaHunter101",
+        "login": "0xTanzim",
+        "id": "60542516",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/60542516?v=4",
+        "url": "https://github.com/0xTanzim",
         "typeRaw": "User",
         "isBotHint": false
       },
@@ -35,10 +35,10 @@
       "assignees": [],
       "reviewers": [],
       "labels": [],
-      "url": "https://github.com/h3js/h3/issues/1584",
-      "createdAt": "2026-10-11T14:13:28.000Z",
-      "updatedAt": "2026-10-11T14:13:28.000Z",
-      "lastActivityAt": "2026-10-11T14:13:28.000Z",
+      "url": "https://github.com/h3js/h3/issues/1694",
+      "createdAt": "2026-12-03T15:15:57.000Z",
+      "updatedAt": "2026-12-03T15:15:57.000Z",
+      "lastActivityAt": "2026-12-03T15:15:57.000Z",
       "locked": false,
       "commentCount": 0,
       "reactions": {
@@ -48,13 +48,12 @@
     }
   ],
   "cursor": {
-    "nextUrl": "https://api.github.com/repositories/313641207/issues?state=open&sort=created&direction=desc&per_page=3&after=Y3Vyc29yOnYyOpLPAAABoSplrUjPAAAAAVm1EII%3D&page=2",
-    "etag": "W/\"80161965a64fd84ed1fa9c60e8f84d745a33b4271b7b0a86228c4d7726204298\""
+    "nextUrl": "https://api.github.com/repositories/313641207/issues?state=open&sort=created&direction=desc&per_page=3&after=Y3Vyc29yOnYyOpLPAAABojbEvajPAAAAAZIHj-o%3D&page=4",
+    "etag": "W/\"8b03f77ab9328d6f93bbce3932b451e5f79a32954b75ff02a9afcdcebd182799\""
   },
-  "etag": "W/\"80161965a64fd84ed1fa9c60e8f84d745a33b4271b7b0a86228c4d7726204298\"",
   "rateLimit": {
     "limit": 5000,
-    "remaining": 4981,
+    "remaining": 4947,
     "resetAt": "<now>",
     "resource": "core"
   }

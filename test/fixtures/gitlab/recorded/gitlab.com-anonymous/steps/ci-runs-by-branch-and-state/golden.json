@@ -10,73 +10,73 @@
           "owner": "gitlab-org",
           "name": "cli"
         },
-        "id": "2959414599"
-      },
-      "name": "schedule",
-      "state": "failure",
-      "stateRaw": "failed",
-      "number": "15512",
-      "eventRaw": "schedule",
-      "branch": "main",
-      "sha": "a300719a2aac26acb25eee65fe08398188c99a0e",
-      "url": "https://gitlab.com/gitlab-org/cli/-/pipelines/2959414599",
-      "createdAt": "2026-10-18T01:15:00.959Z"
-    },
-    {
-      "ref": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "repo": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "owner": "gitlab-org",
-          "name": "cli"
-        },
-        "id": "2957572690"
-      },
-      "name": "schedule",
-      "state": "failure",
-      "stateRaw": "failed",
-      "number": "15505",
-      "eventRaw": "schedule",
-      "branch": "main",
-      "sha": "a300719a2aac26acb25eee65fe08398188c99a0e",
-      "url": "https://gitlab.com/gitlab-org/cli/-/pipelines/2957572690",
-      "createdAt": "2026-10-17T01:13:51.806Z"
-    },
-    {
-      "ref": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "repo": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "owner": "gitlab-org",
-          "name": "cli"
-        },
-        "id": "2955967848"
+        "id": "3143251757"
       },
       "name": "push",
       "state": "failure",
       "stateRaw": "failed",
-      "number": "15496",
+      "number": "19811",
       "eventRaw": "push",
       "branch": "main",
-      "sha": "a300719a2aac26acb25eee65fe08398188c99a0e",
-      "url": "https://gitlab.com/gitlab-org/cli/-/pipelines/2955967848",
-      "createdAt": "2026-10-16T15:11:45.678Z"
+      "sha": "c99702b1b54a374915a9d9ed937ef40c376046f9",
+      "url": "https://gitlab.com/gitlab-org/cli/-/pipelines/3143251757",
+      "createdAt": "2026-12-02T13:36:28.682Z"
+    },
+    {
+      "ref": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "repo": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "owner": "gitlab-org",
+          "name": "cli"
+        },
+        "id": "3131059338"
+      },
+      "name": "push",
+      "state": "failure",
+      "stateRaw": "failed",
+      "number": "19408",
+      "eventRaw": "push",
+      "branch": "main",
+      "sha": "2058ea8f0f18fd36368030fb1885912b4e191a22",
+      "url": "https://gitlab.com/gitlab-org/cli/-/pipelines/3131059338",
+      "createdAt": "2026-11-30T07:12:28.095Z"
+    },
+    {
+      "ref": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "repo": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "owner": "gitlab-org",
+          "name": "cli"
+        },
+        "id": "3109065229"
+      },
+      "name": "push",
+      "state": "failure",
+      "stateRaw": "failed",
+      "number": "18600",
+      "eventRaw": "push",
+      "branch": "main",
+      "sha": "8c2e6499f134bde4020f293b5e22a02838d7505a",
+      "url": "https://gitlab.com/gitlab-org/cli/-/pipelines/3109065229",
+      "createdAt": "2026-11-24T14:34:02.859Z"
     }
   ],
-  "total": 123,
+  "total": 140,
   "cursor": {
     "nextUrl": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/pipelines?id=gitlab-org%2Fcli&order_by=id&page=2&per_page=3&ref=main&sort=desc&status=failed",
-    "etag": "W/\"3c6937863225531a7d917df19e0700a7\""
+    "etag": "W/\"5568366a154f1e38bbe627c815c009b8\""
   },
-  "etag": "W/\"3c6937863225531a7d917df19e0700a7\"",
+  "etag": "W/\"5568366a154f1e38bbe627c815c009b8\"",
   "rateLimit": {
-    "limit": 1,
-    "remaining": 40,
+    "limit": 500,
+    "remaining": 450,
     "resetAt": "<now>",
-    "resource": "unauthenticated_traffic_per_ip"
+    "resource": "throttle_unauthenticated_api"
   }
 }

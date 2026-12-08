@@ -23,9 +23,9 @@
         "ssh": "ssh://git@code.forgejo.org/forgejo/runner.git"
       },
       "createdAt": "2023-03-16T16:06:37.000Z",
-      "updatedAt": "2026-11-20T01:54:05.000Z",
-      "openIssueCount": 60,
-      "openPullCount": 18,
+      "updatedAt": "2026-12-07T00:04:12.000Z",
+      "openIssueCount": 62,
+      "openPullCount": 22,
       "owner": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
@@ -34,13 +34,14 @@
         "name": "Forgejo",
         "avatarUrl": "https://code.forgejo.org/avatars/f820feb83e74d55da9a0edc013de4f990a643aa8909f9c7f01b557582ce39763",
         "url": "https://code.forgejo.org/forgejo",
+        "typeRaw": "user",
         "isBotHint": false
       },
       "language": "Go",
       "homepage": "https://forgejo.org/docs/latest/admin/actions/",
       "stars": 122,
-      "forks": 130,
-      "watchers": 70,
+      "forks": 132,
+      "watchers": 68,
       "mergeMethods": [
         "merge",
         "squash",
@@ -97,12 +98,13 @@
         "name": "Forgejo",
         "avatarUrl": "https://code.forgejo.org/avatars/f820feb83e74d55da9a0edc013de4f990a643aa8909f9c7f01b557582ce39763",
         "url": "https://code.forgejo.org/forgejo",
+        "typeRaw": "user",
         "isBotHint": false
       },
       "language": "Go",
       "stars": 5,
       "forks": 16,
-      "watchers": 24,
+      "watchers": 23,
       "mergeMethods": [
         "merge",
         "squash",

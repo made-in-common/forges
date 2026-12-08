@@ -3,327 +3,7 @@
     {
       "forge": "gitlab",
       "instance": "gitlab.com",
-      "id": "6153890198",
-      "kindRaw": "DiscussionNote.commented on",
-      "actionRaw": "commented on",
-      "kind": "comment",
-      "action": "created",
-      "thread": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "repo": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "owner": "gitlab-org",
-          "name": "cli"
-        },
-        "kind": "pull_request",
-        "number": "4004"
-      },
-      "detail": {
-        "type": "comment",
-        "comment": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "thread": {
-            "forge": "gitlab",
-            "instance": "gitlab.com",
-            "repo": {
-              "forge": "gitlab",
-              "instance": "gitlab.com",
-              "owner": "gitlab-org",
-              "name": "cli"
-            },
-            "kind": "pull_request",
-            "number": "4004"
-          },
-          "id": "4039460255"
-        },
-        "body": "Thanks @sjestonsingh, I've left a couple of suggestions"
-      },
-      "summary": "jay_mccure commented",
-      "threadSnapshot": {
-        "title": "fix(config): keep glab-managed keys in the global config"
-      },
-      "occurredAt": "<now>",
-      "actor": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "login": "jay_mccure",
-        "id": "11809982",
-        "name": "Jay McCure",
-        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1792376207",
-        "url": "https://gitlab.com/jay_mccure",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "owner": "gitlab-org",
-        "name": "cli"
-      },
-      "source": "poll"
-    },
-    {
-      "forge": "gitlab",
-      "instance": "gitlab.com",
-      "id": "6153889180",
-      "kindRaw": "Note.commented on",
-      "actionRaw": "commented on",
-      "kind": "comment",
-      "action": "created",
-      "thread": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "repo": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "owner": "gitlab-org",
-          "name": "cli"
-        },
-        "kind": "pull_request",
-        "number": "4004"
-      },
-      "detail": {
-        "type": "comment",
-        "comment": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "thread": {
-            "forge": "gitlab",
-            "instance": "gitlab.com",
-            "repo": {
-              "forge": "gitlab",
-              "instance": "gitlab.com",
-              "owner": "gitlab-org",
-              "name": "cli"
-            },
-            "kind": "pull_request",
-            "number": "4004"
-          },
-          "id": "4039458973"
-        },
-        "body": "Suggestion: `last_update_check_timestamp` could also be managed globally."
-      },
-      "summary": "jay_mccure commented",
-      "threadSnapshot": {
-        "title": "fix(config): keep glab-managed keys in the global config"
-      },
-      "occurredAt": "<now>",
-      "actor": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "login": "jay_mccure",
-        "id": "11809982",
-        "name": "Jay McCure",
-        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1792376207",
-        "url": "https://gitlab.com/jay_mccure",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "owner": "gitlab-org",
-        "name": "cli"
-      },
-      "source": "poll"
-    },
-    {
-      "forge": "gitlab",
-      "instance": "gitlab.com",
-      "id": "6153887994",
-      "kindRaw": "Note.commented on",
-      "actionRaw": "commented on",
-      "kind": "comment",
-      "action": "created",
-      "thread": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "repo": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "owner": "gitlab-org",
-          "name": "cli"
-        },
-        "kind": "pull_request",
-        "number": "4004"
-      },
-      "detail": {
-        "type": "comment",
-        "comment": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "thread": {
-            "forge": "gitlab",
-            "instance": "gitlab.com",
-            "repo": {
-              "forge": "gitlab",
-              "instance": "gitlab.com",
-              "owner": "gitlab-org",
-              "name": "cli"
-            },
-            "kind": "pull_request",
-            "number": "4004"
-          },
-          "id": "4039457611"
-        },
-        "body": "Hi @phikai, just a sanity check as you are familiar with the external binaries (orbit, duo cli). Is there a use case for being able to configure the binaries locally? With this MR we would only be able to configure `duo_cli_binary_path` and `orbit_cli_binary_path` (and related configs) globally. I think this makes sense but just wanted a sanity check."
-      },
-      "summary": "jay_mccure commented",
-      "threadSnapshot": {
-        "title": "fix(config): keep glab-managed keys in the global config"
-      },
-      "occurredAt": "<now>",
-      "actor": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "login": "jay_mccure",
-        "id": "11809982",
-        "name": "Jay McCure",
-        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1792376207",
-        "url": "https://gitlab.com/jay_mccure",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "owner": "gitlab-org",
-        "name": "cli"
-      },
-      "source": "poll"
-    },
-    {
-      "forge": "gitlab",
-      "instance": "gitlab.com",
-      "id": "6153868535",
-      "kindRaw": "DiffNote.commented on",
-      "actionRaw": "commented on",
-      "kind": "review_comment",
-      "action": "created",
-      "thread": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "repo": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "owner": "gitlab-org",
-          "name": "cli"
-        },
-        "kind": "pull_request",
-        "number": "4004"
-      },
-      "detail": {
-        "type": "review_comment",
-        "comment": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "thread": {
-            "forge": "gitlab",
-            "instance": "gitlab.com",
-            "repo": {
-              "forge": "gitlab",
-              "instance": "gitlab.com",
-              "owner": "gitlab-org",
-              "name": "cli"
-            },
-            "kind": "pull_request",
-            "number": "4004"
-          },
-          "id": "4039432960"
-        },
-        "body": "Re the \"one decision\" in the description: I'd keep the routing, but say so on stderr rather than doing it silently.\n\nNobody reaches these keys through `glab config set` by accident: glab itself updates them via `cfg.Set`, not this command. So whoever runs `glab config set duo_cli_binary_version ...` typed it deliberately (usually debugging or forcing a re-download) and asked for the local file. Silently writing global instead changes every repository without telling them. A one-line notice keeps the convenience and removes the surprise:\n\n```suggestion:-3+0\n\t// A key glab maintains for itself is read from the global file only, so a\n\t// local write would land where nothing reads it and the old local value\n\t// would keep winning. Route those to the global file instead.\n\trouted := !o.isGlobal && o.hostname == \"\" && config.IsGlobalOnlyKey(o.key)\n\twriteGlobal := o.isGlobal || o.hostname != \"\" || routed\n\tif routed {\n\t\to.io.LogErrorf(\"%s %s is managed by glab and is always stored in the global configuration: %s\\n\",\n\t\t\to.io.Color().DotWarnIcon(), o.key, config.ConfigFile())\n\t}\n```\n\n`TestConfigSet_GlobalOnlyKeyWritesGloballyWithoutTheFlag` would then need to assert the notice instead of `assert.Empty(t, out.Stderr())`, e.g. `assert.Contains(t, out.Stderr(), \"always stored in the global configuration\")`."
-      },
-      "summary": "jay_mccure commented",
-      "threadSnapshot": {
-        "title": "fix(config): keep glab-managed keys in the global config"
-      },
-      "occurredAt": "<now>",
-      "actor": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "login": "jay_mccure",
-        "id": "11809982",
-        "name": "Jay McCure",
-        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1792376207",
-        "url": "https://gitlab.com/jay_mccure",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "owner": "gitlab-org",
-        "name": "cli"
-      },
-      "source": "poll"
-    },
-    {
-      "forge": "gitlab",
-      "instance": "gitlab.com",
-      "id": "6153797912",
-      "kindRaw": "Note.commented on",
-      "actionRaw": "commented on",
-      "kind": "comment",
-      "action": "created",
-      "thread": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "repo": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "owner": "gitlab-org",
-          "name": "cli"
-        },
-        "kind": "pull_request",
-        "number": "4004"
-      },
-      "detail": {
-        "type": "comment",
-        "comment": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "thread": {
-            "forge": "gitlab",
-            "instance": "gitlab.com",
-            "repo": {
-              "forge": "gitlab",
-              "instance": "gitlab.com",
-              "owner": "gitlab-org",
-              "name": "cli"
-            },
-            "kind": "pull_request",
-            "number": "4004"
-          },
-          "id": "4039357682"
-        },
-        "body": "I finished my review and found nothing to comment on. Nice work! :tada:\n\n- Reconciled my earlier thread: the fake `NotFoundError` is gone and `GetWithSource` now guards the local read with `skipLocal`, so that point is fixed.\n- Checked the new read path. For glab-managed keys it goes straight to the global lookup. Other keys keep their local-over-global behavior.\n- Checked `IsGlobalOnlyKey`. It resolves aliases through `ConfigKeyEquivalence`, and the set is built from `KeySchema` at init, so aliases and names are both covered.\n- Checked `config set`. A glab-managed key routes both the set and the write to the global config, with and without `--global`, and the hostname path is unchanged.\n- Checked the tests. They cover both halves of the fix, the schema drift guard and local precedence for ordinary keys. I found no problems."
-      },
-      "summary": "GitLabDuo commented",
-      "threadSnapshot": {
-        "title": "fix(config): keep glab-managed keys in the global config"
-      },
-      "occurredAt": "<now>",
-      "actor": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "login": "GitLabDuo",
-        "id": "21826781",
-        "name": "GitLab Duo",
-        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/21826781/duo-bot.png?v=1792265836",
-        "url": "https://gitlab.com/GitLabDuo",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "owner": "gitlab-org",
-        "name": "cli"
-      },
-      "source": "poll"
-    },
-    {
-      "forge": "gitlab",
-      "instance": "gitlab.com",
-      "id": "6153797909",
+      "id": "6534229792",
       "kindRaw": "MergeRequest.approved",
       "actionRaw": "approved",
       "kind": "review",
@@ -338,7 +18,7 @@
           "name": "cli"
         },
         "kind": "pull_request",
-        "number": "4004"
+        "number": "4655"
       },
       "detail": {
         "type": "review",
@@ -357,24 +37,24 @@
               "name": "cli"
             },
             "kind": "pull_request",
-            "number": "4004"
+            "number": "4655"
           },
-          "id": "approval:GitLabDuo"
+          "id": "approval:clinacre"
         }
       },
-      "summary": "GitLabDuo approved merge request",
+      "summary": "clinacre approved merge request",
       "threadSnapshot": {
-        "title": "fix(config): keep glab-managed keys in the global config"
+        "title": "feat(issue): add note update subcommand"
       },
       "occurredAt": "<now>",
       "actor": {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "login": "GitLabDuo",
-        "id": "21826781",
-        "name": "GitLab Duo",
-        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/21826781/duo-bot.png?v=1792265836",
-        "url": "https://gitlab.com/GitLabDuo",
+        "login": "clinacre",
+        "id": "42434992",
+        "name": "Charlie Linacre",
+        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/42434992/avatar.png?v=1796657069",
+        "url": "https://gitlab.com/clinacre",
         "isBotHint": false
       },
       "repo": {
@@ -388,7 +68,7 @@
     {
       "forge": "gitlab",
       "instance": "gitlab.com",
-      "id": "6153790642",
+      "id": "6534229457",
       "kindRaw": "Note.commented on",
       "actionRaw": "commented on",
       "kind": "comment",
@@ -403,7 +83,7 @@
           "name": "cli"
         },
         "kind": "pull_request",
-        "number": "4062"
+        "number": "4655"
       },
       "detail": {
         "type": "comment",
@@ -420,25 +100,25 @@
               "name": "cli"
             },
             "kind": "pull_request",
-            "number": "4062"
+            "number": "4655"
           },
-          "id": "4039351320"
+          "id": "4417106858"
         },
-        "body": "Thanks @HamzaHassanain , just one suggestion. :bow: Apologies, but you will have to fix conflicts before we can get this merged."
+        "body": "Thanks for this @gkepas! Some non blocking comments from me"
       },
-      "summary": "jay_mccure commented",
+      "summary": "clinacre commented",
       "threadSnapshot": {
-        "title": "fix(config): use host key only as a fallback"
+        "title": "feat(issue): add note update subcommand"
       },
       "occurredAt": "<now>",
       "actor": {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "login": "jay_mccure",
-        "id": "11809982",
-        "name": "Jay McCure",
-        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1792376207",
-        "url": "https://gitlab.com/jay_mccure",
+        "login": "clinacre",
+        "id": "42434992",
+        "name": "Charlie Linacre",
+        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/42434992/avatar.png?v=1796657069",
+        "url": "https://gitlab.com/clinacre",
         "isBotHint": false
       },
       "repo": {
@@ -452,7 +132,7 @@
     {
       "forge": "gitlab",
       "instance": "gitlab.com",
-      "id": "6153781763",
+      "id": "6534229372",
       "kindRaw": "DiffNote.commented on",
       "actionRaw": "commented on",
       "kind": "review_comment",
@@ -467,7 +147,7 @@
           "name": "cli"
         },
         "kind": "pull_request",
-        "number": "4062"
+        "number": "4655"
       },
       "detail": {
         "type": "review_comment",
@@ -484,25 +164,25 @@
               "name": "cli"
             },
             "kind": "pull_request",
-            "number": "4062"
+            "number": "4655"
           },
-          "id": "4039344382"
+          "id": "4417106715"
         },
-        "body": "**suggestion (non-blocking):** When a config-file `host` matches no remote, glab now switches to the remote's host without saying so. That's the intended behavior, but a user who expected the configured instance (for example, someone not signed in to gitlab.com, in a repository whose only remote is on gitlab.com) gets a 401/404 with no hint that the configured `host` was set aside. A debug line here would make that easy to spot with `GLAB_DEBUG=true`:\n\n```go\ndbg.Debug(\"config host \" + hostOverride + \" matches no git remote; resolving from remotes instead\")\n```\n\n`dbg` is already used in `factory.go`."
+        "body": "**question (optional):** `glab issue --help` still describes `note` as \"Comment on an issue in GitLab.\", so `update` is easy to miss. That `Short` comes from `issuable/note` and is shared with `glab incident note`, so changing it needs some care. I'm fine leaving it for now. Just flagging it in case you want to make the parent read more like `glab mr note` (\"Manage comments ...\")."
       },
-      "summary": "jay_mccure commented",
+      "summary": "clinacre commented",
       "threadSnapshot": {
-        "title": "fix(config): use host key only as a fallback"
+        "title": "feat(issue): add note update subcommand"
       },
       "occurredAt": "<now>",
       "actor": {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "login": "jay_mccure",
-        "id": "11809982",
-        "name": "Jay McCure",
-        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1792376207",
-        "url": "https://gitlab.com/jay_mccure",
+        "login": "clinacre",
+        "id": "42434992",
+        "name": "Charlie Linacre",
+        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/42434992/avatar.png?v=1796657069",
+        "url": "https://gitlab.com/clinacre",
         "isBotHint": false
       },
       "repo": {
@@ -516,7 +196,199 @@
     {
       "forge": "gitlab",
       "instance": "gitlab.com",
-      "id": "6153778201",
+      "id": "6534229315",
+      "kindRaw": "DiffNote.commented on",
+      "actionRaw": "commented on",
+      "kind": "review_comment",
+      "action": "created",
+      "thread": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "repo": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "owner": "gitlab-org",
+          "name": "cli"
+        },
+        "kind": "pull_request",
+        "number": "4655"
+      },
+      "detail": {
+        "type": "review_comment",
+        "comment": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "thread": {
+            "forge": "gitlab",
+            "instance": "gitlab.com",
+            "repo": {
+              "forge": "gitlab",
+              "instance": "gitlab.com",
+              "owner": "gitlab-org",
+              "name": "cli"
+            },
+            "kind": "pull_request",
+            "number": "4655"
+          },
+          "id": "4417106662"
+        },
+        "body": "**nit:** the first sentence of `Long` repeats `Short` (Command documentation rule 6). Could `Long` start with the `<note-id>` explanation instead?\n\nAlso, gitlab.com now shows comment URLs as `.../-/work_items/1#note_12345` (your output in the description shows this). Mentioning that form, or using it in the example, would match what users see. Both forms parse fine."
+      },
+      "summary": "clinacre commented",
+      "threadSnapshot": {
+        "title": "feat(issue): add note update subcommand"
+      },
+      "occurredAt": "<now>",
+      "actor": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "login": "clinacre",
+        "id": "42434992",
+        "name": "Charlie Linacre",
+        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/42434992/avatar.png?v=1796657069",
+        "url": "https://gitlab.com/clinacre",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "owner": "gitlab-org",
+        "name": "cli"
+      },
+      "source": "poll"
+    },
+    {
+      "forge": "gitlab",
+      "instance": "gitlab.com",
+      "id": "6534229291",
+      "kindRaw": "DiffNote.commented on",
+      "actionRaw": "commented on",
+      "kind": "review_comment",
+      "action": "created",
+      "thread": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "repo": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "owner": "gitlab-org",
+          "name": "cli"
+        },
+        "kind": "pull_request",
+        "number": "4655"
+      },
+      "detail": {
+        "type": "review_comment",
+        "comment": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "thread": {
+            "forge": "gitlab",
+            "instance": "gitlab.com",
+            "repo": {
+              "forge": "gitlab",
+              "instance": "gitlab.com",
+              "owner": "gitlab-org",
+              "name": "cli"
+            },
+            "kind": "pull_request",
+            "number": "4655"
+          },
+          "id": "4417106612"
+        },
+        "body": "**nit:** an explicitly empty `-m \"\"` (or `-m \"  \"`) falls through to reading standard input or opening the editor, instead of failing with `aborted: note is empty`. In a script, `-m \"$BODY\"` with an empty `$BODY` then waits on standard input until it closes.\n\nThe Flag handling rules suggest `cmd.Flags().Changed(\"message\")` to tell \"not passed\" apart from \"passed empty\". The sibling commands behave the same way today, so I won't block on this."
+      },
+      "summary": "clinacre commented",
+      "threadSnapshot": {
+        "title": "feat(issue): add note update subcommand"
+      },
+      "occurredAt": "<now>",
+      "actor": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "login": "clinacre",
+        "id": "42434992",
+        "name": "Charlie Linacre",
+        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/42434992/avatar.png?v=1796657069",
+        "url": "https://gitlab.com/clinacre",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "owner": "gitlab-org",
+        "name": "cli"
+      },
+      "source": "poll"
+    },
+    {
+      "forge": "gitlab",
+      "instance": "gitlab.com",
+      "id": "6534229222",
+      "kindRaw": "DiffNote.commented on",
+      "actionRaw": "commented on",
+      "kind": "review_comment",
+      "action": "created",
+      "thread": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "repo": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "owner": "gitlab-org",
+          "name": "cli"
+        },
+        "kind": "pull_request",
+        "number": "4655"
+      },
+      "detail": {
+        "type": "review_comment",
+        "comment": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "thread": {
+            "forge": "gitlab",
+            "instance": "gitlab.com",
+            "repo": {
+              "forge": "gitlab",
+              "instance": "gitlab.com",
+              "owner": "gitlab-org",
+              "name": "cli"
+            },
+            "kind": "pull_request",
+            "number": "4655"
+          },
+          "id": "4417106535"
+        },
+        "body": "**suggestion (non-blocking):** the editor opens empty here, so to fix a typo the user has to retype the whole comment. If the note ID is wrong, they also lose what they typed when the update returns 404.\n\nWhat do you think about fetching the note with `Notes.GetIssueNote` before opening the editor, and passing its body to `ios.Editor` as the starting content? `cmdutils.NoteBodyFromStdinOrEditor` would need a parameter for that. It also means a wrong note ID fails before the user starts typing.\n\n`glab mr note update` has the same gap, so I'm happy for this to be a follow-up that covers both commands."
+      },
+      "summary": "clinacre commented",
+      "threadSnapshot": {
+        "title": "feat(issue): add note update subcommand"
+      },
+      "occurredAt": "<now>",
+      "actor": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "login": "clinacre",
+        "id": "42434992",
+        "name": "Charlie Linacre",
+        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/42434992/avatar.png?v=1796657069",
+        "url": "https://gitlab.com/clinacre",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "owner": "gitlab-org",
+        "name": "cli"
+      },
+      "source": "poll"
+    },
+    {
+      "forge": "gitlab",
+      "instance": "gitlab.com",
+      "id": "6534200514",
       "kindRaw": "Note.commented on",
       "actionRaw": "commented on",
       "kind": "comment",
@@ -531,7 +403,7 @@
           "name": "cli"
         },
         "kind": "pull_request",
-        "number": "4148"
+        "number": "4491"
       },
       "detail": {
         "type": "comment",
@@ -548,25 +420,25 @@
               "name": "cli"
             },
             "kind": "pull_request",
-            "number": "4148"
+            "number": "4491"
           },
-          "id": "4039340929"
+          "id": "4417071011"
         },
-        "body": "@jay_mccure Are you able to review this MR please?"
+        "body": "<!-- triage-ops plan-mr-review-nudge-dmeshcharakou info -->\n`dmeshcharakou` currently has 6 active review requests — response may be delayed. Consider reassigning to a different reviewer.\n\n<!-- triage-ops plan-mr-review-nudge-timofurrer info -->\n`timofurrer` currently has 24 active review requests — response may be delayed. Consider reassigning to a different reviewer.\n\n---\n_[Improve this message](https://gitlab.com/gitlab-org/quality/triage-ops/-/blob/master/lib/mr_reviewer_response_helper.rb)_"
       },
-      "summary": "jeanvdw commented",
+      "summary": "gitlab-bot commented",
       "threadSnapshot": {
-        "title": "fix(govern): keep audit event batches within GitLab's limits"
+        "title": "feat(artifact-central): rename glab artifact-registry command"
       },
       "occurredAt": "<now>",
       "actor": {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "login": "jeanvdw",
-        "id": "27487407",
-        "name": "Jean van der Walt",
-        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/27487407/avatar.png?v=1792383312",
-        "url": "https://gitlab.com/jeanvdw",
+        "login": "gitlab-bot",
+        "id": "1786152",
+        "name": "🤖 GitLab Bot 🤖",
+        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/1786152/avatar.png?v=1796654782",
+        "url": "https://gitlab.com/gitlab-bot",
         "isBotHint": false
       },
       "repo": {
@@ -580,7 +452,7 @@
     {
       "forge": "gitlab",
       "instance": "gitlab.com",
-      "id": "6153736615",
+      "id": "6534194649",
       "kindRaw": "Note.commented on",
       "actionRaw": "commented on",
       "kind": "comment",
@@ -595,7 +467,7 @@
           "name": "cli"
         },
         "kind": "pull_request",
-        "number": "4148"
+        "number": "4675"
       },
       "detail": {
         "type": "comment",
@@ -612,24 +484,152 @@
               "name": "cli"
             },
             "kind": "pull_request",
-            "number": "4148"
+            "number": "4675"
           },
-          "id": "4039301590"
+          "id": "4417064248"
         },
-        "body": "I finished my review and found nothing to comment on. Nice work! :tada:\n\n- The wait seam was the only change since my last review. It is now a `waitFor` field on `options` with an `options.wait` method, and no package-level var is left. That addresses my earlier thread.\n- `options.wait` returns `ctx.Err()` on cancellation and otherwise waits on `time.After(d)`. The new cancellation test covers this and is correct.\n- `recordWaits(opts)` is called before each use in the rate-limit tests. Each subtest has its own `tt` and `opts`, so the per-test recording is safe.\n- The hook case in `TestSyncSession_ByCaller` still fails fast and posts nothing. The manual case waits through the stubbed seam and posts 1 event. Both match the intended behavior.\n- I found no new correctness problems in the lines added since my last review."
+        "body": "✅ Duo Developer has started. You can view progress <a href=\"https://gitlab.com/gitlab-org/cli/-/automate/agent-sessions/12848377\" target=\"_blank\" rel=\"noopener noreferrer\">here</a>."
+      },
+      "summary": "duo-developer-gitlab-org commented",
+      "threadSnapshot": {
+        "title": "docs(skills): advise --repo when working across projects"
+      },
+      "occurredAt": "<now>",
+      "actor": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "login": "duo-developer-gitlab-org",
+        "id": "32742183",
+        "name": "Duo Developer",
+        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/32742183/gitlab-duo-flow.png?v=1796601610",
+        "url": "https://gitlab.com/duo-developer-gitlab-org",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "owner": "gitlab-org",
+        "name": "cli"
+      },
+      "source": "poll"
+    },
+    {
+      "forge": "gitlab",
+      "instance": "gitlab.com",
+      "id": "6534194250",
+      "kindRaw": "Note.commented on",
+      "actionRaw": "commented on",
+      "kind": "comment",
+      "action": "created",
+      "thread": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "repo": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "owner": "gitlab-org",
+          "name": "cli"
+        },
+        "kind": "pull_request",
+        "number": "4675"
+      },
+      "detail": {
+        "type": "comment",
+        "comment": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "thread": {
+            "forge": "gitlab",
+            "instance": "gitlab.com",
+            "repo": {
+              "forge": "gitlab",
+              "instance": "gitlab.com",
+              "owner": "gitlab-org",
+              "name": "cli"
+            },
+            "kind": "pull_request",
+            "number": "4675"
+          },
+          "id": "4417063964"
+        },
+        "body": "My comment is about the `--push` exception paragraph in the `glab` skill's `--repo` guidance. Since my last review, the section calls `glab mr create --push` the exception and adds the `git remote -v` check, and the MR description now matches it. My point about `GITLAB_REPO` stays dropped, since a reviewer said leaving it out is fine."
       },
       "summary": "GitLabDuo commented",
       "threadSnapshot": {
-        "title": "fix(govern): keep audit event batches within GitLab's limits"
+        "title": "docs(skills): advise --repo when working across projects"
       },
-      "occurredAt": "2026-10-19T03:22:54.732Z",
+      "occurredAt": "<now>",
       "actor": {
         "forge": "gitlab",
         "instance": "gitlab.com",
         "login": "GitLabDuo",
         "id": "21826781",
         "name": "GitLab Duo",
-        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/21826781/duo-bot.png?v=1792265836",
+        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/21826781/duo-bot.png?v=1795174401",
+        "url": "https://gitlab.com/GitLabDuo",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "owner": "gitlab-org",
+        "name": "cli"
+      },
+      "source": "poll"
+    },
+    {
+      "forge": "gitlab",
+      "instance": "gitlab.com",
+      "id": "6534194151",
+      "kindRaw": "DiffNote.commented on",
+      "actionRaw": "commented on",
+      "kind": "review_comment",
+      "action": "created",
+      "thread": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "repo": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "owner": "gitlab-org",
+          "name": "cli"
+        },
+        "kind": "pull_request",
+        "number": "4675"
+      },
+      "detail": {
+        "type": "review_comment",
+        "comment": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "thread": {
+            "forge": "gitlab",
+            "instance": "gitlab.com",
+            "repo": {
+              "forge": "gitlab",
+              "instance": "gitlab.com",
+              "owner": "gitlab-org",
+              "name": "cli"
+            },
+            "kind": "pull_request",
+            "number": "4675"
+          },
+          "id": "4417063896"
+        },
+        "body": "`glab mr create --fill` also pushes the checkout's `HEAD`, even with no `--push` flag, but the section names only `--push` as the exception. In `mr_create.go`, the `--fill` path sets `o.ShouldPush = true` unless `--push=false` is passed, and the flag help says the same. `handlePush` then pushes `HEAD` to the source remote, whatever `--repo` says. An agent that runs `glab mr create --fill --repo group/project` from the wrong checkout would skip the `git remote -v` check. It would then push an unrelated branch into the intended project. That is the same harm this paragraph exists to prevent. The skill never mentions `--fill`, so the risk only applies when an agent picks it up from `--help`.\n```suggestion:-0+2\n`glab mr create --push` is the exception, as is `--fill`, which pushes by\ndefault. Both push the current checkout's `HEAD`, whatever `--repo` says, so\nrun `git remote -v` first to confirm the checkout is the one you intend.\n```"
+      },
+      "summary": "GitLabDuo commented",
+      "threadSnapshot": {
+        "title": "docs(skills): advise --repo when working across projects"
+      },
+      "occurredAt": "<now>",
+      "actor": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "login": "GitLabDuo",
+        "id": "21826781",
+        "name": "GitLab Duo",
+        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/21826781/duo-bot.png?v=1795174401",
         "url": "https://gitlab.com/GitLabDuo",
         "isBotHint": false
       },
@@ -644,13 +644,13 @@
   ],
   "cursor": {
     "nextUrl": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/events?id=gitlab-org%2Fcli&page=2&per_page=10&sort=desc",
-    "etag": "W/\"1d0cfc60deb15c8bf90e9437ec0330ab\""
+    "etag": "W/\"9b9a2e139b42b583045e96b165dc3eca\""
   },
-  "etag": "W/\"1d0cfc60deb15c8bf90e9437ec0330ab\"",
+  "etag": "W/\"9b9a2e139b42b583045e96b165dc3eca\"",
   "rateLimit": {
-    "limit": 2000,
-    "remaining": 1945,
+    "limit": 100,
+    "remaining": 36,
     "resetAt": "<now>",
-    "resource": "throttle_authenticated_api"
+    "resource": "burst_traffic_per_user_free_plan"
   }
 }

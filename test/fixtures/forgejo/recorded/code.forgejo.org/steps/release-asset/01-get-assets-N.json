@@ -1,19 +1,19 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/releases/1078580/assets/7094"
+    "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/releases/1078828/assets/7115"
   },
   "response": {
     "status": 200,
     "headers": {},
     "body": {
-      "id": 7094,
-      "name": "forgejo-runner-13.2.2-linux-amd64.sha256",
+      "id": 7115,
+      "name": "forgejo-runner-13.3.0-linux-amd64.sha256",
       "size": 100,
-      "download_count": 2076,
-      "created_at": "2026-11-19T14:41:46Z",
-      "uuid": "8765dede-ee16-4133-ade4-c0da2b19f270",
-      "browser_download_url": "https://code.forgejo.org/attachments/8765dede-ee16-4133-ade4-c0da2b19f270",
+      "download_count": 2388,
+      "created_at": "2026-12-01T16:53:04Z",
+      "uuid": "e736f142-87ba-40c2-a461-f8098e54ee6b",
+      "browser_download_url": "https://code.forgejo.org/attachments/e736f142-87ba-40c2-a461-f8098e54ee6b",
       "type": "attachment"
     }
   }

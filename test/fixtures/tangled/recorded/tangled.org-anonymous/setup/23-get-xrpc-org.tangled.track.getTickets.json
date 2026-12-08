@@ -1,0 +1,33 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.tangled.org/xrpc/org.tangled.track.getTickets?uris=at%3A%2F%2Fdid%3Aplc%3Axd7njr4qp5dycogp5zjg6rgs%2Forg.tangled.track.ticket%2F106"
+  },
+  "response": {
+    "status": 200,
+    "headers": {},
+    "body": {
+      "items": [
+        {
+          "cid": "bafyreifvl2ypoiixfptkacql4btep7yo333md3zrgzpzp6ansa7uxisnhi",
+          "uri": "at://did:plc:xd7njr4qp5dycogp5zjg6rgs/org.tangled.track.ticket/106",
+          "value": {
+            "$type": "org.tangled.track.ticket",
+            "body": {
+              "$type": "org.tangled.markup.markdown",
+              "text": "## Summary\n\n```text\nwaiting → answering → stopped\n clock → turning loader → still stop icon\n```\n\n`Icon` changes its turning view only when `spin` changes. Reduced motion still disables rotation.\n\n## Evidence\n\n- **Before:** The Owner review regression failed: the answering line showed without a turning view.\n  **After:** The regression passes and checks the original turning view’s ID after a repeated update and clock tick. Stop removes it.\n- `just test` passed before the selector refinement. The Review test file and `just check` pass with the final selectors. Native motion remains a Hand check.\n\n## Merge Danger\n\n**Door:** two-way\n\n**Blast Radius:** Icons"
+            },
+            "createdAt": "2026-12-07T13:22:28Z",
+            "state": "completed",
+            "targetBranch": "main",
+            "title": {
+              "$type": "org.tangled.markup.markdown#inline",
+              "text": "Keep Icon spin reactive"
+            },
+            "x-tngl-editor": "did:plc:pa6hwniwfxtdh6ryrrq26kkl"
+          }
+        }
+      ]
+    }
+  }
+}

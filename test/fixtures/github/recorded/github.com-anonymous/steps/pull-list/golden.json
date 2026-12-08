@@ -11,22 +11,22 @@
           "name": "h3"
         },
         "kind": "pull_request",
-        "number": "1585",
-        "externalId": "PR_kwDOErHI988AAAABH0aNdg"
+        "number": "1701",
+        "externalId": "PR_kwDOErHI988AAAABUr8BXg"
       },
       "kind": "pull_request",
-      "title": "fix(static): normalize indexNames joining to prevent double slash at root",
-      "body": "Resolves #1584\n\n### Description\n\nIn `src/utils/static.ts`, `idSearchPaths` currently builds candidate asset IDs with `${id}${suffix}`.\n\nBecause `originalId` for root `GET /` is `\"/\"`:\n- Default `indexNames: [\"/index.html\"]`: Requesting root `GET /` produces candidate ID `\"//index.html\"` (an invalid double-slash path that fails lookups against canonical asset maps or storage systems).\n- Relative `indexNames: [\"index.html\"]`: Requesting a subfolder like `GET /docs` produces `\"/docsindex.html\"` (missing the path separator).\n\nThis patch normalizes the join boundary in `idSearchPaths` so that:\n- Any leading slashes on index names are stripped before joining.\n- If `id` is `\"/\"`, the root index becomes `\"/index.html\"`.\n- If `id` is a subpath like `\"/docs\"`, the directory index becomes `\"/docs/index.html\"`.\n\n### Checklist\n- [x] Code passes `pnpm lint`\n- [x] Code passes `pnpm test`\n- [x] Automated tests added covering root `/`, subpaths, and both leading/non-leading slash `indexNames`\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Fixed static index-file resolution when the configured index path begins with `/`, including requests to the site root and subdirectories with or without a trailing slash.\n  * Static file requests can resolve `/about` to `/about.html` when `.html` is configured as an extension fallback.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+      "title": "feat(tracing): export `wrapMiddlewareWithTracing`",
+      "body": "Exports `wrapMiddlewareWithTracing` from `h3/tracing`, the middleware counterpart of `wrapHandlerWithTracing` (#1369). It wraps one middleware so it emits `h3.request` traces with `type: \"middleware\"`, and returns already traced middleware as is.\n\nFrameworks that dispatch middleware outside `app[\"~middleware\"]` can't get those spans today. Nitro's routed middleware is one case: its dispatcher is opted out of tracing and composes the matched middleware itself, so they produce no spans (the open tracing item in nitrojs/nitro#5091). With this export, Nitro can wrap them at build time, the same way it already wraps route handlers with `wrapHandlerWithTracing`.\n\nTests in `test/tracing.test.ts`: the wrapper emits one `middleware` trace and still calls `next()`, and wrapping twice returns the same function. Both fail without the export. `vitest run test/tracing.test.ts` (56 passed), oxlint, oxfmt and `tsc --noEmit` pass on the changed files.\n\nAI assistance: this change was prepared with help from Claude. Tests were run locally as described above.\n\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **New Features**\n  * Added middleware tracing to make middleware activity visible in request diagnostics. Middleware behavior remains unchanged, and tracing is applied only once when available.\n* **Tests**\n  * Added coverage for tracing output, normal middleware execution, and repeated wrapping.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->\n",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
       "author": {
         "forge": "github",
         "instance": "github.com",
-        "login": "TalhaHunter101",
-        "id": "51529912",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/51529912?v=4",
-        "url": "https://github.com/TalhaHunter101",
+        "login": "SantaiSampaiSelesai",
+        "id": "44255093",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/44255093?v=4",
+        "url": "https://github.com/SantaiSampaiSelesai",
         "typeRaw": "User",
         "isBotHint": false
       },
@@ -50,28 +50,28 @@
         }
       ],
       "labels": [],
-      "url": "https://github.com/h3js/h3/pull/1585",
-      "createdAt": "2026-10-11T14:13:38.000Z",
-      "updatedAt": "2026-10-17T12:36:56.000Z",
-      "lastActivityAt": "2026-10-17T12:36:56.000Z",
+      "url": "https://github.com/h3js/h3/pull/1701",
+      "createdAt": "2026-12-07T01:57:06.000Z",
+      "updatedAt": "2026-12-07T03:22:09.000Z",
+      "lastActivityAt": "2026-12-07T03:22:09.000Z",
       "locked": false,
       "branches": {
         "head": {
-          "ref": "fix/serve-static-index-paths",
-          "sha": "1f015e42ba1d94d728192f09b6358bcb3bfb4149",
+          "ref": "feat/wrap-middleware-tracing",
+          "sha": "8b73e648c3d9cf04c627933bf6ac5c83da5011bd",
           "repo": {
             "forge": "github",
             "instance": "github.com",
-            "owner": "TalhaHunter101",
+            "owner": "SantaiSampaiSelesai",
             "name": "h3",
-            "externalId": "1414411073"
+            "externalId": "1486422411"
           }
         },
         "base": {
           "ref": "main",
-          "sha": "d8d726f065b60b6d9fbb5c2799c9251c647ffda9"
+          "sha": "2f29b875617e8daf39d25118f7474fd4c24fbfe1"
         },
-        "mergeCommitSha": "6e3c41dde57bcd6585a3ae6b8bf2b0fb640d31f0"
+        "mergeCommitSha": "f4c9024c39d877531d7b5529fa4113f1cb98bebe"
       }
     },
     {
@@ -85,22 +85,22 @@
           "name": "h3"
         },
         "kind": "pull_request",
-        "number": "1583",
-        "externalId": "PR_kwDOErHI988AAAABHzAV3Q"
+        "number": "1700",
+        "externalId": "PR_kwDOErHI988AAAABUdqhgQ"
       },
       "kind": "pull_request",
-      "title": "docs: fix file paths in static assets example",
-      "body": "Resolves #1578\n\nThe \"Read files\" example mounts the handler at `/public/**`, but `serveStatic` passes the full request path as `id` (e.g. `/public/index.html`). So `join(\"public\", id)` looks for `public/public/index.html` and every request returns 404. The text also says to open `http://localhost:3000`, which isn't matched by `/public/**`.\n\nChanges:\n- Strip the `/public` prefix from `id` before joining it with the directory.\n- Point readers to `http://localhost:3000/public/`, after the full example.\n\nI checked both versions against h3 2.0.2 with a `public/index.html` file:\n\n| Path | Before | After |\n| --- | --- | --- |\n| `/` | 404 | 404 (outside the mount, expected) |\n| `/public/` | 404 | 200 |\n| `/public/index.html` | 404 | 200 |\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n## Summary by CodeRabbit\n\n* **Documentation**\n  * Updated the static assets example to show creating `public/index.html` before opening `/public/` in a browser.\n  * Clarified that `/public` is removed from request paths before they’re used to read files or look up file metadata.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+      "title": "fix(static): send the `allow` header with the 405 response",
+      "body": "`serveStatic` answers other methods with 405 but without an `Allow` header, which RFC 9110 §15.5.6 requires on a 405 (#868 added it in v1).\n\nIt sets `allow` on `event.res.headers` and then throws, but in v2 the prepared headers are not sent when a handler throws (#1481). This passes the header on the `HTTPError`, as `assertMethod` already does.\n\n```ts\napp.all(\"/**\", (event) => serveStatic(event, { getMeta, getContents }));\n// POST /a.txt → 405, before: no allow header, now: allow: GET, HEAD\n```\n\n### Tests\n\n- The existing \"Returns 405 if other methods used\" test in `test/static.test.ts` now checks `allow: GET, HEAD`. It fails before the change (web and node) and passes after.\n- `pnpm lint`, `pnpm typecheck` and `pnpm vitest run` pass, except `test/bench/bundle.test.ts` › \"bundle size (defineHandler)\" (7045 > 7040 bytes), which fails the same way on `main` locally.\n\nAI disclosure: written with Claude Opus 5.5 (Claude Code) and reviewed before submission.\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Requests using methods other than `GET` or `HEAD` for static content receive a `405` response with an `Allow: GET, HEAD` header, making the supported methods clear.\n\n* **Tests**\n  * Added coverage confirming that responses to unsupported methods advertise `GET` and `HEAD` in the `Allow` header.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
       "author": {
         "forge": "github",
         "instance": "github.com",
-        "login": "aaronanish-t",
-        "id": "217176403",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/217176403?v=4",
-        "url": "https://github.com/aaronanish-t",
+        "login": "imssurya",
+        "id": "31724055",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/31724055?v=4",
+        "url": "https://github.com/imssurya",
         "typeRaw": "User",
         "isBotHint": false
       },
@@ -124,28 +124,28 @@
         }
       ],
       "labels": [],
-      "url": "https://github.com/h3js/h3/pull/1583",
-      "createdAt": "2026-10-11T09:57:49.000Z",
-      "updatedAt": "2026-10-16T19:22:11.000Z",
-      "lastActivityAt": "2026-10-16T19:22:11.000Z",
+      "url": "https://github.com/h3js/h3/pull/1700",
+      "createdAt": "2026-12-05T21:54:28.000Z",
+      "updatedAt": "2026-12-05T22:39:22.000Z",
+      "lastActivityAt": "2026-12-05T22:39:22.000Z",
       "locked": false,
       "branches": {
         "head": {
-          "ref": "docs/fix-static-assets-example",
-          "sha": "36270b8a285744ad4dc5af707112523676ebb9f6",
+          "ref": "fix/static-405-allow",
+          "sha": "62316304aed267ba69116f768cae6b404e82e63a",
           "repo": {
             "forge": "github",
             "instance": "github.com",
-            "owner": "aaronanish-t",
+            "owner": "imssurya",
             "name": "h3",
-            "externalId": "1414188488"
+            "externalId": "1485149025"
           }
         },
         "base": {
           "ref": "main",
-          "sha": "66cfb8a357b6285451bad498c2c40002601fae98"
+          "sha": "2f29b875617e8daf39d25118f7474fd4c24fbfe1"
         },
-        "mergeCommitSha": "f7117cc0b35ce750123a8ea888f259cca90489a4"
+        "mergeCommitSha": "395171ae8787ec46b2badbeebaff215934b29c9e"
       }
     },
     {
@@ -159,27 +159,27 @@
           "name": "h3"
         },
         "kind": "pull_request",
-        "number": "1579",
-        "externalId": "PR_kwDOErHI988AAAABHvErmg"
+        "number": "1699",
+        "externalId": "PR_kwDOErHI988AAAABUXWPEA"
       },
       "kind": "pull_request",
-      "title": "docs(static): mount serveStatic example at the root",
-      "body": "Fixes #1578\n\n`serveStatic` passes the full request path as `id`, so with `app.use(\"/public/**\")` a request to `/public/index.html` reads `public/public/index.html`, and `/` never matches the route at all. the example 404s on every path, while the text says to open http://localhost:3000.\n\nmounted it at `/**` so it serves `public/` at the root like the text says, and added a tip with `withBase` for serving under a prefix.\n\nran the example against main:\n\n```\napp.use(\"/public/**\")   / -> 404 | /index.html -> 404 | /public/index.html -> 404\napp.use(\"/**\")          / -> 200 | /index.html -> 200\nwithBase(\"/public\")     /public/ -> 200 | /public/index.html -> 200 | /public/nope.txt -> 404\n```\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n## Summary by CodeRabbit\n\n* **Documentation**\n  * Updated static asset examples to match all request paths.\n  * Added guidance on using the full request path and removing the `/public` prefix when serving files from that directory.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+      "title": "fix(static): evaluate If-Match and If-Unmodified-Since preconditions",
+      "body": "Resolves #1639.\n\n## What\n\n`serveStatic` only handled `If-None-Match` / `If-Modified-Since`, so requests carrying `If-Match` or `If-Unmodified-Since` were served with `200` (or `304`) instead of `412 Precondition Failed`.\n\nIt now evaluates the preconditions in the RFC 9110 §13.2.2 order before the cache-revalidation path, once the asset metadata is resolved for `GET`/`HEAD`:\n\n1. `If-Match` with the strong comparison function: `*` matches any existing representation, weak validators (`W/`, `w/`) never match a specific tag, and quoted lists are split without breaking on commas inside a tag.\n2. `If-Unmodified-Since` only when `If-Match` is absent and the field-value is a valid RFC 9110 §5.6.7 HTTP-date (IMF-fixdate, rfc850, asctime). It is ignored when the asset has no `last-modified`, and compares at one-second granularity.\n\nA failing precondition returns `412` without calling `getContents`.\n\nAn earlier attempt (#1652) was closed; this version also covers the empty `If-Match` case and ignores `If-Unmodified-Since` when no modification date is available.\n\n## Tests\n\n- `pnpm vitest run test/static.test.ts test/unit/cache.test.ts test/cache.test.ts` — 3 files, 146 tests passed (web + node matrices).\n- `pnpm lint` — oxlint and oxfmt clean.\n- `pnpm typecheck` — no errors.\n- New unit tests in `test/unit/cache.test.ts` and matrix integration tests in `test/static.test.ts` cover strong/weak ETags, wildcard, malformed and empty `If-Match`, all three HTTP-date forms, invalid dates, whole-second precision, missing `last-modified`, combined header precedence, and non-`GET`/`HEAD` requests.\n\nImplemented with AI assistance (root-cause analysis, RFC 9110 edge-case review, and test scaffolding); reviewed and validated locally before submission.\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **New Features**\n  * Static file requests now honor `If-Match` and `If-Unmodified-Since` conditions, returning `412 Precondition Failed` when those conditions aren’t met.\n* **Bug Fixes**\n  * Conditional requests now apply strong ETag matching, HTTP-date formats, and whole-second date comparisons while preserving existing `304 Not Modified` behavior.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
       "author": {
         "forge": "github",
         "instance": "github.com",
-        "login": "harshit-d3v",
-        "id": "106448130",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/106448130?v=4",
-        "url": "https://github.com/harshit-d3v",
+        "login": "37chengshan",
+        "id": "176214655",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/176214655?v=4",
+        "url": "https://github.com/37chengshan",
         "typeRaw": "User",
         "isBotHint": false
       },
-      "authorAssociation": "contributor",
-      "authorAssociationRaw": "CONTRIBUTOR",
+      "authorAssociation": "none",
+      "authorAssociationRaw": "NONE",
       "assignees": [],
       "reviewers": [
         {
@@ -198,40 +198,40 @@
         }
       ],
       "labels": [],
-      "url": "https://github.com/h3js/h3/pull/1579",
-      "createdAt": "2026-10-10T20:06:27.000Z",
-      "updatedAt": "2026-10-17T12:00:47.000Z",
-      "lastActivityAt": "2026-10-17T12:00:47.000Z",
+      "url": "https://github.com/h3js/h3/pull/1699",
+      "createdAt": "2026-12-05T10:06:41.000Z",
+      "updatedAt": "2026-12-05T10:18:00.000Z",
+      "lastActivityAt": "2026-12-05T10:18:00.000Z",
       "locked": false,
       "branches": {
         "head": {
-          "ref": "docs/serve-static-root",
-          "sha": "09b5e0d12fe54e085febe2d634627bf2ed4395e4",
+          "ref": "fix/serve-static-preconditions",
+          "sha": "cb754e6de0b6eed1421565b92caa3701b0872140",
           "repo": {
             "forge": "github",
             "instance": "github.com",
-            "owner": "harshit-d3v",
+            "owner": "37chengshan",
             "name": "h3",
-            "externalId": "1413617363"
+            "externalId": "1484538920"
           }
         },
         "base": {
           "ref": "main",
-          "sha": "927fe98fc477720e91cdb7f96b239956d55b10c6"
+          "sha": "2f29b875617e8daf39d25118f7474fd4c24fbfe1"
         },
-        "mergeCommitSha": "1029012d24c7e2762354fe903ca3f76503e0176f"
+        "mergeCommitSha": "9332d9991befe7573110e744a779e27cab050800"
       }
     }
   ],
-  "total": 21,
+  "total": 60,
   "cursor": {
     "nextUrl": "https://api.github.com/repositories/313641207/pulls?state=open&sort=created&direction=desc&per_page=3&page=2",
-    "etag": "W/\"7728157a47d9808e5a60c535b2ca8c39ef7145689a9ea2111ae9855f04f39fe5\""
+    "etag": "\"778e122ba7d20aa7c852e691dc4bc7ebe114acf8c672c3eaf2f31cc9958753ee\""
   },
-  "etag": "W/\"7728157a47d9808e5a60c535b2ca8c39ef7145689a9ea2111ae9855f04f39fe5\"",
+  "etag": "\"778e122ba7d20aa7c852e691dc4bc7ebe114acf8c672c3eaf2f31cc9958753ee\"",
   "rateLimit": {
     "limit": 60,
-    "remaining": 37,
+    "remaining": 25,
     "resetAt": "<now>",
     "resource": "core"
   }

@@ -3,7 +3,7 @@
     {
       "forge": "forgejo",
       "instance": "codeberg.org",
-      "id": "254282594",
+      "id": "264954287",
       "kindRaw": "comment_pull",
       "kind": "comment",
       "action": "created",
@@ -18,7 +18,7 @@
           "externalId": "73144"
         },
         "kind": "pull_request",
-        "number": "15357"
+        "number": "15561"
       },
       "detail": {
         "type": "comment",
@@ -36,22 +36,21 @@
               "externalId": "73144"
             },
             "kind": "pull_request",
-            "number": "15357"
+            "number": "15561"
           },
-          "id": "28215554"
+          "id": "29389508"
         },
-        "body": "@mfenniak, thanks, I removed the change made in `asserts/go-licenses.json`, it was somehow a by-product of `make pr-go`. Context from testing.T applied as well."
+        "body": "fixed template"
       },
-      "summary": "sarumaj commented on pull request 15357",
+      "summary": "pansay commented on pull request 15561",
       "occurredAt": "<now>",
       "actor": {
         "forge": "forgejo",
         "instance": "codeberg.org",
-        "login": "sarumaj",
-        "id": "1641474",
-        "name": "Dawid Ciepiela",
-        "avatarUrl": "https://codeberg.org/avatars/ffb715dd1681fec0db971867232afb2dc7915fc4209d0cb729ee65c2689847d0",
-        "url": "https://codeberg.org/sarumaj",
+        "login": "pansay",
+        "id": "1712745",
+        "avatarUrl": "https://codeberg.org/avatars/04d51a8d753b6a85359b4210fb2b6f1e",
+        "url": "https://codeberg.org/pansay",
         "isBotHint": false
       },
       "repo": {
@@ -67,266 +66,10 @@
     {
       "forge": "forgejo",
       "instance": "codeberg.org",
-      "id": "254275949",
-      "kindRaw": "comment_pull",
-      "kind": "comment",
-      "action": "created",
-      "thread": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "repo": {
-          "forge": "forgejo",
-          "instance": "codeberg.org",
-          "owner": "forgejo",
-          "name": "forgejo",
-          "externalId": "73144"
-        },
-        "kind": "pull_request",
-        "number": "15355"
-      },
-      "detail": {
-        "type": "comment",
-        "comment": {
-          "forge": "forgejo",
-          "instance": "codeberg.org",
-          "thread": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo",
-              "externalId": "73144"
-            },
-            "kind": "pull_request",
-            "number": "15355"
-          },
-          "id": "28214657"
-        },
-        "body": "This is quite an expensive database migration to run; (a) it's not implemented very efficiently as every repository requires a second query, and (b) it rewrites the entire repository table, row-by-row, without even a condition on whether the rewrite has an impact on the row (e.g. where the topics are already correct).  This is quite expensive on a large-scale instance like Codeberg.\r\n\r\nI don't think this has value relative to the upgrade time spent on it"
-      },
-      "summary": "mfenniak commented on pull request 15355",
-      "occurredAt": "<now>",
-      "actor": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "login": "mfenniak",
-        "id": "222642",
-        "name": "Mathieu Fenniak",
-        "avatarUrl": "https://codeberg.org/avatars/561ee781e72bbbfd2865db7b4ba4fbf50f64da3d3cb0f4e1897b6da25224a2a7",
-        "url": "https://codeberg.org/mfenniak",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "owner": "forgejo",
-        "name": "forgejo",
-        "externalId": "73144"
-      },
-      "isPublic": true,
-      "source": "poll"
-    },
-    {
-      "forge": "forgejo",
-      "instance": "codeberg.org",
-      "id": "254273669",
-      "kindRaw": "comment_pull",
-      "kind": "comment",
-      "action": "created",
-      "thread": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "repo": {
-          "forge": "forgejo",
-          "instance": "codeberg.org",
-          "owner": "forgejo",
-          "name": "forgejo",
-          "externalId": "73144"
-        },
-        "kind": "pull_request",
-        "number": "15357"
-      },
-      "detail": {
-        "type": "comment",
-        "comment": {
-          "forge": "forgejo",
-          "instance": "codeberg.org",
-          "thread": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo",
-              "externalId": "73144"
-            },
-            "kind": "pull_request",
-            "number": "15357"
-          },
-          "id": "28214534"
-        },
-        "body": "Hi @sarumaj!  This change makes sense to me, although it's a bit tricky to know side-efects from loading these non-DB users in these new locations, but it should be OK.\r\n\r\nThis PR shouldn't touch or change `asserts/go-licenses.json` -- please revert that change.  We won't be able to get a full test run with that change in place.\r\n\r\nOne minor change requested in tests; just a modernization change.\r\n"
-      },
-      "summary": "mfenniak commented on pull request 15357",
-      "occurredAt": "<now>",
-      "actor": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "login": "mfenniak",
-        "id": "222642",
-        "name": "Mathieu Fenniak",
-        "avatarUrl": "https://codeberg.org/avatars/561ee781e72bbbfd2865db7b4ba4fbf50f64da3d3cb0f4e1897b6da25224a2a7",
-        "url": "https://codeberg.org/mfenniak",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "owner": "forgejo",
-        "name": "forgejo",
-        "externalId": "73144"
-      },
-      "isPublic": true,
-      "source": "poll"
-    },
-    {
-      "forge": "forgejo",
-      "instance": "codeberg.org",
-      "id": "254273321",
-      "kindRaw": "comment_pull",
-      "kind": "comment",
-      "action": "created",
-      "thread": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "repo": {
-          "forge": "forgejo",
-          "instance": "codeberg.org",
-          "owner": "forgejo",
-          "name": "forgejo",
-          "externalId": "73144"
-        },
-        "kind": "pull_request",
-        "number": "15357"
-      },
-      "detail": {
-        "type": "comment",
-        "comment": {
-          "forge": "forgejo",
-          "instance": "codeberg.org",
-          "thread": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo",
-              "externalId": "73144"
-            },
-            "kind": "pull_request",
-            "number": "15357"
-          },
-          "id": "28214252"
-        },
-        "body": "`t.Context()` should be used rather than `db.DefaultContext`."
-      },
-      "summary": "mfenniak commented on pull request 15357",
-      "occurredAt": "<now>",
-      "actor": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "login": "mfenniak",
-        "id": "222642",
-        "name": "Mathieu Fenniak",
-        "avatarUrl": "https://codeberg.org/avatars/561ee781e72bbbfd2865db7b4ba4fbf50f64da3d3cb0f4e1897b6da25224a2a7",
-        "url": "https://codeberg.org/mfenniak",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "owner": "forgejo",
-        "name": "forgejo",
-        "externalId": "73144"
-      },
-      "isPublic": true,
-      "source": "poll"
-    },
-    {
-      "forge": "forgejo",
-      "instance": "codeberg.org",
-      "id": "254256254",
-      "kindRaw": "comment_pull",
-      "kind": "comment",
-      "action": "created",
-      "thread": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "repo": {
-          "forge": "forgejo",
-          "instance": "codeberg.org",
-          "owner": "forgejo",
-          "name": "forgejo",
-          "externalId": "73144"
-        },
-        "kind": "pull_request",
-        "number": "15319"
-      },
-      "detail": {
-        "type": "comment",
-        "comment": {
-          "forge": "forgejo",
-          "instance": "codeberg.org",
-          "thread": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo",
-              "externalId": "73144"
-            },
-            "kind": "pull_request",
-            "number": "15319"
-          },
-          "id": "28212968"
-        },
-        "body": "Thanks @patka! 🙂"
-      },
-      "summary": "mfenniak commented on pull request 15319",
-      "occurredAt": "2026-11-21T18:35:51.000Z",
-      "actor": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "login": "mfenniak",
-        "id": "222642",
-        "name": "Mathieu Fenniak",
-        "avatarUrl": "https://codeberg.org/avatars/561ee781e72bbbfd2865db7b4ba4fbf50f64da3d3cb0f4e1897b6da25224a2a7",
-        "url": "https://codeberg.org/mfenniak",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "owner": "forgejo",
-        "name": "forgejo",
-        "externalId": "73144"
-      },
-      "isPublic": true,
-      "source": "poll"
-    },
-    {
-      "forge": "forgejo",
-      "instance": "codeberg.org",
-      "id": "254255852",
-      "kindRaw": "merge_pull_request",
+      "id": "264951455",
+      "kindRaw": "create_pull_request",
       "kind": "state_change",
-      "action": "merged",
+      "action": "opened",
       "thread": {
         "forge": "forgejo",
         "instance": "codeberg.org",
@@ -338,25 +81,24 @@
           "externalId": "73144"
         },
         "kind": "pull_request",
-        "number": "15319"
+        "number": "15561"
       },
       "threadSnapshot": {
-        "title": "fix(ci): actually run the e2e tests affected by a PR as intended"
+        "title": "fix(api): return 422 when creating a team without units"
       },
       "detail": {
         "type": "state_change",
-        "state": "merged"
+        "state": "open"
       },
-      "summary": "mfenniak merged pull request 15319",
-      "occurredAt": "2026-11-21T18:35:32.000Z",
+      "summary": "pansay opened pull request 15561",
+      "occurredAt": "<now>",
       "actor": {
         "forge": "forgejo",
         "instance": "codeberg.org",
-        "login": "mfenniak",
-        "id": "222642",
-        "name": "Mathieu Fenniak",
-        "avatarUrl": "https://codeberg.org/avatars/561ee781e72bbbfd2865db7b4ba4fbf50f64da3d3cb0f4e1897b6da25224a2a7",
-        "url": "https://codeberg.org/mfenniak",
+        "login": "pansay",
+        "id": "1712745",
+        "avatarUrl": "https://codeberg.org/avatars/04d51a8d753b6a85359b4210fb2b6f1e",
+        "url": "https://codeberg.org/pansay",
         "isBotHint": false
       },
       "repo": {
@@ -372,34 +114,255 @@
     {
       "forge": "forgejo",
       "instance": "codeberg.org",
-      "id": "254254586",
+      "id": "264877598",
+      "kindRaw": "comment_pull",
+      "kind": "comment",
+      "action": "created",
+      "thread": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "owner": "forgejo",
+          "name": "forgejo",
+          "externalId": "73144"
+        },
+        "kind": "pull_request",
+        "number": "15433"
+      },
+      "detail": {
+        "type": "comment",
+        "comment": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "thread": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo",
+              "externalId": "73144"
+            },
+            "kind": "pull_request",
+            "number": "15433"
+          },
+          "id": "29381096"
+        },
+        "body": "<details>\n<summary>Where does that come from?</summary>\nThe following is a preview of the release notes for this pull request, as they will appear in the upcoming release. They are derived from the content of the `release-notes/15433.md` file, if it exists, or the title of the pull request. They were also added at the bottom of the description of this pull request for easier reference.\n\nThis message and the release notes originate from a call to the [release-notes-assistant](https://code.forgejo.org/forgejo/release-notes-assistant).\n\n```diff\n@@ -34,2 +34,10 @@\n \n The content of the `release-notes/<pull request number>.md` file will serve as the basis for the release notes. If the file does not exist, the title of the pull request will be used instead.\n+\n+<!--start release-notes-assistant-->\n+\n+## Release notes\n+<!--URL:https://codeberg.org/forgejo/forgejo-->\n+- Bug fixes\n+  - [PR](https://codeberg.org/forgejo/forgejo/pulls/15433): <!--number 15433 --><!--line 0 --><!--description U2hvdyBzaWduZWQgaW5kaWNhdG9yIG9uIHNpZ25lZCB0YWdzIHdpdGggYW4gZW1wdHkgbWVzc2FnZQ==-->Show signed indicator on signed tags with an empty message<!--description-->\n+<!--end release-notes-assistant-->\n\n```\n\n</details>\n\n\n<!--start release-notes-assistant-->\n\n## Release notes\n<!--URL:https://codeberg.org/forgejo/forgejo-->\n- Bug fixes\n  - [PR](https://codeberg.org/forgejo/forgejo/pulls/15433): <!--number 15433 --><!--line 0 --><!--description U2hvdyBzaWduZWQgaW5kaWNhdG9yIG9uIHNpZ25lZCB0YWdzIHdpdGggYW4gZW1wdHkgbWVzc2FnZQ==-->Show signed indicator on signed tags with an empty message<!--description-->\n<!--end release-notes-assistant-->\n\n"
+      },
+      "summary": "forgejo-release-notes-assistant commented on pull request 15433",
+      "occurredAt": "2026-12-07T13:40:29.000Z",
+      "actor": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "login": "forgejo-release-notes-assistant",
+        "id": "194062",
+        "avatarUrl": "https://codeberg.org/avatars/5148e0e8238d55952a9bcdb6437f879f95ab9843357a21c08ef9857bfe31e156",
+        "url": "https://codeberg.org/forgejo-release-notes-assistant",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "owner": "forgejo",
+        "name": "forgejo",
+        "externalId": "73144"
+      },
+      "isPublic": true,
+      "source": "poll"
+    },
+    {
+      "forge": "forgejo",
+      "instance": "codeberg.org",
+      "id": "264873548",
+      "kindRaw": "comment_issue",
+      "kind": "comment",
+      "action": "created",
+      "thread": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "owner": "forgejo",
+          "name": "forgejo",
+          "externalId": "73144"
+        },
+        "kind": "issue",
+        "number": "15523"
+      },
+      "detail": {
+        "type": "comment",
+        "comment": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "thread": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo",
+              "externalId": "73144"
+            },
+            "kind": "issue",
+            "number": "15523"
+          },
+          "id": "29380634"
+        },
+        "body": "I would like to work on this"
+      },
+      "summary": "pansay commented on issue 15523",
+      "occurredAt": "2026-12-07T13:32:53.000Z",
+      "actor": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "login": "pansay",
+        "id": "1712745",
+        "avatarUrl": "https://codeberg.org/avatars/04d51a8d753b6a85359b4210fb2b6f1e",
+        "url": "https://codeberg.org/pansay",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "owner": "forgejo",
+        "name": "forgejo",
+        "externalId": "73144"
+      },
+      "isPublic": true,
+      "source": "poll"
+    },
+    {
+      "forge": "forgejo",
+      "instance": "codeberg.org",
+      "id": "264868424",
+      "kindRaw": "comment_pull",
+      "kind": "comment",
+      "action": "created",
+      "thread": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "owner": "forgejo",
+          "name": "forgejo",
+          "externalId": "73144"
+        },
+        "kind": "pull_request",
+        "number": "14220"
+      },
+      "detail": {
+        "type": "comment",
+        "comment": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "thread": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo",
+              "externalId": "73144"
+            },
+            "kind": "pull_request",
+            "number": "14220"
+          },
+          "id": "29380175"
+        },
+        "body": "<details>\n<summary>Where does that come from?</summary>\nThe following is a preview of the release notes for this pull request, as they will appear in the upcoming release. They are derived from the content of the `release-notes/14220.md` file, if it exists, or the title of the pull request. They were also added at the bottom of the description of this pull request for easier reference.\n\nThis message and the release notes originate from a call to the [release-notes-assistant](https://code.forgejo.org/forgejo/release-notes-assistant).\n\n```diff\n@@ -40,4 +40,4 @@\n <!--URL:https://codeberg.org/forgejo/forgejo-->\n - Features\n-  - [PR](https://codeberg.org/forgejo/forgejo/pulls/14220): <!--number 14220 --><!--line 0 --><!--description ZmVhdChwYWNrYWdlcyk6IEFsbG93IGNsZWFuaW5nIGJhc2VkIG9uIGxhc3QgZG93bmxvYWQgdGltZXN0YW1wLg==-->feat(packages): Allow cleaning based on last download timestamp.<!--description-->\n+  - [PR](https://codeberg.org/forgejo/forgejo/pulls/14220): <!--number 14220 --><!--line 0 --><!--description ZmVhdChwYWNrYWdlcyk6IEFsbG93IGNsZWFuaW5nIGJhc2VkIG9uIGxhc3QgZG93bmxvYWQgdGltZXN0YW1w-->feat(packages): Allow cleaning based on last download timestamp<!--description-->\n <!--end release-notes-assistant-->\n\n```\n\n</details>\n\n\n<!--start release-notes-assistant-->\n\n## Release notes\n<!--URL:https://codeberg.org/forgejo/forgejo-->\n- Features\n  - [PR](https://codeberg.org/forgejo/forgejo/pulls/14220): <!--number 14220 --><!--line 0 --><!--description ZmVhdChwYWNrYWdlcyk6IEFsbG93IGNsZWFuaW5nIGJhc2VkIG9uIGxhc3QgZG93bmxvYWQgdGltZXN0YW1w-->feat(packages): Allow cleaning based on last download timestamp<!--description-->\n<!--end release-notes-assistant-->\n\n"
+      },
+      "summary": "forgejo-release-notes-assistant commented on pull request 14220",
+      "occurredAt": "2026-12-07T13:23:22.000Z",
+      "actor": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "login": "forgejo-release-notes-assistant",
+        "id": "194062",
+        "avatarUrl": "https://codeberg.org/avatars/5148e0e8238d55952a9bcdb6437f879f95ab9843357a21c08ef9857bfe31e156",
+        "url": "https://codeberg.org/forgejo-release-notes-assistant",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "owner": "forgejo",
+        "name": "forgejo",
+        "externalId": "73144"
+      },
+      "isPublic": true,
+      "source": "poll"
+    },
+    {
+      "forge": "forgejo",
+      "instance": "codeberg.org",
+      "id": "264851894",
+      "kindRaw": "delete_branch",
+      "kind": "ref",
+      "action": "deleted",
+      "detail": {
+        "type": "ref",
+        "ref": "renovate/forgejo-webpack-5.x",
+        "refType": "branch"
+      },
+      "summary": "Gusted deleted branch renovate/forgejo-webpack-5.x",
+      "occurredAt": "2026-12-07T13:03:48.000Z",
+      "actor": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "login": "Gusted",
+        "id": "26734",
+        "avatarUrl": "https://codeberg.org/avatars/44a59264e976fa585ed9f0a92abad9d7",
+        "url": "https://codeberg.org/Gusted",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "owner": "forgejo",
+        "name": "forgejo",
+        "externalId": "73144"
+      },
+      "isPublic": true,
+      "source": "poll"
+    },
+    {
+      "forge": "forgejo",
+      "instance": "codeberg.org",
+      "id": "264850580",
       "kindRaw": "commit_repo",
       "kind": "push",
       "detail": {
         "type": "push",
         "ref": "refs/heads/forgejo",
-        "before": "71d3fb8767dc89a14b283b6d3e08c91a66d52525",
-        "after": "9ddd410a13b7dff70f3d9f883375518420b90240",
+        "before": "3fd8aa1b33a582fb45bed5a18a1a26248760370c",
+        "after": "65905bf7f43a225d3147bf811d68e888a85d80f6",
         "commitCount": 1,
         "forced": false,
         "commits": [
           {
-            "sha": "9ddd410a13b7dff70f3d9f883375518420b90240",
-            "message": "fix(ci): actually run the e2e tests affected by a PR as intended (#15319)",
-            "author": "patka"
+            "sha": "65905bf7f43a225d3147bf811d68e888a85d80f6",
+            "message": "Update dependency webpack to v5.113.0 (forgejo) (#15556)",
+            "author": "Renovate Bot"
           }
         ]
       },
-      "summary": "mfenniak pushed 1 commit(s) to forgejo",
-      "occurredAt": "2026-11-21T18:35:25.000Z",
+      "summary": "Gusted pushed 1 commit(s) to forgejo",
+      "occurredAt": "2026-12-07T13:03:46.000Z",
       "actor": {
         "forge": "forgejo",
         "instance": "codeberg.org",
-        "login": "mfenniak",
-        "id": "222642",
-        "name": "Mathieu Fenniak",
-        "avatarUrl": "https://codeberg.org/avatars/561ee781e72bbbfd2865db7b4ba4fbf50f64da3d3cb0f4e1897b6da25224a2a7",
-        "url": "https://codeberg.org/mfenniak",
+        "login": "Gusted",
+        "id": "26734",
+        "avatarUrl": "https://codeberg.org/avatars/44a59264e976fa585ed9f0a92abad9d7",
+        "url": "https://codeberg.org/Gusted",
         "isBotHint": false
       },
       "repo": {
@@ -416,10 +379,10 @@
     {
       "forge": "forgejo",
       "instance": "codeberg.org",
-      "id": "254253944",
-      "kindRaw": "comment_pull",
-      "kind": "comment",
-      "action": "created",
+      "id": "264850232",
+      "kindRaw": "merge_pull_request",
+      "kind": "state_change",
+      "action": "merged",
       "thread": {
         "forge": "forgejo",
         "instance": "codeberg.org",
@@ -431,40 +394,24 @@
           "externalId": "73144"
         },
         "kind": "pull_request",
-        "number": "15317"
+        "number": "15556"
+      },
+      "threadSnapshot": {
+        "title": "Update dependency webpack to v5.113.0 (forgejo)"
       },
       "detail": {
-        "type": "comment",
-        "comment": {
-          "forge": "forgejo",
-          "instance": "codeberg.org",
-          "thread": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo",
-              "externalId": "73144"
-            },
-            "kind": "pull_request",
-            "number": "15317"
-          },
-          "id": "28212911"
-        },
-        "body": "@lingyicute wrote in https://codeberg.org/forgejo/forgejo/pulls/15317#issuecomment-28179635:\r\n\r\n> The main branch has moved forward, so I performed a rebase.\r\n\r\nIn the future, this isn't necessary unless there are conflicts. 🙂"
+        "type": "state_change",
+        "state": "merged"
       },
-      "summary": "mfenniak commented on pull request 15317",
-      "occurredAt": "2026-11-21T18:34:15.000Z",
+      "summary": "Gusted merged pull request 15556",
+      "occurredAt": "2026-12-07T13:03:45.000Z",
       "actor": {
         "forge": "forgejo",
         "instance": "codeberg.org",
-        "login": "mfenniak",
-        "id": "222642",
-        "name": "Mathieu Fenniak",
-        "avatarUrl": "https://codeberg.org/avatars/561ee781e72bbbfd2865db7b4ba4fbf50f64da3d3cb0f4e1897b6da25224a2a7",
-        "url": "https://codeberg.org/mfenniak",
+        "login": "Gusted",
+        "id": "26734",
+        "avatarUrl": "https://codeberg.org/avatars/44a59264e976fa585ed9f0a92abad9d7",
+        "url": "https://codeberg.org/Gusted",
         "isBotHint": false
       },
       "repo": {
@@ -480,10 +427,10 @@
     {
       "forge": "forgejo",
       "instance": "codeberg.org",
-      "id": "254253167",
-      "kindRaw": "comment_pull",
-      "kind": "comment",
-      "action": "created",
+      "id": "264849623",
+      "kindRaw": "approve_pull_request",
+      "kind": "review",
+      "action": "submitted",
       "thread": {
         "forge": "forgejo",
         "instance": "codeberg.org",
@@ -495,40 +442,22 @@
           "externalId": "73144"
         },
         "kind": "pull_request",
-        "number": "15317"
+        "number": "15556"
       },
       "detail": {
-        "type": "comment",
-        "comment": {
-          "forge": "forgejo",
-          "instance": "codeberg.org",
-          "thread": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo",
-              "externalId": "73144"
-            },
-            "kind": "pull_request",
-            "number": "15317"
-          },
-          "id": "28212827"
-        },
-        "body": "This looks great; just one comment on the code.  The PR is currently failing to run CI -- please check it out.  https://codeberg.org/forgejo/forgejo/actions/runs/218511/jobs/0/attempt/1\r\n\r\nI've tested manually and it works as advertised, and the automated test coverage looks sufficient to me."
+        "type": "review",
+        "state": "approved",
+        "stateRaw": "approve_pull_request"
       },
-      "summary": "mfenniak commented on pull request 15317",
-      "occurredAt": "2026-11-21T18:33:25.000Z",
+      "summary": "Gusted reviewed pull request 15556 (approved)",
+      "occurredAt": "2026-12-07T13:03:17.000Z",
       "actor": {
         "forge": "forgejo",
         "instance": "codeberg.org",
-        "login": "mfenniak",
-        "id": "222642",
-        "name": "Mathieu Fenniak",
-        "avatarUrl": "https://codeberg.org/avatars/561ee781e72bbbfd2865db7b4ba4fbf50f64da3d3cb0f4e1897b6da25224a2a7",
-        "url": "https://codeberg.org/mfenniak",
+        "login": "Gusted",
+        "id": "26734",
+        "avatarUrl": "https://codeberg.org/avatars/44a59264e976fa585ed9f0a92abad9d7",
+        "url": "https://codeberg.org/Gusted",
         "isBotHint": false
       },
       "repo": {
@@ -544,7 +473,7 @@
     {
       "forge": "forgejo",
       "instance": "codeberg.org",
-      "id": "254252816",
+      "id": "264837350",
       "kindRaw": "comment_pull",
       "kind": "comment",
       "action": "created",
@@ -559,7 +488,7 @@
           "externalId": "73144"
         },
         "kind": "pull_request",
-        "number": "15317"
+        "number": "14832"
       },
       "detail": {
         "type": "comment",
@@ -577,22 +506,22 @@
               "externalId": "73144"
             },
             "kind": "pull_request",
-            "number": "15317"
+            "number": "14832"
           },
-          "id": "28212632"
+          "id": "29378396"
         },
-        "body": "It doesn't seem correct for this panel to only be displayed `{{if not .MustEnableTwoFactor}}`?  Why would requiring 2FA disable the ability to do session logout?"
+        "body": "I found a few layout issues on the pointers page while trying this branch on a repository without LFS pointers:\r\n\r\n- There is an extra `</div>` after `<div class=\"ui right\">` in the header (line 7). It closes `.repo-setting-content` early, so the filter bar and the table render outside of it, and the borders between the header, the filter bar and the table are doubled.\r\n- The \"No blob pointers found\" row uses `colspan=\"6\"`, but the table has 7 columns, so the text is not centered.\r\n- The empty text sits 7px below the header row but 23px above the bottom of the segment. Other settings pages, like collaborators, put the empty text directly in the segment instead of a table row.\r\n\r\n![pointers-empty](/attachments/cc773972-a233-4752-866e-6e1013f10d75)\r\n\r\n![collaborators-empty](/attachments/c45d9f13-1f01-4714-97dc-01f53fc039c5)\r\n\r\nThe first two also exist on `forgejo`. I can send another PR after this merges or @n0toose can fold them into this PR"
       },
-      "summary": "mfenniak commented on pull request 15317",
-      "occurredAt": "2026-11-21T18:33:23.000Z",
+      "summary": "hloth commented on pull request 14832",
+      "occurredAt": "2026-12-07T12:45:49.000Z",
       "actor": {
         "forge": "forgejo",
         "instance": "codeberg.org",
-        "login": "mfenniak",
-        "id": "222642",
-        "name": "Mathieu Fenniak",
-        "avatarUrl": "https://codeberg.org/avatars/561ee781e72bbbfd2865db7b4ba4fbf50f64da3d3cb0f4e1897b6da25224a2a7",
-        "url": "https://codeberg.org/mfenniak",
+        "login": "hloth",
+        "id": "514987",
+        "name": "Viktor Shchelochkov",
+        "avatarUrl": "https://codeberg.org/avatars/4ca3d6414ec856f53bccfee09dd215335a3ff455e768d53ac1effcd476d8bfd1",
+        "url": "https://codeberg.org/hloth",
         "isBotHint": false
       },
       "repo": {
@@ -606,13 +535,13 @@
       "source": "poll"
     }
   ],
-  "total": 103936,
+  "total": 104916,
   "cursor": {
     "nextUrl": "https://codeberg.org/api/v1/repos/forgejo/forgejo/activities/feeds?limit=10&page=2"
   },
   "rateLimit": {
     "limit": 2000,
-    "remaining": 1949,
+    "remaining": 1950,
     "resetAt": "<now>",
     "resource": "baseline"
   }

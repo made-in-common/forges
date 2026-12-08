@@ -6,8 +6,8 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://gitea.com/api/v1/users/gitea/repos?limit=3&page=2>; rel=\"next\",<https://gitea.com/api/v1/users/gitea/repos?limit=3&page=25>; rel=\"last\"",
-      "x-total-count": "74"
+      "link": "<https://gitea.com/api/v1/users/gitea/repos?limit=3&page=2>; rel=\"next\",<https://gitea.com/api/v1/users/gitea/repos?limit=3&page=26>; rel=\"last\"",
+      "x-total-count": "76"
     },
     "body": [
       {
@@ -25,7 +25,7 @@
           "location": "Git Universe",
           "website": "https://gitea.com",
           "description": "Git with a cup of tea",
-          "followers_count": 143,
+          "followers_count": 146,
           "following_count": 0,
           "starred_repos_count": 0,
           "username": "gitea"
@@ -70,7 +70,8 @@
         "internal_tracker": {
           "enable_time_tracker": false,
           "allow_only_contributors_to_track_time": true,
-          "enable_issue_dependencies": true
+          "enable_issue_dependencies": true,
+          "creation_restriction": "reader"
         },
         "has_wiki": false,
         "has_pull_requests": true,
@@ -92,7 +93,10 @@
         "default_delete_branch_after_merge": false,
         "default_merge_style": "merge",
         "default_update_style": "merge",
+        "squash_merge_commit_message": "PR_BODY",
         "default_allow_maintainer_edit": false,
+        "pull_requests_creation_restriction": "reader",
+        "issues_creation_restriction": "reader",
         "avatar_url": "",
         "internal": false,
         "mirror_interval": "",
@@ -117,7 +121,7 @@
           "location": "Git Universe",
           "website": "https://gitea.com",
           "description": "Git with a cup of tea",
-          "followers_count": 143,
+          "followers_count": 146,
           "following_count": 0,
           "starred_repos_count": 0,
           "username": "gitea"
@@ -162,7 +166,8 @@
         "internal_tracker": {
           "enable_time_tracker": true,
           "allow_only_contributors_to_track_time": true,
-          "enable_issue_dependencies": true
+          "enable_issue_dependencies": true,
+          "creation_restriction": "reader"
         },
         "has_wiki": true,
         "has_pull_requests": true,
@@ -181,10 +186,13 @@
         "allow_rebase_update": true,
         "allow_manual_merge": false,
         "autodetect_manual_merge": false,
-        "default_delete_branch_after_merge": false,
+        "default_delete_branch_after_merge": true,
         "default_merge_style": "merge",
         "default_update_style": "merge",
+        "squash_merge_commit_message": "PR_BODY",
         "default_allow_maintainer_edit": true,
+        "pull_requests_creation_restriction": "reader",
+        "issues_creation_restriction": "reader",
         "avatar_url": "",
         "internal": false,
         "mirror_interval": "",

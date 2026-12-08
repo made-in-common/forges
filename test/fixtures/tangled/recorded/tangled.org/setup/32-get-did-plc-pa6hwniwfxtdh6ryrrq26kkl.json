@@ -1,0 +1,38 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://plc.directory/did:plc:pa6hwniwfxtdh6ryrrq26kkl"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "etag": "\"bafyreifvu6jcdml5nenagbkrk7muzscdreow2ld7m2pum3xk2fhwesh3wa\""
+    },
+    "body": {
+      "@context": [
+        "https://www.w3.org/ns/did/v1",
+        "https://w3id.org/security/multikey/v1",
+        "https://w3id.org/security/suites/secp256k1-2019/v1"
+      ],
+      "id": "did:plc:pa6hwniwfxtdh6ryrrq26kkl",
+      "alsoKnownAs": [
+        "at://babariviere.com"
+      ],
+      "verificationMethod": [
+        {
+          "id": "did:plc:pa6hwniwfxtdh6ryrrq26kkl#atproto",
+          "type": "Multikey",
+          "controller": "did:plc:pa6hwniwfxtdh6ryrrq26kkl",
+          "publicKeyMultibase": "zQ3shpiLEhLzg5TEtY9p9wDsq4wNfRXcSDxKoftqGrJ54zo5W"
+        }
+      ],
+      "service": [
+        {
+          "id": "#atproto_pds",
+          "type": "AtprotoPersonalDataServer",
+          "serviceEndpoint": "https://pds.babariviere.com"
+        }
+      ]
+    }
+  }
+}

@@ -11,35 +11,75 @@
           "name": "cli"
         },
         "kind": "pull_request",
-        "number": "59",
-        "externalId": "518346"
+        "number": "142",
+        "externalId": "533583"
       },
       "kind": "pull_request",
-      "title": "WIP: feat: add gt skill to install agent skills from repositories",
-      "body": "`gt` had no way to hand its agent skill (`skills/gt`) or any other skill to a coding agent. `gt skill` follows `gh skill`:\n\n- `install <repository> [<skill>]` copies skills, or all with `--all`, to the skills directory of `--agent` (default `universal`, i.e. `.agents/skills`) at `--scope project|user`, or to `--dir`. `--from-local` reads a local directory, `--pin REF` installs a tag or commit that `update` leaves alone.\n- `list`, `preview` and `update [--dry-run|--force|--unpin]` show what is installed, print a skill before installing it, and replace skills whose tree changed.\n- The repository is on any Gitea instance gt has an account for (`HOST/OWNER/NAME` or a URL), or a public `https://github.com/OWNER/NAME`, read anonymously with no credentials sent. The source and tree SHA go into the `metadata` of the installed `SKILL.md`, which `update` compares.\n\nSkills are read at one commit, limited in size and file count, and a name that is not a plain skill name is refused so nothing is written outside the skills directory.\n\nAgent directories were checked against what `gh skill install` writes; other directories work with `--dir`. `search` and `publish` are not included.\n",
+      "title": "chore(deps): update dependencies",
+      "body": "This PR contains the following updates:\n\n| Package | Type | Update | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) |\n|---|---|---|---|---|---|\n| [actions/setup-node](https://github.com/actions/setup-node) ([changelog](https://github.com/actions/setup-node/compare/949feb2413d6458794dcd2491c4babbbce0c15c1..8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)) | action | digest | `949feb2` → `8fccf15` |  |  |\n| [charm.land/bubbletea/v2](https://github.com/charmbracelet/bubbletea) | require | minor | `v2.1.3` → `v2.2.0` | ![age](https://developer.mend.io/api/mc/badges/age/go/charm.land%2fbubbletea%2fv2/v2.2.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/charm.land%2fbubbletea%2fv2/v2.1.3/v2.2.0?slim=true) |\n| [charm.land/glamour/v2](https://github.com/charmbracelet/glamour) | require | minor | `v2.0.1` → `v2.1.0` | ![age](https://developer.mend.io/api/mc/badges/age/go/charm.land%2fglamour%2fv2/v2.1.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/charm.land%2fglamour%2fv2/v2.0.1/v2.1.0?slim=true) |\n| [github.com/charmbracelet/x/ansi](https://github.com/charmbracelet/x) | require | minor | `v0.11.10` → `v0.12.0` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fcharmbracelet%2fx%2fansi/v0.12.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fcharmbracelet%2fx%2fansi/v0.11.10/v0.12.0?slim=true) |\n\n---\n\n### Release Notes\n\n<details>\n<summary>charmbracelet/bubbletea (charm.land/bubbletea/v2)</summary>\n\n### [`v2.2.0`](https://github.com/charmbracelet/bubbletea/releases/tag/v2.2.0)\n\n[Compare Source](https://github.com/charmbracelet/bubbletea/compare/v2.1.3...v2.2.0)\n\n### Resume your programs\n\nThis new protocol for Rex came out 12 hours ago and…Bubble Tea supports it! ✌️\n\n#### OSC 7577: Program Resume Protocol\n\n<p><img width=\"800\" alt=\"Demo\" src=\"https://github.com/user-attachments/assets/6e6facd0-f88b-4e72-a087-89ce04454e1f\" /></p>\n\nBubble Tea programs can now tell the terminal how to bring them back after it restarts. Set `ProgramResume` on your view with the command that restarts your program, and optionally the folder to run it in:\n\n```go\nfunc (m model) View() tea.View {\n\tv := tea.NewView(m.render())\n\tif !m.quitting {\n\t\tv.ProgramResume = &tea.ProgramResume{\n\t\t\tArgs: []string{m.exe, \"--session\", m.sessionID},\n\t\t\tDir:  m.dir,\n\t\t}\n\t}\n\treturn v\n}\n```\n\nPut everything the program needs to pick up where it left off in the command, like a session ID or the path to a state file.\n\n##### Detecting support\n\nTerminals that support the protocol set `OSC7577_TOKEN`. Bubble Tea sends you a `tea.EnvMsg` at startup, so check for it there:\n\n```go\nfunc (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {\n\tswitch msg := msg.(type) {\n\tcase tea.EnvMsg:\n\t\tm.canResume = msg.Getenv(\"OSC7577_TOKEN\") != \"\"\n\t}\n\treturn m, nil\n}\n```\n\nYou only need the `tea.EnvMsg` check if your app should act differently depending on support, for example to show \"this session will survive a restart\" or to skip saving resume state.\n\nRead the [spec](https://www.superlogical.com/rex/docs/build/program-resume) for all the details.\n\nHave a nice week,\nCharm ⭐\n\n#### Changelog\n\n##### New!\n\n- [`bb45cb6`](https://github.com/charmbracelet/bubbletea/commit/bb45cb61b7642babc469c8e21950d2a0ec1e11a2): feat: program resume protocol (OSC 7577) ([#&#8203;1908](https://github.com/charmbracelet/bubbletea/issues/1908)) ([@&#8203;andrinoff](https://github.com/andrinoff))\n\n##### Other stuff\n\n- [`f510168`](https://github.com/charmbracelet/bubbletea/commit/f510168f189558d57c36ea990c4509c7ba9778f1): v2.2.0 ([@&#8203;andrinoff](https://github.com/andrinoff))\n\n***\n\n<a href=\"https://charm.land/\"><img alt=\"The Charm logo\" src=\"https://stuff.charm.sh/charm-banner-next.jpg\" width=\"400\"></a>\n\nThoughts? Questions? We love hearing from you. Feel free to reach out on [X](https://x.com/charmcli), [Discord](https://charm.land/discord), [Slack](https://charm.land/slack), [The Fediverse](https://mastodon.social/@charmcli), [Bluesky](https://bsky.app/profile/charm.land).\n\n</details>\n\n<details>\n<summary>charmbracelet/glamour (charm.land/glamour/v2)</summary>\n\n### [`v2.1.0`](https://github.com/charmbracelet/glamour/releases/tag/v2.1.0)\n\n[Compare Source](https://github.com/charmbracelet/glamour/compare/v2.0.1...v2.1.0)\n\n### Pictures, please!\n\nGlamour can now show images! Right in the terminal, right where they sit in your Markdown. Links got a cleaner look, too, and rendering got faster along the way.\n\n#### Images\n\nImages now render inline using the Kitty graphics protocol or Sixel. PNG, JPEG, GIF and SVG are all supported, and SVG even handles `rgba()` colors (thank [@&#8203;CLHatch](https://github.com/CLHatch)).\n\n```go\nr, _ := glamour.NewTermRenderer(\n\tglamour.WithAutoStyle(),\n\tglamour.WithImageProtocol(ansi.ImageProtocolKitty),\n\tglamour.WithMaxImageSize(80, 20),\n)\n```\n\nImages are off by default, so nothing changes until you ask for them. Without a protocol, images keep rendering as styled text and links, just like before.\n\n##### Images in TUIs\n\nBuilding a full-screen app with Bubble Tea? Use `ansi.ImageProtocolKittyPlaceholders`. Images are placed with Unicode placeholders, so they survive cell-based renderers and scroll along with the text without being sent again. Write the commands from `GraphicsCommands()` to the terminal before showing the document.\n\n##### Safe by default\n\nRemote images stay off until you turn them on with `WithRemoteImages()`. Fetching them shares your reader's IP with the image's host, much like a tracking pixel. When they're off, Glamour adds a short note after the image URL. Change it, or remove it, with `WithRemoteImageNotLoadedNote()`.\n\nHuge images are skipped before they're decoded, so a giant file can't eat all your memory. Set your own limit with `WithMaxImagePixels()`.\n\n#### Prettier links 🔗\n\nShow only the link text, underlined and clickable, with the URL tucked away:\n\n```go\nglamour.WithHyperlinkMode(ansi.HyperlinkModeInline)\n```\n\nThe default stays link text followed by the URL.\n\nBig thanks to everyone who contributed to this release! 💘\n\nHave a great, picture-worth week,\nCharm XX ☄️\n\n***\n\n#### Changelog\n\n##### New!\n\n- [`a91c74f`](https://github.com/charmbracelet/glamour/commit/a91c74f925372a0732a29a09f4aaa7f8a63c1d52): feat: hyperlink mode ([#&#8203;603](https://github.com/charmbracelet/glamour/issues/603)) ([@&#8203;andrinoff](https://github.com/andrinoff))\n- [`e8e818d`](https://github.com/charmbracelet/glamour/commit/e8e818de371bc713c5fe31626ee3d07a90842199): feat: image display ([#&#8203;598](https://github.com/charmbracelet/glamour/issues/598)) ([@&#8203;andrinoff](https://github.com/andrinoff))\n\n##### Fixed\n\n- [`010543c`](https://github.com/charmbracelet/glamour/commit/010543cac1a07c9bfd9969e58d683f2ddef4c8f7): fix(ansi): always resolve relative URL ([#&#8203;639](https://github.com/charmbracelet/glamour/issues/639)) ([@&#8203;heaths](https://github.com/heaths))\n- [`796d313`](https://github.com/charmbracelet/glamour/commit/796d313ae2fa5066d6c7bb36615137833e7b561e): fix(ansi): build the chroma style per render instead of registering it once ([#&#8203;634](https://github.com/charmbracelet/glamour/issues/634)) ([@&#8203;janearc](https://github.com/janearc))\n- [`d51d81f`](https://github.com/charmbracelet/glamour/commit/d51d81f9097828c932dd781eeb9d33d92f857020): fix(ansi): support rgba() colors in SVG images ([#&#8203;663](https://github.com/charmbracelet/glamour/issues/663)) ([@&#8203;CLHatch](https://github.com/CLHatch))\n- [`f71347d`](https://github.com/charmbracelet/glamour/commit/f71347d1b2f386d31f36392fc2c905ae338c968c): fix: decode HTML entities inside links ([#&#8203;635](https://github.com/charmbracelet/glamour/issues/635)) ([@&#8203;andrinoff](https://github.com/andrinoff))\n\n##### Docs\n\n- [`9fd8fa0`](https://github.com/charmbracelet/glamour/commit/9fd8fa033bd657805946af629341893944f27142): docs(readme): update godoc link to /v2 ([@&#8203;andreynering](https://github.com/andreynering))\n- [`0edb652`](https://github.com/charmbracelet/glamour/commit/0edb652e0044570fa5b7cdeb189e45585aa5d710): docs: add install and v2 upgrade info ([#&#8203;665](https://github.com/charmbracelet/glamour/issues/665)) ([@&#8203;andrinoff](https://github.com/andrinoff))\n\n##### Other stuff\n\n- [`c81971c`](https://github.com/charmbracelet/glamour/commit/c81971cec6cdffc4a1c866842518f83cf0815bff): ci: bump up and down the deps ([#&#8203;661](https://github.com/charmbracelet/glamour/issues/661)) ([@&#8203;andrinoff](https://github.com/andrinoff))\n- [`d0a7199`](https://github.com/charmbracelet/glamour/commit/d0a719943b7b399fc17f0a98454c7b70443ce29b): ci: sync dependabot config ([#&#8203;600](https://github.com/charmbracelet/glamour/issues/600)) ([@&#8203;charmcli](https://github.com/charmcli))\n- [`bec8f2d`](https://github.com/charmbracelet/glamour/commit/bec8f2d9c2773a9e19704f8badd6a22c5e9201a8): perf(ansi): build the padding and indent cells once ([@&#8203;taciturnaxolotl](https://github.com/taciturnaxolotl))\n- [`8c9050c`](https://github.com/charmbracelet/glamour/commit/8c9050c4b7aa055ce2820bc648ee88d41bf4c5bd): perf(ansi): forward whole lines through the indent and padding writers ([@&#8203;taciturnaxolotl](https://github.com/taciturnaxolotl))\n- [`2faf2f4`](https://github.com/charmbracelet/glamour/commit/2faf2f470aa1e41a46e15893f871ae9cbd86726d): perf(ansi): size the render buffer and drop the unused margin wrap writer ([@&#8203;taciturnaxolotl](https://github.com/taciturnaxolotl))\n- [`e673700`](https://github.com/charmbracelet/glamour/commit/e67370051a286e62de7961fc82dbe9f5d90a1e23): v2.1.0 ([@&#8203;andrinoff](https://github.com/andrinoff))\n\n***\n\n<a href=\"https://charm.land/\"><img alt=\"The Charm logo\" src=\"https://stuff.charm.sh/charm-banner-next.jpg\" width=\"400\"></a>\n\nThoughts? Questions? We love hearing from you. Feel free to reach out on [X](https://x.com/charmcli), [Discord](https://charm.land/discord), [Slack](https://charm.land/slack), [The Fediverse](https://mastodon.social/@charmcli), [Bluesky](https://bsky.app/profile/charm.land).\n\n</details>\n\n---\n\n### Configuration\n\n📅 **Schedule**: (UTC)\n\n- Branch creation\n  - Between 12:00 AM and 03:59 AM, only on Monday (`* 0-3 * * 1`)\n- Automerge\n  - At any time (no schedule defined)\n\n🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.\n\n♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.\n\n👻 **Immortal**: This PR will be recreated if closed unmerged. Get [config help](https://github.com/renovatebot/renovate/discussions) if that's undesired.\n\n---\n\n - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box\n\n---\n\nThis PR has been generated by [Mend Renovate CLI](https://github.com/renovatebot/renovate).\n<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS40LjAiLCJsYWJlbHMiOltdLCJ0YXJnZXRCcmFuY2giOiJtYWluIiwidXBkYXRlZEluVmVyIjoiNDUuMTcuMCJ9-->\n",
       "state": "open",
       "stateRaw": "open",
-      "isDraft": true,
+      "isDraft": false,
       "author": {
         "forge": "gitea",
         "instance": "gitea.com",
-        "login": "lunny",
-        "id": "1",
-        "name": "Lunny Xiao",
-        "avatarUrl": "https://gitea.com/avatars/5739143ce171af62d1ff0baa027dacfd5e5ffe9c28b7b92fc4ed02d952ab1cc3",
-        "url": "https://gitea.com/lunny",
+        "login": "renovate-bot",
+        "id": "44044",
+        "name": "Renovate Bot",
+        "avatarUrl": "https://gitea.com/avatars/a7012524a51bf2c579579dca81161ad6d64bc1cc3ea8e16098d9cbec42a84216",
+        "url": "https://gitea.com/renovate-bot",
         "isBotHint": false
       },
       "assignees": [],
       "reviewers": [],
       "labels": [],
-      "url": "https://gitea.com/gitea/cli/pulls/59",
-      "createdAt": "2026-11-01T05:27:39.000Z",
-      "updatedAt": "2026-11-05T20:48:16.000Z",
-      "lastActivityAt": "2026-11-05T20:48:16.000Z",
+      "url": "https://gitea.com/gitea/cli/pulls/142",
+      "createdAt": "2026-12-07T00:02:58.000Z",
+      "updatedAt": "2026-12-07T06:03:28.000Z",
+      "lastActivityAt": "2026-12-07T06:03:28.000Z",
+      "locked": false,
+      "commentCount": 1
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "kind": "pull_request",
+        "number": "140",
+        "externalId": "532913"
+      },
+      "kind": "pull_request",
+      "title": "fix: count running and custom commit statuses as pending",
+      "body": "Gitea 29 adds the `running` commit status state and accepts custom states, and its combined status counts both as pending (https://github.com/go-gitea/gitea/pull/40396). gt counted every state other than pending, success and skipped as failing, so `gt pr checks` and `gt commit status` exited 1 while CI was still running. gt now follows Gitea's rule: error, failure and warning fail, success and skipped pass, and anything else is pending.\n\nAlso drops the dry-run status of the unadopted repositories API, which Gitea 29 removes (https://github.com/go-gitea/gitea/pull/40181), and lets `gt auth login --scopes` take the new `read:commitstatus` and `write:commitstatus` scopes (https://github.com/go-gitea/gitea/pull/40144).\n",
+      "state": "open",
+      "stateRaw": "open",
+      "isDraft": false,
+      "author": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "login": "bircni",
+        "id": "173651",
+        "name": "bircni",
+        "avatarUrl": "https://gitea.com/avatars/9b753b6bef510146768e173e70a1a3904a76262c3a0b95e6579d06976650f3d4",
+        "url": "https://gitea.com/bircni",
+        "isBotHint": false
+      },
+      "assignees": [],
+      "reviewers": [],
+      "labels": [],
+      "url": "https://gitea.com/gitea/cli/pulls/140",
+      "createdAt": "2026-12-04T11:27:57.000Z",
+      "updatedAt": "2026-12-04T12:27:22.000Z",
+      "lastActivityAt": "2026-12-04T12:27:22.000Z",
       "locked": false,
       "commentCount": 1
     }
   ],
-  "total": 1
+  "total": 2
 }

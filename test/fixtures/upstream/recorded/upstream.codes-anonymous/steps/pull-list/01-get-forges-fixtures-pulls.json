@@ -6,11 +6,13 @@
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"0d0cd18ab3567e0abc05e5e6a57ac7ca2438a15c\"",
+      "etag": "W/\"6d8e4b95750b5a6f64738cfb7cc72d59a58fc46f\"",
       "x-ratelimit-limit": "1000",
-      "x-ratelimit-remaining": "982",
-      "x-ratelimit-reset": "1795288348",
-      "x-ratelimit-resource": "core"
+      "x-ratelimit-remaining": "990",
+      "x-ratelimit-reset": "1796661656",
+      "x-ratelimit-resource": "core",
+      "ratelimit": "\"core\";r=990;t=3485",
+      "ratelimit-policy": "\"core\";q=1000;w=3600"
     },
     "body": [
       {
@@ -320,10 +322,10 @@
             "default": false
           }
         ],
-        "author_association": "NONE",
+        "author_association": "OWNER",
         "comments": 1,
         "review_comments": 1,
-        "commits": null,
+        "commits": 0,
         "additions": 3,
         "deletions": 0,
         "changed_files": 1

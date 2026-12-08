@@ -30,8 +30,8 @@
         "typeRaw": "User",
         "isBotHint": false
       },
-      "authorAssociation": "none",
-      "authorAssociationRaw": "NONE",
+      "authorAssociation": "owner",
+      "authorAssociationRaw": "OWNER",
       "assignees": [],
       "reviewers": [],
       "labels": [
@@ -42,9 +42,9 @@
         }
       ],
       "url": "https://upstream.codes/upstream_forges_bot/forges-fixtures/changes/21",
-      "createdAt": "<now>",
-      "updatedAt": "<now>",
-      "lastActivityAt": "<now>",
+      "createdAt": "2026-11-21T18:14:12.787Z",
+      "updatedAt": "2026-11-21T18:14:18.904Z",
+      "lastActivityAt": "2026-11-21T18:14:18.904Z",
       "locked": false,
       "commentCount": 1,
       "branches": {
@@ -67,14 +67,15 @@
       "stats": {
         "additions": 3,
         "deletions": 0,
-        "changedFileCount": 1
+        "changedFileCount": 1,
+        "commitCount": 0
       }
     }
   ],
-  "etag": "W/\"0d0cd18ab3567e0abc05e5e6a57ac7ca2438a15c\"",
+  "etag": "W/\"6d8e4b95750b5a6f64738cfb7cc72d59a58fc46f\"",
   "rateLimit": {
     "limit": 1000,
-    "remaining": 982,
+    "remaining": 990,
     "resetAt": "<now>",
     "resource": "core"
   }

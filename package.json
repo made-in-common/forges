@@ -57,6 +57,11 @@
     "./github": "./src/github/index.ts",
     "./gitlab": "./src/gitlab/index.ts",
     "./helpers": "./src/helpers.ts",
+    "./internal/dns": {
+      "types": "./src/internal/dns.ts",
+      "node": "./src/internal/dns.node.ts",
+      "default": "./src/internal/dns.ts"
+    },
     "./kit": "./src/kit.ts",
     "./pushin": "./src/pushin/index.ts",
     "./schema": "./src/schema/index.ts",
@@ -88,6 +93,11 @@
       "./github": "./dist/github/index.mjs",
       "./gitlab": "./dist/gitlab/index.mjs",
       "./helpers": "./dist/helpers.mjs",
+      "./internal/dns": {
+        "types": "./dist/internal/dns.d.mts",
+        "node": "./dist/internal/dns.node.mjs",
+        "default": "./dist/internal/dns.mjs"
+      },
       "./kit": "./dist/kit.mjs",
       "./pushin": "./dist/pushin/index.mjs",
       "./schema": "./dist/schema/index.mjs",

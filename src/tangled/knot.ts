@@ -76,8 +76,8 @@ interface KnotDeps {
   instance: string
   webUrl: string
   context: ForgeErrorContext
-  /** The origin of the index, whose mirror serves the git reads. */
-  apiUrl: string
+  /** The index, whose mirror serves the git reads. */
+  api: Fetcher
   fetcher: Fetcher
   repoFor: (repo: RepoRef, signal?: AbortSignal) => Promise<RepoHandle>
   /** Mints a token that lets the signed-in account call an XRPC method on an audience. */
@@ -137,15 +137,15 @@ function fileStats(files: ChangedFile[]) {
 export type TangledContents = ReturnType<typeof createTangledContents>
 
 /** Reads git contents from the index's mirror of each repository's knot. */
-export function createTangledContents({ instance, webUrl, context, apiUrl, fetcher, repoFor, serviceAuth }: KnotDeps) {
+export function createTangledContents({ instance, webUrl, context, api, fetcher, repoFor, serviceAuth }: KnotDeps) {
   async function query<T>(nsid: string, params: Record<string, string | number | boolean | readonly string[] | undefined>, signal?: AbortSignal): Promise<T> {
-    return (await fetcher.json<T>(`${apiUrl}${xrpcPath(nsid, params)}`, { signal })).data
+    return (await api.json<T>(xrpcPath(nsid, params), { signal })).data
   }
 
   /** Calls a procedure of the index's mirror as the signed-in account, with a token the repository's knot accepts. */
   async function mirrorCall(repo: RepoHandle, nsid: string, input: Record<string, unknown>, signal?: AbortSignal): Promise<void> {
     const token = await serviceAuth(serviceDidForHost(repo.knot), 'org.tangled.git.receivePack', signal)
-    await fetcher.raw(`${apiUrl}/xrpc/${nsid}`, {
+    await api.raw(`/xrpc/${nsid}`, {
       method: 'POST',
       json: input,
       headers: { authorization: `Bearer ${token}` },
@@ -156,7 +156,7 @@ export function createTangledContents({ instance, webUrl, context, apiUrl, fetch
   /** Calls a procedure of the repository's knot, with a token for the repository itself. */
   async function knotCall<T>(repo: RepoHandle, nsid: string, input: Record<string, unknown>, signal?: AbortSignal): Promise<T> {
     const token = await serviceAuth(repo.did, nsid, signal)
-    return (await fetcher.json<T>(`${repo.knot}/xrpc/${nsid}`, {
+    return (await fetcher.json<T>(new URL(`/xrpc/${nsid}`, repo.knot).toString(), {
       method: 'POST',
       json: { repo: repo.did, ...input },
       headers: { authorization: `Bearer ${token}` },
@@ -227,11 +227,11 @@ export function createTangledContents({ instance, webUrl, context, apiUrl, fetch
     if (TREE_TYPES[entry.mode] === 'submodule') {
       throw new NotFoundError(`${path} is a submodule, not a file`, 404, '', context)
     }
-    const response = await fetcher.raw(`${apiUrl}${xrpcPath('org.tangled.temp.git.getBlob', {
+    const response = await api.raw(xrpcPath('org.tangled.temp.git.getBlob', {
       repo: handle.did,
       ref: options.ref,
       path,
-    })}`, { signal: options.signal })
+    }), { signal: options.signal })
     const bytes = new Uint8Array(await response.arrayBuffer())
     if (options.as !== 'binary' && bytes.subarray(0, 8000).includes(0)) {
       throw new NotFoundError(`${path} is a binary file`, 404, '', context)
@@ -354,7 +354,7 @@ export function createTangledContents({ instance, webUrl, context, apiUrl, fetch
   /** The `format-patch` of the range, which the mirror streams. */
   async function rangeText(repo: RepoRef, from: string, to: string, signal?: AbortSignal): Promise<string> {
     const { did } = await repoFor(repo, signal)
-    const response = await fetcher.raw(`${apiUrl}${xrpcPath('org.tangled.temp.git.formatPatch', { repo: did, from, to })}`, { signal })
+    const response = await api.raw(xrpcPath('org.tangled.temp.git.formatPatch', { repo: did, from, to }), { signal })
     return response.text()
   }
 

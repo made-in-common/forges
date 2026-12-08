@@ -38,6 +38,7 @@ import {
 } from '../errors.ts'
 import { degradesToWarning, getManyConcurrently, mapConcurrent, mergeCommitMessage, requireThread } from '../utils.ts'
 import { createAtprotoClient, parseAtUri } from './atproto.ts'
+import { endpointOrigin, xrpcUrl } from './endpoint.ts'
 import { accountFeedPage } from './feed.ts'
 import {
   COLLECTIONS,
@@ -173,7 +174,7 @@ const TANGLED: ProviderDefinition<TangledOptions, undefined, true> = {
       instance,
       webUrl,
       context,
-      apiUrl,
+      api,
       fetcher,
       repoFor,
       serviceAuth,
@@ -601,8 +602,9 @@ const TANGLED: ProviderDefinition<TangledOptions, undefined, true> = {
       }
     }
 
-    const notifications = writable && options.notificationsUrl
-      ? createTangledNotifications(options.notificationsUrl.replace(/\/$/, ''), {
+    const notificationsUrl = writable && options.notificationsUrl && endpointOrigin(options.notificationsUrl, 'notification service', context)
+    const notifications = notificationsUrl
+      ? createTangledNotifications(notificationsUrl, {
           instance,
           context,
           fetcher,
@@ -629,7 +631,7 @@ const TANGLED: ProviderDefinition<TangledOptions, undefined, true> = {
         return { profile: undefined, identity }
       }
       const { data } = await fetcher.json<{ value: { description?: string, location?: string, links?: string[], avatar?: { ref?: { $link: string } }, createdAt?: string }, cid?: string }>(
-        `${identity.pds}/xrpc/com.atproto.repo.getRecord?repo=${did}&collection=${COLLECTIONS.profile}&rkey=self`,
+        `${xrpcUrl(identity.pds, 'com.atproto.repo.getRecord')}?repo=${did}&collection=${COLLECTIONS.profile}&rkey=self`,
         { signal },
       ).catch((error: unknown) => {
         // A PDS reports a missing record as a bad request, which for a profile is the same as none.
@@ -801,7 +803,7 @@ const TANGLED: ProviderDefinition<TangledOptions, undefined, true> = {
             location: profile?.location || undefined,
             websiteUrl: profile?.links?.find(Boolean),
             avatarUrl: avatar && 'pds' in identity && identity.pds
-              ? `${identity.pds.replace(/\/$/, '')}/xrpc/com.atproto.sync.getBlob?did=${did}&cid=${avatar}`
+              ? `${xrpcUrl(identity.pds, 'com.atproto.sync.getBlob')}?did=${did}&cid=${avatar}`
               : undefined,
             raw: profile ?? identity,
           }

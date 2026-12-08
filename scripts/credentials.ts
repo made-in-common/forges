@@ -568,6 +568,12 @@ const TASKS: CredentialTask[] = [
     ],
   },
   {
+    id: 'repositories',
+    group: 'Administer',
+    label: 'Create and fork repositories',
+    capabilities: ['repos.create', 'repos.fork'],
+  },
+  {
     id: 'collaborators',
     group: 'Administer',
     label: 'Add collaborators',

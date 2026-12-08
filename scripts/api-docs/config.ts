@@ -100,6 +100,8 @@ const DATA_MODEL_SECTIONS: SectionConfig[] = [
       /^(?:Actor|User|Collaborator|Contributor|Repo|Installation|Team)/,
       'OwnerRepoQuery',
       'AddCollaboratorResult',
+      'CreatedRepo',
+      'ForkOptions',
       'SponsorableManyResult',
       'TextLimits',
     ],

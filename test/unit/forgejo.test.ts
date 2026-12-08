@@ -30,6 +30,85 @@ describe('forgejo provider', () => {
     expect(selfHosted.baseUrl).toBe('https://git.example.org/api/v1')
   })
 
+  it.each([
+    'http://169.254.169.254/latest/meta-data',
+    'https://10.0.0.1/secret',
+    'https://[::1]/',
+  ])('refuses the external release asset %s before downloading it', async (asset) => {
+    const calls: string[] = []
+    const instance = forgejo({
+      fetch: async (url) => {
+        calls.push(url)
+        return Response.json({ browser_download_url: asset })
+      },
+    })
+    const repo = {
+      forge: 'forgejo',
+      instance: 'codeberg.org',
+      owner: 'acme',
+      name: 'widgets',
+    } as const
+    const release = {
+      forge: 'forgejo',
+      instance: 'codeberg.org',
+      repo,
+      id: '9',
+    } as const
+
+    await expect(instance.releases.downloadAsset({
+      forge: 'forgejo',
+      instance: 'codeberg.org',
+      repo,
+      release,
+      id: '7',
+    })).rejects.toThrow('Unsafe cross-origin request URL')
+    expect(calls).toEqual(['https://codeberg.org/api/v1/repos/acme/widgets/releases/9/assets/7'])
+  })
+
+  it.each([
+    'https://169.254.169.254/latest/meta-data',
+    'https://10.0.0.1/secret',
+    'https://[::1]/',
+  ])('refuses a release asset redirect to %s', async (location) => {
+    const calls: string[] = []
+    const instance = forgejo({
+      fetch: async (url) => {
+        calls.push(url)
+        if (url.endsWith('/assets/7')) {
+          return Response.json({ browser_download_url: 'https://cdn.example/asset' })
+        }
+        return new Response(null, {
+          status: 302,
+          headers: { location },
+        })
+      },
+    })
+    const repo = {
+      forge: 'forgejo',
+      instance: 'codeberg.org',
+      owner: 'acme',
+      name: 'widgets',
+    } as const
+    const release = {
+      forge: 'forgejo',
+      instance: 'codeberg.org',
+      repo,
+      id: '9',
+    } as const
+
+    await expect(instance.releases.downloadAsset({
+      forge: 'forgejo',
+      instance: 'codeberg.org',
+      repo,
+      release,
+      id: '7',
+    })).rejects.toThrow('Unsafe cross-origin request URL')
+    expect(calls).toEqual([
+      'https://codeberg.org/api/v1/repos/acme/widgets/releases/9/assets/7',
+      'https://cdn.example/asset',
+    ])
+  })
+
   it('emulates done as read, keeping the subscription', async () => {
     const { instance, calls } = provider()
 

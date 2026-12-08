@@ -1,7 +1,8 @@
 import type { Fetcher } from '../fetch.ts'
 import type { DidDocument } from './types.ts'
-import { NotFoundError } from '../errors.ts'
+import { ForgeError, NotFoundError } from '../errors.ts'
 import { abortable } from '../fetch.ts'
+import { didWebDocumentUrl, endpointOrigin } from './endpoint.ts'
 
 export interface AtUri {
   did: string
@@ -53,17 +54,29 @@ export interface AtprotoClientOptions {
 export function createAtprotoClient(options: AtprotoClientOptions): AtprotoClient {
   const identities = new Map<string, Promise<Identity>>()
 
-  function resolveDid(did: string, signal?: AbortSignal): Promise<Identity> {
+  async function resolveDid(did: string, signal?: AbortSignal): Promise<Identity> {
     let identity = identities.get(did)
     if (!identity) {
-      const url = did.startsWith('did:web:')
-        ? `https://${decodeURIComponent(did.slice('did:web:'.length))}/.well-known/did.json`
-        : `${options.plcUrl}/${did}`
-      identity = options.fetcher.json<DidDocument>(url).then(({ data }) => ({
-        did,
-        pds: data.service?.find(service => service.id.endsWith('#atproto_pds'))?.serviceEndpoint.replace(/\/$/, ''),
-        handle: data.alsoKnownAs?.find(alias => alias.startsWith('at://'))?.slice('at://'.length),
-      }))
+      let url: string
+      if (did.startsWith('did:web:')) {
+        url = didWebDocumentUrl(did, options.context).toString()
+      }
+      else {
+        if (!/^did:plc:[a-z2-7]+$/.test(did)) {
+          throw new ForgeError(`Unsupported DID: ${did}`, options.context)
+        }
+        url = `${options.plcUrl}/${did}`
+      }
+      identity = options.fetcher.json<DidDocument>(url).then(({ data }) => {
+        const pds = data.service?.find(service => service.id.endsWith('#atproto_pds'))?.serviceEndpoint
+        return {
+          did,
+          pds: pds === undefined
+            ? undefined
+            : endpointOrigin(pds, 'PDS', options.context),
+          handle: data.alsoKnownAs?.find(alias => alias.startsWith('at://'))?.slice('at://'.length),
+        }
+      })
       identity.catch(() => identities.delete(did))
       identities.set(did, identity)
     }

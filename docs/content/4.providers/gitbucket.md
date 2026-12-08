@@ -116,6 +116,8 @@ GitBucket signs its deliveries like GitHub, with `X-Hub-Signature-256`, so `webh
 | `repos.byOwner` | ✅ | ✅ |
 | `repos.labels` | ✅ | ✅ |
 | `repos.createLabel` | ✅ | ❌ |
+| `repos.create` | ✅ | ❌ |
+| `repos.fork` | ✅ | ❌ |
 | `repos.milestones` | ✅ | ✅ |
 | `repos.issueTypes` | ∅ | ∅ |
 | `repos.collaborators` | ❌ | ❌ |

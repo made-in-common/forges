@@ -397,6 +397,7 @@ function setupOrigin({ options, baseUrl, instance, origin: context, fetcher, cre
     notApplicable: [
       'users.sponsorable',
       'users.sponsorableMany',
+      'repos.fork',
       'notifications.list',
       'notifications.markRead',
       'notifications.markDone',
@@ -425,6 +426,20 @@ function setupOrigin({ options, baseUrl, instance, origin: context, fetcher, cre
       listPage: verb('experimental', (listOptions = {}) => auth?.type === 'app'
         ? reposPage(listOptions)
         : userReposPage(listOptions)),
+      create: verb('experimental', async (owner, input, options) => {
+        if (input.visibility === 'public' || input.description) {
+          throw new UnsupportedOperationError('Origin repositories are internal or private, and have no description', context)
+        }
+        const { data } = await fetcher.json<OriginRepo>(`/repos/${encodeURIComponent(owner.owner)}`, {
+          method: 'POST',
+          json: { name: input.name, visibility: input.visibility },
+          signal: options?.signal,
+        })
+        return {
+          repo: toRepo(instance, data),
+          status: 'ready',
+        }
+      }),
       createLabel: verb('experimental', async (repo, label, options) => toLabel((await fetcher.json<OriginLabel>(`${repoPath(repo)}/labels`, {
         method: 'POST',
         json: {

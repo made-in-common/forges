@@ -49,6 +49,8 @@ const TABLE = [
   { capability: 'repos.byOwner', listing: true },
   { capability: 'repos.labels', listing: true },
   { capability: 'repos.createLabel', write: true },
+  { capability: 'repos.create', write: true, account: true },
+  { capability: 'repos.fork', write: true, account: true },
   { capability: 'repos.milestones', listing: true },
   { capability: 'repos.issueTypes' },
   { capability: 'repos.collaborators', listing: true },

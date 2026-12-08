@@ -28,13 +28,25 @@ export default defineConfig({
     'src/schema/index.ts',
     'src/testing/index.ts',
     'src/fake/index.ts',
+    'src/internal/dns.ts',
+    'src/internal/dns.node.ts',
     'src/web/index.ts',
     'src/wire.ts',
   ],
   dts: { generator: 'oxc' },
+  deps: {
+    neverBundle: ['forges/internal/dns'],
+  },
   exports: {
     devExports: true,
-    customExports: { './schema/*.json': './dist/schema/*.json' },
+    customExports: (exports, { isPublish }) => {
+      delete exports['./internal/dns.node']
+      exports['./internal/dns'] = isPublish
+        ? { types: './dist/internal/dns.d.mts', node: './dist/internal/dns.node.mjs', default: './dist/internal/dns.mjs' }
+        : { types: './src/internal/dns.ts', node: './src/internal/dns.node.ts', default: './src/internal/dns.ts' }
+      exports['./schema/*.json'] = './dist/schema/*.json'
+      return exports
+    },
   },
   /** Writes the schema files with the bundle, so publint and attw pack what npm will ship. */
   plugins: [

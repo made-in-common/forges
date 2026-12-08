@@ -87,6 +87,8 @@ Links point to the Radicle explorer at `https://radicle.network/nodes/<host>/<ri
 | `repos.byOwner` | ✅ | ✅ |
 | `repos.labels` | ❌ | ❌ |
 | `repos.createLabel` | ❌ | ❌ |
+| `repos.create` | ❌ | ❌ |
+| `repos.fork` | ❌ | ❌ |
 | `repos.milestones` | ∅ | ∅ |
 | `repos.issueTypes` | ∅ | ∅ |
 | `repos.collaborators` | ❌ | ❌ |

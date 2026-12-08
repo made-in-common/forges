@@ -192,6 +192,32 @@ export interface AddCollaboratorResult {
   status: 'invited' | 'added'
 }
 
+/** What `repos.create()` makes a repository with. */
+export interface RepoInput {
+  name: string
+  description?: string
+  /** Who can see the new repository. Left out, the forge picks its own default. */
+  visibility?: RepoVisibility
+}
+
+/** Options for `repos.fork()`. */
+export interface ForkOptions extends BaseOptions {
+  /** The user or organisation that gets the fork. Defaults to the authenticated account. */
+  owner?: string
+  /** The fork's name. Defaults to the name of the repository it forks. */
+  name?: string
+}
+
+/** What `repos.create()` and `repos.fork()` made. */
+export interface CreatedRepo {
+  repo: Repo
+  /**
+   * `'ready'` once the repository holds its git data. `'pending'` where the forge may still be copying it in the
+   * background, as forks on GitHub and GitLab do: the repository can be read before its branches arrive.
+   */
+  status: 'ready' | 'pending'
+}
+
 /**
  * Reference to a team of an organisation. A team belongs to the organisation,
  * not to a repository, so the ref carries the namespace ref of the

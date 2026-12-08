@@ -186,6 +186,8 @@ GitLab has no teams, so a subgroup stands in for one. `orgs.teams()` reads `GET 
 | `repos.byOwner` | ✅ | ✅ |
 | `repos.labels` | ✅ | ❌ |
 | `repos.createLabel` | ✅ | ❌ |
+| `repos.create` | ✅ | ❌ |
+| `repos.fork` | ✅ | ❌ |
 | `repos.milestones` | ✅ | ❌ |
 | `repos.issueTypes` | ❌ | ❌ |
 | `repos.collaborators` | ✅ | ❌ |

@@ -161,7 +161,7 @@ export interface ForgeOptionsBase {
   baseUrl?: string
   /** Host used in refs and keys. Defaults to the host of `baseUrl`, with API subdomains mapped to the public host. */
   instance?: string
-  /** A `fetch` to use instead of the global one, for tests and for runtimes without one. */
+  /** A `fetch` to use instead of the global one, for tests and for runtimes without one. A supplied transport owns its DNS and connection policy. */
   fetch?: FetchLike
   /**
    * Request timeout in milliseconds.

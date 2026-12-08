@@ -9,13 +9,13 @@
     "body": {
       "name": "main",
       "commit": {
-        "id": "dcd6b485a7ac9b96cbfbd1ef1e1d133afc31e2eb",
-        "message": "fix: set container daemon socket to \"-\" if the default socket is not available (#1784)\n\nFixes https://code.forgejo.org/forgejo/runner/issues/1073\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1784\nReviewed-by: Andreas Ahlenstorf <redacted@example.invalid>\n",
-        "url": "https://code.forgejo.org/forgejo/runner/commit/dcd6b485a7ac9b96cbfbd1ef1e1d133afc31e2eb",
+        "id": "9de539783766c849062fbe31e62f578ef8e63333",
+        "message": "feat: merge NanoCPUs into job containers (--cpus honored) (#1781)\n\nmergeJobOptions dropped the parsed --cpus value. This PR merges it with\nthe same guard semantics as --memory (a workflow may not exceed a runner\nconfig limit when set).\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1781\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>\n",
+        "url": "https://code.forgejo.org/forgejo/runner/commit/9de539783766c849062fbe31e62f578ef8e63333",
         "author": {
-          "name": "Clouds",
+          "name": "FricoRico",
           "email": "redacted@example.invalid",
-          "username": "clouds666"
+          "username": "FricoRico"
         },
         "committer": {
           "name": "Mathieu Fenniak",
@@ -29,7 +29,7 @@
           "signer": null,
           "payload": ""
         },
-        "timestamp": "2026-11-20T01:54:03Z",
+        "timestamp": "2026-12-04T01:58:58Z",
         "added": null,
         "removed": null,
         "modified": null
@@ -40,8 +40,7 @@
       "status_check_contexts": [
         "checks / Build Forgejo Runner *",
         "checks / Run exec tests *",
-        "checks / Run integration tests with *",
-        "cascade / *"
+        "checks / Run integration tests with *"
       ],
       "user_can_push": false,
       "user_can_merge": false,

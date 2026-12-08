@@ -4,96 +4,45 @@
       "ref": {
         "forge": "gitea",
         "instance": "gitea.com",
-        "owner": "evallab01",
-        "name": "-a-href-javascript-alert--XSS---Click-here-for-XSS-test--a-",
-        "externalId": "113277"
+        "owner": "SHIVANSH-GARG",
+        "name": "cli",
+        "externalId": "150292"
       },
+      "description": "Official Gitea CLI",
       "defaultBranch": "main",
       "visibility": "public",
       "visibilityRaw": "public",
-      "isFork": false,
+      "isFork": true,
       "isArchived": false,
-      "topics": [],
-      "url": "https://gitea.com/evallab01/-a-href-javascript-alert--XSS---Click-here-for-XSS-test--a-",
-      "cloneUrls": {
-        "https": "https://gitea.com/evallab01/-a-href-javascript-alert--XSS---Click-here-for-XSS-test--a-.git",
-        "ssh": "git@gitea.com:evallab01/-a-href-javascript-alert--XSS---Click-here-for-XSS-test--a-.git"
+      "parent": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "owner": "gitea",
+        "name": "cli",
+        "externalId": "148011"
       },
-      "createdAt": "2025-11-08T12:25:30.000Z",
-      "updatedAt": "2025-11-08T12:25:30.000Z",
+      "topics": [],
+      "url": "https://gitea.com/SHIVANSH-GARG/cli",
+      "cloneUrls": {
+        "https": "https://gitea.com/SHIVANSH-GARG/cli.git",
+        "ssh": "git@gitea.com:SHIVANSH-GARG/cli.git"
+      },
+      "createdAt": "2026-11-03T09:06:19.000Z",
+      "updatedAt": "2026-11-03T09:06:19.000Z",
       "openIssueCount": 0,
       "openPullCount": 0,
       "owner": {
         "forge": "gitea",
         "instance": "gitea.com",
-        "login": "evallab01",
-        "id": "156110",
-        "avatarUrl": "https://gitea.com/avatars/d9609db06a8f58671b79863413ee12b32ca640ff96468a4ea90d08e55ed20cdc",
-        "url": "https://gitea.com/evallab01",
+        "login": "SHIVANSH-GARG",
+        "id": "247854",
+        "name": "SHIVANSH GARG",
+        "avatarUrl": "https://gitea.com/avatars/0a8cb358d4966a2c895fc4760e363f833fe672bda8d6f08f67a612a8e1c4be29",
+        "url": "https://gitea.com/SHIVANSH-GARG",
         "isBotHint": false
       },
-      "stars": 0,
-      "forks": 0,
-      "watchers": 1,
-      "mergeMethods": [
-        "merge",
-        "squash",
-        "rebase",
-        "rebase_merge",
-        "fast_forward_only"
-      ],
-      "defaultMergeMethod": "merge",
-      "deleteBranchOnMerge": false,
-      "features": {
-        "issues": true,
-        "pullRequests": true,
-        "discussions": false,
-        "wiki": true,
-        "projects": true,
-        "releases": true
-      },
-      "permissions": {
-        "admin": false,
-        "maintain": false,
-        "push": false,
-        "triage": false,
-        "pull": true
-      }
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "owner": "SkibidiJenssy",
-        "name": "-hackerclient",
-        "externalId": "119611"
-      },
-      "description": "FUCKING HACKER CLIENT THIS MF DEADLY DIDNT GIVE ME THE SOURcE SO I GOT IT MYSELF",
-      "defaultBranch": "main",
-      "visibility": "public",
-      "visibilityRaw": "public",
-      "isFork": false,
-      "isArchived": false,
-      "topics": [],
-      "url": "https://gitea.com/SkibidiJenssy/-hackerclient",
-      "cloneUrls": {
-        "https": "https://gitea.com/SkibidiJenssy/-hackerclient.git",
-        "ssh": "git@gitea.com:SkibidiJenssy/-hackerclient.git"
-      },
-      "createdAt": "2026-01-15T12:26:45.000Z",
-      "updatedAt": "2026-01-15T12:26:45.000Z",
-      "openIssueCount": 0,
-      "openPullCount": 0,
-      "owner": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "login": "SkibidiJenssy",
-        "id": "171620",
-        "avatarUrl": "https://gitea.com/avatars/5d786615bdba707685b9898f65a85df96b1153e3bfc843114a7bdb58c306e617",
-        "url": "https://gitea.com/SkibidiJenssy",
-        "isBotHint": false
-      },
-      "language": "Java",
+      "language": "Go",
+      "licence": "MIT",
       "stars": 0,
       "forks": 0,
       "watchers": 1,
@@ -126,50 +75,44 @@
       "ref": {
         "forge": "gitea",
         "instance": "gitea.com",
-        "owner": "0x61nas",
-        "name": "aarty",
-        "externalId": "52273"
+        "owner": "fscotto",
+        "name": "cli",
+        "externalId": "150074"
       },
-      "description": "Print any image in your terminal",
-      "defaultBranch": "aurora",
+      "description": "Official Gitea CLI",
+      "defaultBranch": "main",
       "visibility": "public",
       "visibilityRaw": "public",
-      "isFork": false,
+      "isFork": true,
       "isArchived": false,
-      "topics": [
-        "ansi",
-        "ascii",
-        "ascii-art",
-        "ascii-generator",
-        "ascii-generators",
-        "ascii-graphics",
-        "cli",
-        "command-line",
-        "convert-image-to-ascii",
-        "hacktoberfest",
-        "rust",
-        "text"
-      ],
-      "url": "https://gitea.com/0x61nas/aarty",
-      "cloneUrls": {
-        "https": "https://gitea.com/0x61nas/aarty.git",
-        "ssh": "git@gitea.com:0x61nas/aarty.git"
+      "parent": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "owner": "gitea",
+        "name": "cli",
+        "externalId": "148011"
       },
-      "createdAt": "2024-03-08T15:42:20.000Z",
-      "updatedAt": "2024-03-08T15:44:37.000Z",
-      "openIssueCount": 9,
-      "openPullCount": 2,
+      "topics": [],
+      "url": "https://gitea.com/fscotto/cli",
+      "cloneUrls": {
+        "https": "https://gitea.com/fscotto/cli.git",
+        "ssh": "git@gitea.com:fscotto/cli.git"
+      },
+      "createdAt": "2026-11-01T18:04:37.000Z",
+      "updatedAt": "2026-11-01T18:04:37.000Z",
+      "openIssueCount": 0,
+      "openPullCount": 0,
       "owner": {
         "forge": "gitea",
         "instance": "gitea.com",
-        "login": "0x61nas",
-        "id": "43282",
-        "name": "Anas",
-        "avatarUrl": "https://gitea.com/avatars/aa4fef4c4c6c53b23abc1c661e9dce55",
-        "url": "https://gitea.com/0x61nas",
+        "login": "fscotto",
+        "id": "263553",
+        "avatarUrl": "https://gitea.com/avatars/698d8d7e1533ab738b89fcb73c5790ce989b8182e6c8affaabca1ca8891a03dd",
+        "url": "https://gitea.com/fscotto",
         "isBotHint": false
       },
-      "language": "Rust",
+      "language": "Go",
+      "licence": "MIT",
       "stars": 0,
       "forks": 0,
       "watchers": 1,
@@ -183,11 +126,75 @@
       "defaultMergeMethod": "merge",
       "deleteBranchOnMerge": false,
       "features": {
+        "issues": false,
+        "pullRequests": true,
+        "discussions": false,
+        "wiki": false,
+        "projects": false,
+        "releases": false
+      },
+      "permissions": {
+        "admin": false,
+        "maintain": false,
+        "push": false,
+        "triage": false,
+        "pull": true
+      }
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "owner": "gitea",
+        "name": "cli",
+        "externalId": "148011"
+      },
+      "description": "Official Gitea CLI",
+      "defaultBranch": "main",
+      "visibility": "public",
+      "visibilityRaw": "public",
+      "isFork": false,
+      "isArchived": false,
+      "topics": [
+        "cli",
+        "git",
+        "gitea"
+      ],
+      "url": "https://gitea.com/gitea/cli",
+      "cloneUrls": {
+        "https": "https://gitea.com/gitea/cli.git",
+        "ssh": "git@gitea.com:gitea/cli.git"
+      },
+      "createdAt": "2026-10-18T18:45:00.000Z",
+      "updatedAt": "2026-12-07T06:03:28.000Z",
+      "openIssueCount": 8,
+      "openPullCount": 2,
+      "owner": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "login": "gitea",
+        "id": "3",
+        "avatarUrl": "https://gitea.com/avatars/35dea380390772b3130aafbac7ca49e6",
+        "url": "https://gitea.com/gitea",
+        "isBotHint": false
+      },
+      "language": "Go",
+      "licence": "MIT",
+      "stars": 33,
+      "forks": 10,
+      "watchers": 62,
+      "mergeMethods": [
+        "squash",
+        "rebase"
+      ],
+      "defaultMergeMethod": "squash",
+      "deleteBranchOnMerge": true,
+      "features": {
         "issues": true,
         "pullRequests": true,
         "discussions": false,
-        "wiki": true,
-        "projects": true,
+        "wiki": false,
+        "projects": false,
         "releases": true
       },
       "permissions": {
@@ -199,7 +206,7 @@
       }
     }
   ],
-  "total": 356,
+  "total": 364,
   "cursor": {
     "nextUrl": "https://gitea.com/api/v1/repos/search?limit=3&page=2&q=cli"
   }

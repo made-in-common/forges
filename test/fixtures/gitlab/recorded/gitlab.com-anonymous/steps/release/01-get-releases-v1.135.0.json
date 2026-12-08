@@ -1,0 +1,346 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/releases/v1.135.0"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "etag": "W/\"d1af5ffe749ebc9949ea6b14524aa36c\"",
+      "ratelimit-limit": "500",
+      "ratelimit-remaining": "431",
+      "ratelimit-reset": "1796658180",
+      "ratelimit-name": "throttle_unauthenticated_api"
+    },
+    "body": {
+      "name": "v1.135.0",
+      "tag_name": "v1.135.0",
+      "description": "## Changelog   \n### ✨ Features   \n* **feat(artifact-registry):** add --go to login ([07f83fed](https://gitlab.com/gitlab-org/cli/-/commit/07f83fed)) by Daniel Prause<!--team-->   \n* **feat(artifact-registry):** install checked apt keys in login --apt ([ffb8fbda](https://gitlab.com/gitlab-org/cli/-/commit/ffb8fbda)) by Sylvia Shen<!--team-->   \n* **feat(artifact-registry):** refresh the dnf token on a systemd timer (part 3/3) ([9eb2af89](https://gitlab.com/gitlab-org/cli/-/commit/9eb2af89)) by Dzmitry (Dima) Meshcharakou<!--community-->   \n* **feat(artifact-registry):** use the token the CI/CD template exports (part 3/8) ([58227f82](https://gitlab.com/gitlab-org/cli/-/commit/58227f82)) by David Fernandez<!--team-->   \n* **feat(df):** accept npx, pnpx, yarnpkg and uvx ([02869e7f](https://gitlab.com/gitlab-org/cli/-/commit/02869e7f)) by Bala Kumar<!--team-->   \n* **feat(df):** accept pip3, python -m pip and bundler ([e6c8341c](https://gitlab.com/gitlab-org/cli/-/commit/e6c8341c)) by Bala Kumar<!--team-->   \n* **feat(minder):** offer glab minder setup after commands in governed projects ([9d742343](https://gitlab.com/gitlab-org/cli/-/commit/9d742343)) by Jean van der Walt<!--team-->   \n### 🐛 Bug Fixes   \n* **fix(df):** check gems whose name contains a hyphen before a digit ([7872c25b](https://gitlab.com/gitlab-org/cli/-/commit/7872c25b)) by Arpit Gogia<!--community-->   \n* **fix(df):** check scoped npm tarballs that repeat the scope in the filename ([7a4e3dd7](https://gitlab.com/gitlab-org/cli/-/commit/7a4e3dd7)) by Arpit Gogia<!--community-->   \n* **fix(minder):** sync completed sessions again when their agent resumes them ([f754fe79](https://gitlab.com/gitlab-org/cli/-/commit/f754fe79)) by Jean van der Walt<!--team-->   \n* **fix(variable):** quote values and check keys in export env and export output ([c351c937](https://gitlab.com/gitlab-org/cli/-/commit/c351c937)) by Jay McCure<!--team-->   \n### 🔧 Maintenance   \n* **ci:** fetch the full history for the commit lint job ([2e581b74](https://gitlab.com/gitlab-org/cli/-/commit/2e581b74)) by Jean van der Walt<!--team-->   \n* **refactor:** remove package-level flag variables in commands ([d9e3371d](https://gitlab.com/gitlab-org/cli/-/commit/d9e3371d)) by Bhavesh Dixit<!--community-->   \n### 📦 Dependencies   \n* **chore(deps):** update module charm.land/bubbletea/v2 to v2.1.3 ([041a7447](https://gitlab.com/gitlab-org/cli/-/commit/041a7447)) by GitLab Dependency Bot<!--team-->   \n* **chore(deps):** update module k8s.io/apimachinery to v0.37.3 ([e5c88b96](https://gitlab.com/gitlab-org/cli/-/commit/e5c88b96)) by GitLab Dependency Bot<!--team-->   \n### 🔀 Others   \n* **test(govern):** wait out ETXTBSY before running fake opencode ([baa8083e](https://gitlab.com/gitlab-org/cli/-/commit/baa8083e)) by Jay McCure<!--team-->\n\n",
+      "created_at": "2026-12-03T04:30:49.347Z",
+      "released_at": "2026-12-03T04:30:49.347Z",
+      "upcoming_release": false,
+      "author": {
+        "id": 40269453,
+        "username": "service-code-review-glab",
+        "public_email": null,
+        "name": "Service Account - Code Review - glab",
+        "state": "active",
+        "locked": false,
+        "avatar_url": "https://secure.gravatar.com/avatar/0b52ce5e9676d0efbb3cc3cd1f60dd8695be6b3e4d57b31166346e0a8c37fd05?s=80&d=identicon",
+        "web_url": "https://gitlab.com/service-code-review-glab"
+      },
+      "commit": {
+        "id": "97b6c4d8327a8c49a4059d71a4a8fff8c78bec5f",
+        "short_id": "97b6c4d8",
+        "created_at": "2026-12-03T15:14:09.000+11:00",
+        "parent_ids": [
+          "0729de582b64b7c860ac447b44f7d552664fae8d",
+          "c351c937b4786cc15e4a223ce93460edcda810e5"
+        ],
+        "title": "Merge branch 'jmc-security-sync-export-quoting' into 'main'",
+        "message": "Merge branch 'jmc-security-sync-export-quoting' into 'main'\n\nfix(variable): quote values and check keys in export env and export output\n\nSee merge request https://gitlab.com/gitlab-org/cli/-/merge_requests/4631\n\nMerged-by: Rane Hebden <redacted@example.invalid>\nApproved-by: GitLab Duo <redacted@example.invalid>\nApproved-by: Rane Hebden <redacted@example.invalid>\nReviewed-by: GitLab Duo <redacted@example.invalid>\nCo-authored-by: Jay McCure <redacted@example.invalid>",
+        "author_name": "Rane Hebden",
+        "author_email": "redacted@example.invalid",
+        "authored_date": "2026-12-03T15:14:09.000+11:00",
+        "committer_name": "GitLab",
+        "committer_email": "redacted@example.invalid",
+        "committed_date": "2026-12-03T15:14:09.000+11:00",
+        "trailers": {},
+        "extended_trailers": {},
+        "web_url": "https://gitlab.com/gitlab-org/cli/-/commit/97b6c4d8327a8c49a4059d71a4a8fff8c78bec5f"
+      },
+      "commit_path": "/gitlab-org/cli/-/commit/97b6c4d8327a8c49a4059d71a4a8fff8c78bec5f",
+      "tag_path": "/gitlab-org/cli/-/tags/v1.135.0",
+      "assets": {
+        "count": 40,
+        "sources": [
+          {
+            "format": "zip",
+            "url": "https://gitlab.com/gitlab-org/cli/-/archive/v1.135.0/cli-v1.135.0.zip"
+          },
+          {
+            "format": "tar.gz",
+            "url": "https://gitlab.com/gitlab-org/cli/-/archive/v1.135.0/cli-v1.135.0.tar.gz"
+          },
+          {
+            "format": "tar.bz2",
+            "url": "https://gitlab.com/gitlab-org/cli/-/archive/v1.135.0/cli-v1.135.0.tar.bz2"
+          },
+          {
+            "format": "tar",
+            "url": "https://gitlab.com/gitlab-org/cli/-/archive/v1.135.0/cli-v1.135.0.tar"
+          }
+        ],
+        "links": [
+          {
+            "id": 14785504,
+            "name": "glab_1.135.0_linux_386.apk",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_linux_386%2Eapk",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_linux_386.apk",
+            "link_type": "other"
+          },
+          {
+            "id": 14785503,
+            "name": "glab_1.135.0_Windows_arm64_installer.exe",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_Windows_arm64_installer%2Eexe",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_Windows_arm64_installer.exe",
+            "link_type": "other"
+          },
+          {
+            "id": 14785502,
+            "name": "glab_1.135.0_Windows_x86_64_installer.exe",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_Windows_x86_64_installer%2Eexe",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_Windows_x86_64_installer.exe",
+            "link_type": "other"
+          },
+          {
+            "id": 14785501,
+            "name": "glab_1.135.0_freebsd_386.tar.gz",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_freebsd_386%2Etar%2Egz",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_freebsd_386.tar.gz",
+            "link_type": "other"
+          },
+          {
+            "id": 14785500,
+            "name": "glab_1.135.0_linux_arm64.apk",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_linux_arm64%2Eapk",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_linux_arm64.apk",
+            "link_type": "other"
+          },
+          {
+            "id": 14785499,
+            "name": "glab_1.135.0_linux_amd64.deb",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_linux_amd64%2Edeb",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_linux_amd64.deb",
+            "link_type": "other"
+          },
+          {
+            "id": 14785498,
+            "name": "glab_1.135.0_linux_arm64.tar.gz",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_linux_arm64%2Etar%2Egz",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_linux_arm64.tar.gz",
+            "link_type": "other"
+          },
+          {
+            "id": 14785497,
+            "name": "glab_1.135.0_linux_386.tar.gz",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_linux_386%2Etar%2Egz",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_linux_386.tar.gz",
+            "link_type": "other"
+          },
+          {
+            "id": 14785496,
+            "name": "glab_1.135.0_windows_arm64.zip",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_windows_arm64%2Ezip",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_windows_arm64.zip",
+            "link_type": "other"
+          },
+          {
+            "id": 14785495,
+            "name": "glab_1.135.0_linux_s390x.deb",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_linux_s390x%2Edeb",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_linux_s390x.deb",
+            "link_type": "other"
+          },
+          {
+            "id": 14785494,
+            "name": "glab_1.135.0_freebsd_armv6.tar.gz",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_freebsd_armv6%2Etar%2Egz",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_freebsd_armv6.tar.gz",
+            "link_type": "other"
+          },
+          {
+            "id": 14785493,
+            "name": "glab_1.135.0_windows_386.zip",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_windows_386%2Ezip",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_windows_386.zip",
+            "link_type": "other"
+          },
+          {
+            "id": 14785492,
+            "name": "glab_1.135.0_source.tar.gz",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_source%2Etar%2Egz",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_source.tar.gz",
+            "link_type": "other"
+          },
+          {
+            "id": 14785491,
+            "name": "glab_1.135.0_linux_ppc64le.tar.gz",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_linux_ppc64le%2Etar%2Egz",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_linux_ppc64le.tar.gz",
+            "link_type": "other"
+          },
+          {
+            "id": 14785490,
+            "name": "glab_1.135.0_linux_ppc64le.deb",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_linux_ppc64le%2Edeb",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_linux_ppc64le.deb",
+            "link_type": "other"
+          },
+          {
+            "id": 14785489,
+            "name": "glab_1.135.0_linux_amd64.rpm",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_linux_amd64%2Erpm",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_linux_amd64.rpm",
+            "link_type": "other"
+          },
+          {
+            "id": 14785488,
+            "name": "glab_1.135.0_linux_arm64.rpm",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_linux_arm64%2Erpm",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_linux_arm64.rpm",
+            "link_type": "other"
+          },
+          {
+            "id": 14785487,
+            "name": "checksums.txt",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/checksums%2Etxt",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/checksums.txt",
+            "link_type": "other"
+          },
+          {
+            "id": 14785486,
+            "name": "glab_1.135.0_linux_386.rpm",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_linux_386%2Erpm",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_linux_386.rpm",
+            "link_type": "other"
+          },
+          {
+            "id": 14785485,
+            "name": "glab_1.135.0_linux_arm64.deb",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_linux_arm64%2Edeb",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_linux_arm64.deb",
+            "link_type": "other"
+          },
+          {
+            "id": 14785484,
+            "name": "glab_1.135.0_linux_armv6.deb",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_linux_armv6%2Edeb",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_linux_armv6.deb",
+            "link_type": "other"
+          },
+          {
+            "id": 14785483,
+            "name": "glab_1.135.0_linux_ppc64le.rpm",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_linux_ppc64le%2Erpm",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_linux_ppc64le.rpm",
+            "link_type": "other"
+          },
+          {
+            "id": 14785482,
+            "name": "glab_1.135.0_linux_amd64.tar.gz",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_linux_amd64%2Etar%2Egz",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_linux_amd64.tar.gz",
+            "link_type": "other"
+          },
+          {
+            "id": 14785481,
+            "name": "glab_1.135.0_linux_386.deb",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_linux_386%2Edeb",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_linux_386.deb",
+            "link_type": "other"
+          },
+          {
+            "id": 14785480,
+            "name": "glab_1.135.0_darwin_amd64.tar.gz",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_darwin_amd64%2Etar%2Egz",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_darwin_amd64.tar.gz",
+            "link_type": "other"
+          },
+          {
+            "id": 14785479,
+            "name": "glab_1.135.0_linux_amd64.apk",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_linux_amd64%2Eapk",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_linux_amd64.apk",
+            "link_type": "other"
+          },
+          {
+            "id": 14785478,
+            "name": "glab_1.135.0_linux_s390x.apk",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_linux_s390x%2Eapk",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_linux_s390x.apk",
+            "link_type": "other"
+          },
+          {
+            "id": 14785477,
+            "name": "glab_1.135.0_linux_ppc64le.apk",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_linux_ppc64le%2Eapk",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_linux_ppc64le.apk",
+            "link_type": "other"
+          },
+          {
+            "id": 14785476,
+            "name": "glab_1.135.0_linux_s390x.tar.gz",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_linux_s390x%2Etar%2Egz",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_linux_s390x.tar.gz",
+            "link_type": "other"
+          },
+          {
+            "id": 14785475,
+            "name": "glab_1.135.0_linux_s390x.rpm",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_linux_s390x%2Erpm",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_linux_s390x.rpm",
+            "link_type": "other"
+          },
+          {
+            "id": 14785474,
+            "name": "glab_1.135.0_freebsd_amd64.tar.gz",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_freebsd_amd64%2Etar%2Egz",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_freebsd_amd64.tar.gz",
+            "link_type": "other"
+          },
+          {
+            "id": 14785473,
+            "name": "glab_1.135.0_linux_armv6.tar.gz",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_linux_armv6%2Etar%2Egz",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_linux_armv6.tar.gz",
+            "link_type": "other"
+          },
+          {
+            "id": 14785472,
+            "name": "glab_1.135.0_windows_amd64.zip",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_windows_amd64%2Ezip",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_windows_amd64.zip",
+            "link_type": "other"
+          },
+          {
+            "id": 14785471,
+            "name": "glab_1.135.0_linux_armv6.rpm",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_linux_armv6%2Erpm",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_linux_armv6.rpm",
+            "link_type": "other"
+          },
+          {
+            "id": 14785470,
+            "name": "glab_1.135.0_linux_armv6.apk",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_linux_armv6%2Eapk",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_linux_armv6.apk",
+            "link_type": "other"
+          },
+          {
+            "id": 14785469,
+            "name": "glab_1.135.0_darwin_arm64.tar.gz",
+            "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_darwin_arm64%2Etar%2Egz",
+            "direct_asset_url": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_darwin_arm64.tar.gz",
+            "link_type": "other"
+          }
+        ]
+      },
+      "evidences": [
+        {
+          "sha": "62fd9d35850a3458c0da9822a62220b33fb42e2b0f8d",
+          "filepath": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/evidences/27225483.json",
+          "collected_at": "2026-12-03T04:30:49.752Z"
+        }
+      ],
+      "_links": {
+        "closed_issues_url": "https://gitlab.com/gitlab-org/cli/-/issues?release_tag=v1.135.0&scope=all&state=closed",
+        "closed_merge_requests_url": "https://gitlab.com/gitlab-org/cli/-/merge_requests?release_tag=v1.135.0&scope=all&state=closed",
+        "merged_merge_requests_url": "https://gitlab.com/gitlab-org/cli/-/merge_requests?release_tag=v1.135.0&scope=all&state=merged",
+        "opened_issues_url": "https://gitlab.com/gitlab-org/cli/-/issues?release_tag=v1.135.0&scope=all&state=opened",
+        "opened_merge_requests_url": "https://gitlab.com/gitlab-org/cli/-/merge_requests?release_tag=v1.135.0&scope=all&state=opened",
+        "self": "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0"
+      }
+    }
+  }
+}

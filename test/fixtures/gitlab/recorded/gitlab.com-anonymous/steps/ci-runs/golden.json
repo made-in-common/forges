@@ -10,16 +10,16 @@
           "owner": "gitlab-org",
           "name": "cli"
         },
-        "id": "2961499559"
+        "id": "3165080690"
       },
-      "name": "duo_workflow",
-      "state": "success",
-      "stateRaw": "success",
-      "number": "15548",
-      "eventRaw": "duo_workflow",
-      "branch": "refs/workloads/86279be7d1a",
-      "sha": "e74ebf81debb9e3d1eec70a7e4a82a15031315ad",
-      "url": "https://gitlab.com/gitlab-org/cli/-/pipelines/2961499559",
+      "name": "push",
+      "state": "pending",
+      "stateRaw": "running",
+      "number": "20516",
+      "eventRaw": "push",
+      "branch": "main",
+      "sha": "bdbd3c86b156d0b549152a1ef036669bc03e5dcb",
+      "url": "https://gitlab.com/gitlab-org/cli/-/pipelines/3165080690",
       "createdAt": "<now>"
     },
     {
@@ -32,17 +32,17 @@
           "owner": "gitlab-org",
           "name": "cli"
         },
-        "id": "2961445461"
+        "id": "3165061749"
       },
       "name": "duo_workflow",
-      "state": "success",
-      "stateRaw": "success",
-      "number": "15547",
+      "state": "pending",
+      "stateRaw": "running",
+      "number": "20515",
       "eventRaw": "duo_workflow",
-      "branch": "refs/workloads/04487499b60",
-      "sha": "88ee9a03e40e09a6d3aec5058968d02b76109703",
-      "url": "https://gitlab.com/gitlab-org/cli/-/pipelines/2961445461",
-      "createdAt": "2026-10-19T03:21:54.927Z"
+      "branch": "refs/workloads/942d8f88d65",
+      "sha": "5929006a6e16c107456aa2b886a5e1507f34e712",
+      "url": "https://gitlab.com/gitlab-org/cli/-/pipelines/3165061749",
+      "createdAt": "<now>"
     },
     {
       "ref": {
@@ -54,27 +54,27 @@
           "owner": "gitlab-org",
           "name": "cli"
         },
-        "id": "2961445383"
+        "id": "3165041320"
       },
-      "name": "merge_request_event",
+      "name": "duo_workflow",
       "state": "success",
       "stateRaw": "success",
-      "number": "15546",
-      "eventRaw": "merge_request_event",
-      "branch": "refs/merge-requests/4148/merge",
-      "sha": "f0b6ab3497dd52ce5c0beb8ff2824c18b11a1637",
-      "url": "https://gitlab.com/gitlab-org/cli/-/pipelines/2961445383",
-      "createdAt": "2026-10-19T03:21:52.892Z"
+      "number": "20514",
+      "eventRaw": "duo_workflow",
+      "branch": "refs/workloads/5abf962ee17",
+      "sha": "c13770376a9c04b78fbae92d8a2f9150e2148187",
+      "url": "https://gitlab.com/gitlab-org/cli/-/pipelines/3165041320",
+      "createdAt": "<now>"
     }
   ],
   "cursor": {
     "nextUrl": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/pipelines?id=gitlab-org%2Fcli&order_by=id&page=2&per_page=3&sort=desc",
-    "etag": "W/\"308fb9538ea9fad64f03746733c35c6a\""
+    "etag": "W/\"0e76054a965203c7bb81a80e84a8c97a\""
   },
-  "etag": "W/\"308fb9538ea9fad64f03746733c35c6a\"",
+  "etag": "W/\"0e76054a965203c7bb81a80e84a8c97a\"",
   "rateLimit": {
     "limit": 500,
-    "remaining": 452,
+    "remaining": 451,
     "resetAt": "<now>",
     "resource": "throttle_unauthenticated_api"
   }

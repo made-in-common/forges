@@ -54,7 +54,7 @@
         "pullRequests": true,
         "discussions": false,
         "wiki": false,
-        "projects": false,
+        "projects": true,
         "releases": true
       },
       "permissions": {
@@ -114,7 +114,7 @@
         "fast_forward_only"
       ],
       "defaultMergeMethod": "merge",
-      "deleteBranchOnMerge": false,
+      "deleteBranchOnMerge": true,
       "features": {
         "issues": true,
         "pullRequests": true,
@@ -181,7 +181,7 @@
         "fast_forward_only"
       ],
       "defaultMergeMethod": "merge",
-      "deleteBranchOnMerge": false,
+      "deleteBranchOnMerge": true,
       "features": {
         "issues": true,
         "pullRequests": true,

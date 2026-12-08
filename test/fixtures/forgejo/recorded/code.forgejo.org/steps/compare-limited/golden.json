@@ -1,5 +1,5 @@
 {
-  "base": "c07a9b3669dc64d498273d47ce0e6974718792f1",
+  "base": "e2b3cb2221bd75a5eda8a6eb5e49b754d8d1e4dc",
   "head": "main",
   "aheadBy": 4,
   "commits": [
@@ -13,23 +13,24 @@
           "owner": "forgejo",
           "name": "runner"
         },
-        "sha": "dcd6b485a7ac9b96cbfbd1ef1e1d133afc31e2eb"
+        "sha": "9de539783766c849062fbe31e62f578ef8e63333"
       },
-      "sha": "dcd6b485a7ac9b96cbfbd1ef1e1d133afc31e2eb",
-      "message": "fix: set container daemon socket to \"-\" if the default socket is not available (#1784)\n\nFixes https://code.forgejo.org/forgejo/runner/issues/1073\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1784\nReviewed-by: Andreas Ahlenstorf <redacted@example.invalid>\n",
+      "sha": "9de539783766c849062fbe31e62f578ef8e63333",
+      "message": "feat: merge NanoCPUs into job containers (--cpus honored) (#1781)\n\nmergeJobOptions dropped the parsed --cpus value. This PR merges it with\nthe same guard semantics as --memory (a workflow may not exceed a runner\nconfig limit when set).\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1781\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>\n",
       "author": {
         "actor": {
           "forge": "forgejo",
           "instance": "code.forgejo.org",
-          "login": "clouds666",
-          "id": "2606",
-          "avatarUrl": "https://code.forgejo.org/avatars/d8ab7a0caddc8610cd8daadfa322236b186e9849931336e32a31e994faae81db",
-          "url": "https://code.forgejo.org/clouds666",
+          "login": "FricoRico",
+          "id": "3188",
+          "avatarUrl": "https://code.forgejo.org/avatars/10c23760678fb29dbd7b90b86beeb7d093b4c4c8413512a040668c8b31e4ba06",
+          "url": "https://code.forgejo.org/FricoRico",
+          "typeRaw": "user",
           "isBotHint": false
         },
-        "name": "Clouds",
+        "name": "FricoRico",
         "email": "redacted@example.invalid",
-        "date": "2026-11-20T01:54:03.000Z"
+        "date": "2026-12-04T01:58:58.000Z"
       },
       "committer": {
         "actor": {
@@ -40,20 +41,21 @@
           "name": "Mathieu Fenniak",
           "avatarUrl": "https://code.forgejo.org/avatars/02690dbc4a237b1617d46226d6132729cd0a2534d161edd6f7788708b68654c8",
           "url": "https://code.forgejo.org/mfenniak",
+          "typeRaw": "user",
           "isBotHint": false
         },
         "name": "Mathieu Fenniak",
         "email": "redacted@example.invalid",
-        "date": "2026-11-20T01:54:03.000Z"
+        "date": "2026-12-04T01:58:58.000Z"
       },
       "parents": [
-        "0e61343d1cb98d2a381d0d18f34aea408e66e4d2"
+        "49c8170cea45ed41ee3447ef3d905356bc92fca2"
       ],
-      "url": "https://code.forgejo.org/forgejo/runner/commit/dcd6b485a7ac9b96cbfbd1ef1e1d133afc31e2eb",
+      "url": "https://code.forgejo.org/forgejo/runner/commit/9de539783766c849062fbe31e62f578ef8e63333",
       "stats": {
-        "additions": 24,
-        "deletions": 1,
-        "total": 25
+        "additions": 78,
+        "deletions": 0,
+        "total": 78
       }
     },
     {
@@ -66,48 +68,49 @@
           "owner": "forgejo",
           "name": "runner"
         },
-        "sha": "0e61343d1cb98d2a381d0d18f34aea408e66e4d2"
+        "sha": "49c8170cea45ed41ee3447ef3d905356bc92fca2"
       },
-      "sha": "0e61343d1cb98d2a381d0d18f34aea408e66e4d2",
-      "message": "fix: update lxc-helpers to v1.1.4 (#1800)\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1800\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>\n",
+      "sha": "49c8170cea45ed41ee3447ef3d905356bc92fca2",
+      "message": "Update forgejo-runner to v13.3.0 (#1810)\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1810\nReviewed-by: Michael Kriese <redacted@example.invalid>\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>\n",
       "author": {
         "actor": {
           "forge": "forgejo",
           "instance": "code.forgejo.org",
-          "login": "viceice",
-          "id": "8",
-          "name": "Michael Kriese",
-          "avatarUrl": "https://code.forgejo.org/avatars/3da6c3c7dde0a4bb3db897f012f99e64684eaebeefbe49621b0ac43c18702c9b",
-          "url": "https://code.forgejo.org/viceice",
+          "login": "viceice-bot",
+          "id": "163",
+          "avatarUrl": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
+          "url": "https://code.forgejo.org/viceice-bot",
+          "typeRaw": "user",
           "isBotHint": false
         },
-        "name": "Michael Kriese",
+        "name": "Renovate Bot",
         "email": "redacted@example.invalid",
-        "date": "2026-11-19T13:18:07.000Z"
+        "date": "2026-12-01T20:55:47.000Z"
       },
       "committer": {
         "actor": {
           "forge": "forgejo",
           "instance": "code.forgejo.org",
-          "login": "viceice",
-          "id": "8",
-          "name": "Michael Kriese",
-          "avatarUrl": "https://code.forgejo.org/avatars/3da6c3c7dde0a4bb3db897f012f99e64684eaebeefbe49621b0ac43c18702c9b",
-          "url": "https://code.forgejo.org/viceice",
+          "login": "mfenniak",
+          "id": "1324",
+          "name": "Mathieu Fenniak",
+          "avatarUrl": "https://code.forgejo.org/avatars/02690dbc4a237b1617d46226d6132729cd0a2534d161edd6f7788708b68654c8",
+          "url": "https://code.forgejo.org/mfenniak",
+          "typeRaw": "user",
           "isBotHint": false
         },
-        "name": "Michael Kriese",
+        "name": "Mathieu Fenniak",
         "email": "redacted@example.invalid",
-        "date": "2026-11-19T13:18:07.000Z"
+        "date": "2026-12-01T20:55:47.000Z"
       },
       "parents": [
-        "649b2e5eba37f03e14e7dbbbc2079fbad2e3e03e"
+        "141cae9de4e13c32c489d99b94bdffa38ca0a431"
       ],
-      "url": "https://code.forgejo.org/forgejo/runner/commit/0e61343d1cb98d2a381d0d18f34aea408e66e4d2",
+      "url": "https://code.forgejo.org/forgejo/runner/commit/49c8170cea45ed41ee3447ef3d905356bc92fca2",
       "stats": {
-        "additions": 25,
-        "deletions": 2,
-        "total": 27
+        "additions": 3,
+        "deletions": 3,
+        "total": 6
       }
     }
   ],

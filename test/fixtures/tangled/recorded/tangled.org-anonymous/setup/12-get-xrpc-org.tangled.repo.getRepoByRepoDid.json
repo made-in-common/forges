@@ -1,0 +1,31 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.tangled.org/xrpc/org.tangled.repo.getRepoByRepoDid?repoDid=did%3Aplc%3Axd7njr4qp5dycogp5zjg6rgs"
+  },
+  "response": {
+    "status": 200,
+    "headers": {},
+    "body": {
+      "cid": "bafyreicnpyo3nj6xkzdqq7e4r5smgmbpbfw4kihycentvcvsxlwbypszlm",
+      "defaultBranch": "main",
+      "knot": "knot.babariviere.com",
+      "uri": "at://did:plc:xd7njr4qp5dycogp5zjg6rgs/org.tangled.repo.manifest/self",
+      "value": {
+        "$type": "org.tangled.repo.manifest",
+        "contributionPolicy": "anyone",
+        "createdAt": "2026-12-01T20:29:52Z",
+        "declaration": {
+          "name": "pilot",
+          "owner": "did:plc:pa6hwniwfxtdh6ryrrq26kkl"
+        },
+        "source": {
+          "$type": "org.tangled.repo.defs#sourceExternal",
+          "uri": "https://knot1.tangled.sh/did:plc:evucch3obvhb5pl7cmd657uv"
+        },
+        "spindle": "did:web:spindle.babariviere.com",
+        "x-tngl-editor": "did:plc:pa6hwniwfxtdh6ryrrq26kkl"
+      }
+    }
+  }
+}

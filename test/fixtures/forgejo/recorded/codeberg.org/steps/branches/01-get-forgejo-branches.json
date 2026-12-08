@@ -6,27 +6,27 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://codeberg.org/api/v1/repos/forgejo/forgejo/branches?limit=3&page=2>; rel=\"next\",<https://codeberg.org/api/v1/repos/forgejo/forgejo/branches?limit=3&page=11>; rel=\"last\"",
-      "ratelimit": "\"baseline\";r=1934;t=600",
+      "link": "<https://codeberg.org/api/v1/repos/forgejo/forgejo/branches?limit=3&page=2>; rel=\"next\",<https://codeberg.org/api/v1/repos/forgejo/forgejo/branches?limit=3&page=10>; rel=\"last\"",
+      "ratelimit": "\"baseline\";r=1935;t=600",
       "ratelimit-policy": "\"baseline\";q=2000;w=600",
-      "x-total-count": "33"
+      "x-total-count": "30"
     },
     "body": [
       {
         "name": "forgejo",
         "commit": {
-          "id": "9ddd410a13b7dff70f3d9f883375518420b90240",
-          "message": "fix(ci): actually run the e2e tests affected by a PR as intended (#15319)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15319\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>\n",
-          "url": "https://codeberg.org/forgejo/forgejo/commit/9ddd410a13b7dff70f3d9f883375518420b90240",
+          "id": "65905bf7f43a225d3147bf811d68e888a85d80f6",
+          "message": "Update dependency webpack to v5.113.0 (forgejo) (#15556)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15556\nReviewed-by: Gusted <redacted@example.invalid>\n",
+          "url": "https://codeberg.org/forgejo/forgejo/commit/65905bf7f43a225d3147bf811d68e888a85d80f6",
           "author": {
-            "name": "patka",
+            "name": "Renovate Bot",
             "email": "redacted@example.invalid",
-            "username": "patka"
+            "username": "viceice-bot"
           },
           "committer": {
-            "name": "Mathieu Fenniak",
+            "name": "Gusted",
             "email": "redacted@example.invalid",
-            "username": "mfenniak"
+            "username": "Gusted"
           },
           "verification": {
             "verified": false,
@@ -35,7 +35,7 @@
             "signer": null,
             "payload": ""
           },
-          "timestamp": "2026-11-21T19:35:16+01:00",
+          "timestamp": "2026-12-07T14:03:37+01:00",
           "added": null,
           "removed": null,
           "modified": null
@@ -56,11 +56,11 @@
         "effective_branch_protection_name": ""
       },
       {
-        "name": "renovate/forgejo-github.com-sourcegraph-zoekt-digest",
+        "name": "renovate/forgejo-github.com-klauspost-compress-1.x",
         "commit": {
-          "id": "0cef832ac142eec7bda967e4e0073df224bfe505",
-          "message": "Update github.com/sourcegraph/zoekt digest to b55ce72\n",
-          "url": "https://codeberg.org/forgejo/forgejo/commit/0cef832ac142eec7bda967e4e0073df224bfe505",
+          "id": "e6b52f7c51cffa90799412d079aac8b93b71d03f",
+          "message": "Update module github.com/klauspost/compress to v1.20.5\n",
+          "url": "https://codeberg.org/forgejo/forgejo/commit/e6b52f7c51cffa90799412d079aac8b93b71d03f",
           "author": {
             "name": "Renovate Bot",
             "email": "redacted@example.invalid",
@@ -74,15 +74,15 @@
           "verification": {
             "verified": true,
             "reason": "viceice-bot / 8AC4BEEB5900F976",
-            "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQT3nQW3uNw+hzJoFlCKxL7rWQD5dgUCawC4JgAKCRCKxL7rWQD5\ndjdrAQCeaDwprGucSwkLYz4nihN69cGMCPXBKSiSQ6GOv/0PSQD/VTwD5GxyyBf0\nRm3u3SSOTiavoJHBf3tvp60AtunnfQw=\n=TlMy\n-----END PGP SIGNATURE-----\n",
+            "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQT3nQW3uNw+hzJoFlCKxL7rWQD5dgUCaxZcrgAKCRCKxL7rWQD5\ndqY2AQDvXXOt+GldobP1WKWxfX9FpP0lkP6g7Ok050h6FfKYhgD/ah2NqG8wmYDL\n9zf8glHXFhO7Y4Yvpa2cIXeMS3N0Ogg=\n=ZAok\n-----END PGP SIGNATURE-----\n",
             "signer": {
               "name": "viceice-bot",
               "email": "redacted@example.invalid",
               "username": ""
             },
-            "payload": "tree 9a8806b0ec68f745ee78f9593f681c13c1731986\nparent 1a13355998e2e0183e74d0221e0504564ca21e6c\nauthor Renovate Bot <redacted@example.invalid> 1795209254 +0000\ncommitter Renovate Bot <redacted@example.invalid> 1795209254 +0000\n\nUpdate github.com/sourcegraph/zoekt digest to b55ce72\n"
+            "payload": "tree 590c517bddeac4c0fba2ede8c4337650f4dc57ae\nparent 51a881af42dc9bb69205cb9c4afcd0bb96fd48f6\nauthor Renovate Bot <redacted@example.invalid> 1796627630 +0000\ncommitter Renovate Bot <redacted@example.invalid> 1796627630 +0000\n\nUpdate module github.com/klauspost/compress to v1.20.5\n"
           },
-          "timestamp": "2026-11-20T21:14:14Z",
+          "timestamp": "2026-12-07T07:13:50Z",
           "added": null,
           "removed": null,
           "modified": null
@@ -96,44 +96,41 @@
         "effective_branch_protection_name": ""
       },
       {
-        "name": "v17.0/forgejo",
+        "name": "renovate/forgejo-github.com-blevesearch-bleve-v2-2.x",
         "commit": {
-          "id": "0f10ccb6b9dd36ed8f0da165c3ba45e7825c36dd",
-          "message": "[v17.0/forgejo] perf: don't compute commit status twice on notifications subscription page (#15337)\n\n**Backport:** https://codeberg.org/forgejo/forgejo/pulls/15296\n\nCo-authored-by: patka <redacted@example.invalid>\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15337\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>\n",
-          "url": "https://codeberg.org/forgejo/forgejo/commit/0f10ccb6b9dd36ed8f0da165c3ba45e7825c36dd",
+          "id": "004d5e22f431ada5a4e221755cac8c9275890f82",
+          "message": "Update module github.com/blevesearch/bleve/v2 to v2.6.4\n",
+          "url": "https://codeberg.org/forgejo/forgejo/commit/004d5e22f431ada5a4e221755cac8c9275890f82",
           "author": {
-            "name": "forgejo-backport-action",
+            "name": "Renovate Bot",
             "email": "redacted@example.invalid",
-            "username": "forgejo-backport-action"
+            "username": "viceice-bot"
           },
           "committer": {
-            "name": "Mathieu Fenniak",
+            "name": "Renovate Bot",
             "email": "redacted@example.invalid",
-            "username": "mfenniak"
+            "username": "viceice-bot"
           },
           "verification": {
-            "verified": false,
-            "reason": "gpg.error.not_signed_commit",
-            "signature": "",
-            "signer": null,
-            "payload": ""
+            "verified": true,
+            "reason": "viceice-bot / 8AC4BEEB5900F976",
+            "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQT3nQW3uNw+hzJoFlCKxL7rWQD5dgUCaxZcnQAKCRCKxL7rWQD5\ndn59AQC9kr9eulYbJXnvZn/Kd/mfIrMLzQoHQfpoDBy9eW4EUgD+LQvA/osQZ5uL\nmVdB60HRBYjyJ4M1s+b46fA6IWQK2gc=\n=rUAA\n-----END PGP SIGNATURE-----\n",
+            "signer": {
+              "name": "viceice-bot",
+              "email": "redacted@example.invalid",
+              "username": ""
+            },
+            "payload": "tree 9c0c1502a181042276c4779cff4c4bfcff179785\nparent 51a881af42dc9bb69205cb9c4afcd0bb96fd48f6\nauthor Renovate Bot <redacted@example.invalid> 1796627613 +0000\ncommitter Renovate Bot <redacted@example.invalid> 1796627613 +0000\n\nUpdate module github.com/blevesearch/bleve/v2 to v2.6.4\n"
           },
-          "timestamp": "2026-11-19T22:31:59+01:00",
+          "timestamp": "2026-12-07T07:13:33Z",
           "added": null,
           "removed": null,
           "modified": null
         },
-        "protected": true,
-        "required_approvals": 1,
-        "enable_status_check": true,
-        "status_check_contexts": [
-          "testing / frontend-checks (pull_request)",
-          "testing / backend-checks (pull_request)",
-          "testing / test-unit (pull_request)",
-          "testing / test-pgsql (pull_request)",
-          "testing / test-sqlite (pull_request)",
-          "testing / test-mysql (pull_request)"
-        ],
+        "protected": false,
+        "required_approvals": 0,
+        "enable_status_check": false,
+        "status_check_contexts": [],
         "user_can_push": false,
         "user_can_merge": false,
         "effective_branch_protection_name": ""

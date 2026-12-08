@@ -1,0 +1,118 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://pushin.eu/api/v1/repos/pjullrich/pushin-cli/releases/tags/v0.3.8"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "x-ratelimit-limit": "90",
+      "x-ratelimit-remaining": "65",
+      "x-ratelimit-reset": "1796659200",
+      "x-ratelimit-resource": "core"
+    },
+    "body": {
+      "id": 89,
+      "name": "Pushin CLI v0.3.8",
+      "author": null,
+      "body": "\n### Added\n\n- `pun import` now supports **GitLab, Forgejo (including Codeberg), Gitea,\n  and Tangled**. Import one repository or a batch, preview with `--dry-run`,\n  and rerun an interrupted import to resume it.\n- `pun endpoint` adds catalog entries for repository and organization\n  Actions permissions and for repository, organization, and personal\n  Actions secrets and variables.\n\n### Fixed\n\n- Imports retry Pushin API rate limits, including during multipart uploads\n  of imported release assets.\n\n",
+      "url": "https://pushin.eu/api/v1/repos/pjullrich/pushin-cli/releases/89",
+      "updated_at": "2026-12-02T18:30:59.733218Z",
+      "tag_name": "v0.3.8",
+      "created_at": "2026-12-02T18:30:53.267432Z",
+      "draft": false,
+      "assets": [
+        {
+          "id": 395,
+          "label": null,
+          "name": "pun-v0.3.8-linux-arm64.tar.gz",
+          "size": 2165492,
+          "state": "uploaded",
+          "digest": "sha256:580a35dfa49a3afea249c9aca48491fba9b50c1bd443bf1992567ba0e298ae9c",
+          "url": "https://pushin.eu/api/v1/repos/pjullrich/pushin-cli/releases/assets/395",
+          "updated_at": "2026-12-04T11:17:53.316220Z",
+          "content_type": "application/gzip",
+          "uploader": null,
+          "created_at": "2026-12-02T18:30:53.550167Z",
+          "download_count": 1,
+          "node_id": "rast_0357qRKNc0CQeWlx2OBR9N",
+          "browser_download_url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.8/pun-v0.3.8-linux-arm64.tar.gz"
+        },
+        {
+          "id": 396,
+          "label": null,
+          "name": "pun-v0.3.8-linux-x86_64.tar.gz",
+          "size": 2315481,
+          "state": "uploaded",
+          "digest": "sha256:013dae6642f2992bf1aa2988d21f6ab763400b990a35fdefcbd8593dded88a31",
+          "url": "https://pushin.eu/api/v1/repos/pjullrich/pushin-cli/releases/assets/396",
+          "updated_at": "2026-12-04T11:18:06.342955Z",
+          "content_type": "application/gzip",
+          "uploader": null,
+          "created_at": "2026-12-02T18:30:55.345920Z",
+          "download_count": 1,
+          "node_id": "rast_0357qRNCadhho4no0Ea4nL",
+          "browser_download_url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.8/pun-v0.3.8-linux-x86_64.tar.gz"
+        },
+        {
+          "id": 398,
+          "label": null,
+          "name": "pun-v0.3.8-windows-x86_64.zip",
+          "size": 2219167,
+          "state": "uploaded",
+          "digest": "sha256:b6d11f85134bac70abe1ddcd449173a79f91a3427e64b7ffd4aabf8380ca7fc9",
+          "url": "https://pushin.eu/api/v1/repos/pjullrich/pushin-cli/releases/assets/398",
+          "updated_at": "2026-12-04T11:17:53.124642Z",
+          "content_type": "application/zip",
+          "uploader": null,
+          "created_at": "2026-12-02T18:30:57.571742Z",
+          "download_count": 4,
+          "node_id": "rast_0357qRQhZmnUcTCuAwg800",
+          "browser_download_url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.8/pun-v0.3.8-windows-x86_64.zip"
+        },
+        {
+          "id": 397,
+          "label": null,
+          "name": "pun-v0.3.8-macos-universal.tar.gz",
+          "size": 4280423,
+          "state": "uploaded",
+          "digest": "sha256:763a2844267d393481551dd1cee6fa1dd71c944a86ac6d49a673bf2914449c77",
+          "url": "https://pushin.eu/api/v1/repos/pjullrich/pushin-cli/releases/assets/397",
+          "updated_at": "2026-12-04T11:18:05.515267Z",
+          "content_type": "application/gzip",
+          "uploader": null,
+          "created_at": "2026-12-02T18:30:56.384082Z",
+          "download_count": 2,
+          "node_id": "rast_0357qROpm4ThObzRDED3CQ",
+          "browser_download_url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.8/pun-v0.3.8-macos-universal.tar.gz"
+        },
+        {
+          "id": 399,
+          "label": null,
+          "name": "checksums.txt",
+          "size": 389,
+          "state": "uploaded",
+          "digest": "sha256:ba671feb57fbde2b439d47507166d199cd8b88226b821ef321a6bfd9fcf12fa0",
+          "url": "https://pushin.eu/api/v1/repos/pjullrich/pushin-cli/releases/assets/399",
+          "updated_at": "2026-12-07T15:40:30.369625Z",
+          "content_type": "text/plain",
+          "uploader": null,
+          "created_at": "2026-12-02T18:30:58.380419Z",
+          "download_count": 4,
+          "node_id": "rast_0357qRRyRMt2vtCPXuKppB",
+          "browser_download_url": "https://pushin.eu/pjullrich/pushin-cli/releases/download/v0.3.8/checksums.txt"
+        }
+      ],
+      "immutable": false,
+      "published_at": "2026-12-02T18:30:59.710032Z",
+      "prerelease": false,
+      "target_commitish": "05364745aa225c012ae7af34a5c93cbbf6599eb4",
+      "html_url": "https://pushin.eu/pjullrich/pushin-cli/releases/tag/v0.3.8",
+      "node_id": "rel_0357qRJw1PhFjMWwUPQFHf",
+      "assets_url": "https://pushin.eu/api/v1/repos/pjullrich/pushin-cli/releases/89/assets",
+      "tarball_url": "https://pushin.eu/pjullrich/pushin-cli/archive/refs/tags/v0.3.8.tar.gz",
+      "upload_url": "https://pushin.eu/api/v1/repos/pjullrich/pushin-cli/releases/89/assets{?name,label}",
+      "zipball_url": "https://pushin.eu/pjullrich/pushin-cli/archive/refs/tags/v0.3.8.zip"
+    }
+  }
+}

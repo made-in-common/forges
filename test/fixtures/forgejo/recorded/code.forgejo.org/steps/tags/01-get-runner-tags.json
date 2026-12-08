@@ -6,10 +6,42 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://code.forgejo.org/api/v1/repos/forgejo/runner/tags?limit=3&page=2>; rel=\"next\",<https://code.forgejo.org/api/v1/repos/forgejo/runner/tags?limit=3&page=37>; rel=\"last\"",
-      "x-total-count": "111"
+      "link": "<https://code.forgejo.org/api/v1/repos/forgejo/runner/tags?limit=3&page=2>; rel=\"next\",<https://code.forgejo.org/api/v1/repos/forgejo/runner/tags?limit=3&page=38>; rel=\"last\"",
+      "x-total-count": "113"
     },
     "body": [
+      {
+        "name": "v12.13.3",
+        "message": "fix: prevent extremely large expression parsing through actionlint (#1824)\n\nPrevents a stack overflow in actionlint expression parsing which can be exploited to affect availability.\n\n### Compliance\n\n- [x] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\n\n<!--start release-notes-assistant-->\n<!--URL:https://code.forgejo.org/forgejo/runner-->\n- bug fixes\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1824): <!--number 1824 --><!--line 0 --><!--description Zml4OiBwcmV2ZW50IGV4dHJlbWVseSBsYXJnZSBleHByZXNzaW9uIHBhcnNpbmcgdGhyb3VnaCBhY3Rpb25saW50-->fix: prevent extremely large expression parsing through actionlint<!--description-->\n<!--end release-notes-assistant-->\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1824\nReviewed-by: Michael Kriese <redacted@example.invalid>",
+        "id": "44418d5e6c3e8d1796aeafbdee101c0a087f4d16",
+        "commit": {
+          "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/44418d5e6c3e8d1796aeafbdee101c0a087f4d16",
+          "sha": "44418d5e6c3e8d1796aeafbdee101c0a087f4d16",
+          "created": "2026-12-01T18:47:51-06:00"
+        },
+        "zipball_url": "https://code.forgejo.org/forgejo/runner/archive/v12.13.3.zip",
+        "tarball_url": "https://code.forgejo.org/forgejo/runner/archive/v12.13.3.tar.gz",
+        "archive_download_count": {
+          "zip": 1,
+          "tar_gz": 50
+        }
+      },
+      {
+        "name": "v13.3.0",
+        "message": "fix: prevent the usage of unsanitized user data in step script path names (#1825)\n\nCurrently Forgejo Runner creates scripts for a step's `run:...` in a filename based upon the step's `id`.  This value isn't sanitized at all, which allows it to contain path traversal elements.  The security team has been informed that combined with a private docker vulnerability, this behaviour can be chained together to create a container escape and mutate data in the runner's host environment.  It's also probably bad for a host-based executor.\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1825\nReviewed-by: Michael Kriese <redacted@example.invalid>",
+        "id": "141cae9de4e13c32c489d99b94bdffa38ca0a431",
+        "commit": {
+          "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/141cae9de4e13c32c489d99b94bdffa38ca0a431",
+          "sha": "141cae9de4e13c32c489d99b94bdffa38ca0a431",
+          "created": "2026-12-01T16:37:43Z"
+        },
+        "zipball_url": "https://code.forgejo.org/forgejo/runner/archive/v13.3.0.zip",
+        "tarball_url": "https://code.forgejo.org/forgejo/runner/archive/v13.3.0.tar.gz",
+        "archive_download_count": {
+          "zip": 6,
+          "tar_gz": 266
+        }
+      },
       {
         "name": "v13.2.2",
         "message": "fix: update lxc-helpers to v1.1.4 (#1800)\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1800\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>",
@@ -22,40 +54,8 @@
         "zipball_url": "https://code.forgejo.org/forgejo/runner/archive/v13.2.2.zip",
         "tarball_url": "https://code.forgejo.org/forgejo/runner/archive/v13.2.2.tar.gz",
         "archive_download_count": {
-          "zip": 3,
-          "tar_gz": 156
-        }
-      },
-      {
-        "name": "v13.2.1",
-        "message": "Update dependency buildx to v0.37.2 (#1765)\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1765\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>",
-        "id": "c4a92ffa5e3a400ae7e9c40a2914e649eb338ad7",
-        "commit": {
-          "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/c4a92ffa5e3a400ae7e9c40a2914e649eb338ad7",
-          "sha": "c4a92ffa5e3a400ae7e9c40a2914e649eb338ad7",
-          "created": "2026-10-02T02:59:29Z"
-        },
-        "zipball_url": "https://code.forgejo.org/forgejo/runner/archive/v13.2.1.zip",
-        "tarball_url": "https://code.forgejo.org/forgejo/runner/archive/v13.2.1.tar.gz",
-        "archive_download_count": {
-          "zip": 18,
-          "tar_gz": 853
-        }
-      },
-      {
-        "name": "v13.2.0",
-        "message": "fix(jobparser): incomplete job definition triggers pre-execution-error inside a reusable workflow (#1747)\n\nRemove the incorrect job qualifying when namespaces are enabled.\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1747\nReviewed-by: Andreas Ahlenstorf <redacted@example.invalid>",
-        "id": "df6b843fb929bb04b933b09c6bf208774d42480b",
-        "commit": {
-          "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/df6b843fb929bb04b933b09c6bf208774d42480b",
-          "sha": "df6b843fb929bb04b933b09c6bf208774d42480b",
-          "created": "2026-09-18T21:03:02Z"
-        },
-        "zipball_url": "https://code.forgejo.org/forgejo/runner/archive/v13.2.0.zip",
-        "tarball_url": "https://code.forgejo.org/forgejo/runner/archive/v13.2.0.tar.gz",
-        "archive_download_count": {
-          "zip": 67,
-          "tar_gz": 1568
+          "zip": 10,
+          "tar_gz": 822
         }
       }
     ]

@@ -11,124 +11,23 @@
           "name": "forgejo"
         },
         "kind": "issue",
-        "number": "15356",
-        "externalId": "8245169"
+        "number": "15552",
+        "externalId": "8521841"
       },
       "kind": "issue",
-      "title": "problem: add old-to-new URL redirects to Git-over-SSH",
-      "body": "### Does your problem still exist on the latest Forgejo version?\n\nYes, the problem still exists (tested on a next instance)\n\n### About your usage of Forgejo\n\nI often change naming conventions and just need to rename stuff. Git repos and orgs are no difference. Forgejo is a perfect replacement for most of the things, with just one thing missing for me: **SSH repo redirects** on repo/org name changes.\n\n### Problem description\n\nGitHub allows me to rename a repo and sets up redirect to old repo. Now, Forgejo actually supports that too, but **only for HTTPS**, not for SSH. I would like it to also work for Git-over-SSH clones, which take up a majority of my deployment scenarios. The scenario is simple:\r\n- User creates a new organisation and/or new repo.\r\n- User clones this new repo using SSH URL (Git-over-SSH).\r\n- User renames the organization or repo or both at the same time.\r\n- Fetch/push now fails until I change the URL. This can be really hard to trace down as there can be many deployments of the same repo in our company. \r\n\r\nNow, Forgejo could just redirect as it does in Git-over-HTTPS, inform the user about the repo/org name change and potentially log the redirect so admin can trace this occurence and fix it without it breaking in the meantime. \r\n\r\nOf course, if the repo/org name has been shadowed by a new one, the redirect shouldn't happen at all, as GitHub or similar services do the same.\n\n### Potential workarounds\n\nI believe the fix is fairly simple, just add a few checks to `routers/private/serv.go` and a hook to `cmd/serv.go` which fires **only when the redirect happened** (`strings.EqualFold(results.OwnerName, username` and simillar `if` for the repo itself) and:\r\n- Informs the client by sending a message like: `this repository has moved to %s/%s.\\nplease update your remote: git remote set-url origin %s\\n`\r\n- Logs the redirect so an admin can trace it or SIEM can evaluate that it happened.\n\n### Forgejo Version\n\nv17.0.2, but tested also on `1a13355` (Next, commit from `2026-11-20`) and it still behaves the same.\n\n### Other details about your environment (software names and versions)\n\nI don't think this is relevant, but:\r\nForgejo v17.0.2\r\nGit: several clients: 2.56.1 on Fedora 44, 2.47.3 on Debian 13\n\n### Solutions\n\n*Accepted solutions to address this problem will go here*\n\n\n",
+      "title": "problem: Actions OIDC always gives token with protected_ref=false",
+      "body": "### Does your problem still exist on the latest Forgejo version?\n\nYes, the problem still exists (tested locally with the latest development version)\n\n### About your usage of Forgejo\n\nI want my CI jobs to authenticate to various external systems, such as Kubernetes and [OpenBao](https://openbao.org). I want to restrict more sensitive operations to only protected refs on specific repos.\n\n### Problem description\n\nForgejo's most excellent [Actions OIDC](https://forgejo.org/docs/v17.0/user/actions/security-openid-connect/) feature unfortunately always seems to mint tokens with ref_protected=false, even for jobs running on a protected branch.\n\n### Potential workarounds\n\n_No response_\n\n### Forgejo Version\n\n17.0.2\n\n### Other details about your environment (software names and versions)\n\ni found the issue on latest stable (17.0.2), but inspecting the source code leads me to believe that even the latest development branch always sets this value to `false`.\n\n### Solutions\n\n*Accepted solutions to address this problem will go here*\n\n\n",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
       "author": {
         "forge": "forgejo",
         "instance": "codeberg.org",
-        "login": "lukastesar",
-        "id": "1669298",
-        "name": "Lukáš Tesař",
-        "avatarUrl": "https://codeberg.org/avatars/fe56430ef9f0a29e664511da7e6d6947ce871415e14167ed66a0f3e46254f89b",
-        "url": "https://codeberg.org/lukastesar",
-        "isBotHint": false
-      },
-      "assignees": [],
-      "reviewers": [],
-      "labels": [
-        {
-          "name": "impact/unknown",
-          "colour": "545454",
-          "description": "Report was not yet triaged to assess impact."
-        },
-        {
-          "name": "problem",
-          "colour": "fbca04",
-          "description": "A user report about a problem. Needs to be triaged to find potential solutions."
-        }
-      ],
-      "url": "https://codeberg.org/forgejo/forgejo/issues/15356",
-      "createdAt": "2026-11-21T09:48:37.000Z",
-      "updatedAt": "2026-11-21T09:48:37.000Z",
-      "lastActivityAt": "2026-11-21T09:48:37.000Z",
-      "locked": false,
-      "commentCount": 0
-    },
-    {
-      "ref": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "repo": {
-          "forge": "forgejo",
-          "instance": "codeberg.org",
-          "owner": "forgejo",
-          "name": "forgejo"
-        },
-        "kind": "issue",
-        "number": "15353",
-        "externalId": "8242586"
-      },
-      "kind": "issue",
-      "title": "problem: ucode-lang (ucode) is detected as unrealscript",
-      "body": "### Does your problem still exist on the latest Forgejo version?\n\nUnknown, I can't try it for some reason (please explain)\n\n### About your usage of Forgejo\n\nI use Forgejo through codeberg.org and do not have a Forgejo instance to test with, however searching Forgejo issues and pull requests does not match 'unrealscript' or 'ucode'. GitHub also does not handle this correctly as [ucode-lang](https://github.com/ucode-lang/ucode) is a fairly niche ECMAScript-like language, primarily used by [OpenWrt](https://openwrt.org) that happens to use the typically uses same file extension (`.uc`) as unrealscript (although `ucode` doesn't really care about the extension).\r\n\r\nFor a sample repo with which one can see the issue see: https://codeberg.org/danielfdickinson/uwatchcat\n\n### Problem description\n\nI have a repo https://codeberg.org/danielfdickinson/uwatchcat for which the main code is written in [ucode](https://github.com/ucode-lang/ucode) aka `ucode-lang`. The ucode scripts are detected and reported as `UnrealScript`\n\n### Potential workarounds\n\n_No response_\n\n### Forgejo Version\n\nI think 17 with modifications (https://codeberg.org/Codeberg-Infrastructure/forgejo)\n\n### Other details about your environment (software names and versions)\n\nAlthough this occurs with Codeberg, when I was running my own Forgejo instance  (15 then 16) I noticed the same behaviour. (I gave up on self-hosting due to LLM abusive crawlers).\n\n### Solutions\n\n*Accepted solutions to address this problem will go here*\n\n\n",
-      "state": "open",
-      "stateRaw": "open",
-      "isDraft": false,
-      "author": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "login": "danielfdickinson",
-        "id": "963756",
-        "name": "Daniel F. Dickinson",
-        "avatarUrl": "https://codeberg.org/avatars/be7eec9cec7a737ba79d6941770c9872069047e23459c88fc44dbfcf62962785",
-        "url": "https://codeberg.org/danielfdickinson",
-        "isBotHint": false
-      },
-      "assignees": [],
-      "reviewers": [],
-      "labels": [
-        {
-          "name": "impact/unknown",
-          "colour": "545454",
-          "description": "Report was not yet triaged to assess impact."
-        },
-        {
-          "name": "problem",
-          "colour": "fbca04",
-          "description": "A user report about a problem. Needs to be triaged to find potential solutions."
-        }
-      ],
-      "url": "https://codeberg.org/forgejo/forgejo/issues/15353",
-      "createdAt": "2026-11-21T02:38:41.000Z",
-      "updatedAt": "2026-11-21T02:38:41.000Z",
-      "lastActivityAt": "2026-11-21T02:38:41.000Z",
-      "locked": false,
-      "commentCount": 0
-    },
-    {
-      "ref": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "repo": {
-          "forge": "forgejo",
-          "instance": "codeberg.org",
-          "owner": "forgejo",
-          "name": "forgejo"
-        },
-        "kind": "issue",
-        "number": "15351",
-        "externalId": "8240433"
-      },
-      "kind": "issue",
-      "title": "problem: forgejo-cli actions register: --secret-stdin should be a boolean flag, not a string flag",
-      "body": "### Does your problem still exist on the latest Forgejo version?\n\nYes, the problem still exists (tested on a next instance)\n\n### About your usage of Forgejo\n\nI'm migrating off of Gitea to Forgejo and am figuring out runner registration using the CLI.\n\n### Problem description\n\n- I wanted to register a runner while piping its secret through stdin, without putting the secret in process arguments.\n- On Forgejo 15.0.12 (LTS), --secret-stdin requires a string value, so I just used --secret-stdin=dummyto get it to work. I found the source [here](https://codeberg.org/forgejo/forgejo/src/tag/v15.0.12/cmd/forgejo/actions.go#L71). It is the same for the latest branch. The actual secret value is piped in through std.in as you would expect and that functionality works fine.\n- The assigned value (in this case \"dummy\") is completely ignored in the source code: SubcmdActionsRegister() declares a string flag, while readSecret() only checks whether it is set.\n\nI expected --secret-stdin to work without a value being given to the argument - the actual secret comes from std.in and works fine.\n\nDoes it make sense to just change this to a BoolFlag so there is no need to pass a value here? The value is ignored anyway.\n\n### Potential workarounds\n\nI can just give a value and it works but it feels wrong.\n\n### Forgejo Version\n\nlatest and on LTS 15.0.12 (which I tested)\n\n### Other details about your environment (software names and versions)\n\nI tested on On Forgejo 15.0.12 (LTS) - docker compose but the code is the same on the main branch.\n\nLinks:\n- [On forgejo branch](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/cmd/forgejo/actions.go#L72) \n\n\n\n### Solutions\n\n*Accepted solutions to address this problem will go here*\n\n\n",
-      "state": "open",
-      "stateRaw": "open",
-      "isDraft": false,
-      "author": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "login": "vab2048",
-        "id": "1614644",
-        "avatarUrl": "https://codeberg.org/avatars/a734c6a3e63e276b2659b07f4b1774ad",
-        "url": "https://codeberg.org/vab2048",
+        "login": "thefinn93",
+        "id": "88612",
+        "name": "Finn",
+        "avatarUrl": "https://codeberg.org/avatars/6a468b04c980d0c80570bf23427148e6f882b37d15f9216dc59929a7f08ffe09",
+        "url": "https://codeberg.org/thefinn93",
         "isBotHint": false
       },
       "assignees": [],
@@ -150,21 +49,134 @@
           "description": "A user report about a problem. Needs to be triaged to find potential solutions."
         }
       ],
-      "url": "https://codeberg.org/forgejo/forgejo/issues/15351",
-      "createdAt": "2026-11-20T22:23:13.000Z",
-      "updatedAt": "2026-11-21T12:08:15.000Z",
-      "lastActivityAt": "2026-11-21T12:08:15.000Z",
+      "url": "https://codeberg.org/forgejo/forgejo/issues/15552",
+      "createdAt": "2026-12-07T06:34:59.000Z",
+      "updatedAt": "2026-12-07T10:17:50.000Z",
+      "lastActivityAt": "2026-12-07T10:17:50.000Z",
       "locked": false,
       "commentCount": 1
+    },
+    {
+      "ref": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "owner": "forgejo",
+          "name": "forgejo"
+        },
+        "kind": "issue",
+        "number": "15550",
+        "externalId": "8520947"
+      },
+      "kind": "issue",
+      "title": "bug: 1024 bytes of code files are lost after first 2048 bytes in web render",
+      "body": "### Can you reproduce the bug on the Forgejo test instance?\n\nYes, I've linked the repository below\n\n### Description\n\n(not the test instance, but code.forgejo.org running a recent v18 build: https://code.forgejo.org/forgejo/runner/src/branch/main/internal/pkg/report/mask.go#L84-L88)\r\n\r\nThe `equalMultiline` function should appear like this:\r\n\r\n```go\r\nfunc (o *masker) equalMultiline(multiLine []string, rows []*runnerv1.LogRow) (equal, needMore bool) {\r\n```\r\n\r\nInstead it appears like this:\r\n```go\r\nfunc (o *masker) equalMultiline(multiLine []string, rows []*runnerv1.LogRow) (eq\r\n```\r\n\r\nThe cause of this is that `markup.DetectRendererType` is retrieving a section of the file from the git data reader, and discarding it.  This is a regression caused by #14662.\r\n\r\n`dataRc` is an `io.Reader` representing the file.  It is passed into `ToUTF8WithFallbackReader`, and a new `io.Reader` `rd` is returned, which contains the file contents converted to UTF-8.  Part of the file is read during this process.  The correct behaviour for the rest of this function should be to use `rd`.\r\n\r\n`dataRc` is passed into [`markup.DetectRendererType`](https://codeberg.org/forgejo/forgejo/src/commit/325024dbf412771e229c9cc26cf524366c506cb0/routers/web/repo/view.go#L491) instead of `rd`.  `markup.DetectRendererType` reads part of the file and discards it.\r\n\r\nThe impact of this is that after reading the first 2048 bytes of the file in `ToUTF8WithFallbackReader`, the next 1024 bytes are read and discarded by `markup.DetectRendererType`, leaving the file view incomplete.\n\n### Forgejo Version\n\n18.0.0-dev-374-c0661fb942\n\n### How are you running Forgejo?\n\ncode.forgejo.org\n\n### Logs\n\n_No response_\n\n### Database\n\nSQLite\n\n",
+      "state": "open",
+      "stateRaw": "open",
+      "isDraft": false,
+      "author": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "login": "mfenniak",
+        "id": "222642",
+        "name": "Mathieu Fenniak",
+        "avatarUrl": "https://codeberg.org/avatars/561ee781e72bbbfd2865db7b4ba4fbf50f64da3d3cb0f4e1897b6da25224a2a7",
+        "url": "https://codeberg.org/mfenniak",
+        "isBotHint": false
+      },
+      "assignees": [
+        {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "login": "n0toose",
+          "id": "33716",
+          "name": "Panagiotis \"Ivory\" Vasilopoulos",
+          "avatarUrl": "https://codeberg.org/avatars/d3e911eec058bc2605b5bf5a1af2c968f64815a2f6aedefd3e5f93cb6ba514a4",
+          "url": "https://codeberg.org/n0toose",
+          "isBotHint": false
+        }
+      ],
+      "reviewers": [],
+      "labels": [
+        {
+          "name": "bug/confirmed",
+          "colour": "e11d21",
+          "description": "it can be reproduced"
+        },
+        {
+          "name": "regression",
+          "colour": "e11d21",
+          "description": "found in the version of the milestone and not before"
+        },
+        {
+          "name": "release blocker",
+          "colour": "e11d21",
+          "description": "Issues that must be fixed before the release can be published"
+        }
+      ],
+      "url": "https://codeberg.org/forgejo/forgejo/issues/15550",
+      "createdAt": "2026-12-07T04:00:12.000Z",
+      "updatedAt": "2026-12-07T05:10:34.000Z",
+      "lastActivityAt": "2026-12-07T05:10:34.000Z",
+      "locked": false,
+      "commentCount": 2
+    },
+    {
+      "ref": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "owner": "forgejo",
+          "name": "forgejo"
+        },
+        "kind": "issue",
+        "number": "15545",
+        "externalId": "8516499"
+      },
+      "kind": "issue",
+      "title": "bug: swagger.v1.json: three responses declare their body under headers instead of schema",
+      "body": "### Can you reproduce the bug on the Forgejo test instance?\n\nYes, I've linked the repository below\n\n### Description\n\nswagger.v1.json publishes three shared response bodies under headers instead of schema: `AccessToken`, `OAuth2Applicatio`n, `quotaExceeded`. That is 3 of the document's 181 responses; the other 178 carry schema. The source annotations are correct (`// in:body in routers/api/v1/swagger/app.go`); the generator emits them wrong. A generator therefore reads the body from HTTP headers that are never sent and never consumes the response body, so a generated client reports success and silently drops the access token.\r\n\r\n ```\r\n   $ curl -fsS https://v18.next.forgejo.org/swagger.v1.json -o v1.json\r\n   $ jq -r '[.responses|to_entries[]|select((.value|has(\"headers\")) and (.value|has(\"schema\")|not))|.key]|join(\", \")' v1.json\r\n   AccessToken, OAuth2Application, quotaExceeded\r\n ```\r\n\r\nAlso present in tag v17.0.2. Not go-swagger alone: a minimal swagger:response with a // in:body field emits schema correctly under the pinned go-swagger/cmd/swagger@v0.36.6,  including with an imported x-go-type-bearing body type — the trigger is specific to these three in this repository.\n\n### Forgejo Version\n\n18.0.0-dev-361-98d35f4bb2+gitea-1.22.0 (test instance); also v17.0.2.\n\n### How are you running Forgejo?\n\nNot a running-instance defect. Measured the published document from the dev test instance and from the default-branch templates/swagger/v1_json.tmpl.\n\n### Logs\n\nNot applicable — the defect is in the generated API document, not a runtime request. The reproduction command above is the evidence.\n\n### Database\n\n_No response_\n\n",
+      "state": "open",
+      "stateRaw": "open",
+      "isDraft": false,
+      "author": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "login": "snassar",
+        "id": "477715",
+        "name": "Samir Nassar",
+        "avatarUrl": "https://codeberg.org/avatars/8bb290cb6d7f738345256b5fab258461c1e28feb0e2ff859d5fdb342660311b0",
+        "url": "https://codeberg.org/snassar",
+        "isBotHint": false
+      },
+      "assignees": [],
+      "reviewers": [],
+      "labels": [
+        {
+          "name": "bug/new-report",
+          "colour": "e11d21",
+          "description": "bug has just been reported and need triage (default label on issue creation)"
+        }
+      ],
+      "url": "https://codeberg.org/forgejo/forgejo/issues/15545",
+      "createdAt": "2026-12-06T18:54:25.000Z",
+      "updatedAt": "2026-12-06T18:54:25.000Z",
+      "lastActivityAt": "2026-12-06T18:54:25.000Z",
+      "locked": false,
+      "commentCount": 0
     }
   ],
-  "total": 1659,
+  "total": 1687,
   "cursor": {
     "nextUrl": "https://codeberg.org/api/v1/repos/forgejo/forgejo/issues?limit=3&page=2&state=open&type=issues"
   },
   "rateLimit": {
     "limit": 2000,
-    "remaining": 1960,
+    "remaining": 1961,
     "resetAt": "<now>",
     "resource": "baseline"
   }

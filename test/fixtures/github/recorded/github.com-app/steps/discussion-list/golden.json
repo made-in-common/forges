@@ -11,6 +11,92 @@
           "name": "h3"
         },
         "kind": "discussion",
+        "number": "1688",
+        "externalId": "D_kwDOErHI984Aroso"
+      },
+      "kind": "discussion",
+      "title": "SocialMediaScraper: native H3 v2 validation and body limits over genuine local MCP planning",
+      "body": "[SocialMediaScraper — socialmediascraper.org](https://socialmediascraper.org/) · [API documentation](https://socialmediascraper.org/docs/) · [Current pricing](https://socialmediascraper.org/pricing/)\r\n\r\nI built an original MIT **H3 v2 request-handler example for offline social-research API planning**. It combines native H3 Request/Response dispatch, Standard-Schema-compatible validation and a genuine local MCP subprocess. The demonstrated path needs no LLM or customer key.\r\n\r\n**[Source, complete installation and scope](https://github.com/aistudio12/socialmediascraper-mcp-node/blob/cb94eb003bd44df789f33fd48b91ff1afeb2c11e/examples/h3-planner/README.md)** · [Native H3 app](https://github.com/aistudio12/socialmediascraper-mcp-node/blob/cb94eb003bd44df789f33fd48b91ff1afeb2c11e/examples/h3-planner/planning_app.mjs) · [Actual framework/protocol verifier](https://github.com/aistudio12/socialmediascraper-mcp-node/blob/cb94eb003bd44df789f33fd48b91ff1afeb2c11e/examples/h3-planner/verify_h3.test.mjs)\r\n\r\n### The developer workflow\r\n\r\n- GET `/catalog` searches local operation metadata: empty query gives197 total operations; `query=tiktok&limit=5` finds28 and returns at most5.\r\n- GET `/operation?operation_id=tiktok_profile` inspects its schema and required alternatives.\r\n- POST `/preview` with explicitly synthetic `{\"operation_id\":\"tiktok_profile\",\"parameters\":{\"handle\":\"synthetic_example\"}}` returns a planned URL/estimate and `request_sent:false`. No real profile is fetched.\r\n\r\nGET `/` provides a small HTML introduction with clickable official website/docs/pricing links. There is no generic execution endpoint or customer-key input.\r\n\r\n### Why the H3 boundary matters\r\n\r\nThe app uses native `getValidatedQuery` with strict Zod schemas. Query limits are validated as numeric strings before an explicit number transform, because URL query inputs are strings. Missing catalog fields default to empty query/5; duplicate values, unknown string keys, invalid limits and missing operation IDs fail before another MCP process.\r\n\r\nThe JSON preview route requires application/json, applies native `assertBodySize(event,8192)`, then calls `readValidatedBody` with the Standard-Schema-compatible schema. A well-shaped JSON object is still not proof of operation-specific validity: an invented parameter gets the genuine MCP rejection, returned as HTTP422. Generic local-error responses do not echo submitted values or raw protocol exceptions; debug output is off.\r\n\r\nEvery accepted route action owns a real initialize/listTools/callTool/close cycle, checks the fixed four-tool contract and permits only search, inspect or preview. Trusted host setup supplies the executable path; HTTP parameters cannot choose a binary or arbitrary tool. No automatic retries are performed.\r\n\r\n### Reproduce the actual checks\r\n\r\nThe README has lock-based dependency installation, the exact existing GitHub adapter archive installation and portable installed CLI-path resolution. After that setup:\r\n\r\n```sh\r\nSMS_MCP_ENTRY=\"$MCP_ENTRY\" node --test verify_h3.test.mjs\r\n```\r\n\r\nThis creates the real H3 app and exercises its `app.request`/`app.fetch` methods with actual Request/Response objects. **No HTTP listener, browser UI, public endpoint, Nitro/Nuxt integration or cloud deployment was started or tested.** The framework dispatch is in-process; the MCP protocol exchanges use a genuine subprocess rather than a mock client.\r\n\r\nThe adapter comes from the existing GitHub v0.1.1 development archive, SHA256 `98d24faf67114de1596645e40f5808fe514c0acec27a0b8c410aa735439fcc0e`. npm registry publication is not claimed. This is public source, with `private:true` preventing npm publication of the example. Installation downloads packages; runtime validation reused an installed adapter matching all13 archive files rather than claiming a fresh adapter dependency tree.\r\n\r\n### What actually ran\r\n\r\n**H3 2.0.8, Zod4.6.7, official MCP client2.4.0 and Node22.22.3 on macOS arm64.** Six real MCP sessions started and closed: catalog197, filtered28, operation inspection, synthetic preview, actual nested-parameter error and unknown-operation error. The test process recorded0 outgoing socket attempts; all six child guards recorded0. Model/provider/paid data calls=0.\r\n\r\nNine rejection requests returned `[400,400,400,400,415,400,400,404,413]`: limit26, duplicate limit, unknown query key, missing operation ID, unsupported content type, malformed JSON, array parameters, missing execution route and oversized body. They triggered no additional MCP sessions.\r\n\r\nThe overflow case used a genuine Request backed by a two-chunk ReadableStream with no Content-Length. H3's native body enforcement returned413 when the body was consumed. This is input-stream limit evidence, not an HTTP-wire security audit or a claim of streaming SocialMediaScraper data.\r\n\r\nThe example's16 locked packages were installed in isolation with scripts off and official registry integrity/version checks. H3 declares Node>=20.19.0; Node20, Bun/Deno/Workers, other OSes, TypeScript inference, load/concurrency and production authentication were not directly tested.\r\n\r\n### Authentication, fees and limits\r\n\r\nEvery MCP child receives an empty key, paid execution false and process budget0. The local adapter advertises four tools, but this app allows only `search_operations`, `inspect_operation` and `preview_request`. The separate hosted MCP's six documented tools/OAuth were not exercised.\r\n\r\nThe197-operation catalog labelled2026-11-23.2 and price version are historical snapshots. Matching live schema labels does not establish parity: optional headers and response codes can differ. Estimates/process-local budgets are not live quotes or provider-enforced/account-wide spending caps. A planned `/v1/` URL is request metadata, not proof of executed API access or a documentation landing page.\r\n\r\n**Free MIT source/install/local planning does not include free social data.** Live execution requires the customer's own SocialMediaScraper account/key, prepaid credits and current per-operation charges. Read the linked official docs/pricing before a separately authorized paid flow. No automatic retry, pagination or top-up is implemented.\r\n\r\nUse synthetic input and trusted executables. This source app is not a ready public service: it lacks production authentication, TLS, rate limiting, slow-upload deadlines and multi-user isolation. An8192-byte input limit is not complete denial-of-service protection.\r\n\r\nThis is AI-assisted original example code with recorded actual framework tests, not a customer-adoption claim, H3 endorsement or marketplace approval. Feedback on the native validation/MCP boundary is welcome.\r\n",
+      "state": "open",
+      "stateRaw": "open",
+      "isDraft": false,
+      "author": {
+        "forge": "github",
+        "instance": "github.com",
+        "login": "aistudio12",
+        "id": "359760646",
+        "name": null,
+        "avatarUrl": "https://avatars.githubusercontent.com/u/359760646?v=4",
+        "url": "https://github.com/aistudio12",
+        "typeRaw": "User",
+        "isBotHint": false
+      },
+      "authorAssociation": "none",
+      "authorAssociationRaw": "NONE",
+      "assignees": [],
+      "reviewers": [],
+      "lastActivityAt": "2026-11-30T22:22:54.000Z",
+      "url": "https://github.com/orgs/h3js/discussions/1688",
+      "createdAt": "2026-11-30T22:22:54.000Z",
+      "updatedAt": "2026-11-30T22:22:54.000Z",
+      "labels": [],
+      "locked": false,
+      "commentCount": 0
+    },
+    {
+      "ref": {
+        "forge": "github",
+        "instance": "github.com",
+        "repo": {
+          "forge": "github",
+          "instance": "github.com",
+          "owner": "h3js",
+          "name": "h3"
+        },
+        "kind": "discussion",
+        "number": "1682",
+        "externalId": "D_kwDOErHI984AriDD"
+      },
+      "kind": "discussion",
+      "title": "Build provenance for crossws v0.4.17 and bundled ws",
+      "body": "Hello!\r\n\r\nWe are reviewing the published crossws@0.4.17 npm package as part of a software supply chain provenance assessment.\r\n\r\nCould you please clarify the exact version of ws bundled in this release and confirm whether the published npm package was built from source commit `9b16059ed8485ac6ab2b1ca577fb204b0b10a367`?\r\n\r\nFor reference, we obtained the following SHA-256 checksums from the published artifact:\r\n\r\n- npm tarball: `380e5b836c5de04c04da711717a00be1e0c51c88bdb0ed9233e058c0e5ba2719`\r\n- Bundled `dist/_chunks/libs/ws.mjs`: `bc78f9ad9e4f1576249e4e6c8cfb38a092f411215a83786c516baeb71a928eee`\r\n\r\nWe observed that the root importer in the source lockfile pins ws 8.22.0, while the complete lockfile contains multiple versions of ws. We would therefore like to confirm the exact bundled version rather than infer it from the lockfile alone.\r\n\r\nIf available, any of the following would be greatly appreciated:\r\n\r\n- A verifiable build provenance attestation.\r\n- Release build logs containing output checksums.\r\n- Source-to-output mappings or source maps.\r\n- Documented reproducible build instructions, including Node.js, pnpm, bundler versions and the build platform.\r\n\r\nThank you for your time and for maintaining crossws!",
+      "state": "open",
+      "stateRaw": "open",
+      "isDraft": false,
+      "author": {
+        "forge": "github",
+        "instance": "github.com",
+        "login": "DarrenDorr",
+        "id": "298378866",
+        "name": null,
+        "avatarUrl": "https://avatars.githubusercontent.com/u/298378866?v=4",
+        "url": "https://github.com/DarrenDorr",
+        "typeRaw": "User",
+        "isBotHint": false
+      },
+      "authorAssociation": "none",
+      "authorAssociationRaw": "NONE",
+      "assignees": [],
+      "reviewers": [],
+      "lastActivityAt": "2026-12-01T03:21:35.000Z",
+      "url": "https://github.com/orgs/h3js/discussions/1682",
+      "createdAt": "2026-11-27T09:09:10.000Z",
+      "updatedAt": "2026-12-01T03:21:35.000Z",
+      "labels": [],
+      "locked": false,
+      "commentCount": 1
+    },
+    {
+      "ref": {
+        "forge": "github",
+        "instance": "github.com",
+        "repo": {
+          "forge": "github",
+          "instance": "github.com",
+          "owner": "h3js",
+          "name": "h3"
+        },
+        "kind": "discussion",
         "number": "1600",
         "externalId": "D_kwDOErHI984AqEUg"
       },
@@ -42,52 +128,9 @@
       "labels": [],
       "locked": false,
       "commentCount": 0
-    },
-    {
-      "ref": {
-        "forge": "github",
-        "instance": "github.com",
-        "repo": {
-          "forge": "github",
-          "instance": "github.com",
-          "owner": "h3js",
-          "name": "h3"
-        },
-        "kind": "discussion",
-        "number": "1373",
-        "externalId": "D_kwDOErHI984Al4mI"
-      },
-      "kind": "discussion",
-      "title": "Idiomatic way to create a reusable auth middleware that supports both app.use() and per-route handler wrapping in H3 v2",
-      "body": "I'm building a reusable middleware library with H3 v2 and want to support two usage patterns from a single function:\r\n\r\n```ts\r\n// Pattern A: app-wide via app.use()\r\napp.use(withAuth({ role: 'user' }))\r\n\r\n// Pattern B: per-route handler wrapping (e.g. Nitro/Nuxt file routes)\r\nexport default withAuth({ role: 'user' }, async (event) => {\r\n  return event.context.authCtx\r\n})\r\n```\r\n\r\nMy current implementation returns `defineMiddleware(...)` for pattern A and `defineEventHandler({ middleware: [m], handler })` for pattern B.\r\n\r\nTwo questions:\r\n\r\n1. For pattern B, is `defineEventHandler({ middleware, handler })` the right approach, or is there a more idiomatic way to compose a pre-handler middleware with a route handler?\r\n\r\n2. For Nuxt's `server/middleware/` files, the convention is `export default defineEventHandler(...)` but pattern A returns a `Middleware` type. Is it safe/correct to export a `Middleware` directly from a Nitro server middleware file, or should it always be wrapped in `defineEventHandler`?\r\n\r\nThanks!",
-      "state": "open",
-      "stateRaw": "open",
-      "isDraft": false,
-      "author": {
-        "forge": "github",
-        "instance": "github.com",
-        "login": "targetlucked69",
-        "id": "72330740",
-        "name": "Alfred Trask",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/72330740?u=50fa4d4b7b6cc08c5a815c56a1e1144249dfbeb7&v=4",
-        "url": "https://github.com/targetlucked69",
-        "typeRaw": "User",
-        "isBotHint": false
-      },
-      "authorAssociation": "none",
-      "authorAssociationRaw": "NONE",
-      "assignees": [],
-      "reviewers": [],
-      "lastActivityAt": "2026-04-23T06:47:56.000Z",
-      "url": "https://github.com/orgs/h3js/discussions/1373",
-      "createdAt": "2026-04-22T15:24:06.000Z",
-      "updatedAt": "2026-04-23T06:47:56.000Z",
-      "labels": [],
-      "locked": false,
-      "commentCount": 1
     }
   ],
   "cursor": {
-    "token": "Y3Vyc29yOnYyOpK0MjAyNi0wNC0yMlQxNToyNDowNlrOAJeJiA=="
+    "token": "Y3Vyc29yOnYyOpK0MjAyNi0xMC0xNVQxMzozMzoxMFrOAKhFIA=="
   }
 }

@@ -419,7 +419,7 @@
       "instance": "codeberg.org",
       "login": "fogti",
       "id": "215579",
-      "name": "Έλλεν Εμίλια Άννα Zscheile",
+      "name": "Έλλεν Εμίλια Άννα Τζαϊλου",
       "avatarUrl": "https://codeberg.org/avatars/1048d39743cf88572043a4cc8e595045c2c2a4c62251ee63644af5fd25dd1ded",
       "url": "https://codeberg.org/fogti",
       "isBotHint": false
@@ -601,6 +601,15 @@
       "name": "Hrusheekesh Warnekar",
       "avatarUrl": "https://codeberg.org/avatars/a689b9f0eae86225e7e5c1048f4f046d",
       "url": "https://codeberg.org/hrushw",
+      "isBotHint": false
+    },
+    {
+      "forge": "forgejo",
+      "instance": "codeberg.org",
+      "login": "hwipl",
+      "id": "626274",
+      "avatarUrl": "https://codeberg.org/avatars/c2aa56c6054f307a812107760802f22b",
+      "url": "https://codeberg.org/hwipl",
       "isBotHint": false
     },
     {
@@ -905,16 +914,6 @@
     {
       "forge": "forgejo",
       "instance": "codeberg.org",
-      "login": "multicast",
-      "id": "844366",
-      "name": "Matej Kovac",
-      "avatarUrl": "https://codeberg.org/avatars/af84301db3f06605f1e7a13f12fd6892",
-      "url": "https://codeberg.org/multicast",
-      "isBotHint": false
-    },
-    {
-      "forge": "forgejo",
-      "instance": "codeberg.org",
       "login": "mverkleij-dlx",
       "id": "1567940",
       "avatarUrl": "https://codeberg.org/avatars/3e26323281e20242edb0800196f35d04",
@@ -937,7 +936,7 @@
       "login": "mzch",
       "id": "7781",
       "name": "Koichi MATSUMOTO",
-      "avatarUrl": "https://codeberg.org/avatars/5128a9d5ed44d5ac94b5dc68848b7aa0",
+      "avatarUrl": "https://codeberg.org/avatars/141c980be6d19d2fc7046da781b55ddbfe1ba8172cd5365e971741e82a8ece4e",
       "url": "https://codeberg.org/mzch",
       "isBotHint": false
     },
@@ -1029,16 +1028,6 @@
     {
       "forge": "forgejo",
       "instance": "codeberg.org",
-      "login": "osaigbovo",
-      "id": "787845",
-      "name": "Osaigbovo Omere",
-      "avatarUrl": "https://codeberg.org/avatars/4a14708c394e324320c3cbc13eed08c3f4198b1dcbf1cb8b00d64a7893855cff",
-      "url": "https://codeberg.org/osaigbovo",
-      "isBotHint": false
-    },
-    {
-      "forge": "forgejo",
-      "instance": "codeberg.org",
       "login": "ottpossum",
       "id": "173219",
       "avatarUrl": "https://codeberg.org/avatars/2f7cb5c777d43bcd21e8ec6ca6cc64377b3f4f4d0d0552446370508c9ab011ef",
@@ -1062,6 +1051,15 @@
       "id": "91002",
       "avatarUrl": "https://codeberg.org/avatars/d562b7736cb9ea2dee358a1e51a2ea58c65863318d725b777247bbd546a386d0",
       "url": "https://codeberg.org/patdyn",
+      "isBotHint": false
+    },
+    {
+      "forge": "forgejo",
+      "instance": "codeberg.org",
+      "login": "patka",
+      "id": "260884",
+      "avatarUrl": "https://codeberg.org/avatars/91307d3c0c0620f7e516783d7a0244d02552fb80b54ec466aef4119253bb933f",
+      "url": "https://codeberg.org/patka",
       "isBotHint": false
     },
     {
@@ -1490,7 +1488,7 @@
   ],
   "rateLimit": {
     "limit": 2000,
-    "remaining": 1965,
+    "remaining": 1966,
     "resetAt": "<now>",
     "resource": "baseline"
   }

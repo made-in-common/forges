@@ -6,24 +6,24 @@
   "response": {
     "status": 200,
     "headers": {
-      "ratelimit": "\"baseline\";r=1985;t=600",
+      "ratelimit": "\"baseline\";r=1986;t=600",
       "ratelimit-policy": "\"baseline\";q=2000;w=600"
     },
     "body": {
       "name": "forgejo",
       "commit": {
-        "id": "9ddd410a13b7dff70f3d9f883375518420b90240",
-        "message": "fix(ci): actually run the e2e tests affected by a PR as intended (#15319)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15319\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>\n",
-        "url": "https://codeberg.org/forgejo/forgejo/commit/9ddd410a13b7dff70f3d9f883375518420b90240",
+        "id": "65905bf7f43a225d3147bf811d68e888a85d80f6",
+        "message": "Update dependency webpack to v5.113.0 (forgejo) (#15556)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15556\nReviewed-by: Gusted <redacted@example.invalid>\n",
+        "url": "https://codeberg.org/forgejo/forgejo/commit/65905bf7f43a225d3147bf811d68e888a85d80f6",
         "author": {
-          "name": "patka",
+          "name": "Renovate Bot",
           "email": "redacted@example.invalid",
-          "username": "patka"
+          "username": "viceice-bot"
         },
         "committer": {
-          "name": "Mathieu Fenniak",
+          "name": "Gusted",
           "email": "redacted@example.invalid",
-          "username": "mfenniak"
+          "username": "Gusted"
         },
         "verification": {
           "verified": false,
@@ -32,7 +32,7 @@
           "signer": null,
           "payload": ""
         },
-        "timestamp": "2026-11-21T19:35:16+01:00",
+        "timestamp": "2026-12-07T14:03:37+01:00",
         "added": null,
         "removed": null,
         "modified": null

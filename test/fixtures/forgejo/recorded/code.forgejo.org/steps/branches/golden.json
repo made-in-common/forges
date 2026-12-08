@@ -1,22 +1,22 @@
 {
   "items": [
     {
+      "name": "renovate/forgejo-lxc-helpers-1.x",
+      "sha": "73c0793afec76bd8c6287a103839b384c1a03e68",
+      "isProtected": false
+    },
+    {
+      "name": "renovate/forgejo-runner-service-yq-4.x",
+      "sha": "02be34cd17b5440a1716778aea2ecb63dcbb66d3",
+      "isProtected": false
+    },
+    {
       "name": "main",
-      "sha": "dcd6b485a7ac9b96cbfbd1ef1e1d133afc31e2eb",
+      "sha": "9de539783766c849062fbe31e62f578ef8e63333",
       "isProtected": true
-    },
-    {
-      "name": "support-v12.13.x",
-      "sha": "4140a19a2e1d1d865bbe5b9e7ee13e00c8c5f6a9",
-      "isProtected": false
-    },
-    {
-      "name": "validate-1460",
-      "sha": "1d4ec9e82fc6e6d3305898b3243d134a7ee6fafb",
-      "isProtected": false
     }
   ],
-  "total": 9,
+  "total": 15,
   "cursor": {
     "nextUrl": "https://code.forgejo.org/api/v1/repos/forgejo/runner/branches?limit=3&page=2"
   }

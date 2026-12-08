@@ -6,34 +6,34 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://gitea.com/api/v1/repos/gitea/cli/commits?limit=1&page=2&sha=main&stat=false>; rel=\"next\",<https://gitea.com/api/v1/repos/gitea/cli/commits?limit=1&page=841&sha=main&stat=false>; rel=\"last\"",
-      "x-total": "841",
-      "x-total-count": "841",
+      "link": "<https://gitea.com/api/v1/repos/gitea/cli/commits?limit=1&page=2&sha=main&stat=false>; rel=\"next\",<https://gitea.com/api/v1/repos/gitea/cli/commits?limit=1&page=851&sha=main&stat=false>; rel=\"last\"",
+      "x-total": "851",
+      "x-total-count": "851",
       "x-page": "1"
     },
     "body": [
       {
-        "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/fb49fb39e4fdc353af5147ded9ae8e21736d28d9944b116d9402c30b85cdb7b0",
-        "sha": "fb49fb39e4fdc353af5147ded9ae8e21736d28d9944b116d9402c30b85cdb7b0",
-        "created": "2026-11-20T17:50:38Z",
-        "html_url": "https://gitea.com/gitea/cli/commit/fb49fb39e4fdc353af5147ded9ae8e21736d28d9944b116d9402c30b85cdb7b0",
+        "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/9cf7d40f729c96489e0257bee815d55c705b76974135ee5db14d6feefb95b773",
+        "sha": "9cf7d40f729c96489e0257bee815d55c705b76974135ee5db14d6feefb95b773",
+        "created": "2026-11-30T18:55:16Z",
+        "html_url": "https://gitea.com/gitea/cli/commit/9cf7d40f729c96489e0257bee815d55c705b76974135ee5db14d6feefb95b773",
         "commit": {
-          "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/fb49fb39e4fdc353af5147ded9ae8e21736d28d9944b116d9402c30b85cdb7b0",
+          "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/9cf7d40f729c96489e0257bee815d55c705b76974135ee5db14d6feefb95b773",
           "author": {
-            "name": "Matěj Cepl",
+            "name": "Lunny Xiao",
             "email": "redacted@example.invalid",
-            "date": "2026-11-20T17:50:38Z"
+            "date": "2026-11-30T18:55:16Z"
           },
           "committer": {
             "name": "bircni",
             "email": "redacted@example.invalid",
-            "date": "2026-11-20T17:50:38Z"
+            "date": "2026-11-30T18:55:16Z"
           },
-          "message": "fix(auth): shut down the OAuth callback server gracefully (#130)\n\nWait for callback responses before closing connections to avoid\nintermittent browser EOF errors. Bound shutdown to one second\nand cover active responses, forced closure after cancellation,\nand the complete browser response.\n\nAssisted-by: pi:gpt-6.1-sol\nCo-authored-by: bircni <redacted@example.invalid>\nReviewed-on: https://gitea.com/gitea/cli/pulls/130\nReviewed-by: bircni <redacted@example.invalid>\nCo-authored-by: Matěj Cepl <redacted@example.invalid>\n",
+          "message": "feat: add gt skill to install agent skills from repositories (preview) (#59)\n\nCo-authored-by: Lunny Xiao <redacted@example.invalid>\n",
           "tree": {
-            "url": "https://gitea.com/api/v1/repos/gitea/cli/git/trees/98bd6e5c27c2b8e5bca8ea3f2f6b18b0c6772870513f6bcedc77ac66c38ad3b0",
-            "sha": "98bd6e5c27c2b8e5bca8ea3f2f6b18b0c6772870513f6bcedc77ac66c38ad3b0",
-            "created": "2026-11-20T17:50:38Z"
+            "url": "https://gitea.com/api/v1/repos/gitea/cli/git/trees/dbffb48dc5a402143236e14b7a3b89480bf05bc6787de31a6ea9e10939852155",
+            "sha": "dbffb48dc5a402143236e14b7a3b89480bf05bc6787de31a6ea9e10939852155",
+            "created": "2026-11-30T18:55:16Z"
           },
           "verification": {
             "verified": false,
@@ -44,22 +44,22 @@
           }
         },
         "author": {
-          "id": 71724,
-          "login": "mcepl",
+          "id": 1,
+          "login": "lunny",
           "type": "User",
           "source_id": 0,
-          "full_name": "Matěj Cepl",
+          "full_name": "Lunny Xiao",
           "email": "redacted@example.invalid",
-          "avatar_url": "https://gitea.com/avatars/d3a20bec8951854eb1db68a111438a2a",
-          "html_url": "https://gitea.com/mcepl",
+          "avatar_url": "https://gitea.com/avatars/5739143ce171af62d1ff0baa027dacfd5e5ffe9c28b7b92fc4ed02d952ab1cc3",
+          "html_url": "https://gitea.com/lunny",
           "active": false,
-          "location": "",
-          "website": "",
+          "location": "Silicon Valley",
+          "website": "https://gitea.com",
           "description": "",
-          "followers_count": 1,
-          "following_count": 0,
-          "starred_repos_count": 0,
-          "username": "mcepl"
+          "followers_count": 117,
+          "following_count": 96,
+          "starred_repos_count": 365,
+          "username": "lunny"
         },
         "committer": {
           "id": 173651,
@@ -74,29 +74,97 @@
           "location": "",
           "website": "",
           "description": "",
-          "followers_count": 0,
+          "followers_count": 1,
           "following_count": 2,
           "starred_repos_count": 2,
           "username": "bircni"
         },
         "parents": [
           {
-            "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/2c36ce96a1efd1bcd06264b2f62160c49feb6fe32705c78264c45c8bd3442d25",
-            "sha": "2c36ce96a1efd1bcd06264b2f62160c49feb6fe32705c78264c45c8bd3442d25",
+            "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/44c1b9da7dcc675036377d3be5c76010ed79a9ae2a1ac50aa78cf0f3c35b7f48",
+            "sha": "44c1b9da7dcc675036377d3be5c76010ed79a9ae2a1ac50aa78cf0f3c35b7f48",
             "created": "0001-01-01T00:00:00Z"
           }
         ],
         "files": [
           {
-            "filename": "internal/app/auth_test.go",
+            "filename": "internal/app/skill.go",
+            "status": "added"
+          },
+          {
+            "filename": "internal/app/skill_command_test.go",
+            "status": "added"
+          },
+          {
+            "filename": "internal/app/skill_install.go",
+            "status": "added"
+          },
+          {
+            "filename": "internal/app/skill_integration_test.go",
+            "status": "added"
+          },
+          {
+            "filename": "internal/app/skill_list.go",
+            "status": "added"
+          },
+          {
+            "filename": "internal/app/skill_source.go",
+            "status": "added"
+          },
+          {
+            "filename": "internal/skills/agents.go",
+            "status": "added"
+          },
+          {
+            "filename": "internal/skills/skills.go",
+            "status": "added"
+          },
+          {
+            "filename": "internal/skills/skills_test.go",
+            "status": "added"
+          },
+          {
+            "filename": "internal/app/app.go",
             "status": "modified"
           },
           {
-            "filename": "internal/auth/oauth.go",
+            "filename": "internal/app/dry_run_test.go",
             "status": "modified"
           },
           {
-            "filename": "internal/auth/oauth_test.go",
+            "filename": "internal/app/extension_install.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/extensions.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/help_topics.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/validation_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/extensions/github/github.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/extensions/github/github_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/extensions.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/extensions_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/terminal/choice.go",
             "status": "modified"
           }
         ],

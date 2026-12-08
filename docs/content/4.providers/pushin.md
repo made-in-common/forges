@@ -105,6 +105,8 @@ The API has no endpoints for hooks and no documented signature scheme. For this 
 | `repos.byOwner` | ❌ | ❌ |
 | `repos.labels` | ✅ | ✅ |
 | `repos.createLabel` | ✅ | ❌ |
+| `repos.create` | ✅ | ❌ |
+| `repos.fork` | ∅ | ∅ |
 | `repos.milestones` | ❌ | ❌ |
 | `repos.issueTypes` | ∅ | ∅ |
 | `repos.collaborators` | ✅ | ❌ |

@@ -243,4 +243,70 @@ describe('transport security', () => {
     expect(provider.parseUrl('https://user:password@github.com/acme/widgets')).toBeUndefined()
     expect(provider.parseUrl('https://github.com/acme/widgets')?.repo.name).toBe('widgets')
   })
+
+  it('rejects unsafe cross-origin URLs before fetching', async () => {
+    const { fetcher, fetch } = recordingFetcher()
+
+    await expect(fetcher.json('http://service.example/items')).rejects.toThrow('Unsafe cross-origin request URL')
+    await expect(fetcher.json('https://127.0.0.1/items')).rejects.toThrow('Unsafe cross-origin request URL')
+    await expect(fetcher.json('https://[::1]/items')).rejects.toThrow('Unsafe cross-origin request URL')
+    expect(fetch).not.toHaveBeenCalled()
+  })
+
+  it('rejects a cross-origin redirect to a private IP before fetching it', async () => {
+    const { fetcher, fetch } = recordingFetcher(() => new Response(null, {
+      status: 302,
+      headers: { location: 'https://169.254.169.254/' },
+    }))
+
+    await expect(fetcher.stream('/asset')).rejects.toThrow('Unsafe cross-origin request URL')
+    expect(fetch).toHaveBeenCalledTimes(1)
+  })
+
+  it('does not resolve the configured base host', async () => {
+    const { fetch } = recordingFetcher()
+    const privateFetcher = createFetcher({ baseUrl: 'http://127.0.0.1:3000/api', fetch })
+
+    await expect(privateFetcher.json('/items')).resolves.toMatchObject({ data: {} })
+    expect(fetch).toHaveBeenCalledOnce()
+  })
+
+  it('rejects a hostname that resolves to loopback on Node', async () => {
+    const fetcher = createFetcher({ baseUrl: 'https://api.example' })
+
+    await expect(fetcher.json('https://localhost/items')).rejects.toMatchObject({
+      name: 'ForgeNetworkError',
+      message: 'Upstream host is not public',
+    })
+  })
+
+  it('keeps untrusted URLs and connection details out of errors', async () => {
+    const failed = createFetcher({
+      baseUrl: 'https://api.example',
+      fetch: async () => {
+        throw new TypeError('fetch failed', {
+          cause: Object.assign(new Error('connect ECONNREFUSED 10.0.0.1:8443'), { code: 'ECONNREFUSED' }),
+        })
+      },
+    })
+    const rejected = await failed.json('https://service.example:8443/items').catch((error: unknown) => error)
+    expect(rejected).toMatchObject({ name: 'ForgeNetworkError', message: 'Upstream host could not be reached', url: undefined })
+
+    const timedOut = createFetcher({
+      baseUrl: 'https://api.example',
+      fetch: async () => {
+        throw new DOMException('The operation was aborted due to timeout', 'TimeoutError')
+      },
+    })
+    const timeout = await timedOut.json('https://service.example:8443/items').catch((error: unknown) => error)
+    expect(timeout).toMatchObject({ name: 'ForgeTimeoutError', message: 'Upstream request timed out', url: undefined })
+
+    const responded = createFetcher({
+      baseUrl: 'https://api.example',
+      fetch: async () => new Response('{}', { status: 500 }),
+    })
+    const api = await responded.json('https://service.example:8443/items').catch((error: unknown) => error)
+    expect(api).toMatchObject({ name: 'ForgeApiError', status: 500, url: undefined })
+    expect((api as Error).message).not.toContain('service.example')
+  })
 })

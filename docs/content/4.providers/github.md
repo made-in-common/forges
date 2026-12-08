@@ -355,6 +355,8 @@ An organisation defines its issue types, and its repositories inherit them. `rep
 | `repos.byOwner` | ✅ | ✅ | ✅ | ❌ | ✅ |
 | `repos.labels` | ✅ | ✅ | ✅ | ❌ | ✅ |
 | `repos.createLabel` | ✅ | ✅ | ✅ | ❌ | ❌ |
+| `repos.create` | ✅ | ✅ | ✅ | ❌ | ❌ |
+| `repos.fork` | ✅ | ✅ | ✅ | ❌ | ❌ |
 | `repos.milestones` | ✅ | ✅ | ✅ | ❌ | ✅ |
 | `repos.issueTypes` | ✅ | ✅ | ✅ | ❌ | ❌ |
 | `repos.collaborators` | ✅ | ✅ | ✅ | ❌ | ❌ |

@@ -1,6 +1,6 @@
 import type { CapabilityPath } from './capability-table.ts'
 import type { Fetcher, FetcherOptions } from './fetch.ts'
-import type { BaseOptions, Check, CiJobRef, CiRunQuery, Comment, CommentRef, CommitCommentRef, CommitFilesInput, CompareOptions, Comparison, Cursor, DownloadAssetOptions, EventFeedOptions, ForgeEventInput, ForgeInstance, ForgeKind, Installation, ListOptions, Notification, NotificationListOptions, OwnerRepoQuery, Page, RateLimit, ReleaseAssetRef, Repo, RepoRef, ReviewRef, ReviewThread, ReviewThreadListOptions, SecurityAlertKind, SecurityAlertListOptions, Support, TextLimits, ThreadKind, ThreadQuery, ThreadRef, WebhookEventType } from './model.ts'
+import type { BaseOptions, Check, CiJobRef, CiRunQuery, Comment, CommentRef, CommitCommentRef, CommitFilesInput, CompareOptions, Comparison, Cursor, DownloadAssetOptions, EventFeedOptions, ForgeEventInput, ForgeInstance, ForgeKind, ForkOptions, Installation, ListOptions, Notification, NotificationListOptions, OwnerRepoQuery, Page, RateLimit, ReleaseAssetRef, Repo, RepoInput, RepoRef, ReviewRef, ReviewThread, ReviewThreadListOptions, SecurityAlertKind, SecurityAlertListOptions, Support, TextLimits, ThreadKind, ThreadQuery, ThreadRef, WebhookEventType } from './model.ts'
 import type {
   AuthKind,
   ChecksApi,
@@ -137,6 +137,8 @@ export interface ProviderSpec<TExtensions extends object = Record<never, never>>
     byOwnerPage?: Verb<PageOf<ReposApi['byOwner']>>
     labelsPage?: Verb<PageOf<ReposApi['labels']>>
     createLabel?: Verb<ReposApi['createLabel']>
+    create?: Verb<ReposApi['create']>
+    fork?: Verb<ReposApi['fork']>
     milestonesPage?: Verb<PageOf<ReposApi['milestones']>>
     issueTypes?: Verb<ReposApi['issueTypes']>
     collaboratorsPage?: Verb<PageOf<ReposApi['collaborators']>>
@@ -454,6 +456,19 @@ const UNTARGETED = new Set([
   'search.code',
 ])
 
+/**
+ * Refuses a name that would leave its path segment: empty, padded, `.` or `..`, or one with a slash. Only an
+ * owner may nest, as GitLab groups do, and then each of its segments is checked.
+ */
+function requireSegment(field: string, value: string, nested = false): void {
+  const segments = nested
+    ? value.split('/')
+    : [value]
+  if (value.trim() !== value || segments.some(segment => segment === '' || segment === '.' || segment === '..' || segment.includes('/') || segment.includes('\\'))) {
+    throw new TypeError(`\`${value}\` is not a repository ${field}`)
+  }
+}
+
 /** The thread kind a per-kind verb is called for, read from its arguments. */
 function kindOf(name: string, args: unknown[]): string | undefined {
   const first = args[0] as { kind?: string, thread?: { kind?: string } } | undefined
@@ -751,6 +766,20 @@ function createProvider<TOptions extends ForgeOptionsBase, TState, HasWeb extend
         ],
       }
     },
+    'repos.create': (owner: RepoRef, input: RepoInput, options?: BaseOptions) => Promise.resolve().then(() => {
+      requireSegment('owner', owner.owner, true)
+      requireSegment('name', input.name)
+      return gate('repos.create', spec.repos.create?.support, spec.repos.create?.run)(owner, input, options)
+    }),
+    'repos.fork': (repo: RepoRef, options: ForkOptions = {}) => Promise.resolve().then(() => {
+      if (options.owner !== undefined) {
+        requireSegment('owner', options.owner, true)
+      }
+      if (options.name !== undefined) {
+        requireSegment('name', options.name)
+      }
+      return gate('repos.fork', spec.repos.fork?.support, spec.repos.fork?.run)(repo, options)
+    }),
     'ci.runsPage': (repo: RepoRef, query: CiRunQuery = {}) => query.workflow?.split('/').some(segment => segment === '' || segment === '.' || segment === '..')
       ? Promise.reject(new TypeError(`\`${query.workflow}\` is not a workflow file: it has an empty, \`.\` or \`..\` segment`))
       : listRuns(repo, query),

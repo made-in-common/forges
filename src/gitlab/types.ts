@@ -52,6 +52,8 @@ export interface GitLabProjectDetail extends GitLabProject {
   default_branch?: string | null
   visibility?: string
   forked_from_project?: GitLabProject | null
+  /** `finished` once a fork or import holds its git data; `none` for a project made empty. */
+  import_status?: string
   archived?: boolean
   topics?: string[]
   web_url?: string

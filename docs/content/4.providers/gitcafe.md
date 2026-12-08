@@ -119,6 +119,8 @@ GitCafe has no releases and no notifications, so those capabilities are `'not_ap
 | `repos.byOwner` | ✅ | ✅ |
 | `repos.labels` | ✅ | ✅ |
 | `repos.createLabel` | unverified | ❌ |
+| `repos.create` | ✅ | ❌ |
+| `repos.fork` | ✅ | ❌ |
 | `repos.milestones` | ✅ | ✅ |
 | `repos.issueTypes` | ∅ | ∅ |
 | `repos.collaborators` | ✅ | ❌ |

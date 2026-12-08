@@ -7,6 +7,7 @@ import { verb } from '../define.ts'
 import { UnsupportedOperationError } from '../errors.ts'
 import { toDate } from '../utils.ts'
 import { parseAtUri, serviceDidForHost } from './atproto.ts'
+import { xrpcUrl } from './endpoint.ts'
 import { COLLECTIONS, FORGE, toNotificationReason, toThreadRef } from './normalise.ts'
 
 const NOTIFICATION_NSID = {
@@ -53,7 +54,7 @@ export function createTangledNotifications(url: string, { instance, context, fet
       query: { aud: audience, lxm: nsid },
       signal: init.signal,
     })
-    const { data } = await fetcher.json<T>(`${url}/xrpc/${nsid}`, {
+    const { data } = await fetcher.json<T>(xrpcUrl(url, nsid), {
       ...init,
       headers: { ...init.headers as Record<string, string>, authorization: `Bearer ${token}` },
     })

@@ -125,6 +125,8 @@ A project trail's page is `https://entire.com/et/<project>/-/trails/<number>`, a
 | `repos.byOwner` | ✅ | ❌ |
 | `repos.labels` | ∅ | ∅ |
 | `repos.createLabel` | ∅ | ∅ |
+| `repos.create` | ❌ | ❌ |
+| `repos.fork` | ❌ | ❌ |
 | `repos.milestones` | ∅ | ∅ |
 | `repos.issueTypes` | ∅ | ∅ |
 | `repos.collaborators` | ✅ | ❌ |

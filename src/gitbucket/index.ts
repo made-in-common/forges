@@ -127,11 +127,28 @@ const NO_DISCUSSIONS: Record<string, RedeclaredSupport> = Object.fromEntries(CAP
 
 /** Swaps in the verbs that GitBucket needs done its own way. */
 function forGitBucket(spec: GitHubSpec, { fetcher, origin }: GitHubContext): GitHubSpec {
-  const { threads, commits } = spec
+  const { threads, commits, repos } = spec
   const { merge, create, update, setLabels, addLabels, removeLabels } = threads
+  const fork = repos.fork
   const labels = labelWrites(fetcher, origin)
   return {
     ...spec,
+    repos: {
+      ...repos,
+      // GitBucket copies the repository before it answers, and keeps its name.
+      fork: fork && {
+        ...fork,
+        run: async (repo, options = {}) => {
+          if (options.name !== undefined && options.name !== repo.name) {
+            throw new UnsupportedOperationError('GitBucket forks keep the name of the repository they fork', origin)
+          }
+          return {
+            ...await fork.run(repo, options),
+            status: 'ready',
+          }
+        },
+      },
+    },
     threads: {
       ...threads,
       listPage: {

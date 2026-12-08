@@ -93,6 +93,8 @@ Upstream signs its deliveries like GitHub, with `X-Hub-Signature-256`, and sends
 | `repos.byOwner` | ✅ | ✅ |
 | `repos.labels` | ✅ | ✅ |
 | `repos.createLabel` | ✅ | ❌ |
+| `repos.create` | ✅ | ❌ |
+| `repos.fork` | ✅ | ❌ |
 | `repos.milestones` | ∅ | ∅ |
 | `repos.issueTypes` | ∅ | ∅ |
 | `repos.collaborators` | ❌ | ❌ |

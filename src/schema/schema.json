@@ -1652,6 +1652,39 @@
         }
       }
     },
+    "repos.create": {
+      "summary": "Creates an empty repository. Rejects with `UnsupportedOperationError`, before any request, for a field of `input`\nthat the forge cannot set.",
+      "write": true,
+      "account": true,
+      "params": [
+        {
+          "name": "owner",
+          "optional": false,
+          "description": "A namespace ref for the user or organisation that gets the repository, such as\n`namespaceRef(provider, 'acme')`.",
+          "schema": {
+            "$ref": "#/components/schemas/RepoRef"
+          }
+        },
+        {
+          "name": "input",
+          "optional": false,
+          "schema": {
+            "$ref": "#/components/schemas/RepoInput"
+          }
+        },
+        {
+          "name": "options",
+          "optional": true,
+          "options": true,
+          "schema": {
+            "$ref": "#/components/schemas/BaseOptions"
+          }
+        }
+      ],
+      "result": {
+        "$ref": "#/components/schemas/CreatedRepo"
+      }
+    },
     "repos.createLabel": {
       "summary": "Creates a label in a repository. A repeat rejects on most forges, because the name is taken.",
       "write": true,
@@ -1708,6 +1741,31 @@
       ],
       "result": {
         "$ref": "#/components/schemas/PageOfForgeEvent"
+      }
+    },
+    "repos.fork": {
+      "summary": "Forks a repository, into the authenticated account unless `options.owner` names another. Check `status` before\nreading the fork's contents: a `'pending'` fork can be read before its branches arrive.",
+      "write": true,
+      "account": true,
+      "params": [
+        {
+          "name": "repo",
+          "optional": false,
+          "schema": {
+            "$ref": "#/components/schemas/RepoRef"
+          }
+        },
+        {
+          "name": "options",
+          "optional": true,
+          "options": true,
+          "schema": {
+            "$ref": "#/components/schemas/ForkOptions"
+          }
+        }
+      ],
+      "result": {
+        "$ref": "#/components/schemas/CreatedRepo"
       }
     },
     "repos.get": {
@@ -5499,6 +5557,28 @@
       "description": "One week of a contributor's commit activity.",
       "x-forges-type": "ContributorWeek"
     },
+    "CreatedRepo": {
+      "type": "object",
+      "properties": {
+        "repo": {
+          "$ref": "#/components/schemas/Repo"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "ready",
+            "pending"
+          ],
+          "description": "`'ready'` once the repository holds its git data. `'pending'` where the forge may still be copying it in the background, as forks on GitHub and GitLab do: the repository can be read before its branches arrive."
+        }
+      },
+      "required": [
+        "repo",
+        "status"
+      ],
+      "description": "What `repos.create()` and `repos.fork()` made.",
+      "x-forges-type": "CreatedRepo"
+    },
     "Cursor": {
       "type": "object",
       "properties": {
@@ -6225,6 +6305,14 @@
               "$ref": "#/components/schemas/Support",
               "description": "Support for `repos.createLabel()`."
             },
+            "create": {
+              "$ref": "#/components/schemas/Support",
+              "description": "Support for `repos.create()`."
+            },
+            "fork": {
+              "$ref": "#/components/schemas/Support",
+              "description": "Support for `repos.fork()`."
+            },
             "milestones": {
               "$ref": "#/components/schemas/Support",
               "description": "Support for `repos.milestones()`."
@@ -6280,6 +6368,8 @@
             "byOwner",
             "labels",
             "createLabel",
+            "create",
+            "fork",
             "milestones",
             "issueTypes",
             "collaborators",
@@ -7187,6 +7277,21 @@
       "type": "string",
       "description": "The warning codes providers emit; providers may add codes in a minor release.",
       "x-forges-type": "ForgeWarningCode"
+    },
+    "ForkOptions": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string",
+          "description": "The user or organisation that gets the fork. Defaults to the authenticated account."
+        },
+        "name": {
+          "type": "string",
+          "description": "The fork's name. Defaults to the name of the repository it forks."
+        }
+      },
+      "description": "Options for `repos.fork()`.",
+      "x-forges-type": "ForkOptions"
     },
     "GetManyResult": {
       "anyOf": [
@@ -10501,6 +10606,26 @@
       },
       "description": "Options for `repos.get()`.",
       "x-forges-type": "RepoGetOptions"
+    },
+    "RepoInput": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "visibility": {
+          "$ref": "#/components/schemas/RepoVisibility",
+          "description": "Who can see the new repository. Left out, the forge picks its own default."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "description": "What `repos.create()` makes a repository with.",
+      "x-forges-type": "RepoInput"
     },
     "RepoPermissions": {
       "type": "object",

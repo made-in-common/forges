@@ -112,6 +112,8 @@ Deliveries of `installation.*` events become `installation` events. You register
 | `repos.byOwner` | ❌ | ❌ | ❌ | ❌ |
 | `repos.labels` | ❌ | ❌ | ❌ | ❌ |
 | `repos.createLabel` | experimental | experimental | ❌ | ❌ |
+| `repos.create` | experimental | experimental | ❌ | ❌ |
+| `repos.fork` | ∅ | ∅ | ∅ | ∅ |
 | `repos.milestones` | ❌ | ❌ | ❌ | ❌ |
 | `repos.issueTypes` | ∅ | ∅ | ∅ | ∅ |
 | `repos.collaborators` | ❌ | ❌ | ❌ | ❌ |

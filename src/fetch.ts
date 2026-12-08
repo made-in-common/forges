@@ -1,6 +1,8 @@
 import type { ForgeErrorContext } from './errors.ts'
 import type { BaseOptions, Cursor, RateLimit } from './model.ts'
+import { assertPublicHostname } from 'forges/internal/dns'
 import { AuthenticationRequiredError, ForbiddenError, forbiddenReason, ForgeApiError, ForgeNetworkError, ForgeTimeoutError, InsufficientScopeError, isSecondaryRateLimit, NotFoundError, RateLimitedError, TokenRevokedError } from './errors.ts'
+import { publicHttpsUrl } from './public-url.ts'
 
 /** The subset of `fetch` that forges needs, so a test or a runtime without a global `fetch` can supply its own. */
 export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>
@@ -8,7 +10,7 @@ export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>
 /** Options for `createFetcher()`. */
 export interface FetcherOptions {
   baseUrl: string
-  /** Injected for tests and for runtimes with a non-global fetch. */
+  /** Injected for tests and for runtimes with a non-global fetch. A supplied transport owns its DNS and connection policy. */
   fetch?: FetchLike
   /**
    * Timeout in milliseconds (headers only for streams).
@@ -510,9 +512,39 @@ export function createFetcher(options: FetcherOptions): Fetcher {
     return target.toString()
   }
 
+  async function assertUntrustedDestination(target: URL, context: ForgeErrorContext, signal: AbortSignal): Promise<void> {
+    if (!publicHttpsUrl(target)) {
+      throw new TypeError('Unsafe cross-origin request URL')
+    }
+    // A supplied transport owns its DNS and connection policy.
+    if (!options.fetch) {
+      try {
+        await abortable(assertPublicHostname(target.hostname), signal)
+      }
+      catch (error) {
+        if (error instanceof Error && error.name === 'TimeoutError') {
+          throw new ForgeTimeoutError('Upstream request timed out', timeout, context)
+        }
+        if (signal.aborted) {
+          throw error
+        }
+        throw new ForgeNetworkError('Upstream host is not public', context)
+      }
+    }
+  }
+
   async function send(url: string, options_: RequestOptions, attempt: number, authenticated = true, download = false, redirects = 0, streaming = false, follow = false): Promise<Response> {
     const target = assertUrl(new URL(url))
-    const trusted = authenticated && target.origin === baseOrigin
+    const trustedOrigin = target.origin === baseOrigin
+    const untrusted = !trustedOrigin
+    const requestContext = {
+      ...options.context,
+      ...untrusted
+        ? {}
+        : { url },
+      method: options_.method ?? 'GET',
+    }
+    const trusted = authenticated && trustedOrigin
     const controller = streaming
       ? new AbortController()
       : undefined
@@ -522,6 +554,15 @@ export function createFetcher(options: FetcherOptions): Fetcher {
     const signals = [controller?.signal ?? AbortSignal.timeout(timeout)]
     if (options_.signal) {
       signals.push(options_.signal)
+    }
+    if (untrusted) {
+      try {
+        await assertUntrustedDestination(target, requestContext, anySignal(signals))
+      }
+      catch (error) {
+        clearTimeout(timer)
+        throw error
+      }
     }
     const headers = new Headers(trusted ? options.headers : undefined)
     for (const [key, value] of Object.entries(trusted
@@ -560,12 +601,18 @@ export function createFetcher(options: FetcherOptions): Fetcher {
         throw options_.signal.reason ?? cause
       }
       if (cause instanceof Error && (cause.name === 'TimeoutError' || cause.name === 'AbortError')) {
+        if (untrusted) {
+          throw new ForgeTimeoutError('Upstream request timed out', timeout, requestContext)
+        }
         throw new ForgeTimeoutError(
           `Request to ${url} timed out after ${timeout}ms`,
           timeout,
-          { ...options.context, url, method: options_.method ?? 'GET' },
+          requestContext,
           { cause },
         )
+      }
+      if (untrusted) {
+        throw new ForgeNetworkError('Upstream host could not be reached', requestContext)
       }
       const inner = cause instanceof Error
         ? cause.cause as { code?: unknown, message?: unknown } | undefined
@@ -579,7 +626,7 @@ export function createFetcher(options: FetcherOptions): Fetcher {
           : String(cause)}${typeof reason === 'string' && reason
           ? ` (${reason})`
           : ''}`,
-        { ...options.context, url, method: options_.method ?? 'GET' },
+        requestContext,
         { cause },
       )
     }
@@ -596,6 +643,21 @@ export function createFetcher(options: FetcherOptions): Fetcher {
     }
     if (follow && response.redirected && response.url) {
       const final = assertUrl(new URL(response.url))
+      try {
+        if (final.origin !== baseOrigin) {
+          const signal = options_.signal
+            ? anySignal([
+                AbortSignal.timeout(timeout),
+                options_.signal,
+              ])
+            : AbortSignal.timeout(timeout)
+          await assertUntrustedDestination(final, requestContext, signal)
+        }
+      }
+      catch {
+        await response.body?.cancel()
+        throw new TypeError('Unsafe request redirect')
+      }
       if ((final.origin !== target.origin && !download) || (target.protocol === 'https:' && final.protocol !== 'https:')) {
         await response.body?.cancel()
         throw new TypeError('Unsafe request redirect')
@@ -654,7 +716,8 @@ export function createFetcher(options: FetcherOptions): Fetcher {
 
     const text = await response.text()
     const body = text.slice(0, BODY_EXCERPT_LENGTH)
-    const context = { ...options.context, url, method: options_.method ?? 'GET' }
+    const context = requestContext
+    const targetName = untrusted ? 'an untrusted upstream' : url
 
     const credentialed = (trusted && options.authenticated) || headers.has('authorization')
     if (response.status === 401) {
@@ -667,7 +730,7 @@ export function createFetcher(options: FetcherOptions): Fetcher {
     }
 
     if (response.status === 404) {
-      throw new NotFoundError(`Nothing found at ${options_.method ?? 'GET'} ${url}, or the credential cannot see it`, 404, body, context)
+      throw new NotFoundError(`Nothing found at ${options_.method ?? 'GET'} ${targetName}, or the credential cannot see it`, 404, body, context)
     }
 
     if (isRateLimited(response, budget, text)) {
@@ -708,7 +771,7 @@ export function createFetcher(options: FetcherOptions): Fetcher {
     }
 
     throw new ForgeApiError(
-      `Forge responded with ${response.status} for ${options_.method ?? 'GET'} ${url}`,
+      `Forge responded with ${response.status} for ${options_.method ?? 'GET'} ${targetName}`,
       response.status,
       body,
       context,

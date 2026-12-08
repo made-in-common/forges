@@ -1,8 +1,8 @@
 import type { ProviderContext, ProviderDefinition, ProviderFactoryFunction, ProviderSpec } from '../define.ts'
-import type { BaseOptions, ChangedFile, Commit, CommitQuery, FileContent, FileOptions, OwnerRepoQuery, Page, Repo, RepoQuery, RepoRef, TreeEntry, TreeOptions } from '../model.ts'
+import type { BaseOptions, ChangedFile, Commit, CommitQuery, CreatedRepo, FileContent, FileOptions, OwnerRepoQuery, Page, Repo, RepoQuery, RepoRef, TreeEntry, TreeOptions } from '../model.ts'
 import type { ForgeOptionsBase, TokenAuth, VerbScopes } from '../provider.ts'
 import type { ForgeVerb } from '../supports.ts'
-import type { ArtifactsCommit, ArtifactsEnvelope, ArtifactsNamespace, ArtifactsRepository, ArtifactsTreeEntry } from './types.ts'
+import type { ArtifactsCommit, ArtifactsCreatedRepository, ArtifactsEnvelope, ArtifactsNamespace, ArtifactsRepository, ArtifactsTreeEntry } from './types.ts'
 import { isSha, toFileContent } from '../contents.ts'
 import { defineForgeProvider, perKind, verb } from '../define.ts'
 import { ForgeError, NotFoundError, UnsupportedOperationError } from '../errors.ts'
@@ -106,6 +106,25 @@ function setupArtifacts({ options, origin, fetcher }: ProviderContext<Cloudflare
       return state as ListState
     }
     throw new ForgeError('The cursor did not come from repos.list() on Cloudflare Artifacts', origin)
+  }
+
+  /** The repository token is a git credential, not forge data, so it never leaves the provider, not even in `raw`. */
+  async function created(namespace: string, path: string, body: Record<string, unknown>, signal?: AbortSignal, parent?: RepoRef): Promise<CreatedRepo> {
+    const { token: _token, ...raw } = (await fetcher.json<ArtifactsEnvelope<ArtifactsCreatedRepository>>(path, { method: 'POST', json: body, signal })).data.result
+    const repo = toRepo(origin, namespace, raw)
+    return {
+      // The fork response names no source, so the parent comes from the call.
+      repo: parent
+        ? {
+            ...repo,
+            isFork: true,
+            parent: { ...origin, owner: parent.owner, name: parent.name },
+          }
+        : repo,
+      status: raw.status === undefined || raw.status === 'ready'
+        ? 'ready'
+        : 'pending',
+    }
   }
 
   /** One namespace at a time, so a page holds the repositories of one namespace. */
@@ -381,6 +400,21 @@ function setupArtifacts({ options, origin, fetcher }: ProviderContext<Cloudflare
       get: verb(true, async (repo, getOptions) => toRepo(origin, repo.owner, (await result<ArtifactsRepository>(repoPath(repo), undefined, getOptions?.signal)).result)),
       listPage: verb(true, listRepos),
       byOwnerPage: verb(true, (owner, query = {}) => reposIn(owner.owner, query, query.cursor?.token)),
+      create: verb(true, async (owner, input, createOptions) => {
+        if (input.visibility && input.visibility !== 'private') {
+          throw new UnsupportedOperationError('Every Cloudflare Artifacts repository is private', origin)
+        }
+        return created(owner.owner, `${namespacePath(owner.owner)}/repos`, { name: input.name, description: input.description }, createOptions?.signal)
+      }),
+      fork: verb(true, async (repo, forkOptions = {}) => {
+        if (forkOptions.owner !== undefined && forkOptions.owner !== repo.owner) {
+          throw new UnsupportedOperationError('Cloudflare Artifacts forks a repository into its own namespace', origin)
+        }
+        if (forkOptions.name === undefined || forkOptions.name === repo.name) {
+          throw new UnsupportedOperationError('A fork on Cloudflare Artifacts sits beside its source, so it needs a name of its own', origin)
+        }
+        return created(repo.owner, `${repoPath(repo)}/fork`, { name: forkOptions.name }, forkOptions.signal, repo)
+      }),
     },
     threads: {
       get: perKind({}, noThreads),
@@ -423,7 +457,13 @@ export const cloudflareArtifacts: ProviderFactoryFunction<CloudflareArtifactsOpt
   define({ ...options, instance: options.instance ?? `${options.accountId}.artifacts.cloudflare.net` })
 
 /** Scope requirements for a Cloudflare Artifacts operation. */
-function cloudflareArtifactsScopesFor(_verb: ForgeVerb): VerbScopes {
+function cloudflareArtifactsScopesFor(verb: ForgeVerb): VerbScopes {
+  if (verb === 'repos.create' || verb === 'repos.fork') {
+    return {
+      permissions: { Artifacts: 'write' },
+      note: 'A Cloudflare API token with Artifacts > Edit',
+    }
+  }
   return {
     permissions: { Artifacts: 'read' },
     note: 'A Cloudflare API token with Artifacts > Read, which covers every read',

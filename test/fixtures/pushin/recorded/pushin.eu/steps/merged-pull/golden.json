@@ -10,11 +10,11 @@
         "name": "pushin-cli"
       },
       "kind": "pull_request",
-      "number": "27",
-      "externalId": "iss_0357qI1Ry9YsinItYOHzc3"
+      "number": "28",
+      "externalId": "iss_035BrvrCbywnfgWQdIAl4B"
     },
     "kind": "pull_request",
-    "title": "Accept explicit GitHub imports",
+    "title": "Add `pun update` to update the CLI",
     "state": "merged",
     "stateRaw": "merged",
     "isDraft": false,
@@ -31,16 +31,16 @@
     "assignees": [],
     "reviewers": [],
     "labels": [],
-    "url": "https://pushin.eu/pjullrich/pushin-cli/pulls/27",
-    "createdAt": "2026-12-02T18:24:46.607Z",
-    "updatedAt": "2026-12-02T18:24:52.176Z",
-    "closedAt": "2026-12-02T18:24:52.147Z",
-    "mergedAt": "2026-12-02T18:24:52.147Z",
-    "lastActivityAt": "2026-12-02T18:24:52.176Z",
+    "url": "https://pushin.eu/pjullrich/pushin-cli/pulls/28",
+    "createdAt": "2026-12-09T19:57:14.688Z",
+    "updatedAt": "2026-12-09T19:59:51.980Z",
+    "closedAt": "2026-12-09T19:59:51.946Z",
+    "mergedAt": "2026-12-09T19:59:51.946Z",
+    "lastActivityAt": "2026-12-09T19:59:51.980Z",
     "branches": {
       "head": {
-        "ref": "explicit-github-import",
-        "sha": "ca5b8447ff0824e87cb84bf41b383ef5bd5166b4"
+        "ref": "info/pun-655-cli-update",
+        "sha": "08365126b0605c05dd214da1fb15aacedd52efcf"
       },
       "base": {
         "ref": "main"
@@ -58,11 +58,11 @@
         "name": "pushin-cli"
       },
       "kind": "pull_request",
-      "number": "27",
-      "externalId": "iss_0357qI1Ry9YsinItYOHzc3"
+      "number": "28",
+      "externalId": "iss_035BrvrCbywnfgWQdIAl4B"
     },
     "kind": "pull_request",
-    "title": "Accept explicit GitHub imports",
+    "title": "Add `pun update` to update the CLI",
     "state": "merged",
     "stateRaw": "merged",
     "isDraft": false,
@@ -79,16 +79,16 @@
     "assignees": [],
     "reviewers": [],
     "labels": [],
-    "url": "https://pushin.eu/pjullrich/pushin-cli/pulls/27",
-    "createdAt": "2026-12-02T18:24:46.607Z",
-    "updatedAt": "2026-12-02T18:24:52.176Z",
-    "closedAt": "2026-12-02T18:24:52.147Z",
-    "mergedAt": "2026-12-02T18:24:52.147Z",
-    "lastActivityAt": "2026-12-02T18:24:52.176Z",
+    "url": "https://pushin.eu/pjullrich/pushin-cli/pulls/28",
+    "createdAt": "2026-12-09T19:57:14.688Z",
+    "updatedAt": "2026-12-09T19:59:51.980Z",
+    "closedAt": "2026-12-09T19:59:51.946Z",
+    "mergedAt": "2026-12-09T19:59:51.946Z",
+    "lastActivityAt": "2026-12-09T19:59:51.980Z",
     "branches": {
       "head": {
-        "ref": "explicit-github-import",
-        "sha": "ca5b8447ff0824e87cb84bf41b383ef5bd5166b4"
+        "ref": "info/pun-655-cli-update",
+        "sha": "08365126b0605c05dd214da1fb15aacedd52efcf"
       },
       "base": {
         "ref": "main"

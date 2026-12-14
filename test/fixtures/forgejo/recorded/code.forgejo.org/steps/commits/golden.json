@@ -10,6 +10,68 @@
           "owner": "forgejo",
           "name": "runner"
         },
+        "sha": "e5c5a19665648550c01eec099e030e2dba4c3a69"
+      },
+      "sha": "e5c5a19665648550c01eec099e030e2dba4c3a69",
+      "message": "Update go toolchain directive to v1.26.12 [SECURITY] (#1827)\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1827\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>\n",
+      "author": {
+        "actor": {
+          "forge": "forgejo",
+          "instance": "code.forgejo.org",
+          "login": "viceice-bot",
+          "id": "163",
+          "avatarUrl": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
+          "url": "https://code.forgejo.org/viceice-bot",
+          "typeRaw": "user",
+          "isBotHint": false
+        },
+        "name": "Renovate Bot",
+        "email": "redacted@example.invalid",
+        "date": "2026-12-12T01:52:34.000Z"
+      },
+      "committer": {
+        "actor": {
+          "forge": "forgejo",
+          "instance": "code.forgejo.org",
+          "login": "mfenniak",
+          "id": "1324",
+          "name": "Mathieu Fenniak",
+          "avatarUrl": "https://code.forgejo.org/avatars/02690dbc4a237b1617d46226d6132729cd0a2534d161edd6f7788708b68654c8",
+          "url": "https://code.forgejo.org/mfenniak",
+          "typeRaw": "user",
+          "isBotHint": false
+        },
+        "name": "Mathieu Fenniak",
+        "email": "redacted@example.invalid",
+        "date": "2026-12-12T01:52:34.000Z"
+      },
+      "parents": [
+        "9de539783766c849062fbe31e62f578ef8e63333"
+      ],
+      "url": "https://code.forgejo.org/forgejo/runner/commit/e5c5a19665648550c01eec099e030e2dba4c3a69",
+      "stats": {
+        "additions": 1,
+        "deletions": 1,
+        "total": 2
+      },
+      "files": [
+        {
+          "path": "go.mod",
+          "status": "modified",
+          "statusRaw": "modified"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "code.forgejo.org",
+          "owner": "forgejo",
+          "name": "runner"
+        },
         "sha": "9de539783766c849062fbe31e62f578ef8e63333"
       },
       "sha": "9de539783766c849062fbe31e62f578ef8e63333",
@@ -133,87 +195,9 @@
           "statusRaw": "modified"
         }
       ]
-    },
-    {
-      "ref": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "repo": {
-          "forge": "forgejo",
-          "instance": "code.forgejo.org",
-          "owner": "forgejo",
-          "name": "runner"
-        },
-        "sha": "141cae9de4e13c32c489d99b94bdffa38ca0a431"
-      },
-      "sha": "141cae9de4e13c32c489d99b94bdffa38ca0a431",
-      "message": "fix: prevent the usage of unsanitized user data in step script path names (#1825)\n\nCurrently Forgejo Runner creates scripts for a step's `run:...` in a filename based upon the step's `id`.  This value isn't sanitized at all, which allows it to contain path traversal elements.  The security team has been informed that combined with a private docker vulnerability, this behaviour can be chained together to create a container escape and mutate data in the runner's host environment.  It's also probably bad for a host-based executor.\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1825\nReviewed-by: Michael Kriese <redacted@example.invalid>\n",
-      "author": {
-        "actor": {
-          "forge": "forgejo",
-          "instance": "code.forgejo.org",
-          "login": "mfenniak",
-          "id": "1324",
-          "name": "Mathieu Fenniak",
-          "avatarUrl": "https://code.forgejo.org/avatars/02690dbc4a237b1617d46226d6132729cd0a2534d161edd6f7788708b68654c8",
-          "url": "https://code.forgejo.org/mfenniak",
-          "typeRaw": "user",
-          "isBotHint": false
-        },
-        "name": "Mathieu Fenniak",
-        "email": "redacted@example.invalid",
-        "date": "2026-12-01T16:37:43.000Z"
-      },
-      "committer": {
-        "actor": {
-          "forge": "forgejo",
-          "instance": "code.forgejo.org",
-          "login": "mfenniak",
-          "id": "1324",
-          "name": "Mathieu Fenniak",
-          "avatarUrl": "https://code.forgejo.org/avatars/02690dbc4a237b1617d46226d6132729cd0a2534d161edd6f7788708b68654c8",
-          "url": "https://code.forgejo.org/mfenniak",
-          "typeRaw": "user",
-          "isBotHint": false
-        },
-        "name": "Mathieu Fenniak",
-        "email": "redacted@example.invalid",
-        "date": "2026-12-01T16:37:43.000Z"
-      },
-      "parents": [
-        "bd79bf52ccd7d978be04bc50c81cb66dfd411d10"
-      ],
-      "url": "https://code.forgejo.org/forgejo/runner/commit/141cae9de4e13c32c489d99b94bdffa38ca0a431",
-      "stats": {
-        "additions": 30,
-        "deletions": 3,
-        "total": 33
-      },
-      "files": [
-        {
-          "path": "act/runner/run_context.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "act/runner/step.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "act/runner/step_run.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "act/runner/step_run_test.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        }
-      ]
     }
   ],
-  "total": 2516,
+  "total": 2517,
   "cursor": {
     "nextUrl": "https://code.forgejo.org/api/v1/repos/forgejo/runner/commits?limit=3&page=2"
   }

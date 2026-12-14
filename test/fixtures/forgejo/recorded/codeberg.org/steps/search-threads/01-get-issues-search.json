@@ -6,25 +6,93 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://codeberg.org/api/v1/repos/issues/search?limit=3&owner=forgejo&page=2&q=fix&state=all>; rel=\"next\",<https://codeberg.org/api/v1/repos/issues/search?limit=3&owner=forgejo&page=2359&q=fix&state=all>; rel=\"last\"",
+      "link": "<https://codeberg.org/api/v1/repos/issues/search?limit=3&owner=forgejo&page=2&q=fix&state=all>; rel=\"next\",<https://codeberg.org/api/v1/repos/issues/search?limit=3&owner=forgejo&page=2379&q=fix&state=all>; rel=\"last\"",
       "ratelimit": "\"baseline\";r=1921;t=600",
       "ratelimit-policy": "\"baseline\";q=2000;w=600",
-      "x-total-count": "7076"
+      "x-total-count": "7137"
     },
     "body": [
       {
-        "id": 8526005,
-        "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/pulls/15561",
-        "html_url": "https://codeberg.org/forgejo/forgejo/pulls/15561",
-        "number": 15561,
+        "id": 8622896,
+        "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/issues/15671",
+        "html_url": "https://codeberg.org/forgejo/forgejo/issues/15671",
+        "number": 15671,
         "user": {
-          "id": 1712745,
-          "login": "pansay",
+          "id": 1088939,
+          "login": "thomass",
           "source_id": 0,
           "full_name": "",
           "email": "redacted@example.invalid",
-          "avatar_url": "https://codeberg.org/avatars/04d51a8d753b6a85359b4210fb2b6f1e",
-          "html_url": "https://codeberg.org/pansay",
+          "avatar_url": "https://codeberg.org/avatars/2ce4402eeccee2e97ac8a2b928aad1e8",
+          "html_url": "https://codeberg.org/thomass",
+          "active": false,
+          "location": "",
+          "pronouns": "",
+          "website": "",
+          "description": "",
+          "followers_count": 0,
+          "following_count": 1,
+          "starred_repos_count": 2,
+          "username": "thomass"
+        },
+        "original_author": "",
+        "original_author_id": 0,
+        "title": "bug: job whose runner died keeps its dependent jobs blocked, run never finishes",
+        "body": "### Can you reproduce the bug on the Forgejo test instance?\n\nNo, I can't try it on the test instance for some reason\n\n### Description\n\nIf a runner dies while running a job, Forgejo marks that job as failed after the zombie timeout, but the jobs that depend on it never move on. The run stays open until the abandoned job cleanup cancels it 24h later. With a concurrency group that also blocks every later run of the repo; we had one repo stuck for 28h after a node reboot.\r\n\r\nReproduced on our instance:\r\n\r\n1. Push this workflow:\r\n\r\n   ```yaml\r\n   on: [push]\r\n   jobs:\r\n     a:\r\n       runs-on: docker\r\n       steps:\r\n         - run: sleep 600\r\n     b:\r\n       needs: a\r\n       if: always()\r\n       runs-on: docker\r\n       steps:\r\n         - run: echo done\r\n   ```\r\n\r\n2. While job `a` runs, kill the runner (I used `kill -9` on the runner process, it restarted right away).\r\n3. Wait for the zombie timeout (10 min by default).\r\n\r\n**Expected:** `a` is failed, `b` runs (it has `if: always()`), the run finishes.\r\n\r\n**Actual:** `a` is failed, `b` stays blocked, the run stays \"blocked\". Nothing changed after that; I watched it for 35 minutes, then cancelled it.\r\n\r\nWith reusable workflows (`jobs.x.uses: ...`) it's the same, only there the calling job stays open and the run shows \"running\". That's how we hit it.\r\n\r\nCancelling the run by API ends it right away, so a small cron job doing that is my workaround for now. #15405 reported this before but was closed without a fix.\n\n### Forgejo Version\n\n17.0.3\n\n### How are you running Forgejo?\n\nKubernetes, official helm chart, rootless image. Runner 13.3.0 in a pod with docker-in-docker.\n\n### Logs\n\nRunner, after it lost the connection during a node reboot (the case where we first saw it):\r\n\r\n```\r\nlevel=error msg=\"unable to send final job logs and status: All attempts fail: ... connection refused\"\r\n```\n\n### Database\n\nSQLite\n\n",
+        "ref": "",
+        "assets": [],
+        "labels": [
+          {
+            "id": 201022,
+            "name": "bug/new-report",
+            "exclusive": true,
+            "is_archived": false,
+            "color": "e11d21",
+            "description": "bug has just been reported and need triage (default label on issue creation)",
+            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/labels/201022"
+          },
+          {
+            "id": 96148,
+            "name": "code/actions",
+            "exclusive": false,
+            "is_archived": false,
+            "color": "eb6420",
+            "description": "Forgejo Actions feature",
+            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/labels/96148"
+          }
+        ],
+        "milestone": null,
+        "assignee": null,
+        "assignees": null,
+        "state": "open",
+        "is_locked": false,
+        "comments": 0,
+        "created_at": "2026-12-14T19:46:52+01:00",
+        "updated_at": "2026-12-14T21:44:19+01:00",
+        "closed_at": null,
+        "due_date": null,
+        "pull_request": null,
+        "repository": {
+          "id": 73144,
+          "name": "forgejo",
+          "owner": "forgejo",
+          "full_name": "forgejo/forgejo"
+        },
+        "pin_order": 0
+      },
+      {
+        "id": 8616659,
+        "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/issues/15667",
+        "html_url": "https://codeberg.org/forgejo/forgejo/issues/15667",
+        "number": 15667,
+        "user": {
+          "id": 561073,
+          "login": "BoBeR182",
+          "source_id": 0,
+          "full_name": "",
+          "email": "redacted@example.invalid",
+          "avatar_url": "https://codeberg.org/avatars/16856b6f6387cfd3a880305d8565d615",
+          "html_url": "https://codeberg.org/BoBeR182",
           "active": false,
           "location": "",
           "pronouns": "",
@@ -33,31 +101,36 @@
           "followers_count": 0,
           "following_count": 0,
           "starred_repos_count": 0,
-          "username": "pansay"
+          "username": "BoBeR182"
         },
         "original_author": "",
         "original_author_id": 0,
-        "title": "fix(api): return 422 when creating a team without units",
-        "body": "`POST /api/v1/orgs/{org}/teams` without `units` or `units_map` (and a non-admin permission) returned a 500 Internal Server Error. This is invalid input, so it now returns 422 Unprocessable Entity, as the swagger docs already state. A side effect: the error message is now shown to the user instead of being hidden behind a generic 500.\n\nFixes #15523\n\n## Checklist\n\nThe [contributor guide](https://forgejo.org/docs/next/contributor/) contains information that will be helpful to first time contributors. All work and communication must conform to Forgejo's [AI Agreement](https://codeberg.org/forgejo/governance/src/branch/main/AIAgreement.md). There also are a few [conditions for merging Pull Requests in Forgejo repositories](https://codeberg.org/forgejo/governance/src/branch/main/PullRequestsAgreement.md). You are also welcome to join the [Forgejo development chatroom](https://matrix.to/#/#forgejo-development:matrix.org).\n\n### Compliance\n\n- [x] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\n\n### Tests for Go changes\n\n- I added test coverage for Go changes...\n  - [ ] in their respective `*_test.go` for unit tests.\n  - [x] in the `tests/integration` directory if it involves interactions with a live Forgejo server.\n- I ran...\n  - [x] `make pr-go` before pushing\n\n### Documentation\n\n- [ ] I created a pull request [to the documentation](https://codeberg.org/forgejo/docs) to explain to Forgejo users how to use this change.\n- [x] I did not document these changes and I do not expect someone else to do it.\n\n### Release notes\n\n- [x] This change will be noticed by a Forgejo user or admin (feature, bug fix, performance, etc.). I suggest to include a release note for this change.\n- [ ] This change is not visible to a Forgejo user or admin (refactor, dependency upgrade, etc.). I think there is no need to add a release note for this change.",
+        "title": "bug: [API] POST /repos/{owner}/{repo}/releases leaves created_unix = 0",
+        "body": "### Can you reproduce the bug on the Forgejo test instance?\n\nNo, I can't try it on the test instance for some reason\n\n### Description\n\n### Summary\r\n\r\n   Creating a release through the REST API stores `created_unix = 0` for the new\r\n   row. `GET /releases` then reports `created_at`/`published_at` as the Unix epoch\r\n   (rendered in the server timezone), and the Releases page — ordered by\r\n   `created_unix DESC` — sorts it last. A repo whose older release was created via\r\n   the web form and has a real timestamp therefore shows the oldest version first\r\n   and the newest last. Deleting and re-creating via the API does not repair the\r\n   row; web-form creation does set a real timestamp.\r\n\r\n   ### Environment\r\n\r\n   - Forgejo `17.0.3+gitea-1.22.0` (`GET /api/v1/version`)\r\n   - MariaDB (MySQL protocol)\r\n   - Tag pushed with git, release created with the API\r\n\r\n   ### Repro\r\n\r\n   ```bash\r\n   # tag already pushed (git push origin v1.2.3)\r\n   curl -s -X POST -H \"Authorization: token $TOKEN\" \\\r\n     -H \"Content-Type: application/json\" \\\r\n     -d '{\"tag_name\":\"v1.2.3\",\"name\":\"v1.2.3\",\"body\":\"notes\",\"draft\":false,\"prerelease\":false}' \\\r\n     https://forgejo.example/api/v1/repos/OWNER/REPO/releases\r\n\r\n   curl -s -H \"Authorization: token $TOKEN\" \\\r\n     https://forgejo.example/api/v1/repos/OWNER/REPO/releases\r\n ```\r\n\r\n ### Expected\r\n\r\n created_at is the creation time (or the tag date), created_unix > 0, and\r\n the release sorts first.\r\n\r\n ### Actual\r\n\r\n ```json\r\n   {\"tag_name\":\"v1.2.3\",\"created_at\":\"1969-12-31T19:00:00-05:00\",\r\n    \"published_at\":\"1969-12-31T19:00:00-05:00\"}\r\n ```\r\n\r\n ```sql\r\n   SELECT tag_name, created_unix FROM `release` ORDER BY created_unix DESC;\r\n   -- v1.2.3 | 0            <- API-created: epoch, sorts last\r\n   -- v1.1.0 | 1797130281   <- real timestamp\r\n   -- v1.0.0 | 1797065446   <- web-form creation\r\n ```\r\n\r\n ### Impact\r\n\r\n Wrong Releases ordering for automated repos, 1970 dates for API consumers and\r\n changelogs, and no re-create workaround.\r\n\r\n ### Workaround\r\n\r\n Create through the web form, or patch release.created_unix after the API\r\n create.\r\n\r\n ### Proposed fix\r\n\r\n Set CreatedUnix explicitly in the API CreateRelease handler as the web path\r\n does (or default 0 to time.Now().Unix() in the model), plus a test that the\r\n created release has created_at > 0 and lists first. A backfill for existing\r\n created_unix = 0 rows would repair affected instances.\n\n### Forgejo Version\n\n17.0.3\n\n### How are you running Forgejo?\n\nAUR package\n\n### Logs\n\n_No response_\n\n### Database\n\nMySQL\n\n",
         "ref": "",
         "assets": [],
-        "labels": [],
+        "labels": [
+          {
+            "id": 201022,
+            "name": "bug/new-report",
+            "exclusive": true,
+            "is_archived": false,
+            "color": "e11d21",
+            "description": "bug has just been reported and need triage (default label on issue creation)",
+            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/labels/201022"
+          }
+        ],
         "milestone": null,
         "assignee": null,
         "assignees": null,
         "state": "open",
         "is_locked": false,
-        "comments": 2,
-        "created_at": "2026-12-07T16:33:27+01:00",
-        "updated_at": "2026-12-07T16:35:51+01:00",
+        "comments": 0,
+        "created_at": "2026-12-14T07:19:51+01:00",
+        "updated_at": "2026-12-14T07:19:51+01:00",
         "closed_at": null,
         "due_date": null,
-        "pull_request": {
-          "merged": false,
-          "merged_at": null,
-          "draft": false,
-          "html_url": "https://codeberg.org/forgejo/forgejo/pulls/15561"
-        },
+        "pull_request": null,
         "repository": {
           "id": 73144,
           "name": "forgejo",
@@ -67,64 +140,52 @@
         "pin_order": 0
       },
       {
-        "id": 8523818,
-        "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/pulls/15560",
-        "html_url": "https://codeberg.org/forgejo/forgejo/pulls/15560",
-        "number": 15560,
+        "id": 8614424,
+        "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/pulls/15661",
+        "html_url": "https://codeberg.org/forgejo/forgejo/pulls/15661",
+        "number": 15661,
         "user": {
-          "id": 514987,
-          "login": "hloth",
+          "id": 141082,
+          "login": "viceice-bot",
           "source_id": 0,
-          "full_name": "Viktor Shchelochkov",
+          "full_name": "",
           "email": "redacted@example.invalid",
-          "avatar_url": "https://codeberg.org/avatars/4ca3d6414ec856f53bccfee09dd215335a3ff455e768d53ac1effcd476d8bfd1",
-          "html_url": "https://codeberg.org/hloth",
+          "avatar_url": "https://codeberg.org/avatars/b25a3a294c6f5514eb9f56b9c808425d05578e5f414b0d36ac88ade50e166d02",
+          "html_url": "https://codeberg.org/viceice-bot",
           "active": false,
           "location": "",
           "pronouns": "",
-          "website": "https://hloth.dev",
-          "description": "Find me at <u>[git.hloth.dev](https://git.hloth.dev/hloth)</u>!",
-          "followers_count": 0,
-          "following_count": 0,
-          "starred_repos_count": 0,
-          "username": "hloth"
+          "website": "",
+          "description": "I'm a bot from @viceice",
+          "followers_count": 6,
+          "following_count": 1,
+          "starred_repos_count": 2,
+          "username": "viceice-bot"
         },
         "original_author": "",
         "original_author_id": 0,
-        "title": "fix(ui): consistent spacing of checkbox descriptions in admin user settings",
-        "body": "The checkboxes in the admin user settings still used the legacy Fomantic markup, with the descriptions placed after the checkbox. They were spaced differently from the same options in the user's own profile settings (\"Hide email address\", \"Bot account\"), which already use the fieldset markup. They all now use the fieldset markup.\r\n\r\n| Before  | After  |\r\n|---------|---------|\r\n| ![admin-user-edit](/attachments/0a5f1e0a-a079-4053-bc98-632de14b8c18) | ![admin-user-edit](/attachments/7f225169-743a-4ae0-af7f-b17304434ec8) |\r\n\r\n## Checklist\r\n\r\nThe [contributor guide](https://forgejo.org/docs/next/contributor/) contains information that will be helpful to first time contributors. All work and communication must conform to Forgejo's [AI Agreement](https://codeberg.org/forgejo/governance/src/branch/main/AIAgreement.md). There also are a few [conditions for merging Pull Requests in Forgejo repositories](https://codeberg.org/forgejo/governance/src/branch/main/PullRequestsAgreement.md). You are also welcome to join the [Forgejo development chatroom](https://matrix.to/#/#forgejo-development:matrix.org).\r\n\r\n### Compliance\r\n\r\n- [X] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\r\n\r\n### Tests for Go changes\r\n\r\nThe `TestAdmin*` integration tests pass. Toggling every checkbox of another user by its label, saving and reloading keeps the values. The accessibility and form checks from `validate_form` pass for the page.\r\n\r\n### Documentation\r\n\r\n- [ ] I created a pull request [to the documentation](https://codeberg.org/forgejo/docs) to explain to Forgejo users how to use this change.\r\n- [X] I did not document these changes and I do not expect someone else to do it.\r\n\r\n### Release notes\r\n\r\n- [X] This change will be noticed by a Forgejo user or admin (feature, bug fix, performance, etc.). I suggest to include a release note for this change.\r\n- [ ] This change is not visible to a Forgejo user or admin (refactor, dependency upgrade, etc.). I think there is no need to add a release note for this change.",
+        "title": "Update module github.com/mattn/go-sqlite3 to v1.14.55 (forgejo)",
+        "body": "This PR contains the following updates:\n\n| Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) |\n|---|---|---|---|\n| [github.com/mattn/go-sqlite3](https://github.com/mattn/go-sqlite3) | `v1.14.53` → `v1.14.55` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fmattn%2fgo-sqlite3/v1.14.55?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fmattn%2fgo-sqlite3/v1.14.53/v1.14.55?slim=true) |\n\n---\n\n### Release Notes\n\n<details>\n<summary>mattn/go-sqlite3 (github.com/mattn/go-sqlite3)</summary>\n\n### [`v1.14.55`](https://github.com/mattn/go-sqlite3/releases/tag/v1.14.55): 1.14.55\n\n[Compare Source](https://github.com/mattn/go-sqlite3/compare/v1.14.54...v1.14.55)\n\n#### What's Changed\n\n- Add a vec1 example by [@&#8203;mattn](https://github.com/mattn) in [#&#8203;1504](https://github.com/mattn/go-sqlite3/pull/1504)\n- Update vec1 to SQLite trunk for streaming and K=0 query fixes by [@&#8203;mattn](https://github.com/mattn) in [#&#8203;1507](https://github.com/mattn/go-sqlite3/pull/1507)\n\n**Full Changelog**: <https://github.com/mattn/go-sqlite3/compare/v1.14.54...v1.14.55>\n\n### [`v1.14.54`](https://github.com/mattn/go-sqlite3/releases/tag/v1.14.54): 1.14.54\n\n[Compare Source](https://github.com/mattn/go-sqlite3/compare/v1.14.53...v1.14.54)\n\n#### What's Changed\n\n- Keep Exec result when SQL ends with a comment or extra semicolon by [@&#8203;ump45nose](https://github.com/ump45nose) in [#&#8203;1481](https://github.com/mattn/go-sqlite3/pull/1481)\n- Check LastInsertId against the inserted row in trailing comment test by [@&#8203;mattn](https://github.com/mattn) in [#&#8203;1482](https://github.com/mattn/go-sqlite3/pull/1482)\n- Fix build on Windows toolchains targeting pre-Vista by [@&#8203;mattn](https://github.com/mattn) in [#&#8203;1484](https://github.com/mattn/go-sqlite3/pull/1484)\n- Register the driver from a single site shared by cgo and non-cgo builds by [@&#8203;ngicks](https://github.com/ngicks) in [#&#8203;1465](https://github.com/mattn/go-sqlite3/pull/1465)\n- Do not deadlock Close when a callback calls AutoCommit or a method with a closed-connection check by [@&#8203;laodouya](https://github.com/laodouya) in [#&#8203;1475](https://github.com/mattn/go-sqlite3/pull/1475)\n- Implement Error.Is and Error.As ([#&#8203;949](https://github.com/mattn/go-sqlite3/issues/949)) by [@&#8203;SaveliiYam](https://github.com/SaveliiYam) in [#&#8203;1468](https://github.com/mattn/go-sqlite3/pull/1468)\n- Scan TIMESTAMP WITH TIME ZONE columns as time.Time by [@&#8203;Sinkleberg](https://github.com/Sinkleberg) in [#&#8203;1473](https://github.com/mattn/go-sqlite3/pull/1473)\n- Reset statement after successful execSync ([#&#8203;912](https://github.com/mattn/go-sqlite3/issues/912)) by [@&#8203;SaveliiYam](https://github.com/SaveliiYam) in [#&#8203;1469](https://github.com/mattn/go-sqlite3/pull/1469)\n- fix: recover RegisterFunc panics so Close does not deadlock by [@&#8203;ump45nose](https://github.com/ump45nose) in [#&#8203;1477](https://github.com/mattn/go-sqlite3/pull/1477)\n- fix: preserve connections after transaction cancellation by [@&#8203;Grivn](https://github.com/Grivn) in [#&#8203;1464](https://github.com/mattn/go-sqlite3/pull/1464)\n- Cache only read-only statements so foreign keys stay enforced by [@&#8203;tonycoder-hub](https://github.com/tonycoder-hub) in [#&#8203;1494](https://github.com/mattn/go-sqlite3/pull/1494)\n- Expose SQL token offsets on prepare errors by [@&#8203;xcosmosbox](https://github.com/xcosmosbox) in [#&#8203;1495](https://github.com/mattn/go-sqlite3/pull/1495)\n- Clarify the scope of the \\_loc time zone option by [@&#8203;ChinesePrince07](https://github.com/ChinesePrince07) in [#&#8203;1498](https://github.com/mattn/go-sqlite3/pull/1498)\n- CI: Add Windows ARM64 build job for go-sqlite3 by [@&#8203;MugundanMCW](https://github.com/MugundanMCW) in [#&#8203;1499](https://github.com/mattn/go-sqlite3/pull/1499)\n- Cache write statements while foreign keys are off by [@&#8203;mattn](https://github.com/mattn) in [#&#8203;1500](https://github.com/mattn/go-sqlite3/pull/1500)\n- Reset a cached statement without holding the connection lock by [@&#8203;mattn](https://github.com/mattn) in [#&#8203;1501](https://github.com/mattn/go-sqlite3/pull/1501)\n- Upgrade SQLite to version [`3550000`](https://github.com/mattn/go-sqlite3/commit/3550000) by [@&#8203;mattn](https://github.com/mattn) in [#&#8203;1502](https://github.com/mattn/go-sqlite3/pull/1502)\n- Add the vec1 vector search extension behind the sqlite_vec1 tag by [@&#8203;mattn](https://github.com/mattn) in [#&#8203;1503](https://github.com/mattn/go-sqlite3/pull/1503)\n\n#### New Contributors\n\n- [@&#8203;ump45nose](https://github.com/ump45nose) made their first contribution in [#&#8203;1481](https://github.com/mattn/go-sqlite3/pull/1481)\n- [@&#8203;ngicks](https://github.com/ngicks) made their first contribution in [#&#8203;1465](https://github.com/mattn/go-sqlite3/pull/1465)\n- [@&#8203;SaveliiYam](https://github.com/SaveliiYam) made their first contribution in [#&#8203;1468](https://github.com/mattn/go-sqlite3/pull/1468)\n- [@&#8203;Sinkleberg](https://github.com/Sinkleberg) made their first contribution in [#&#8203;1473](https://github.com/mattn/go-sqlite3/pull/1473)\n- [@&#8203;Grivn](https://github.com/Grivn) made their first contribution in [#&#8203;1464](https://github.com/mattn/go-sqlite3/pull/1464)\n- [@&#8203;tonycoder-hub](https://github.com/tonycoder-hub) made their first contribution in [#&#8203;1494](https://github.com/mattn/go-sqlite3/pull/1494)\n- [@&#8203;xcosmosbox](https://github.com/xcosmosbox) made their first contribution in [#&#8203;1495](https://github.com/mattn/go-sqlite3/pull/1495)\n- [@&#8203;ChinesePrince07](https://github.com/ChinesePrince07) made their first contribution in [#&#8203;1498](https://github.com/mattn/go-sqlite3/pull/1498)\n- [@&#8203;MugundanMCW](https://github.com/MugundanMCW) made their first contribution in [#&#8203;1499](https://github.com/mattn/go-sqlite3/pull/1499)\n\n**Full Changelog**: <https://github.com/mattn/go-sqlite3/compare/v1.14.53...v1.14.54>\n\n</details>\n\n---\n\n### Configuration\n\n📅 **Schedule**: (UTC)\n\n- Branch creation\n  - Between 12:00 AM and 03:59 AM (`* 0-3 * * *`)\n- Automerge\n  - Between 12:00 AM and 03:59 AM (`* 0-3 * * *`)\n\n🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.\n\n♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.\n\n🔕 **Ignore**: Close this PR and you won't be reminded about this update again.\n\n---\n\n - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box\n\n---\n\nThis PR has been generated by [Renovate Operator](https://github.com/mogenius/renovate-operator).\n<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4zMi40IiwibGFiZWxzIjpbImRlcGVuZGVuY3ktdXBncmFkZSIsInRlc3Qvbm90LW5lZWRlZCJdLCJ0YXJnZXRCcmFuY2giOiJmb3JnZWpvIiwidXBkYXRlZEluVmVyIjoiNDUuMzIuNCJ9-->\n",
         "ref": "",
-        "assets": [
-          {
-            "id": 2369783,
-            "name": "admin-user-edit.png",
-            "size": 285200,
-            "download_count": 0,
-            "created_at": "2026-12-07T13:05:25+01:00",
-            "uuid": "0a5f1e0a-a079-4053-bc98-632de14b8c18",
-            "browser_download_url": "https://codeberg.org/attachments/0a5f1e0a-a079-4053-bc98-632de14b8c18",
-            "type": "attachment"
-          },
-          {
-            "id": 2369786,
-            "name": "admin-user-edit.png",
-            "size": 284178,
-            "download_count": 0,
-            "created_at": "2026-12-07T13:05:39+01:00",
-            "uuid": "7f225169-743a-4ae0-af7f-b17304434ec8",
-            "browser_download_url": "https://codeberg.org/attachments/7f225169-743a-4ae0-af7f-b17304434ec8",
-            "type": "attachment"
-          }
-        ],
+        "assets": [],
         "labels": [
           {
-            "id": 201027,
-            "name": "test/needed",
+            "id": 223008,
+            "name": "dependency-upgrade",
+            "exclusive": false,
+            "is_archived": false,
+            "color": "0052cc",
+            "description": "https://codeberg.org/forgejo/forgejo/issues/2779",
+            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/labels/223008"
+          },
+          {
+            "id": 201029,
+            "name": "test/not-needed",
             "exclusive": true,
             "is_archived": false,
             "color": "5319e7",
-            "description": "test should be added",
-            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/labels/201027"
+            "description": "no additional test is needed",
+            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/labels/201029"
           }
         ],
         "milestone": null,
@@ -133,200 +194,15 @@
         "state": "open",
         "is_locked": false,
         "comments": 0,
-        "created_at": "2026-12-07T13:05:54+01:00",
-        "updated_at": "2026-12-07T13:12:49+01:00",
+        "created_at": "2026-12-14T01:12:22+01:00",
+        "updated_at": "2026-12-14T01:12:43+01:00",
         "closed_at": null,
         "due_date": null,
         "pull_request": {
           "merged": false,
           "merged_at": null,
           "draft": false,
-          "html_url": "https://codeberg.org/forgejo/forgejo/pulls/15560"
-        },
-        "repository": {
-          "id": 73144,
-          "name": "forgejo",
-          "owner": "forgejo",
-          "full_name": "forgejo/forgejo"
-        },
-        "pin_order": 0
-      },
-      {
-        "id": 8523749,
-        "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/pulls/15559",
-        "html_url": "https://codeberg.org/forgejo/forgejo/pulls/15559",
-        "number": 15559,
-        "user": {
-          "id": 514987,
-          "login": "hloth",
-          "source_id": 0,
-          "full_name": "Viktor Shchelochkov",
-          "email": "redacted@example.invalid",
-          "avatar_url": "https://codeberg.org/avatars/4ca3d6414ec856f53bccfee09dd215335a3ff455e768d53ac1effcd476d8bfd1",
-          "html_url": "https://codeberg.org/hloth",
-          "active": false,
-          "location": "",
-          "pronouns": "",
-          "website": "https://hloth.dev",
-          "description": "Find me at <u>[git.hloth.dev](https://git.hloth.dev/hloth)</u>!",
-          "followers_count": 0,
-          "following_count": 0,
-          "starred_repos_count": 0,
-          "username": "hloth"
-        },
-        "original_author": "",
-        "original_author_id": 0,
-        "title": "fix(ui): consistent checkboxes in authentication source settings",
-        "body": "The checkboxes in the authentication source forms (new and edit, all source types) still used the legacy Fomantic markup. Descriptions like the one of \"Skip local 2FA\" had no gap to their label, and checkboxes such as \"Remove users from synchronized teams…\" had no spacing to the next field. Labels were also wrapped in `<strong>`, unlike checkboxes elsewhere in the admin area. They all now use the fieldset markup.\n\n| Before  | After  |\n|---------|---------|\n| ![edit-ldap](/attachments/84b20731-a731-4957-b286-823c10ab0a6b) | ![edit-ldap](/attachments/c7a70f3b-2c40-4489-bf41-8497ece6058d) |\n| ![edit-oauth2](/attachments/6194e17d-dfcb-460b-bda9-8dde09541615) | ![edit-oauth2](/attachments/7fa3cb83-7748-4f02-b942-7515f886a959) |\n| ![edit-smtp](/attachments/7e3d9c6a-d69c-45e5-882f-d2b3f31e2f29) | ![edit-smtp](/attachments/31d5d432-2a5d-4bd2-85af-a8d78cba5a4e) |\n| ![new-ldap](/attachments/44d69475-93de-402d-b429-e8022d4d2fac) | ![new-ldap](/attachments/b2bb25ec-dc28-4023-8056-fa93c26cbe27) |\n| ![new-oauth2](/attachments/069de5d3-538b-4f9c-89b0-b228cab6c98d) | ![new-oauth2](/attachments/2ee6dc09-36e8-48d0-b34f-ee1638c6b3fe) |\n| ![new-smtp](/attachments/6edef8f6-4d0e-40f2-a9b6-e08b27af9d8f) | ![new-smtp](/attachments/43785d2d-d537-48df-b613-5e58073c8e32) |\n\n## Checklist\n\nThe [contributor guide](https://forgejo.org/docs/next/contributor/) contains information that will be helpful to first time contributors. All work and communication must conform to Forgejo's [AI Agreement](https://codeberg.org/forgejo/governance/src/branch/main/AIAgreement.md). There also are a few [conditions for merging Pull Requests in Forgejo repositories](https://codeberg.org/forgejo/governance/src/branch/main/PullRequestsAgreement.md). You are also welcome to join the [Forgejo development chatroom](https://matrix.to/#/#forgejo-development:matrix.org).\n\n### Compliance\n\n- [X] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\n\n### Tests for Go changes\n\n`TestAdminAuthAllowUsernameChangeSetting` and `TestAdminAuthTrimSpace` pass. On an LDAP, SMTP and OAuth2 source, toggling every checkbox by its label, saving and reloading keeps the values; switching the type on the new form, the LDAP groups toggle and the paged search toggle still work. The accessibility and form checks from `validate_form` pass for the new and edit pages.\n\n### Documentation\n\n- [ ] I created a pull request [to the documentation](https://codeberg.org/forgejo/docs) to explain to Forgejo users how to use this change.\n- [X] I did not document these changes and I do not expect someone else to do it.\n\n### Release notes\n\n- [X] This change will be noticed by a Forgejo user or admin (feature, bug fix, performance, etc.). I suggest to include a release note for this change.\n- [ ] This change is not visible to a Forgejo user or admin (refactor, dependency upgrade, etc.). I think there is no need to add a release note for this change.\n",
-        "ref": "",
-        "assets": [
-          {
-            "id": 2369675,
-            "name": "edit-ldap.png",
-            "size": 241919,
-            "download_count": 0,
-            "created_at": "2026-12-07T12:52:25+01:00",
-            "uuid": "84b20731-a731-4957-b286-823c10ab0a6b",
-            "browser_download_url": "https://codeberg.org/attachments/84b20731-a731-4957-b286-823c10ab0a6b",
-            "type": "attachment"
-          },
-          {
-            "id": 2369678,
-            "name": "edit-oauth2.png",
-            "size": 331416,
-            "download_count": 0,
-            "created_at": "2026-12-07T12:52:25+01:00",
-            "uuid": "6194e17d-dfcb-460b-bda9-8dde09541615",
-            "browser_download_url": "https://codeberg.org/attachments/6194e17d-dfcb-460b-bda9-8dde09541615",
-            "type": "attachment"
-          },
-          {
-            "id": 2369681,
-            "name": "edit-smtp.png",
-            "size": 157341,
-            "download_count": 0,
-            "created_at": "2026-12-07T12:52:26+01:00",
-            "uuid": "7e3d9c6a-d69c-45e5-882f-d2b3f31e2f29",
-            "browser_download_url": "https://codeberg.org/attachments/7e3d9c6a-d69c-45e5-882f-d2b3f31e2f29",
-            "type": "attachment"
-          },
-          {
-            "id": 2369684,
-            "name": "new-ldap.png",
-            "size": 246784,
-            "download_count": 0,
-            "created_at": "2026-12-07T12:52:28+01:00",
-            "uuid": "44d69475-93de-402d-b429-e8022d4d2fac",
-            "browser_download_url": "https://codeberg.org/attachments/44d69475-93de-402d-b429-e8022d4d2fac",
-            "type": "attachment"
-          },
-          {
-            "id": 2369687,
-            "name": "new-oauth2.png",
-            "size": 315112,
-            "download_count": 0,
-            "created_at": "2026-12-07T12:52:29+01:00",
-            "uuid": "069de5d3-538b-4f9c-89b0-b228cab6c98d",
-            "browser_download_url": "https://codeberg.org/attachments/069de5d3-538b-4f9c-89b0-b228cab6c98d",
-            "type": "attachment"
-          },
-          {
-            "id": 2369690,
-            "name": "new-smtp.png",
-            "size": 144126,
-            "download_count": 0,
-            "created_at": "2026-12-07T12:52:30+01:00",
-            "uuid": "6edef8f6-4d0e-40f2-a9b6-e08b27af9d8f",
-            "browser_download_url": "https://codeberg.org/attachments/6edef8f6-4d0e-40f2-a9b6-e08b27af9d8f",
-            "type": "attachment"
-          },
-          {
-            "id": 2369696,
-            "name": "edit-ldap.png",
-            "size": 241871,
-            "download_count": 0,
-            "created_at": "2026-12-07T12:56:42+01:00",
-            "uuid": "c7a70f3b-2c40-4489-bf41-8497ece6058d",
-            "browser_download_url": "https://codeberg.org/attachments/c7a70f3b-2c40-4489-bf41-8497ece6058d",
-            "type": "attachment"
-          },
-          {
-            "id": 2369699,
-            "name": "edit-oauth2.png",
-            "size": 331526,
-            "download_count": 0,
-            "created_at": "2026-12-07T12:56:43+01:00",
-            "uuid": "7fa3cb83-7748-4f02-b942-7515f886a959",
-            "browser_download_url": "https://codeberg.org/attachments/7fa3cb83-7748-4f02-b942-7515f886a959",
-            "type": "attachment"
-          },
-          {
-            "id": 2369702,
-            "name": "edit-smtp.png",
-            "size": 156919,
-            "download_count": 0,
-            "created_at": "2026-12-07T12:56:43+01:00",
-            "uuid": "31d5d432-2a5d-4bd2-85af-a8d78cba5a4e",
-            "browser_download_url": "https://codeberg.org/attachments/31d5d432-2a5d-4bd2-85af-a8d78cba5a4e",
-            "type": "attachment"
-          },
-          {
-            "id": 2369705,
-            "name": "new-ldap.png",
-            "size": 246845,
-            "download_count": 0,
-            "created_at": "2026-12-07T12:56:44+01:00",
-            "uuid": "b2bb25ec-dc28-4023-8056-fa93c26cbe27",
-            "browser_download_url": "https://codeberg.org/attachments/b2bb25ec-dc28-4023-8056-fa93c26cbe27",
-            "type": "attachment"
-          },
-          {
-            "id": 2369708,
-            "name": "new-oauth2.png",
-            "size": 315578,
-            "download_count": 0,
-            "created_at": "2026-12-07T12:56:45+01:00",
-            "uuid": "2ee6dc09-36e8-48d0-b34f-ee1638c6b3fe",
-            "browser_download_url": "https://codeberg.org/attachments/2ee6dc09-36e8-48d0-b34f-ee1638c6b3fe",
-            "type": "attachment"
-          },
-          {
-            "id": 2369711,
-            "name": "new-smtp.png",
-            "size": 144006,
-            "download_count": 0,
-            "created_at": "2026-12-07T12:56:45+01:00",
-            "uuid": "43785d2d-d537-48df-b613-5e58073c8e32",
-            "browser_download_url": "https://codeberg.org/attachments/43785d2d-d537-48df-b613-5e58073c8e32",
-            "type": "attachment"
-          }
-        ],
-        "labels": [
-          {
-            "id": 201027,
-            "name": "test/needed",
-            "exclusive": true,
-            "is_archived": false,
-            "color": "5319e7",
-            "description": "test should be added",
-            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/labels/201027"
-          }
-        ],
-        "milestone": null,
-        "assignee": null,
-        "assignees": null,
-        "state": "open",
-        "is_locked": false,
-        "comments": 0,
-        "created_at": "2026-12-07T12:55:59+01:00",
-        "updated_at": "2026-12-07T13:12:44+01:00",
-        "closed_at": null,
-        "due_date": null,
-        "pull_request": {
-          "merged": false,
-          "merged_at": null,
-          "draft": false,
-          "html_url": "https://codeberg.org/forgejo/forgejo/pulls/15559"
+          "html_url": "https://codeberg.org/forgejo/forgejo/pulls/15661"
         },
         "repository": {
           "id": 73144,

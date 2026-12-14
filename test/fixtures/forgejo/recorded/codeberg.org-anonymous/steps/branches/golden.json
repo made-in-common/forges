@@ -1,19 +1,19 @@
 {
   "items": [
     {
+      "name": "renovate/forgejo-github.com-huandu-xstrings-1.x",
+      "sha": "d852a6d70299d2c2e9c22934357ee69be70f247b",
+      "isProtected": false
+    },
+    {
+      "name": "renovate/forgejo-github.com-ulikunitz-xz-0.x",
+      "sha": "21d6a9c7f7823db6a725313d51b045a8e525e3a0",
+      "isProtected": false
+    },
+    {
       "name": "forgejo",
-      "sha": "65905bf7f43a225d3147bf811d68e888a85d80f6",
+      "sha": "764c11b45e8ea13965507a581094dbd9193449f4",
       "isProtected": true
-    },
-    {
-      "name": "renovate/forgejo-github.com-klauspost-compress-1.x",
-      "sha": "e6b52f7c51cffa90799412d079aac8b93b71d03f",
-      "isProtected": false
-    },
-    {
-      "name": "renovate/forgejo-github.com-blevesearch-bleve-v2-2.x",
-      "sha": "004d5e22f431ada5a4e221755cac8c9275890f82",
-      "isProtected": false
     }
   ],
   "total": 30,

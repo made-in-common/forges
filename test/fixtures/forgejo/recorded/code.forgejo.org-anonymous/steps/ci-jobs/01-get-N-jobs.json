@@ -1,149 +1,172 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/actions/runs/204183/jobs"
+    "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/actions/runs/205135/jobs"
   },
   "response": {
     "status": 200,
     "headers": {},
     "body": [
       {
-        "id": 437358,
-        "run_id": 204183,
+        "id": 440891,
+        "run_id": 205135,
         "attempt": 1,
-        "handle": "8fe3468f-546d-4efb-8a8e-0df2815082ba",
+        "handle": "7ac1a264-0dcc-45fd-981d-8c5ac061431d",
+        "repo_id": 2,
+        "owner_id": 3,
+        "name": "arm64",
+        "html_url": "https://code.forgejo.org/forgejo/runner/actions/runs/24815/jobs/0/attempt/1",
+        "needs": [
+          "__namespace.10ca442981b5e78305e863a4ddb83aafddd99a3481e29bc92745f1b2b3190706.build",
+          "__namespace.10ca442981b5e78305e863a4ddb83aafddd99a3481e29bc92745f1b2b3190706.build-unsupported-platforms",
+          "__namespace.10ca442981b5e78305e863a4ddb83aafddd99a3481e29bc92745f1b2b3190706.runner-exec-tests-with-docker",
+          "__namespace.10ca442981b5e78305e863a4ddb83aafddd99a3481e29bc92745f1b2b3190706.integration-tests-with-docker",
+          "__namespace.10ca442981b5e78305e863a4ddb83aafddd99a3481e29bc92745f1b2b3190706.integration-tests-with-docker",
+          "__namespace.10ca442981b5e78305e863a4ddb83aafddd99a3481e29bc92745f1b2b3190706.integration-tests-with-podman",
+          "__namespace.10ca442981b5e78305e863a4ddb83aafddd99a3481e29bc92745f1b2b3190706.validate-mocks",
+          "__namespace.10ca442981b5e78305e863a4ddb83aafddd99a3481e29bc92745f1b2b3190706.validate-pre-commit"
+        ],
+        "runs_on": [],
+        "task_id": 343739,
+        "status": "skipped"
+      },
+      {
+        "id": 440892,
+        "run_id": 205135,
+        "attempt": 1,
+        "handle": "a72d1fe4-be87-40ee-aa91-9a4b013a270d",
         "repo_id": 2,
         "owner_id": 3,
         "name": "Build Forgejo Runner",
-        "html_url": "https://code.forgejo.org/forgejo/runner/actions/runs/24730/jobs/0/attempt/1",
+        "html_url": "https://code.forgejo.org/forgejo/runner/actions/runs/24815/jobs/1/attempt/1",
         "needs": null,
         "runs_on": [
-          "docker"
+          "arm64-docker"
         ],
-        "task_id": 342342,
-        "status": "success"
+        "task_id": 0,
+        "status": "skipped"
       },
       {
-        "id": 437359,
-        "run_id": 204183,
+        "id": 440893,
+        "run_id": 205135,
         "attempt": 1,
-        "handle": "5f5aa829-9e44-4461-a252-b95429c800db",
+        "handle": "9d4655d3-b438-47e7-9b19-ca4cbcc1e4d0",
         "repo_id": 2,
         "owner_id": 3,
         "name": "Build unsupported platforms",
-        "html_url": "https://code.forgejo.org/forgejo/runner/actions/runs/24730/jobs/1/attempt/1",
+        "html_url": "https://code.forgejo.org/forgejo/runner/actions/runs/24815/jobs/2/attempt/1",
         "needs": [
           "build"
         ],
         "runs_on": [
           "docker"
         ],
-        "task_id": 342352,
-        "status": "success"
+        "task_id": 0,
+        "status": "skipped"
       },
       {
-        "id": 437360,
-        "run_id": 204183,
+        "id": 440894,
+        "run_id": 205135,
         "attempt": 1,
-        "handle": "f4016412-729c-4003-a569-a1c66caa70d7",
+        "handle": "cf80cbe0-f8f4-4578-a042-dba072e42894",
         "repo_id": 2,
         "owner_id": 3,
         "name": "Run exec tests with Docker (docker-latest)",
-        "html_url": "https://code.forgejo.org/forgejo/runner/actions/runs/24730/jobs/2/attempt/1",
+        "html_url": "https://code.forgejo.org/forgejo/runner/actions/runs/24815/jobs/3/attempt/1",
         "needs": [
           "build"
         ],
         "runs_on": [
-          "lxc-trixie"
+          "arm64-lxc-trixie"
         ],
-        "task_id": 342353,
-        "status": "success"
+        "task_id": 0,
+        "status": "skipped"
       },
       {
-        "id": 437361,
-        "run_id": 204183,
+        "id": 440895,
+        "run_id": 205135,
         "attempt": 1,
-        "handle": "fce82911-38bb-4b61-bb67-6685697f7278",
+        "handle": "34375415-befe-46f3-9898-82d5f30b054f",
         "repo_id": 2,
         "owner_id": 3,
         "name": "Run integration tests with Docker (docker-latest)",
-        "html_url": "https://code.forgejo.org/forgejo/runner/actions/runs/24730/jobs/3/attempt/1",
+        "html_url": "https://code.forgejo.org/forgejo/runner/actions/runs/24815/jobs/4/attempt/1",
         "needs": [
           "build"
         ],
         "runs_on": [
-          "lxc-trixie"
+          "arm64-lxc-trixie"
         ],
-        "task_id": 342354,
-        "status": "success"
+        "task_id": 0,
+        "status": "skipped"
       },
       {
-        "id": 437362,
-        "run_id": 204183,
+        "id": 440896,
+        "run_id": 205135,
         "attempt": 1,
-        "handle": "0c11ad28-19c9-4ee7-8d3a-b66a88bde0f4",
+        "handle": "48a463f0-a3d9-4062-ad65-4b31ee7a0eb0",
         "repo_id": 2,
         "owner_id": 3,
         "name": "Run integration tests with Docker (docker-stable)",
-        "html_url": "https://code.forgejo.org/forgejo/runner/actions/runs/24730/jobs/4/attempt/1",
+        "html_url": "https://code.forgejo.org/forgejo/runner/actions/runs/24815/jobs/5/attempt/1",
         "needs": [
           "build"
         ],
         "runs_on": [
-          "lxc-trixie"
+          "arm64-lxc-trixie"
         ],
-        "task_id": 342355,
-        "status": "success"
+        "task_id": 0,
+        "status": "skipped"
       },
       {
-        "id": 437363,
-        "run_id": 204183,
+        "id": 440897,
+        "run_id": 205135,
         "attempt": 1,
-        "handle": "8c0582e7-3e76-46b5-95af-3b5cbafac040",
+        "handle": "11cc75ab-a44b-4b53-9bce-6014692fe096",
         "repo_id": 2,
         "owner_id": 3,
         "name": "Run integration tests with Podman",
-        "html_url": "https://code.forgejo.org/forgejo/runner/actions/runs/24730/jobs/5/attempt/1",
+        "html_url": "https://code.forgejo.org/forgejo/runner/actions/runs/24815/jobs/6/attempt/1",
         "needs": [
           "build"
         ],
         "runs_on": [
-          "lxc-trixie"
+          "arm64-lxc-trixie"
         ],
-        "task_id": 342356,
-        "status": "success"
+        "task_id": 0,
+        "status": "skipped"
       },
       {
-        "id": 437364,
-        "run_id": 204183,
+        "id": 440898,
+        "run_id": 205135,
         "attempt": 1,
-        "handle": "822ad639-149b-4a36-b159-ecd0d0af01b9",
+        "handle": "99a29182-e3e1-403e-b4bc-4037026462c8",
         "repo_id": 2,
         "owner_id": 3,
         "name": "validate mocks",
-        "html_url": "https://code.forgejo.org/forgejo/runner/actions/runs/24730/jobs/6/attempt/1",
+        "html_url": "https://code.forgejo.org/forgejo/runner/actions/runs/24815/jobs/7/attempt/1",
         "needs": null,
         "runs_on": [
           "docker"
         ],
-        "task_id": 342343,
-        "status": "success"
+        "task_id": 0,
+        "status": "skipped"
       },
       {
-        "id": 437365,
-        "run_id": 204183,
+        "id": 440899,
+        "run_id": 205135,
         "attempt": 1,
-        "handle": "335da3e6-6ecc-42ea-be7d-30eb08122d51",
+        "handle": "6353fa58-e8f4-43b3-9145-4bc7f14a7c49",
         "repo_id": 2,
         "owner_id": 3,
         "name": "validate pre-commit-hooks file",
-        "html_url": "https://code.forgejo.org/forgejo/runner/actions/runs/24730/jobs/7/attempt/1",
+        "html_url": "https://code.forgejo.org/forgejo/runner/actions/runs/24815/jobs/8/attempt/1",
         "needs": null,
         "runs_on": [
           "docker"
         ],
-        "task_id": 342344,
-        "status": "success"
+        "task_id": 0,
+        "status": "skipped"
       }
     ]
   }

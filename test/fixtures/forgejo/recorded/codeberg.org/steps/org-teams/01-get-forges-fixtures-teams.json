@@ -19,16 +19,16 @@
         "includes_all_repositories": true,
         "permission": "owner",
         "units": [
-          "repo.issues",
-          "repo.ext_issues",
-          "repo.pulls",
+          "repo.ext_wiki",
+          "repo.projects",
           "repo.releases",
           "repo.wiki",
           "repo.packages",
           "repo.actions",
           "repo.code",
-          "repo.ext_wiki",
-          "repo.projects"
+          "repo.issues",
+          "repo.ext_issues",
+          "repo.pulls"
         ],
         "units_map": {
           "repo.actions": "owner",

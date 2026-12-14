@@ -10,7 +10,7 @@
           "owner": "forgejo",
           "name": "forgejo"
         },
-        "id": "17294129",
+        "id": "17800880",
         "run": {
           "forge": "forgejo",
           "instance": "codeberg.org",
@@ -20,13 +20,13 @@
             "owner": "forgejo",
             "name": "forgejo"
           },
-          "id": "9391610"
+          "id": "9696536"
         }
       },
       "name": "merge-conditions",
-      "state": "pending",
-      "stateRaw": "blocked",
-      "url": "https://codeberg.org/forgejo/forgejo/actions/runs/224815/jobs/0/attempt/1"
+      "state": "success",
+      "stateRaw": "success",
+      "url": "https://codeberg.org/forgejo/forgejo/actions/runs/227595/jobs/0/attempt/1"
     }
   ]
 }

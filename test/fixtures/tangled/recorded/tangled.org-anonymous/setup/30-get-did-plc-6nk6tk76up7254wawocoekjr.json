@@ -1,12 +1,12 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://plc.directory/did:plc:pa6hwniwfxtdh6ryrrq26kkl"
+    "url": "https://plc.directory/did:plc:6nk6tk76up7254wawocoekjr"
   },
   "response": {
     "status": 200,
     "headers": {
-      "etag": "\"bafyreifvu6jcdml5nenagbkrk7muzscdreow2ld7m2pum3xk2fhwesh3wa\""
+      "etag": "\"bafyreihtkxu2x7vd76xpfqftqtrcsmnqp3npagqtuobvwjz5yfj47yev74\""
     },
     "body": {
       "@context": [
@@ -14,23 +14,23 @@
         "https://w3id.org/security/multikey/v1",
         "https://w3id.org/security/suites/secp256k1-2019/v1"
       ],
-      "id": "did:plc:pa6hwniwfxtdh6ryrrq26kkl",
+      "id": "did:plc:6nk6tk76up7254wawocoekjr",
       "alsoKnownAs": [
-        "at://babariviere.com"
+        "at://lass.pds.lassul.us"
       ],
       "verificationMethod": [
         {
-          "id": "did:plc:pa6hwniwfxtdh6ryrrq26kkl#atproto",
+          "id": "did:plc:6nk6tk76up7254wawocoekjr#atproto",
           "type": "Multikey",
-          "controller": "did:plc:pa6hwniwfxtdh6ryrrq26kkl",
-          "publicKeyMultibase": "zQ3shpiLEhLzg5TEtY9p9wDsq4wNfRXcSDxKoftqGrJ54zo5W"
+          "controller": "did:plc:6nk6tk76up7254wawocoekjr",
+          "publicKeyMultibase": "zQ3shdbxWZjvkqbVvASUtQGtUPBwUFyXq8RzLsDoGrjo8pD5u"
         }
       ],
       "service": [
         {
           "id": "#atproto_pds",
           "type": "AtprotoPersonalDataServer",
-          "serviceEndpoint": "https://pds.babariviere.com"
+          "serviceEndpoint": "https://pds.lassul.us"
         }
       ]
     }

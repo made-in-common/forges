@@ -1,12 +1,12 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://plc.directory/did:plc:wshs7t2adsemcrrd4snkeqli"
+    "url": "https://plc.directory/did:plc:opkzqnnibclv3nt7rcksgj3p"
   },
   "response": {
     "status": 200,
     "headers": {
-      "etag": "\"bafyreicdtfmbnq3pskuu5ctvnqeri72x4fn4ouoyhsmpufxfnxzndxochm\""
+      "etag": "\"bafyreidt2wmdlkais5o3m74isurso36xemjcpvrtix2mdngsikrdxf3iaa\""
     },
     "body": {
       "@context": [
@@ -14,23 +14,23 @@
         "https://w3id.org/security/multikey/v1",
         "https://w3id.org/security/suites/secp256k1-2019/v1"
       ],
-      "id": "did:plc:wshs7t2adsemcrrd4snkeqli",
+      "id": "did:plc:opkzqnnibclv3nt7rcksgj3p",
       "alsoKnownAs": [
-        "at://tangled.org"
+        "at://bitbloxhub.tngl.sh"
       ],
       "verificationMethod": [
         {
-          "id": "did:plc:wshs7t2adsemcrrd4snkeqli#atproto",
+          "id": "did:plc:opkzqnnibclv3nt7rcksgj3p#atproto",
           "type": "Multikey",
-          "controller": "did:plc:wshs7t2adsemcrrd4snkeqli",
-          "publicKeyMultibase": "zQ3shTJZr94zT5kRPiqScwcmLJmdG4SdFR5c3bPXZRDRsf21W"
+          "controller": "did:plc:opkzqnnibclv3nt7rcksgj3p",
+          "publicKeyMultibase": "zQ3shWvBjLZY7MZScoUofvNkQM3NAMkCagjTXLvf5UVN3HEMS"
         }
       ],
       "service": [
         {
           "id": "#atproto_pds",
           "type": "AtprotoPersonalDataServer",
-          "serviceEndpoint": "https://oysterling.us-west.host.bsky.network"
+          "serviceEndpoint": "https://tngl.sh"
         }
       ]
     }

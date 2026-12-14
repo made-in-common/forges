@@ -43,10 +43,17 @@
       ],
       "url": "https://github.com/h3js/h3/issues/1437",
       "createdAt": "2026-07-05T12:15:57.000Z",
-      "updatedAt": "2026-11-30T19:15:00.000Z",
-      "lastActivityAt": "2026-11-30T19:15:00.000Z",
+      "updatedAt": "2026-12-07T23:25:27.000Z",
+      "lastActivityAt": "2026-12-07T23:25:27.000Z",
       "locked": false,
       "commentCount": 7,
+      "issueType": {
+        "id": "IT_kwDODGx6VM4BlHjs",
+        "name": "Feature",
+        "description": "A request, idea, or new functionality",
+        "colour": "blue",
+        "enabled": true
+      },
       "reactions": {
         "total": 6,
         "counts": {
@@ -59,12 +66,12 @@
   ],
   "cursor": {
     "nextUrl": "https://api.github.com/repositories/313641207/issues?state=all&mentioned=danielroe&sort=created&direction=desc&per_page=3&after=Y3Vyc29yOnYyOpLPAAABmdG6G7jO0O19Dw%3D%3D&page=2",
-    "etag": "W/\"adca56495c0430182aae0ae28fab3750c6811f2764c99494ac1e7f068d752f08\""
+    "etag": "W/\"86c3d25d189877fc12b7e8f58b89401fb9dbd8dd9e606cb9449aa8acfc315866\""
   },
-  "etag": "W/\"adca56495c0430182aae0ae28fab3750c6811f2764c99494ac1e7f068d752f08\"",
+  "etag": "W/\"86c3d25d189877fc12b7e8f58b89401fb9dbd8dd9e606cb9449aa8acfc315866\"",
   "rateLimit": {
     "limit": 5000,
-    "remaining": 4943,
+    "remaining": 4973,
     "resetAt": "<now>",
     "resource": "core"
   }

@@ -11,22 +11,22 @@
           "name": "h3"
         },
         "kind": "pull_request",
-        "number": "1701",
-        "externalId": "PR_kwDOErHI988AAAABUr8BXg"
+        "number": "1727",
+        "externalId": "PR_kwDOErHI988AAAABWhE_jw"
       },
       "kind": "pull_request",
-      "title": "feat(tracing): export `wrapMiddlewareWithTracing`",
-      "body": "Exports `wrapMiddlewareWithTracing` from `h3/tracing`, the middleware counterpart of `wrapHandlerWithTracing` (#1369). It wraps one middleware so it emits `h3.request` traces with `type: \"middleware\"`, and returns already traced middleware as is.\n\nFrameworks that dispatch middleware outside `app[\"~middleware\"]` can't get those spans today. Nitro's routed middleware is one case: its dispatcher is opted out of tracing and composes the matched middleware itself, so they produce no spans (the open tracing item in nitrojs/nitro#5091). With this export, Nitro can wrap them at build time, the same way it already wraps route handlers with `wrapHandlerWithTracing`.\n\nTests in `test/tracing.test.ts`: the wrapper emits one `middleware` trace and still calls `next()`, and wrapping twice returns the same function. Both fail without the export. `vitest run test/tracing.test.ts` (56 passed), oxlint, oxfmt and `tsc --noEmit` pass on the changed files.\n\nAI assistance: this change was prepared with help from Claude. Tests were run locally as described above.\n\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **New Features**\n  * Added middleware tracing to make middleware activity visible in request diagnostics. Middleware behavior remains unchanged, and tracing is applied only once when available.\n* **Tests**\n  * Added coverage for tracing output, normal middleware execution, and repeated wrapping.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->\n",
+      "title": "perf(cookie): cache parsed cookies per event",
+      "body": "Closes #1723\n\n## Summary\n\n- Cache parsed request cookies per `HTTPEvent` under a module-private symbol (`kParsedCookies`), storing `[rawCookieHeader, parsedCookies]`.\n- Revalidate against `event.req.headers.get(\"cookie\") || \"\"` on each lookup so mid-request header updates (`headers.set` / `headers.delete` / `req` swaps) immediately invalidate and re-parse.\n- Keep `parseCookies(event)` returning a fresh `Object.create(null)` copy so caller mutations (and validators calling `parseCookies`) cannot corrupt the cached object.\n- Read the cached object directly in `getCookie(event, name)` and `getChunkedCookie(event, name)`.\n- Check `Object.hasOwn(event, kParsedCookies)` and write non-enumerably (`enumerable: false` when extensible), skipping cache storage on frozen/sealed/non-extensible events and restrictive `Proxy` traps without throwing, and isolating derived objects (`Object.create(event)` / `{ ...event }`).\n\n## Verification\n\n- `oxfmt --check src/utils/cookie.ts test/cookies.test.ts test/unit/cookie-perf.test.ts`: passed\n- `oxlint .`: 0 warnings, 0 errors across 208 files\n- `tsc --noEmit`: passed\n- `obuild`: built 38 files cleanly\n- Targeted Vitest suite (`test/unit/cookie-perf.test.ts`, `test/cookies.test.ts`, `test/unit/cookie-validation.test.ts`, `test/session.test.ts`, `test/bench/bundle.test.ts`): 5 files, 247/247 tests passed\n- Bundle size (`test/bench/bundle.test.ts`): `H3` 27,442 B (`11,031` B gzip), `H3Core` 8,110 B (`3,256` B gzip), `defineHandler` 7,270 B (`2,964` B gzip) — unchanged when cookies are unused; standalone cookie utilities (`getCookie`, `parseCookies`, `getChunkedCookie`) measure `1,675 B` minified / `883 B` gzip (`+307 B` / `+156 B` gzip vs `main`).\n- Local Node v26.13.1 microbenchmark (200k iterations on a 5-cookie header):\n  - `getCookie` x5 per event: `438,696` -> `984,322` ops/s (**2.24x faster**)\n  - Repeated `getCookie` cache hit: `2,651,097` -> `19,797,276` ops/s (**7.47x faster**)\n  - Single uncached `getCookie` x1 per new event: `1,613,667` -> `1,298,625` ops/s (~150 ns difference for own-symbol definition)\n\n---\n*AI-assisted contribution (reviewed, audited, and locally verified).*\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Cookie reads now reflect changes to a request’s cookie header, including cookies added during the request.\n  * Changes made to a parsed cookie result no longer affect later cookie reads or results.\n  * Cookie names such as `__proto__` and `constructor` are handled safely.\n* **Performance**\n  * Repeated cookie lookups within a request reuse parsed data when the cookie header is unchanged.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
       "author": {
         "forge": "github",
         "instance": "github.com",
-        "login": "SantaiSampaiSelesai",
-        "id": "44255093",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/44255093?v=4",
-        "url": "https://github.com/SantaiSampaiSelesai",
+        "login": "jaimecab",
+        "id": "72805181",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/72805181?v=4",
+        "url": "https://github.com/jaimecab",
         "typeRaw": "User",
         "isBotHint": false
       },
@@ -50,36 +50,36 @@
         }
       ],
       "labels": [],
-      "url": "https://github.com/h3js/h3/pull/1701",
-      "createdAt": "2026-12-07T01:57:06.000Z",
-      "updatedAt": "2026-12-07T03:22:09.000Z",
-      "lastActivityAt": "2026-12-07T03:22:09.000Z",
+      "url": "https://github.com/h3js/h3/pull/1727",
+      "createdAt": "2026-12-13T14:55:25.000Z",
+      "updatedAt": "2026-12-13T16:07:31.000Z",
+      "lastActivityAt": "2026-12-13T16:07:31.000Z",
       "locked": false,
       "commentCount": 1,
       "branches": {
         "head": {
-          "ref": "feat/wrap-middleware-tracing",
-          "sha": "8b73e648c3d9cf04c627933bf6ac5c83da5011bd",
+          "ref": "perf/cache-parsed-cookies",
+          "sha": "44edd285509466a34fcb32c05e59dbae7c4c6ede",
           "repo": {
             "forge": "github",
             "instance": "github.com",
-            "owner": "SantaiSampaiSelesai",
+            "owner": "jaimecab",
             "name": "h3",
-            "externalId": "1486422411"
+            "externalId": "1495146880"
           }
         },
         "base": {
           "ref": "main",
-          "sha": "2f29b875617e8daf39d25118f7474fd4c24fbfe1"
+          "sha": "13f2211349a16ba0cf04531691acf70ed177489b"
         },
-        "mergeCommitSha": "f4c9024c39d877531d7b5529fa4113f1cb98bebe"
+        "mergeCommitSha": "7a29a4d3abe66233f06fa932e7d0c6d2540e988a"
       },
       "checks": {
         "state": "success",
         "stateRaw": "success",
         "total": 3,
         "failed": 0,
-        "url": "https://github.com/h3js/h3/pull/1701/checks"
+        "url": "https://github.com/h3js/h3/pull/1727/checks"
       }
     },
     {
@@ -93,22 +93,22 @@
           "name": "h3"
         },
         "kind": "pull_request",
-        "number": "1700",
-        "externalId": "PR_kwDOErHI988AAAABUdqhgQ"
+        "number": "1726",
+        "externalId": "PR_kwDOErHI988AAAABWSQOUg"
       },
       "kind": "pull_request",
-      "title": "fix(static): send the `allow` header with the 405 response",
-      "body": "`serveStatic` answers other methods with 405 but without an `Allow` header, which RFC 9110 §15.5.6 requires on a 405 (#868 added it in v1).\n\nIt sets `allow` on `event.res.headers` and then throws, but in v2 the prepared headers are not sent when a handler throws (#1481). This passes the header on the `HTTPError`, as `assertMethod` already does.\n\n```ts\napp.all(\"/**\", (event) => serveStatic(event, { getMeta, getContents }));\n// POST /a.txt → 405, before: no allow header, now: allow: GET, HEAD\n```\n\n### Tests\n\n- The existing \"Returns 405 if other methods used\" test in `test/static.test.ts` now checks `allow: GET, HEAD`. It fails before the change (web and node) and passes after.\n- `pnpm lint`, `pnpm typecheck` and `pnpm vitest run` pass, except `test/bench/bundle.test.ts` › \"bundle size (defineHandler)\" (7045 > 7040 bytes), which fails the same way on `main` locally.\n\nAI disclosure: written with Claude Opus 5.5 (Claude Code) and reviewed before submission.\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Requests using methods other than `GET` or `HEAD` for static content receive a `405` response with an `Allow: GET, HEAD` header, making the supported methods clear.\n\n* **Tests**\n  * Added coverage confirming that responses to unsupported methods advertise `GET` and `HEAD` in the `Allow` header.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+      "title": "fix(cache): ignore `If-Modified-Since` that is not a valid HTTP-date",
+      "body": "`handleCacheHeaders` and `serveStatic` answer `304 Not Modified` to requests like `If-Modified-Since: 2099-01-01` or `If-Modified-Since: 2099`, because `isCacheMatch` parses the header with `new Date()`, which accepts far more than an HTTP-date. RFC 9110 §13.1.3 says a recipient MUST ignore the header if the value is not a valid HTTP-date, so these requests should get the full response.\n\n`isCacheMatch` now uses the `parseHTTPDate` helper that `If-Unmodified-Since` already goes through (#1703), so both date validators accept the same three formats and reject everything else, including impossible dates such as `31 Feb`.\n\nTests added for `handleCacheHeaders` and `serveStatic`. They fail on `main` (expected 200, got 304) and pass with this change.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01A5wBavctE6JnJQ6Ma7E6zv\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Cache validation now recognizes only valid HTTP-date values in `If-Modified-Since` requests. Invalid or impossible dates no longer incorrectly trigger a “not modified” response.\n  * Valid HTTP-date formats, including older standard formats, continue to be supported.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
       "author": {
         "forge": "github",
         "instance": "github.com",
-        "login": "imssurya",
-        "id": "31724055",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/31724055?v=4",
-        "url": "https://github.com/imssurya",
+        "login": "santoshtanugula",
+        "id": "13051436",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/13051436?v=4",
+        "url": "https://github.com/santoshtanugula",
         "typeRaw": "User",
         "isBotHint": false
       },
@@ -131,37 +131,47 @@
           "stateRaw": "requested"
         }
       ],
-      "labels": [],
-      "url": "https://github.com/h3js/h3/pull/1700",
-      "createdAt": "2026-12-05T21:54:28.000Z",
-      "updatedAt": "2026-12-05T22:39:22.000Z",
-      "lastActivityAt": "2026-12-05T22:39:22.000Z",
+      "labels": [
+        {
+          "name": "bug",
+          "colour": "d73a4a",
+          "description": "Something isn't working"
+        },
+        {
+          "name": "auto-closed",
+          "colour": "ededed"
+        }
+      ],
+      "url": "https://github.com/h3js/h3/pull/1726",
+      "createdAt": "2026-12-12T09:53:24.000Z",
+      "updatedAt": "2026-12-13T16:21:24.000Z",
+      "lastActivityAt": "2026-12-13T16:21:24.000Z",
       "locked": false,
-      "commentCount": 1,
+      "commentCount": 3,
       "branches": {
         "head": {
-          "ref": "fix/static-405-allow",
-          "sha": "62316304aed267ba69116f768cae6b404e82e63a",
+          "ref": "fix/if-modified-since-http-date",
+          "sha": "b72fc70d49b3e9a74dc8be6e38ff2a26519a19ff",
           "repo": {
             "forge": "github",
             "instance": "github.com",
-            "owner": "imssurya",
+            "owner": "santoshtanugula",
             "name": "h3",
-            "externalId": "1485149025"
+            "externalId": "1493738754"
           }
         },
         "base": {
           "ref": "main",
-          "sha": "2f29b875617e8daf39d25118f7474fd4c24fbfe1"
+          "sha": "13f2211349a16ba0cf04531691acf70ed177489b"
         },
-        "mergeCommitSha": "395171ae8787ec46b2badbeebaff215934b29c9e"
+        "mergeCommitSha": "38b3868c3273562bfd0cec14ff7188d5fc026ec3"
       },
       "checks": {
         "state": "success",
         "stateRaw": "success",
         "total": 3,
         "failed": 0,
-        "url": "https://github.com/h3js/h3/pull/1700/checks"
+        "url": "https://github.com/h3js/h3/pull/1726/checks"
       }
     },
     {
@@ -175,27 +185,27 @@
           "name": "h3"
         },
         "kind": "pull_request",
-        "number": "1699",
-        "externalId": "PR_kwDOErHI988AAAABUXWPEA"
+        "number": "1725",
+        "externalId": "PR_kwDOErHI988AAAABWGMKmQ"
       },
       "kind": "pull_request",
-      "title": "fix(static): evaluate If-Match and If-Unmodified-Since preconditions",
-      "body": "Resolves #1639.\n\n## What\n\n`serveStatic` only handled `If-None-Match` / `If-Modified-Since`, so requests carrying `If-Match` or `If-Unmodified-Since` were served with `200` (or `304`) instead of `412 Precondition Failed`.\n\nIt now evaluates the preconditions in the RFC 9110 §13.2.2 order before the cache-revalidation path, once the asset metadata is resolved for `GET`/`HEAD`:\n\n1. `If-Match` with the strong comparison function: `*` matches any existing representation, weak validators (`W/`, `w/`) never match a specific tag, and quoted lists are split without breaking on commas inside a tag.\n2. `If-Unmodified-Since` only when `If-Match` is absent and the field-value is a valid RFC 9110 §5.6.7 HTTP-date (IMF-fixdate, rfc850, asctime). It is ignored when the asset has no `last-modified`, and compares at one-second granularity.\n\nA failing precondition returns `412` without calling `getContents`.\n\nAn earlier attempt (#1652) was closed; this version also covers the empty `If-Match` case and ignores `If-Unmodified-Since` when no modification date is available.\n\n## Tests\n\n- `pnpm vitest run test/static.test.ts test/unit/cache.test.ts test/cache.test.ts` — 3 files, 146 tests passed (web + node matrices).\n- `pnpm lint` — oxlint and oxfmt clean.\n- `pnpm typecheck` — no errors.\n- New unit tests in `test/unit/cache.test.ts` and matrix integration tests in `test/static.test.ts` cover strong/weak ETags, wildcard, malformed and empty `If-Match`, all three HTTP-date forms, invalid dates, whole-second precision, missing `last-modified`, combined header precedence, and non-`GET`/`HEAD` requests.\n\nImplemented with AI assistance (root-cause analysis, RFC 9110 edge-case review, and test scaffolding); reviewed and validated locally before submission.\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **New Features**\n  * Static file requests now honor `If-Match` and `If-Unmodified-Since` conditions, returning `412 Precondition Failed` when those conditions aren’t met.\n* **Bug Fixes**\n  * Conditional requests now apply strong ETag matching, HTTP-date formats, and whole-second date comparisons while preserving existing `304 Not Modified` behavior.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+      "title": "fix: share one staged-header merge",
+      "body": "Staged headers were merged into a handler's response in three places, each with slightly different rules. This puts them in one `mergeStagedHeaders`, which fixes `withCacheIsolation` dropping `Server-Timing` entries (it replaced them instead of appending).\n\nIt also reads `Cache-Control` directives outside quoted arguments, in `handleCacheHeaders` and in the `cache` rule. A `private` inside `x=\"a, private\"` is no longer read as a directive.\n\n### Precedence stays as on main\nThe merge doesn't depend on which header it is. A staged header replaces the returned `Response`'s (or `HTTPError`'s) own header of the same name, and `Set-Cookie`, `Server-Timing` and `Vary` are appended. Tests now pin this, and the docs show how to stage a header only as a default: after `next()`, when the returned value doesn't already have it.\n\nAn earlier version of this PR kept a handler's `private`/`no-store` over a staged `Cache-Control`. It was dropped because:\n- It blocked deliberate overrides. For example, a `headers` route rule could no longer make a `no-store` upstream cacheable.\n- Every other single-valued header raises the same question (`CDN-Cache-Control`, `Surrogate-Control`, CSP, `X-Frame-Options`, …).\n\nThe merge can't tell a default from an override; only the code staging the header can.\n\n🤖 Generated with AI assistant\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Prepared response headers now replace matching headers, while `Set-Cookie`, `Server-Timing`, and `Vary` values are combined.\n  * Cache visibility directives are interpreted correctly even when they appear inside quoted values.\n  * CORS responses retain other `Vary` values without preventing cache hits across origins.\n* **Documentation**\n  * Clarified how prepared headers and error headers combine with response headers, and how prepared status values are handled.\n  * Added guidance for setting `Cache-Control` in middleware without overwriting an existing value.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
       "author": {
         "forge": "github",
         "instance": "github.com",
-        "login": "37chengshan",
-        "id": "176214655",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/176214655?v=4",
-        "url": "https://github.com/37chengshan",
+        "login": "sandros94",
+        "id": "13056429",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/13056429?v=4",
+        "url": "https://github.com/sandros94",
         "typeRaw": "User",
         "isBotHint": false
       },
-      "authorAssociation": "none",
-      "authorAssociationRaw": "NONE",
+      "authorAssociation": "member",
+      "authorAssociationRaw": "MEMBER",
       "assignees": [],
       "reviewers": [
         {
@@ -213,49 +223,55 @@
           "stateRaw": "requested"
         }
       ],
-      "labels": [],
-      "url": "https://github.com/h3js/h3/pull/1699",
-      "createdAt": "2026-12-05T10:06:41.000Z",
-      "updatedAt": "2026-12-05T10:18:00.000Z",
-      "lastActivityAt": "2026-12-05T10:18:00.000Z",
+      "labels": [
+        {
+          "name": "bug",
+          "colour": "d73a4a",
+          "description": "Something isn't working"
+        }
+      ],
+      "url": "https://github.com/h3js/h3/pull/1725",
+      "createdAt": "2026-12-11T15:28:46.000Z",
+      "updatedAt": "2026-12-13T16:58:27.000Z",
+      "lastActivityAt": "2026-12-13T16:58:27.000Z",
       "locked": false,
-      "commentCount": 1,
+      "commentCount": 5,
       "branches": {
         "head": {
-          "ref": "fix/serve-static-preconditions",
-          "sha": "cb754e6de0b6eed1421565b92caa3701b0872140",
+          "ref": "fix/keep-handler-cache-control",
+          "sha": "c3a13fdc83046a1b79e61ab1cef7fb289e585495",
           "repo": {
             "forge": "github",
             "instance": "github.com",
-            "owner": "37chengshan",
+            "owner": "sandros94",
             "name": "h3",
-            "externalId": "1484538920"
+            "externalId": "923619984"
           }
         },
         "base": {
           "ref": "main",
-          "sha": "2f29b875617e8daf39d25118f7474fd4c24fbfe1"
+          "sha": "13f2211349a16ba0cf04531691acf70ed177489b"
         },
-        "mergeCommitSha": "9332d9991befe7573110e744a779e27cab050800"
+        "mergeCommitSha": "64cf734c892c0548db9424b12a7edd280ad92293"
       },
       "checks": {
         "state": "success",
         "stateRaw": "success",
-        "total": 3,
+        "total": 8,
         "failed": 0,
-        "url": "https://github.com/h3js/h3/pull/1699/checks"
+        "url": "https://github.com/h3js/h3/pull/1725/checks"
       }
     }
   ],
-  "total": 60,
+  "total": 30,
   "cursor": {
     "nextUrl": "https://api.github.com/repositories/313641207/pulls?state=open&sort=created&direction=desc&per_page=3&page=2",
-    "etag": "\"e14b76041844d1977ca2f231d3546767f8c0ed6f37b4ccc7b8f7b7dffc83c4ea\""
+    "etag": "W/\"5890f3ae99eb6730bd40b4be0ea3b710a6149663b2b69ea9b9ce89528cfd2129\""
   },
-  "etag": "\"e14b76041844d1977ca2f231d3546767f8c0ed6f37b4ccc7b8f7b7dffc83c4ea\"",
+  "etag": "W/\"5890f3ae99eb6730bd40b4be0ea3b710a6149663b2b69ea9b9ce89528cfd2129\"",
   "rateLimit": {
     "limit": 5000,
-    "remaining": 4966,
+    "remaining": 4990,
     "resetAt": "<now>",
     "resource": "core"
   }

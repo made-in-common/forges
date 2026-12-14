@@ -11,12 +11,58 @@
           "name": "h3"
         },
         "kind": "issue",
-        "number": "1694",
-        "externalId": "I_kwDOErHI988AAAABk6Gptg"
+        "number": "1723",
+        "externalId": "I_kwDOErHI988AAAABneLOnA"
       },
       "kind": "issue",
-      "title": "404 responses cost ~7x a route hit: an `HTTPError` is allocated per miss",
-      "body": "\n## Summary\n\nA missing route is one of the most common outcomes for an HTTP server — probes, bot traffic, stale clients, typos. In h3 it is also one of the most expensive paths, because `prepareResponse` allocates an `HTTPError` per request just to render it:\n\n```ts\nif (val === kNotFound) {\n  val = new HTTPError({\n    status: 404,\n    message: `Cannot find any route matching [${event.req.method}] ${event.url}`,\n  });\n}\n```\n\n`HTTPError` extends `Error`, so V8 captures a stack trace on every construction. That stack is then discarded: the only thing that renders it is `debug`, and the only consumer of the instance is `onError`.\n\n## Measurement\n\nMachine: i5-8300H (4c/8t), Fedora, `powersave` governor. Node v26.12.1.\nMethod: `perf stat -e instructions:u`, N=100,000, min of 3 repeats, minus a `null`-handler control run so the numbers are framework cost only. Requests are pre-built outside the measured region, and before/after runs are interleaved.\n\n| path | instructions / request |\n| --- | --- |\n| static route hit | 8,822 |\n| **404 (no route)** | **64,218** |\n\nThat is **7.3x** the cost of a hit. Constructor alone:\n\n| operation | instructions |\n| --- | --- |\n| `new Error()` | 15,218 |\n| `new HTTPError({ status: 404 })` | 24,260 |\n| `new HTTPError({ status: 404 })` with `Error.stackTraceLimit = 0` | 10,423 |\n\nSo roughly 13,800 instructions per request go into capturing a stack nothing reads.\n\n## Impact\n\nOn a mixed workload of 3% misses, the mixed GET path measures **14,571 instructions/request**, of which ~1,600 is 404 handling.\n\nWire-level, 404-only workload: **18,103 req/s** at 2.76 ms average latency, versus ~30,000 req/s at 1.66 ms for a static hit.\n\n## Suggested fix\n\nWhen neither `debug` nor `onError` is configured, nothing can observe the instance or its stack:\n\n- `debug` renders `error.stack` into the body\n- `onError(error, event)` receives the instance\n- `unhandled` is `undefined` for this error, so it is never logged\n\nIn that case the body can be built directly (`{\"status\":404,\"message\":\"...\"}`, identical bytes), skipping the allocation. `debug` and `onError` keep the current behaviour.\n\nWorking locally: 404 path **18,090 instructions/request (-71.8%)**, mixed GET **-15.6%**, throughput **24,843 req/s (+37.2%)** on Node and **51,058 req/s (+17.9%)** on Bun. Happy to open a PR if that direction is acceptable.\n\n## Reproduction\n\n```bash\n# any app with no matching route\noha -z 5s -c 50 http://127.0.0.1:3000/missing\nperf stat -e instructions:u node app.mjs\n```\n",
+      "title": "perf(cookie): cache parsed cookies per event",
+      "body": "Follow-up to #1715, part 2. Part 1, the header merge, is in #1722.\n\n`parseCookies()` (and so `getCookie()`) runs `parseCookie()` on the `cookie` header every time it is called (`src/utils/cookie.ts`). #1472 already made `getChunkedCookie()` parse only once per call, but a request that reads several cookies (session, auth, preferences, ...) still parses the same header again for each one.\n\n### Proposal\n\n- Cache the parsed result on the event under a symbol, together with the raw header string it came from.\n- Reuse the cache only while `event.req.headers.get(\"cookie\")` still equals that raw string, and re-parse when the header changes.\n- Do not use a `WeakMap<HTTPEvent, …>`. In the #1715 investigation it made the most common case, one `getCookie()` per request, slower.\n- `parseCookies()` keeps returning a fresh copy (`Object.create(null)` + assign), so caller mutations never reach the cache. `getCookie()` / `getChunkedCookie()` read the cache directly.\n- `HTTPEvent` can be a plain `{ req }` object. The cache has to work, or be skipped, for those as well.\n\n### Numbers from the #1715 investigation\n\nLoad test with oha, 32 connections, Node 24, server pinned to one core. Throughput in req/s:\n\n| route | main | WeakMap | symbol on event |\n|---|---:|---:|---:|\n| `getCookie` ×1 | 29.6–30.7k | 25.3–28.0k (−6…−15%) | 28.8–29.1k (≈ noise) |\n| `getCookie` ×5 | 23.0–24.3k | 25.5–27.4k | 27.7–28.5k (+17–20%) |\n\n### Tests\n\n- Repeated `getCookie()` calls return the same values as today.\n- The cache is invalidated when the `cookie` header changes mid-request.\n- Mutating the object returned by `parseCookies()` does not affect later calls.\n- Plain `{ req }` events work.\n- Bundle-size budget stays within a few bytes.\n\n🤖 Generated with AI assistant\n",
+      "state": "open",
+      "stateRaw": "open",
+      "isDraft": false,
+      "author": {
+        "forge": "github",
+        "instance": "github.com",
+        "login": "pi0x",
+        "id": "286783767",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?v=4",
+        "url": "https://github.com/pi0x",
+        "typeRaw": "User",
+        "isBotHint": false
+      },
+      "authorAssociation": "collaborator",
+      "authorAssociationRaw": "COLLABORATOR",
+      "assignees": [],
+      "reviewers": [],
+      "labels": [],
+      "url": "https://github.com/h3js/h3/issues/1723",
+      "createdAt": "2026-12-11T11:51:18.000Z",
+      "updatedAt": "2026-12-11T11:51:18.000Z",
+      "lastActivityAt": "2026-12-11T11:51:18.000Z",
+      "locked": false,
+      "commentCount": 0,
+      "reactions": {
+        "total": 0,
+        "counts": {}
+      }
+    },
+    {
+      "ref": {
+        "forge": "github",
+        "instance": "github.com",
+        "repo": {
+          "forge": "github",
+          "instance": "github.com",
+          "owner": "h3js",
+          "name": "h3"
+        },
+        "kind": "issue",
+        "number": "1718",
+        "externalId": "I_kwDOErHI988AAAABnVStzQ"
+      },
+      "kind": "issue",
+      "title": "perf(router): route matching is ~13% of mixed-workload CPU",
+      "body": "## Summary\n\nRoute matching is paid by every request. Profiling a mixed workload (Zipfian over 200 routes + params + wildcards + 3% misses) on `main` (v2.1.0) shows the rou3 matcher and path handling are a measurable slice of total dispatch cost:\n\n| component | self-time share (mixed GET, `--cpu-prof`) |\n| --- | ---: |\n| `findRoute` (rou3) | 7.9% |\n| `splitPath` (rou3) | 5.3% |\n| URL `parse` | 8.0% |\n| `H3Event` constructor | 3.0% |\n\n`findRoute` + `splitPath` ≈ **13%** of self time. Instruction counts (`perf stat -e instructions:u`, N=100k, min-of-3, harness control subtracted):\n\n| workload | instructions/req |\n| --- | ---: |\n| mixed GET (3% misses) | 12,541 |\n| static hit only | 9,149 |\n\nA build-time compiled rou3 matcher (`compileRouter` from `rou3/compiler`, swapped in as `~findRoute`) measures **11,322 insn/req (−9.7%)** on the same mixed workload in a local harness, and 8,984 (−1.8%) on hit-only traffic. The core does not use it today; the only mention is in `src/utils/path.ts` docs for user-built compiled routers.\n\n## Questions for maintainers\n\n1. Should the core compile the matcher by default (invalidating/recompiling on `addRoute`), or expose it as an opt-in config?\n2. Is there a cheaper `findRoute` input path — e.g. avoiding full `URL` materialization in `H3Event` when only `pathname` is needed for matching?\n3. Would a `splitPath` optimization in rou3 upstream be preferred over h3-side changes?\n\nHappy to prototype and measure whichever direction fits the roadmap.\n\n## Reproduction\n\nMachine: i5-8300H, Fedora, `powersave` governor. Node v26.12.1, Bun 1.4.5.\n\n```bash\n# in-process pooled requests, deterministic instruction count\nperf stat -e instructions:u node app.mjs   # app with ~200 routes, mixed paths\n\n# JS-level profile\nnode --cpu-prof app.mjs  # look at findRoute / splitPath self time\n```\n\nWorkload: pre-built `Request` pool cycled (no per-request `Request` construction in the timed region), 80% static Zipf-skewed over 200 routes, 12% params, 5% wildcard, 3% miss. Deno/Workers: UNMEASURED.\n",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
@@ -30,17 +76,30 @@
         "typeRaw": "User",
         "isBotHint": false
       },
-      "authorAssociation": "none",
-      "authorAssociationRaw": "NONE",
+      "authorAssociation": "contributor",
+      "authorAssociationRaw": "CONTRIBUTOR",
       "assignees": [],
       "reviewers": [],
-      "labels": [],
-      "url": "https://github.com/h3js/h3/issues/1694",
-      "createdAt": "2026-12-03T15:15:57.000Z",
-      "updatedAt": "2026-12-03T15:15:57.000Z",
-      "lastActivityAt": "2026-12-03T15:15:57.000Z",
+      "labels": [
+        {
+          "name": "enhancement",
+          "colour": "a2eeef",
+          "description": "New feature or request"
+        }
+      ],
+      "url": "https://github.com/h3js/h3/issues/1718",
+      "createdAt": "2026-12-11T01:30:04.000Z",
+      "updatedAt": "2026-12-11T01:35:13.000Z",
+      "lastActivityAt": "2026-12-11T01:35:13.000Z",
       "locked": false,
-      "commentCount": 0,
+      "commentCount": 1,
+      "issueType": {
+        "id": "IT_kwDODGx6VM4BlHjs",
+        "name": "Feature",
+        "description": "A request, idea, or new functionality",
+        "colour": "blue",
+        "enabled": true
+      },
       "reactions": {
         "total": 0,
         "counts": {}
@@ -48,12 +107,12 @@
     }
   ],
   "cursor": {
-    "nextUrl": "https://api.github.com/repositories/313641207/issues?state=open&sort=created&direction=desc&per_page=3&after=Y3Vyc29yOnYyOpLPAAABojbEvajPAAAAAZIHj-o%3D&page=4",
-    "etag": "W/\"8b03f77ab9328d6f93bbce3932b451e5f79a32954b75ff02a9afcdcebd182799\""
+    "nextUrl": "https://api.github.com/repositories/313641207/issues?state=open&sort=created&direction=desc&per_page=3&after=Y3Vyc29yOnYyOpLPAAABoliIDSjPAAAAAZppC70%3D&page=3",
+    "etag": "W/\"57836f3c96783f955ed26da031422f6db77ba289bb060cd1e4a9a0b975ca94e7\""
   },
   "rateLimit": {
     "limit": 5000,
-    "remaining": 4947,
+    "remaining": 4976,
     "resetAt": "<now>",
     "resource": "core"
   }

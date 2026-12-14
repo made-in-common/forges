@@ -6,7 +6,7 @@
     "variables": {
       "owner": "sircmpwn",
       "name": "scdoc",
-      "revspec": "24be30ef17d5ca0162f11b35258c8fa2413d556a"
+      "revspec": "3187b438ca5432bf7c97f68a53875409e374c5bd"
     }
   },
   "response": {
@@ -17,22 +17,22 @@
         "user": {
           "repository": {
             "revparse_single": {
-              "id": "24be30ef17d5ca0162f11b35258c8fa2413d556a",
-              "shortId": "24be30e",
+              "id": "3187b438ca5432bf7c97f68a53875409e374c5bd",
+              "shortId": "3187b43",
               "author": {
-                "name": "Drew DeVault",
+                "name": "Willow Barraco",
                 "email": "redacted@example.invalid",
-                "time": "2026-07-07T09:06:57+02:00"
+                "time": "2026-12-10T13:46:25+01:00"
               },
               "committer": {
                 "name": "Drew DeVault",
                 "email": "redacted@example.invalid",
-                "time": "2026-07-07T09:06:57+02:00"
+                "time": "2026-12-11T08:30:25+01:00"
               },
-              "message": "Update version to 1.11.5\n",
+              "message": "Fix failure when a paragraph line starts with ;#[`\n\nI've encountered this recently while re-wrapping paragraphs. An\nopening bracket has been positioned at the beginning of a line,\nwhich breaks scdoc. Some structure must start with blank lines.\n\nSigned-off-by: Willow Barraco <redacted@example.invalid>\n",
               "parents": [
                 {
-                  "id": "1d4143da79f22b71dd51da69a9f587f52d19dc84"
+                  "id": "24be30ef17d5ca0162f11b35258c8fa2413d556a"
                 }
               ]
             }

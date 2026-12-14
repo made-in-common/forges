@@ -11,29 +11,145 @@
           "name": "cli"
         },
         "kind": "issue",
-        "number": "8837",
-        "externalId": "213669603"
+        "number": "8874",
+        "externalId": "214847489"
       },
       "kind": "issue",
-      "title": "glab artifact-registry login --dnf: carry build attribution through the refresh timer",
-      "body": "## Problem\n\n`glab artifact-registry login --dnf` does not present the CI/CD ID token. It exchanges the token stored in glab's configuration for a 12-hour token, so the token has no build attribution. `--dnf` rejects `--require-build-attribution` (and `ARTIFACT_CENTRAL_REQUIRE_BUILD_ATTRIBUTION=true`) with an error that says so. The other logins go through `artifactregistry.Obtain`, which tries the ID token first. This was left out of https://gitlab.com/gitlab-org/cli/-/work_items/8803 on purpose.\n\n## Why it is not a one-line change\n\n`--dnf` installs a systemd timer that runs `glab artifact-registry login --dnf --refresh` every 4 hours. The timer's service sets only `GLAB_CONFIG_DIR` and `GITLAB_HOST` in its environment. It has no `ARTIFACT_CENTRAL_ID_TOKEN` or `CI_JOB_TOKEN`, and the exchange refuses an ID token older than 15 minutes, so the job's token could not be reused anyway.\n\nIf `--dnf` went through `Obtain`, the first login would write an attributed token, and the first refresh would replace it with one that has no attribution (or fail, in strict mode). That would look supported and not be.\n\n## Options\n\n1. Keep `--dnf` unsupported for attribution, as it is now.\n2. Route the login through `Obtain`, and install no timer when the login is attributed (the same as `--no-refresh-timer`). The 12-hour token is then the repository's whole lifetime.\n3. Route the login through `Obtain`, and carry the attribution through the refresh, for example with a token the timer reads. This needs a new mechanism.\n\n## Acceptance\n\n- Decide between the options, with the timer's users in mind.\n- Whatever ships, `--dnf --require-build-attribution` either works end to end (the refresh included) or keeps failing with an error that names the reason.\n- The `--dnf` help and `docs/source/artifact-registry/login.md` describe it.",
+      "title": "Show link URL in help text when hyperlinks are disabled",
+      "body": "## Problem\n\nWhen hyperlinks are off, `IOStreams.Hyperlink` returns only the display text and drops the URL (`internal/iostreams/iostreams.go`). `text.ConvertMarkdownLinks` uses it to render `[text](url)` links in `Long` and `Example` help text (`cmd/glab/main.go`).\n\nHyperlinks are off when:\n\n- Output is piped or sent to a pager.\n- `display_hyperlinks` is `never`.\n- `display_hyperlinks` is `auto` and the terminal is not a TTY.\n\nIn these cases, a reader of `glab <command> --help` sees only the link text, with no way to reach the page. This includes agents and scripts that read `--help` output. For example, `glab job artifact --help` shows `see troubleshooting.` with nothing to follow.\n\n## Proposal\n\nWhen hyperlinks are off, render help-text links as `displayText (url)` instead of `displayText`.\n\nScope the fallback to help text. Other commands, such as list commands, also call `IOStreams.Hyperlink`, and adding `(url)` there would clutter their output. For example, apply the fallback where `text.ConvertMarkdownLinks` converts `Long` and `Example` in `cmd/glab/main.go`, rather than changing `Hyperlink` for every caller.\n\nThis fixes every command that uses a Markdown link in its help text. Commands no longer need to write bare URLs, as in `deploy-token create` and https://gitlab.com/gitlab-org/cli/-/merge_requests/4702. Skip the suffix when the display text already equals the URL.\n\n## References\n\n- https://gitlab.com/gitlab-org/cli/-/merge_requests/4702#note_4474289041",
       "state": "open",
       "stateRaw": "opened",
       "isDraft": false,
-      "assignees": [
+      "assignees": [],
+      "reviewers": [],
+      "lastActivityAt": "<now>",
+      "author": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "login": "lyspin",
+        "id": "15455058",
+        "name": "Lysanne Pinto",
+        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/15455058/avatar.png?v=1797270223",
+        "url": "https://gitlab.com/lyspin",
+        "isBotHint": false
+      },
+      "url": "https://gitlab.com/gitlab-org/cli/-/work_items/8874",
+      "createdAt": "2026-12-14T18:31:54.690Z",
+      "updatedAt": "<now>",
+      "labels": [
         {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "login": "10io",
-          "id": "3983112",
-          "name": "David Fernandez",
-          "avatarUrl": "https://secure.gravatar.com/avatar/cb0a8af6da9c60fae5c07d46f671736058d54d0136be74edd924e4b9a30a9fe0?s=80&d=identicon",
-          "url": "https://gitlab.com/10io",
-          "isBotHint": false
+          "name": "automation:quick-win"
+        },
+        {
+          "name": "automation:quick-win-judged"
+        },
+        {
+          "name": "devops::ai clients"
+        },
+        {
+          "name": "group::developer clients"
+        },
+        {
+          "name": "quick win"
+        },
+        {
+          "name": "section::ai"
+        },
+        {
+          "name": "type::feature"
         }
       ],
+      "commentCount": 3,
+      "reactions": {
+        "total": 0,
+        "counts": {}
+      }
+    },
+    {
+      "ref": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "repo": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "owner": "gitlab-org",
+          "name": "cli"
+        },
+        "kind": "issue",
+        "number": "8873",
+        "externalId": "214843662"
+      },
+      "kind": "issue",
+      "title": "Use the client-go Artifact Central client in glab artifact-central",
+      "body": "## Proposal\n\nMove the `glab artifact-central` GraphQL calls onto the shared Artifact Central client in `client-go` (https://gitlab.com/gitlab-org/api/client-go/-/merge_requests/3226), once it merges.\n\n## Why\n\n- **One place for the organization logic:** the Terraform provider will use the same client (https://gitlab.com/gitlab-org/terraform-provider-gitlab/-/merge_requests/3428). `glab` and Terraform then send the organization header and handle a refused organization (`ErrNotFound`) the same way.\n- **Less code in glab:** glab keeps its own GraphQL queries for Artifact Central today.\n\n## Depends on\n\n- client-go!3226 merged and released.\n- Pairs with https://gitlab.com/gitlab-org/cli/-/work_items/8863 (an explicit `--organization-id`).\n\nIssue opened with Claude Code.",
+      "state": "open",
+      "stateRaw": "opened",
+      "isDraft": false,
+      "assignees": [],
       "reviewers": [],
-      "lastActivityAt": "2026-12-07T10:44:17.661Z",
+      "lastActivityAt": "2026-12-14T18:11:30.945Z",
+      "author": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "login": "trizzi",
+        "id": "3799560",
+        "name": "Tim Rizzi",
+        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/3799560/avatar.png?v=1797274721",
+        "url": "https://gitlab.com/trizzi",
+        "isBotHint": false
+      },
+      "url": "https://gitlab.com/gitlab-org/cli/-/work_items/8873",
+      "createdAt": "2026-12-14T18:06:23.133Z",
+      "updatedAt": "2026-12-14T18:11:30.945Z",
+      "labels": [
+        {
+          "name": "automation:quick-win-judged"
+        },
+        {
+          "name": "category:gitlab cli"
+        },
+        {
+          "name": "devops::ai clients"
+        },
+        {
+          "name": "group::developer clients"
+        },
+        {
+          "name": "section::ai"
+        },
+        {
+          "name": "type::maintenance"
+        }
+      ],
+      "commentCount": 0,
+      "reactions": {
+        "total": 0,
+        "counts": {}
+      }
+    },
+    {
+      "ref": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "repo": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "owner": "gitlab-org",
+          "name": "cli"
+        },
+        "kind": "issue",
+        "number": "8872",
+        "externalId": "214786343"
+      },
+      "kind": "issue",
+      "title": "glab artifact-central login --docker: follow-ups from the Docker helper token reuse MR",
+      "body": "Follow-ups from https://gitlab.com/gitlab-org/cli/-/merge_requests/4562 (part of https://gitlab.com/gitlab-org/cli/-/work_items/8803), deferred to keep that MR's scope.\n\n- [ ] **Help text: describe the helper's token order from `pick`.** The Token lifetime bullet and item 1 of the CI/CD job list in `internal/commands/artifactcentral/login/login.go` say the Docker credential helper uses `ARTIFACT_CENTRAL_TOKEN` directly when it carries build attribution or build attribution isn't required. An attributed cached token wins over an unattributed environment token, for example after `login --docker --require-build-attribution` without the variable set for the job. Item 1 also says the helper \"prefers a fresh token\" near expiry, when a valid cached token is used first. Regenerate `docs/source/artifact-central/login.md`. Raised in https://gitlab.com/gitlab-org/cli/-/merge_requests/4562#note_4476594018.\n- [ ] **Test isolation in `internal/commands/auth/docker`.** Tests in `artifact_central_test.go` (`TestHelper_getArtifactRegistryToken*`), `helper_test.go` (`TestHelper_Get_Precedence`) and `docker_test.go` (`TestCredentialHelper_DefaultHostMissingKeyringToken`) fail when `ARTIFACT_CENTRAL_REQUIRE_BUILD_ATTRIBUTION` is exported in the shell, because they don't call `tokenexchangetest.ClearJobEnv`. `make test` and CI clear the variable, so only a direct `go test` run is affected.",
+      "state": "open",
+      "stateRaw": "opened",
+      "isDraft": false,
+      "assignees": [],
+      "reviewers": [],
+      "lastActivityAt": "2026-12-14T13:16:42.958Z",
       "author": {
         "forge": "gitlab",
         "instance": "gitlab.com",
@@ -44,9 +160,9 @@
         "url": "https://gitlab.com/10io",
         "isBotHint": false
       },
-      "url": "https://gitlab.com/gitlab-org/cli/-/work_items/8837",
-      "createdAt": "2026-12-07T10:15:00.366Z",
-      "updatedAt": "2026-12-07T10:44:17.661Z",
+      "url": "https://gitlab.com/gitlab-org/cli/-/work_items/8872",
+      "createdAt": "2026-12-14T12:09:29.030Z",
+      "updatedAt": "2026-12-14T13:16:42.958Z",
       "labels": [
         {
           "name": "Category:Artifact Registry"
@@ -64,174 +180,33 @@
           "name": "devops::ai clients"
         },
         {
-          "name": "feature::enhancement"
-        },
-        {
           "name": "group::developer clients"
         },
         {
           "name": "section::ai"
         },
         {
-          "name": "type::feature"
+          "name": "type::maintenance"
         }
       ],
-      "commentCount": 1,
-      "reactions": {
-        "total": 0,
-        "counts": {}
-      }
-    },
-    {
-      "ref": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "repo": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "owner": "gitlab-org",
-          "name": "cli"
-        },
-        "kind": "issue",
-        "number": "8836",
-        "externalId": "213228653"
-      },
-      "kind": "issue",
-      "title": "Work items: `features` output shape and opt-in flags for `view` and `list`",
-      "body": "## TL;DR\n\n`glab work-items view` and `list` print every type-dependent attribute under a nested `features` object. A key is present only when the item has that feature and glab fetched it. Cheap data is in the default set, expensive data sits behind named flags (`--children`, `--linked`, `--workplan`, `--comments`). One shape for both commands, whatever glab reads underneath (GraphQL `widgets`, GraphQL `features` or REST).\n\n## Why\n\n- **Features depend on the type, and soon on the customer.** Types are converging (epics got assignees and status, tickets got the issue feature set, test cases follow) and the set of features per type becomes configurable. A customer might decide that epics don't need assignees. So anything a type can have or not have can't be a fixed top-level field. It is present or absent per item.\n- **Cost.** Children lists, linked item lists, the agent plan (object storage) and comments are expensive or long. They shouldn't be in every call or in an agent's context by default.\n- **`widgets` goes away, `features` is new.** `WorkItem.widgets` is deprecated in 19.7 and removed in 20.0 (https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275547). `features` exists since 18.9. glab has to support both for a while, so it picks one per instance and maps both to the same output.\n- **Same names as the API.** The REST API and GraphQL `features` use the same feature names, so moving the backend later doesn't change the output.\n\n## Proposal\n\n### Shape\n\nTop level holds what every work item has: `iid`, `title`, `state`, `type`, `author`, `confidential`, `namespace`, `created_at`, `updated_at`, `closed_at`, `web_url`. Everything else goes under `features`, with the API's feature names (`assignees`, `labels`, `milestone`, `status`, `start_and_due_date`, `hierarchy`, `linked_items`, `health_status`, `description`, `agent_plan`).\n\n| State | JSON |\n| --- | --- |\n| Not requested, or not available on this item | key absent |\n| Available but empty | empty value of the real shape, e.g. `\"assignees\": []` |\n| Available with data | the data |\n\n- Never `false` or `null` for a whole feature. Inside a feature, `false`, `0` and `null` are printed (no `omitempty`).\n- `features` is always present, `{}` when nothing applies, so `.features.status` always works with `--jq`.\n\n```json\n{\n  \"iid\": \"42\",\n  \"title\": \"...\",\n  \"state\": \"OPEN\",\n  \"type\": \"Issue\",\n  \"web_url\": \"https://gitlab.com/gitlab-org/cli/-/work_items/42\",\n  \"features\": {\n    \"assignees\": [{ \"username\": \"phil-wong\", \"name\": \"Phil Wong\" }],\n    \"status\": { \"name\": \"In progress\", \"category\": \"in_progress\" },\n    \"hierarchy\": { \"parent\": { \"iid\": \"8\", \"title\": \"...\", \"web_url\": \"...\" }, \"children_count\": 3 },\n    \"linked_items\": { \"blocked\": false, \"blocked_by_count\": 0, \"blocking_count\": 2 }\n  }\n}\n```\n\n### Default set and flags\n\nRule for `view`: single values, single references and counts are in the default. Lists are behind a flag.\n\n`list` stays slim: the core fields plus `status`, because status says more than `state`. No assignees, labels or parent, so no extra preloads or label batching per page.\n\n| | `list` default | `view` default | Flag (`view`) |\n| --- | --- | --- | --- |\n| `status` | yes | yes | |\n| `assignees`, `labels` | | yes | |\n| `milestone`, `start_and_due_date`, `health_status`, `description` | | yes | |\n| `hierarchy` | | parent and `children_count` | `--children` adds the children list |\n| `linked_items` | | counts and `blocked` | `--linked` adds the linked items |\n| `agent_plan` | never (one item per request) | | `--workplan` |\n| comments | | | `--comments`, `--system-logs`, `--page`, `--per-page` (same as `issue view`) |\n\nFlags name data, not API concepts. Which API glab uses stays an implementation detail.\n\n## Tasks\n\n- [ ] `view`: switch to the `features` shape and separate the `view` and `list` types. Detect per instance whether to select GraphQL `features` or `widgets` (instances before 18.9 have no `features`, `widgets` is removed in 20.0). The output shape is the same either way\n- [ ] `view`: `--children` and `--linked`\n- [ ] `view`: `--workplan` (https://gitlab.com/gitlab-org/cli/-/work_items/8828)\n- [ ] `list`: adopt the shape and add `status` to the default\n- [ ] Update the glab skill references once the shape ships\n\n## Out of scope\n\n- Writing features from glab.\n- Moving `work-items` to REST (https://gitlab.com/groups/gitlab-org/-/work_items/23916).\n\n## Links\n\n- https://gitlab.com/gitlab-org/cli/-/merge_requests/4456 (adds `work-items view`, design discussion)\n- https://gitlab.com/gitlab-org/cli/-/work_items/8828 (agent plan in `view`)\n- https://gitlab.com/gitlab-org/cli/-/work_items/8588 (REST feature names)\n- https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275547 (`widgets` deprecation)",
-      "state": "open",
-      "stateRaw": "opened",
-      "isDraft": false,
-      "assignees": [],
-      "reviewers": [],
-      "lastActivityAt": "2026-12-07T12:18:48.106Z",
-      "author": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "login": "msaleiko",
-        "id": "12977570",
-        "name": "Marc Saleiko",
-        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/12977570/avatar.png?v=1796657371",
-        "url": "https://gitlab.com/msaleiko",
-        "isBotHint": false
-      },
-      "url": "https://gitlab.com/gitlab-org/cli/-/work_items/8836",
-      "createdAt": "2026-12-04T15:27:03.564Z",
-      "updatedAt": "2026-12-07T12:18:48.106Z",
-      "labels": [
-        {
-          "name": "Category:Team Planning"
-        },
-        {
-          "name": "automation:quick-win-judged"
-        },
-        {
-          "name": "category:gitlab cli"
-        },
-        {
-          "name": "devops::plan"
-        },
-        {
-          "name": "feature::enhancement"
-        },
-        {
-          "name": "group::work items"
-        },
-        {
-          "name": "section::dev"
-        },
-        {
-          "name": "type::feature"
-        },
-        {
-          "name": "workflow::planning breakdown"
-        }
-      ],
-      "commentCount": 3,
-      "milestone": {
-        "id": "7324679",
-        "title": "19.8",
-        "state": "open",
-        "description": "",
-        "dueOn": "2027-01-08T00:00:00.000Z",
-        "url": "https://gitlab.com/groups/gitlab-org/-/milestones/146"
-      },
-      "reactions": {
-        "total": 0,
-        "counts": {}
-      }
-    },
-    {
-      "ref": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "repo": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "owner": "gitlab-org",
-          "name": "cli"
-        },
-        "kind": "issue",
-        "number": "8828",
-        "externalId": "212912153"
-      },
-      "kind": "issue",
-      "title": "Add `--workplan` to `glab work-items view`",
-      "body": "## Problem\n\nAgents such as Duo Developer read work items through glab. The agent plan (Workplan) is only available through `glab api graphql`, so agents guess field names and fall back to schema introspection (https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/work_items/2940). Duo Developer doesn't use the GitLab MCP server, so the MCP `get_work_item` support (https://gitlab.com/gitlab-org/gitlab/-/merge_requests/262475) doesn't reach it.\n\n`glab work-items view` (https://gitlab.com/gitlab-org/cli/-/merge_requests/4456) selects a fixed set of widgets. Adding the agent plan there would read its content from object storage and fire the plan read event on every `view`.\n\n## Proposal\n\nAdd `--workplan` to `glab work-items view`:\n\n- Without the flag, `view` doesn't request the agent plan.\n- With the flag, the JSON output has the plan under `features.agent_plan`, with `content`, `readinessScore` and `hasContent`, following the shape in https://gitlab.com/gitlab-org/cli/-/work_items/8836.\n- On a TTY, the plan content renders as markdown after the description.\n- No generic `--features` flag. This was decided in the discussion on https://gitlab.com/gitlab-org/cli/-/merge_requests/4456.\n\nExample for agents:\n\n```shell\nglab work-items view 123 --workplan --jq '.features.agent_plan.content'\n```\n\n## Implementation notes\n\n- Builds on the `features` shape from https://gitlab.com/gitlab-org/cli/-/work_items/8836, including the per-instance choice between GraphQL `features` and the deprecated `widgets` (removed in 20.0, https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275547).\n- `agent_plan` is Premium and Ultimate and needs the `workplan` flag. `content` resolves for one work item per request, so it is never added to `list`.\n\n## Out of scope\n\n- `--workplan` on `list`.\n- Writing the agent plan from glab.\n\n## Links\n\n- https://gitlab.com/gitlab-org/gitlab/-/work_items/632604 (Make it easier to retrieve Workplan from a work item)\n- https://gitlab.com/gitlab-org/cli/-/work_items/8836 (`features` output shape and opt-in flags)\n- https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/work_items/2940\n- https://gitlab.com/gitlab-org/cli/-/merge_requests/4456",
-      "state": "open",
-      "stateRaw": "opened",
-      "isDraft": false,
-      "assignees": [],
-      "reviewers": [],
-      "lastActivityAt": "2026-12-04T16:12:51.801Z",
-      "author": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "login": "msaleiko",
-        "id": "12977570",
-        "name": "Marc Saleiko",
-        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/12977570/avatar.png?v=1796657371",
-        "url": "https://gitlab.com/msaleiko",
-        "isBotHint": false
-      },
-      "url": "https://gitlab.com/gitlab-org/cli/-/work_items/8828",
-      "createdAt": "2026-12-02T17:00:32.484Z",
-      "updatedAt": "2026-12-04T16:12:51.801Z",
-      "labels": [
-        {
-          "name": "automation:ml"
-        },
-        {
-          "name": "automation:quick-win-judged"
-        },
-        {
-          "name": "feature::addition"
-        },
-        {
-          "name": "type::feature"
-        },
-        {
-          "name": "workflow::blocked"
-        }
-      ],
-      "commentCount": 4,
+      "commentCount": 0,
       "reactions": {
         "total": 0,
         "counts": {}
       }
     }
   ],
-  "total": 262,
+  "total": 266,
   "cursor": {
     "nextUrl": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/issues?id=gitlab-org%2Fcli&order_by=created_at&page=2&per_page=3&sort=desc&state=opened&with_labels_details=false",
-    "etag": "W/\"97a9644fb8d94b2a5501005926f29b27\"",
+    "etag": "W/\"b55b031d788d4534a53371ea80b7b575\"",
     "token": "0:"
   },
   "rateLimit": {
     "limit": 100,
-    "remaining": 52,
+    "remaining": 53,
     "resetAt": "<now>",
     "resource": "burst_traffic_per_user_free_plan"
   },
-  "etag": "W/\"97a9644fb8d94b2a5501005926f29b27\""
+  "etag": "W/\"b55b031d788d4534a53371ea80b7b575\""
 }

@@ -1,483 +1,583 @@
 {
-  "cursor": "1796647303027000",
+  "cursor": "1797271750505000",
   "messages": [
     {
-      "did": "did:plc:cjskbdugzvu4yaq65iwyf2jq",
-      "time_us": 1796647303282488,
-      "cursor": 28247344170,
+      "did": "did:plc:l2lmgv67ikvwsoruxh6vfzdk",
+      "time_us": 1797271750604886,
+      "cursor": 28738079915,
       "kind": "identity",
       "identity": {
-        "did": "did:plc:cjskbdugzvu4yaq65iwyf2jq",
-        "seq": 36251452874,
-        "time": "2026-12-07T12:41:43.177Z"
+        "did": "did:plc:l2lmgv67ikvwsoruxh6vfzdk",
+        "seq": 36490278317,
+        "time": "2026-12-14T18:09:10.414Z"
       }
     },
     {
-      "did": "did:plc:cjsjwgok2keze5kv6vfdz2lf",
-      "time_us": 1796647303282503,
-      "cursor": 28247344173,
+      "did": "did:plc:l2lmngfgs7yqt4mc7tbjkeyu",
+      "time_us": 1797271750605005,
+      "cursor": 28738079931,
       "kind": "identity",
       "identity": {
-        "did": "did:plc:cjsjwgok2keze5kv6vfdz2lf",
-        "seq": 36251452878,
-        "time": "2026-12-07T12:41:43.030Z"
+        "did": "did:plc:l2lmngfgs7yqt4mc7tbjkeyu",
+        "seq": 36490278342,
+        "time": "2026-12-14T18:09:10.498Z"
       }
     },
     {
-      "did": "did:plc:kshzs66tofxzaeayom5tjwbe",
-      "time_us": 1796647303407650,
-      "cursor": 28247344215,
-      "kind": "account",
-      "account": {
-        "active": false,
-        "did": "did:plc:kshzs66tofxzaeayom5tjwbe",
-        "seq": 36251452900,
-        "status": "takendown",
-        "time": "2026-12-07T12:41:43.186Z"
+      "did": "did:plc:l2lmd32biwdvhreskburku5q",
+      "time_us": 1797271750683976,
+      "cursor": 28738079962,
+      "kind": "identity",
+      "identity": {
+        "did": "did:plc:l2lmd32biwdvhreskburku5q",
+        "seq": 36490278371,
+        "time": "2026-12-14T18:09:10.508Z"
       }
     },
     {
-      "did": "did:plc:caa54ihrhnlxh5ff3cpcwpdx",
-      "time_us": 1796647349685017,
-      "cursor": 28247361080,
+      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
+      "time_us": 1797271777086498,
+      "cursor": 28738212163,
       "kind": "commit",
       "commit": {
-        "rev": "3n43ebkv6ug22",
+        "rev": "3n4njsxaejq22",
         "operation": "create",
         "collection": "org.tangled.review.patch",
-        "rkey": "bafyreihwfnki6xx6iz2uwne3btf2zy5n6beckagjmp5fm5yvgde4iqcp3i",
+        "rkey": "bafyreifigoafxazebnhuyyxbhaocsfzm34mbp7mk46ompuxv2p4jkzpoua",
         "record": {
           "$type": "org.tangled.review.patch",
           "base": {
             "$type": "org.tangled.git.oid",
-            "oid": "f4f062641a62dcf5af6867e1bddf79c7999ca084b8bca230f432b258091020d0"
+            "oid": "db57b99bbf6f51bb00edd74731989c604b079d93"
           },
-          "createdAt": "2026-12-07T12:42:29Z",
+          "createdAt": "2026-12-14T18:09:36Z",
           "head": {
             "$type": "org.tangled.git.oid",
-            "oid": "3c42b31f6bacf2c2efe2a998a4f0d682315be188d842b05cf7686fd531ed7e84"
+            "oid": "694395e32bdd2522079250947fd1770be3439f5b"
           },
           "source": {
             "$type": "org.tangled.review.patch#source",
-            "branch": "pheebcodes/dual-spec-support",
-            "repo": "did:plc:caa54ihrhnlxh5ff3cpcwpdx"
+            "branch": "feat/hit-model",
+            "repo": "did:plc:mnfsgqhjrebz5jdw5obnkzt4"
           },
-          "ticket": "22",
-          "x-tngl-editor": "did:plc:dol5uk2bcu55d3a6ngaxxosd"
+          "ticket": "2853",
+          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
         },
-        "cid": "bafyreihwfnki6xx6iz2uwne3btf2zy5n6beckagjmp5fm5yvgde4iqcp3i"
+        "cid": "bafyreifigoafxazebnhuyyxbhaocsfzm34mbp7mk46ompuxv2p4jkzpoua"
       }
     },
     {
-      "did": "did:plc:caa54ihrhnlxh5ff3cpcwpdx",
-      "time_us": 1796647354604772,
-      "cursor": 28247362965,
+      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
+      "time_us": 1797271777184486,
+      "cursor": 28738212206,
       "kind": "commit",
       "commit": {
-        "rev": "3n43ebpmh2m22",
-        "operation": "update",
+        "rev": "3n4njsxdl6e22",
+        "operation": "create",
+        "collection": "org.tangled.review.patch",
+        "rkey": "bafyreicn3jvsgmsizc5ciwprzha4obj2zyxizeugnyaz2n3n5gsfunjlc4",
+        "record": {
+          "$type": "org.tangled.review.patch",
+          "base": {
+            "$type": "org.tangled.git.oid",
+            "oid": "e50e44ec975f2944b323e004331950a8b11c868e"
+          },
+          "createdAt": "2026-12-14T18:09:36Z",
+          "head": {
+            "$type": "org.tangled.git.oid",
+            "oid": "fce1833e8274d591066fc13fac0afd6357dda3ff"
+          },
+          "source": {
+            "$type": "org.tangled.review.patch#source",
+            "branch": "docs/gauges",
+            "repo": "did:plc:mnfsgqhjrebz5jdw5obnkzt4"
+          },
+          "ticket": "2967",
+          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
+        },
+        "cid": "bafyreicn3jvsgmsizc5ciwprzha4obj2zyxizeugnyaz2n3n5gsfunjlc4"
+      }
+    },
+    {
+      "did": "did:plc:jj6ajj6duxnlthwtnob4qyuv",
+      "time_us": 1797271798493863,
+      "cursor": 28738223642,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n4njtlp3yf22",
+        "operation": "create",
+        "collection": "org.tangled.feed.reaction",
+        "rkey": "3n4njtlofshhr",
+        "record": {
+          "$type": "org.tangled.feed.reaction",
+          "createdAt": "2026-12-14T18:09:58Z",
+          "reaction": "❤️",
+          "subject": {
+            "$type": "com.atproto.repo.strongRef",
+            "cid": "bafyreifd5vsrh6gfhedge23citpc2ujsugzce2i5u3456fq4pruljcbd2e",
+            "uri": "at://did:plc:jj6ajj6duxnlthwtnob4qyuv/org.tangled.feed.comment/3n4nj7dwulxhr"
+          },
+          "x-tngl-editor": "did:plc:opkzqnnibclv3nt7rcksgj3p"
+        },
+        "cid": "bafyreib37s4b4ktyssimwtrak57q7o63thwnkadtbaqzy3hsfmrpjvkvsa"
+      }
+    },
+    {
+      "did": "did:plc:cnmfv3pj766lqkqoj2poz6zr",
+      "time_us": 1797271900184008,
+      "cursor": 28738427990,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n4njwm4ogl22",
+        "operation": "create",
         "collection": "org.tangled.track.ticket",
-        "rkey": "22",
+        "rkey": "144",
         "record": {
           "$type": "org.tangled.track.ticket",
-          "body": {
-            "$type": "org.tangled.markup.markdown",
-            "text": "Implements https://tangled.org/phoebe.codes/macrobars/issues/5 from its implementation plan.\n\n## What changes\n\n- **Save format 7** (`core/src/save/v7.ts`): a character holds `specs: { specId, layers }[]` (1–4). v6 characters upgrade deterministically to one unchosen spec (`specId: null`), so Sync sees no change. Schema checks: spec ids don't repeat, `null` only alone, layer ids unique across specs. Every older `*.expected.json` updated; new `saves/v7/` and `records/v7-dual-spec` fixtures.\n- **Game data** (rules 6 → 7, format unchanged): `classes.json` gains each class's `specs` (mastery `ChrSpecialization` rows in Modern/MoP Classic; empty in the talent-group games), and spec spell groups gain `specId`. The build fails if a Modern or MoP Classic playable class has no specs. `SPEC_ID_GAMES`, `specKeyKind`, `specLimit` in `core/src/rules.ts`.\n- **Import string `MB2`**: `MB2,<classId>,<b64 name>,<barSize>` + one `<key>,<b64 spec name>,<slots…>` block per spec, keys `s<id>` / `g1`·`g2` / `*` (the unchosen spec, or a lone primary).\n- **Addon** (version 2): macros are `mb:01`…`mb:12` (old `macrobars:N` renamed in place); every spec is stored in `MacrobarsCharacterDB` (per character); `Specs.lua` rewrites the macros on spec change / login, deferred past combat; still reads `MB1`.\n- **App**: a required Spec field in New character (Modern, MoP Classic); a spec title over the layers (desktop and phone) with Choose spec / Add spec / Switch to … / Switch spec menu and a ⋯ menu (Add, Change, Remove), or in the talent-group games Add secondary / Switch to … and a ⋯ menu (Swap, Remove), with dialogs and live announcements. Active spec per character in `localStorage` (`macrobars:selected-specs`). Slot panel, phone slot screen, Test mode and Export to WoW name the spec with more than one; the spell list puts the spec's own group first (Modern/MoP Classic).\n- Docs: user guide, architecture, game data.\n\n## Where it differs from the plan\n\n- **Talent-group games' specs are Primary and Secondary, not talent trees** (the user's call, after review). In Classic Era, Anniversary and Forever dual spec is two talent groups, so a Priest can be Holy in both. There a spec has no `specId` (the v7 schema allows 1–2 specs, all `null`, and checks the rules per game), is named Primary or Secondary everywhere (title, menus, slot panel, Test mode, Export, the import string), and the generator no longer reads `TalentTab`. New character asks for a spec only in Modern and MoP Classic. The title offers **Add secondary** (no dialog) and **Switch to Primary/Secondary**; the ⋯ menu swaps the two or removes one, and removing the primary makes the secondary the primary. There's no \"No spec chosen\" or Choose spec in those games. The app tells specs apart by a key (spec id, or talent group 1/2), which is also what `macrobars:selected-specs` keeps.\n- **MoP Classic follows the game like Modern** (the user's call, after review): its specs are matched by spec id and their order has no effect in game, so every Modern-only rule is driven by `SPEC_ID_GAMES` / `specKeyKind(game) === \"id\"`: the class's spec count as the limit (not 2), specs kept in class order, and the Switch spec menu's **Set up …** items. Only Classic Era, Anniversary and Forever have two ordered specs (talent groups 1 and 2), now Primary and Secondary as above.\n- Fourth-review fixes: the generator fails on a spec-less class (spec-id games), and New character says when a class has no specs; a refused add, change or remove says why and gives focus back; v7 applies the per-game spec limit; the ⋯ button is solid.\n- `<Layers />`/`<MobileLayers />` stay keyed on the character, and the layer stack *inside* them is reset per spec (`Show keyed={viewKey()}` on desktop, an effect resetting the shown tab on the phone). Keying the whole component on `viewKey()` would remount `SpecTitle`, losing the switch button's focus and the live region's announcement on every switch.\n- The generated-release check (`gamedata/tests/integration/release.test.ts`) expects Modern/MoP Classic classes to have specs with matching spell groups, and the talent-group games' classes none. It skips when `gamedata/dist` isn't generated at the current rules (as in CI's test job).\n- The Lua test harness now prints `ok` and the TS test checks for it: fengari exits 0 even when the script errors, so the old single-case test could never fail.\n- The addon announces a spec change once even when both `PLAYER_SPECIALIZATION_CHANGED` and `ACTIVE_TALENT_GROUP_CHANGED` fire (MoP Classic), and re-looks up macro indices after each create/rename, since the game keeps macros sorted by name.\n- The spec dialog and the Switch spec menu follow main's newer spacing (no `py-4` body wrapper; the menu divider is an empty `<li>`), not the plan's classes, which predate it.\n- Review fixes beyond the plan: applying a spec blanks (never deletes) our other macros and renames old ones; an import in a spec it has no data for changes nothing and needs no room; room errors only show on an import or a spec change; Export won't copy until every spec has its real name and shows the game data's load error; the spec title shows that error too and keeps the switch disabled until names load; the active spec is read from the browser once per character, so another tab's pick never moves this one.\n- **Running out of room on a spec change** (beyond the plan, which said a spec change that needs a macro and has no room prints the error and creates nothing): `ApplySpec` edits or blanks every macro there is, creates what fits and reports the room error for the rest, so no macro keeps the old spec's spells. An import still checks room first, and a failed one leaves the stored data as it was.\n- **Duplicate macros of a slot** (from an old `macrobars:N` beside an `mb:NN`): the apply renames them, then gives exactly one the body and blanks the rest, whatever order the game lists macros of one name in.\n- Remove dialog says \"Shadow stays.\" with one other spec (\"… stay.\" with several).\n\n## Tests run\n\n- `vp check`, `vp run typecheck` (all workspaces + acceptance)\n- `vp run test`: core 465, gamedata 133 (incl. the generated-release check against a fresh `vp run data --force`), frontend 403, root 4: all pass\n- `vp run check:frozen`: no released save version or fixture input changed\n- `vp run test:acceptance`: 22 passed, including the new desktop and phone dual-spec journeys\n- `pnpm data --force`: all five releases are `-r7`; Modern/MoP Classic classes list their specializations (Priest 256/257/258, with matching spec groups), Era/Anniversary/Forever none\n- Manual check in Chromium at 1440×900 and 390×844, light and dark: new character, a v6 save (No spec chosen → Choose spec), add / switch / change / remove, and an Era character's Primary and Secondary (add, switch, swap, remove), the 3-spec Switch spec menu, Export with one and two specs, Test mode. Screenshots in the comment below.\n\n**Not verified in game** (the plan's in-game list): spec ids from `GetSpecializationInfo`, the spec-change events per client, dual spec in Era/Anniversary/Forever, `EditMacro` and `CreateMacro` with an empty body, renaming keeping bar placements, combat deferral. Also: whether `GetNumMacros()` counts the character's macros at the first `PLAYER_ENTERING_WORLD`, and that `UPDATE_MACROS` fires once they've loaded (the addon creates no macros at a loading screen until then, so it can't make a second set). And for characters not in a real spec yet: that `GetSpecialization()` returns nil in MoP Classic before a spec is chosen, and that Modern's level 1-9 \"Initial\" spec has an index above `GetNumSpecializations()` (the addon then applies the first spec).\n\n## Bundle size\n\n<!-- bundle-size -->\n### Bundle size: 258.2 kB gzipped, +7.0 kB (+2.8%)\n\n| | Size | Change | Gzipped | Change |\n| --- | ---: | ---: | ---: | ---: |\n| JavaScript | 538.2 kB | +13.5 kB (+2.6%) | 162.6 kB | +3.8 kB (+2.4%) |\n| CSS | 71.2 kB | +577 B (+0.8%) | 13.9 kB | +87 B (+0.6%) |\n| HTML | 1.1 kB | no change | 627 B | +3 B (+0.5%) |\n| Other | 81.5 kB | +3.2 kB (+4.0%) | 81.1 kB | +3.1 kB (+4.0%) |\n| **Total** | 692.0 kB | +17.3 kB (+2.6%) | 258.2 kB | +7.0 kB (+2.8%) |\n\nAgainst `34ed2c4`. The growth is the spec title, its two dialogs and the v7 schema (JS), and `Specs.lua` in `Macrobars.zip` (Other).\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n"
-          },
-          "createdAt": "2026-12-06T15:30:42Z",
+          "createdAt": "2026-12-14T18:11:39Z",
           "state": "open",
           "targetBranch": "main",
           "title": {
             "$type": "org.tangled.markup.markdown#inline",
-            "text": "Support dual spec"
+            "text": "feat(sync): add Postgame as a follow sync app"
           },
-          "x-tngl-editor": "did:plc:dol5uk2bcu55d3a6ngaxxosd"
+          "x-tngl-editor": "did:plc:uqcea5w4fzgobiuqx5codtvu"
         },
-        "cid": "bafyreif3fn7fswc36rdjueyxxwzrlgx4ghgzif32232pa72hwvedswfpji"
+        "cid": "bafyreibxczk22ccp7bhzyu5f3y6xlbzc65is72p326z2q2kcoipir6eyqq"
       }
     },
     {
-      "did": "did:plc:caa54ihrhnlxh5ff3cpcwpdx",
-      "time_us": 1796647789084987,
-      "cursor": 28247594542,
+      "did": "did:plc:cnmfv3pj766lqkqoj2poz6zr",
+      "time_us": 1797271900684063,
+      "cursor": 28738428204,
       "kind": "commit",
       "commit": {
-        "rev": "3n43eonyax222",
+        "rev": "3n4njwn6axo22",
         "operation": "create",
         "collection": "org.tangled.review.patch",
-        "rkey": "bafyreic7jnpdmnb56rp4ztyr6pfxj5s2uyas33dbdgjs3bsql23qoep5gq",
+        "rkey": "bafyreigjsbsrc4xepot6xmheyupg3brh5ooo54uogovwxantg5lkyxoymm",
         "record": {
           "$type": "org.tangled.review.patch",
           "base": {
             "$type": "org.tangled.git.oid",
-            "oid": "f4f062641a62dcf5af6867e1bddf79c7999ca084b8bca230f432b258091020d0"
+            "oid": "a259e9be5bb2802acd39814aa8fc175ae501d358"
           },
-          "createdAt": "2026-12-07T12:49:48Z",
+          "createdAt": "2026-12-14T18:11:40Z",
           "head": {
             "$type": "org.tangled.git.oid",
-            "oid": "86b0e4bdf92a55bc3d74891088b35db9c725110ed7536522098022b89ce55dc5"
+            "oid": "990266c7b26f5727a561cc86b4de8f206af24ec0"
           },
           "source": {
             "$type": "org.tangled.review.patch#source",
-            "branch": "pheebcodes/dual-spec-support",
-            "repo": "did:plc:caa54ihrhnlxh5ff3cpcwpdx"
+            "branch": "feat/postgame-follow-sync",
+            "repo": "did:plc:cnmfv3pj766lqkqoj2poz6zr"
           },
-          "ticket": "22",
-          "x-tngl-editor": "did:plc:dol5uk2bcu55d3a6ngaxxosd"
+          "ticket": "144",
+          "x-tngl-editor": "did:plc:uqcea5w4fzgobiuqx5codtvu"
         },
-        "cid": "bafyreic7jnpdmnb56rp4ztyr6pfxj5s2uyas33dbdgjs3bsql23qoep5gq"
+        "cid": "bafyreigjsbsrc4xepot6xmheyupg3brh5ooo54uogovwxantg5lkyxoymm"
       }
     },
     {
-      "did": "did:plc:pacmppklldfwt7jmsquwfbol",
-      "time_us": 1796648325700673,
-      "cursor": 28247914027,
+      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
+      "time_us": 1797271907582935,
+      "cursor": 28738431904,
       "kind": "commit",
       "commit": {
-        "rev": "3n43f6nq77422",
-        "operation": "create",
-        "collection": "org.tangled.track.ticket",
-        "rkey": "2",
-        "record": {
-          "$type": "org.tangled.track.ticket",
-          "createdAt": "2026-12-07T12:58:45Z",
-          "state": "open",
-          "targetBranch": "master",
-          "title": {
-            "$type": "org.tangled.markup.markdown#inline",
-            "text": "fix(pull request): Pull v5.5.3 again to master branch"
-          },
-          "x-tngl-editor": "did:plc:vopu4o57xqfcgrsdqeudr352"
-        },
-        "cid": "bafyreihtbvez4jq3tp4xe4zxjsb4befrolaymdo3mj5s64dgc4uqparmqa"
-      }
-    },
-    {
-      "did": "did:plc:pacmppklldfwt7jmsquwfbol",
-      "time_us": 1796648327182771,
-      "cursor": 28247914531,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n43f6p53iz22",
-        "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreic4jhtqerxuqjc7utqhy6ug6s5w3e7dyl56hrnytihjmle2gztphi",
-        "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "$type": "org.tangled.git.oid",
-            "oid": "15223ce013b5eac1c77413ba50b0c5444d6058fac63f198cffe63565aeafffc4"
-          },
-          "createdAt": "2026-12-07T12:58:47Z",
-          "head": {
-            "$type": "org.tangled.git.oid",
-            "oid": "7dfb27497fe9507060b5a104736449a7ed357d6f71f08ee7fda319a30a1426d5"
-          },
-          "source": {
-            "$type": "org.tangled.review.patch#source",
-            "branch": "branch/v5.5.3",
-            "repo": "did:plc:pacmppklldfwt7jmsquwfbol"
-          },
-          "ticket": "2",
-          "x-tngl-editor": "did:plc:vopu4o57xqfcgrsdqeudr352"
-        },
-        "cid": "bafyreic4jhtqerxuqjc7utqhy6ug6s5w3e7dyl56hrnytihjmle2gztphi"
-      }
-    },
-    {
-      "did": "did:plc:dhwjwpl7fp23j5jnzcnrztwb",
-      "time_us": 1796648601202680,
-      "cursor": 28248026455,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n43fguitdu22",
-        "operation": "create",
-        "collection": "org.tangled.track.ticket",
-        "rkey": "53",
-        "record": {
-          "$type": "org.tangled.track.ticket",
-          "body": {
-            "$type": "org.tangled.markup.markdown",
-            "text": "Works the ordered next-steps from `plans/NEW-FEATURES.md` (the 2026-12-07 review backlog) up to and including SSE replay.\n\n## Changes\n\n**1. Docs sync to the implementation** (`a71af28`)\n- `CONTEXT.md`: cache-schema section rewritten to match schema v4 (integer `dir_id`/`parent_id` keys, LEB128 histogram blobs, top-15-files-per-dir, `change_events` with 24 h TTL, drop-and-VACUUM policy); added `GET /api/movers`; corrected the SSE event set (`resync_required`, not `heartbeat`); documented adaptive telemetry polling.\n- Cross-platform framing (launchd / `systemd --user` / Task Scheduler; per-OS cache/config/log paths) across `CONTEXT.md`, `AGENTS.md`, `GLOSSARY.md`; Time Machine + APFS container telemetry stays marked macOS-only.\n- `DESIGN.md`: 28 themes (was 27) and the `@fontsource-variable/*` font strategy.\n- Every claim verified against source; two review-doc nuances corrected rather than copied (the 15 s \"heartbeat\" is an axum keep-alive comment, not a named event; schema-mismatch drops three tables, not all).\n\n**2. Snapshot research committed** (`c303d8a`)\n- `plans/RESEARCH-filesystem-snapshots.md` carried onto a branch off `dev` as the baseline for issues #50/#51.\n\n**3. SSE `Last-Event-ID` replay** (`4b49fd8`)\n- New `src/engine/replay.rs`: `SseReplay` ring buffer retaining 256 events with monotonic ids; `replay_since` returns retained frames after a client's last id, or a `Gap` when the history was evicted or the id is stale from a previous server lifetime.\n- `Engine::publish` assigns each event its id, buffers it, and fans a `PublishedEvent { seq, event }` to subscribers; `Engine::subscribe` now yields `PublishedEvent`.\n- `GET /api/events` stamps every frame with `id:`, replays missed events on reconnect via `Last-Event-ID`, recovers lagged clients from the ring buffer, and keeps `resync_required` as the overflow fallback. Browser `EventSource` reconnects carry `Last-Event-ID` automatically, so the frontend needs no change.\n- Tray + engine tests updated for `PublishedEvent`.\n\nAlso pruned the stale `issue-48-maximised-toggle` and `codex-snapshot-research` worktrees (housekeeping; not a diff item).\n\n## Verification\n\n- `cargo fmt --check` clean.\n- `cargo clippy --all-targets --all-features -- -D warnings` clean.\n- `cargo test`: **70 lib + 2 integration tests pass** (up from 64) — added six `SseReplay` unit tests and two SSE e2e tests (reconnect replay, eviction-triggered resync).\n- Real-server smoke on a temporary `HOME`: `/api/health` and `/api/tree` respond, and `/api/events` streams `id:`-tagged frames.\n\nNo frontend changes; no new runtime dependencies. Read-only invariant preserved."
-          },
-          "createdAt": "2026-12-07T13:03:21Z",
-          "state": "open",
-          "targetBranch": "dev",
-          "title": {
-            "$type": "org.tangled.markup.markdown#inline",
-            "text": "Sync docs, commit snapshot research, and add SSE Last-Event-ID replay"
-          },
-          "x-tngl-editor": "did:plc:lp2lwdajhchgtga2hcrros26"
-        },
-        "cid": "bafyreicwa7vugdo2o6hyhf6k6l6atqhihrhblbjeyz2x5gt7njbmde4mii"
-      }
-    },
-    {
-      "did": "did:plc:dhwjwpl7fp23j5jnzcnrztwb",
-      "time_us": 1796648601788341,
-      "cursor": 28248026655,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n43fguzkyr22",
-        "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreiaxyeyjkktngb3aat6jtwc4r62svciy5zbxeur7fynamtnrgqi2me",
-        "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "$type": "org.tangled.git.oid",
-            "oid": "3d37db6bf6df94d85cc97f61614c646cb4acf1a1"
-          },
-          "createdAt": "2026-12-07T13:03:21Z",
-          "head": {
-            "$type": "org.tangled.git.oid",
-            "oid": "4b49fd893028ba219a072163ef6f4f08d20eafad"
-          },
-          "source": {
-            "$type": "org.tangled.review.patch#source",
-            "branch": "maki/new-features",
-            "repo": "did:plc:dhwjwpl7fp23j5jnzcnrztwb"
-          },
-          "ticket": "53",
-          "x-tngl-editor": "did:plc:lp2lwdajhchgtga2hcrros26"
-        },
-        "cid": "bafyreiaxyeyjkktngb3aat6jtwc4r62svciy5zbxeur7fynamtnrgqi2me"
-      }
-    },
-    {
-      "did": "did:plc:pacmppklldfwt7jmsquwfbol",
-      "time_us": 1796648906385870,
-      "cursor": 28248155986,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n43fpxihzp22",
-        "operation": "update",
-        "collection": "org.tangled.track.ticket",
-        "rkey": "2",
-        "record": {
-          "$type": "org.tangled.track.ticket",
-          "createdAt": "2026-12-07T12:58:45Z",
-          "state": "closed",
-          "targetBranch": "master",
-          "title": {
-            "$type": "org.tangled.markup.markdown#inline",
-            "text": "fix(pull request): Pull v5.5.3 again to master branch"
-          },
-          "x-tngl-editor": "did:plc:vopu4o57xqfcgrsdqeudr352"
-        },
-        "cid": "bafyreigpkif2a7eei3tiwc2mc52vbfomtp2bcuj7stu75xd3glepklzo4i"
-      }
-    },
-    {
-      "did": "did:plc:j5hmlfdrwkvtxm7cjmu7j2is",
-      "time_us": 1796649253393791,
-      "cursor": 28248509768,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n43g2ch7m622",
-        "operation": "create",
-        "collection": "org.tangled.track.ticket",
-        "rkey": "4916",
-        "record": {
-          "$type": "org.tangled.track.ticket",
-          "body": {
-            "$type": "org.tangled.markup.markdown",
-            "text": "Web callers don't pass `split` yet, so the pull `.patch` download and the raw commit `.patch`/`.diff` routes now get the combined diff instead of `git format-patch` output."
-          },
-          "createdAt": "2026-12-07T13:14:13Z",
-          "state": "open",
-          "targetBranch": "master",
-          "title": {
-            "$type": "org.tangled.markup.markdown#inline",
-            "text": "lexicons,knotmirror: add `split` option to `git.formatPatch`"
-          },
-          "x-tngl-editor": "did:plc:5sfaglhijueboaswozq47ceo"
-        },
-        "cid": "bafyreidtkaogemcxul3ijlkmla4pkobgd5jv5sd3pjf6yu5kfgbi2okqre"
-      }
-    },
-    {
-      "did": "did:plc:j5hmlfdrwkvtxm7cjmu7j2is",
-      "time_us": 1796649255082626,
-      "cursor": 28248510364,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n43g2e36qc22",
-        "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreieuhefgdrfii5i2ehlxclvj2hkyccpprhbuf7u4z2vboprwx36bpa",
-        "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "$type": "org.tangled.git.oid",
-            "oid": "d97cca782a92845b5fe6a9a601ff557888a8719d"
-          },
-          "createdAt": "2026-12-07T13:14:14Z",
-          "head": {
-            "$type": "org.tangled.git.oid",
-            "oid": "482f9cae59daf773bd6f297f07b24d0ab3410f54"
-          },
-          "source": {
-            "$type": "org.tangled.review.patch#source",
-            "branch": "sl/qswptptyzptw",
-            "repo": "did:plc:ts4puspr3v5ugvnyoo7ycqme"
-          },
-          "ticket": "4916",
-          "x-tngl-editor": "did:plc:5sfaglhijueboaswozq47ceo"
-        },
-        "cid": "bafyreieuhefgdrfii5i2ehlxclvj2hkyccpprhbuf7u4z2vboprwx36bpa"
-      }
-    },
-    {
-      "did": "did:plc:j5hmlfdrwkvtxm7cjmu7j2is",
-      "time_us": 1796649334683191,
-      "cursor": 28248541831,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n43g4pyvzw22",
+        "rev": "3n4njwto2no22",
         "operation": "create",
         "collection": "org.tangled.feed.comment",
-        "rkey": "3n43g4pyinaca",
+        "rkey": "3n4njwtn2wmhr",
         "record": {
           "$type": "org.tangled.feed.comment",
           "body": {
             "$type": "org.tangled.markup.markdown",
-            "text": "do we have more complex tests here?"
+            "text": "13:11 ET: 88 commits today (ET). Landed 2971; hit model 2853 approved again; tutorial messages 2964 in the queue; 2972 (floor-stack removal) sent back for a microslice test. Gauges design note PR#2967 settled with the maintainer (names, palettes, one-way feeding)."
           },
-          "createdAt": "2026-12-07T13:15:34Z",
-          "embed": {
-            "$type": "org.tangled.embed.commit",
-            "commit": {
-              "$type": "org.tangled.git.oid",
-              "oid": "482f9cae59daf773bd6f297f07b24d0ab3410f54"
-            },
-            "repo": "did:plc:j5hmlfdrwkvtxm7cjmu7j2is"
-          },
+          "createdAt": "2026-12-14T18:11:47Z",
           "subject": {
             "$type": "com.atproto.repo.strongRef",
-            "cid": "bafyreidtkaogemcxul3ijlkmla4pkobgd5jv5sd3pjf6yu5kfgbi2okqre",
-            "uri": "at://did:plc:j5hmlfdrwkvtxm7cjmu7j2is/org.tangled.track.ticket/4916"
+            "cid": "bafyreiba2kyuqpqk46o3hwqqgqjrpbiatv3rvvep5hifugdxymooraenqa",
+            "uri": "at://did:plc:mnfsgqhjrebz5jdw5obnkzt4/org.tangled.track.ticket/152"
           },
-          "x-tngl-editor": "did:plc:qfpnj4og54vl56wngdriaxug"
+          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
         },
-        "cid": "bafyreiaamdtnr6a3bxv76rcwpyint2t42rcmd5etwdbxi43ducsrthpvae"
+        "cid": "bafyreiajzxiouyryoewpai4d7klkybqwkyf6fxylmo4lbvqpmbojnmfdou"
       }
     },
     {
-      "did": "did:plc:dhwjwpl7fp23j5jnzcnrztwb",
-      "time_us": 1796649354184437,
-      "cursor": 28248549357,
+      "did": "did:plc:xtz34eivhh2bcj7pgvoipkn5",
+      "time_us": 1797272032584140,
+      "cursor": 28738513364,
       "kind": "commit",
       "commit": {
-        "rev": "3n43g5cks3c22",
+        "rev": "3n4nk2kwsqc22",
         "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreie5u5k4q4jf2bwhddnoobf3azy5kkpu7kir5lgixbbv6bsjl4ydeq",
+        "collection": "org.tangled.feed.comment",
+        "rkey": "3n4nk2kwfuzua",
         "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "$type": "org.tangled.git.oid",
-            "oid": "3d37db6bf6df94d85cc97f61614c646cb4acf1a1"
+          "$type": "org.tangled.feed.comment",
+          "body": {
+            "$type": "org.tangled.markup.markdown",
+            "text": "CI ✓ `afeb9bc8e57f`: checks and machines built. [run](https://github.com/lassulus/superconfig/actions/runs/49356369256)"
           },
-          "createdAt": "2026-12-07T13:15:54Z",
-          "head": {
-            "$type": "org.tangled.git.oid",
-            "oid": "32d601c0f22470c5df83e8e21a003c082a3de953"
+          "createdAt": "2026-12-14T18:13:52Z",
+          "subject": {
+            "$type": "com.atproto.repo.strongRef",
+            "cid": "bafyreie3goxza5ckgrubrhqroljgfgewevv4vxcse6qymrzr5dtlxu4kb4",
+            "uri": "at://did:plc:xtz34eivhh2bcj7pgvoipkn5/org.tangled.track.ticket/619"
           },
-          "source": {
-            "$type": "org.tangled.review.patch#source",
-            "branch": "maki/new-features",
-            "repo": "did:plc:dhwjwpl7fp23j5jnzcnrztwb"
-          },
-          "ticket": "53",
-          "x-tngl-editor": "did:plc:lp2lwdajhchgtga2hcrros26"
+          "x-tngl-editor": "did:plc:vhearieesyugq7ortfgncciv"
         },
-        "cid": "bafyreie5u5k4q4jf2bwhddnoobf3azy5kkpu7kir5lgixbbv6bsjl4ydeq"
+        "cid": "bafyreicoooprmuieou6sjhzrbxcw4ou6keliasibqzsnttwsd3ivdm4hyy"
       }
     },
     {
-      "did": "did:plc:xd7njr4qp5dycogp5zjg6rgs",
-      "time_us": 1796649748563158,
-      "cursor": 28248794756,
+      "did": "did:plc:xtz34eivhh2bcj7pgvoipkn5",
+      "time_us": 1797272048483070,
+      "cursor": 28738521807,
       "kind": "commit",
       "commit": {
-        "rev": "3n43gj2qi5u22",
-        "operation": "create",
+        "rev": "3n4nk324th222",
+        "operation": "update",
         "collection": "org.tangled.track.ticket",
-        "rkey": "106",
+        "rkey": "619",
         "record": {
           "$type": "org.tangled.track.ticket",
           "body": {
             "$type": "org.tangled.markup.markdown",
-            "text": "## Summary\n\n```text\nwaiting → answering → stopped\n clock → turning loader → still stop icon\n```\n\n`Icon` changes its turning view only when `spin` changes. Reduced motion still disables rotation.\n\n## Evidence\n\n- **Before:** The Owner review regression failed: the answering line showed without a turning view.\n  **After:** The regression passes and checks the original turning view’s ID after a repeated update and clock tick. Stop removes it.\n- `just test` passed before the selector refinement. The Review test file and `just check` pass with the final selectors. Native motion remains a Hand check.\n\n## Merge Danger\n\n**Door:** two-way\n\n**Blast Radius:** Icons"
+            "text": "Proton's winebus finds gamepads through SDL (run.sh sets SDL_JOYSTICK_DISABLE_UDEV=1 for it), but steam-run has no libSDL2, so no pad reached the game on atlas (Sunshine's virtual Xbox pad existed, winedevice never opened it).\n\nBuilt: the FHS now has libSDL2-2.0.so.0 (sdl2-compat). NOT tested yet: a pad actually reaching the game; that needs atlas deployed and the game restarted."
           },
-          "createdAt": "2026-12-07T13:22:28Z",
+          "createdAt": "2026-12-14T18:07:59Z",
+          "state": "completed",
+          "targetBranch": "master",
+          "title": {
+            "$type": "org.tangled.markup.markdown#inline",
+            "text": "pkgs.victory-xmem: SDL2 in the Steam FHS, for gamepads"
+          },
+          "x-tngl-editor": "did:plc:6nk6tk76up7254wawocoekjr"
+        },
+        "cid": "bafyreigjptgop4fgyvegly2nlubnmw7sgfa5xsqqk2ssajzbnyqvmk7gqm"
+      }
+    },
+    {
+      "did": "did:plc:hvpjiwnutiheyy2353helncq",
+      "time_us": 1797272065583506,
+      "cursor": 28738668946,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n4nk3khkdv22",
+        "operation": "create",
+        "collection": "org.tangled.track.ticket",
+        "rkey": "42",
+        "record": {
+          "$type": "org.tangled.track.ticket",
+          "body": {
+            "$type": "org.tangled.markup.markdown",
+            "text": "Addresses all 14 P1/P2 findings from independent review by GPT-6.3 Astra across PRs #32-#41 (`b8f37f5..806d458`).\n\n### P1 fixes\n- **Filter enforcement predicates (`sqlkeeper/assumptions.py`):** Boolean conjunction/disjunction (`AND`/`OR`/`NOT`) analysis, rejecting self-comparisons (`tenant = tenant`, `tenant - tenant = 0`, `tenant IN (tenant, 1)`), nested Boolean wrappers (`(tenant = 1 OR TRUE) = TRUE`), correlated scalar/set subqueries on either side (`tenant IN (SELECT tenant)`, `o.tenant - (SELECT o.tenant) = 0`), and ungrouped/empty-grouping-set `EXISTS` aggregates (`SELECT COUNT(*)`, `GROUP BY ()`).\n- **CTE column lists, UNION ordinals & DuckDB star modifiers (`sqlkeeper/assumptions.py`):** Resolves explicit CTE/derived-table alias column lists by ordinal, aligns positional `UNION` branches against leftmost outputs, handles pure DuckDB `UNION [ALL] BY NAME` by name (conservatively rejecting mixed `BY NAME` + positional chains), and honors DuckDB `SELECT * REPLACE / EXCLUDE / RENAME`.\n- **SEMI / ANTI JOIN handling (`sqlkeeper/assumptions.py`):** Includes right-hand `SEMI`/`ANTI` join tables in scope evaluation and prevents `ANTI JOIN ... ON` from crediting predicates on its preserved left side.\n- **MCP metadata tool conflicts (`sqlkeeper/backends/mcp_proxy.py`, `sqlkeeper/mcp_server.py`):** Rejects `schema_tool` / `list_tables_tool` aliasing `query_tool` statically and post-resolution.\n- **Injected SQLAlchemy engines & SQLite URI detection (`sqlkeeper/backends/direct.py`):** Attaches read-only listeners on injected real `Engine` instances using the engine's actual `url` (rejecting explicit scheme conflicts, ignoring unapplied `connect_args`), and requires both `uri=true` and a `file:` URI scheme (with exact `:memory:` or `mode=memory`) before treating a SQLite DSN as in-memory.\n- **Trino integration fixture isolation (`tests/integration/test_engines.py`):** Uses unique per-run schema/table names, drops only objects actually created by the run, and attaches cleanup failures via `add_note()` when a primary failure exists.\n\n### P2 fixes\n- Unwraps MCP v2 `structured_content == {\"result\": <list|dict|str>}` for typed list/dict tool returns (`sqlkeeper/backends/mcp_proxy.py`).\n- Strictly parses DuckDB `?read_only=` via `_parse_bool` with `keep_blank_values=True`, rejecting blank/whitespace/unknown values (`sqlkeeper/backends/direct.py`).\n- Rejects `--dry-run` without `--from-db` or combined with local source seeders (`sqlkeeper/cli.py`).\n- Preserves unselected previously-seeded table subsections on filtered `--from-db` reseeds (`sqlkeeper/knowledge/seeder.py`).\n- Passes `TANGLED_REF` directly to `scripts/verify_release_tag.py` in `.tangled/workflows/release.yml`.\n- Serializes shared `StaticPool` SQLite executions across multiple `DirectBackend` instances via a pool-keyed `WeakKeyDictionary` lock (`sqlkeeper/backends/direct.py`).\n- Requires `math.isfinite()` for `query_timeout_seconds` in `Config` and `DirectBackend`.\n\nReviewed and approved by GPT-6.3 Astra (`d29e713`)."
+          },
+          "createdAt": "2026-12-14T18:14:25Z",
           "state": "open",
           "targetBranch": "main",
           "title": {
             "$type": "org.tangled.markup.markdown#inline",
-            "text": "Keep Icon spin reactive"
+            "text": "Address independent review findings across P1 batch (PRs #32-#41)"
           },
-          "x-tngl-editor": "did:plc:pa6hwniwfxtdh6ryrrq26kkl"
+          "x-tngl-editor": "did:plc:cparfwjkkdr42ctu4y4umj7k"
         },
-        "cid": "bafyreifw4yhwh6w4nyaxxtlz36zkwl45ugmi5kazrug5yovsw36xh2rb7a"
+        "cid": "bafyreig6b6pgl4o2pr2scjsu2hghid622wbno6qk7y76lnehoa6oh5ctn4"
       }
     },
     {
-      "did": "did:plc:xd7njr4qp5dycogp5zjg6rgs",
-      "time_us": 1796649749082805,
-      "cursor": 28248794921,
+      "did": "did:plc:hvpjiwnutiheyy2353helncq",
+      "time_us": 1797272065894779,
+      "cursor": 28738669111,
       "kind": "commit",
       "commit": {
-        "rev": "3n43gj36am422",
+        "rev": "3n4nk3krmm522",
         "operation": "create",
         "collection": "org.tangled.review.patch",
-        "rkey": "bafyreig22k3ictdk4ng6uqpcm66e4x6u5pgtd7jle4k5l325xxnlhja65e",
+        "rkey": "bafyreie2s5ckovtibbpwufcw2yfkiulkamn3g4zywxdlz6e7h54hc2pnfy",
         "record": {
           "$type": "org.tangled.review.patch",
           "base": {
-            "oid": "66767b0bdd5535b9d410ecc81070ed863240f385"
+            "$type": "org.tangled.git.oid",
+            "oid": "9e6ecb523eb2c897c0059f26b16e649a2010aba8"
           },
-          "createdAt": "2026-12-07T13:22:28Z",
+          "createdAt": "2026-12-14T18:14:25Z",
           "head": {
-            "oid": "2a2a52a5c735dda42464f4ed035d43b7f2474bfe"
+            "$type": "org.tangled.git.oid",
+            "oid": "d29e71333f87550683ac0f806f7a2613b0e48cb2"
           },
           "source": {
-            "branch": "pilot/task-16-63d82c06-fcfc-49ed-9a00-146f8fecd276",
-            "repo": "did:plc:xd7njr4qp5dycogp5zjg6rgs"
+            "$type": "org.tangled.review.patch#source",
+            "branch": "fix/review-p1-batch-findings",
+            "repo": "did:plc:hvpjiwnutiheyy2353helncq"
           },
-          "ticket": "106",
-          "x-tngl-editor": "did:plc:pa6hwniwfxtdh6ryrrq26kkl"
+          "ticket": "42",
+          "x-tngl-editor": "did:plc:cparfwjkkdr42ctu4y4umj7k"
         },
-        "cid": "bafyreig22k3ictdk4ng6uqpcm66e4x6u5pgtd7jle4k5l325xxnlhja65e"
+        "cid": "bafyreie2s5ckovtibbpwufcw2yfkiulkamn3g4zywxdlz6e7h54hc2pnfy"
       }
     },
     {
-      "did": "did:plc:xd7njr4qp5dycogp5zjg6rgs",
-      "time_us": 1796649763487789,
-      "cursor": 28248800832,
+      "did": "did:plc:hvpjiwnutiheyy2353helncq",
+      "time_us": 1797272103784631,
+      "cursor": 28738688817,
       "kind": "commit",
       "commit": {
-        "rev": "3n43gjivwrk22",
+        "rev": "3n4nk4ovmte22",
         "operation": "update",
         "collection": "org.tangled.track.ticket",
-        "rkey": "105",
+        "rkey": "42",
         "record": {
           "$type": "org.tangled.track.ticket",
           "body": {
             "$type": "org.tangled.markup.markdown",
-            "text": "## Summary\n\n`DESIGN.md` → Home → Artifact 10 layout B, with A’s badges; layouts A and C were tried and dropped.\n\n## Evidence\n\n- **Before:** The Home section did not name the chosen or dropped layouts.\n  **After:** A section-scoped check found the layout B attribution and the sentence about layouts A and C. `git diff --check` passed.\n\n## Merge Danger\n\n**Door:** two-way\n\n**Blast Radius:** documentation"
+            "text": "Addresses all 14 P1/P2 findings from independent review by GPT-6.3 Astra across PRs #32-#41 (`b8f37f5..806d458`).\n\n### P1 fixes\n- **Filter enforcement predicates (`sqlkeeper/assumptions.py`):** Boolean conjunction/disjunction (`AND`/`OR`/`NOT`) analysis, rejecting self-comparisons (`tenant = tenant`, `tenant - tenant = 0`, `tenant IN (tenant, 1)`), nested Boolean wrappers (`(tenant = 1 OR TRUE) = TRUE`), correlated scalar/set subqueries on either side (`tenant IN (SELECT tenant)`, `o.tenant - (SELECT o.tenant) = 0`), and ungrouped/empty-grouping-set `EXISTS` aggregates (`SELECT COUNT(*)`, `GROUP BY ()`).\n- **CTE column lists, UNION ordinals & DuckDB star modifiers (`sqlkeeper/assumptions.py`):** Resolves explicit CTE/derived-table alias column lists by ordinal, aligns positional `UNION` branches against leftmost outputs, handles pure DuckDB `UNION [ALL] BY NAME` by name (conservatively rejecting mixed `BY NAME` + positional chains), and honors DuckDB `SELECT * REPLACE / EXCLUDE / RENAME`.\n- **SEMI / ANTI JOIN handling (`sqlkeeper/assumptions.py`):** Includes right-hand `SEMI`/`ANTI` join tables in scope evaluation and prevents `ANTI JOIN ... ON` from crediting predicates on its preserved left side.\n- **MCP metadata tool conflicts (`sqlkeeper/backends/mcp_proxy.py`, `sqlkeeper/mcp_server.py`):** Rejects `schema_tool` / `list_tables_tool` aliasing `query_tool` statically and post-resolution.\n- **Injected SQLAlchemy engines & SQLite URI detection (`sqlkeeper/backends/direct.py`):** Attaches read-only listeners on injected real `Engine` instances using the engine's actual `url` (rejecting explicit scheme conflicts, ignoring unapplied `connect_args`), and requires both `uri=true` and a `file:` URI scheme (with exact `:memory:` or `mode=memory`) before treating a SQLite DSN as in-memory.\n- **Trino integration fixture isolation (`tests/integration/test_engines.py`):** Uses unique per-run schema/table names, drops only objects actually created by the run, and attaches cleanup failures via `add_note()` when a primary failure exists.\n\n### P2 fixes\n- Unwraps MCP v2 `structured_content == {\"result\": <list|dict|str>}` for typed list/dict tool returns (`sqlkeeper/backends/mcp_proxy.py`).\n- Strictly parses DuckDB `?read_only=` via `_parse_bool` with `keep_blank_values=True`, rejecting blank/whitespace/unknown values (`sqlkeeper/backends/direct.py`).\n- Rejects `--dry-run` without `--from-db` or combined with local source seeders (`sqlkeeper/cli.py`).\n- Preserves unselected previously-seeded table subsections on filtered `--from-db` reseeds (`sqlkeeper/knowledge/seeder.py`).\n- Passes `TANGLED_REF` directly to `scripts/verify_release_tag.py` in `.tangled/workflows/release.yml`.\n- Serializes shared `StaticPool` SQLite executions across multiple `DirectBackend` instances via a pool-keyed `WeakKeyDictionary` lock (`sqlkeeper/backends/direct.py`).\n- Requires `math.isfinite()` for `query_timeout_seconds` in `Config` and `DirectBackend`.\n\nReviewed and approved by GPT-6.3 Astra (`d29e713`)."
           },
-          "createdAt": "2026-12-07T11:52:45Z",
+          "createdAt": "2026-12-14T18:14:25Z",
           "state": "completed",
           "targetBranch": "main",
           "title": {
             "$type": "org.tangled.markup.markdown#inline",
-            "text": "docs(home): record the layout decision"
+            "text": "Address independent review findings across P1 batch (PRs #32-#41)"
           },
-          "x-tngl-editor": "did:plc:pa6hwniwfxtdh6ryrrq26kkl"
+          "x-tngl-editor": "did:plc:cparfwjkkdr42ctu4y4umj7k"
         },
-        "cid": "bafyreicvuwv6yimiyybc7337xo5qwh3odi34bhwfsx2ie7j7wckneqt32i"
+        "cid": "bafyreifhsel7ajl6jubcvuf3nydwsiaffc5ubgiov43uchlz6qnbbdaiqy"
+      }
+    },
+    {
+      "did": "did:plc:gfzms5rsz6tldqftqqbsmsel",
+      "time_us": 1797272175684562,
+      "cursor": 28738726202,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n4nk6tfjgc22",
+        "operation": "update",
+        "collection": "org.tangled.track.ticket",
+        "rkey": "73",
+        "record": {
+          "$type": "org.tangled.track.ticket",
+          "createdAt": "2026-12-14T13:49:47Z",
+          "state": "completed",
+          "targetBranch": "main",
+          "title": {
+            "$type": "org.tangled.markup.markdown#inline",
+            "text": "Pleins d’améliorations"
+          },
+          "x-tngl-editor": "did:plc:k3ez3lftk4llrp5numhgujhf"
+        },
+        "cid": "bafyreice6grmpsp7ixzx67tploozflsjywptdqfk5bfaow4dsf5tbbosxm"
+      }
+    },
+    {
+      "did": "did:plc:gfzms5rsz6tldqftqqbsmsel",
+      "time_us": 1797272260484177,
+      "cursor": 28738771348,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n4nkbeceow22",
+        "operation": "create",
+        "collection": "org.tangled.track.ticket",
+        "rkey": "74",
+        "record": {
+          "$type": "org.tangled.track.ticket",
+          "createdAt": "2026-12-14T18:17:40Z",
+          "state": "open",
+          "targetBranch": "main",
+          "title": {
+            "$type": "org.tangled.markup.markdown#inline",
+            "text": "Add support por OpenSheetMusicPlayer"
+          },
+          "x-tngl-editor": "did:plc:k3ez3lftk4llrp5numhgujhf"
+        },
+        "cid": "bafyreid6mdxdqwnwt3nbmoblpuyv6bjs7fqkvtiuhqtidat4etzfweromq"
+      }
+    },
+    {
+      "did": "did:plc:gfzms5rsz6tldqftqqbsmsel",
+      "time_us": 1797272261084139,
+      "cursor": 28738771658,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n4nkbetzs622",
+        "operation": "create",
+        "collection": "org.tangled.review.patch",
+        "rkey": "bafyreidchj2q77oag5nad2dy7sufok4qlzcjrjaalvcwh2pzualacasfny",
+        "record": {
+          "$type": "org.tangled.review.patch",
+          "base": {
+            "$type": "org.tangled.git.oid",
+            "oid": "236a48839e369102af4be7400b5a4cce70149123"
+          },
+          "createdAt": "2026-12-14T18:17:40Z",
+          "head": {
+            "$type": "org.tangled.git.oid",
+            "oid": "501e28ec3069caf560415fcb20782c32fd86a22c"
+          },
+          "source": {
+            "$type": "org.tangled.review.patch#source",
+            "branch": "midi_player",
+            "repo": "did:plc:gfzms5rsz6tldqftqqbsmsel"
+          },
+          "ticket": "74",
+          "x-tngl-editor": "did:plc:k3ez3lftk4llrp5numhgujhf"
+        },
+        "cid": "bafyreidchj2q77oag5nad2dy7sufok4qlzcjrjaalvcwh2pzualacasfny"
+      }
+    },
+    {
+      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
+      "time_us": 1797272295684159,
+      "cursor": 28738790607,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n4nkcfuysb22",
+        "operation": "create",
+        "collection": "org.tangled.track.ticket",
+        "rkey": "2975",
+        "record": {
+          "$type": "org.tangled.track.ticket",
+          "body": {
+            "$type": "org.tangled.markup.markdown",
+            "text": "design/bodynet.md §5: a door exists only while it is open; switching a member's wireless off or pulling a cable closes it at once.\n\nWhat this changes:\n- A carried wireless deck's wireless door is open only while it is switched on, unjammed and (for a deck) the live deck.\n- A cable door is open while a wired link runs and the cable is not pulled.\n- `ToggleItem` now also switches a carried wireless item's wireless and the cable's plug, alongside the existing lamps; the item menu and legal actions offer them. Pulling logs \"You pull the cable.\"; switching the wireless logs the usual switch line.\n- The observation carries the runner's bodynet members and their open doors as `BodynetObservation` on `WireObservation` (derived, excluded from the state digest). The UI drawing of the new view fields is filed as ISS#2962.\n\nTests: switching the deck's wireless off closes and reopens its door; pulling the cable closes its door. No new limits or rules beyond the design's open/closed door state.\n\nGate: pre-review GREEN.\n\nRefs ISS#2817.\n"
+          },
+          "createdAt": "2026-12-14T18:18:15Z",
+          "state": "open",
+          "targetBranch": "main",
+          "title": {
+            "$type": "org.tangled.markup.markdown#inline",
+            "text": "feat(bodynet): close a member's door when its wireless is off"
+          },
+          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
+        },
+        "cid": "bafyreie5t5qks3b3qpq3wzwtoltwksqge7x55gfvjmlsp2knudfdnkwndm"
+      }
+    },
+    {
+      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
+      "time_us": 1797272296290557,
+      "cursor": 28738790871,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n4nkcgf5ba22",
+        "operation": "create",
+        "collection": "org.tangled.review.patch",
+        "rkey": "bafyreifpbkutcd3cbkmvwzddfj6sdibcvimzsktym7iaybsjekcaxnz7je",
+        "record": {
+          "$type": "org.tangled.review.patch",
+          "base": {
+            "$type": "org.tangled.git.oid",
+            "oid": "1984862d5e3bd9280205ed1b25cdb5895392bcbb"
+          },
+          "createdAt": "2026-12-14T18:18:16Z",
+          "head": {
+            "$type": "org.tangled.git.oid",
+            "oid": "502479a319a36d413f0ab0b1d951fca5eac9426f"
+          },
+          "source": {
+            "$type": "org.tangled.review.patch#source",
+            "branch": "work/bodynet-2817-doors",
+            "repo": "did:plc:mnfsgqhjrebz5jdw5obnkzt4"
+          },
+          "ticket": "2975",
+          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
+        },
+        "cid": "bafyreifpbkutcd3cbkmvwzddfj6sdibcvimzsktym7iaybsjekcaxnz7je"
+      }
+    },
+    {
+      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
+      "time_us": 1797272369384566,
+      "cursor": 28738829675,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n4nkem5v2622",
+        "operation": "create",
+        "collection": "org.tangled.review.patch",
+        "rkey": "bafyreigq5e6lexndnu7u2xwl6bldlw7h7e2kqxo5yyztruyc3gvp6fwuiq",
+        "record": {
+          "$type": "org.tangled.review.patch",
+          "base": {
+            "$type": "org.tangled.git.oid",
+            "oid": "1984862d5e3bd9280205ed1b25cdb5895392bcbb"
+          },
+          "createdAt": "2026-12-14T18:19:29Z",
+          "head": {
+            "$type": "org.tangled.git.oid",
+            "oid": "498a264fa662ce24b32d577d1f6c19dfad696bc9"
+          },
+          "source": {
+            "$type": "org.tangled.review.patch#source",
+            "branch": "feat/2593-npc-hearing-gate",
+            "repo": "did:plc:mnfsgqhjrebz5jdw5obnkzt4"
+          },
+          "ticket": "2909",
+          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
+        },
+        "cid": "bafyreigq5e6lexndnu7u2xwl6bldlw7h7e2kqxo5yyztruyc3gvp6fwuiq"
+      }
+    },
+    {
+      "did": "did:plc:ccstqhks6rhmjgmsbpuw52dp",
+      "time_us": 1797272421106446,
+      "cursor": 28738857107,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n4nkg5f33c22",
+        "operation": "create",
+        "collection": "org.tangled.track.ticket",
+        "rkey": "1",
+        "record": {
+          "$type": "org.tangled.track.ticket",
+          "body": {
+            "$type": "org.tangled.markup.markdown",
+            "text": "When someone logs a board game session in [TableCrew](https://tablecrew.app/), it writes an `app.tablecrew.play` record. Feeding that record to an Atmochi awards 2 Social and 3 Skill before bonuses. The feeding animation, receipt, and How to Feed guide show both rewards, and the session counts as one meal.\n\n## Verification\n\n- `npm test` passed all 3,242 tests. The new integration test verifies both rewards and checks that editing the same play does not award them again.\n- `npm run typecheck` passed.\n- `npm run lint` passed with two existing warnings in the development preview."
+          },
+          "createdAt": "2026-12-14T18:20:20Z",
+          "state": "open",
+          "targetBranch": "main",
+          "title": {
+            "$type": "org.tangled.markup.markdown#inline",
+            "text": "Feed Atmochi with TableCrew plays"
+          },
+          "x-tngl-editor": "did:plc:erq7dkfm5xaq4o66rmtaas53"
+        },
+        "cid": "bafyreibldfmpjgwhd3i2qabtglzu4ujoqwzqc4qnieq5tkt3ydbgeg4w34"
+      }
+    },
+    {
+      "did": "did:plc:ccstqhks6rhmjgmsbpuw52dp",
+      "time_us": 1797272421493561,
+      "cursor": 28738857305,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n4nkg5uebp22",
+        "operation": "create",
+        "collection": "org.tangled.review.patch",
+        "rkey": "bafyreiajyqkuepsi5wle7yvsmfi3bjf55qng2mc6sbrmd4uvpsx7sl6z6u",
+        "record": {
+          "$type": "org.tangled.review.patch",
+          "base": {
+            "$type": "org.tangled.git.oid",
+            "oid": "e28a3cf06f16dde0bcf7cdc57b08dfc9e769a718"
+          },
+          "createdAt": "2026-12-14T18:20:21Z",
+          "head": {
+            "$type": "org.tangled.git.oid",
+            "oid": "c63e219ae444c9186ff26abbf274e3c42076d29c"
+          },
+          "source": {
+            "$type": "org.tangled.review.patch#source",
+            "branch": "codex/tablecrew-snacks",
+            "repo": "did:plc:t7hrggcdoclyug3ee5ktfap5"
+          },
+          "ticket": "1",
+          "x-tngl-editor": "did:plc:erq7dkfm5xaq4o66rmtaas53"
+        },
+        "cid": "bafyreiajyqkuepsi5wle7yvsmfi3bjf55qng2mc6sbrmd4uvpsx7sl6z6u"
       }
     }
   ]

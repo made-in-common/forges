@@ -7,24 +7,24 @@
     "status": 200,
     "headers": {
       "link": "<https://api.github.com/repositories/313641207/events?per_page=10&page=2>; rel=\"next\", <https://api.github.com/repositories/313641207/events?per_page=10&page=30>; rel=\"last\"",
-      "etag": "W/\"be743d307cdc22e9abe35efb8d06dcb93b35f0fb9181c993902b4273834382b8\"",
+      "etag": "W/\"580e695cd52bb24e8a301ce6bb9017c3499cd0be2a7ebb6096c65d1d61bebf2b\"",
       "x-ratelimit-limit": "5000",
-      "x-ratelimit-remaining": "4934",
-      "x-ratelimit-reset": "1796661683",
+      "x-ratelimit-remaining": "4970",
+      "x-ratelimit-reset": "1797286132",
       "x-ratelimit-resource": "core",
       "x-poll-interval": "60"
     },
     "body": [
       {
-        "id": "22554507861",
+        "id": "23405682975",
         "type": "WatchEvent",
         "actor": {
-          "id": 365319364,
-          "login": "carter-par4",
-          "display_login": "carter-par4",
+          "id": 368539800,
+          "login": "victor-ort-docs",
+          "display_login": "victor-ort-docs",
           "gravatar_id": "",
-          "url": "https://api.github.com/users/carter-par4",
-          "avatar_url": "https://avatars.githubusercontent.com/u/365319364?"
+          "url": "https://api.github.com/users/victor-ort-docs",
+          "avatar_url": "https://avatars.githubusercontent.com/u/368539800?"
         },
         "repo": {
           "id": 313641207,
@@ -35,7 +35,7 @@
           "action": "started"
         },
         "public": true,
-        "created_at": "2026-12-07T14:44:42Z",
+        "created_at": "2026-12-14T14:49:19Z",
         "org": {
           "id": 208435796,
           "login": "h3js",
@@ -45,15 +45,15 @@
         }
       },
       {
-        "id": "22550714147",
+        "id": "23396532756",
         "type": "WatchEvent",
         "actor": {
-          "id": 359878592,
-          "login": "rleroy-rs",
-          "display_login": "rleroy-rs",
+          "id": 368504566,
+          "login": "shane-kil-dal",
+          "display_login": "shane-kil-dal",
           "gravatar_id": "",
-          "url": "https://api.github.com/users/rleroy-rs",
-          "avatar_url": "https://avatars.githubusercontent.com/u/359878592?"
+          "url": "https://api.github.com/users/shane-kil-dal",
+          "avatar_url": "https://avatars.githubusercontent.com/u/368504566?"
         },
         "repo": {
           "id": 313641207,
@@ -64,7 +64,7 @@
           "action": "started"
         },
         "public": true,
-        "created_at": "2026-12-07T14:07:42Z",
+        "created_at": "2026-12-14T13:24:34Z",
         "org": {
           "id": 208435796,
           "login": "h3js",
@@ -74,189 +74,15 @@
         }
       },
       {
-        "id": "22550665590",
-        "type": "WatchEvent",
-        "actor": {
-          "id": 364527848,
-          "login": "antoine-m59",
-          "display_login": "antoine-m59",
-          "gravatar_id": "",
-          "url": "https://api.github.com/users/antoine-m59",
-          "avatar_url": "https://avatars.githubusercontent.com/u/364527848?"
-        },
-        "repo": {
-          "id": 313641207,
-          "name": "h3js/h3",
-          "url": "https://api.github.com/repos/h3js/h3"
-        },
-        "payload": {
-          "action": "started"
-        },
-        "public": true,
-        "created_at": "2026-12-07T14:07:19Z",
-        "org": {
-          "id": 208435796,
-          "login": "h3js",
-          "gravatar_id": "",
-          "url": "https://api.github.com/orgs/h3js",
-          "avatar_url": "https://avatars.githubusercontent.com/u/208435796?"
-        }
-      },
-      {
-        "id": "22543682113",
-        "type": "WatchEvent",
-        "actor": {
-          "id": 360803595,
-          "login": "nsimon-ops",
-          "display_login": "nsimon-ops",
-          "gravatar_id": "",
-          "url": "https://api.github.com/users/nsimon-ops",
-          "avatar_url": "https://avatars.githubusercontent.com/u/360803595?"
-        },
-        "repo": {
-          "id": 313641207,
-          "name": "h3js/h3",
-          "url": "https://api.github.com/repos/h3js/h3"
-        },
-        "payload": {
-          "action": "started"
-        },
-        "public": true,
-        "created_at": "2026-12-07T12:58:01Z",
-        "org": {
-          "id": 208435796,
-          "login": "h3js",
-          "gravatar_id": "",
-          "url": "https://api.github.com/orgs/h3js",
-          "avatar_url": "https://avatars.githubusercontent.com/u/208435796?"
-        }
-      },
-      {
-        "id": "22543625506",
-        "type": "WatchEvent",
-        "actor": {
-          "id": 359151018,
-          "login": "koch-jonas3",
-          "display_login": "koch-jonas3",
-          "gravatar_id": "",
-          "url": "https://api.github.com/users/koch-jonas3",
-          "avatar_url": "https://avatars.githubusercontent.com/u/359151018?"
-        },
-        "repo": {
-          "id": 313641207,
-          "name": "h3js/h3",
-          "url": "https://api.github.com/repos/h3js/h3"
-        },
-        "payload": {
-          "action": "started"
-        },
-        "public": true,
-        "created_at": "2026-12-07T12:57:28Z",
-        "org": {
-          "id": 208435796,
-          "login": "h3js",
-          "gravatar_id": "",
-          "url": "https://api.github.com/orgs/h3js",
-          "avatar_url": "https://avatars.githubusercontent.com/u/208435796?"
-        }
-      },
-      {
-        "id": "22529854736",
-        "type": "WatchEvent",
-        "actor": {
-          "id": 365429731,
-          "login": "jschwarz-lab",
-          "display_login": "jschwarz-lab",
-          "gravatar_id": "",
-          "url": "https://api.github.com/users/jschwarz-lab",
-          "avatar_url": "https://avatars.githubusercontent.com/u/365429731?"
-        },
-        "repo": {
-          "id": 313641207,
-          "name": "h3js/h3",
-          "url": "https://api.github.com/repos/h3js/h3"
-        },
-        "payload": {
-          "action": "started"
-        },
-        "public": true,
-        "created_at": "2026-12-07T10:35:12Z",
-        "org": {
-          "id": 208435796,
-          "login": "h3js",
-          "gravatar_id": "",
-          "url": "https://api.github.com/orgs/h3js",
-          "avatar_url": "https://avatars.githubusercontent.com/u/208435796?"
-        }
-      },
-      {
-        "id": "22525968846",
-        "type": "WatchEvent",
-        "actor": {
-          "id": 358270186,
-          "login": "harrymorr8",
-          "display_login": "harrymorr8",
-          "gravatar_id": "",
-          "url": "https://api.github.com/users/harrymorr8",
-          "avatar_url": "https://avatars.githubusercontent.com/u/358270186?"
-        },
-        "repo": {
-          "id": 313641207,
-          "name": "h3js/h3",
-          "url": "https://api.github.com/repos/h3js/h3"
-        },
-        "payload": {
-          "action": "started"
-        },
-        "public": true,
-        "created_at": "2026-12-07T09:55:49Z",
-        "org": {
-          "id": 208435796,
-          "login": "h3js",
-          "gravatar_id": "",
-          "url": "https://api.github.com/orgs/h3js",
-          "avatar_url": "https://avatars.githubusercontent.com/u/208435796?"
-        }
-      },
-      {
-        "id": "22521553246",
-        "type": "WatchEvent",
-        "actor": {
-          "id": 365332930,
-          "login": "florian-ric3",
-          "display_login": "florian-ric3",
-          "gravatar_id": "",
-          "url": "https://api.github.com/users/florian-ric3",
-          "avatar_url": "https://avatars.githubusercontent.com/u/365332930?"
-        },
-        "repo": {
-          "id": 313641207,
-          "name": "h3js/h3",
-          "url": "https://api.github.com/repos/h3js/h3"
-        },
-        "payload": {
-          "action": "started"
-        },
-        "public": true,
-        "created_at": "2026-12-07T09:10:48Z",
-        "org": {
-          "id": 208435796,
-          "login": "h3js",
-          "gravatar_id": "",
-          "url": "https://api.github.com/orgs/h3js",
-          "avatar_url": "https://avatars.githubusercontent.com/u/208435796?"
-        }
-      },
-      {
-        "id": "22520706681",
+        "id": "23393898897",
         "type": "IssueCommentEvent",
         "actor": {
-          "id": 16121666,
-          "login": "g4lb",
-          "display_login": "g4lb",
+          "id": 14259147,
+          "login": "Ayax0",
+          "display_login": "Ayax0",
           "gravatar_id": "",
-          "url": "https://api.github.com/users/g4lb",
-          "avatar_url": "https://avatars.githubusercontent.com/u/16121666?"
+          "url": "https://api.github.com/users/Ayax0",
+          "avatar_url": "https://avatars.githubusercontent.com/u/14259147?"
         },
         "repo": {
           "id": 313641207,
@@ -266,61 +92,85 @@
         "payload": {
           "action": "created",
           "issue": {
-            "url": "https://api.github.com/repos/h3js/h3/issues/1675",
+            "url": "https://api.github.com/repos/h3js/h3/issues/1610",
             "repository_url": "https://api.github.com/repos/h3js/h3",
-            "labels_url": "https://api.github.com/repos/h3js/h3/issues/1675/labels{/name}",
-            "comments_url": "https://api.github.com/repos/h3js/h3/issues/1675/comments",
-            "events_url": "https://api.github.com/repos/h3js/h3/issues/1675/events",
-            "html_url": "https://github.com/h3js/h3/pull/1675",
-            "id": 6566329178,
-            "node_id": "PR_kwDOErHI988AAAABRWMl1w",
-            "number": 1675,
-            "title": "perf(middleware): copy matched params without spreading undefined",
+            "labels_url": "https://api.github.com/repos/h3js/h3/issues/1610/labels{/name}",
+            "comments_url": "https://api.github.com/repos/h3js/h3/issues/1610/comments",
+            "events_url": "https://api.github.com/repos/h3js/h3/issues/1610/events",
+            "html_url": "https://github.com/h3js/h3/issues/1610",
+            "id": 5967199518,
+            "node_id": "I_kwDOErHI988AAAABY6w9Hg",
+            "number": 1610,
+            "title": "[v1] Synchronous next() calls leak response listeners in callNodeListener, causing MaxListenersExceededWarning",
             "user": {
-              "login": "g4lb",
-              "id": 16121666,
+              "login": "simonmaass",
+              "id": 32599710,
               "node_id": "REDACTED",
-              "avatar_url": "https://avatars.githubusercontent.com/u/16121666?v=4",
+              "avatar_url": "https://avatars.githubusercontent.com/u/32599710?v=4",
               "gravatar_id": "",
-              "url": "https://api.github.com/users/g4lb",
-              "html_url": "https://github.com/g4lb",
-              "followers_url": "https://api.github.com/users/g4lb/followers",
-              "following_url": "https://api.github.com/users/g4lb/following{/other_user}",
-              "gists_url": "https://api.github.com/users/g4lb/gists{/gist_id}",
-              "starred_url": "https://api.github.com/users/g4lb/starred{/owner}{/repo}",
-              "subscriptions_url": "https://api.github.com/users/g4lb/subscriptions",
-              "organizations_url": "https://api.github.com/users/g4lb/orgs",
-              "repos_url": "https://api.github.com/users/g4lb/repos",
-              "events_url": "https://api.github.com/users/g4lb/events{/privacy}",
-              "received_events_url": "https://api.github.com/users/g4lb/received_events",
+              "url": "https://api.github.com/users/simonmaass",
+              "html_url": "https://github.com/simonmaass",
+              "followers_url": "https://api.github.com/users/simonmaass/followers",
+              "following_url": "https://api.github.com/users/simonmaass/following{/other_user}",
+              "gists_url": "https://api.github.com/users/simonmaass/gists{/gist_id}",
+              "starred_url": "https://api.github.com/users/simonmaass/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/simonmaass/subscriptions",
+              "organizations_url": "https://api.github.com/users/simonmaass/orgs",
+              "repos_url": "https://api.github.com/users/simonmaass/repos",
+              "events_url": "https://api.github.com/users/simonmaass/events{/privacy}",
+              "received_events_url": "https://api.github.com/users/simonmaass/received_events",
               "type": "User",
               "user_view_type": "public",
               "site_admin": false
             },
-            "labels": [],
+            "labels": [
+              {
+                "id": 2512662026,
+                "node_id": "MDU6TGFiZWwyNTEyNjYyMDI2",
+                "url": "https://api.github.com/repos/h3js/h3/labels/bug",
+                "name": "bug",
+                "color": "d73a4a",
+                "default": true,
+                "description": "Something isn't working",
+                "archived_at": null,
+                "archived_by": null
+              }
+            ],
             "state": "open",
             "locked": false,
             "assignees": [],
             "milestone": null,
-            "comments": 2,
-            "created_at": "2026-11-23T18:41:58Z",
-            "updated_at": "2026-12-07T09:01:58Z",
+            "comments": 1,
+            "created_at": "2026-10-21T19:32:34Z",
+            "updated_at": "2026-12-14T13:00:29Z",
             "closed_at": null,
             "assignee": null,
             "issue_field_values": [],
-            "type": null,
-            "active_lock_reason": null,
-            "draft": false,
-            "pull_request": {
-              "url": "https://api.github.com/repos/h3js/h3/pulls/1675",
-              "html_url": "https://github.com/h3js/h3/pull/1675",
-              "diff_url": "https://github.com/h3js/h3/pull/1675.diff",
-              "patch_url": "https://github.com/h3js/h3/pull/1675.patch",
-              "merged_at": null
+            "type": {
+              "id": 26507499,
+              "node_id": "IT_kwDODGx6VM4BlHjr",
+              "name": "Bug",
+              "description": "An unexpected problem or behavior",
+              "color": "red",
+              "created_at": "2025-04-21T06:09:38Z",
+              "updated_at": "2025-04-21T06:09:38Z",
+              "is_enabled": true
             },
-            "body": "On the first match, `middlewareParams` is `undefined`, and `{ ...undefined, ...params }` sends the copy through V8's slow generic path. Now the code spreads only the objects that exist. The result does not change.\n\nBuilt `dist`, `app.fetch` on Node 24, µs per request, 20 rounds, Mann-Whitney test (Apple M2 Max):\n\n| Request | Before | After | Change |\n|---|---:|---:|---:|\n| 5 middleware, one of them `/api/**` | 1.75 | 1.41 | −19.6% |\n| 2 middleware, one of them `/api/**` | 4.56 | 3.96 | −13.1% |\n| CORS `GET` through `/api/**` + `handleCors` | 4.73 | 4.29 | −9.3% |\n| CORS preflight through the same middleware | 6.41 | 5.96 | −7.1% |\n| JSON `POST` through the same middleware | 11.33 | 10.66 | −5.9% |\n\nNo other benchmark became slower, also in `test/bench`. The H3 bundle grows by 24 bytes.\n\nChecks:\n- `vitest run`, `tsc`, `oxlint` and `oxfmt --check` pass. The `defineHandler` bundle test fails on `main` too (7045 > 7040).\n- Old and new responses matched on 1M random requests.\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Improved handling of route parameters during middleware processing. Newly matched parameters are retained when no prior middleware parameter values are available, helping ensure route information remains available to subsequent request handling. Existing parameter values continue to be preserved when present.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+            "active_lock_reason": null,
+            "sub_issues_summary": {
+              "total": 0,
+              "completed": 0,
+              "percent_completed": 0
+            },
+            "issue_dependencies_summary": {
+              "blocked_by": 0,
+              "total_blocked_by": 0,
+              "blocking": 0,
+              "total_blocking": 0
+            },
+            "body": "### Environment\n\n- h3: 1.15.11\n- Nuxt: 4.6.2\n- Nitro: 2.13.5\n- Node.js: 24.19.0\n- OS: Windows\n\nThe reproduction below only requires h3 and Node.js.\n\n### Reproduction\n\nInstall h3:\n\n```sh\nnpm install h3@1.15.11\n```\n\nSave this as `repro.mjs`:\n\n```js\nimport { createServer } from 'node:http'\nimport { createApp, fromNodeMiddleware, toNodeListener } from 'h3'\n\nconst app = createApp()\n\nfor (let i = 0; i < 15; i++) {\n  app.use(\n    fromNodeMiddleware((req, res, next) => {\n      next()\n    })\n  )\n}\n\napp.use(\n  fromNodeMiddleware((req, res) => {\n    console.log('close listeners:', res.listenerCount('close'))\n    console.log('error listeners:', res.listenerCount('error'))\n    res.end('ok')\n  })\n)\n\nconst server = createServer(toNodeListener(app))\n\nawait new Promise((resolve) => {\n  server.listen(0, '127.0.0.1', resolve)\n})\n\ntry {\n  const { port } = server.address()\n  const response = await fetch(`http://127.0.0.1:${port}/`, {\n    method: 'POST'\n  })\n\n  console.log(response.status, await response.text())\n} finally {\n  server.closeAllConnections()\n  await new Promise((resolve) => server.close(resolve))\n}\n```\n\nRun:\n\n```sh\nnode --trace-warnings repro.mjs\n```\n\n### Describe the bug\n\nThe final handler sees 15 `close` listeners and 15 `error` listeners left behind by middleware that has already called `next()`.\n\nNode emits warnings for both events:\n\n```text\nMaxListenersExceededWarning: Possible EventEmitter memory leak detected.\n11 close listeners added to [ServerResponse].\n```\n\nThe warning stack points to listener registration inside `callNodeListener`.\n\nThe response still completes with `200 ok`.\n\n### Expected behavior\n\nOnce middleware calls `next()`, its response lifecycle listeners should be removed and should not be attached again.\n\nCompleted middleware layers should not accumulate listeners on the same response. Increasing the listener limit would only hide the problem.\n\n### Suspected cause\n\nIn `callNodeListener`, the handler runs before its lifecycle listeners are registered:\n\n```js\nconst returned = handler(req, res, next)\n\nif (isMiddleware && returned === undefined) {\n  res.once('close', next)\n  res.once('error', next)\n}\n```\n\nWhen the handler calls `next()` synchronously:\n\n1. `next()` attempts to remove its listeners, but they have not been registered yet.\n2. The handler returns `undefined`.\n3. `callNodeListener` then registers those listeners, even though this middleware has already completed.\n\nThis accumulates listeners across middleware layers on a single response, rather than requiring response objects to be reused across requests.\n\nWe encountered repeated warnings on POST requests to a Magento integration mounted inside Nuxt/Nitro. The standalone reproduction above demonstrates the adapter problem independently of Magento.\n\n### Related upstream report\n\nPR #1028 identified the same late listener-registration ordering, but focused on hanging responses:\n\nhttps://github.com/h3js/h3/pull/1028\n\nThat PR was closed without merging. This report provides a Node.js reproduction of a different consequence: listener accumulation after synchronous `next()` calls.\n\n### Locally tested fix\n\nRegister the lifecycle listeners before invoking three-argument middleware, allowing synchronous `next()` calls to remove them.\n\nAlso clean up those listeners when middleware returns a non-`undefined` value or a promise, preserving the existing return-value behavior.\n\nA local patch covering both ESM and CommonJS passes regression tests for:\n\n- Repeated synchronous `next()` calls on the same response.\n- Asynchronous `next()` calls.\n- Synchronous and asynchronous error propagation.\n- Thrown errors and rejected promises.\n- Promise-returning middleware.\n- Synchronous response closure.\n- Response errors.\n- Preservation of unrelated listeners and the default listener limit.\n\nWith the patch, HTTP requests passing through 25 synchronous middleware layers complete without accumulated adapter listeners or `MaxListenersExceededWarning`.",
             "reactions": {
-              "url": "https://api.github.com/repos/h3js/h3/issues/1675/reactions",
+              "url": "https://api.github.com/repos/h3js/h3/issues/1610/reactions",
               "total_count": 0,
               "+1": 0,
               "-1": 0,
@@ -331,42 +181,44 @@
               "rocket": 0,
               "eyes": 0
             },
-            "timeline_url": "https://api.github.com/repos/h3js/h3/issues/1675/timeline",
+            "timeline_url": "https://api.github.com/repos/h3js/h3/issues/1610/timeline",
             "performed_via_github_app": null,
-            "state_reason": null
+            "state_reason": null,
+            "pinned_comment": null
           },
           "comment": {
-            "url": "https://api.github.com/repos/h3js/h3/issues/comments/7477015093",
-            "html_url": "https://github.com/h3js/h3/pull/1675#issuecomment-7477015093",
-            "issue_url": "https://api.github.com/repos/h3js/h3/issues/1675",
-            "id": 7477015093,
-            "node_id": "IC_kwDOErHI988AAAABvaoyNQ",
+            "url": "https://api.github.com/repos/h3js/h3/issues/comments/7699720201",
+            "html_url": "https://github.com/h3js/h3/issues/1610#issuecomment-7699720201",
+            "issue_url": "https://api.github.com/repos/h3js/h3/issues/1610",
+            "id": 7699720201,
+            "node_id": "IC_kwDOErHI988AAAAByvBoCQ",
             "user": {
-              "login": "g4lb",
-              "id": 16121666,
+              "login": "Ayax0",
+              "id": 14259147,
               "node_id": "REDACTED",
-              "avatar_url": "https://avatars.githubusercontent.com/u/16121666?v=4",
+              "avatar_url": "https://avatars.githubusercontent.com/u/14259147?v=4",
               "gravatar_id": "",
-              "url": "https://api.github.com/users/g4lb",
-              "html_url": "https://github.com/g4lb",
-              "followers_url": "https://api.github.com/users/g4lb/followers",
-              "following_url": "https://api.github.com/users/g4lb/following{/other_user}",
-              "gists_url": "https://api.github.com/users/g4lb/gists{/gist_id}",
-              "starred_url": "https://api.github.com/users/g4lb/starred{/owner}{/repo}",
-              "subscriptions_url": "https://api.github.com/users/g4lb/subscriptions",
-              "organizations_url": "https://api.github.com/users/g4lb/orgs",
-              "repos_url": "https://api.github.com/users/g4lb/repos",
-              "events_url": "https://api.github.com/users/g4lb/events{/privacy}",
-              "received_events_url": "https://api.github.com/users/g4lb/received_events",
+              "url": "https://api.github.com/users/Ayax0",
+              "html_url": "https://github.com/Ayax0",
+              "followers_url": "https://api.github.com/users/Ayax0/followers",
+              "following_url": "https://api.github.com/users/Ayax0/following{/other_user}",
+              "gists_url": "https://api.github.com/users/Ayax0/gists{/gist_id}",
+              "starred_url": "https://api.github.com/users/Ayax0/starred{/owner}{/repo}",
+              "subscriptions_url": "https://api.github.com/users/Ayax0/subscriptions",
+              "organizations_url": "https://api.github.com/users/Ayax0/orgs",
+              "repos_url": "https://api.github.com/users/Ayax0/repos",
+              "events_url": "https://api.github.com/users/Ayax0/events{/privacy}",
+              "received_events_url": "https://api.github.com/users/Ayax0/received_events",
               "type": "User",
               "user_view_type": "public",
               "site_admin": false
             },
-            "created_at": "2026-12-07T09:01:57Z",
-            "updated_at": "2026-12-07T09:01:57Z",
-            "body": "@pi0 Is anything else needed here? The failing `tests` check is the bundle-size test (7045 > 7040). It fails on `main` too.",
+            "created_at": "2026-12-14T13:00:29Z",
+            "updated_at": "2026-12-14T13:00:29Z",
+            "body": "Also hitting this with Nuxt 4.6.2 / Nitro 2.13.5 on Node 24.21.0 (Linux).\n\nIn our case the synchronous `next()` comes from `serve-static`: in development Nitro mounts one instance per public assets directory, and for anything but GET and HEAD it calls `next()` right away. With several Nuxt layers, every PUT, POST or DELETE request triggers the warning.",
+            "pin": null,
             "reactions": {
-              "url": "https://api.github.com/repos/h3js/h3/issues/comments/7477015093/reactions",
+              "url": "https://api.github.com/repos/h3js/h3/issues/comments/7699720201/reactions",
               "total_count": 0,
               "+1": 0,
               "-1": 0,
@@ -382,7 +234,7 @@
           }
         },
         "public": true,
-        "created_at": "2026-12-07T09:01:57Z",
+        "created_at": "2026-12-14T13:00:29Z",
         "org": {
           "id": 208435796,
           "login": "h3js",
@@ -392,15 +244,15 @@
         }
       },
       {
-        "id": "22519178817",
+        "id": "23383830597",
         "type": "WatchEvent",
         "actor": {
-          "id": 365011364,
-          "login": "zephyr-sven",
-          "display_login": "zephyr-sven",
+          "id": 368257008,
+          "login": "marcel-neu8",
+          "display_login": "marcel-neu8",
           "gravatar_id": "",
-          "url": "https://api.github.com/users/zephyr-sven",
-          "avatar_url": "https://avatars.githubusercontent.com/u/365011364?"
+          "url": "https://api.github.com/users/marcel-neu8",
+          "avatar_url": "https://avatars.githubusercontent.com/u/368257008?"
         },
         "repo": {
           "id": 313641207,
@@ -411,7 +263,181 @@
           "action": "started"
         },
         "public": true,
-        "created_at": "2026-12-07T08:45:33Z",
+        "created_at": "2026-12-14T11:21:57Z",
+        "org": {
+          "id": 208435796,
+          "login": "h3js",
+          "gravatar_id": "",
+          "url": "https://api.github.com/orgs/h3js",
+          "avatar_url": "https://avatars.githubusercontent.com/u/208435796?"
+        }
+      },
+      {
+        "id": "23381068325",
+        "type": "WatchEvent",
+        "actor": {
+          "id": 31568840,
+          "login": "IamShobe",
+          "display_login": "IamShobe",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/IamShobe",
+          "avatar_url": "https://avatars.githubusercontent.com/u/31568840?"
+        },
+        "repo": {
+          "id": 313641207,
+          "name": "h3js/h3",
+          "url": "https://api.github.com/repos/h3js/h3"
+        },
+        "payload": {
+          "action": "started"
+        },
+        "public": true,
+        "created_at": "2026-12-14T10:55:22Z",
+        "org": {
+          "id": 208435796,
+          "login": "h3js",
+          "gravatar_id": "",
+          "url": "https://api.github.com/orgs/h3js",
+          "avatar_url": "https://avatars.githubusercontent.com/u/208435796?"
+        }
+      },
+      {
+        "id": "23370980282",
+        "type": "WatchEvent",
+        "actor": {
+          "id": 368158617,
+          "login": "milan-net-bak",
+          "display_login": "milan-net-bak",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/milan-net-bak",
+          "avatar_url": "https://avatars.githubusercontent.com/u/368158617?"
+        },
+        "repo": {
+          "id": 313641207,
+          "name": "h3js/h3",
+          "url": "https://api.github.com/repos/h3js/h3"
+        },
+        "payload": {
+          "action": "started"
+        },
+        "public": true,
+        "created_at": "2026-12-14T09:17:20Z",
+        "org": {
+          "id": 208435796,
+          "login": "h3js",
+          "gravatar_id": "",
+          "url": "https://api.github.com/orgs/h3js",
+          "avatar_url": "https://avatars.githubusercontent.com/u/208435796?"
+        }
+      },
+      {
+        "id": "23369590677",
+        "type": "WatchEvent",
+        "actor": {
+          "id": 368155288,
+          "login": "vortex-zimm",
+          "display_login": "vortex-zimm",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/vortex-zimm",
+          "avatar_url": "https://avatars.githubusercontent.com/u/368155288?"
+        },
+        "repo": {
+          "id": 313641207,
+          "name": "h3js/h3",
+          "url": "https://api.github.com/repos/h3js/h3"
+        },
+        "payload": {
+          "action": "started"
+        },
+        "public": true,
+        "created_at": "2026-12-14T09:03:43Z",
+        "org": {
+          "id": 208435796,
+          "login": "h3js",
+          "gravatar_id": "",
+          "url": "https://api.github.com/orgs/h3js",
+          "avatar_url": "https://avatars.githubusercontent.com/u/208435796?"
+        }
+      },
+      {
+        "id": "23363117347",
+        "type": "WatchEvent",
+        "actor": {
+          "id": 368128315,
+          "login": "mmertens-lab",
+          "display_login": "mmertens-lab",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/mmertens-lab",
+          "avatar_url": "https://avatars.githubusercontent.com/u/368128315?"
+        },
+        "repo": {
+          "id": 313641207,
+          "name": "h3js/h3",
+          "url": "https://api.github.com/repos/h3js/h3"
+        },
+        "payload": {
+          "action": "started"
+        },
+        "public": true,
+        "created_at": "2026-12-14T07:55:32Z",
+        "org": {
+          "id": 208435796,
+          "login": "h3js",
+          "gravatar_id": "",
+          "url": "https://api.github.com/orgs/h3js",
+          "avatar_url": "https://avatars.githubusercontent.com/u/208435796?"
+        }
+      },
+      {
+        "id": "23361152910",
+        "type": "WatchEvent",
+        "actor": {
+          "id": 368153276,
+          "login": "verge-morg",
+          "display_login": "verge-morg",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/verge-morg",
+          "avatar_url": "https://avatars.githubusercontent.com/u/368153276?"
+        },
+        "repo": {
+          "id": 313641207,
+          "name": "h3js/h3",
+          "url": "https://api.github.com/repos/h3js/h3"
+        },
+        "payload": {
+          "action": "started"
+        },
+        "public": true,
+        "created_at": "2026-12-14T07:33:42Z",
+        "org": {
+          "id": 208435796,
+          "login": "h3js",
+          "gravatar_id": "",
+          "url": "https://api.github.com/orgs/h3js",
+          "avatar_url": "https://avatars.githubusercontent.com/u/208435796?"
+        }
+      },
+      {
+        "id": "23344013048",
+        "type": "WatchEvent",
+        "actor": {
+          "id": 12487885,
+          "login": "ben-pelletier",
+          "display_login": "ben-pelletier",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/ben-pelletier",
+          "avatar_url": "https://avatars.githubusercontent.com/u/12487885?"
+        },
+        "repo": {
+          "id": 313641207,
+          "name": "h3js/h3",
+          "url": "https://api.github.com/repos/h3js/h3"
+        },
+        "payload": {
+          "action": "started"
+        },
+        "public": true,
+        "created_at": "2026-12-14T03:48:36Z",
         "org": {
           "id": 208435796,
           "login": "h3js",

@@ -7,65 +7,35 @@
         "repo": {
           "forge": "github",
           "instance": "github.com",
-          "owner": "forges-fixtures",
-          "name": "forges-fixtures"
+          "owner": "h3js",
+          "name": "h3"
         },
-        "id": "122008083171",
+        "id": "151150656875",
         "run": {
           "forge": "github",
           "instance": "github.com",
           "repo": {
             "forge": "github",
             "instance": "github.com",
-            "owner": "forges-fixtures",
-            "name": "forges-fixtures"
+            "owner": "h3js",
+            "name": "h3"
           },
-          "id": "40449323432"
+          "id": "49136276417"
         }
       },
-      "name": "Analyze (actions)",
+      "name": "autofix",
       "state": "success",
       "stateRaw": "completed",
-      "url": "https://github.com/forges-fixtures/forges-fixtures/actions/runs/40449323432/job/122008083171",
-      "startedAt": "2026-10-27T04:21:58.000Z",
-      "completedAt": "2026-10-27T04:22:40.000Z"
-    },
-    {
-      "ref": {
-        "forge": "github",
-        "instance": "github.com",
-        "repo": {
-          "forge": "github",
-          "instance": "github.com",
-          "owner": "forges-fixtures",
-          "name": "forges-fixtures"
-        },
-        "id": "122008083372",
-        "run": {
-          "forge": "github",
-          "instance": "github.com",
-          "repo": {
-            "forge": "github",
-            "instance": "github.com",
-            "owner": "forges-fixtures",
-            "name": "forges-fixtures"
-          },
-          "id": "40449323432"
-        }
-      },
-      "name": "Analyze (javascript-typescript)",
-      "state": "success",
-      "stateRaw": "completed",
-      "url": "https://github.com/forges-fixtures/forges-fixtures/actions/runs/40449323432/job/122008083372",
-      "startedAt": "2026-10-27T04:21:58.000Z",
-      "completedAt": "2026-10-27T04:22:52.000Z"
+      "url": "https://github.com/h3js/h3/actions/runs/49136276417/job/151150656875",
+      "startedAt": "2026-12-13T16:47:26.000Z",
+      "completedAt": "2026-12-13T16:47:46.000Z"
     }
   ],
-  "total": 2,
-  "etag": "W/\"ef897535dd1e113237e1aee838bf1dc103ca108aa1ad0c9315b62f27a2f23e32\"",
+  "total": 1,
+  "etag": "W/\"cd5961de73aceb01221eff5b4f627952131ea7a79d1a1a955c4705dabff05923\"",
   "rateLimit": {
     "limit": 5000,
-    "remaining": 4916,
+    "remaining": 4958,
     "resetAt": "<now>",
     "resource": "core"
   }

@@ -11,50 +11,44 @@
           "name": "forgejo"
         },
         "kind": "issue",
-        "number": "15552",
-        "externalId": "8521841"
+        "number": "15671",
+        "externalId": "8622896"
       },
       "kind": "issue",
-      "title": "problem: Actions OIDC always gives token with protected_ref=false",
-      "body": "### Does your problem still exist on the latest Forgejo version?\n\nYes, the problem still exists (tested locally with the latest development version)\n\n### About your usage of Forgejo\n\nI want my CI jobs to authenticate to various external systems, such as Kubernetes and [OpenBao](https://openbao.org). I want to restrict more sensitive operations to only protected refs on specific repos.\n\n### Problem description\n\nForgejo's most excellent [Actions OIDC](https://forgejo.org/docs/v17.0/user/actions/security-openid-connect/) feature unfortunately always seems to mint tokens with ref_protected=false, even for jobs running on a protected branch.\n\n### Potential workarounds\n\n_No response_\n\n### Forgejo Version\n\n17.0.2\n\n### Other details about your environment (software names and versions)\n\ni found the issue on latest stable (17.0.2), but inspecting the source code leads me to believe that even the latest development branch always sets this value to `false`.\n\n### Solutions\n\n*Accepted solutions to address this problem will go here*\n\n\n",
+      "title": "bug: job whose runner died keeps its dependent jobs blocked, run never finishes",
+      "body": "### Can you reproduce the bug on the Forgejo test instance?\n\nNo, I can't try it on the test instance for some reason\n\n### Description\n\nIf a runner dies while running a job, Forgejo marks that job as failed after the zombie timeout, but the jobs that depend on it never move on. The run stays open until the abandoned job cleanup cancels it 24h later. With a concurrency group that also blocks every later run of the repo; we had one repo stuck for 28h after a node reboot.\r\n\r\nReproduced on our instance:\r\n\r\n1. Push this workflow:\r\n\r\n   ```yaml\r\n   on: [push]\r\n   jobs:\r\n     a:\r\n       runs-on: docker\r\n       steps:\r\n         - run: sleep 600\r\n     b:\r\n       needs: a\r\n       if: always()\r\n       runs-on: docker\r\n       steps:\r\n         - run: echo done\r\n   ```\r\n\r\n2. While job `a` runs, kill the runner (I used `kill -9` on the runner process, it restarted right away).\r\n3. Wait for the zombie timeout (10 min by default).\r\n\r\n**Expected:** `a` is failed, `b` runs (it has `if: always()`), the run finishes.\r\n\r\n**Actual:** `a` is failed, `b` stays blocked, the run stays \"blocked\". Nothing changed after that; I watched it for 35 minutes, then cancelled it.\r\n\r\nWith reusable workflows (`jobs.x.uses: ...`) it's the same, only there the calling job stays open and the run shows \"running\". That's how we hit it.\r\n\r\nCancelling the run by API ends it right away, so a small cron job doing that is my workaround for now. #15405 reported this before but was closed without a fix.\n\n### Forgejo Version\n\n17.0.3\n\n### How are you running Forgejo?\n\nKubernetes, official helm chart, rootless image. Runner 13.3.0 in a pod with docker-in-docker.\n\n### Logs\n\nRunner, after it lost the connection during a node reboot (the case where we first saw it):\r\n\r\n```\r\nlevel=error msg=\"unable to send final job logs and status: All attempts fail: ... connection refused\"\r\n```\n\n### Database\n\nSQLite\n\n",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
       "author": {
         "forge": "forgejo",
         "instance": "codeberg.org",
-        "login": "thefinn93",
-        "id": "88612",
-        "name": "Finn",
-        "avatarUrl": "https://codeberg.org/avatars/6a468b04c980d0c80570bf23427148e6f882b37d15f9216dc59929a7f08ffe09",
-        "url": "https://codeberg.org/thefinn93",
+        "login": "thomass",
+        "id": "1088939",
+        "avatarUrl": "https://codeberg.org/avatars/2ce4402eeccee2e97ac8a2b928aad1e8",
+        "url": "https://codeberg.org/thomass",
         "isBotHint": false
       },
       "assignees": [],
       "reviewers": [],
       "labels": [
         {
+          "name": "bug/new-report",
+          "colour": "e11d21",
+          "description": "bug has just been reported and need triage (default label on issue creation)"
+        },
+        {
           "name": "code/actions",
           "colour": "eb6420",
           "description": "Forgejo Actions feature"
-        },
-        {
-          "name": "impact/unknown",
-          "colour": "545454",
-          "description": "Report was not yet triaged to assess impact."
-        },
-        {
-          "name": "problem",
-          "colour": "fbca04",
-          "description": "A user report about a problem. Needs to be triaged to find potential solutions."
         }
       ],
-      "url": "https://codeberg.org/forgejo/forgejo/issues/15552",
-      "createdAt": "2026-12-07T06:34:59.000Z",
-      "updatedAt": "2026-12-07T10:17:50.000Z",
-      "lastActivityAt": "2026-12-07T10:17:50.000Z",
+      "url": "https://codeberg.org/forgejo/forgejo/issues/15671",
+      "createdAt": "2026-12-14T18:46:52.000Z",
+      "updatedAt": "<now>",
+      "lastActivityAt": "<now>",
       "locked": false,
-      "commentCount": 1
+      "commentCount": 0
     },
     {
       "ref": {
@@ -67,90 +61,22 @@
           "name": "forgejo"
         },
         "kind": "issue",
-        "number": "15550",
-        "externalId": "8520947"
+        "number": "15670",
+        "externalId": "8622374"
       },
       "kind": "issue",
-      "title": "bug: 1024 bytes of code files are lost after first 2048 bytes in web render",
-      "body": "### Can you reproduce the bug on the Forgejo test instance?\n\nYes, I've linked the repository below\n\n### Description\n\n(not the test instance, but code.forgejo.org running a recent v18 build: https://code.forgejo.org/forgejo/runner/src/branch/main/internal/pkg/report/mask.go#L84-L88)\r\n\r\nThe `equalMultiline` function should appear like this:\r\n\r\n```go\r\nfunc (o *masker) equalMultiline(multiLine []string, rows []*runnerv1.LogRow) (equal, needMore bool) {\r\n```\r\n\r\nInstead it appears like this:\r\n```go\r\nfunc (o *masker) equalMultiline(multiLine []string, rows []*runnerv1.LogRow) (eq\r\n```\r\n\r\nThe cause of this is that `markup.DetectRendererType` is retrieving a section of the file from the git data reader, and discarding it.  This is a regression caused by #14662.\r\n\r\n`dataRc` is an `io.Reader` representing the file.  It is passed into `ToUTF8WithFallbackReader`, and a new `io.Reader` `rd` is returned, which contains the file contents converted to UTF-8.  Part of the file is read during this process.  The correct behaviour for the rest of this function should be to use `rd`.\r\n\r\n`dataRc` is passed into [`markup.DetectRendererType`](https://codeberg.org/forgejo/forgejo/src/commit/325024dbf412771e229c9cc26cf524366c506cb0/routers/web/repo/view.go#L491) instead of `rd`.  `markup.DetectRendererType` reads part of the file and discards it.\r\n\r\nThe impact of this is that after reading the first 2048 bytes of the file in `ToUTF8WithFallbackReader`, the next 1024 bytes are read and discarded by `markup.DetectRendererType`, leaving the file view incomplete.\n\n### Forgejo Version\n\n18.0.0-dev-374-c0661fb942\n\n### How are you running Forgejo?\n\ncode.forgejo.org\n\n### Logs\n\n_No response_\n\n### Database\n\nSQLite\n\n",
+      "title": "bug: non-empty repository with no branches causes a redirect loop",
+      "body": "### Can you reproduce the bug on the Forgejo test instance?\n\nYes, I've linked the repository below\n\n### Description\n\nIf an user pushes a tag to a repository that never had any branches pushed to it, Forgejo falls into a redirect loop.\r\n\r\nrepro: `https://v17.next.forgejo.org/dmi/test`\r\n\r\n\r\n```\r\n> GET /dmi/test HTTP/2\r\n> Host: v17.next.forgejo.org\r\n> User-Agent: curl/8.15.0\r\n> Accept: */*\r\n> \r\n* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):\r\n* Request completely sent off\r\n< HTTP/2 303 \r\n< cache-control: max-age=0, private, must-revalidate\r\n< content-type: text/html; charset=utf-8\r\n< date: Mon, 14 Dec 2026 17:35:48 GMT\r\n< location: /dmi/test\r\n< x-frame-options: SAMEORIGIN\r\n< content-length: 36\r\n< \r\n<a href=\"/dmi/test\">See Other</a>.\r\n```\n\n### Forgejo Version\n\nCodeberg\n\n### How are you running Forgejo?\n\nn/a\n\n### Logs\n\n```\r\n2026/12/14 18:38:39 ...ices/context/repo.go:1019:1() [E] No branches in non-empty repository /mnt/ceph-cluster/git/gitea-repositories/sdomi/test2.git\r\n2026/12/14 18:38:39 ...ices/context/repo.go:1033:1() [E] GetBranchCommit: object does not exist [id: refs/heads/main, rel_path: ]\r\n```\n\n### Database\n\nMySQL\n\n",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
       "author": {
         "forge": "forgejo",
         "instance": "codeberg.org",
-        "login": "mfenniak",
-        "id": "222642",
-        "name": "Mathieu Fenniak",
-        "avatarUrl": "https://codeberg.org/avatars/561ee781e72bbbfd2865db7b4ba4fbf50f64da3d3cb0f4e1897b6da25224a2a7",
-        "url": "https://codeberg.org/mfenniak",
-        "isBotHint": false
-      },
-      "assignees": [
-        {
-          "forge": "forgejo",
-          "instance": "codeberg.org",
-          "login": "n0toose",
-          "id": "33716",
-          "name": "Panagiotis \"Ivory\" Vasilopoulos",
-          "avatarUrl": "https://codeberg.org/avatars/d3e911eec058bc2605b5bf5a1af2c968f64815a2f6aedefd3e5f93cb6ba514a4",
-          "url": "https://codeberg.org/n0toose",
-          "isBotHint": false
-        }
-      ],
-      "reviewers": [],
-      "labels": [
-        {
-          "name": "bug/confirmed",
-          "colour": "e11d21",
-          "description": "it can be reproduced"
-        },
-        {
-          "name": "regression",
-          "colour": "e11d21",
-          "description": "found in the version of the milestone and not before"
-        },
-        {
-          "name": "release blocker",
-          "colour": "e11d21",
-          "description": "Issues that must be fixed before the release can be published"
-        }
-      ],
-      "url": "https://codeberg.org/forgejo/forgejo/issues/15550",
-      "createdAt": "2026-12-07T04:00:12.000Z",
-      "updatedAt": "2026-12-07T05:10:34.000Z",
-      "lastActivityAt": "2026-12-07T05:10:34.000Z",
-      "locked": false,
-      "commentCount": 2
-    },
-    {
-      "ref": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "repo": {
-          "forge": "forgejo",
-          "instance": "codeberg.org",
-          "owner": "forgejo",
-          "name": "forgejo"
-        },
-        "kind": "issue",
-        "number": "15545",
-        "externalId": "8516499"
-      },
-      "kind": "issue",
-      "title": "bug: swagger.v1.json: three responses declare their body under headers instead of schema",
-      "body": "### Can you reproduce the bug on the Forgejo test instance?\n\nYes, I've linked the repository below\n\n### Description\n\nswagger.v1.json publishes three shared response bodies under headers instead of schema: `AccessToken`, `OAuth2Applicatio`n, `quotaExceeded`. That is 3 of the document's 181 responses; the other 178 carry schema. The source annotations are correct (`// in:body in routers/api/v1/swagger/app.go`); the generator emits them wrong. A generator therefore reads the body from HTTP headers that are never sent and never consumes the response body, so a generated client reports success and silently drops the access token.\r\n\r\n ```\r\n   $ curl -fsS https://v18.next.forgejo.org/swagger.v1.json -o v1.json\r\n   $ jq -r '[.responses|to_entries[]|select((.value|has(\"headers\")) and (.value|has(\"schema\")|not))|.key]|join(\", \")' v1.json\r\n   AccessToken, OAuth2Application, quotaExceeded\r\n ```\r\n\r\nAlso present in tag v17.0.2. Not go-swagger alone: a minimal swagger:response with a // in:body field emits schema correctly under the pinned go-swagger/cmd/swagger@v0.36.6,  including with an imported x-go-type-bearing body type — the trigger is specific to these three in this repository.\n\n### Forgejo Version\n\n18.0.0-dev-361-98d35f4bb2+gitea-1.22.0 (test instance); also v17.0.2.\n\n### How are you running Forgejo?\n\nNot a running-instance defect. Measured the published document from the dev test instance and from the default-branch templates/swagger/v1_json.tmpl.\n\n### Logs\n\nNot applicable — the defect is in the generated API document, not a runtime request. The reproduction command above is the evidence.\n\n### Database\n\n_No response_\n\n",
-      "state": "open",
-      "stateRaw": "open",
-      "isDraft": false,
-      "author": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "login": "snassar",
-        "id": "477715",
-        "name": "Samir Nassar",
-        "avatarUrl": "https://codeberg.org/avatars/8bb290cb6d7f738345256b5fab258461c1e28feb0e2ff859d5fdb342660311b0",
-        "url": "https://codeberg.org/snassar",
+        "login": "sdomi",
+        "id": "145721",
+        "avatarUrl": "https://codeberg.org/avatars/100ecd75e15f7acb1830eba53906a0dbba8d35b652b9efcf4b87596f803f8e11",
+        "url": "https://codeberg.org/sdomi",
         "isBotHint": false
       },
       "assignees": [],
@@ -162,15 +88,66 @@
           "description": "bug has just been reported and need triage (default label on issue creation)"
         }
       ],
-      "url": "https://codeberg.org/forgejo/forgejo/issues/15545",
-      "createdAt": "2026-12-06T18:54:25.000Z",
-      "updatedAt": "2026-12-06T18:54:25.000Z",
-      "lastActivityAt": "2026-12-06T18:54:25.000Z",
+      "url": "https://codeberg.org/forgejo/forgejo/issues/15670",
+      "createdAt": "2026-12-14T17:42:01.000Z",
+      "updatedAt": "2026-12-14T17:42:01.000Z",
+      "lastActivityAt": "2026-12-14T17:42:01.000Z",
+      "locked": false,
+      "commentCount": 0
+    },
+    {
+      "ref": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "owner": "forgejo",
+          "name": "forgejo"
+        },
+        "kind": "issue",
+        "number": "15668",
+        "externalId": "8619137"
+      },
+      "kind": "issue",
+      "title": "bug: issue/pr hover popups can be over on another",
+      "body": "### Can you reproduce the bug on the Forgejo test instance?\n\nYes, I've linked the repository below\n\n### Description\n\nwhen an issue/pr contains 2 links (one over the other) to prs/issues that when you hover show the preview of the issue/pr, you can hover over the bottom one, then hover the upper one and you will have 2 popups open.\n\nThe video shows the issue on codeberg, a small repro is also working in [the test instance](https://v18.next.forgejo.org/kada49/repro-popup/issues/3)\n\n### Screenshots\n\nRepro from codeberg\n<video src=\"/attachments/9ff89c4b-977e-4e70-adfa-ddbfd6f8e653\" title=\"forgejo-repro\" controls></video>\n\nRepro from Forgejo test instance\n![2026-12-14_13-05-53](/attachments/661cbda4-065f-4012-98ab-cfadc42c2d1d)\n\n### Forgejo Version\n\n17.0.0-166-9de2751+gitea-1.22.0 (codeberg), 18.0.0-dev-408-764c11b45e (Forgejo test instance)\n\n### Browser Version\n\nFirefox 162.0 (this is the recording), Ladybird 2026.50.2\n\n",
+      "state": "open",
+      "stateRaw": "open",
+      "isDraft": false,
+      "author": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "login": "kada49",
+        "id": "260347",
+        "name": "David Senoner",
+        "avatarUrl": "https://codeberg.org/avatars/151274e105f48846bd58e52da10d2037",
+        "url": "https://codeberg.org/kada49",
+        "isBotHint": false
+      },
+      "assignees": [],
+      "reviewers": [],
+      "labels": [
+        {
+          "name": "bug/new-report",
+          "colour": "e11d21",
+          "description": "bug has just been reported and need triage (default label on issue creation)"
+        },
+        {
+          "name": "forgejo/ui",
+          "colour": "eb6420",
+          "description": "User interface"
+        }
+      ],
+      "url": "https://codeberg.org/forgejo/forgejo/issues/15668",
+      "createdAt": "2026-12-14T12:03:06.000Z",
+      "updatedAt": "2026-12-14T12:06:34.000Z",
+      "lastActivityAt": "2026-12-14T12:06:34.000Z",
       "locked": false,
       "commentCount": 0
     }
   ],
-  "total": 1687,
+  "total": 1715,
   "cursor": {
     "nextUrl": "https://codeberg.org/api/v1/repos/forgejo/forgejo/issues?limit=3&page=2&state=open&type=issues"
   },

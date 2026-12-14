@@ -10,59 +10,10 @@
           "owner": "h3js",
           "name": "h3"
         },
-        "sha": "2f29b875617e8daf39d25118f7474fd4c24fbfe1"
+        "sha": "13f2211349a16ba0cf04531691acf70ed177489b"
       },
-      "sha": "2f29b875617e8daf39d25118f7474fd4c24fbfe1",
-      "message": "fix(static): join `indexNames` on a single `/` while keeping extension fallbacks (#1585)",
-      "author": {
-        "actor": {
-          "forge": "github",
-          "instance": "github.com",
-          "login": "TalhaHunter101",
-          "id": "51529912",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/51529912?v=4",
-          "url": "https://github.com/TalhaHunter101",
-          "typeRaw": "User",
-          "isBotHint": false
-        },
-        "name": "Talha Shafeeq",
-        "email": "redacted@example.invalid",
-        "date": "2026-11-10T17:53:00.000Z"
-      },
-      "committer": {
-        "actor": {
-          "forge": "github",
-          "instance": "github.com",
-          "login": "web-flow",
-          "id": "19864447",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/19864447?v=4",
-          "url": "https://github.com/web-flow",
-          "typeRaw": "User",
-          "isBotHint": false
-        },
-        "name": "GitHub",
-        "email": "redacted@example.invalid",
-        "date": "2026-11-10T17:53:00.000Z"
-      },
-      "parents": [
-        "3a7ed0e7ca674247e314faae36bfef62763b3060"
-      ],
-      "url": "https://github.com/h3js/h3/commit/2f29b875617e8daf39d25118f7474fd4c24fbfe1"
-    },
-    {
-      "ref": {
-        "forge": "github",
-        "instance": "github.com",
-        "repo": {
-          "forge": "github",
-          "instance": "github.com",
-          "owner": "h3js",
-          "name": "h3"
-        },
-        "sha": "3a7ed0e7ca674247e314faae36bfef62763b3060"
-      },
-      "sha": "3a7ed0e7ca674247e314faae36bfef62763b3060",
-      "message": "fix(response): absorb rejected `iterator.return()` when `iterable` is cancelled\n\nResolves #1645",
+      "sha": "13f2211349a16ba0cf04531691acf70ed177489b",
+      "message": "chore(release): v2.1.1",
       "author": {
         "actor": {
           "forge": "github",
@@ -76,7 +27,7 @@
         },
         "name": "Pooya Parsa",
         "email": "redacted@example.invalid",
-        "date": "2026-11-10T15:47:32.000Z"
+        "date": "2026-12-11T12:23:41.000Z"
       },
       "committer": {
         "actor": {
@@ -91,12 +42,12 @@
         },
         "name": "Pooya Parsa",
         "email": "redacted@example.invalid",
-        "date": "2026-11-10T15:47:32.000Z"
+        "date": "2026-12-11T12:23:41.000Z"
       },
       "parents": [
-        "d252549ca9f39690a3547fe440f42db6b7c4f612"
+        "d1dd86e5ed3ccacf4fe79070c8c4ab6df5d3067c"
       ],
-      "url": "https://github.com/h3js/h3/commit/3a7ed0e7ca674247e314faae36bfef62763b3060"
+      "url": "https://github.com/h3js/h3/commit/13f2211349a16ba0cf04531691acf70ed177489b"
     },
     {
       "ref": {
@@ -108,24 +59,24 @@
           "owner": "h3js",
           "name": "h3"
         },
-        "sha": "d252549ca9f39690a3547fe440f42db6b7c4f612"
+        "sha": "d1dd86e5ed3ccacf4fe79070c8c4ab6df5d3067c"
       },
-      "sha": "d252549ca9f39690a3547fe440f42db6b7c4f612",
-      "message": "fix(response): keep `iterable` streaming past skipped values (#1615)",
+      "sha": "d1dd86e5ed3ccacf4fe79070c8c4ab6df5d3067c",
+      "message": "types: drop redundant type assertions and annotations (#1721)\n\n* types: drop redundant type assertions and annotations\n\n* types: drop remaining Blob casts in readMultipartFormData\n\n---------\n\nCo-authored-by: Pooya Parsa <redacted@example.invalid>",
       "author": {
         "actor": {
           "forge": "github",
           "instance": "github.com",
-          "login": "NgoQuocViet2001",
-          "id": "123613986",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/123613986?v=4",
-          "url": "https://github.com/NgoQuocViet2001",
+          "login": "DamianGlowala",
+          "id": "48835293",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/48835293?v=4",
+          "url": "https://github.com/DamianGlowala",
           "typeRaw": "User",
           "isBotHint": false
         },
-        "name": "Ngo Quoc Viet",
+        "name": "Damian Głowala",
         "email": "redacted@example.invalid",
-        "date": "2026-11-10T15:45:14.000Z"
+        "date": "2026-12-11T12:20:34.000Z"
       },
       "committer": {
         "actor": {
@@ -140,23 +91,72 @@
         },
         "name": "GitHub",
         "email": "redacted@example.invalid",
-        "date": "2026-11-10T15:45:14.000Z"
+        "date": "2026-12-11T12:20:34.000Z"
       },
       "parents": [
-        "2ce0e5f660589b841c1abce2942c27dd46c5d3a0"
+        "7c2c9a2f9af97495b9245e9cfa0540fa67de1a2f"
       ],
-      "url": "https://github.com/h3js/h3/commit/d252549ca9f39690a3547fe440f42db6b7c4f612"
+      "url": "https://github.com/h3js/h3/commit/d1dd86e5ed3ccacf4fe79070c8c4ab6df5d3067c"
+    },
+    {
+      "ref": {
+        "forge": "github",
+        "instance": "github.com",
+        "repo": {
+          "forge": "github",
+          "instance": "github.com",
+          "owner": "h3js",
+          "name": "h3"
+        },
+        "sha": "7c2c9a2f9af97495b9245e9cfa0540fa67de1a2f"
+      },
+      "sha": "7c2c9a2f9af97495b9245e9cfa0540fa67de1a2f",
+      "message": "perf(response): merge prepared headers without materializing `FastResponse` (#1722)\n\nUse srvx's internal `NodeResponse._withHeaders()` (srvx 1.0.10) when merging\n`event.res.headers` into a handler-returned response. Reading `val.body` built\nthe native `Response` on Node: merged responses were sent chunked instead of\nwith `content-length`, and a reused module-level `FastResponse` failed on its\nsecond request with a locked stream. Older srvx and other runtimes keep the\nprevious path.\n\nRefs #1715\n\nCo-authored-by: Pooya Parsa <redacted@example.invalid>",
+      "author": {
+        "actor": {
+          "forge": "github",
+          "instance": "github.com",
+          "login": "pi0x",
+          "id": "286783767",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?v=4",
+          "url": "https://github.com/pi0x",
+          "typeRaw": "User",
+          "isBotHint": false
+        },
+        "name": "pi0x",
+        "email": "redacted@example.invalid",
+        "date": "2026-12-11T11:53:15.000Z"
+      },
+      "committer": {
+        "actor": {
+          "forge": "github",
+          "instance": "github.com",
+          "login": "web-flow",
+          "id": "19864447",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/19864447?v=4",
+          "url": "https://github.com/web-flow",
+          "typeRaw": "User",
+          "isBotHint": false
+        },
+        "name": "GitHub",
+        "email": "redacted@example.invalid",
+        "date": "2026-12-11T11:53:15.000Z"
+      },
+      "parents": [
+        "d2c016422577bbfbd10aaedf74245b87720b0ba1"
+      ],
+      "url": "https://github.com/h3js/h3/commit/7c2c9a2f9af97495b9245e9cfa0540fa67de1a2f"
     }
   ],
-  "total": 1653,
+  "total": 1689,
   "cursor": {
     "nextUrl": "https://api.github.com/repositories/313641207/commits?per_page=3&page=2",
-    "etag": "W/\"41bb4dd8da90af5c2a301c71f8d87c31e369ad9ed16b83175dbda84814eb8cda\""
+    "etag": "W/\"ec6e4bb7b6d54975336c45c51a515c952b6d13196122e05f814df94b6149abd6\""
   },
-  "etag": "W/\"41bb4dd8da90af5c2a301c71f8d87c31e369ad9ed16b83175dbda84814eb8cda\"",
+  "etag": "W/\"ec6e4bb7b6d54975336c45c51a515c952b6d13196122e05f814df94b6149abd6\"",
   "rateLimit": {
     "limit": 5000,
-    "remaining": 4906,
+    "remaining": 4954,
     "resetAt": "<now>",
     "resource": "core"
   }

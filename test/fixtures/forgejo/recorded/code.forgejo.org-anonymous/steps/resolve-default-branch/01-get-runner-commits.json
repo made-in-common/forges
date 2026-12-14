@@ -6,34 +6,34 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://code.forgejo.org/api/v1/repos/forgejo/runner/commits?limit=1&page=2&sha=main&stat=false>; rel=\"next\",<https://code.forgejo.org/api/v1/repos/forgejo/runner/commits?limit=1&page=2516&sha=main&stat=false>; rel=\"last\"",
-      "x-total": "2516",
-      "x-total-count": "2516",
+      "link": "<https://code.forgejo.org/api/v1/repos/forgejo/runner/commits?limit=1&page=2&sha=main&stat=false>; rel=\"next\",<https://code.forgejo.org/api/v1/repos/forgejo/runner/commits?limit=1&page=2517&sha=main&stat=false>; rel=\"last\"",
+      "x-total": "2517",
+      "x-total-count": "2517",
       "x-page": "1"
     },
     "body": [
       {
-        "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/9de539783766c849062fbe31e62f578ef8e63333",
-        "sha": "9de539783766c849062fbe31e62f578ef8e63333",
-        "created": "2026-12-04T01:58:58Z",
-        "html_url": "https://code.forgejo.org/forgejo/runner/commit/9de539783766c849062fbe31e62f578ef8e63333",
+        "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/e5c5a19665648550c01eec099e030e2dba4c3a69",
+        "sha": "e5c5a19665648550c01eec099e030e2dba4c3a69",
+        "created": "2026-12-12T01:52:34Z",
+        "html_url": "https://code.forgejo.org/forgejo/runner/commit/e5c5a19665648550c01eec099e030e2dba4c3a69",
         "commit": {
-          "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/9de539783766c849062fbe31e62f578ef8e63333",
+          "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/e5c5a19665648550c01eec099e030e2dba4c3a69",
           "author": {
-            "name": "FricoRico",
+            "name": "Renovate Bot",
             "email": "redacted@example.invalid",
-            "date": "2026-12-04T01:58:58Z"
+            "date": "2026-12-12T01:52:34Z"
           },
           "committer": {
             "name": "Mathieu Fenniak",
             "email": "redacted@example.invalid",
-            "date": "2026-12-04T01:58:58Z"
+            "date": "2026-12-12T01:52:34Z"
           },
-          "message": "feat: merge NanoCPUs into job containers (--cpus honored) (#1781)\n\nmergeJobOptions dropped the parsed --cpus value. This PR merges it with\nthe same guard semantics as --memory (a workflow may not exceed a runner\nconfig limit when set).\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1781\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>\n",
+          "message": "Update go toolchain directive to v1.26.12 [SECURITY] (#1827)\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1827\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>\n",
           "tree": {
-            "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/trees/9de539783766c849062fbe31e62f578ef8e63333",
-            "sha": "9de539783766c849062fbe31e62f578ef8e63333",
-            "created": "2026-12-04T01:58:58Z"
+            "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/trees/e5c5a19665648550c01eec099e030e2dba4c3a69",
+            "sha": "e5c5a19665648550c01eec099e030e2dba4c3a69",
+            "created": "2026-12-12T01:52:34Z"
           },
           "verification": {
             "verified": false,
@@ -44,23 +44,23 @@
           }
         },
         "author": {
-          "id": 3188,
-          "login": "FricoRico",
+          "id": 163,
+          "login": "viceice-bot",
           "source_id": 0,
           "full_name": "",
           "email": "redacted@example.invalid",
-          "avatar_url": "https://code.forgejo.org/avatars/10c23760678fb29dbd7b90b86beeb7d093b4c4c8413512a040668c8b31e4ba06",
-          "html_url": "https://code.forgejo.org/FricoRico",
+          "avatar_url": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
+          "html_url": "https://code.forgejo.org/viceice-bot",
           "active": false,
           "location": "",
           "pronouns": "",
           "is_bot": false,
           "website": "",
-          "description": "",
-          "followers_count": 0,
-          "following_count": 0,
-          "starred_repos_count": 0,
-          "username": "FricoRico"
+          "description": "I'm a bot from @viceice",
+          "followers_count": 2,
+          "following_count": 1,
+          "starred_repos_count": 2,
+          "username": "viceice-bot"
         },
         "committer": {
           "id": 1324,
@@ -83,18 +83,14 @@
         },
         "parents": [
           {
-            "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/49c8170cea45ed41ee3447ef3d905356bc92fca2",
-            "sha": "49c8170cea45ed41ee3447ef3d905356bc92fca2",
+            "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/9de539783766c849062fbe31e62f578ef8e63333",
+            "sha": "9de539783766c849062fbe31e62f578ef8e63333",
             "created": "0001-01-01T00:00:00Z"
           }
         ],
         "files": [
           {
-            "filename": "act/container/docker/run.go",
-            "status": "modified"
-          },
-          {
-            "filename": "act/container/docker/run_test.go",
+            "filename": "go.mod",
             "status": "modified"
           }
         ],

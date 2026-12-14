@@ -8,15 +8,15 @@
       "owner": "forgejo",
       "name": "runner"
     },
-    "id": "204183"
+    "id": "205135"
   },
-  "name": "test.yml",
-  "state": "success",
-  "stateRaw": "success",
-  "number": "24730",
+  "name": "test-multi-platform.yml",
+  "state": "neutral",
+  "stateRaw": "skipped",
+  "number": "24815",
   "eventRaw": "pull_request",
-  "sha": "73c0793afec76bd8c6287a103839b384c1a03e68",
-  "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24730",
+  "sha": "9aac081b445086e0c66f0a482bc1b922f670d7ad",
+  "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24815",
   "actor": {
     "forge": "forgejo",
     "instance": "code.forgejo.org",
@@ -27,7 +27,6 @@
     "typeRaw": "user",
     "isBotHint": false
   },
-  "createdAt": "2026-12-07T00:04:13.000Z",
-  "startedAt": "2026-12-07T00:29:01.000Z",
-  "completedAt": "2026-12-07T01:14:21.000Z"
+  "createdAt": "2026-12-14T01:01:16.000Z",
+  "completedAt": "2026-12-14T01:01:16.000Z"
 }

@@ -1,27 +1,27 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/actions/runs/9391610/jobs"
+    "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/actions/runs/9696536/jobs"
   },
   "response": {
     "status": 200,
     "headers": {},
     "body": [
       {
-        "id": 17294129,
-        "run_id": 9391610,
+        "id": 17800880,
+        "run_id": 9696536,
         "attempt": 1,
-        "handle": "6846d114-cfb8-42db-a2e8-58f05dc1d6e0",
+        "handle": "2f34c9f7-2a37-4d6b-90b0-7f59e6ca31c9",
         "repo_id": 73144,
         "owner_id": 70422,
         "name": "merge-conditions",
-        "html_url": "https://codeberg.org/forgejo/forgejo/actions/runs/224815/jobs/0/attempt/1",
+        "html_url": "https://codeberg.org/forgejo/forgejo/actions/runs/227595/jobs/0/attempt/1",
         "needs": null,
         "runs_on": [
           "docker"
         ],
-        "task_id": 0,
-        "status": "blocked"
+        "task_id": 12968141,
+        "status": "success"
       }
     ]
   }

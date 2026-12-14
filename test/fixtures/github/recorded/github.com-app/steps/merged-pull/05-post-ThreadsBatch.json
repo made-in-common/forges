@@ -6,42 +6,42 @@
     "variables": {
       "o0": "h3js",
       "n0": "h3",
-      "k0": 1643,
+      "k0": 1722,
       "o1": "h3js",
       "n1": "h3",
-      "k1": 1634,
+      "k1": 1721,
       "o2": "h3js",
       "n2": "h3",
-      "k2": 1629,
+      "k2": 1720,
       "o3": "h3js",
       "n3": "h3",
-      "k3": 1624,
+      "k3": 1717,
       "o4": "h3js",
       "n4": "h3",
-      "k4": 1616,
+      "k4": 1716,
       "o5": "h3js",
       "n5": "h3",
-      "k5": 1615,
+      "k5": 1713,
       "o6": "h3js",
       "n6": "h3",
-      "k6": 1613,
+      "k6": 1712,
       "o7": "h3js",
       "n7": "h3",
-      "k7": 1608,
+      "k7": 1711,
       "o8": "h3js",
       "n8": "h3",
-      "k8": 1606,
+      "k8": 1709,
       "o9": "h3js",
       "n9": "h3",
-      "k9": 1602
+      "k9": 1708
     }
   },
   "response": {
     "status": 200,
     "headers": {
       "x-ratelimit-limit": "5000",
-      "x-ratelimit-remaining": "4995",
-      "x-ratelimit-reset": "1796661695",
+      "x-ratelimit-remaining": "4993",
+      "x-ratelimit-reset": "1797286140",
       "x-ratelimit-resource": "graphql"
     },
     "body": {
@@ -49,27 +49,27 @@
         "t0": {
           "issueOrPullRequest": {
             "__typename": "PullRequest",
-            "id": "PR_kwDOErHI988AAAABOHDmtQ",
-            "number": 1643,
-            "title": "fix(proxy): preserve content-length for unencoded responses",
-            "body": "`proxy` / `proxyRequest` always stripped `Content-Length` from upstream responses. Byte-range responses (e.g. MP4 `206` through Nitro) lost their length even though the body was relayed unchanged. Related to #891.\n\nThis PR forwards the upstream `Content-Length` only when it still describes the body the client receives. It stays dropped when:\n\n- **The body may have been decoded.** `Content-Encoding` is anything other than `identity`. Node, Bun and Deno decompress in `fetch` but keep the compressed length.\n- **The response is CORS-filtered** (`response.type === \"cors\"`). Browsers expose `Content-Length` but can hide `Content-Encoding`.\n- **`Transfer-Encoding` is present.** Internal (`/path`) targets skip the HTTP parser that rejects this combination. Forwarding the length there could hang or silently truncate the response.\n- **The status is `204`.** RFC 9110 forbids a length on 204.\n- **There is no body,** unless the downstream request is `HEAD` or the status is `304`. For those, the representation length is meaningful. This stops a GET proxied upstream as HEAD from promising bytes it never sends.\n\n`content-length` moves out of the static `ignoredResponseHeaders` set. It is still stripped when the upstream `Connection` header nominates it.\n\n> [!NOTE]\n> Proxied responses can now carry `Content-Length`. Code that rewrites a proxied body (a proxy `onResponse` hook or middleware that copies the headers) must drop `content-length` itself.\n\n<details>\n<summary>Minimal reproduction</summary>\n\nSave as `repro.mjs`, then run `npm install h3@2.0.8 && node repro.mjs` with Node.js 24. To check a local build, run `pnpm build`, then `node repro.mjs file:///path/to/h3/dist/_entries/node.mjs`.\n\n```js\nimport assert from \"node:assert/strict\";\nimport { createServer } from \"node:http\";\n\nconst { H3, proxyRequest, toNodeHandler } = await import(process.argv[2] || \"h3\");\nconst app = new H3();\nconst server = createServer(toNodeHandler(app));\nawait new Promise((resolve) => server.listen(0, \"127.0.0.1\", resolve));\nconst origin = `http://127.0.0.1:${server.address().port}`;\n\napp.get(\"/upstream\", () => new Response(new Uint8Array([0, 255]), {\n  status: 206,\n  headers: {\n    \"content-type\": \"video/mp4\",\n    \"content-length\": \"2\",\n    \"content-range\": \"bytes 0-1/100\",\n    \"accept-ranges\": \"bytes\",\n  },\n}));\napp.get(\"/proxy\", (event) => proxyRequest(event, `${origin}/upstream`));\n\ntry {\n  const results = [];\n  for (const path of [\"/upstream\", \"/proxy\"]) {\n    const response = await fetch(`${origin}${path}`, { headers: { range: \"bytes=0-1\" } });\n    results.push({\n      path,\n      status: response.status,\n      contentLength: response.headers.get(\"content-length\"),\n      bytes: Array.from(new Uint8Array(await response.arrayBuffer())),\n    });\n  }\n  console.table(results);\n  assert.equal(results[1].contentLength, results[0].contentLength);\n  assert.deepEqual(results[1].bytes, results[0].bytes);\n} finally {\n  await new Promise((resolve) => server.close(resolve));\n}\n```\n\nOn 2.0.8 the proxied response has no `Content-Length`, so the assertion fails.\n\n</details>\n\n## Tests\n\n`test/proxy-response.test.ts` runs in both web and node modes. It covers:\n\n- 200/206 ranges and `identity` encoding\n- HEAD and 304 lengths\n- a HEAD fetch serving a GET\n- 204 for GET and HEAD\n- `Transfer-Encoding` conflicts\n- gzip, deflate and br decompression\n- `Connection`-nominated stripping\n- CORS-filtered responses\n\n`pnpm test` passes (3,136 tests).\n\n🤖 Generated with AI assistant\n",
+            "id": "PR_kwDOErHI988AAAABWCkgtw",
+            "number": 1722,
+            "title": "perf(node): avoid `FastResponse` materialization when merging staged headers",
+            "body": "Closes #1715 (header merge). The per-event cookie cache, the second part of #1715, moves to #1723.\n\nWhen `prepareResponse` merges staged `event.res.headers` into a `Response` returned by a handler, it read `val.body`. On Node, srvx's `NodeResponse` then builds the native `Response`, which caused two problems:\n\n- Merged responses were sent with chunked encoding instead of `content-length`, and this path was much slower (see below).\n- A module-level `FastResponse` returned together with staged headers failed on its 2nd request (`ERR_INVALID_STATE: ReadableStream is locked`), and the connection was dropped.\n\n### Changes\n\n- Bump `srvx` from `^1.0.9` to `^1.0.10`. 1.0.10 adds the internal `NodeResponse._withHeaders(headers, nullBody?)` (h3js/srvx#387).\n- The merge branch of `prepareResponse` calls `val._withHeaders?.(mergedHeaders, stripBody)` when the method exists. Otherwise it uses the existing `new FastResponse(...)` code, which still covers native `Response`, older srvx and non-Node runtimes.\n- h3 keeps its merge rules: `set-cookie`, `server-timing` and `vary` are still appended (#1622, #1685).\n- The HEAD-strip branch is unchanged.\n- Bundle budgets go up by the measured +48 B: H3Core 8062 → 8110 B, defineHandler 7222 → 7270 B.\n- The lockfile also moves `h3-nightly`, a dev dependency pinned to `latest` that pnpm re-resolves whenever the lockfile is updated.\n\n### Performance\n\nSetup: Node 24.22, `node:http` + `toNodeHandler`, server pinned to one core, oha with 32 connections for 6 s per run, 3 alternating rounds of `main` (d2c01642) vs this branch. A middleware stages `x-staged: 1`, and handlers return a `FastResponse`. Throughput in req/s, median of the 3 rounds (range in parentheses):\n\n| route | main | this PR | change |\n|---|---:|---:|---:|\n| `FastResponse` 2 KB + staged header | 18.5k (17.2–19.2k) | 29.7k (25.7–29.8k) | **+60%** |\n| `FastResponse` 50 KB + staged header | 10.0k (8.3–10.5k) | 16.7k (14.9–17.7k) | **+68%** |\n| same 2 KB, + `setCookie()` | 17.6k (16.0–18.8k) | 27.6k (23.1–27.7k) | **+57%** |\n| control: string return, no staged headers | 32.5k (30.6–33.1k) | 34.4k (29.4–34.5k) | noise |\n\nThe gain applies on Node to routes that return a `Response` and also have staged headers (CORS, `setCookie`, route-rule headers, cached/ISR pages in Nitro). Handlers that return strings or JSON, and Bun, Deno and Workers, are unaffected.\n\nWire output for `GET /res2k` with a staged header:\n\n```\nmain:     transfer-encoding: chunked\nthis PR:  content-length: 2048\n```\n\n### Tests (`test/app.test.ts`)\n\nAll four failed before this change:\n\n- A reused `FastResponse` with staged headers is served on repeated requests (web and node).\n- Node: a merged GET response sends `content-length` and the implicit `content-type`, not chunked.\n- Node: on HEAD, the stream body of a merged response is released (cancelled).\n- Staged `server-timing` and `set-cookie` are appended to a returned `FastResponse`'s own values.\n\n`pnpm test` passes: lint, typecheck, and 3516 tests with coverage.\n\n🤖 Generated with AI assistant\n",
             "state": "MERGED",
             "isDraft": false,
-            "createdAt": "2026-11-10T13:13:21Z",
-            "updatedAt": "2026-11-10T15:10:24Z",
-            "closedAt": "2026-11-10T15:10:05Z",
-            "mergedAt": "2026-11-10T15:10:04Z",
-            "url": "https://github.com/h3js/h3/pull/1643",
+            "createdAt": "2026-12-11T11:32:14Z",
+            "updatedAt": "2026-12-11T11:53:18Z",
+            "closedAt": "2026-12-11T11:53:16Z",
+            "mergedAt": "2026-12-11T11:53:16Z",
+            "url": "https://github.com/h3js/h3/pull/1722",
             "locked": false,
             "author": {
               "__typename": "User",
-              "login": "caiquecastro",
-              "avatarUrl": "https://avatars.githubusercontent.com/u/3316550?u=ed41d3a9ea1d184acdd14828ee8fc1f1128ccd9a&v=4",
-              "url": "https://github.com/caiquecastro",
-              "databaseId": 3316550,
-              "name": "Caíque de Castro Soares da Silva"
+              "login": "pi0x",
+              "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?u=880c7e98a9e910cc2184cf6ed383350bed41cb08&v=4",
+              "url": "https://github.com/pi0x",
+              "databaseId": 286783767,
+              "name": "pi0x"
             },
-            "authorAssociation": "CONTRIBUTOR",
+            "authorAssociation": "COLLABORATOR",
             "mergedBy": {
               "__typename": "User",
               "login": "pi0",
@@ -85,17 +85,17 @@
               "nodes": []
             },
             "comments": {
-              "totalCount": 1
+              "totalCount": 4
             },
             "participants": {
               "nodes": [
                 {
                   "__typename": "User",
-                  "login": "caiquecastro",
-                  "avatarUrl": "https://avatars.githubusercontent.com/u/3316550?u=ed41d3a9ea1d184acdd14828ee8fc1f1128ccd9a&v=4",
-                  "url": "https://github.com/caiquecastro",
-                  "databaseId": 3316550,
-                  "name": "Caíque de Castro Soares da Silva"
+                  "login": "pi0x",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?u=880c7e98a9e910cc2184cf6ed383350bed41cb08&v=4",
+                  "url": "https://github.com/pi0x",
+                  "databaseId": 286783767,
+                  "name": "pi0x"
                 },
                 {
                   "__typename": "User",
@@ -109,32 +109,32 @@
             },
             "milestone": null,
             "viewerSubscription": "UNSUBSCRIBED",
-            "headRefName": "codex/fix-proxy-content-length",
-            "headRefOid": "86af9e2cb659eafebebfa5b07c56e65852082e21",
+            "headRefName": "perf/fast-response-with-headers",
+            "headRefOid": "2e073e40a70ee2d2946ca9eead7e555abb8d4a4a",
             "baseRefName": "main",
-            "baseRefOid": "f0e17808ac2439b6434bb10609a961067f4d555b",
+            "baseRefOid": "d2c016422577bbfbd10aaedf74245b87720b0ba1",
             "headRepository": {
-              "databaseId": 1452681372,
+              "databaseId": 313641207,
               "name": "h3",
               "owner": {
-                "login": "caiquecastro"
+                "login": "h3js"
               }
             },
             "mergeCommit": {
-              "oid": "fb2a9943b5e91c03ea0b457f60650d080e96afc7"
+              "oid": "7c2c9a2f9af97495b9245e9cfa0540fa67de1a2f"
             },
-            "additions": 211,
-            "deletions": 7,
-            "changedFiles": 4,
+            "additions": 124,
+            "deletions": 29,
+            "changedFiles": 5,
             "commits": {
-              "totalCount": 5,
+              "totalCount": 1,
               "nodes": [
                 {
                   "commit": {
                     "statusCheckRollup": {
-                      "state": "FAILURE",
+                      "state": "SUCCESS",
                       "contexts": {
-                        "totalCount": 3,
+                        "totalCount": 8,
                         "checkRunCountsByState": [
                           {
                             "state": "ACTION_REQUIRED",
@@ -142,7 +142,7 @@
                           },
                           {
                             "state": "CANCELLED",
-                            "count": 1
+                            "count": 0
                           },
                           {
                             "state": "COMPLETED",
@@ -182,7 +182,7 @@
                           },
                           {
                             "state": "SUCCESS",
-                            "count": 2
+                            "count": 8
                           },
                           {
                             "state": "TIMED_OUT",
@@ -227,7 +227,7 @@
             "timelineItems": {
               "nodes": [
                 {
-                  "createdAt": "2026-11-10T13:13:22Z",
+                  "createdAt": "2026-12-11T11:32:15Z",
                   "requestedReviewer": {
                     "__typename": "User",
                     "login": "pi0"
@@ -240,25 +240,25 @@
         "t1": {
           "issueOrPullRequest": {
             "__typename": "PullRequest",
-            "id": "PR_kwDOErHI988AAAABNeV-Ng",
-            "number": 1634,
-            "title": "fix(query): reject malformed Content-Type tokens",
-            "body": "`requireContentType()` accepted malformed values such as `application/json/extra`, `application/json junk`, and `application/(json)` when a wildcard matched. Exact accepted types sent these malformed values to the 415 branch instead of the documented 422 branch.\n\nValidate the complete type/subtype as HTTP tokens before matching accepted types, following [RFC 9110 sections 8.3.1 and 5.6.2](https://www.rfc-editor.org/rfc/rfc9110.html#name-media-type). Existing wildcard matching, parameter handling, case normalization, and valid token punctuation are preserved. No API or dependency changes.\n\nFixes #1633.\n\nValidation with Node 24:\n\n- New matrix cases: 36 failures on main across web/Node and exact/subtype/full wildcards; eight valid-token controls pass before and after. All 82 query tests pass with the fix.\n- `pnpm test`: lint, TypeScript, and all 73 test files pass; **3,174 tests passed, 51 skipped**, with no type errors. Statement coverage: 96.25%.\n- `pnpm build` passes. Built Node and generic entry points return 422 for the malformed examples and 200 for a valid type.\n\nThis contribution is AI-assisted.\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Requests with malformed content types are now rejected with a 422 response, including values with missing type or subtype, invalid token characters, or extra slashes.\n  * Valid content types continue to be accepted, including uppercase values, parameters, structured suffixes, and digit-leading types. Accepted values are normalized for matching.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+            "id": "PR_kwDOErHI988AAAABWCcFVw",
+            "number": 1721,
+            "title": "types: drop redundant type assertions and annotations",
+            "body": "Drops casts, `!` and local annotations TypeScript already infers; no runtime or .d.ts change.\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Refactor**\n  * Simplified internal type handling across request, response, middleware, caching, and other processing paths.\n  * Runtime behavior and public APIs remain unchanged; there are no end-user-visible changes.\n  * No new features or behavior changes are included in this release.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
             "state": "MERGED",
             "isDraft": false,
-            "createdAt": "2026-11-07T06:41:21Z",
-            "updatedAt": "2026-11-10T14:20:35Z",
-            "closedAt": "2026-11-10T14:20:14Z",
-            "mergedAt": "2026-11-10T14:20:14Z",
-            "url": "https://github.com/h3js/h3/pull/1634",
+            "createdAt": "2026-12-11T11:22:14Z",
+            "updatedAt": "2026-12-11T12:22:25Z",
+            "closedAt": "2026-12-11T12:20:35Z",
+            "mergedAt": "2026-12-11T12:20:35Z",
+            "url": "https://github.com/h3js/h3/pull/1721",
             "locked": false,
             "author": {
               "__typename": "User",
-              "login": "henricop",
-              "avatarUrl": "https://avatars.githubusercontent.com/u/54844857?u=8e72cb15b7907ab75e6f7ab97fe42f2c540b6a2b&v=4",
-              "url": "https://github.com/henricop",
-              "databaseId": 54844857,
-              "name": "Henrico Piubello "
+              "login": "DamianGlowala",
+              "avatarUrl": "https://avatars.githubusercontent.com/u/48835293?u=35e90ee7a0b11b84c26484c178bcecee8e77daa8&v=4",
+              "url": "https://github.com/DamianGlowala",
+              "databaseId": 48835293,
+              "name": "Damian Głowala"
             },
             "authorAssociation": "CONTRIBUTOR",
             "mergedBy": {
@@ -276,17 +276,17 @@
               "nodes": []
             },
             "comments": {
-              "totalCount": 1
+              "totalCount": 3
             },
             "participants": {
               "nodes": [
                 {
                   "__typename": "User",
-                  "login": "henricop",
-                  "avatarUrl": "https://avatars.githubusercontent.com/u/54844857?u=8e72cb15b7907ab75e6f7ab97fe42f2c540b6a2b&v=4",
-                  "url": "https://github.com/henricop",
-                  "databaseId": 54844857,
-                  "name": "Henrico Piubello "
+                  "login": "DamianGlowala",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/48835293?u=35e90ee7a0b11b84c26484c178bcecee8e77daa8&v=4",
+                  "url": "https://github.com/DamianGlowala",
+                  "databaseId": 48835293,
+                  "name": "Damian Głowala"
                 },
                 {
                   "__typename": "User",
@@ -295,37 +295,45 @@
                   "url": "https://github.com/pi0",
                   "databaseId": 5158436,
                   "name": "Pooya Parsa"
+                },
+                {
+                  "__typename": "User",
+                  "login": "pi0x",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?u=880c7e98a9e910cc2184cf6ed383350bed41cb08&v=4",
+                  "url": "https://github.com/pi0x",
+                  "databaseId": 286783767,
+                  "name": "pi0x"
                 }
               ]
             },
             "milestone": null,
             "viewerSubscription": "UNSUBSCRIBED",
-            "headRefName": "fix/content-type-token-validation",
-            "headRefOid": "365326d26e5b5e7a2fde3c159f112d5a00b2e150",
+            "headRefName": "types/drop-redundant-assertions",
+            "headRefOid": "312574ad1520aa852d27e3161db185c68a3a2c5e",
             "baseRefName": "main",
-            "baseRefOid": "f0e17808ac2439b6434bb10609a961067f4d555b",
+            "baseRefOid": "7c2c9a2f9af97495b9245e9cfa0540fa67de1a2f",
             "headRepository": {
-              "databaseId": 1449100471,
+              "databaseId": 713540757,
               "name": "h3",
               "owner": {
-                "login": "henricop"
+                "login": "DamianGlowala"
               }
             },
             "mergeCommit": {
-              "oid": "e379a329df994022f2a9924ae55bb8a8c485f91f"
+              "oid": "d1dd86e5ed3ccacf4fe79070c8c4ab6df5d3067c"
             },
-            "additions": 68,
-            "deletions": 4,
-            "changedFiles": 3,
+            "additions": 46,
+            "deletions": 57,
+            "changedFiles": 21,
             "commits": {
               "totalCount": 2,
               "nodes": [
                 {
                   "commit": {
                     "statusCheckRollup": {
-                      "state": "FAILURE",
+                      "state": "SUCCESS",
                       "contexts": {
-                        "totalCount": 3,
+                        "totalCount": 8,
                         "checkRunCountsByState": [
                           {
                             "state": "ACTION_REQUIRED",
@@ -333,7 +341,7 @@
                           },
                           {
                             "state": "CANCELLED",
-                            "count": 1
+                            "count": 0
                           },
                           {
                             "state": "COMPLETED",
@@ -373,7 +381,7 @@
                           },
                           {
                             "state": "SUCCESS",
-                            "count": 2
+                            "count": 8
                           },
                           {
                             "state": "TIMED_OUT",
@@ -418,7 +426,7 @@
             "timelineItems": {
               "nodes": [
                 {
-                  "createdAt": "2026-11-07T06:41:22Z",
+                  "createdAt": "2026-12-11T11:22:15Z",
                   "requestedReviewer": {
                     "__typename": "User",
                     "login": "pi0"
@@ -431,25 +439,25 @@
         "t2": {
           "issueOrPullRequest": {
             "__typename": "PullRequest",
-            "id": "PR_kwDOErHI988AAAABNSu4lQ",
-            "number": 1629,
-            "title": "fix(response): skip prepared headers merge for 101 upgrade responses",
-            "body": "Fixes #1628\n\nWhen there are prepared headers (e.g. a `headers` route rule), `prepareResponse` rebuilds the handler's `Response` to merge them. For a `101 Switching Protocols` response that copy drops platform-specific state. On Cloudflare, that state is `Response.webSocket`, for example when proxying an upgrade to a Durable Object. workerd then refuses to construct the 101 response without it (`RangeError`), so the upgrade fails with a 500.\n\nThis PR skips the header merge for 101 responses and returns them unchanged, the same as `nested` renders and empty prepared headers.\n\n- The check runs only when a rebuild would happen, so responses that have nothing to merge pay no extra cost.\n- `status === 101` is enough: workerd only allows `webSocket` on 101 responses, and Deno's upgrade response is also 101.\n- Prepared headers are not applied to 101 responses. They are meaningless on an upgrade.\n\nIncludes a regression test in `test/ws.test.ts`.\n\n🤖 Generated with AI assistant\n",
+            "id": "PR_kwDOErHI988AAAABWBvkpg",
+            "number": 1720,
+            "title": "types: drop remaining `as any` casts",
+            "body": "Removes all 34 `as any` casts from `src`.\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Developer Experience**\n  * JSON-RPC handler configuration now requires an options object.\n  * `readRawBody` has clearer typing for text and byte-array results.\n* **Bug Fixes**\n  * Sessions verified using the legacy seal fallback are resealed when retrieved, in addition to sessions that reach the existing idle-window threshold.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
             "state": "MERGED",
             "isDraft": false,
-            "createdAt": "2026-11-06T11:18:23Z",
-            "updatedAt": "2026-11-10T15:14:26Z",
-            "closedAt": "2026-11-10T15:14:07Z",
-            "mergedAt": "2026-11-10T15:14:07Z",
-            "url": "https://github.com/h3js/h3/pull/1629",
+            "createdAt": "2026-12-11T10:32:53Z",
+            "updatedAt": "2026-12-11T10:55:25Z",
+            "closedAt": "2026-12-11T10:48:58Z",
+            "mergedAt": "2026-12-11T10:48:58Z",
+            "url": "https://github.com/h3js/h3/pull/1720",
             "locked": false,
             "author": {
               "__typename": "User",
-              "login": "twotnguyen",
-              "avatarUrl": "https://avatars.githubusercontent.com/u/195888848?u=8ca1e24a3ee8b7e7eee73db93d8d95a38c3c7e14&v=4",
-              "url": "https://github.com/twotnguyen",
-              "databaseId": 195888848,
-              "name": "Twot"
+              "login": "DamianGlowala",
+              "avatarUrl": "https://avatars.githubusercontent.com/u/48835293?u=35e90ee7a0b11b84c26484c178bcecee8e77daa8&v=4",
+              "url": "https://github.com/DamianGlowala",
+              "databaseId": 48835293,
+              "name": "Damian Głowala"
             },
             "authorAssociation": "CONTRIBUTOR",
             "mergedBy": {
@@ -467,17 +475,25 @@
               "nodes": []
             },
             "comments": {
-              "totalCount": 1
+              "totalCount": 3
             },
             "participants": {
               "nodes": [
                 {
                   "__typename": "User",
-                  "login": "twotnguyen",
-                  "avatarUrl": "https://avatars.githubusercontent.com/u/195888848?u=8ca1e24a3ee8b7e7eee73db93d8d95a38c3c7e14&v=4",
-                  "url": "https://github.com/twotnguyen",
-                  "databaseId": 195888848,
-                  "name": "Twot"
+                  "login": "DamianGlowala",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/48835293?u=35e90ee7a0b11b84c26484c178bcecee8e77daa8&v=4",
+                  "url": "https://github.com/DamianGlowala",
+                  "databaseId": 48835293,
+                  "name": "Damian Głowala"
+                },
+                {
+                  "__typename": "User",
+                  "login": "pi0x",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?u=880c7e98a9e910cc2184cf6ed383350bed41cb08&v=4",
+                  "url": "https://github.com/pi0x",
+                  "databaseId": 286783767,
+                  "name": "pi0x"
                 },
                 {
                   "__typename": "User",
@@ -491,23 +507,23 @@
             },
             "milestone": null,
             "viewerSubscription": "UNSUBSCRIBED",
-            "headRefName": "fix/1628-preserve-101-websocket",
-            "headRefOid": "800b4d7e84c211c4545c4a396ae1c843aeabbc13",
+            "headRefName": "types/drop-as-any-casts",
+            "headRefOid": "f1e21b24f91f71a20099673ff115ab050137ea5b",
             "baseRefName": "main",
-            "baseRefOid": "f0e17808ac2439b6434bb10609a961067f4d555b",
+            "baseRefOid": "5124d0e1f13a2fd1fade7753746292b60329bb38",
             "headRepository": {
-              "databaseId": 1448166072,
+              "databaseId": 713540757,
               "name": "h3",
               "owner": {
-                "login": "twotnguyen"
+                "login": "DamianGlowala"
               }
             },
             "mergeCommit": {
-              "oid": "ccd127b48e21a8be1439406932372aaa20a0b0fd"
+              "oid": "d2c016422577bbfbd10aaedf74245b87720b0ba1"
             },
-            "additions": 19,
-            "deletions": 1,
-            "changedFiles": 2,
+            "additions": 113,
+            "deletions": 68,
+            "changedFiles": 12,
             "commits": {
               "totalCount": 2,
               "nodes": [
@@ -516,7 +532,7 @@
                     "statusCheckRollup": {
                       "state": "FAILURE",
                       "contexts": {
-                        "totalCount": 6,
+                        "totalCount": 8,
                         "checkRunCountsByState": [
                           {
                             "state": "ACTION_REQUIRED",
@@ -524,7 +540,7 @@
                           },
                           {
                             "state": "CANCELLED",
-                            "count": 1
+                            "count": 0
                           },
                           {
                             "state": "COMPLETED",
@@ -552,7 +568,7 @@
                           },
                           {
                             "state": "SKIPPED",
-                            "count": 1
+                            "count": 0
                           },
                           {
                             "state": "STALE",
@@ -564,7 +580,7 @@
                           },
                           {
                             "state": "SUCCESS",
-                            "count": 3
+                            "count": 7
                           },
                           {
                             "state": "TIMED_OUT",
@@ -604,12 +620,22 @@
               ]
             },
             "reviewRequests": {
-              "nodes": []
+              "nodes": [
+                {
+                  "requestedReviewer": {
+                    "__typename": "User",
+                    "login": "pi0",
+                    "databaseId": 5158436,
+                    "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
+                    "url": "https://github.com/pi0"
+                  }
+                }
+              ]
             },
             "timelineItems": {
               "nodes": [
                 {
-                  "createdAt": "2026-11-06T11:18:23Z",
+                  "createdAt": "2026-12-11T10:32:54Z",
                   "requestedReviewer": {
                     "__typename": "User",
                     "login": "pi0"
@@ -622,27 +648,27 @@
         "t3": {
           "issueOrPullRequest": {
             "__typename": "PullRequest",
-            "id": "PR_kwDOErHI988AAAABL63ZEg",
-            "number": 1624,
-            "title": "fix(cache): honor request methods when evaluating cache headers",
-            "body": "resolves #1623\n\nMatching `If-None-Match` preconditions stop POST, PUT, PATCH, and DELETE with `412` rather than `304` ([RFC 9110 §13.1.2](https://www.rfc-editor.org/rfc/rfc9110#section-13.1.2)). These methods ignore `If-Modified-Since`; OPTIONS, TRACE, and CONNECT ignore conditional headers ([§13.2.1](https://www.rfc-editor.org/rfc/rfc9110#section-13.2.1)). GET, HEAD, and QUERY retain their existing `304` behavior.\n\nThe issue includes a runnable reproduction. Regression tests cover both web and Node adapters, including weak tags, wildcards, nonmatches, and validator overrides; helper-level tests also cover TRACE and CONNECT. They fail with only the source changes reverted.\n\n`pnpm lint`, `pnpm typecheck`, `pnpm build`, and the affected suites passed. Local `pnpm test`: 3,219 passed, 51 skipped, one Node body-limit timeout; unchanged main at f0e1780: 3,128 passed, 51 skipped, two body-limit timeouts, including the same test.\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Conditional cache validation now returns `304 Not Modified` for matching validators on `GET`, `HEAD`, and `QUERY` requests.\n  * For other methods, a matching `If-None-Match` returns `412 Precondition Failed`; `If-Modified-Since` does not trigger a conditional response.\n  * `CONNECT`, `OPTIONS`, and `TRACE` requests ignore both conditional headers and continue processing.\n\n* **Documentation**\n  * Clarified how conditional cache headers are handled across request methods.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+            "id": "PR_kwDOErHI988AAAABV5w3ag",
+            "number": 1717,
+            "title": "perf(response): call sync `onResponse` inline and only chain when it returns a promise",
+            "body": "Resolves #1647\n\n`toResponse` used to run the global `onResponse` hook through `Promise.resolve().then(hook).catch().then()` on every request, even when the hook was synchronous. That is three promise reactions, and `app.fetch()` always returned a Promise. Nitro always sets this hook.\n\nNow the hook is called inline:\n\n- If it returns a thenable, the result is chained as before: the rejection is logged, then dispose is observed, then the response is returned.\n- Otherwise `toResponse` returns the `Response` synchronously, the same way it already did when no hook is set.\n- Sync throws are still caught and logged, and `onError` is not called. The `.then` check runs inside the `try`, so a hostile thenable whose `then` getter throws is absorbed too.\n- Dispose observation moves into a small `observeDispose()` helper that both paths share.\n\n### Observable differences\n\n- With a sync handler and a sync hook, `app.fetch()` returns a `Response` instead of a `Promise`. It is already typed `Response | Promise<Response>`, and it already did this when no hook was set.\n- A sync hook now runs before `fetch()` returns, not one microtask later.\n\n### Perf\n\nThis is an in-process `app.fetch()` loop: 300k requests, best of 5 rounds, `GET /` returning `\"ok\"`, run against `src/`. The no-hook path is unchanged code, so its difference is run-to-run noise.\n\n| | main | this PR |\n|---|---|---|\n| Node 24.22, sync hook | ~1.78M/s | ~2.25M/s (**+26%**) |\n| Node 24.22, async hook | ~1.6M/s | ~1.9M/s (+15%) |\n| Node 24.22, no hook | ~2.45M/s | ~2.4M/s (noise) |\n| Bun 1.4.3, sync hook | 1.18M/s | 1.52M/s (**+29%**) |\n| Bun 1.4.3, async hook | 1.11M/s | 1.27M/s (+14%) |\n\n### Bundle\n\nThe minified bundle grows by 88 B (gzip: +28 B for H3Core, +33 B for defineHandler), so the budgets are raised:\n\n- `H3Core`: 7994 → 8082 B (budget 8000 → 8100; gzip 3210 → 3240)\n- `defineHandler`: 7154 → 7242 B (budget 7160 → 7250; gzip 2920 → 2950)\n\n### Tests\n\n`test/unit/h3.test.ts` adds 5 tests:\n\n- A sync hook runs before `fetch()` returns a plain `Response`. Fails on main.\n- A sync throw is absorbed and logged, and the response is still returned synchronously. Fails on main.\n- A thenable whose `then` getter throws is absorbed. Fails on main.\n- An async hook is awaited before the response resolves.\n- A rejected async hook is absorbed and logged.\n\nThe full suite passes (3509 tests), and lint and typecheck are clean.\n\n🤖 Generated with AI assistant\n",
             "state": "MERGED",
             "isDraft": false,
-            "createdAt": "2026-10-31T05:30:48Z",
-            "updatedAt": "2026-11-10T15:27:00Z",
-            "closedAt": "2026-11-10T15:26:59Z",
-            "mergedAt": "2026-11-10T15:26:59Z",
-            "url": "https://github.com/h3js/h3/pull/1624",
+            "createdAt": "2026-12-10T23:06:27Z",
+            "updatedAt": "2026-12-10T23:08:28Z",
+            "closedAt": "2026-12-10T23:08:14Z",
+            "mergedAt": "2026-12-10T23:08:14Z",
+            "url": "https://github.com/h3js/h3/pull/1717",
             "locked": false,
             "author": {
               "__typename": "User",
-              "login": "clean99",
-              "avatarUrl": "https://avatars.githubusercontent.com/u/53188310?u=b5837d3d32bfa45da23da4ab610276a00a9467d5&v=4",
-              "url": "https://github.com/clean99",
-              "databaseId": 53188310,
-              "name": "Koh Hom(Xu Feng)"
+              "login": "pi0x",
+              "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?u=880c7e98a9e910cc2184cf6ed383350bed41cb08&v=4",
+              "url": "https://github.com/pi0x",
+              "databaseId": 286783767,
+              "name": "pi0x"
             },
-            "authorAssociation": "CONTRIBUTOR",
+            "authorAssociation": "COLLABORATOR",
             "mergedBy": {
               "__typename": "User",
               "login": "pi0",
@@ -658,17 +684,17 @@
               "nodes": []
             },
             "comments": {
-              "totalCount": 1
+              "totalCount": 3
             },
             "participants": {
               "nodes": [
                 {
                   "__typename": "User",
-                  "login": "clean99",
-                  "avatarUrl": "https://avatars.githubusercontent.com/u/53188310?u=b5837d3d32bfa45da23da4ab610276a00a9467d5&v=4",
-                  "url": "https://github.com/clean99",
-                  "databaseId": 53188310,
-                  "name": "Koh Hom(Xu Feng)"
+                  "login": "pi0x",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?u=880c7e98a9e910cc2184cf6ed383350bed41cb08&v=4",
+                  "url": "https://github.com/pi0x",
+                  "databaseId": 286783767,
+                  "name": "pi0x"
                 },
                 {
                   "__typename": "User",
@@ -682,26 +708,32 @@
             },
             "milestone": null,
             "viewerSubscription": "UNSUBSCRIBED",
-            "headRefName": "contrib/h3-cache-method-preconditions",
-            "headRefOid": "15604854ac270f829cccc0a980300fee19cb1536",
+            "headRefName": "perf/sync-on-response",
+            "headRefOid": "b5da065ad232546e0d31126471819c5862bc3000",
             "baseRefName": "main",
-            "baseRefOid": "f0e17808ac2439b6434bb10609a961067f4d555b",
-            "headRepository": null,
-            "mergeCommit": {
-              "oid": "060121a0ad76b2d9b50f23f0530b7129f2446662"
+            "baseRefOid": "911ce3e34e494ef8c3ee4bad8ef8a6b4cf7f9cb0",
+            "headRepository": {
+              "databaseId": 313641207,
+              "name": "h3",
+              "owner": {
+                "login": "h3js"
+              }
             },
-            "additions": 183,
-            "deletions": 14,
-            "changedFiles": 6,
+            "mergeCommit": {
+              "oid": "088ecfb43609b83c6c63eadf492e20eabc9e697a"
+            },
+            "additions": 107,
+            "deletions": 22,
+            "changedFiles": 3,
             "commits": {
-              "totalCount": 3,
+              "totalCount": 1,
               "nodes": [
                 {
                   "commit": {
                     "statusCheckRollup": {
-                      "state": "SUCCESS",
+                      "state": "FAILURE",
                       "contexts": {
-                        "totalCount": 3,
+                        "totalCount": 8,
                         "checkRunCountsByState": [
                           {
                             "state": "ACTION_REQUIRED",
@@ -709,7 +741,7 @@
                           },
                           {
                             "state": "CANCELLED",
-                            "count": 0
+                            "count": 1
                           },
                           {
                             "state": "COMPLETED",
@@ -749,7 +781,7 @@
                           },
                           {
                             "state": "SUCCESS",
-                            "count": 3
+                            "count": 7
                           },
                           {
                             "state": "TIMED_OUT",
@@ -789,22 +821,12 @@
               ]
             },
             "reviewRequests": {
-              "nodes": [
-                {
-                  "requestedReviewer": {
-                    "__typename": "User",
-                    "login": "pi0",
-                    "databaseId": 5158436,
-                    "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
-                    "url": "https://github.com/pi0"
-                  }
-                }
-              ]
+              "nodes": []
             },
             "timelineItems": {
               "nodes": [
                 {
-                  "createdAt": "2026-10-31T05:30:51Z",
+                  "createdAt": "2026-12-10T23:06:28Z",
                   "requestedReviewer": {
                     "__typename": "User",
                     "login": "pi0"
@@ -817,27 +839,27 @@
         "t4": {
           "issueOrPullRequest": {
             "__typename": "PullRequest",
-            "id": "PR_kwDOErHI988AAAABKkFXpg",
-            "number": 1616,
-            "title": "perf: mark lazy event handler factory as side-effect-free",
-            "body": "Allow bundlers to remove unused `defineLazyEventHandler()` calls.\n\nRepro bundle sizes with H3 `2.0.8` and Rolldown `1.2.14`:\n\n| Fixture | Measurement | Before | After |\n| --- | --- | ---: | ---: |\n| Unused lazy handler | Minified | 14,140 B | 1,214 B |\n| Unused lazy handler | Gzip | 5,107 B | 714 B |\n\n[Reproduction](https://github.com/onmax/repros/tree/repro/h3-pure-lazy), Node `24.21.0` and pnpm `11.28.5`:\n\n```sh\ngit clone --depth 1 --branch repro/h3-pure-lazy https://github.com/onmax/repros.git h3-repro\ncd h3-repro\nnode verify.mjs\n```\n",
+            "id": "PR_kwDOErHI988AAAABV5OUcA",
+            "number": 1716,
+            "title": "docs(rules): document `headersOnly` cache rules and their credential caveat",
+            "body": "Resolves #1714.\n\nThe route rules guide never mentioned `cache: { headersOnly: true }`. Its \"Credentials and Cookies\" section reads as if every `cache` rule strips `Cookie` / `Authorization` / `Proxy-Authorization`. That isn't true for `headersOnly` (`src/rules/cache.ts` passes the handler unwrapped):\n\n- the handler runs on every request and receives the original request: query string, cookies and credentials;\n- nothing is stored;\n- with `maxAge`, the response still gets `Cache-Control: public, max-age=N, s-maxage=N`.\n\n### Changes\n- **Guide:** new \"Conditional Requests Only (`headersOnly`)\" section. It covers what the option does (304s from the handler's own `ETag` / `Last-Modified`), what the handler receives, and the generated `public` header. It recommends `Cache-Control: private` (or `no-store`) for per-user responses, and notes that `sendCacheControl: false` only removes the generated header and does not forbid downstream storage.\n- **Guide:** cross-references from \"What Reaches a Cached Handler\" and the \"Credentials and Cookies\" callout.\n- **`CacheRuleOptions.headersOnly` JSDoc:** the same caveat.\n\nDocs only, no behaviour change. The issue's third point is whether `headersOnly` should also apply the request-header filter, or stop emitting a public `Cache-Control`. That is a design decision and is left out of this PR.\n\n### Verified on main\nEach behaviour described above was checked with an ad hoc test (not committed): credentials reach the handler, the `public` header is emitted, a handler `private, no-store` is preserved (via `event.res.headers`, `Response` and `HTTPResponse`), the query string is unstripped, and `If-None-Match` returns 304. `pnpm lint` passes and `test/rules` passes (726 tests).\n\n🤖 Generated with AI assistant\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Documentation**\n  * Clarified that `headersOnly` handlers run on every request with the original request and credentials, and that their responses are not stored.\n  * Documented conditional `304` responses based on `ETag` and `Last-Modified`, and that setting `maxAge` generates public cache-control headers.\n  * Added guidance to set `Cache-Control: private` or `no-store` when responses depend on the user.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
             "state": "MERGED",
             "isDraft": false,
-            "createdAt": "2026-10-25T10:26:04Z",
-            "updatedAt": "2026-11-10T14:04:14Z",
-            "closedAt": "2026-11-10T14:04:14Z",
-            "mergedAt": "2026-11-10T14:04:14Z",
-            "url": "https://github.com/h3js/h3/pull/1616",
+            "createdAt": "2026-12-10T22:24:38Z",
+            "updatedAt": "2026-12-10T22:30:18Z",
+            "closedAt": "2026-12-10T22:28:38Z",
+            "mergedAt": "2026-12-10T22:28:38Z",
+            "url": "https://github.com/h3js/h3/pull/1716",
             "locked": false,
             "author": {
               "__typename": "User",
-              "login": "onmax",
-              "avatarUrl": "https://avatars.githubusercontent.com/u/22072217?u=5cd9a530f8cd1669cff4f085b71096f3372b6e1e&v=4",
-              "url": "https://github.com/onmax",
-              "databaseId": 22072217,
-              "name": "Max"
+              "login": "pi0x",
+              "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?u=880c7e98a9e910cc2184cf6ed383350bed41cb08&v=4",
+              "url": "https://github.com/pi0x",
+              "databaseId": 286783767,
+              "name": "pi0x"
             },
-            "authorAssociation": "CONTRIBUTOR",
+            "authorAssociation": "COLLABORATOR",
             "mergedBy": {
               "__typename": "User",
               "login": "pi0",
@@ -859,11 +881,11 @@
               "nodes": [
                 {
                   "__typename": "User",
-                  "login": "onmax",
-                  "avatarUrl": "https://avatars.githubusercontent.com/u/22072217?u=5cd9a530f8cd1669cff4f085b71096f3372b6e1e&v=4",
-                  "url": "https://github.com/onmax",
-                  "databaseId": 22072217,
-                  "name": "Max"
+                  "login": "pi0x",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?u=880c7e98a9e910cc2184cf6ed383350bed41cb08&v=4",
+                  "url": "https://github.com/pi0x",
+                  "databaseId": 286783767,
+                  "name": "pi0x"
                 },
                 {
                   "__typename": "User",
@@ -877,30 +899,30 @@
             },
             "milestone": null,
             "viewerSubscription": "UNSUBSCRIBED",
-            "headRefName": "perf/pure-lazy-event-handler",
-            "headRefOid": "7396a813c83534e87221eaee27036e67e500d2ad",
+            "headRefName": "docs/rules-cache-headers-only",
+            "headRefOid": "ab6598322f2070650cf1ad3ce881fb1b3a5f4970",
             "baseRefName": "main",
-            "baseRefOid": "f0e17808ac2439b6434bb10609a961067f4d555b",
+            "baseRefOid": "257d6752952c5eee26a47528d6c8826c7b56060e",
             "headRepository": {
-              "databaseId": 972546458,
+              "databaseId": 313641207,
               "name": "h3",
               "owner": {
-                "login": "onmax"
+                "login": "h3js"
               }
             },
             "mergeCommit": {
-              "oid": "ef941511f41e22a9c9bfdef0750b5fea0c28c6a7"
+              "oid": "2c367d5b76c83a66896e0307b9f8e9f319639474"
             },
-            "additions": 1,
-            "deletions": 0,
-            "changedFiles": 1,
+            "additions": 27,
+            "deletions": 2,
+            "changedFiles": 2,
             "commits": {
               "totalCount": 1,
               "nodes": [
                 {
                   "commit": {
                     "statusCheckRollup": {
-                      "state": "SUCCESS",
+                      "state": "FAILURE",
                       "contexts": {
                         "totalCount": 8,
                         "checkRunCountsByState": [
@@ -910,7 +932,7 @@
                           },
                           {
                             "state": "CANCELLED",
-                            "count": 0
+                            "count": 1
                           },
                           {
                             "state": "COMPLETED",
@@ -980,7 +1002,7 @@
                           },
                           {
                             "state": "SUCCESS",
-                            "count": 1
+                            "count": 0
                           }
                         ]
                       }
@@ -995,7 +1017,7 @@
             "timelineItems": {
               "nodes": [
                 {
-                  "createdAt": "2026-10-25T10:26:05Z",
+                  "createdAt": "2026-12-10T22:24:39Z",
                   "requestedReviewer": {
                     "__typename": "User",
                     "login": "pi0"
@@ -1008,27 +1030,27 @@
         "t5": {
           "issueOrPullRequest": {
             "__typename": "PullRequest",
-            "id": "PR_kwDOErHI988AAAABKQkLsw",
-            "number": 1615,
-            "title": "fix(response): keep `iterable` streaming past skipped values",
-            "body": "`iterable()` drops `undefined` values and values the serializer returns `undefined` for, but the `pull()` call that drops one resolves without enqueuing anything. `ReadableStream` only calls `pull()` again if another read arrived while it was running, so a pending read can be left unanswered and the response never finishes. Consecutive or trailing skips can trigger it on both web and node:\n\n```ts\niterable([\"a\", undefined, \"b\", undefined]); // hangs, expected \"ab\"\niterable([\"a\", \"skip\", \"skip\", \"b\"], { serializer }); // serializer returns undefined for \"skip\"; hangs, expected \"ab\"\n```\n\n`pull()` now keeps reading until it enqueues a chunk or the iterator is done. Values that serialize to a chunk are handled as before.\n\n- Ran: `pnpm vitest run test/iterable.test.ts`: both new tests time out on `main` in web and node (4 failed, 38 passed) and pass with the fix (42 passed).\n- Ran: `pnpm vitest run --coverage`: 73 files, 3134 passed, 51 skipped.\n- Checked: `pnpm typecheck`, `oxlint .` and `pnpm build` pass; `oxfmt --check` is clean on the changed files.\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Response streams continue past values that produce no output, allowing later values to be delivered.\n  * Values that cannot be serialized are omitted without interrupting the remaining stream.\n  * Streams close when iteration finishes, including when the final value has no serializable output.\n  * After cancellation, streams stop reading additional values and do not serialize values returned by a pending read.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+            "id": "PR_kwDOErHI988AAAABV4f-kQ",
+            "number": 1713,
+            "title": "fix(middleware): catch unmatched route 404 in `onError` middleware",
+            "body": "Closes #1689\n\nWhen no route matches, the dispatcher *returns* the `kNotFound` sentinel instead of throwing, so `onError()` middleware (which only wraps `await next()` in try/catch) never sees the 404. Only the app-level `onError` config hook does.\n\n## Fix\n\n- `src/h3.ts`: each app's dispatcher gets a `notFound` fallback in place of `NoHandler`. It still returns `kNotFound`. When the event belongs to this app (`event.app === app`), it also marks the event, which means the miss is final.\n- `src/utils/middleware.ts`: `onError()` turns a marked `kNotFound` into the same 404 `HTTPError` (same message) and passes it to the hook. If the hook returns nothing, the error is rethrown, so the response and the global `onError` hook behave as before.\n\nThe other two cases keep their current behavior:\n- **Nested apps** (`toMiddleware(app)`, `app.use(sub.handler)`): the event belongs to the outer app, so the inner miss stays unmarked and the request falls through to the outer app. The outer app's `onError()` gets the 404 if nothing else serves it.\n- **404 fast path from #1695**: apps without `onError()` middleware still render the miss without constructing an `HTTPError`.\n\n## Tests\n\nNew `describeMatrix(\"onError middleware\")` in `test/middleware.test.ts` (web + node):\n- an unmatched route reaches `onError()` middleware\n- the default 404 body is kept when the hook returns nothing\n- an inner app with its own `onError()` still falls through to the outer app, and the final 404 reaches the outer app's `onError()`\n\nWithout the fix, the first and third fail on both targets. The full suite, lint and typecheck pass.\n\nThe `H3Core` bundle budget moves 7970→8000 B and 3200→3210 B gzip (actual 7994 / 3206).\n\n## Notes\n\n- A handler that explicitly *returns* `kNotFound` or an `Error` still bypasses `onError()` middleware, as before. This PR only covers the unmatched-route case from the issue.\n- Alternatives: #1690 (open) and #1704 (closed) take a broader approach, with a `kEventNested` flag, an `H3.handler()` override and returned-`Error` handling. This PR is the minimal version.\n\n🤖 Generated with AI assistant\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n- **Bug Fixes**\n  - Unmatched requests now return a 404 response and can be handled by error middleware, including when requests pass through nested apps.\n  - Matched routes continue to respond successfully when error middleware is used.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
             "state": "MERGED",
             "isDraft": false,
-            "createdAt": "2026-10-23T13:23:48Z",
-            "updatedAt": "2026-11-10T15:45:15Z",
-            "closedAt": "2026-11-10T15:45:15Z",
-            "mergedAt": "2026-11-10T15:45:15Z",
-            "url": "https://github.com/h3js/h3/pull/1615",
+            "createdAt": "2026-12-10T21:33:19Z",
+            "updatedAt": "2026-12-10T21:39:29Z",
+            "closedAt": "2026-12-10T21:37:51Z",
+            "mergedAt": "2026-12-10T21:37:51Z",
+            "url": "https://github.com/h3js/h3/pull/1713",
             "locked": false,
             "author": {
               "__typename": "User",
-              "login": "NgoQuocViet2001",
-              "avatarUrl": "https://avatars.githubusercontent.com/u/123613986?u=f6462e87df609872fd95246d79138c67a687a37b&v=4",
-              "url": "https://github.com/NgoQuocViet2001",
-              "databaseId": 123613986,
-              "name": "Ngo Quoc Viet"
+              "login": "pi0x",
+              "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?u=880c7e98a9e910cc2184cf6ed383350bed41cb08&v=4",
+              "url": "https://github.com/pi0x",
+              "databaseId": 286783767,
+              "name": "pi0x"
             },
-            "authorAssociation": "CONTRIBUTOR",
+            "authorAssociation": "COLLABORATOR",
             "mergedBy": {
               "__typename": "User",
               "login": "pi0",
@@ -1044,17 +1066,17 @@
               "nodes": []
             },
             "comments": {
-              "totalCount": 1
+              "totalCount": 3
             },
             "participants": {
               "nodes": [
                 {
                   "__typename": "User",
-                  "login": "NgoQuocViet2001",
-                  "avatarUrl": "https://avatars.githubusercontent.com/u/123613986?u=f6462e87df609872fd95246d79138c67a687a37b&v=4",
-                  "url": "https://github.com/NgoQuocViet2001",
-                  "databaseId": 123613986,
-                  "name": "Ngo Quoc Viet"
+                  "login": "pi0x",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?u=880c7e98a9e910cc2184cf6ed383350bed41cb08&v=4",
+                  "url": "https://github.com/pi0x",
+                  "databaseId": 286783767,
+                  "name": "pi0x"
                 },
                 {
                   "__typename": "User",
@@ -1068,32 +1090,32 @@
             },
             "milestone": null,
             "viewerSubscription": "UNSUBSCRIBED",
-            "headRefName": "fix-iterable-skipped-values",
-            "headRefOid": "57580fb5c963024af82338afa1d50e8f3db46c4a",
+            "headRefName": "fix/on-error-404",
+            "headRefOid": "161f4295849eb73d21b815d2562ab621d09523c3",
             "baseRefName": "main",
-            "baseRefOid": "f0e17808ac2439b6434bb10609a961067f4d555b",
+            "baseRefOid": "efae1849677b9fa4839b7a7423c0691c34509212",
             "headRepository": {
-              "databaseId": 1430946265,
+              "databaseId": 313641207,
               "name": "h3",
               "owner": {
-                "login": "NgoQuocViet2001"
+                "login": "h3js"
               }
             },
             "mergeCommit": {
-              "oid": "d252549ca9f39690a3547fe440f42db6b7c4f612"
+              "oid": "257d6752952c5eee26a47528d6c8826c7b56060e"
             },
-            "additions": 106,
-            "deletions": 7,
-            "changedFiles": 2,
+            "additions": 66,
+            "deletions": 10,
+            "changedFiles": 4,
             "commits": {
-              "totalCount": 4,
+              "totalCount": 1,
               "nodes": [
                 {
                   "commit": {
                     "statusCheckRollup": {
-                      "state": "SUCCESS",
+                      "state": "FAILURE",
                       "contexts": {
-                        "totalCount": 3,
+                        "totalCount": 8,
                         "checkRunCountsByState": [
                           {
                             "state": "ACTION_REQUIRED",
@@ -1101,7 +1123,7 @@
                           },
                           {
                             "state": "CANCELLED",
-                            "count": 0
+                            "count": 1
                           },
                           {
                             "state": "COMPLETED",
@@ -1141,7 +1163,7 @@
                           },
                           {
                             "state": "SUCCESS",
-                            "count": 3
+                            "count": 7
                           },
                           {
                             "state": "TIMED_OUT",
@@ -1186,7 +1208,7 @@
             "timelineItems": {
               "nodes": [
                 {
-                  "createdAt": "2026-10-23T13:23:49Z",
+                  "createdAt": "2026-12-10T21:33:20Z",
                   "requestedReviewer": {
                     "__typename": "User",
                     "login": "pi0"
@@ -1199,17 +1221,17 @@
         "t6": {
           "issueOrPullRequest": {
             "__typename": "PullRequest",
-            "id": "PR_kwDOErHI988AAAABJ8pieA",
-            "number": 1613,
-            "title": "fix(rules): let `HTTPError.headers` opt out of `headers` rule on errors",
-            "body": "Closes #1612\n\nThe `headers` rule applies its headers to `event.res.errHeaders` after the handler has run, and `errHeaders` takes precedence over `HTTPError.headers` (in h3's `errorResponse` and in Nitro's `createErrorHeaders`). So a handler could not change a rule header on its own error response. In Nitro (since nitrojs/nitro#4891), a 404 for a missing asset under `/build/**` got `cache-control: public, max-age=31536000, immutable`, which lets a CDN or browser cache the 404.\n\n### Change\n\nAn `HTTPError`, thrown or returned, that carries one of the rule's keys in its own `headers` keeps that value. The rule skips the `errHeaders` write for that key only:\n\n```ts\nthrow new HTTPError({ status: 404, headers: { \"cache-control\": \"no-store\" } });\n// → cache-control: no-store; the rule's other headers still apply\n```\n\n### Why not detect changes to `errHeaders` (the issue's suggestion)\n\nAn earlier revision of this PR did that: it skipped keys whose `errHeaders` value changed during `next()`. A review showed that a change there isn't a reliable signal:\n\n- **CORS helpers:** `appendCorsHeaders`/`handleCors` in user middleware (Nitro `server/middleware/`) write `errHeaders` inside the rule, so their values beat the rule on 4xx/5xx while the rule still won on 2xx. On main the rule wins both.\n- **Appends:** `errHeaders.append(\"vary\", …)` dropped the rule's `vary` on errors.\n- **Nested rules:** a stacked or mounted `headers` rule needed extra tracking.\n- **Opt-out mechanics:** deleting a key couldn't opt out, and returning (instead of throwing) under an inner `cache` rule didn't work.\n- **Cost:** it added per-request work on the success path.\n\n`HTTPError.headers` is an explicit statement about that error response, and the check costs nothing on successful requests.\n\n### Unchanged (pinned by tests that pass on main and on this branch)\n\n- 2xx responses always get the rule headers (h3js/h3-rules#5 ordering).\n- `errHeaders` staged anywhere (outer middleware, the `cors` rule, CORS helpers or appends inside the rule) is still overridden by the rule on errors.\n- An error `Response` the handler builds itself (e.g. an upstream 404 through `proxy`) still gets the rule header. Only `HTTPError` opts out.\n- Stacked `headers` rules: the outer one wins on 2xx and on errors.\n\n### Notes\n\n- **`return` under a `cache` rule:** on a route that also has a `cache` rule, *return* the `HTTPError` and the `cache` rule renders it to a plain `Response` first, so the opt-out is lost. *Throwing* works.\n- **Tree-shaking:** `HTTPError.isError` is inlined so that `headers`-only bundles don't pull in `error.ts` (`treeshake.test.ts` budget).\n- **Nitro follow-up:** in `static.ts`, replace `event.res.headers.delete(\"Cache-Control\")` + `throw new HTTPError({ status: 404 })` with `throw new HTTPError({ status: 404, headers: { \"cache-control\": \"no-store\" } })`.\n\n🤖 Generated with AI assistant\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Configured route-rule headers are now applied consistently to successful and error responses, including errors that are thrown or returned.\n  * Configured headers override staged error headers and headers on returned error responses. For qualifying HTTP errors, an error’s own header value is preserved in the error response.\n  * Configured headers continue to override matching headers set by a handler on a successful response.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+            "id": "PR_kwDOErHI988AAAABV4ahzw",
+            "number": 1712,
+            "title": "build: don't require optional `crossws` peer to typecheck declarations",
+            "body": "Follow-up to #1711. Fixes the second error from #1657.\n\n### Problem\n\n`dist/index.d.mts` re-exports the WebSocket types from `crossws`, which is an optional peer. If a consumer has `skipLibCheck: false` and no `crossws` installed, `tsc` fails even when they never use WebSockets:\n\n```\nnode_modules/h3/dist/index.d.mts(3,106): error TS2307: Cannot find module 'crossws' or its corresponding type declarations.\n```\n\n### Fix\n\nA small `renderChunk` plugin in `build.config.ts` puts `// @ts-ignore -- optional peer dependency` above the `crossws` import in the emitted `.d.mts` files.\n\n- With `crossws` installed, nothing changes: `WebSocketPeer`, `WebSocketHooks` and `WebSocketMessage` are still the real `crossws` types. I checked that `WebSocketPeer` is assignable to `crossws`'s `Peer`, and `defineWebSocketHandler` hook params don't fall back to implicit `any`.\n- Without `crossws`, those types become `any` and the declarations typecheck.\n- `crossws` stays an optional peer, so there's no new dependency and no breaking subpath move.\n\nThe repo's own `tsc` still typechecks `src` against the real `crossws` imports. If `crossws` ever renames an export, that check still fails, even though the `@ts-ignore` would hide it in `dist`.\n\n### Tests\n\n`test/dist.test.ts` now runs the consumer typecheck as a matrix of {with, without} `crossws` × lib {`ES2022`, `ESNext`}:\n\n- **Without `crossws`:** `h3` is installed as a copy of `package.json` and `dist/`, not a symlink, so `crossws` can't resolve. These cases fail on `main` with TS2307 and pass with this change.\n- **With `crossws`:** the consumer also defines a WebSocket handler under `strict`, so the test fails if the `crossws` types stop resolving.\n\n`pnpm lint`, `pnpm typecheck` and the full vitest suite pass.\n\n🤖 Generated with AI assistant\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Improved TypeScript declaration compatibility for projects with or without the optional `crossws` package.\n  * Added coverage for declaration type checking across multiple TypeScript target versions and optional-package configurations.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
             "state": "MERGED",
             "isDraft": false,
-            "createdAt": "2026-10-22T05:22:32Z",
-            "updatedAt": "2026-10-22T05:50:08Z",
-            "closedAt": "2026-10-22T05:50:05Z",
-            "mergedAt": "2026-10-22T05:50:05Z",
-            "url": "https://github.com/h3js/h3/pull/1613",
+            "createdAt": "2026-12-10T21:27:27Z",
+            "updatedAt": "2026-12-10T21:33:56Z",
+            "closedAt": "2026-12-10T21:29:20Z",
+            "mergedAt": "2026-12-10T21:29:20Z",
+            "url": "https://github.com/h3js/h3/pull/1712",
             "locked": false,
             "author": {
               "__typename": "User",
@@ -1219,7 +1241,7 @@
               "databaseId": 286783767,
               "name": "pi0x"
             },
-            "authorAssociation": "CONTRIBUTOR",
+            "authorAssociation": "COLLABORATOR",
             "mergedBy": {
               "__typename": "User",
               "login": "pi0",
@@ -1259,10 +1281,10 @@
             },
             "milestone": null,
             "viewerSubscription": "UNSUBSCRIBED",
-            "headRefName": "fix/headers-rule-override",
-            "headRefOid": "9aec84739acc02a4a7b88d6566f8cbcf83682f34",
+            "headRefName": "fix/dts-optional-crossws",
+            "headRefOid": "2649aa1579b76ff514b168d7e7421a096463283b",
             "baseRefName": "main",
-            "baseRefOid": "9d70cf30099281668929e097d1fd0a18778af5d3",
+            "baseRefOid": "542eb7ba9ba2d8f334f997d30de7ebc24e07e68f",
             "headRepository": {
               "databaseId": 313641207,
               "name": "h3",
@@ -1271,18 +1293,18 @@
               }
             },
             "mergeCommit": {
-              "oid": "f90f4c8e4d80ee54dd2845c933b47a53c2de5fa5"
+              "oid": "efae1849677b9fa4839b7a7423c0691c34509212"
             },
-            "additions": 166,
-            "deletions": 9,
+            "additions": 102,
+            "deletions": 39,
             "changedFiles": 2,
             "commits": {
-              "totalCount": 3,
+              "totalCount": 1,
               "nodes": [
                 {
                   "commit": {
                     "statusCheckRollup": {
-                      "state": "SUCCESS",
+                      "state": "FAILURE",
                       "contexts": {
                         "totalCount": 8,
                         "checkRunCountsByState": [
@@ -1292,7 +1314,7 @@
                           },
                           {
                             "state": "CANCELLED",
-                            "count": 0
+                            "count": 1
                           },
                           {
                             "state": "COMPLETED",
@@ -1362,7 +1384,7 @@
                           },
                           {
                             "state": "SUCCESS",
-                            "count": 1
+                            "count": 0
                           }
                         ]
                       }
@@ -1372,12 +1394,22 @@
               ]
             },
             "reviewRequests": {
-              "nodes": []
+              "nodes": [
+                {
+                  "requestedReviewer": {
+                    "__typename": "User",
+                    "login": "pi0",
+                    "databaseId": 5158436,
+                    "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
+                    "url": "https://github.com/pi0"
+                  }
+                }
+              ]
             },
             "timelineItems": {
               "nodes": [
                 {
-                  "createdAt": "2026-10-22T05:22:32Z",
+                  "createdAt": "2026-12-10T21:27:28Z",
                   "requestedReviewer": {
                     "__typename": "User",
                     "login": "pi0"
@@ -1390,17 +1422,17 @@
         "t7": {
           "issueOrPullRequest": {
             "__typename": "PullRequest",
-            "id": "PR_kwDOErHI988AAAABJkj99Q",
-            "number": 1608,
-            "title": "fix: keep middleware-staged headers out of handler-level caches",
-            "body": "Resolves #1607\n\n#1606 keeps middleware-staged headers out of the `cache` route rule's entries, but the logic lived in `h3/rules/cache` and used h3 internals. A route wrapped directly with ocache's `defineCachedHandler` (as Nitro's `defineCachedHandler` does) behind global middleware still leaked: on a miss, `toResponse(value, event)` merged the staged headers into the stored entry, and later hits served them to other users. A middleware staging `vary: origin` also stopped the route from being cached.\n\n### Changes\n\n- **New public util `withCacheIsolation(handler)`** (`src/utils/cache.ts`, exported from `h3`). It wraps a cached handler with the same isolation #1606 added:\n  - Headers staged on `event.res` before the handler runs are taken off the event for the cached dispatch, then merged onto each successful response, hit or miss.\n  - Staged `Cache-Control` and every staged `Vary` name except `origin` stay visible to the cache. A response that middleware marked `private`/`no-store`, or that varies on a request header the cache isn't keyed on, is therefore not stored.\n  - `Vary` is joined with the entry's own rather than replaced.\n  - Error responses don't get the staged success headers, matching h3.\n  - On a throw or a non-`Response` result, the staged headers are put back on the event.\n  - The cached handler's own properties (ocache's `invalidate`, `expire`, `resolveKeys`) are kept on the wrapper, and its type is preserved.\n- **`h3/rules/cache` now uses it.** The helpers moved to `src/utils/internal/staged-headers.ts` (changed only for the `Vary` fix below); the rule-only parts (credential stripping, volatile CORS/cookie headers, the 304 rebuild) stay in the rule.\n\n```js\nimport { defineCachedHandler } from \"ocache\";\nimport { withCacheIsolation, toResponse, handleCacheHeaders } from \"h3\";\n\nconst cached = withCacheIsolation(\n  defineCachedHandler(() => \"hello\", {\n    maxAge: 60,\n    toResponse: (value, event) => toResponse(value, event),\n    handleCacheHeaders: (event, conditions) => handleCacheHeaders(event, conditions),\n  }),\n);\napp.get(\"/cached\", cached);\n```\n\n### Behavior change in `h3/rules/cache` (fix to #1606)\n\n#1606 hid every staged `Vary` other than `*` from the cache. That was only safe for `Vary: Origin`, whose CORS headers are isolated along with it. If middleware picked the rendered output from another request header (e.g. it read `accept-language` into the context and staged `vary: accept-language`), the entry was stored anyway and served to every language. Now only `origin` is isolated, and such routes are no longer stored unless the rule's `varies` keys on that header.\n\n### Precedence\n\nA header staged by middleware wins over the same header set by the cached handler, so a miss looks the same as a hit (as in #1606). One header is handled specially: a `private`/`no-store` `Cache-Control` staged by middleware is sent to the client in place of the cached handler's own (plain `handleCacheHeaders` would replace it with `public`). That way a CDN or proxy in front of the app doesn't store a page that middleware kept private, either. The `cache` rule already guarded this; `withCacheIsolation` now does too, so wrappers like Nitro's get it for free.\n\n### Release note\n\nRoutes behind middleware that stages a `Vary` other than `origin` (e.g. i18n middleware staging `vary: accept-language`) are **no longer cached** by the `cache`/`swr` route rule, unless the rule's `varies` includes that header. Previously they were cached under one key and served to every value of the header. To keep caching them, add the header to `varies`, e.g. `{ swr: 60, cache: { varies: [\"accept-language\"] } }`.\n\n### Tests (`test/cache.test.ts`, web + node)\n\n- The issue's `x-echo` reproduction: not served on a later hit, and each request still gets its own value.\n- A staged `set-cookie` is not served on a later hit.\n- A route behind middleware staging `vary: origin` is cached.\n- Middleware-staged `private, no-store` and `vary: *` responses are never stored.\n- A route behind middleware that renders by `accept-language` and stages `vary: accept-language` serves each language its own body. With the rule's `varies: [\"accept-language\"]` it is cached per language. The same check is in `test/rules/cache.test.ts`; both fail against the #1606 logic.\n- `invalidate`/`expire`/`resolveKeys` still work on the wrapped handler.\n- A request that middleware marks `private, no-store` gets that `Cache-Control` on the wire (before: `public, max-age=60, s-maxage=60`); anonymous requests still get `public`.\n- Staged headers are restored for non-`Response` results and on a throw, and kept off error responses.\n\nWith the wrapper replaced by an identity function, the leak tests fail, so they reproduce the bug. The existing `test/rules` cache suite passes unchanged (plus the new test), and the full `pnpm test` passes.\n\nAn independent review pass caught the `Vary` poisoning, the dropped ocache methods and the docs gaps in the first version of this PR, and a second review flagged the `public` on the wire for middleware-staged `private`; all are addressed here.\n\n🤖 Generated with AI assistant\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n## Summary by CodeRabbit\n\n- **New Features**\n  - Added `withCacheIsolation` to protect staged response headers from being stored in cache entries.\n  - Preserves cache-control, cookies, and `Vary` behavior while applying appropriate headers to responses.\n  - Added support for restoring headers on errors and non-standard handler results.\n\n- **Bug Fixes**\n  - Prevents cached responses from incorrectly sharing request-specific metadata.\n\n- **Documentation**\n  - Added usage guidance and updated cache utility documentation.\n\n- **Tests**\n  - Added coverage for cookies, cache keys, errors, `Vary` headers, and cached-handler behavior.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+            "id": "PR_kwDOErHI988AAAABVnOCRw",
+            "number": 1711,
+            "title": "fix(error): drop `override` from `HTTPError.isError` declaration",
+            "body": "Part of #1657 (first of the two errors).\n\n### Problem\n\n`HTTPError` is emitted as `static override isError(...)` in `dist/h3.d.mts`. `Error.isError` only exists in TypeScript's `esnext` lib, so a consumer with `skipLibCheck: false` and any lower `lib` (e.g. `ES2022`) gets:\n\n```\nnode_modules/h3/dist/h3.d.mts: error TS4113: This member cannot have an 'override' modifier because it is not declared in the base class 'Error'.\n```\n\n### Fix\n\nDrop `override` from `HTTPError.isError`. The repo's own `tsc` uses lib `ESNext` + `noImplicitOverride`, so the source suppresses TS4114 on that one member with `@ts-ignore` (the same pattern `error.ts` already uses for `super(message, { cause })`). `noImplicitOverride` doesn't apply to declaration files, so the emitted `.d.mts` checks under both `ES2022` and `ESNext`. Runtime output and the public type are unchanged.\n\n### Tests\n\n`test/dist.test.ts` (runs against the built `dist/`, like the existing checks there) now typechecks a tiny consumer with `skipLibCheck: false` and `noImplicitOverride` under lib `ES2022` and `ESNext`. The `ES2022` case fails on `main` with TS4113 and passes with this change. Takes about 0.5s.\n\nI also checked by hand with a consumer that has copies of `dist/`, TypeScript 6.0.3 and 7.0.2, lib `ES2022`/`ESNext`, and `crossws` installed. All pass.\n\n### Not in this PR: the `crossws` import\n\nThe second error from #1657 is still there: `TS2307: Cannot find module 'crossws'` from `dist/index.d.mts` when the optional `crossws` peer isn't installed. There's more than one reasonable fix (add a `// @ts-ignore` to the emitted import, make `crossws` a regular dependency, or move the WebSocket types to a subpath), so that choice is left to a maintainer. The in-repo test links `h3` to the repo, where `crossws` is installed, so it doesn't cover that case.\n\n🤖 Generated with AI assistant\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Improved TypeScript compatibility for consumers using ES2022 or ESNext configurations, including projects with strict override checking. The HTTP error type guard retains its existing runtime behavior and type-checking role.\n* **Tests**\n  * Added checks that verify the package’s declarations compile successfully in temporary consumer projects with library checking enabled.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
             "state": "MERGED",
             "isDraft": false,
-            "createdAt": "2026-10-20T14:29:29Z",
-            "updatedAt": "2026-10-20T15:40:12Z",
-            "closedAt": "2026-10-20T15:40:09Z",
-            "mergedAt": "2026-10-20T15:40:09Z",
-            "url": "https://github.com/h3js/h3/pull/1608",
+            "createdAt": "2026-12-10T01:08:46Z",
+            "updatedAt": "2026-12-10T20:54:15Z",
+            "closedAt": "2026-12-10T20:54:12Z",
+            "mergedAt": "2026-12-10T20:54:12Z",
+            "url": "https://github.com/h3js/h3/pull/1711",
             "locked": false,
             "author": {
               "__typename": "User",
@@ -1410,7 +1442,7 @@
               "databaseId": 286783767,
               "name": "pi0x"
             },
-            "authorAssociation": "CONTRIBUTOR",
+            "authorAssociation": "COLLABORATOR",
             "mergedBy": {
               "__typename": "User",
               "login": "pi0",
@@ -1450,10 +1482,10 @@
             },
             "milestone": null,
             "viewerSubscription": "UNSUBSCRIBED",
-            "headRefName": "fix/cache-headers3",
-            "headRefOid": "3ac560a4578078f43a826789ef5ad4168fdae945",
+            "headRefName": "fix/dts-skiplibcheck",
+            "headRefOid": "497246f165514800dd1097df022a0714e91a9c4d",
             "baseRefName": "main",
-            "baseRefOid": "31062a07254e61a2826bd87b0a7ed63fe89ff283",
+            "baseRefOid": "3bdc5d672d37c2c03ce8f8f4cc3dfb598c5d77e9",
             "headRepository": {
               "databaseId": 313641207,
               "name": "h3",
@@ -1462,13 +1494,13 @@
               }
             },
             "mergeCommit": {
-              "oid": "1326e74d55696758b87274d84d133b4944495afc"
+              "oid": "b48a0ba17e46b44108a98188ff8722eb1a3e69fd"
             },
-            "additions": 464,
-            "deletions": 120,
-            "changedFiles": 9,
+            "additions": 68,
+            "deletions": 3,
+            "changedFiles": 2,
             "commits": {
-              "totalCount": 3,
+              "totalCount": 1,
               "nodes": [
                 {
                   "commit": {
@@ -1523,6 +1555,211 @@
                           },
                           {
                             "state": "SUCCESS",
+                            "count": 8
+                          },
+                          {
+                            "state": "TIMED_OUT",
+                            "count": 0
+                          },
+                          {
+                            "state": "WAITING",
+                            "count": 0
+                          }
+                        ],
+                        "statusContextCountsByState": [
+                          {
+                            "state": "EXPECTED",
+                            "count": 0
+                          },
+                          {
+                            "state": "ERROR",
+                            "count": 0
+                          },
+                          {
+                            "state": "FAILURE",
+                            "count": 0
+                          },
+                          {
+                            "state": "PENDING",
+                            "count": 0
+                          },
+                          {
+                            "state": "SUCCESS",
+                            "count": 0
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "reviewRequests": {
+              "nodes": []
+            },
+            "timelineItems": {
+              "nodes": [
+                {
+                  "createdAt": "2026-12-10T01:08:47Z",
+                  "requestedReviewer": {
+                    "__typename": "User",
+                    "login": "pi0"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "t8": {
+          "issueOrPullRequest": {
+            "__typename": "PullRequest",
+            "id": "PR_kwDOErHI988AAAABVdYnrw",
+            "number": 1709,
+            "title": "fix(body): reject `multipart/form-data` and match exact media types",
+            "body": "spotted in https://github.com/nuxt/nuxt/pull/37456 thanks to @atinux \n\ncalling `readBody(event)` on a `multipart/form-data` request currently buffers the whole upload via `event.req.text()`, consumes the body stream, and _then_ throws 400 Invalid JSON body:\n\n```ts\napp.post(\"/upload\", async (event) => {\n  await readBody(event); // 400 Invalid JSON body (bodyUsed is now true)\n});\n```\n\nand a suffixed media type like `application/x-www-form-urlencoded+json` gets parsed as form data instead of JSON:\n\n```ts\nawait app.fetch(\n  new Request(\"http://localhost/\", {\n    method: \"POST\",\n    headers: { \"content-type\": \"application/x-www-form-urlencoded+json\" },\n    body: JSON.stringify({ ok: true }),\n  }),\n); // returns { '{\"ok\":true}': '' }\n```\n\nthis happens because `readBody` has no early check for `multipart/form-data` when `options.type` is unset, and uses `startsWith` on the full `content-type` header for URL-encoded bodies.\n\nthis PR parses the base media type (before parameters, trimmed and lowercased), rejects `multipart/form-data` with 415 Unsupported Media Type before touching the body stream when `options.type` is unset, and matches exact media types for both checks.\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Multipart form-data requests now receive a 415 response unless a body type is explicitly selected, and are rejected without reading the body.\n  * Improved content-type matching for URL-encoded and JSON requests, including handling of whitespace and capitalization.\n  * Explicit text reading of multipart requests remains supported.\n* **Documentation**\n  * Clarified how multipart form-data requests are handled.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+            "state": "MERGED",
+            "isDraft": false,
+            "createdAt": "2026-12-09T14:13:31Z",
+            "updatedAt": "2026-12-10T21:02:07Z",
+            "closedAt": "2026-12-10T21:02:05Z",
+            "mergedAt": "2026-12-10T21:02:05Z",
+            "url": "https://github.com/h3js/h3/pull/1709",
+            "locked": false,
+            "author": {
+              "__typename": "User",
+              "login": "danielroe",
+              "avatarUrl": "https://avatars.githubusercontent.com/u/28706372?u=c4a5aa5232c09c3248533366d5c93a138d7e8987&v=4",
+              "url": "https://github.com/danielroe",
+              "databaseId": 28706372,
+              "name": "Daniel Roe"
+            },
+            "authorAssociation": "MEMBER",
+            "mergedBy": {
+              "__typename": "User",
+              "login": "pi0",
+              "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
+              "url": "https://github.com/pi0",
+              "databaseId": 5158436,
+              "name": "Pooya Parsa"
+            },
+            "assignees": {
+              "nodes": []
+            },
+            "labels": {
+              "nodes": [
+                {
+                  "name": "bug",
+                  "color": "d73a4a",
+                  "description": "Something isn't working"
+                }
+              ]
+            },
+            "comments": {
+              "totalCount": 3
+            },
+            "participants": {
+              "nodes": [
+                {
+                  "__typename": "User",
+                  "login": "danielroe",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/28706372?u=c4a5aa5232c09c3248533366d5c93a138d7e8987&v=4",
+                  "url": "https://github.com/danielroe",
+                  "databaseId": 28706372,
+                  "name": "Daniel Roe"
+                },
+                {
+                  "__typename": "User",
+                  "login": "pi0",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
+                  "url": "https://github.com/pi0",
+                  "databaseId": 5158436,
+                  "name": "Pooya Parsa"
+                },
+                {
+                  "__typename": "User",
+                  "login": "pi0x",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?u=880c7e98a9e910cc2184cf6ed383350bed41cb08&v=4",
+                  "url": "https://github.com/pi0x",
+                  "databaseId": 286783767,
+                  "name": "pi0x"
+                }
+              ]
+            },
+            "milestone": null,
+            "viewerSubscription": "UNSUBSCRIBED",
+            "headRefName": "fix-read-body-multipart",
+            "headRefOid": "cff4b4247d98763b14ba84e48293a641877b79ec",
+            "baseRefName": "main",
+            "baseRefOid": "3bdc5d672d37c2c03ce8f8f4cc3dfb598c5d77e9",
+            "headRepository": {
+              "databaseId": 313641207,
+              "name": "h3",
+              "owner": {
+                "login": "h3js"
+              }
+            },
+            "mergeCommit": {
+              "oid": "7f9052edc0dbd9770ff656002b274e7aff1a45b6"
+            },
+            "additions": 104,
+            "deletions": 15,
+            "changedFiles": 4,
+            "commits": {
+              "totalCount": 2,
+              "nodes": [
+                {
+                  "commit": {
+                    "statusCheckRollup": {
+                      "state": "SUCCESS",
+                      "contexts": {
+                        "totalCount": 8,
+                        "checkRunCountsByState": [
+                          {
+                            "state": "ACTION_REQUIRED",
+                            "count": 0
+                          },
+                          {
+                            "state": "CANCELLED",
+                            "count": 0
+                          },
+                          {
+                            "state": "COMPLETED",
+                            "count": 0
+                          },
+                          {
+                            "state": "FAILURE",
+                            "count": 0
+                          },
+                          {
+                            "state": "IN_PROGRESS",
+                            "count": 0
+                          },
+                          {
+                            "state": "NEUTRAL",
+                            "count": 0
+                          },
+                          {
+                            "state": "PENDING",
+                            "count": 0
+                          },
+                          {
+                            "state": "QUEUED",
+                            "count": 0
+                          },
+                          {
+                            "state": "SKIPPED",
+                            "count": 1
+                          },
+                          {
+                            "state": "STALE",
+                            "count": 0
+                          },
+                          {
+                            "state": "STARTUP_FAILURE",
+                            "count": 0
+                          },
+                          {
+                            "state": "SUCCESS",
                             "count": 7
                           },
                           {
@@ -1553,7 +1790,7 @@
                           },
                           {
                             "state": "SUCCESS",
-                            "count": 1
+                            "count": 0
                           }
                         ]
                       }
@@ -1568,208 +1805,7 @@
             "timelineItems": {
               "nodes": [
                 {
-                  "createdAt": "2026-10-20T14:29:30Z",
-                  "requestedReviewer": {
-                    "__typename": "User",
-                    "login": "pi0"
-                  }
-                }
-              ]
-            }
-          }
-        },
-        "t8": {
-          "issueOrPullRequest": {
-            "__typename": "PullRequest",
-            "id": "PR_kwDOErHI988AAAABJkHV9Q",
-            "number": 1606,
-            "title": "fix(rules): keep middleware-staged headers out of `cache` entries",
-            "body": "Fixes #1605\n\nWhen global middleware runs before `routeRules()`, headers it staged on `event.res` were merged into the stored response on a cache miss. Every later hit then replayed them to every user. A staged `vary: origin`, such as from a typical CORS middleware, also stopped the response from being cached at all, because `origin` is a `Vary` name the cache isn't keyed on.\n\n### Changes (`src/rules/cache.ts`)\n\n- **Detach staged headers before the cached dispatch.** Before calling ocache, the wrapper takes the bag of headers already staged on `event.res` off the event, so the miss's `toResponse` can't merge them into the entry.\n- **Merge them onto every response, hit or miss.**\n  - Headers staged during the dispatch (`handleCacheHeaders`, moved volatile headers) still take precedence, as before.\n  - On a throw or a non-`Response` result, the detached headers are put back onto the event.\n  - They are not restored onto the event after a successful dispatch, because an `swr` background revalidation keeps running the handler on the same event.\n- **Join `Vary` instead of replacing it.** A staged `Vary` is combined with the entry's own (e.g. from `varies`) rather than overwriting it.\n- **Leave storability signals in place.** A staged `cache-control` and a wildcard `vary` stay on the event. ocache can then still refuse to store a response that middleware marked `private`/`no-store` (e.g. auth middleware on a personalized route).\n- **Error headers are left untouched,** since error statuses are never stored.\n- The `cors`-gated `Vary: Origin` strip in `moveVolatileHeaders` is still needed when `routeRules()` runs as route middleware: the `cors` rule then runs again inside the cached dispatch. Its doc comment now says so.\n\n### Behavior change\n\nOn a miss, a header set by earlier middleware now wins over the same header set by the handler. That makes misses match hits, which already served the middleware's value; uncached h3 still lets the handler override it.\n\n### Tests\n\n- The issue's `x-user` reproduction: not served on a later hit, while each request still gets its own value.\n- A route behind middleware that stages `vary: origin` is cached, and the response's `Vary` keeps the entry's `accept-language`.\n- A response that middleware staged as `private, no-store` is never stored.\n- `cors` + `cache` with `routeRules()` as route middleware still caches.\n- Middleware-staged error headers survive a throwing cached handler.\n\nAn independent review pass caught the `private` storage and route-middleware `cors` regressions in an earlier version of this change; both are fixed here and covered by the tests above.\n\n🤖 Generated with AI assistant\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n## Summary by CodeRabbit\n\n- **Bug Fixes**\n  - Improved cached responses so request-specific headers are not incorrectly stored or reused.\n  - Preserved and merged `Vary` and `Set-Cookie` headers correctly across cached and uncached responses.\n  - Ensured private responses remain uncached.\n  - Fixed CORS headers when route middleware is used with caching.\n  - Preserved staged headers when cached handlers fail, while preventing successful-response headers from appearing on errors.\n\n- **Documentation**\n  - Clarified how route middleware handles CORS response headers with caching.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
-            "state": "MERGED",
-            "isDraft": false,
-            "createdAt": "2026-10-20T13:54:57Z",
-            "updatedAt": "2026-10-20T13:57:26Z",
-            "closedAt": "2026-10-20T13:57:23Z",
-            "mergedAt": "2026-10-20T13:57:23Z",
-            "url": "https://github.com/h3js/h3/pull/1606",
-            "locked": false,
-            "author": {
-              "__typename": "User",
-              "login": "pi0x",
-              "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?u=880c7e98a9e910cc2184cf6ed383350bed41cb08&v=4",
-              "url": "https://github.com/pi0x",
-              "databaseId": 286783767,
-              "name": "pi0x"
-            },
-            "authorAssociation": "CONTRIBUTOR",
-            "mergedBy": {
-              "__typename": "User",
-              "login": "pi0",
-              "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
-              "url": "https://github.com/pi0",
-              "databaseId": 5158436,
-              "name": "Pooya Parsa"
-            },
-            "assignees": {
-              "nodes": []
-            },
-            "labels": {
-              "nodes": []
-            },
-            "comments": {
-              "totalCount": 3
-            },
-            "participants": {
-              "nodes": [
-                {
-                  "__typename": "User",
-                  "login": "pi0x",
-                  "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?u=880c7e98a9e910cc2184cf6ed383350bed41cb08&v=4",
-                  "url": "https://github.com/pi0x",
-                  "databaseId": 286783767,
-                  "name": "pi0x"
-                },
-                {
-                  "__typename": "User",
-                  "login": "pi0",
-                  "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
-                  "url": "https://github.com/pi0",
-                  "databaseId": 5158436,
-                  "name": "Pooya Parsa"
-                }
-              ]
-            },
-            "milestone": null,
-            "viewerSubscription": "UNSUBSCRIBED",
-            "headRefName": "fix/cache-headers2",
-            "headRefOid": "6045dff9225860aca7d907f88b50324115ecbd01",
-            "baseRefName": "main",
-            "baseRefOid": "48d650be89422cd5d06f4cd7a02fcbf4300d96df",
-            "headRepository": {
-              "databaseId": 313641207,
-              "name": "h3",
-              "owner": {
-                "login": "h3js"
-              }
-            },
-            "mergeCommit": {
-              "oid": "d658815890cce9dc10927564b9b2231c34af513b"
-            },
-            "additions": 234,
-            "deletions": 2,
-            "changedFiles": 2,
-            "commits": {
-              "totalCount": 1,
-              "nodes": [
-                {
-                  "commit": {
-                    "statusCheckRollup": {
-                      "state": "FAILURE",
-                      "contexts": {
-                        "totalCount": 9,
-                        "checkRunCountsByState": [
-                          {
-                            "state": "ACTION_REQUIRED",
-                            "count": 0
-                          },
-                          {
-                            "state": "CANCELLED",
-                            "count": 0
-                          },
-                          {
-                            "state": "COMPLETED",
-                            "count": 0
-                          },
-                          {
-                            "state": "FAILURE",
-                            "count": 1
-                          },
-                          {
-                            "state": "IN_PROGRESS",
-                            "count": 0
-                          },
-                          {
-                            "state": "NEUTRAL",
-                            "count": 0
-                          },
-                          {
-                            "state": "PENDING",
-                            "count": 0
-                          },
-                          {
-                            "state": "QUEUED",
-                            "count": 0
-                          },
-                          {
-                            "state": "SKIPPED",
-                            "count": 0
-                          },
-                          {
-                            "state": "STALE",
-                            "count": 0
-                          },
-                          {
-                            "state": "STARTUP_FAILURE",
-                            "count": 0
-                          },
-                          {
-                            "state": "SUCCESS",
-                            "count": 6
-                          },
-                          {
-                            "state": "TIMED_OUT",
-                            "count": 0
-                          },
-                          {
-                            "state": "WAITING",
-                            "count": 0
-                          }
-                        ],
-                        "statusContextCountsByState": [
-                          {
-                            "state": "EXPECTED",
-                            "count": 0
-                          },
-                          {
-                            "state": "ERROR",
-                            "count": 0
-                          },
-                          {
-                            "state": "FAILURE",
-                            "count": 1
-                          },
-                          {
-                            "state": "PENDING",
-                            "count": 0
-                          },
-                          {
-                            "state": "SUCCESS",
-                            "count": 1
-                          }
-                        ]
-                      }
-                    }
-                  }
-                }
-              ]
-            },
-            "reviewRequests": {
-              "nodes": [
-                {
-                  "requestedReviewer": {
-                    "__typename": "User",
-                    "login": "pi0",
-                    "databaseId": 5158436,
-                    "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
-                    "url": "https://github.com/pi0"
-                  }
-                }
-              ]
-            },
-            "timelineItems": {
-              "nodes": [
-                {
-                  "createdAt": "2026-10-20T13:54:58Z",
+                  "createdAt": "2026-12-09T14:13:32Z",
                   "requestedReviewer": {
                     "__typename": "User",
                     "login": "pi0"
@@ -1782,25 +1818,25 @@
         "t9": {
           "issueOrPullRequest": {
             "__typename": "PullRequest",
-            "id": "PR_kwDOErHI988AAAABJGbs6g",
-            "number": 1602,
-            "title": "build: remove bundled docs and open h3.dev from `h3 docs`",
-            "body": "Stops shipping the docs inside the npm package to make it smaller.\n\n- `build.config.ts`: removed the `end()` hook that exported `./docs` into `dist/docs` with mdzilla.\n- `package.json` / lockfile: removed the `mdzilla` dev dependency.\n- `bin/h3.mjs`: `h3 docs [page]` now opens `https://h3.dev/<page>` with the system's open command (`open` / `xdg-open` / `cmd /c start`). If no browser can be launched, it prints the URL instead.\n- `test/unit/cli.test.ts`: replaced the old tests for the bundled docs folder with a test that checks the CLI points at h3.dev.\n\nNote: mdzilla's `--page <path>` flag is gone; use a plain page argument instead (`h3 docs /guide`).\n\nVerified: `pnpm build` produces no `dist/docs`; the CLI test, lint and typecheck pass.\n\n🤖 Generated with AI assistant",
+            "id": "PR_kwDOErHI988AAAABVT9ILA",
+            "number": 1708,
+            "title": "fix(request): fall back to the request url host in `getRequestHost`",
+            "body": "HTTP/2 requests carry the host in the `:authority` pseudo-header rather than a `host` header, so `getRequestHost` returned an empty string for them, for example under srvx with TLS, where HTTP/2 is on by default. srvx already puts the authority into the request URL, so `getRequestHost` now falls back to the host of `event.req.url` when the `host` header is missing. The regression test runs in web mode only, as the Node test client always sends a `host` header.\n\nCloses #1706\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Request host detection now falls back to the request URL when the `Host` header is missing, returning an empty string if no host can be determined.\n  * The `Host` header remains preferred when present. When enabled, forwarded-host handling continues to take precedence over the URL fallback.\n* **Documentation**\n  * Updated the request utility documentation to explain host fallback behavior.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
             "state": "MERGED",
             "isDraft": false,
-            "createdAt": "2026-10-18T02:14:52Z",
-            "updatedAt": "2026-10-18T02:16:20Z",
-            "closedAt": "2026-10-18T02:16:18Z",
-            "mergedAt": "2026-10-18T02:16:18Z",
-            "url": "https://github.com/h3js/h3/pull/1602",
+            "createdAt": "2026-12-09T02:11:54Z",
+            "updatedAt": "2026-12-13T00:05:53Z",
+            "closedAt": "2026-12-10T20:54:47Z",
+            "mergedAt": "2026-12-10T20:54:47Z",
+            "url": "https://github.com/h3js/h3/pull/1708",
             "locked": false,
             "author": {
               "__typename": "User",
-              "login": "pi0x",
-              "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?u=880c7e98a9e910cc2184cf6ed383350bed41cb08&v=4",
-              "url": "https://github.com/pi0x",
-              "databaseId": 286783767,
-              "name": "pi0x"
+              "login": "dargmuesli",
+              "avatarUrl": "https://avatars.githubusercontent.com/u/4778485?u=f24b7d72b8d7e9c48099cbd717db3de7d0059e72&v=4",
+              "url": "https://github.com/dargmuesli",
+              "databaseId": 4778485,
+              "name": "Jonas Thelemann"
             },
             "authorAssociation": "CONTRIBUTOR",
             "mergedBy": {
@@ -1815,20 +1851,26 @@
               "nodes": []
             },
             "labels": {
-              "nodes": []
+              "nodes": [
+                {
+                  "name": "bug",
+                  "color": "d73a4a",
+                  "description": "Something isn't working"
+                }
+              ]
             },
             "comments": {
-              "totalCount": 3
+              "totalCount": 4
             },
             "participants": {
               "nodes": [
                 {
                   "__typename": "User",
-                  "login": "pi0x",
-                  "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?u=880c7e98a9e910cc2184cf6ed383350bed41cb08&v=4",
-                  "url": "https://github.com/pi0x",
-                  "databaseId": 286783767,
-                  "name": "pi0x"
+                  "login": "dargmuesli",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/4778485?u=f24b7d72b8d7e9c48099cbd717db3de7d0059e72&v=4",
+                  "url": "https://github.com/dargmuesli",
+                  "databaseId": 4778485,
+                  "name": "Jonas Thelemann"
                 },
                 {
                   "__typename": "User",
@@ -1837,35 +1879,43 @@
                   "url": "https://github.com/pi0",
                   "databaseId": 5158436,
                   "name": "Pooya Parsa"
+                },
+                {
+                  "__typename": "User",
+                  "login": "pi0x",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?u=880c7e98a9e910cc2184cf6ed383350bed41cb08&v=4",
+                  "url": "https://github.com/pi0x",
+                  "databaseId": 286783767,
+                  "name": "pi0x"
                 }
               ]
             },
             "milestone": null,
             "viewerSubscription": "UNSUBSCRIBED",
-            "headRefName": "build/no-docs",
-            "headRefOid": "52a3c190a54c0bf7ea153012ffb86dde734cf084",
+            "headRefName": "fix/request/host-fallback",
+            "headRefOid": "7aad35fe8e0a2afa6a0e839f117d13b0f30c04e7",
             "baseRefName": "main",
-            "baseRefOid": "d8d726f065b60b6d9fbb5c2799c9251c647ffda9",
+            "baseRefOid": "3bdc5d672d37c2c03ce8f8f4cc3dfb598c5d77e9",
             "headRepository": {
-              "databaseId": 313641207,
+              "databaseId": 1489270534,
               "name": "h3",
               "owner": {
-                "login": "h3js"
+                "login": "dargmuesli"
               }
             },
             "mergeCommit": {
-              "oid": "b48b480030becd6507485429dada6d6612fb1084"
+              "oid": "9c442ca6142c89f6f6bf9206c543a2e34e38b329"
             },
-            "additions": 27,
-            "deletions": 87,
-            "changedFiles": 5,
+            "additions": 55,
+            "deletions": 4,
+            "changedFiles": 4,
             "commits": {
-              "totalCount": 1,
+              "totalCount": 4,
               "nodes": [
                 {
                   "commit": {
                     "statusCheckRollup": {
-                      "state": "PENDING",
+                      "state": "SUCCESS",
                       "contexts": {
                         "totalCount": 8,
                         "checkRunCountsByState": [
@@ -1915,7 +1965,7 @@
                           },
                           {
                             "state": "SUCCESS",
-                            "count": 7
+                            "count": 8
                           },
                           {
                             "state": "TIMED_OUT",
@@ -1941,7 +1991,7 @@
                           },
                           {
                             "state": "PENDING",
-                            "count": 1
+                            "count": 0
                           },
                           {
                             "state": "SUCCESS",
@@ -1955,22 +2005,12 @@
               ]
             },
             "reviewRequests": {
-              "nodes": [
-                {
-                  "requestedReviewer": {
-                    "__typename": "User",
-                    "login": "pi0",
-                    "databaseId": 5158436,
-                    "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
-                    "url": "https://github.com/pi0"
-                  }
-                }
-              ]
+              "nodes": []
             },
             "timelineItems": {
               "nodes": [
                 {
-                  "createdAt": "2026-10-18T02:14:53Z",
+                  "createdAt": "2026-12-09T02:11:55Z",
                   "requestedReviewer": {
                     "__typename": "User",
                     "login": "pi0"

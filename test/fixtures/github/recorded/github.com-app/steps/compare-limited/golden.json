@@ -1,9 +1,9 @@
 {
-  "base": "060121a0ad76b2d9b50f23f0530b7129f2446662",
+  "base": "5124d0e1f13a2fd1fade7753746292b60329bb38",
   "head": "main",
   "aheadBy": 4,
   "behindBy": 0,
-  "mergeBaseSha": "060121a0ad76b2d9b50f23f0530b7129f2446662",
+  "mergeBaseSha": "5124d0e1f13a2fd1fade7753746292b60329bb38",
   "commits": [
     {
       "ref": {
@@ -15,24 +15,73 @@
           "owner": "h3js",
           "name": "h3"
         },
-        "sha": "2f29b875617e8daf39d25118f7474fd4c24fbfe1"
+        "sha": "13f2211349a16ba0cf04531691acf70ed177489b"
       },
-      "sha": "2f29b875617e8daf39d25118f7474fd4c24fbfe1",
-      "message": "fix(static): join `indexNames` on a single `/` while keeping extension fallbacks (#1585)",
+      "sha": "13f2211349a16ba0cf04531691acf70ed177489b",
+      "message": "chore(release): v2.1.1",
       "author": {
         "actor": {
           "forge": "github",
           "instance": "github.com",
-          "login": "TalhaHunter101",
-          "id": "51529912",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/51529912?v=4",
-          "url": "https://github.com/TalhaHunter101",
+          "login": "pi0",
+          "id": "5158436",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?v=4",
+          "url": "https://github.com/pi0",
           "typeRaw": "User",
           "isBotHint": false
         },
-        "name": "Talha Shafeeq",
+        "name": "Pooya Parsa",
         "email": "redacted@example.invalid",
-        "date": "2026-11-10T17:53:00.000Z"
+        "date": "2026-12-11T12:23:41.000Z"
+      },
+      "committer": {
+        "actor": {
+          "forge": "github",
+          "instance": "github.com",
+          "login": "pi0",
+          "id": "5158436",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?v=4",
+          "url": "https://github.com/pi0",
+          "typeRaw": "User",
+          "isBotHint": false
+        },
+        "name": "Pooya Parsa",
+        "email": "redacted@example.invalid",
+        "date": "2026-12-11T12:23:41.000Z"
+      },
+      "parents": [
+        "d1dd86e5ed3ccacf4fe79070c8c4ab6df5d3067c"
+      ],
+      "url": "https://github.com/h3js/h3/commit/13f2211349a16ba0cf04531691acf70ed177489b"
+    },
+    {
+      "ref": {
+        "forge": "github",
+        "instance": "github.com",
+        "repo": {
+          "forge": "github",
+          "instance": "github.com",
+          "owner": "h3js",
+          "name": "h3"
+        },
+        "sha": "d1dd86e5ed3ccacf4fe79070c8c4ab6df5d3067c"
+      },
+      "sha": "d1dd86e5ed3ccacf4fe79070c8c4ab6df5d3067c",
+      "message": "types: drop redundant type assertions and annotations (#1721)\n\n* types: drop redundant type assertions and annotations\n\n* types: drop remaining Blob casts in readMultipartFormData\n\n---------\n\nCo-authored-by: Pooya Parsa <redacted@example.invalid>",
+      "author": {
+        "actor": {
+          "forge": "github",
+          "instance": "github.com",
+          "login": "DamianGlowala",
+          "id": "48835293",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/48835293?v=4",
+          "url": "https://github.com/DamianGlowala",
+          "typeRaw": "User",
+          "isBotHint": false
+        },
+        "name": "Damian Głowala",
+        "email": "redacted@example.invalid",
+        "date": "2026-12-11T12:20:34.000Z"
       },
       "committer": {
         "actor": {
@@ -47,61 +96,12 @@
         },
         "name": "GitHub",
         "email": "redacted@example.invalid",
-        "date": "2026-11-10T17:53:00.000Z"
+        "date": "2026-12-11T12:20:34.000Z"
       },
       "parents": [
-        "3a7ed0e7ca674247e314faae36bfef62763b3060"
+        "7c2c9a2f9af97495b9245e9cfa0540fa67de1a2f"
       ],
-      "url": "https://github.com/h3js/h3/commit/2f29b875617e8daf39d25118f7474fd4c24fbfe1"
-    },
-    {
-      "ref": {
-        "forge": "github",
-        "instance": "github.com",
-        "repo": {
-          "forge": "github",
-          "instance": "github.com",
-          "owner": "h3js",
-          "name": "h3"
-        },
-        "sha": "3a7ed0e7ca674247e314faae36bfef62763b3060"
-      },
-      "sha": "3a7ed0e7ca674247e314faae36bfef62763b3060",
-      "message": "fix(response): absorb rejected `iterator.return()` when `iterable` is cancelled\n\nResolves #1645",
-      "author": {
-        "actor": {
-          "forge": "github",
-          "instance": "github.com",
-          "login": "pi0",
-          "id": "5158436",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?v=4",
-          "url": "https://github.com/pi0",
-          "typeRaw": "User",
-          "isBotHint": false
-        },
-        "name": "Pooya Parsa",
-        "email": "redacted@example.invalid",
-        "date": "2026-11-10T15:47:32.000Z"
-      },
-      "committer": {
-        "actor": {
-          "forge": "github",
-          "instance": "github.com",
-          "login": "pi0",
-          "id": "5158436",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?v=4",
-          "url": "https://github.com/pi0",
-          "typeRaw": "User",
-          "isBotHint": false
-        },
-        "name": "Pooya Parsa",
-        "email": "redacted@example.invalid",
-        "date": "2026-11-10T15:47:32.000Z"
-      },
-      "parents": [
-        "d252549ca9f39690a3547fe440f42db6b7c4f612"
-      ],
-      "url": "https://github.com/h3js/h3/commit/3a7ed0e7ca674247e314faae36bfef62763b3060"
+      "url": "https://github.com/h3js/h3/commit/d1dd86e5ed3ccacf4fe79070c8c4ab6df5d3067c"
     }
   ],
   "files": []

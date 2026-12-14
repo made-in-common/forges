@@ -6,33 +6,33 @@
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"8c1639fafb8dfff7a48c731afcdcf508\"",
+      "etag": "W/\"0129f322e4cf679675a66dd1c9fcc087\"",
       "ratelimit-limit": "100",
-      "ratelimit-remaining": "79",
-      "ratelimit-reset": "1796658060",
+      "ratelimit-remaining": "82",
+      "ratelimit-reset": "1797282540",
       "ratelimit-name": "burst_traffic_per_user_free_plan"
     },
     "body": {
       "name": "main",
       "commit": {
-        "id": "9035efcbf213ef79dbcc267a2994ef19a09b152c",
-        "short_id": "9035efcb",
-        "created_at": "2026-12-07T14:51:24.000+01:00",
+        "id": "a43e15383fc5b9fb9a1bc1b1b192553192c3198f",
+        "short_id": "a43e1538",
+        "created_at": "2026-12-14T15:59:36.000+00:00",
         "parent_ids": [
-          "165212bab22a7a9ebda4c9674c452698ed0e67ca",
-          "5670a0c7db4d2c91150ba99b54cdc90b1f34be3d"
+          "3c0f70bf3015cc642019b458a5086f1eb6227bd8",
+          "740f90edfd2d99c08577839f2ef6695be459f31f"
         ],
-        "title": "Merge branch '8722-fork-folder-projects' into 'main'",
-        "message": "Merge branch '8722-fork-folder-projects' into 'main'\n\nfix(minder): resolve the project of every folder the way glab resolves the repository\n\nSee merge request https://gitlab.com/gitlab-org/cli/-/merge_requests/4590\n\nMerged-by: Timo Furrer <redacted@example.invalid>\nApproved-by: GitLab Duo <redacted@example.invalid>\nApproved-by: Timo Furrer <redacted@example.invalid>\nReviewed-by: GitLab Duo <redacted@example.invalid>\nCo-authored-by: Jean van der Walt <redacted@example.invalid>",
-        "author_name": "Timo Furrer",
+        "title": "Merge branch 'rw/df-rate-limit-followups' into 'main'",
+        "message": "Merge branch 'rw/df-rate-limit-followups' into 'main'\n\nfix(dependency-firewall): keep time for the call when a rate-limit pause ends\n\nSee merge request https://gitlab.com/gitlab-org/cli/-/merge_requests/4718\n\nMerged-by: Ryan Wells <redacted@example.invalid>\nApproved-by: GitLab Duo <redacted@example.invalid>\nApproved-by: Bala Kumar <redacted@example.invalid>\nReviewed-by: GitLab Duo <redacted@example.invalid>\n",
+        "author_name": "Ryan Wells",
         "author_email": "redacted@example.invalid",
-        "authored_date": "2026-12-07T14:51:24.000+01:00",
+        "authored_date": "2026-12-14T15:59:36.000+00:00",
         "committer_name": "GitLab",
         "committer_email": "redacted@example.invalid",
-        "committed_date": "2026-12-07T14:51:24.000+01:00",
+        "committed_date": "2026-12-14T15:59:36.000+00:00",
         "trailers": {},
         "extended_trailers": {},
-        "web_url": "https://gitlab.com/gitlab-org/cli/-/commit/9035efcbf213ef79dbcc267a2994ef19a09b152c"
+        "web_url": "https://gitlab.com/gitlab-org/cli/-/commit/a43e15383fc5b9fb9a1bc1b1b192553192c3198f"
       },
       "merged": false,
       "protected": true,

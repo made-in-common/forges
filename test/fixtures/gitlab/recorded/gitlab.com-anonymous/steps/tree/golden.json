@@ -9,7 +9,7 @@
     {
       "path": ".gitlab",
       "type": "directory",
-      "sha": "c42456743295d98b289485044c713bcfc81fc10d",
+      "sha": "d2a49cdd9adbb15bbd8a2818c2ad6f2a419b48db",
       "mode": "040000"
     },
     {
@@ -19,12 +19,12 @@
       "mode": "040000"
     }
   ],
-  "total": 33,
+  "total": 34,
   "cursor": {
     "nextUrl": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/repository/tree?id=gitlab-org%2Fcli&page=2&pagination=legacy&per_page=3&recursive=false&with_last_commit=false",
-    "etag": "W/\"15a1f88b454c6741e1c8a19f5dd78fd7\""
+    "etag": "W/\"4aac1db572d9f6499f8c3fa1e4385179\""
   },
-  "etag": "W/\"15a1f88b454c6741e1c8a19f5dd78fd7\"",
+  "etag": "W/\"4aac1db572d9f6499f8c3fa1e4385179\"",
   "rateLimit": {
     "limit": 500,
     "remaining": 443,

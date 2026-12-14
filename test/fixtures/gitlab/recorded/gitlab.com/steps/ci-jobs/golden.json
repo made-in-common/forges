@@ -10,7 +10,7 @@
           "owner": "gitlab-org",
           "name": "cli"
         },
-        "id": "17272413278",
+        "id": "18968537871",
         "run": {
           "forge": "gitlab",
           "instance": "gitlab.com",
@@ -20,24 +20,86 @@
             "owner": "gitlab-org",
             "name": "cli"
           },
-          "id": "2961499559"
+          "id": "3198538964"
         }
       },
-      "name": "workload",
+      "name": "review-docs-cleanup",
+      "state": "neutral",
+      "stateRaw": "manual",
+      "stage": "review",
+      "url": "https://gitlab.com/gitlab-org/cli/-/jobs/18968537871"
+    },
+    {
+      "ref": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "repo": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "owner": "gitlab-org",
+          "name": "cli"
+        },
+        "id": "18968537870",
+        "run": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "repo": {
+            "forge": "gitlab",
+            "instance": "gitlab.com",
+            "owner": "gitlab-org",
+            "name": "cli"
+          },
+          "id": "3198538964"
+        }
+      },
+      "name": "review-docs-deploy",
+      "state": "neutral",
+      "stateRaw": "manual",
+      "stage": "review",
+      "url": "https://gitlab.com/gitlab-org/cli/-/jobs/18968537870"
+    },
+    {
+      "ref": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "repo": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "owner": "gitlab-org",
+          "name": "cli"
+        },
+        "id": "18968537869",
+        "run": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "repo": {
+            "forge": "gitlab",
+            "instance": "gitlab.com",
+            "owner": "gitlab-org",
+            "name": "cli"
+          },
+          "id": "3198538964"
+        }
+      },
+      "name": "tests:coverage",
       "state": "success",
       "stateRaw": "success",
-      "stage": "build",
-      "url": "https://gitlab.com/gitlab-org/cli/-/jobs/17272413278",
+      "stage": "test",
+      "url": "https://gitlab.com/gitlab-org/cli/-/jobs/18968537869",
       "startedAt": "<now>",
       "completedAt": "<now>"
     }
   ],
-  "total": 1,
-  "etag": "W/\"dc3a19b7939576947c537d861efe28e4\"",
+  "total": 18,
+  "cursor": {
+    "nextUrl": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/pipelines/3198538964/jobs?id=gitlab-org%2Fcli&include_retried=false&page=2&per_page=3&pipeline_id=3198538964",
+    "etag": "W/\"6ff302480c41a3898d3a06d1a71ec5cd\""
+  },
+  "etag": "W/\"6ff302480c41a3898d3a06d1a71ec5cd\"",
   "rateLimit": {
-    "limit": 2000,
-    "remaining": 1933,
+    "limit": 100,
+    "remaining": 25,
     "resetAt": "<now>",
-    "resource": "throttle_authenticated_api"
+    "resource": "burst_traffic_per_user_free_plan"
   }
 }

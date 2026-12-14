@@ -8,26 +8,27 @@
       "owner": "gitlab-org",
       "name": "cli"
     },
-    "id": "3165080690"
+    "id": "3198538964"
   },
-  "name": "push",
-  "state": "pending",
-  "stateRaw": "running",
-  "number": "20516",
-  "eventRaw": "push",
-  "branch": "main",
-  "sha": "bdbd3c86b156d0b549152a1ef036669bc03e5dcb",
-  "url": "https://gitlab.com/gitlab-org/cli/-/pipelines/3165080690",
+  "name": "merge_request_event",
+  "state": "success",
+  "stateRaw": "success",
+  "number": "21509",
+  "eventRaw": "merge_request_event",
+  "branch": "refs/merge-requests/4751/merge",
+  "sha": "7925853e1668a4375b69d6861644742dab8cbb10",
+  "url": "https://gitlab.com/gitlab-org/cli/-/pipelines/3198538964",
   "actor": {
     "forge": "gitlab",
     "instance": "gitlab.com",
-    "login": "ryaanwells",
-    "id": "21152879",
-    "name": "Ryan Wells",
-    "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/21152879/avatar.png?v=1796655382",
-    "url": "https://gitlab.com/ryaanwells",
+    "login": "jeanvdw",
+    "id": "27487407",
+    "name": "Jean van der Walt",
+    "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/27487407/avatar.png?v=1797280420",
+    "url": "https://gitlab.com/jeanvdw",
     "isBotHint": false
   },
   "createdAt": "<now>",
-  "startedAt": "<now>"
+  "startedAt": "<now>",
+  "completedAt": "<now>"
 }

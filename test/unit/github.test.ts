@@ -6,7 +6,7 @@ import type { CheckRef, ThreadRef } from '../../src/model.ts'
 import type { Fixture } from '../utils/fixtures.ts'
 import { generateKeyPairSync } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { describe, expect, expectTypeOf, it, vi } from 'vitest'
+import { describe, expect, expectTypeOf, it, onTestFinished, vi } from 'vitest'
 import { declaredCapabilities } from '../../src/capabilities.ts'
 import { BranchMovedError, ContentNotTextError, ForbiddenError, InsufficientScopeError, NotFoundError, ReadOnlyError, UnresolvedThreadError, UnsupportedOperationError } from '../../src/errors.ts'
 import { abortable } from '../../src/fetch.ts'
@@ -2734,6 +2734,45 @@ describe('github contents', () => {
     })
     expect(calls).toHaveLength(1)
     expect(calls[0]!.authorization).toBe('Bearer t')
+  })
+
+  it('reads a file without metadata from the contents API with the credential in a browser', async () => {
+    vi.stubGlobal('document', {})
+    onTestFinished(() => {
+      vi.unstubAllGlobals()
+    })
+    const { provider, calls } = tokenProvider({
+      'GET https://api.github.com/repos/acme/widgets/contents/docs/getting%20started.md?ref=feat%2Fdocs': { status: 200, body: '# Getting started\n' },
+    })
+
+    const file = await provider.contents.getFile(repo, 'docs/getting started.md', { ref: 'feat/docs', as: 'text', metadata: false })
+
+    expect(file).toEqual({
+      path: 'docs/getting started.md',
+      size: 18,
+      encoding: 'utf-8',
+      content: '# Getting started\n',
+    })
+    expect(calls).toHaveLength(1)
+    expect(calls[0]!.authorization).toBe('Bearer t')
+    expect(calls[0]!.headers.get('accept')).toBe('application/vnd.github.raw')
+  })
+
+  it('reads a file without metadata from the raw host in a browser without a credential', async () => {
+    vi.stubGlobal('document', {})
+    onTestFinished(() => {
+      vi.unstubAllGlobals()
+    })
+    const { fetch, calls } = fixtureFetch('github', {
+      'GET https://raw.githubusercontent.com/acme/widgets/HEAD/README.md': { status: 200, body: 'hi' },
+    })
+    const provider = github({ fetch })
+
+    const file = await provider.contents.getFile(repo, 'README.md', { as: 'text', metadata: false })
+
+    expect(file.content).toBe('hi')
+    expect(calls).toHaveLength(1)
+    expect(calls[0]!.authorization).toBeUndefined()
   })
 
   it('reads a file without metadata from the contents API on GitHub Enterprise Server', async () => {

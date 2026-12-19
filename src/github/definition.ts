@@ -1963,8 +1963,12 @@ function setupGitHub(ctx: GitHubContext, profile: GitHubProfile): GitHubSpec {
     }
   }
 
-  /** github.com serves file bytes from a CDN outside the REST API rate limit. */
-  const rawFetcher = host === 'api.github.com'
+  /**
+   * github.com serves file bytes from a CDN outside the REST API rate limit. It refuses the CORS
+   * preflight that a credential triggers, so a browser with one reads through the contents API.
+   */
+  const browser = 'document' in globalThis || 'WorkerGlobalScope' in globalThis
+  const rawFetcher = host === 'api.github.com' && (anonymous || !browser)
     ? createFetcher({
         baseUrl: 'https://raw.githubusercontent.com',
         authHeaders: createAuthHeaders(options.auth, credentials),
@@ -1973,8 +1977,14 @@ function setupGitHub(ctx: GitHubContext, profile: GitHubProfile): GitHubSpec {
 
   async function readFile(repo: RepoRef, path: string, fileOptions: FileOptions = {}): Promise<FileContent> {
     const encoded = path.split('/').map(encodeURIComponent).join('/')
-    if (fileOptions.metadata === false && rawFetcher) {
-      const response = await rawFetcher.raw(`/${encodeURIComponent(repo.owner)}/${encodeURIComponent(repo.name)}/${encodeURIComponent(fileOptions.ref ?? 'HEAD')}/${encoded}`, { signal: fileOptions.signal })
+    if (fileOptions.metadata === false && host === 'api.github.com') {
+      const response = rawFetcher
+        ? await rawFetcher.raw(`/${encodeURIComponent(repo.owner)}/${encodeURIComponent(repo.name)}/${encodeURIComponent(fileOptions.ref ?? 'HEAD')}/${encoded}`, { signal: fileOptions.signal })
+        : await fetcher.raw(`${repoPath(repo)}/contents/${encoded}`, {
+            query: { ref: fileOptions.ref },
+            headers: { accept: 'application/vnd.github.raw' },
+            signal: fileOptions.signal,
+          })
       const bytes = new Uint8Array(await response.arrayBuffer())
       return toFileContent(bytes, { path, size: bytes.byteLength }, fileOptions, context)
     }

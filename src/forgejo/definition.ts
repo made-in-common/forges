@@ -685,7 +685,10 @@ function setupForgejo({ options, origin, fetcher: baseFetcher, baseUrl }: Provid
     if (isFirstPage(query.cursor) && query.sort && query.sort !== 'relevance') {
       warnings.push({ code: 'sort_unsupported', message: `${profile.forge} searches issues newest first only` })
     }
-    const result = await fetcher.page<ForgejoIssue>('/repos/issues/search', {
+    const path = query.repo
+      ? `${repoPath(query.repo)}/issues`
+      : '/repos/issues/search'
+    const result = await fetcher.page<ForgejoIssue>(path, {
       query: {
         q: query.text,
         type: query.kind === 'pull_request'
@@ -698,7 +701,7 @@ function setupForgejo({ options, origin, fetcher: baseFetcher, baseUrl }: Provid
         created_by: query.author,
         assigned_by: query.assignee,
         since: query.since?.toISOString(),
-        owner: query.repo?.owner ?? query.owner,
+        owner: query.repo ? undefined : query.owner,
         limit: query.perPage,
       },
       cursor: query.cursor,

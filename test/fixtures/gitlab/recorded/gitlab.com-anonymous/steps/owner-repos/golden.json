@@ -4,77 +4,27 @@
       "ref": {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "owner": "gitlab-org/modelops/applied-ml/code-suggestions",
-        "name": "ai-assist",
-        "externalId": "39903947"
+        "owner": "gitlab-org/ci-cd/runner-tools",
+        "name": "grit",
+        "externalId": "48756626"
       },
-      "description": "GitLab AI Gateway is a standalone-service that will give access to AI features to all users of GitLab, no matter which instance they are using: self-managed, dedicated or GitLab.com.",
+      "description": "The GitLab Runner Infrastructure Toolkit (GRIT) is to be the primary entry-point for setting up and managing runner deployments.",
       "defaultBranch": "main",
       "visibility": "public",
       "visibilityRaw": "public",
       "isFork": false,
       "isArchived": false,
-      "topics": [
-        "fastapi",
-        "poetry",
-        "pydantic",
-        "python",
-        "runway-workloads"
-      ],
-      "url": "https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist",
+      "topics": [],
+      "url": "https://gitlab.com/gitlab-org/ci-cd/runner-tools/grit",
       "cloneUrls": {
-        "https": "https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist.git",
-        "ssh": "git@gitlab.com:gitlab-org/modelops/applied-ml/code-suggestions/ai-assist.git"
+        "https": "https://gitlab.com/gitlab-org/ci-cd/runner-tools/grit.git",
+        "ssh": "git@gitlab.com:gitlab-org/ci-cd/runner-tools/grit.git"
       },
-      "createdAt": "2022-10-03T09:46:11.219Z",
+      "createdAt": "2023-08-23T22:00:28.375Z",
       "updatedAt": "<now>",
-      "openIssueCount": 1017,
-      "stars": 66,
-      "forks": 221,
-      "mergeMethods": [
-        "merge",
-        "squash"
-      ],
-      "defaultMergeMethod": "squash",
-      "deleteBranchOnMerge": true,
-      "features": {
-        "issues": true,
-        "pullRequests": true,
-        "discussions": false,
-        "wiki": true,
-        "projects": false,
-        "releases": true
-      }
-    },
-    {
-      "ref": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "owner": "gitlab-org/ops",
-        "name": "artifact-registry",
-        "externalId": "79865069"
-      },
-      "description": "Artifact Registry service for GitLab",
-      "defaultBranch": "main",
-      "visibility": "public",
-      "visibilityRaw": "public",
-      "isFork": false,
-      "isArchived": false,
-      "topics": [
-        "Canonical",
-        "Release Platform Enabled",
-        "infra-mgmt Managed"
-      ],
-      "url": "https://gitlab.com/gitlab-org/ops/artifact-registry",
-      "cloneUrls": {
-        "https": "https://gitlab.com/gitlab-org/ops/artifact-registry.git",
-        "ssh": "git@gitlab.com:gitlab-org/ops/artifact-registry.git"
-      },
-      "createdAt": "2026-02-28T04:05:58.470Z",
-      "updatedAt": "<now>",
-      "openIssueCount": 826,
-      "stars": 7,
-      "forks": 5,
+      "openIssueCount": 54,
+      "stars": 48,
+      "forks": 170,
       "mergeMethods": [
         "merge",
         "squash"
@@ -94,27 +44,31 @@
       "ref": {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "owner": "gitlab-org",
-        "name": "cli",
-        "externalId": "34675721"
+        "owner": "gitlab-org/security-products/analyzers",
+        "name": "gemnasium",
+        "externalId": "9450192"
       },
-      "description": "A GitLab CLI tool bringing GitLab to your command line",
-      "defaultBranch": "main",
+      "description": "Dependency Scanning Analyzer based on Gemnasium.",
+      "defaultBranch": "master",
       "visibility": "public",
       "visibilityRaw": "public",
       "isFork": false,
       "isArchived": false,
-      "topics": [],
-      "url": "https://gitlab.com/gitlab-org/cli",
+      "topics": [
+        "Dependency Scanning",
+        "GL-Secure",
+        "GL-Secure Analyzer",
+        "hacktoberfest"
+      ],
+      "url": "https://gitlab.com/gitlab-org/security-products/analyzers/gemnasium",
       "cloneUrls": {
-        "https": "https://gitlab.com/gitlab-org/cli.git",
-        "ssh": "git@gitlab.com:gitlab-org/cli.git"
+        "https": "https://gitlab.com/gitlab-org/security-products/analyzers/gemnasium.git",
+        "ssh": "git@gitlab.com:gitlab-org/security-products/analyzers/gemnasium.git"
       },
-      "createdAt": "2022-03-21T18:49:22.691Z",
+      "createdAt": "2018-11-17T07:37:16.449Z",
       "updatedAt": "<now>",
-      "openIssueCount": 262,
-      "stars": 1158,
-      "forks": 637,
+      "stars": 30,
+      "forks": 163,
       "mergeMethods": [
         "merge",
         "squash"
@@ -127,21 +81,61 @@
         }
       },
       "features": {
+        "issues": false,
+        "pullRequests": true,
+        "discussions": false,
+        "wiki": false,
+        "projects": false,
+        "releases": true
+      }
+    },
+    {
+      "ref": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "owner": "gitlab-org/ci-cd/runner-tools",
+        "name": "runner-linters",
+        "externalId": "19533665"
+      },
+      "description": "Deployment scripts for a collection of linters used by GitLab Runner projects",
+      "defaultBranch": "master",
+      "visibility": "public",
+      "visibilityRaw": "public",
+      "isFork": false,
+      "isArchived": false,
+      "topics": [],
+      "url": "https://gitlab.com/gitlab-org/ci-cd/runner-tools/runner-linters",
+      "cloneUrls": {
+        "https": "https://gitlab.com/gitlab-org/ci-cd/runner-tools/runner-linters.git",
+        "ssh": "git@gitlab.com:gitlab-org/ci-cd/runner-tools/runner-linters.git"
+      },
+      "createdAt": "2020-06-22T22:29:06.307Z",
+      "updatedAt": "<now>",
+      "openIssueCount": 2,
+      "stars": 0,
+      "forks": 1,
+      "mergeMethods": [
+        "merge",
+        "squash"
+      ],
+      "defaultMergeMethod": "merge",
+      "deleteBranchOnMerge": true,
+      "features": {
         "issues": true,
         "pullRequests": true,
         "discussions": false,
-        "wiki": true,
+        "wiki": false,
         "projects": false,
         "releases": true
       }
     }
   ],
-  "total": 4004,
+  "total": 4058,
   "cursor": {
     "nextUrl": "https://gitlab.com/api/v4/groups/gitlab-org/projects?id=gitlab-org&include_ancestor_groups=false&include_subgroups=true&order_by=updated_at&owned=false&page=2&per_page=3&simple=false&sort=desc&starred=false&visibility=public&with_custom_attributes=false&with_issues_enabled=false&with_merge_requests_enabled=false&with_security_reports=false&with_shared=false",
-    "etag": "W/\"918b667a94a321bfc1b2f3cdd7f24b54\""
+    "etag": "W/\"647cf55ca49ca01ec1772d75a09a9b71\""
   },
-  "etag": "W/\"918b667a94a321bfc1b2f3cdd7f24b54\"",
+  "etag": "W/\"647cf55ca49ca01ec1772d75a09a9b71\"",
   "rateLimit": {
     "limit": 500,
     "remaining": 454,

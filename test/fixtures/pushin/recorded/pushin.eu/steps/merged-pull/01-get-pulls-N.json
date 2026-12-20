@@ -1,18 +1,18 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://pushin.eu/api/v1/repos/pjullrich/pushin-cli/pulls/27"
+    "url": "https://pushin.eu/api/v1/repos/pjullrich/pushin-cli/pulls/28"
   },
   "response": {
     "status": 200,
     "headers": {
       "x-ratelimit-limit": "5000",
       "x-ratelimit-remaining": "4981",
-      "x-ratelimit-reset": "1796659200",
+      "x-ratelimit-reset": "1797285600",
       "x-ratelimit-resource": "core"
     },
     "body": {
-      "id": 12995,
+      "id": 13350,
       "state": "closed",
       "user": {
         "id": 2,
@@ -22,28 +22,28 @@
         "avatar_url": "https://cdn.pushin.eu/-/avatars/u_033jgKZKCNGC2kCrD0IBBG/72d51f75",
         "node_id": "REDACTED"
       },
-      "number": 27,
-      "title": "Accept explicit GitHub imports",
+      "number": 28,
+      "title": "Add `pun update` to update the CLI",
       "head": {
-        "sha": "ca5b8447ff0824e87cb84bf41b383ef5bd5166b4",
-        "ref": "explicit-github-import"
+        "sha": "08365126b0605c05dd214da1fb15aacedd52efcf",
+        "ref": "info/pun-655-cli-update"
       },
+      "body": null,
       "base": {
         "ref": "main"
       },
-      "body": null,
       "labels": [],
-      "url": "https://pushin.eu/api/v1/repos/pjullrich/pushin-cli/pulls/27",
-      "updated_at": "2026-12-02T18:24:52.176889Z",
+      "url": "https://pushin.eu/api/v1/repos/pjullrich/pushin-cli/pulls/28",
+      "updated_at": "2026-12-09T19:59:51.980757Z",
       "merged": true,
-      "created_at": "2026-12-02T18:24:46.607742Z",
+      "created_at": "2026-12-09T19:57:14.688643Z",
       "draft": false,
-      "merged_at": "2026-12-02T18:24:52.147451Z",
+      "merged_at": "2026-12-09T19:59:51.946647Z",
       "closed_at": null,
-      "merge_commit_sha": "3f70ed61c61fa7431fc6f063a50fcce9baea0d13",
-      "html_url": "https://pushin.eu/pjullrich/pushin-cli/pulls/27",
-      "issue_url": "https://pushin.eu/api/v1/repos/pjullrich/pushin-cli/issues/27",
-      "node_id": "iss_0357qI1Ry9YsinItYOHzc3"
+      "merge_commit_sha": "ddd37bd0e9a9664d65bd0babb49428b68954c7d4",
+      "html_url": "https://pushin.eu/pjullrich/pushin-cli/pulls/28",
+      "issue_url": "https://pushin.eu/api/v1/repos/pjullrich/pushin-cli/issues/28",
+      "node_id": "iss_035BrvrCbywnfgWQdIAl4B"
     }
   }
 }

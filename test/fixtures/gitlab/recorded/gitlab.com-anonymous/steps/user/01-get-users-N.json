@@ -7,8 +7,9 @@
     "status": 403,
     "headers": {
       "ratelimit-limit": "500",
-      "ratelimit-remaining": "476",
-      "ratelimit-reset": "1791731100"
+      "ratelimit-remaining": "458",
+      "ratelimit-reset": "1797282660",
+      "ratelimit-name": "throttle_unauthenticated_api"
     },
     "body": {
       "message": "403 Forbidden - Not authorized!"

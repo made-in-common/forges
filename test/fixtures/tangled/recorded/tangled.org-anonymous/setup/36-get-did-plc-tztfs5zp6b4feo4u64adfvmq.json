@@ -1,0 +1,38 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://plc.directory/did:plc:tztfs5zp6b4feo4u64adfvmq"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "etag": "\"bafyreichltell5hhq2l5w3kc5qhj3jo6njuqoiawba4l7dhgk7wpaddv7u\""
+    },
+    "body": {
+      "@context": [
+        "https://www.w3.org/ns/did/v1",
+        "https://w3id.org/security/multikey/v1",
+        "https://w3id.org/security/suites/secp256k1-2019/v1"
+      ],
+      "id": "did:plc:tztfs5zp6b4feo4u64adfvmq",
+      "alsoKnownAs": [
+        "at://exosphere.site"
+      ],
+      "verificationMethod": [
+        {
+          "id": "did:plc:tztfs5zp6b4feo4u64adfvmq#atproto",
+          "type": "Multikey",
+          "controller": "did:plc:tztfs5zp6b4feo4u64adfvmq",
+          "publicKeyMultibase": "zQ3shhbLJH9trSDjZciLw2SKUPTh3nytXTMPQ5Uja2DCk7ws7"
+        }
+      ],
+      "service": [
+        {
+          "id": "#atproto_pds",
+          "type": "AtprotoPersonalDataServer",
+          "serviceEndpoint": "https://jellybaby.us-east.host.bsky.network"
+        }
+      ]
+    }
+  }
+}

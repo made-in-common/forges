@@ -9,25 +9,25 @@
     "body": {
       "value": [
         {
-          "id": "2459d599-fdb2-4d28-9810-daeec061cf90",
-          "name": "dotnet-public-wiki",
-          "url": "https://dev.azure.com/dnceng-public/cbb18261-c48f-4abb-8651-8cdcb5474649/_apis/git/repositories/2459d599-fdb2-4d28-9810-daeec061cf90",
+          "id": "24bc9c99-8295-451d-8c05-5e2b2f261d67",
+          "name": "dnceng-public",
+          "url": "https://dev.azure.com/dnceng-public/cbb18261-c48f-4abb-8651-8cdcb5474649/_apis/git/repositories/24bc9c99-8295-451d-8c05-5e2b2f261d67",
           "project": {
             "id": "cbb18261-c48f-4abb-8651-8cdcb5474649",
             "name": "public",
             "description": "Project exists exclusively for .NET Core projects which build publicly",
             "url": "https://dev.azure.com/dnceng-public/_apis/projects/cbb18261-c48f-4abb-8651-8cdcb5474649",
             "state": "wellFormed",
-            "revision": 20,
+            "revision": 21,
             "visibility": "public",
-            "lastUpdateTime": "2023-05-16T15:27:53.67Z"
+            "lastUpdateTime": "2026-12-10T21:05:55.203Z"
           },
           "defaultBranch": "refs/heads/main",
-          "size": 12337,
-          "remoteUrl": "https://dev.azure.com/dnceng-public/public/_git/dotnet-public-wiki",
-          "sshUrl": "git@ssh.dev.azure.com:v3/dnceng-public/public/dotnet-public-wiki",
-          "webUrl": "https://dev.azure.com/dnceng-public/public/_git/dotnet-public-wiki",
-          "isDisabled": true,
+          "size": 1681,
+          "remoteUrl": "https://dev.azure.com/dnceng-public/public/_git/dnceng-public",
+          "sshUrl": "git@ssh.dev.azure.com:v3/dnceng-public/public/dnceng-public",
+          "webUrl": "https://dev.azure.com/dnceng-public/public/_git/dnceng-public",
+          "isDisabled": false,
           "isInMaintenance": false
         }
       ],

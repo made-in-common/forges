@@ -6,10 +6,10 @@
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"ba36fccbe205e32407f9417091df6224\"",
+      "etag": "W/\"4128b8cc9d49dd609809ee8ccf2219de\"",
       "ratelimit-limit": "100",
-      "ratelimit-remaining": "53",
-      "ratelimit-reset": "1796658120",
+      "ratelimit-remaining": "54",
+      "ratelimit-reset": "1797282540",
       "ratelimit-name": "burst_traffic_per_user_free_plan"
     },
     "body": {
@@ -29,7 +29,7 @@
         "name": "Kai Armstrong",
         "state": "active",
         "locked": false,
-        "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/2935693/avatar.png?v=1796657492",
+        "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/2935693/avatar.png?v=1797280537",
         "web_url": "https://gitlab.com/phikai"
       },
       "labels": [
@@ -45,7 +45,7 @@
         "name": "Gil Forcada Codinachs",
         "state": "active",
         "locked": false,
-        "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/163582/avatar.png?v=1796612953",
+        "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/163582/avatar.png?v=1797217857",
         "web_url": "https://gitlab.com/gforcada"
       },
       "type": "ISSUE",

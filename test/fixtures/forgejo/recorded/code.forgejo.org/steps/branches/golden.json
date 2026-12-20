@@ -1,22 +1,22 @@
 {
   "items": [
     {
-      "name": "renovate/forgejo-lxc-helpers-1.x",
-      "sha": "73c0793afec76bd8c6287a103839b384c1a03e68",
+      "name": "renovate/go-golang.org-x-net-vulnerability",
+      "sha": "9aac081b445086e0c66f0a482bc1b922f670d7ad",
+      "isProtected": false
+    },
+    {
+      "name": "renovate/go-github.com-klauspost-compress-vulnerability",
+      "sha": "3527648729b15629d5b5460aa16a8c788559a721",
       "isProtected": false
     },
     {
       "name": "renovate/forgejo-runner-service-yq-4.x",
-      "sha": "02be34cd17b5440a1716778aea2ecb63dcbb66d3",
+      "sha": "936c92ef534ae0c80382225d1fdc48b03ce09191",
       "isProtected": false
-    },
-    {
-      "name": "main",
-      "sha": "9de539783766c849062fbe31e62f578ef8e63333",
-      "isProtected": true
     }
   ],
-  "total": 15,
+  "total": 16,
   "cursor": {
     "nextUrl": "https://code.forgejo.org/api/v1/repos/forgejo/runner/branches?limit=3&page=2"
   }

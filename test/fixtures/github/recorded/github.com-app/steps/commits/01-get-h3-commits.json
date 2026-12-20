@@ -6,116 +6,34 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://api.github.com/repositories/313641207/commits?per_page=3&page=2>; rel=\"next\", <https://api.github.com/repositories/313641207/commits?per_page=3&page=551>; rel=\"last\"",
-      "etag": "W/\"41bb4dd8da90af5c2a301c71f8d87c31e369ad9ed16b83175dbda84814eb8cda\"",
+      "link": "<https://api.github.com/repositories/313641207/commits?per_page=3&page=2>; rel=\"next\", <https://api.github.com/repositories/313641207/commits?per_page=3&page=563>; rel=\"last\"",
+      "etag": "W/\"ec6e4bb7b6d54975336c45c51a515c952b6d13196122e05f814df94b6149abd6\"",
       "x-ratelimit-limit": "5000",
-      "x-ratelimit-remaining": "4906",
-      "x-ratelimit-reset": "1796661683",
+      "x-ratelimit-remaining": "4954",
+      "x-ratelimit-reset": "1797286129",
       "x-ratelimit-resource": "core"
     },
     "body": [
       {
-        "sha": "2f29b875617e8daf39d25118f7474fd4c24fbfe1",
-        "node_id": "C_kwDOErHI99oAKDJmMjliODc1NjE3ZThkYWYzOWQyNTExOGY3NDc0ZmQ0YzI0ZmJmZTE",
-        "commit": {
-          "author": {
-            "name": "Talha Shafeeq",
-            "email": "redacted@example.invalid",
-            "date": "2026-11-10T17:53:00Z"
-          },
-          "committer": {
-            "name": "GitHub",
-            "email": "redacted@example.invalid",
-            "date": "2026-11-10T17:53:00Z"
-          },
-          "message": "fix(static): join `indexNames` on a single `/` while keeping extension fallbacks (#1585)",
-          "tree": {
-            "sha": "d182d568d137d5dd33326824bb30891ae4e8a635",
-            "url": "https://api.github.com/repos/h3js/h3/git/trees/d182d568d137d5dd33326824bb30891ae4e8a635"
-          },
-          "url": "https://api.github.com/repos/h3js/h3/git/commits/2f29b875617e8daf39d25118f7474fd4c24fbfe1",
-          "comment_count": 0,
-          "verification": {
-            "verified": true,
-            "reason": "valid",
-            "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJq81n8CRC1aQ7uu5UhlAAAz7YQALEjAmL0WQsL6KFQffjFY4cS\n3EyhI9pKe7Fbh5tvEz2G33SmamxkWGrUSni283yog1x51Slj9LDVds3nyapTr1wR\nHsEk00eHgJethsxlGDur+NJWL3anVl2FEH6MRinKDpd9BA1hAnZASVwSDMSCEk1S\ntd0whXuZ/mChSJIEAt5PdW8b/TzaD2TYiG3nMiA2bBkeMo7lywMy/mX2HFXMO6Mr\nruTZZiAGOBFZgd82u/Oqafm0z4Y9xEB6FffaGs1mLInuhUXh8ud4vWY8ocIACX+K\n50X4QGmh4GAU6p3QDjWOzk7rEiA8xk8is1BGzzba7eIQZ2aJWWUWN2LjKmB981vu\nYEHLlULVu0NDLZ+UAre9hPcxg9XyTk9tT33onngdGOYveZsP//1gnFIwGX88CV4V\nIYxoKNGZr57VOcTP5Wre1ZCyywnF/ZUhA+0RDFCLWK4EvOIcj3rCz+NIbdxHGWN7\n0A9EBOmUExNlSe8cTxenJdF0SpKw90Qq5xvkOF/LHFkrixccm4RSQ9+b48/wZhBH\nwXCAY2fUwfP8ZKwHjB5O/314XPsA5FNuSlPUCXxo24UlOtvXZO6fCRuM7wrw8UD1\nQ6k0P2e2GWGJc14JfCVQVHr1fjnYYzkePI7HDcylVrW1ZcBNe8+oCCBYOOPqOJ/w\nRvMHN+f/ms7elNokaUcM\n=tTBT\n-----END PGP SIGNATURE-----\n",
-            "payload": "tree d182d568d137d5dd33326824bb30891ae4e8a635\nparent 3a7ed0e7ca674247e314faae36bfef62763b3060\nauthor Talha Shafeeq <redacted@example.invalid> 1794333180 +0500\ncommitter GitHub <redacted@example.invalid> 1794333180 +0100\n\nfix(static): join `indexNames` on a single `/` while keeping extension fallbacks (#1585)",
-            "verified_at": "2026-11-10T17:53:00Z"
-          }
-        },
-        "url": "https://api.github.com/repos/h3js/h3/commits/2f29b875617e8daf39d25118f7474fd4c24fbfe1",
-        "html_url": "https://github.com/h3js/h3/commit/2f29b875617e8daf39d25118f7474fd4c24fbfe1",
-        "comments_url": "https://api.github.com/repos/h3js/h3/commits/2f29b875617e8daf39d25118f7474fd4c24fbfe1/comments",
-        "author": {
-          "login": "TalhaHunter101",
-          "id": 51529912,
-          "node_id": "REDACTED",
-          "avatar_url": "https://avatars.githubusercontent.com/u/51529912?v=4",
-          "gravatar_id": "",
-          "url": "https://api.github.com/users/TalhaHunter101",
-          "html_url": "https://github.com/TalhaHunter101",
-          "followers_url": "https://api.github.com/users/TalhaHunter101/followers",
-          "following_url": "https://api.github.com/users/TalhaHunter101/following{/other_user}",
-          "gists_url": "https://api.github.com/users/TalhaHunter101/gists{/gist_id}",
-          "starred_url": "https://api.github.com/users/TalhaHunter101/starred{/owner}{/repo}",
-          "subscriptions_url": "https://api.github.com/users/TalhaHunter101/subscriptions",
-          "organizations_url": "https://api.github.com/users/TalhaHunter101/orgs",
-          "repos_url": "https://api.github.com/users/TalhaHunter101/repos",
-          "events_url": "https://api.github.com/users/TalhaHunter101/events{/privacy}",
-          "received_events_url": "https://api.github.com/users/TalhaHunter101/received_events",
-          "type": "User",
-          "user_view_type": "public",
-          "site_admin": false
-        },
-        "committer": {
-          "login": "web-flow",
-          "id": 19864447,
-          "node_id": "REDACTED",
-          "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
-          "gravatar_id": "",
-          "url": "https://api.github.com/users/web-flow",
-          "html_url": "https://github.com/web-flow",
-          "followers_url": "https://api.github.com/users/web-flow/followers",
-          "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
-          "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
-          "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
-          "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
-          "organizations_url": "https://api.github.com/users/web-flow/orgs",
-          "repos_url": "https://api.github.com/users/web-flow/repos",
-          "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
-          "received_events_url": "https://api.github.com/users/web-flow/received_events",
-          "type": "User",
-          "user_view_type": "public",
-          "site_admin": false
-        },
-        "parents": [
-          {
-            "sha": "3a7ed0e7ca674247e314faae36bfef62763b3060",
-            "url": "https://api.github.com/repos/h3js/h3/commits/3a7ed0e7ca674247e314faae36bfef62763b3060",
-            "html_url": "https://github.com/h3js/h3/commit/3a7ed0e7ca674247e314faae36bfef62763b3060"
-          }
-        ]
-      },
-      {
-        "sha": "3a7ed0e7ca674247e314faae36bfef62763b3060",
-        "node_id": "C_kwDOErHI99oAKDNhN2VkMGU3Y2E2NzQyNDdlMzE0ZmFhZTM2YmZlZjYyNzYzYjMwNjA",
+        "sha": "13f2211349a16ba0cf04531691acf70ed177489b",
+        "node_id": "C_kwDOErHI99oAKDEzZjIyMTEzNDlhMTZiYTBjZjA0NTMxNjkxYWNmNzBlZDE3NzQ4OWI",
         "commit": {
           "author": {
             "name": "Pooya Parsa",
             "email": "redacted@example.invalid",
-            "date": "2026-11-10T15:47:32Z"
+            "date": "2026-12-11T12:23:41Z"
           },
           "committer": {
             "name": "Pooya Parsa",
             "email": "redacted@example.invalid",
-            "date": "2026-11-10T15:47:32Z"
+            "date": "2026-12-11T12:23:41Z"
           },
-          "message": "fix(response): absorb rejected `iterator.return()` when `iterable` is cancelled\n\nResolves #1645",
+          "message": "chore(release): v2.1.1",
           "tree": {
-            "sha": "aaee69b53d359d0aa44a02fe2dad0beb63a68dc5",
-            "url": "https://api.github.com/repos/h3js/h3/git/trees/aaee69b53d359d0aa44a02fe2dad0beb63a68dc5"
+            "sha": "157fc6771c8432dc39d9ddc8c0432ea4eecf923f",
+            "url": "https://api.github.com/repos/h3js/h3/git/trees/157fc6771c8432dc39d9ddc8c0432ea4eecf923f"
           },
-          "url": "https://api.github.com/repos/h3js/h3/git/commits/3a7ed0e7ca674247e314faae36bfef62763b3060",
+          "url": "https://api.github.com/repos/h3js/h3/git/commits/13f2211349a16ba0cf04531691acf70ed177489b",
           "comment_count": 0,
           "verification": {
             "verified": false,
@@ -125,9 +43,9 @@
             "verified_at": null
           }
         },
-        "url": "https://api.github.com/repos/h3js/h3/commits/3a7ed0e7ca674247e314faae36bfef62763b3060",
-        "html_url": "https://github.com/h3js/h3/commit/3a7ed0e7ca674247e314faae36bfef62763b3060",
-        "comments_url": "https://api.github.com/repos/h3js/h3/commits/3a7ed0e7ca674247e314faae36bfef62763b3060/comments",
+        "url": "https://api.github.com/repos/h3js/h3/commits/13f2211349a16ba0cf04531691acf70ed177489b",
+        "html_url": "https://github.com/h3js/h3/commit/13f2211349a16ba0cf04531691acf70ed177489b",
+        "comments_url": "https://api.github.com/repos/h3js/h3/commits/13f2211349a16ba0cf04531691acf70ed177489b/comments",
         "author": {
           "login": "pi0",
           "id": 5158436,
@@ -172,61 +90,61 @@
         },
         "parents": [
           {
-            "sha": "d252549ca9f39690a3547fe440f42db6b7c4f612",
-            "url": "https://api.github.com/repos/h3js/h3/commits/d252549ca9f39690a3547fe440f42db6b7c4f612",
-            "html_url": "https://github.com/h3js/h3/commit/d252549ca9f39690a3547fe440f42db6b7c4f612"
+            "sha": "d1dd86e5ed3ccacf4fe79070c8c4ab6df5d3067c",
+            "url": "https://api.github.com/repos/h3js/h3/commits/d1dd86e5ed3ccacf4fe79070c8c4ab6df5d3067c",
+            "html_url": "https://github.com/h3js/h3/commit/d1dd86e5ed3ccacf4fe79070c8c4ab6df5d3067c"
           }
         ]
       },
       {
-        "sha": "d252549ca9f39690a3547fe440f42db6b7c4f612",
-        "node_id": "C_kwDOErHI99oAKGQyNTI1NDljYTlmMzk2OTBhMzU0N2ZlNDQwZjQyZGI2YjdjNGY2MTI",
+        "sha": "d1dd86e5ed3ccacf4fe79070c8c4ab6df5d3067c",
+        "node_id": "C_kwDOErHI99oAKGQxZGQ4NmU1ZWQzY2NhY2Y0ZmU3OTA3MGM4YzRhYjZkZjVkMzA2N2M",
         "commit": {
           "author": {
-            "name": "Ngo Quoc Viet",
+            "name": "Damian Głowala",
             "email": "redacted@example.invalid",
-            "date": "2026-11-10T15:45:14Z"
+            "date": "2026-12-11T12:20:34Z"
           },
           "committer": {
             "name": "GitHub",
             "email": "redacted@example.invalid",
-            "date": "2026-11-10T15:45:14Z"
+            "date": "2026-12-11T12:20:34Z"
           },
-          "message": "fix(response): keep `iterable` streaming past skipped values (#1615)",
+          "message": "types: drop redundant type assertions and annotations (#1721)\n\n* types: drop redundant type assertions and annotations\n\n* types: drop remaining Blob casts in readMultipartFormData\n\n---------\n\nCo-authored-by: Pooya Parsa <redacted@example.invalid>",
           "tree": {
-            "sha": "064b0c448c7d356fe94202064a89092d05a20f26",
-            "url": "https://api.github.com/repos/h3js/h3/git/trees/064b0c448c7d356fe94202064a89092d05a20f26"
+            "sha": "7f2dc8ccef0bbf6c58a77ed3b10f414f564e4842",
+            "url": "https://api.github.com/repos/h3js/h3/git/trees/7f2dc8ccef0bbf6c58a77ed3b10f414f564e4842"
           },
-          "url": "https://api.github.com/repos/h3js/h3/git/commits/d252549ca9f39690a3547fe440f42db6b7c4f612",
+          "url": "https://api.github.com/repos/h3js/h3/git/commits/d1dd86e5ed3ccacf4fe79070c8c4ab6df5d3067c",
           "comment_count": 0,
           "verification": {
             "verified": true,
             "reason": "valid",
-            "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJq8zwKCRC1aQ7uu5UhlAAA38YQAFC0xXuF0NMEE1V0T7cfDU0S\nBYcmS0Ckd0nME1PR/+5od/0DiBXBCkg/IAWi6GnYBJtN1/KkdggwKuZvJXRbVHKm\nr2+AFLTJHgp3Pt+duXr3fnvJSg+IyatngV0X6GJEX8LvAOrNr94ipg/dq6KGdVxA\nFiiuxmdH/r4185mDsCmYvO2DfCHP7/1/v8+h45JP+IuD/3Kzpo4IdyI/MoYFF7ZM\nzaWWbnxTST3SrlPQNCEh9VEqHMjqg3WVD7GfOIwO6oN9PBm60kQJxVE+8LzT1tUA\n5PyRFe3MCPHLnlwWYcy8QNFv7n/oWxd3/0t0ouhtH9FKuhRhkXLdkytljW2DZDIA\nwidDxE3iKQLgTAMIElMIqFaMMICEWegAsodC/Hl1z+XHvl9VH42k+4+qZS0KHtbA\n5Nb1iTWLANwrWIXEmeUNNAW75ll5pHrWw/2Ma9qcxXDgoQzpDLAtM9zFcmbKHcqT\nETGLUEF/5MiMledSBjlDNrG85hBwxmqrsJNkl0yR5Q79tm7AOAx3SaBFFLTosAXt\nR1nn8oDyVPPtRjpVJz/ZQzxHpdHEeE02Ox9Kv7HKDVC6RYfW9ZB9O/hmX0wac7sd\nxl9dR7ahqmp65KChmeX+ENWZdG5PPEx90BqF716cNmvqDTSZicKw03WvfcAj/8JS\nCITVwINz0Vs/5/xm7FzF\n=Dqia\n-----END PGP SIGNATURE-----\n",
-            "payload": "tree 064b0c448c7d356fe94202064a89092d05a20f26\nparent 2ce0e5f660589b841c1abce2942c27dd46c5d3a0\nauthor Ngo Quoc Viet <redacted@example.invalid> 1794325514 +0700\ncommitter GitHub <redacted@example.invalid> 1794325514 +0100\n\nfix(response): keep `iterable` streaming past skipped values (#1615)",
-            "verified_at": "2026-11-10T15:45:15Z"
+            "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrG+qSCRC1aQ7uu5UhlAAALc8QAA0tG2LmTpzfTslTRKcMG5vi\nvCZXWfkgzjemtiGDXl0dcMNIzVBmrQlO1I6bPcAF5Bq+vfZn7GIDfcNW14lFnVip\nLLhQ04Cgd/ytlYi9TEAqWm6P0cK4X1haWn3KN3KTZ71yJLW4O8dbLSnlnR5221xF\n77XaIcVKPG8q1v5Tg04hHh1RTw2YQQqiGlxY//nPo9+3XMni3L72sg1dUuuMzUxA\nIL1ZEfziW9cfLaJ3kqhoAFnSacdgtNF4Be3tN/IYPX0A7Fu7B2IbB9/wY8V9ba6r\nOfI/OPXDtXVbHTsufEe3fk1HUPvG1MOiN5kBz+aJFPayRBIS3e52GHy/gmpQJJQG\nE/4Vv0tJdgclr3OclYkUB5gj9sced/Id8Zu5PwDvr8Nx4zhEzVraYKjRnyhUAGz9\nUXgEDA5igLVfJYk6iOHwA0/GIvAUybY7QjC4dCy9L/pk2mwp1sMHh652QctCUsvk\nuh3bVssp0PpQ3YM/5rN8IMRwDQqLl+pw44UpyjKhxjWQ5gjECR+vmkY+oFChHdn1\n7Ks3Bo/Jt3iRRDWJ4llr8X624VefvO+BRsFv/K7NVc4fPSrJHKC9RWDXOFg7pkPg\n5Ab5FXgPNa3l9JR4fZZfBmck4Ac8TSaU4Fqx4yFwmzZn6vgNNbcvD0DA8u4eB2SU\nIdPzkeDSVzrzgZ+d+8CV\n=tEVy\n-----END PGP SIGNATURE-----\n",
+            "payload": "tree 7f2dc8ccef0bbf6c58a77ed3b10f414f564e4842\nparent 7c2c9a2f9af97495b9245e9cfa0540fa67de1a2f\nauthor Damian Głowala <redacted@example.invalid> 1796991634 +0100\ncommitter GitHub <redacted@example.invalid> 1796991634 +0100\n\ntypes: drop redundant type assertions and annotations (#1721)\n\n* types: drop redundant type assertions and annotations\n\n* types: drop remaining Blob casts in readMultipartFormData\n\n---------\n\nCo-authored-by: Pooya Parsa <redacted@example.invalid>",
+            "verified_at": "2026-12-11T12:20:35Z"
           }
         },
-        "url": "https://api.github.com/repos/h3js/h3/commits/d252549ca9f39690a3547fe440f42db6b7c4f612",
-        "html_url": "https://github.com/h3js/h3/commit/d252549ca9f39690a3547fe440f42db6b7c4f612",
-        "comments_url": "https://api.github.com/repos/h3js/h3/commits/d252549ca9f39690a3547fe440f42db6b7c4f612/comments",
+        "url": "https://api.github.com/repos/h3js/h3/commits/d1dd86e5ed3ccacf4fe79070c8c4ab6df5d3067c",
+        "html_url": "https://github.com/h3js/h3/commit/d1dd86e5ed3ccacf4fe79070c8c4ab6df5d3067c",
+        "comments_url": "https://api.github.com/repos/h3js/h3/commits/d1dd86e5ed3ccacf4fe79070c8c4ab6df5d3067c/comments",
         "author": {
-          "login": "NgoQuocViet2001",
-          "id": 123613986,
+          "login": "DamianGlowala",
+          "id": 48835293,
           "node_id": "REDACTED",
-          "avatar_url": "https://avatars.githubusercontent.com/u/123613986?v=4",
+          "avatar_url": "https://avatars.githubusercontent.com/u/48835293?v=4",
           "gravatar_id": "",
-          "url": "https://api.github.com/users/NgoQuocViet2001",
-          "html_url": "https://github.com/NgoQuocViet2001",
-          "followers_url": "https://api.github.com/users/NgoQuocViet2001/followers",
-          "following_url": "https://api.github.com/users/NgoQuocViet2001/following{/other_user}",
-          "gists_url": "https://api.github.com/users/NgoQuocViet2001/gists{/gist_id}",
-          "starred_url": "https://api.github.com/users/NgoQuocViet2001/starred{/owner}{/repo}",
-          "subscriptions_url": "https://api.github.com/users/NgoQuocViet2001/subscriptions",
-          "organizations_url": "https://api.github.com/users/NgoQuocViet2001/orgs",
-          "repos_url": "https://api.github.com/users/NgoQuocViet2001/repos",
-          "events_url": "https://api.github.com/users/NgoQuocViet2001/events{/privacy}",
-          "received_events_url": "https://api.github.com/users/NgoQuocViet2001/received_events",
+          "url": "https://api.github.com/users/DamianGlowala",
+          "html_url": "https://github.com/DamianGlowala",
+          "followers_url": "https://api.github.com/users/DamianGlowala/followers",
+          "following_url": "https://api.github.com/users/DamianGlowala/following{/other_user}",
+          "gists_url": "https://api.github.com/users/DamianGlowala/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/DamianGlowala/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/DamianGlowala/subscriptions",
+          "organizations_url": "https://api.github.com/users/DamianGlowala/orgs",
+          "repos_url": "https://api.github.com/users/DamianGlowala/repos",
+          "events_url": "https://api.github.com/users/DamianGlowala/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/DamianGlowala/received_events",
           "type": "User",
           "user_view_type": "public",
           "site_admin": false
@@ -254,9 +172,91 @@
         },
         "parents": [
           {
-            "sha": "2ce0e5f660589b841c1abce2942c27dd46c5d3a0",
-            "url": "https://api.github.com/repos/h3js/h3/commits/2ce0e5f660589b841c1abce2942c27dd46c5d3a0",
-            "html_url": "https://github.com/h3js/h3/commit/2ce0e5f660589b841c1abce2942c27dd46c5d3a0"
+            "sha": "7c2c9a2f9af97495b9245e9cfa0540fa67de1a2f",
+            "url": "https://api.github.com/repos/h3js/h3/commits/7c2c9a2f9af97495b9245e9cfa0540fa67de1a2f",
+            "html_url": "https://github.com/h3js/h3/commit/7c2c9a2f9af97495b9245e9cfa0540fa67de1a2f"
+          }
+        ]
+      },
+      {
+        "sha": "7c2c9a2f9af97495b9245e9cfa0540fa67de1a2f",
+        "node_id": "C_kwDOErHI99oAKDdjMmM5YTJmOWFmOTc0OTViOTI0NWU5Y2ZhMDU0MGZhNjdkZTFhMmY",
+        "commit": {
+          "author": {
+            "name": "pi0x",
+            "email": "redacted@example.invalid",
+            "date": "2026-12-11T11:53:15Z"
+          },
+          "committer": {
+            "name": "GitHub",
+            "email": "redacted@example.invalid",
+            "date": "2026-12-11T11:53:15Z"
+          },
+          "message": "perf(response): merge prepared headers without materializing `FastResponse` (#1722)\n\nUse srvx's internal `NodeResponse._withHeaders()` (srvx 1.0.10) when merging\n`event.res.headers` into a handler-returned response. Reading `val.body` built\nthe native `Response` on Node: merged responses were sent chunked instead of\nwith `content-length`, and a reused module-level `FastResponse` failed on its\nsecond request with a locked stream. Older srvx and other runtimes keep the\nprevious path.\n\nRefs #1715\n\nCo-authored-by: Pooya Parsa <redacted@example.invalid>",
+          "tree": {
+            "sha": "04334abff6b76a4281bc18ec7420fb916b97c065",
+            "url": "https://api.github.com/repos/h3js/h3/git/trees/04334abff6b76a4281bc18ec7420fb916b97c065"
+          },
+          "url": "https://api.github.com/repos/h3js/h3/git/commits/7c2c9a2f9af97495b9245e9cfa0540fa67de1a2f",
+          "comment_count": 0,
+          "verification": {
+            "verified": true,
+            "reason": "valid",
+            "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrG+QrCRC1aQ7uu5UhlAAAAbMQACF8VksjNduOdwyyaHoCM0ul\nnNh97nHf5XHrWvABh+N/jmyBG4xyzc1AKeo4593FQ5yzQ2C/cl1cQKxMtyh1nN0t\n5iOyl9bWICzAEfFMiyy/RcxJhlWImzfQC0Udz/L6HpTUqyHFJtcl+bxOxNce2L5f\nsUmokHTndNydJf946UTohcvUpsYXoH9rKqaWvm1+H+0vO7MBRhdk+Fbvb/NfB9GI\nBfpv/B2xEZgT1Reh6qVPvWH+j5BYSjHi7gG9fMPSuKMoOReReWE6oHHkpuEV0JrF\nhWHEem6exxaNYtkCCUo8Lkrw/nfPpPi7e+yXE0Phz1bGfUmSNqq2RM6DFlX5GOc2\nIo0Y3PfE5YD6Z+hiwwlOiIbAFt9zb0xUqhHqwErVFSpciTeiMKA4pqAdRSZOKPlI\nCH0frIAQ0xSgk0TKvaOVABBHqxVnBCmuFTnt6+iZTMI9C10dttHdp4NKmW5G+iJ0\nj1r3L0ilFPi8EjhwoRogNgTqtRe9Ny6HZLgvmkkNLxNObuMpPUSSmvtkys20hdqu\n53sYk+pZLdWM+nNDcETSNIfBMQLBD4e6QiDVQNSnwmhx9EOU16jEnZ/omE/mVwcW\ntg4YKDQahNnQyiP7rH2tY/Q2qzc2UCk2E2My4CiaTHN0THa0fohIIMg/v/NDlX7G\nCq0oZQhj1N5poa4SHdqX\n=3Q6G\n-----END PGP SIGNATURE-----\n",
+            "payload": "tree 04334abff6b76a4281bc18ec7420fb916b97c065\nparent d2c016422577bbfbd10aaedf74245b87720b0ba1\nauthor pi0x <redacted@example.invalid> 1796989995 +0900\ncommitter GitHub <redacted@example.invalid> 1796989995 +0100\n\nperf(response): merge prepared headers without materializing `FastResponse` (#1722)\n\nUse srvx's internal `NodeResponse._withHeaders()` (srvx 1.0.10) when merging\n`event.res.headers` into a handler-returned response. Reading `val.body` built\nthe native `Response` on Node: merged responses were sent chunked instead of\nwith `content-length`, and a reused module-level `FastResponse` failed on its\nsecond request with a locked stream. Older srvx and other runtimes keep the\nprevious path.\n\nRefs #1715\n\nCo-authored-by: Pooya Parsa <redacted@example.invalid>",
+            "verified_at": "2026-12-11T11:53:16Z"
+          }
+        },
+        "url": "https://api.github.com/repos/h3js/h3/commits/7c2c9a2f9af97495b9245e9cfa0540fa67de1a2f",
+        "html_url": "https://github.com/h3js/h3/commit/7c2c9a2f9af97495b9245e9cfa0540fa67de1a2f",
+        "comments_url": "https://api.github.com/repos/h3js/h3/commits/7c2c9a2f9af97495b9245e9cfa0540fa67de1a2f/comments",
+        "author": {
+          "login": "pi0x",
+          "id": 286783767,
+          "node_id": "REDACTED",
+          "avatar_url": "https://avatars.githubusercontent.com/u/286783767?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/pi0x",
+          "html_url": "https://github.com/pi0x",
+          "followers_url": "https://api.github.com/users/pi0x/followers",
+          "following_url": "https://api.github.com/users/pi0x/following{/other_user}",
+          "gists_url": "https://api.github.com/users/pi0x/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/pi0x/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/pi0x/subscriptions",
+          "organizations_url": "https://api.github.com/users/pi0x/orgs",
+          "repos_url": "https://api.github.com/users/pi0x/repos",
+          "events_url": "https://api.github.com/users/pi0x/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/pi0x/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "committer": {
+          "login": "web-flow",
+          "id": 19864447,
+          "node_id": "REDACTED",
+          "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/web-flow",
+          "html_url": "https://github.com/web-flow",
+          "followers_url": "https://api.github.com/users/web-flow/followers",
+          "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+          "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+          "organizations_url": "https://api.github.com/users/web-flow/orgs",
+          "repos_url": "https://api.github.com/users/web-flow/repos",
+          "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/web-flow/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "parents": [
+          {
+            "sha": "d2c016422577bbfbd10aaedf74245b87720b0ba1",
+            "url": "https://api.github.com/repos/h3js/h3/commits/d2c016422577bbfbd10aaedf74245b87720b0ba1",
+            "html_url": "https://github.com/h3js/h3/commit/d2c016422577bbfbd10aaedf74245b87720b0ba1"
           }
         ]
       }

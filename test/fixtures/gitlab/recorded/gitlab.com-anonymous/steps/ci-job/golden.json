@@ -8,7 +8,7 @@
       "owner": "gitlab-org",
       "name": "cli"
     },
-    "id": "18724066728",
+    "id": "18968537871",
     "run": {
       "forge": "gitlab",
       "instance": "gitlab.com",
@@ -18,12 +18,12 @@
         "owner": "gitlab-org",
         "name": "cli"
       },
-      "id": "3165080690"
+      "id": "3198538964"
     }
   },
-  "name": "snapcraft_release_edge",
-  "state": "pending",
-  "stateRaw": "created",
-  "stage": "release",
-  "url": "https://gitlab.com/gitlab-org/cli/-/jobs/18724066728"
+  "name": "review-docs-cleanup",
+  "state": "neutral",
+  "stateRaw": "manual",
+  "stage": "review",
+  "url": "https://gitlab.com/gitlab-org/cli/-/jobs/18968537871"
 }

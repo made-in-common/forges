@@ -6,93 +6,93 @@
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"29bec55d79503301cc1bf13f40d79c2d562faa28c08ae127a3c11828a3e9be93\"",
+      "etag": "W/\"57d12b9a15364f8845d985f0d9177b5e31a9edf4abe78fe20ff1a7eb00a6139e\"",
       "x-ratelimit-limit": "5000",
-      "x-ratelimit-remaining": "4978",
-      "x-ratelimit-reset": "1796661683",
+      "x-ratelimit-remaining": "4997",
+      "x-ratelimit-reset": "1797286132",
       "x-ratelimit-resource": "core"
     },
     "body": {
       "name": "main",
       "commit": {
-        "sha": "2f29b875617e8daf39d25118f7474fd4c24fbfe1",
-        "node_id": "C_kwDOErHI99oAKDJmMjliODc1NjE3ZThkYWYzOWQyNTExOGY3NDc0ZmQ0YzI0ZmJmZTE",
+        "sha": "13f2211349a16ba0cf04531691acf70ed177489b",
+        "node_id": "C_kwDOErHI99oAKDEzZjIyMTEzNDlhMTZiYTBjZjA0NTMxNjkxYWNmNzBlZDE3NzQ4OWI",
         "commit": {
           "author": {
-            "name": "Talha Shafeeq",
+            "name": "Pooya Parsa",
             "email": "redacted@example.invalid",
-            "date": "2026-11-10T17:53:00Z"
+            "date": "2026-12-11T12:23:41Z"
           },
           "committer": {
-            "name": "GitHub",
+            "name": "Pooya Parsa",
             "email": "redacted@example.invalid",
-            "date": "2026-11-10T17:53:00Z"
+            "date": "2026-12-11T12:23:41Z"
           },
-          "message": "fix(static): join `indexNames` on a single `/` while keeping extension fallbacks (#1585)",
+          "message": "chore(release): v2.1.1",
           "tree": {
-            "sha": "d182d568d137d5dd33326824bb30891ae4e8a635",
-            "url": "https://api.github.com/repos/h3js/h3/git/trees/d182d568d137d5dd33326824bb30891ae4e8a635"
+            "sha": "157fc6771c8432dc39d9ddc8c0432ea4eecf923f",
+            "url": "https://api.github.com/repos/h3js/h3/git/trees/157fc6771c8432dc39d9ddc8c0432ea4eecf923f"
           },
-          "url": "https://api.github.com/repos/h3js/h3/git/commits/2f29b875617e8daf39d25118f7474fd4c24fbfe1",
+          "url": "https://api.github.com/repos/h3js/h3/git/commits/13f2211349a16ba0cf04531691acf70ed177489b",
           "comment_count": 0,
           "verification": {
-            "verified": true,
-            "reason": "valid",
-            "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJq81n8CRC1aQ7uu5UhlAAAz7YQALEjAmL0WQsL6KFQffjFY4cS\n3EyhI9pKe7Fbh5tvEz2G33SmamxkWGrUSni283yog1x51Slj9LDVds3nyapTr1wR\nHsEk00eHgJethsxlGDur+NJWL3anVl2FEH6MRinKDpd9BA1hAnZASVwSDMSCEk1S\ntd0whXuZ/mChSJIEAt5PdW8b/TzaD2TYiG3nMiA2bBkeMo7lywMy/mX2HFXMO6Mr\nruTZZiAGOBFZgd82u/Oqafm0z4Y9xEB6FffaGs1mLInuhUXh8ud4vWY8ocIACX+K\n50X4QGmh4GAU6p3QDjWOzk7rEiA8xk8is1BGzzba7eIQZ2aJWWUWN2LjKmB981vu\nYEHLlULVu0NDLZ+UAre9hPcxg9XyTk9tT33onngdGOYveZsP//1gnFIwGX88CV4V\nIYxoKNGZr57VOcTP5Wre1ZCyywnF/ZUhA+0RDFCLWK4EvOIcj3rCz+NIbdxHGWN7\n0A9EBOmUExNlSe8cTxenJdF0SpKw90Qq5xvkOF/LHFkrixccm4RSQ9+b48/wZhBH\nwXCAY2fUwfP8ZKwHjB5O/314XPsA5FNuSlPUCXxo24UlOtvXZO6fCRuM7wrw8UD1\nQ6k0P2e2GWGJc14JfCVQVHr1fjnYYzkePI7HDcylVrW1ZcBNe8+oCCBYOOPqOJ/w\nRvMHN+f/ms7elNokaUcM\n=tTBT\n-----END PGP SIGNATURE-----\n",
-            "payload": "tree d182d568d137d5dd33326824bb30891ae4e8a635\nparent 3a7ed0e7ca674247e314faae36bfef62763b3060\nauthor Talha Shafeeq <redacted@example.invalid> 1794333180 +0500\ncommitter GitHub <redacted@example.invalid> 1794333180 +0100\n\nfix(static): join `indexNames` on a single `/` while keeping extension fallbacks (#1585)",
-            "verified_at": "2026-11-10T17:53:00Z"
+            "verified": false,
+            "reason": "unsigned",
+            "signature": null,
+            "payload": null,
+            "verified_at": null
           }
         },
-        "url": "https://api.github.com/repos/h3js/h3/commits/2f29b875617e8daf39d25118f7474fd4c24fbfe1",
-        "html_url": "https://github.com/h3js/h3/commit/2f29b875617e8daf39d25118f7474fd4c24fbfe1",
-        "comments_url": "https://api.github.com/repos/h3js/h3/commits/2f29b875617e8daf39d25118f7474fd4c24fbfe1/comments",
+        "url": "https://api.github.com/repos/h3js/h3/commits/13f2211349a16ba0cf04531691acf70ed177489b",
+        "html_url": "https://github.com/h3js/h3/commit/13f2211349a16ba0cf04531691acf70ed177489b",
+        "comments_url": "https://api.github.com/repos/h3js/h3/commits/13f2211349a16ba0cf04531691acf70ed177489b/comments",
         "author": {
-          "login": "TalhaHunter101",
-          "id": 51529912,
+          "login": "pi0",
+          "id": 5158436,
           "node_id": "REDACTED",
-          "avatar_url": "https://avatars.githubusercontent.com/u/51529912?v=4",
+          "avatar_url": "https://avatars.githubusercontent.com/u/5158436?v=4",
           "gravatar_id": "",
-          "url": "https://api.github.com/users/TalhaHunter101",
-          "html_url": "https://github.com/TalhaHunter101",
-          "followers_url": "https://api.github.com/users/TalhaHunter101/followers",
-          "following_url": "https://api.github.com/users/TalhaHunter101/following{/other_user}",
-          "gists_url": "https://api.github.com/users/TalhaHunter101/gists{/gist_id}",
-          "starred_url": "https://api.github.com/users/TalhaHunter101/starred{/owner}{/repo}",
-          "subscriptions_url": "https://api.github.com/users/TalhaHunter101/subscriptions",
-          "organizations_url": "https://api.github.com/users/TalhaHunter101/orgs",
-          "repos_url": "https://api.github.com/users/TalhaHunter101/repos",
-          "events_url": "https://api.github.com/users/TalhaHunter101/events{/privacy}",
-          "received_events_url": "https://api.github.com/users/TalhaHunter101/received_events",
+          "url": "https://api.github.com/users/pi0",
+          "html_url": "https://github.com/pi0",
+          "followers_url": "https://api.github.com/users/pi0/followers",
+          "following_url": "https://api.github.com/users/pi0/following{/other_user}",
+          "gists_url": "https://api.github.com/users/pi0/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/pi0/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/pi0/subscriptions",
+          "organizations_url": "https://api.github.com/users/pi0/orgs",
+          "repos_url": "https://api.github.com/users/pi0/repos",
+          "events_url": "https://api.github.com/users/pi0/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/pi0/received_events",
           "type": "User",
           "user_view_type": "public",
           "site_admin": false
         },
         "committer": {
-          "login": "web-flow",
-          "id": 19864447,
+          "login": "pi0",
+          "id": 5158436,
           "node_id": "REDACTED",
-          "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+          "avatar_url": "https://avatars.githubusercontent.com/u/5158436?v=4",
           "gravatar_id": "",
-          "url": "https://api.github.com/users/web-flow",
-          "html_url": "https://github.com/web-flow",
-          "followers_url": "https://api.github.com/users/web-flow/followers",
-          "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
-          "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
-          "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
-          "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
-          "organizations_url": "https://api.github.com/users/web-flow/orgs",
-          "repos_url": "https://api.github.com/users/web-flow/repos",
-          "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
-          "received_events_url": "https://api.github.com/users/web-flow/received_events",
+          "url": "https://api.github.com/users/pi0",
+          "html_url": "https://github.com/pi0",
+          "followers_url": "https://api.github.com/users/pi0/followers",
+          "following_url": "https://api.github.com/users/pi0/following{/other_user}",
+          "gists_url": "https://api.github.com/users/pi0/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/pi0/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/pi0/subscriptions",
+          "organizations_url": "https://api.github.com/users/pi0/orgs",
+          "repos_url": "https://api.github.com/users/pi0/repos",
+          "events_url": "https://api.github.com/users/pi0/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/pi0/received_events",
           "type": "User",
           "user_view_type": "public",
           "site_admin": false
         },
         "parents": [
           {
-            "sha": "3a7ed0e7ca674247e314faae36bfef62763b3060",
-            "url": "https://api.github.com/repos/h3js/h3/commits/3a7ed0e7ca674247e314faae36bfef62763b3060",
-            "html_url": "https://github.com/h3js/h3/commit/3a7ed0e7ca674247e314faae36bfef62763b3060"
+            "sha": "d1dd86e5ed3ccacf4fe79070c8c4ab6df5d3067c",
+            "url": "https://api.github.com/repos/h3js/h3/commits/d1dd86e5ed3ccacf4fe79070c8c4ab6df5d3067c",
+            "html_url": "https://github.com/h3js/h3/commit/d1dd86e5ed3ccacf4fe79070c8c4ab6df5d3067c"
           }
         ]
       },

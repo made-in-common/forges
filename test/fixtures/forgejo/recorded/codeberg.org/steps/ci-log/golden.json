@@ -1,0 +1,25 @@
+{
+  "length": 16384,
+  "head": [
+    "2026-12-14T21:08:33.6111238Z Runner 99799607-3c8d-4aec-b3b3-91b3219e1ef2 (version:v13.3.0) received task 12968141 of job merge-conditions, triggered by event: pull_request",
+    "2026-12-14T21:08:33.6169568Z workflow prepared",
+    "2026-12-14T21:08:33.6294371Z 🚀  Start image=data.forgejo.org/oci/node:24-trixie",
+    "2026-12-14T21:08:33.6411076Z Cleaning up network for job merge-conditions, and network name is: WORKFLOW-77cdfa0fc42f4a333856cd543aea43e1",
+    "2026-12-14T21:08:33.7948649Z   🐳  docker create image=data.forgejo.org/oci/node:24-trixie platform=linux/amd64 entrypoint=[\"tail\" \"-f\" \"/dev/null\"] cmd=[] network=\"WORKFLOW-77cdfa0fc42f4a333856cd543aea43e1\"",
+    "2026-12-14T21:08:33.8174748Z   🐳  docker run image=data.forgejo.org/oci/node:24-trixie platform=linux/amd64 entrypoint=[\"tail\" \"-f\" \"/dev/null\"] cmd=[] network=\"WORKFLOW-77cdfa0fc42f4a333856cd543aea43e1\"",
+    "2026-12-14T21:08:34.1585321Z ⭐ Run Main Debug output",
+    "2026-12-14T21:08:34.1601455Z   🐳  docker exec cmd=[sh /var/run/act/a9309cde600031a6.sh] user= workdir=",
+    "2026-12-14T21:08:34.1805519Z   🐳  docker exec cmd=[bash --noprofile --norc -e -o pipefail /var/run/act/workflow/0.sh] user= workdir=",
+    "2026-12-14T21:08:34.2026045Z {",
+    "2026-12-14T21:08:34.2026407Z   \"event\": {",
+    "2026-12-14T21:08:34.2026454Z     \"action\": \"edited\",",
+    "2026-12-14T21:08:34.2026486Z     \"commit_id\": \"\",",
+    "2026-12-14T21:08:34.2026520Z     \"number\": 14947,",
+    "2026-12-14T21:08:34.2026552Z     \"pull_request\": {",
+    "2026-12-14T21:08:34.2026580Z       \"additions\": 14,",
+    "2026-12-14T21:08:34.2026611Z       \"allow_maintainer_edit\": false,",
+    "2026-12-14T21:08:34.2026647Z       \"assignee\": null,",
+    "2026-12-14T21:08:34.2026676Z       \"assignees\": null,",
+    "2026-12-14T21:08:34.2026711Z       \"base\": {"
+  ]
+}

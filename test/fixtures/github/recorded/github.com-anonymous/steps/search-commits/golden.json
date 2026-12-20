@@ -10,24 +10,24 @@
           "owner": "h3js",
           "name": "h3"
         },
-        "sha": "e379a329df994022f2a9924ae55bb8a8c485f91f"
+        "sha": "fe8b15006ff39a6216db73e7391289496d9d25c5"
       },
-      "sha": "e379a329df994022f2a9924ae55bb8a8c485f91f",
-      "message": "fix(query): reject malformed Content-Type tokens (#1634)",
+      "sha": "fe8b15006ff39a6216db73e7391289496d9d25c5",
+      "message": "fix(session): vary cookie-backed session responses by cookie (#1680)\n\n* fix(session): vary cookie-backed session responses by cookie\n\n* fix(session): keep `Vary: cookie` on error responses\n\n---------\n\nCo-authored-by: Pooya Parsa <redacted@example.invalid>",
       "author": {
         "actor": {
           "forge": "github",
           "instance": "github.com",
-          "login": "henricop",
-          "id": "54844857",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/54844857?v=4",
-          "url": "https://github.com/henricop",
+          "login": "draarivpatel-ui",
+          "id": "287273626",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/287273626?v=4",
+          "url": "https://github.com/draarivpatel-ui",
           "typeRaw": "User",
           "isBotHint": false
         },
-        "name": "Henrico Piubello",
+        "name": "Aariv Patel",
         "email": "redacted@example.invalid",
-        "date": "2026-11-10T14:20:13.000Z"
+        "date": "2026-12-10T22:51:24.000Z"
       },
       "committer": {
         "actor": {
@@ -42,12 +42,12 @@
         },
         "name": "GitHub",
         "email": "redacted@example.invalid",
-        "date": "2026-11-10T14:20:13.000Z"
+        "date": "2026-12-10T22:51:24.000Z"
       },
       "parents": [
-        "ef941511f41e22a9c9bfdef0750b5fea0c28c6a7"
+        "d479964b0a70dbbb488a751b4b7d627d14658d96"
       ],
-      "url": "https://github.com/h3js/h3/commit/e379a329df994022f2a9924ae55bb8a8c485f91f"
+      "url": "https://github.com/h3js/h3/commit/fe8b15006ff39a6216db73e7391289496d9d25c5"
     },
     {
       "ref": {
@@ -59,24 +59,24 @@
           "owner": "h3js",
           "name": "h3"
         },
-        "sha": "d252549ca9f39690a3547fe440f42db6b7c4f612"
+        "sha": "9c442ca6142c89f6f6bf9206c543a2e34e38b329"
       },
-      "sha": "d252549ca9f39690a3547fe440f42db6b7c4f612",
-      "message": "fix(response): keep `iterable` streaming past skipped values (#1615)",
+      "sha": "9c442ca6142c89f6f6bf9206c543a2e34e38b329",
+      "message": "fix(request): fall back to the request url host in `getRequestHost` (#1708)\n\n* fix(request): fall back to the request url host in `getRequestHost`\n\n* fix(request): reuse parsed `event.url` for the `getRequestHost` fallback\n\nAvoids a second URL parse for H3Event and the `URL.parse` dependency on\nruntimes that lack it (e.g. older Safari service workers, where the `host`\nheader is always absent). Adds unit tests for plain HTTPEvent fallback.\n\n* fix(request): avoid `URL.parse` in the `getRequestHost` fallback\n\n`URL.parse` is missing in Node.js 22.0 (allowed by engines) and older\nbrowsers; guard with `URL.canParse` + `new URL` so bare `HTTPEvent`\ninputs keep the empty-string fallback instead of throwing.\n\n---------\n\nCo-authored-by: Pooya Parsa <redacted@example.invalid>",
       "author": {
         "actor": {
           "forge": "github",
           "instance": "github.com",
-          "login": "NgoQuocViet2001",
-          "id": "123613986",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/123613986?v=4",
-          "url": "https://github.com/NgoQuocViet2001",
+          "login": "dargmuesli",
+          "id": "4778485",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/4778485?v=4",
+          "url": "https://github.com/dargmuesli",
           "typeRaw": "User",
           "isBotHint": false
         },
-        "name": "Ngo Quoc Viet",
+        "name": "Jonas Thelemann",
         "email": "redacted@example.invalid",
-        "date": "2026-11-10T15:45:14.000Z"
+        "date": "2026-12-10T20:54:46.000Z"
       },
       "committer": {
         "actor": {
@@ -91,12 +91,12 @@
         },
         "name": "GitHub",
         "email": "redacted@example.invalid",
-        "date": "2026-11-10T15:45:14.000Z"
+        "date": "2026-12-10T20:54:46.000Z"
       },
       "parents": [
-        "2ce0e5f660589b841c1abce2942c27dd46c5d3a0"
+        "b48a0ba17e46b44108a98188ff8722eb1a3e69fd"
       ],
-      "url": "https://github.com/h3js/h3/commit/d252549ca9f39690a3547fe440f42db6b7c4f612"
+      "url": "https://github.com/h3js/h3/commit/9c442ca6142c89f6f6bf9206c543a2e34e38b329"
     },
     {
       "ref": {
@@ -108,24 +108,24 @@
           "owner": "h3js",
           "name": "h3"
         },
-        "sha": "060121a0ad76b2d9b50f23f0530b7129f2446662"
+        "sha": "ba0c72ae74ba9012d76a5dd6aca39fc4ba602609"
       },
-      "sha": "060121a0ad76b2d9b50f23f0530b7129f2446662",
-      "message": "fix(cache): honor request methods when evaluating cache headers (#1624)",
+      "sha": "ba0c72ae74ba9012d76a5dd6aca39fc4ba602609",
+      "message": "fix(static): evaluate `If-Match` and `If-Unmodified-Since` (#1703)\n\n* fix(static): evaluate `If-Match` and `If-Unmodified-Since`\n\nCo-Authored-By: Claude Opus 5.5 <redacted@example.invalid>\nClaude-Session: https://claude.ai/code/session_01DUiRM2RHYq4aQFhWNfzkCs\n\n* fix(static): only accept HTTP-dates in `If-Unmodified-Since`\n\nCo-Authored-By: Claude Opus 5.5 <redacted@example.invalid>\nClaude-Session: https://claude.ai/code/session_01DUiRM3eSqUuDaayghgGtVc\n\n* test(static): cover `If-Match` against a weak etag\n\n---------\n\nCo-authored-by: Claude Opus 5.5 <redacted@example.invalid>\nCo-authored-by: Pooya Parsa <redacted@example.invalid>",
       "author": {
         "actor": {
           "forge": "github",
           "instance": "github.com",
-          "login": "clean99",
-          "id": "53188310",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/53188310?v=4",
-          "url": "https://github.com/clean99",
+          "login": "balekki",
+          "id": "153011418",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/153011418?v=4",
+          "url": "https://github.com/balekki",
           "typeRaw": "User",
           "isBotHint": false
         },
-        "name": "clean99",
+        "name": "Cihat Dikyer",
         "email": "redacted@example.invalid",
-        "date": "2026-11-10T15:26:59.000Z"
+        "date": "2026-12-10T20:51:17.000Z"
       },
       "committer": {
         "actor": {
@@ -140,15 +140,15 @@
         },
         "name": "GitHub",
         "email": "redacted@example.invalid",
-        "date": "2026-11-10T15:26:59.000Z"
+        "date": "2026-12-10T20:51:17.000Z"
       },
       "parents": [
-        "ccd127b48e21a8be1439406932372aaa20a0b0fd"
+        "fdab6944bdeedcf5a4dfd0d74a82d70f209be3f1"
       ],
-      "url": "https://github.com/h3js/h3/commit/060121a0ad76b2d9b50f23f0530b7129f2446662"
+      "url": "https://github.com/h3js/h3/commit/ba0c72ae74ba9012d76a5dd6aca39fc4ba602609"
     }
   ],
-  "total": 458,
+  "total": 475,
   "cursor": {
     "nextUrl": "https://api.github.com/search/commits?q=fix+repo%3Ah3js%2Fh3&per_page=3&page=2"
   },

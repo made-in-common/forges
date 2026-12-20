@@ -3,72 +3,7 @@
     {
       "forge": "gitlab",
       "instance": "gitlab.com",
-      "id": "6534229792",
-      "kindRaw": "MergeRequest.approved",
-      "actionRaw": "approved",
-      "kind": "review",
-      "action": "submitted",
-      "thread": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "repo": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "owner": "gitlab-org",
-          "name": "cli"
-        },
-        "kind": "pull_request",
-        "number": "4655"
-      },
-      "detail": {
-        "type": "review",
-        "state": "approved",
-        "stateRaw": "approved",
-        "review": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "thread": {
-            "forge": "gitlab",
-            "instance": "gitlab.com",
-            "repo": {
-              "forge": "gitlab",
-              "instance": "gitlab.com",
-              "owner": "gitlab-org",
-              "name": "cli"
-            },
-            "kind": "pull_request",
-            "number": "4655"
-          },
-          "id": "approval:clinacre"
-        }
-      },
-      "summary": "clinacre approved merge request",
-      "threadSnapshot": {
-        "title": "feat(issue): add note update subcommand"
-      },
-      "occurredAt": "<now>",
-      "actor": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "login": "clinacre",
-        "id": "42434992",
-        "name": "Charlie Linacre",
-        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/42434992/avatar.png?v=1796657069",
-        "url": "https://gitlab.com/clinacre",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "owner": "gitlab-org",
-        "name": "cli"
-      },
-      "source": "poll"
-    },
-    {
-      "forge": "gitlab",
-      "instance": "gitlab.com",
-      "id": "6534229457",
+      "id": "6600815401",
       "kindRaw": "Note.commented on",
       "actionRaw": "commented on",
       "kind": "comment",
@@ -83,7 +18,7 @@
           "name": "cli"
         },
         "kind": "pull_request",
-        "number": "4655"
+        "number": "4704"
       },
       "detail": {
         "type": "comment",
@@ -100,463 +35,15 @@
               "name": "cli"
             },
             "kind": "pull_request",
-            "number": "4655"
+            "number": "4704"
           },
-          "id": "4417106858"
+          "id": "4482691441"
         },
-        "body": "Thanks for this @gkepas! Some non blocking comments from me"
-      },
-      "summary": "clinacre commented",
-      "threadSnapshot": {
-        "title": "feat(issue): add note update subcommand"
-      },
-      "occurredAt": "<now>",
-      "actor": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "login": "clinacre",
-        "id": "42434992",
-        "name": "Charlie Linacre",
-        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/42434992/avatar.png?v=1796657069",
-        "url": "https://gitlab.com/clinacre",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "owner": "gitlab-org",
-        "name": "cli"
-      },
-      "source": "poll"
-    },
-    {
-      "forge": "gitlab",
-      "instance": "gitlab.com",
-      "id": "6534229372",
-      "kindRaw": "DiffNote.commented on",
-      "actionRaw": "commented on",
-      "kind": "review_comment",
-      "action": "created",
-      "thread": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "repo": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "owner": "gitlab-org",
-          "name": "cli"
-        },
-        "kind": "pull_request",
-        "number": "4655"
-      },
-      "detail": {
-        "type": "review_comment",
-        "comment": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "thread": {
-            "forge": "gitlab",
-            "instance": "gitlab.com",
-            "repo": {
-              "forge": "gitlab",
-              "instance": "gitlab.com",
-              "owner": "gitlab-org",
-              "name": "cli"
-            },
-            "kind": "pull_request",
-            "number": "4655"
-          },
-          "id": "4417106715"
-        },
-        "body": "**question (optional):** `glab issue --help` still describes `note` as \"Comment on an issue in GitLab.\", so `update` is easy to miss. That `Short` comes from `issuable/note` and is shared with `glab incident note`, so changing it needs some care. I'm fine leaving it for now. Just flagging it in case you want to make the parent read more like `glab mr note` (\"Manage comments ...\")."
-      },
-      "summary": "clinacre commented",
-      "threadSnapshot": {
-        "title": "feat(issue): add note update subcommand"
-      },
-      "occurredAt": "<now>",
-      "actor": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "login": "clinacre",
-        "id": "42434992",
-        "name": "Charlie Linacre",
-        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/42434992/avatar.png?v=1796657069",
-        "url": "https://gitlab.com/clinacre",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "owner": "gitlab-org",
-        "name": "cli"
-      },
-      "source": "poll"
-    },
-    {
-      "forge": "gitlab",
-      "instance": "gitlab.com",
-      "id": "6534229315",
-      "kindRaw": "DiffNote.commented on",
-      "actionRaw": "commented on",
-      "kind": "review_comment",
-      "action": "created",
-      "thread": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "repo": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "owner": "gitlab-org",
-          "name": "cli"
-        },
-        "kind": "pull_request",
-        "number": "4655"
-      },
-      "detail": {
-        "type": "review_comment",
-        "comment": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "thread": {
-            "forge": "gitlab",
-            "instance": "gitlab.com",
-            "repo": {
-              "forge": "gitlab",
-              "instance": "gitlab.com",
-              "owner": "gitlab-org",
-              "name": "cli"
-            },
-            "kind": "pull_request",
-            "number": "4655"
-          },
-          "id": "4417106662"
-        },
-        "body": "**nit:** the first sentence of `Long` repeats `Short` (Command documentation rule 6). Could `Long` start with the `<note-id>` explanation instead?\n\nAlso, gitlab.com now shows comment URLs as `.../-/work_items/1#note_12345` (your output in the description shows this). Mentioning that form, or using it in the example, would match what users see. Both forms parse fine."
-      },
-      "summary": "clinacre commented",
-      "threadSnapshot": {
-        "title": "feat(issue): add note update subcommand"
-      },
-      "occurredAt": "<now>",
-      "actor": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "login": "clinacre",
-        "id": "42434992",
-        "name": "Charlie Linacre",
-        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/42434992/avatar.png?v=1796657069",
-        "url": "https://gitlab.com/clinacre",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "owner": "gitlab-org",
-        "name": "cli"
-      },
-      "source": "poll"
-    },
-    {
-      "forge": "gitlab",
-      "instance": "gitlab.com",
-      "id": "6534229291",
-      "kindRaw": "DiffNote.commented on",
-      "actionRaw": "commented on",
-      "kind": "review_comment",
-      "action": "created",
-      "thread": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "repo": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "owner": "gitlab-org",
-          "name": "cli"
-        },
-        "kind": "pull_request",
-        "number": "4655"
-      },
-      "detail": {
-        "type": "review_comment",
-        "comment": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "thread": {
-            "forge": "gitlab",
-            "instance": "gitlab.com",
-            "repo": {
-              "forge": "gitlab",
-              "instance": "gitlab.com",
-              "owner": "gitlab-org",
-              "name": "cli"
-            },
-            "kind": "pull_request",
-            "number": "4655"
-          },
-          "id": "4417106612"
-        },
-        "body": "**nit:** an explicitly empty `-m \"\"` (or `-m \"  \"`) falls through to reading standard input or opening the editor, instead of failing with `aborted: note is empty`. In a script, `-m \"$BODY\"` with an empty `$BODY` then waits on standard input until it closes.\n\nThe Flag handling rules suggest `cmd.Flags().Changed(\"message\")` to tell \"not passed\" apart from \"passed empty\". The sibling commands behave the same way today, so I won't block on this."
-      },
-      "summary": "clinacre commented",
-      "threadSnapshot": {
-        "title": "feat(issue): add note update subcommand"
-      },
-      "occurredAt": "<now>",
-      "actor": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "login": "clinacre",
-        "id": "42434992",
-        "name": "Charlie Linacre",
-        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/42434992/avatar.png?v=1796657069",
-        "url": "https://gitlab.com/clinacre",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "owner": "gitlab-org",
-        "name": "cli"
-      },
-      "source": "poll"
-    },
-    {
-      "forge": "gitlab",
-      "instance": "gitlab.com",
-      "id": "6534229222",
-      "kindRaw": "DiffNote.commented on",
-      "actionRaw": "commented on",
-      "kind": "review_comment",
-      "action": "created",
-      "thread": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "repo": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "owner": "gitlab-org",
-          "name": "cli"
-        },
-        "kind": "pull_request",
-        "number": "4655"
-      },
-      "detail": {
-        "type": "review_comment",
-        "comment": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "thread": {
-            "forge": "gitlab",
-            "instance": "gitlab.com",
-            "repo": {
-              "forge": "gitlab",
-              "instance": "gitlab.com",
-              "owner": "gitlab-org",
-              "name": "cli"
-            },
-            "kind": "pull_request",
-            "number": "4655"
-          },
-          "id": "4417106535"
-        },
-        "body": "**suggestion (non-blocking):** the editor opens empty here, so to fix a typo the user has to retype the whole comment. If the note ID is wrong, they also lose what they typed when the update returns 404.\n\nWhat do you think about fetching the note with `Notes.GetIssueNote` before opening the editor, and passing its body to `ios.Editor` as the starting content? `cmdutils.NoteBodyFromStdinOrEditor` would need a parameter for that. It also means a wrong note ID fails before the user starts typing.\n\n`glab mr note update` has the same gap, so I'm happy for this to be a follow-up that covers both commands."
-      },
-      "summary": "clinacre commented",
-      "threadSnapshot": {
-        "title": "feat(issue): add note update subcommand"
-      },
-      "occurredAt": "<now>",
-      "actor": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "login": "clinacre",
-        "id": "42434992",
-        "name": "Charlie Linacre",
-        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/42434992/avatar.png?v=1796657069",
-        "url": "https://gitlab.com/clinacre",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "owner": "gitlab-org",
-        "name": "cli"
-      },
-      "source": "poll"
-    },
-    {
-      "forge": "gitlab",
-      "instance": "gitlab.com",
-      "id": "6534200514",
-      "kindRaw": "Note.commented on",
-      "actionRaw": "commented on",
-      "kind": "comment",
-      "action": "created",
-      "thread": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "repo": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "owner": "gitlab-org",
-          "name": "cli"
-        },
-        "kind": "pull_request",
-        "number": "4491"
-      },
-      "detail": {
-        "type": "comment",
-        "comment": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "thread": {
-            "forge": "gitlab",
-            "instance": "gitlab.com",
-            "repo": {
-              "forge": "gitlab",
-              "instance": "gitlab.com",
-              "owner": "gitlab-org",
-              "name": "cli"
-            },
-            "kind": "pull_request",
-            "number": "4491"
-          },
-          "id": "4417071011"
-        },
-        "body": "<!-- triage-ops plan-mr-review-nudge-dmeshcharakou info -->\n`dmeshcharakou` currently has 6 active review requests — response may be delayed. Consider reassigning to a different reviewer.\n\n<!-- triage-ops plan-mr-review-nudge-timofurrer info -->\n`timofurrer` currently has 24 active review requests — response may be delayed. Consider reassigning to a different reviewer.\n\n---\n_[Improve this message](https://gitlab.com/gitlab-org/quality/triage-ops/-/blob/master/lib/mr_reviewer_response_helper.rb)_"
-      },
-      "summary": "gitlab-bot commented",
-      "threadSnapshot": {
-        "title": "feat(artifact-central): rename glab artifact-registry command"
-      },
-      "occurredAt": "<now>",
-      "actor": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "login": "gitlab-bot",
-        "id": "1786152",
-        "name": "🤖 GitLab Bot 🤖",
-        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/1786152/avatar.png?v=1796654782",
-        "url": "https://gitlab.com/gitlab-bot",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "owner": "gitlab-org",
-        "name": "cli"
-      },
-      "source": "poll"
-    },
-    {
-      "forge": "gitlab",
-      "instance": "gitlab.com",
-      "id": "6534194649",
-      "kindRaw": "Note.commented on",
-      "actionRaw": "commented on",
-      "kind": "comment",
-      "action": "created",
-      "thread": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "repo": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "owner": "gitlab-org",
-          "name": "cli"
-        },
-        "kind": "pull_request",
-        "number": "4675"
-      },
-      "detail": {
-        "type": "comment",
-        "comment": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "thread": {
-            "forge": "gitlab",
-            "instance": "gitlab.com",
-            "repo": {
-              "forge": "gitlab",
-              "instance": "gitlab.com",
-              "owner": "gitlab-org",
-              "name": "cli"
-            },
-            "kind": "pull_request",
-            "number": "4675"
-          },
-          "id": "4417064248"
-        },
-        "body": "✅ Duo Developer has started. You can view progress <a href=\"https://gitlab.com/gitlab-org/cli/-/automate/agent-sessions/12848377\" target=\"_blank\" rel=\"noopener noreferrer\">here</a>."
-      },
-      "summary": "duo-developer-gitlab-org commented",
-      "threadSnapshot": {
-        "title": "docs(skills): advise --repo when working across projects"
-      },
-      "occurredAt": "<now>",
-      "actor": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "login": "duo-developer-gitlab-org",
-        "id": "32742183",
-        "name": "Duo Developer",
-        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/32742183/gitlab-duo-flow.png?v=1796601610",
-        "url": "https://gitlab.com/duo-developer-gitlab-org",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "owner": "gitlab-org",
-        "name": "cli"
-      },
-      "source": "poll"
-    },
-    {
-      "forge": "gitlab",
-      "instance": "gitlab.com",
-      "id": "6534194250",
-      "kindRaw": "Note.commented on",
-      "actionRaw": "commented on",
-      "kind": "comment",
-      "action": "created",
-      "thread": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "repo": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "owner": "gitlab-org",
-          "name": "cli"
-        },
-        "kind": "pull_request",
-        "number": "4675"
-      },
-      "detail": {
-        "type": "comment",
-        "comment": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "thread": {
-            "forge": "gitlab",
-            "instance": "gitlab.com",
-            "repo": {
-              "forge": "gitlab",
-              "instance": "gitlab.com",
-              "owner": "gitlab-org",
-              "name": "cli"
-            },
-            "kind": "pull_request",
-            "number": "4675"
-          },
-          "id": "4417063964"
-        },
-        "body": "My comment is about the `--push` exception paragraph in the `glab` skill's `--repo` guidance. Since my last review, the section calls `glab mr create --push` the exception and adds the `git remote -v` check, and the MR description now matches it. My point about `GITLAB_REPO` stays dropped, since a reviewer said leaving it out is fine."
+        "body": "My comments cover how `key.go` reports why it fell back when a session file was rejected, and the exported hook argument names in `claudehooks`.\n\nSince my last review, all twelve earlier threads are fixed. That covers the unexported panic helper, the test seams moved into the `system` struct, the `options` structs in `start` and `end`, and the lock loop now living in one place. None of those threads are still open."
       },
       "summary": "GitLabDuo commented",
       "threadSnapshot": {
-        "title": "docs(skills): advise --repo when working across projects"
+        "title": "feat(minder): add a hidden headers helper that attributes MCP tool calls to the session"
       },
       "occurredAt": "<now>",
       "actor": {
@@ -580,7 +67,7 @@
     {
       "forge": "gitlab",
       "instance": "gitlab.com",
-      "id": "6534194151",
+      "id": "6600815292",
       "kindRaw": "DiffNote.commented on",
       "actionRaw": "commented on",
       "kind": "review_comment",
@@ -595,7 +82,7 @@
           "name": "cli"
         },
         "kind": "pull_request",
-        "number": "4675"
+        "number": "4704"
       },
       "detail": {
         "type": "review_comment",
@@ -612,15 +99,15 @@
               "name": "cli"
             },
             "kind": "pull_request",
-            "number": "4675"
+            "number": "4704"
           },
-          "id": "4417063896"
+          "id": "4482691367"
         },
-        "body": "`glab mr create --fill` also pushes the checkout's `HEAD`, even with no `--push` flag, but the section names only `--push` as the exception. In `mr_create.go`, the `--fill` path sets `o.ShouldPush = true` unless `--push=false` is passed, and the flag help says the same. `handlePush` then pushes `HEAD` to the source remote, whatever `--repo` says. An agent that runs `glab mr create --fill --repo group/project` from the wrong checkout would skip the `git remote -v` check. It would then push an unrelated branch into the intended project. That is the same harm this paragraph exists to prevent. The skill never mentions `--fill`, so the risk only applies when an agent picks it up from `--help`.\n```suggestion:-0+2\n`glab mr create --push` is the exception, as is `--fill`, which pushes by\ndefault. Both push the current checkout's `HEAD`, whatever `--repo` says, so\nrun `git remote -v` first to confirm the checkout is the one you intend.\n```"
+        "body": "According to custom instructions in 'Naming': `SessionStartHookArgs` and `SessionEndSessionHookArgs` (line 71) are exported, but only `claudehooks` and its tests use them. Nothing in `setup` or `doctor` refers to them yet. The naming rules ask to unexport identifiers that no other package uses. Could they stay unexported until !4710 adds the setup caller?"
       },
       "summary": "GitLabDuo commented",
       "threadSnapshot": {
-        "title": "docs(skills): advise --repo when working across projects"
+        "title": "feat(minder): add a hidden headers helper that attributes MCP tool calls to the session"
       },
       "occurredAt": "<now>",
       "actor": {
@@ -631,6 +118,389 @@
         "name": "GitLab Duo",
         "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/21826781/duo-bot.png?v=1795174401",
         "url": "https://gitlab.com/GitLabDuo",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "owner": "gitlab-org",
+        "name": "cli"
+      },
+      "source": "poll"
+    },
+    {
+      "forge": "gitlab",
+      "instance": "gitlab.com",
+      "id": "6600815266",
+      "kindRaw": "DiffNote.commented on",
+      "actionRaw": "commented on",
+      "kind": "review_comment",
+      "action": "created",
+      "thread": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "repo": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "owner": "gitlab-org",
+          "name": "cli"
+        },
+        "kind": "pull_request",
+        "number": "4704"
+      },
+      "detail": {
+        "type": "review_comment",
+        "comment": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "thread": {
+            "forge": "gitlab",
+            "instance": "gitlab.com",
+            "repo": {
+              "forge": "gitlab",
+              "instance": "gitlab.com",
+              "owner": "gitlab-org",
+              "name": "cli"
+            },
+            "kind": "pull_request",
+            "number": "4704"
+          },
+          "id": "4482691331"
+        },
+        "body": "According to custom instructions in 'Error handling': The helper prints `the SessionStart hook recorded no session: no session file from the SessionStart hook` even when the file exists but was rejected. `readSessionFile` and `sessionFor` drop the actual cause as a plain `false`. Causes include a mode other than 0600, another owner, another version, bad JSON, a reused PID or another PID namespace. Someone debugging a missing header is then told the hook never ran, when it did. The project's error-handling rule asks to surface or `dbg`-log the cause rather than swallow it and substitute a default. Could `sessionFor` return a reason, or at least `dbg.Debugf` why it rejected an existing file?"
+      },
+      "summary": "GitLabDuo commented",
+      "threadSnapshot": {
+        "title": "feat(minder): add a hidden headers helper that attributes MCP tool calls to the session"
+      },
+      "occurredAt": "<now>",
+      "actor": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "login": "GitLabDuo",
+        "id": "21826781",
+        "name": "GitLab Duo",
+        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/21826781/duo-bot.png?v=1795174401",
+        "url": "https://gitlab.com/GitLabDuo",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "owner": "gitlab-org",
+        "name": "cli"
+      },
+      "source": "poll"
+    },
+    {
+      "forge": "gitlab",
+      "instance": "gitlab.com",
+      "id": "6600616643",
+      "kindRaw": "DiscussionNote.commented on",
+      "actionRaw": "commented on",
+      "kind": "comment",
+      "action": "created",
+      "thread": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "repo": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "owner": "gitlab-org",
+          "name": "cli"
+        },
+        "kind": "issue",
+        "number": "7482"
+      },
+      "detail": {
+        "type": "comment",
+        "comment": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "thread": {
+            "forge": "gitlab",
+            "instance": "gitlab.com",
+            "repo": {
+              "forge": "gitlab",
+              "instance": "gitlab.com",
+              "owner": "gitlab-org",
+              "name": "cli"
+            },
+            "kind": "issue",
+            "number": "7482"
+          },
+          "id": "4482484735"
+        },
+        "body": "Thanks for working on this `@shubhmehta942` :pray:\n\nIf you are no longer able to work on this issue,\nyou can unassign yourself on the [issue management page](https://contributors.gitlab.com/manage-issue?action=work&projectId=34675721&issueIid=7482).\n\n@sbj42, please check the issue is up to date and ready to be worked on.\nPlease ping `@shubhmehta942` if there is any additional context which may help.\n\n\n_Posted via [contributors.gitlab.com](https://contributors.gitlab.com)._\n\nLearn about [community issue actions](https://handbook.gitlab.com/handbook/marketing/developer-relations/engineering/community-contributors-workflows/#contributor-links)."
+      },
+      "summary": "contributors.gitlab.com commented",
+      "threadSnapshot": {
+        "title": "Find related merge requests for a commit"
+      },
+      "occurredAt": "<now>",
+      "actor": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "login": "contributors.gitlab.com",
+        "id": "31177744",
+        "name": "GitLab Contributor Platform",
+        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/31177744/avatar.png?v=1797207979",
+        "url": "https://gitlab.com/contributors.gitlab.com",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "owner": "gitlab-org",
+        "name": "cli"
+      },
+      "source": "poll"
+    },
+    {
+      "forge": "gitlab",
+      "instance": "gitlab.com",
+      "id": "6600614382",
+      "kindRaw": "Note.commented on",
+      "actionRaw": "commented on",
+      "kind": "comment",
+      "action": "created",
+      "thread": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "repo": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "owner": "gitlab-org",
+          "name": "cli"
+        },
+        "kind": "pull_request",
+        "number": "4702"
+      },
+      "detail": {
+        "type": "comment",
+        "comment": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "thread": {
+            "forge": "gitlab",
+            "instance": "gitlab.com",
+            "repo": {
+              "forge": "gitlab",
+              "instance": "gitlab.com",
+              "owner": "gitlab-org",
+              "name": "cli"
+            },
+            "kind": "pull_request",
+            "number": "4702"
+          },
+          "id": "4482482600"
+        },
+        "body": ":warning: Something went wrong and the review request was stopped. Please request a new review."
+      },
+      "summary": "GitLabDuo commented",
+      "threadSnapshot": {
+        "title": "docs(job): link job artifact 404 errors to troubleshooting"
+      },
+      "occurredAt": "<now>",
+      "actor": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "login": "GitLabDuo",
+        "id": "21826781",
+        "name": "GitLab Duo",
+        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/21826781/duo-bot.png?v=1795174401",
+        "url": "https://gitlab.com/GitLabDuo",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "owner": "gitlab-org",
+        "name": "cli"
+      },
+      "source": "poll"
+    },
+    {
+      "forge": "gitlab",
+      "instance": "gitlab.com",
+      "id": "6600589700",
+      "kindRaw": "Note.commented on",
+      "actionRaw": "commented on",
+      "kind": "comment",
+      "action": "created",
+      "thread": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "repo": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "owner": "gitlab-org",
+          "name": "cli"
+        },
+        "kind": "issue",
+        "number": "7482"
+      },
+      "detail": {
+        "type": "comment",
+        "comment": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "thread": {
+            "forge": "gitlab",
+            "instance": "gitlab.com",
+            "repo": {
+              "forge": "gitlab",
+              "instance": "gitlab.com",
+              "owner": "gitlab-org",
+              "name": "cli"
+            },
+            "kind": "issue",
+            "number": "7482"
+          },
+          "id": "4482457838"
+        },
+        "body": "Hi, I'd like to work on this. I'll follow the plan in the description"
+      },
+      "summary": "shubhmehta942 commented",
+      "threadSnapshot": {
+        "title": "Find related merge requests for a commit"
+      },
+      "occurredAt": "<now>",
+      "actor": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "login": "shubhmehta942",
+        "id": "44418489",
+        "name": "Shubh Mehta",
+        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/44418489/avatar.png?v=1797234091",
+        "url": "https://gitlab.com/shubhmehta942",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "owner": "gitlab-org",
+        "name": "cli"
+      },
+      "source": "poll"
+    },
+    {
+      "forge": "gitlab",
+      "instance": "gitlab.com",
+      "id": "6600577154",
+      "kindRaw": "WorkItem.closed",
+      "actionRaw": "closed",
+      "kind": "state_change",
+      "action": "closed",
+      "thread": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "repo": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "owner": "gitlab-org",
+          "name": "cli"
+        },
+        "kind": "issue",
+        "number": "8862"
+      },
+      "detail": {
+        "type": "state_change",
+        "state": "closed"
+      },
+      "summary": "jay_mccure closed issue",
+      "threadSnapshot": {
+        "title": "VHOT SYSTEMS"
+      },
+      "occurredAt": "<now>",
+      "actor": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "login": "jay_mccure",
+        "id": "11809982",
+        "name": "Jay McCure",
+        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1797236859",
+        "url": "https://gitlab.com/jay_mccure",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "owner": "gitlab-org",
+        "name": "cli"
+      },
+      "source": "poll"
+    },
+    {
+      "forge": "gitlab",
+      "instance": "gitlab.com",
+      "id": "6600497475",
+      "kindRaw": "MergeRequest.opened",
+      "actionRaw": "opened",
+      "kind": "state_change",
+      "action": "opened",
+      "thread": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "repo": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "owner": "gitlab-org",
+          "name": "cli"
+        },
+        "kind": "pull_request",
+        "number": "4751"
+      },
+      "detail": {
+        "type": "state_change",
+        "state": "open"
+      },
+      "summary": "jeanvdw opened merge request",
+      "threadSnapshot": {
+        "title": "Draft: feat(minder): check OpenCode tool calls against tool-call policies"
+      },
+      "occurredAt": "<now>",
+      "actor": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "login": "jeanvdw",
+        "id": "27487407",
+        "name": "Jean van der Walt",
+        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/27487407/avatar.png?v=1797280420",
+        "url": "https://gitlab.com/jeanvdw",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "owner": "gitlab-org",
+        "name": "cli"
+      },
+      "source": "poll"
+    },
+    {
+      "forge": "gitlab",
+      "instance": "gitlab.com",
+      "id": "6600496674",
+      "kindRaw": "Project.pushed new",
+      "actionRaw": "pushed new",
+      "kind": "ref",
+      "action": "created",
+      "detail": {
+        "type": "ref",
+        "ref": "refs/heads/634680-opencode-policy-plugin",
+        "refType": "branch"
+      },
+      "summary": "jeanvdw created 634680-opencode-policy-plugin",
+      "occurredAt": "<now>",
+      "actor": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "login": "jeanvdw",
+        "id": "27487407",
+        "name": "Jean van der Walt",
+        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/27487407/avatar.png?v=1797280420",
+        "url": "https://gitlab.com/jeanvdw",
         "isBotHint": false
       },
       "repo": {
@@ -644,12 +514,12 @@
   ],
   "cursor": {
     "nextUrl": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/events?id=gitlab-org%2Fcli&page=2&per_page=10&sort=desc",
-    "etag": "W/\"9b9a2e139b42b583045e96b165dc3eca\""
+    "etag": "W/\"242010a41f5c86a2ee73335bd0fa2b3d\""
   },
-  "etag": "W/\"9b9a2e139b42b583045e96b165dc3eca\"",
+  "etag": "W/\"242010a41f5c86a2ee73335bd0fa2b3d\"",
   "rateLimit": {
     "limit": 100,
-    "remaining": 36,
+    "remaining": 37,
     "resetAt": "<now>",
     "resource": "burst_traffic_per_user_free_plan"
   }

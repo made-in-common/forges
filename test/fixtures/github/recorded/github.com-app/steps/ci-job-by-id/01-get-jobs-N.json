@@ -1,106 +1,130 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://api.github.com/repos/h3js/h3/actions/jobs/151150656875"
+    "url": "https://api.github.com/repos/h3js/h3/actions/jobs/156647004992"
   },
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"ad83830ec28d5887c34bfbc444123a5399c744b438ec02888feaaf179772b3e0\"",
+      "etag": "W/\"fa1826df817eb3567edb400b6bf6edf3e33154b7a59e13dc5bd29088bc797fba\"",
       "x-ratelimit-limit": "5000",
-      "x-ratelimit-remaining": "4958",
-      "x-ratelimit-reset": "1797286129",
+      "x-ratelimit-remaining": "4962",
+      "x-ratelimit-reset": "1797857937",
       "x-ratelimit-resource": "core"
     },
     "body": {
-      "id": 151150656875,
-      "run_id": 49136276417,
-      "workflow_name": "autofix.ci",
-      "head_branch": "fix/keep-handler-cache-control",
-      "run_url": "https://api.github.com/repos/h3js/h3/actions/runs/49136276417",
+      "id": 156647004992,
+      "run_id": 50763075080,
+      "workflow_name": "ci",
+      "head_branch": "fix/timing-validate-before-callback",
+      "run_url": "https://api.github.com/repos/h3js/h3/actions/runs/50763075080",
       "run_attempt": 1,
-      "node_id": "CR_kwDOErHI988AAAAjMUf9aw",
-      "head_sha": "c3a13fdc83046a1b79e61ab1cef7fb289e585495",
-      "url": "https://api.github.com/repos/h3js/h3/actions/jobs/151150656875",
-      "html_url": "https://github.com/h3js/h3/actions/runs/49136276417/job/151150656875",
+      "node_id": "CR_kwDOErHI988AAAAkeOObQA",
+      "head_sha": "0109cd6d4c9bb507577d7bd336c8c261b48c1382",
+      "url": "https://api.github.com/repos/h3js/h3/actions/jobs/156647004992",
+      "html_url": "https://github.com/h3js/h3/actions/runs/50763075080/job/156647004992",
       "status": "completed",
       "conclusion": "success",
-      "created_at": "2026-12-13T16:47:25Z",
-      "started_at": "2026-12-13T16:47:26Z",
-      "completed_at": "2026-12-13T16:47:46Z",
-      "name": "autofix",
+      "created_at": "2026-12-21T08:45:48Z",
+      "started_at": "2026-12-21T08:45:54Z",
+      "completed_at": "2026-12-21T08:46:30Z",
+      "name": "tests",
       "steps": [
         {
           "name": "Set up job",
           "status": "completed",
           "conclusion": "success",
           "number": 1,
-          "started_at": "2026-12-13T16:47:27Z",
-          "completed_at": "2026-12-13T16:47:29Z"
+          "started_at": "2026-12-21T08:45:55Z",
+          "completed_at": "2026-12-21T08:45:57Z"
         },
         {
           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
           "status": "completed",
           "conclusion": "success",
           "number": 2,
-          "started_at": "2026-12-13T16:47:29Z",
-          "completed_at": "2026-12-13T16:47:32Z"
+          "started_at": "2026-12-21T08:45:57Z",
+          "completed_at": "2026-12-21T08:45:58Z"
         },
         {
           "name": "Run unjs/setup-jup@85aa1e9e4cd2995fba3bee414cde74bf88637a2c",
           "status": "completed",
           "conclusion": "success",
           "number": 3,
-          "started_at": "2026-12-13T16:47:32Z",
-          "completed_at": "2026-12-13T16:47:39Z"
+          "started_at": "2026-12-21T08:45:58Z",
+          "completed_at": "2026-12-21T08:46:06Z"
         },
         {
-          "name": "Run pnpm fmt",
+          "name": "Run pnpm lint",
           "status": "completed",
           "conclusion": "success",
           "number": 4,
-          "started_at": "2026-12-13T16:47:39Z",
-          "completed_at": "2026-12-13T16:47:42Z"
+          "started_at": "2026-12-21T08:46:06Z",
+          "completed_at": "2026-12-21T08:46:06Z"
         },
         {
-          "name": "Run autofix-ci/action@c5b2d67aa2274e7b5a18224e8171550871fc7e4a",
+          "name": "Run pnpm typecheck",
           "status": "completed",
           "conclusion": "success",
           "number": 5,
-          "started_at": "2026-12-13T16:47:42Z",
-          "completed_at": "2026-12-13T16:47:43Z"
+          "started_at": "2026-12-21T08:46:06Z",
+          "completed_at": "2026-12-21T08:46:07Z"
+        },
+        {
+          "name": "Run pnpm build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-21T08:46:07Z",
+          "completed_at": "2026-12-21T08:46:08Z"
+        },
+        {
+          "name": "Run pnpm vitest --coverage",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-21T08:46:08Z",
+          "completed_at": "2026-12-21T08:46:23Z"
+        },
+        {
+          "name": "Run codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-21T08:46:23Z",
+          "completed_at": "2026-12-21T08:46:26Z"
         },
         {
           "name": "Post Run unjs/setup-jup@85aa1e9e4cd2995fba3bee414cde74bf88637a2c",
           "status": "completed",
           "conclusion": "success",
-          "number": 9,
-          "started_at": "2026-12-13T16:47:43Z",
-          "completed_at": "2026-12-13T16:47:44Z"
+          "number": 15,
+          "started_at": "2026-12-21T08:46:26Z",
+          "completed_at": "2026-12-21T08:46:28Z"
         },
         {
           "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
           "status": "completed",
           "conclusion": "success",
-          "number": 10,
-          "started_at": "2026-12-13T16:47:44Z",
-          "completed_at": "2026-12-13T16:47:44Z"
+          "number": 16,
+          "started_at": "2026-12-21T08:46:28Z",
+          "completed_at": "2026-12-21T08:46:28Z"
         },
         {
           "name": "Complete job",
           "status": "completed",
           "conclusion": "success",
-          "number": 11,
-          "started_at": "2026-12-13T16:47:44Z",
-          "completed_at": "2026-12-13T16:47:44Z"
+          "number": 17,
+          "started_at": "2026-12-21T08:46:28Z",
+          "completed_at": "2026-12-21T08:46:28Z"
         }
       ],
-      "check_run_url": "https://api.github.com/repos/h3js/h3/check-runs/151150656875",
+      "check_run_url": "https://api.github.com/repos/h3js/h3/check-runs/156647004992",
       "labels": [
         "ubuntu-latest"
       ],
-      "runner_id": 1000015554,
-      "runner_name": "GitHub Actions 1000015554",
+      "runner_id": 1000015966,
+      "runner_name": "GitHub Actions 1000015966",
       "runner_group_id": 0,
       "runner_group_name": "GitHub Actions"
     }

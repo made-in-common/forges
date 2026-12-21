@@ -6,10 +6,11 @@
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"7e0c24a43714f2f57b3644f5bc81437c442514f5127d74e0bc8142db93322aa0\"",
+      "etag": "W/\"821001584cba73622342571b1ef5e85a4cd05b548264627b2049a1cc83672612\"",
       "x-ratelimit-limit": "60",
-      "x-ratelimit-remaining": "36",
-      "x-ratelimit-reset": "1791733890"
+      "x-ratelimit-remaining": "13",
+      "x-ratelimit-reset": "1797856325",
+      "x-ratelimit-resource": "core"
     },
     "body": [
       {
@@ -80,7 +81,7 @@
             "updated_at": "2026-09-28T22:20:49Z",
             "closed_at": "2026-09-28T22:20:46Z",
             "assignee": null,
-            "author_association": "CONTRIBUTOR",
+            "author_association": "COLLABORATOR",
             "issue_field_values": [],
             "type": null,
             "active_lock_reason": null,
@@ -153,16 +154,16 @@
               "releases_url": "https://api.github.com/repos/h3js/h3/releases{/id}",
               "deployments_url": "https://api.github.com/repos/h3js/h3/deployments",
               "created_at": "2020-11-17T14:15:44Z",
-              "updated_at": "2026-10-10T19:37:23Z",
-              "pushed_at": "2026-10-07T12:37:26Z",
+              "updated_at": "2026-12-21T06:45:28Z",
+              "pushed_at": "2026-12-18T23:22:15Z",
               "git_url": "git://github.com/h3js/h3.git",
               "ssh_url": "git@github.com:h3js/h3.git",
               "clone_url": "https://github.com/h3js/h3.git",
               "svn_url": "https://github.com/h3js/h3",
               "homepage": "https://h3.dev",
-              "size": 8167,
-              "stargazers_count": 5455,
-              "watchers_count": 5455,
+              "size": 8594,
+              "stargazers_count": 5626,
+              "watchers_count": 5626,
               "language": "TypeScript",
               "has_issues": true,
               "has_projects": true,
@@ -170,7 +171,7 @@
               "has_wiki": false,
               "has_pages": false,
               "has_discussions": true,
-              "forks_count": 374,
+              "forks_count": 446,
               "mirror_url": null,
               "archived": false,
               "disabled": false,
@@ -189,9 +190,9 @@
               "pull_request_creation_policy": "all",
               "topics": [],
               "visibility": "public",
-              "forks": 374,
+              "forks": 446,
               "open_issues": 64,
-              "watchers": 5455,
+              "watchers": 5626,
               "default_branch": "main"
             },
             "pull_request": {

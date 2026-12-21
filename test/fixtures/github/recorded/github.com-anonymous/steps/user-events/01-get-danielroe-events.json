@@ -7,17 +7,42 @@
     "status": 200,
     "headers": {
       "link": "<https://api.github.com/user/28706372/events?per_page=10&page=2>; rel=\"next\", <https://api.github.com/user/28706372/events?per_page=10&page=30>; rel=\"last\"",
-      "etag": "W/\"3af73177e60268e1f98ee5ed9d777b822ffea8bfd7d8422de187d457c8d9aff7\"",
+      "etag": "W/\"d5ca94799573d5d79f613de89c1606e7458234de7abf56269006d187d696bdd0\"",
       "x-ratelimit-limit": "60",
-      "x-ratelimit-remaining": "0",
-      "x-ratelimit-reset": "1796660419",
+      "x-ratelimit-remaining": "8",
+      "x-ratelimit-reset": "1797856325",
       "x-ratelimit-resource": "core",
       "x-poll-interval": "60"
     },
     "body": [
       {
-        "id": "29429155135",
+        "id": "30852106596",
         "type": "DeleteEvent",
+        "actor": {
+          "id": 28706372,
+          "login": "danielroe",
+          "display_login": "danielroe",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/danielroe",
+          "avatar_url": "https://avatars.githubusercontent.com/u/28706372?"
+        },
+        "repo": {
+          "id": 250227581,
+          "name": "danielroe/vue-sanity",
+          "url": "https://api.github.com/repos/danielroe/vue-sanity"
+        },
+        "payload": {
+          "ref": "renovate/nuxt",
+          "ref_type": "branch",
+          "full_ref": "refs/heads/renovate/nuxt",
+          "pusher_type": "user"
+        },
+        "public": true,
+        "created_at": "2026-12-19T19:12:25Z"
+      },
+      {
+        "id": "30844420812",
+        "type": "PushEvent",
         "actor": {
           "id": 28706372,
           "login": "danielroe",
@@ -32,13 +57,14 @@
           "url": "https://api.github.com/repos/nuxt/nuxt"
         },
         "payload": {
-          "ref": "renovate/4.x-all-minor-patch",
-          "ref_type": "branch",
-          "full_ref": "refs/heads/renovate/4.x-all-minor-patch",
-          "pusher_type": "user"
+          "repository_id": 71995937,
+          "push_id": 55625647346,
+          "ref": "refs/heads/feat/csp",
+          "head": "a50e1f7c7f5b033db87fb46a9949852cb83d1860",
+          "before": "4ff03dfea072112ce342dbe5aff12a42fca34b30"
         },
         "public": true,
-        "created_at": "2026-12-07T11:49:31Z",
+        "created_at": "2026-12-20T13:59:18Z",
         "org": {
           "id": 23360933,
           "login": "nuxt",
@@ -48,32 +74,7 @@
         }
       },
       {
-        "id": "29427432346",
-        "type": "DeleteEvent",
-        "actor": {
-          "id": 28706372,
-          "login": "danielroe",
-          "display_login": "danielroe",
-          "gravatar_id": "",
-          "url": "https://api.github.com/users/danielroe",
-          "avatar_url": "https://avatars.githubusercontent.com/u/28706372?"
-        },
-        "repo": {
-          "id": 1251643154,
-          "name": "danielroe/nuxt.fyi",
-          "url": "https://api.github.com/repos/danielroe/nuxt.fyi"
-        },
-        "payload": {
-          "ref": "renovate/all-minor-patch",
-          "ref_type": "branch",
-          "full_ref": "refs/heads/renovate/all-minor-patch",
-          "pusher_type": "user"
-        },
-        "public": true,
-        "created_at": "2026-12-07T11:35:12Z"
-      },
-      {
-        "id": "29427429813",
+        "id": "30841257181",
         "type": "PushEvent",
         "actor": {
           "id": 28706372,
@@ -84,22 +85,22 @@
           "avatar_url": "https://avatars.githubusercontent.com/u/28706372?"
         },
         "repo": {
-          "id": 1251643154,
-          "name": "danielroe/nuxt.fyi",
-          "url": "https://api.github.com/repos/danielroe/nuxt.fyi"
+          "id": 352037361,
+          "name": "fi3ework/vite-plugin-checker",
+          "url": "https://api.github.com/repos/fi3ework/vite-plugin-checker"
         },
         "payload": {
-          "repository_id": 1251643154,
-          "push_id": 53529901084,
-          "ref": "refs/heads/main",
-          "head": "f4414880b488e7dfcee090b8da8b5160027e320f",
-          "before": "1310baaae3f1333069cbeafc9239974a10f6e60d"
+          "repository_id": 352037361,
+          "push_id": 55622930611,
+          "ref": "refs/heads/perf/watcher",
+          "head": "88b6b7e8f09e7cb548c42e1136f822264b09b4c3",
+          "before": "0121ee2c227708026fcde6f739c3c13c53c4246b"
         },
         "public": true,
-        "created_at": "2026-12-07T11:35:10Z"
+        "created_at": "2026-12-20T13:30:53Z"
       },
       {
-        "id": "29426951898",
+        "id": "30838602394",
         "type": "CreateEvent",
         "actor": {
           "id": 28706372,
@@ -115,15 +116,15 @@
           "url": "https://api.github.com/repos/nuxt/nuxt"
         },
         "payload": {
-          "ref": "fix/nested-schema-deps",
+          "ref": "fix/vite-server-generate-root",
           "ref_type": "branch",
-          "full_ref": "refs/heads/fix/nested-schema-deps",
+          "full_ref": "refs/heads/fix/vite-server-generate-root",
           "master_branch": "main",
           "description": "The full-stack Vue framework.",
           "pusher_type": "user"
         },
         "public": true,
-        "created_at": "2026-12-07T09:10:15Z",
+        "created_at": "2026-12-20T13:07:26Z",
         "org": {
           "id": 23360933,
           "login": "nuxt",
@@ -133,8 +134,8 @@
         }
       },
       {
-        "id": "29426940896",
-        "type": "PushEvent",
+        "id": "30835103012",
+        "type": "DeleteEvent",
         "actor": {
           "id": 28706372,
           "login": "danielroe",
@@ -144,29 +145,28 @@
           "avatar_url": "https://avatars.githubusercontent.com/u/28706372?"
         },
         "repo": {
-          "id": 878458624,
-          "name": "made-in-common/beasties",
-          "url": "https://api.github.com/repos/made-in-common/beasties"
+          "id": 71995937,
+          "name": "nuxt/nuxt",
+          "url": "https://api.github.com/repos/nuxt/nuxt"
         },
         "payload": {
-          "repository_id": 878458624,
-          "push_id": 53537550093,
-          "ref": "refs/heads/main",
-          "head": "60805a701e65ee8273cc7fbb4a02c527ce24e5b1",
-          "before": "f3a6470e622cddd8b5b064819bfef6857c9f08ff"
+          "ref": "fix/ssr-streaming-dropped-error-status",
+          "ref_type": "branch",
+          "full_ref": "refs/heads/fix/ssr-streaming-dropped-error-status",
+          "pusher_type": "user"
         },
         "public": true,
-        "created_at": "2026-12-07T12:35:59Z",
+        "created_at": "2026-12-19T15:34:42Z",
         "org": {
-          "id": 359246012,
-          "login": "made-in-common",
+          "id": 23360933,
+          "login": "nuxt",
           "gravatar_id": "",
-          "url": "https://api.github.com/orgs/made-in-common",
-          "avatar_url": "https://avatars.githubusercontent.com/u/359246012?"
+          "url": "https://api.github.com/orgs/nuxt",
+          "avatar_url": "https://avatars.githubusercontent.com/u/23360933?"
         }
       },
       {
-        "id": "22555005930",
+        "id": "24217280622",
         "type": "PullRequestEvent",
         "actor": {
           "id": 28706372,
@@ -177,136 +177,49 @@
           "avatar_url": "https://avatars.githubusercontent.com/u/28706372?"
         },
         "repo": {
-          "id": 71995937,
-          "name": "nuxt/nuxt",
-          "url": "https://api.github.com/repos/nuxt/nuxt"
-        },
-        "payload": {
-          "action": "opened",
-          "number": 37439,
-          "pull_request": {
-            "url": "https://api.github.com/repos/nuxt/nuxt/pulls/37439",
-            "id": 5693815719,
-            "number": 37439,
-            "head": {
-              "ref": "fix-builder-package-name",
-              "sha": "f9f087e8b9c82c6f283d021b197f44696ba4eaf2",
-              "repo": {
-                "id": 71995937,
-                "url": "https://api.github.com/repos/nuxt/nuxt",
-                "name": "nuxt"
-              }
-            },
-            "base": {
-              "ref": "main",
-              "sha": "56cae4adfa334fa8f43f46d7cf894731fa79eea0",
-              "repo": {
-                "id": 71995937,
-                "url": "https://api.github.com/repos/nuxt/nuxt",
-                "name": "nuxt"
-              }
-            }
-          }
-        },
-        "public": true,
-        "created_at": "2026-12-07T14:49:35Z",
-        "org": {
-          "id": 23360933,
-          "login": "nuxt",
-          "gravatar_id": "",
-          "url": "https://api.github.com/orgs/nuxt",
-          "avatar_url": "https://avatars.githubusercontent.com/u/23360933?"
-        }
-      },
-      {
-        "id": "29426594795",
-        "type": "CreateEvent",
-        "actor": {
-          "id": 28706372,
-          "login": "danielroe",
-          "display_login": "danielroe",
-          "gravatar_id": "",
-          "url": "https://api.github.com/users/danielroe",
-          "avatar_url": "https://avatars.githubusercontent.com/u/28706372?"
-        },
-        "repo": {
-          "id": 71995937,
-          "name": "nuxt/nuxt",
-          "url": "https://api.github.com/repos/nuxt/nuxt"
-        },
-        "payload": {
-          "ref": "fix-dev-cold-route-css",
-          "ref_type": "branch",
-          "full_ref": "refs/heads/fix-dev-cold-route-css",
-          "master_branch": "main",
-          "description": "The full-stack Vue framework.",
-          "pusher_type": "user"
-        },
-        "public": true,
-        "created_at": "2026-12-05T19:58:44Z",
-        "org": {
-          "id": 23360933,
-          "login": "nuxt",
-          "gravatar_id": "",
-          "url": "https://api.github.com/orgs/nuxt",
-          "avatar_url": "https://avatars.githubusercontent.com/u/23360933?"
-        }
-      },
-      {
-        "id": "22553659245",
-        "type": "PullRequestEvent",
-        "actor": {
-          "id": 28706372,
-          "login": "danielroe",
-          "display_login": "danielroe",
-          "gravatar_id": "",
-          "url": "https://api.github.com/users/danielroe",
-          "avatar_url": "https://avatars.githubusercontent.com/u/28706372?"
-        },
-        "repo": {
-          "id": 71995937,
-          "name": "nuxt/nuxt",
-          "url": "https://api.github.com/repos/nuxt/nuxt"
+          "id": 257485422,
+          "name": "vitejs/vite",
+          "url": "https://api.github.com/repos/vitejs/vite"
         },
         "payload": {
           "action": "merged",
-          "number": 37436,
+          "number": 24512,
           "pull_request": {
-            "url": "https://api.github.com/repos/nuxt/nuxt/pulls/37436",
-            "id": 5689905749,
-            "number": 37436,
+            "url": "https://api.github.com/repos/vitejs/vite/pulls/24512",
+            "id": 5907130546,
+            "number": 24512,
             "head": {
-              "ref": "fix/dev-vite-cors",
-              "sha": "85e0bf1d8c97d927ac39d26ae50fa5a39cf400ca",
+              "ref": "perf/inject-ssr-flag",
+              "sha": "7f04fb6710a0c9abd5aa2a32e11389d5d13af921",
               "repo": {
-                "id": 71995937,
-                "url": "https://api.github.com/repos/nuxt/nuxt",
-                "name": "nuxt"
+                "id": 346714600,
+                "url": "https://api.github.com/repos/danielroe/vite",
+                "name": "vite"
               }
             },
             "base": {
               "ref": "main",
-              "sha": "f5ef7d4a31211637bce844e3ae1e08f61cec391e",
+              "sha": "e89f649086e1fe3b5a8fa73185bffafdae01ed41",
               "repo": {
-                "id": 71995937,
-                "url": "https://api.github.com/repos/nuxt/nuxt",
-                "name": "nuxt"
+                "id": 257485422,
+                "url": "https://api.github.com/repos/vitejs/vite",
+                "name": "vite"
               }
             }
           }
         },
         "public": true,
-        "created_at": "2026-12-07T14:24:09Z",
+        "created_at": "2026-12-21T06:57:20Z",
         "org": {
-          "id": 23360933,
-          "login": "nuxt",
+          "id": 65625612,
+          "login": "vitejs",
           "gravatar_id": "",
-          "url": "https://api.github.com/orgs/nuxt",
-          "avatar_url": "https://avatars.githubusercontent.com/u/23360933?"
+          "url": "https://api.github.com/orgs/vitejs",
+          "avatar_url": "https://avatars.githubusercontent.com/u/65625612?"
         }
       },
       {
-        "id": "29423872394",
+        "id": "30832818699",
         "type": "DeleteEvent",
         "actor": {
           "id": 28706372,
@@ -322,13 +235,13 @@
           "url": "https://api.github.com/repos/nuxt/nuxt"
         },
         "payload": {
-          "ref": "chore/4x-minor-deps",
+          "ref": "perf/build-startup",
           "ref_type": "branch",
-          "full_ref": "refs/heads/chore/4x-minor-deps",
+          "full_ref": "refs/heads/perf/build-startup",
           "pusher_type": "user"
         },
         "public": true,
-        "created_at": "2026-12-07T11:04:42Z",
+        "created_at": "2026-12-19T16:03:17Z",
         "org": {
           "id": 23360933,
           "login": "nuxt",
@@ -338,8 +251,8 @@
         }
       },
       {
-        "id": "22549978233",
-        "type": "PullRequestEvent",
+        "id": "30829906226",
+        "type": "DeleteEvent",
         "actor": {
           "id": 28706372,
           "login": "danielroe",
@@ -349,39 +262,44 @@
           "avatar_url": "https://avatars.githubusercontent.com/u/28706372?"
         },
         "repo": {
-          "id": 71995937,
-          "name": "nuxt/nuxt",
-          "url": "https://api.github.com/repos/nuxt/nuxt"
+          "id": 777971531,
+          "name": "danielroe/unjs-nitro",
+          "url": "https://api.github.com/repos/danielroe/unjs-nitro"
         },
         "payload": {
-          "action": "opened",
-          "number": 37438,
-          "pull_request": {
-            "url": "https://api.github.com/repos/nuxt/nuxt/pulls/37438",
-            "id": 5692928135,
-            "number": 37438,
-            "head": {
-              "ref": "fix-kit-runtime-config-arrays",
-              "sha": "172b823709d07b74945a40a85085da275dbea367",
-              "repo": {
-                "id": 71995937,
-                "url": "https://api.github.com/repos/nuxt/nuxt",
-                "name": "nuxt"
-              }
-            },
-            "base": {
-              "ref": "main",
-              "sha": "f5ef7d4a31211637bce844e3ae1e08f61cec391e",
-              "repo": {
-                "id": 71995937,
-                "url": "https://api.github.com/repos/nuxt/nuxt",
-                "name": "nuxt"
-              }
-            }
-          }
+          "ref": "nitro-trace-node",
+          "ref_type": "branch",
+          "full_ref": "refs/heads/nitro-trace-node",
+          "pusher_type": "user"
         },
         "public": true,
-        "created_at": "2026-12-07T14:00:36Z",
+        "created_at": "2026-12-19T23:53:14Z"
+      },
+      {
+        "id": "30827442609",
+        "type": "PushEvent",
+        "actor": {
+          "id": 28706372,
+          "login": "danielroe",
+          "display_login": "danielroe",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/danielroe",
+          "avatar_url": "https://avatars.githubusercontent.com/u/28706372?"
+        },
+        "repo": {
+          "id": 760091517,
+          "name": "nuxt/fonts",
+          "url": "https://api.github.com/repos/nuxt/fonts"
+        },
+        "payload": {
+          "repository_id": 760091517,
+          "push_id": 55553623525,
+          "ref": "refs/heads/main",
+          "head": "682155a45d31faa5b98c5ad2e4eb0ec4b9f1cb8a",
+          "before": "3aabb13a4d6c0addc04593a0a6fce7272eda2b5d"
+        },
+        "public": true,
+        "created_at": "2026-12-19T23:20:55Z",
         "org": {
           "id": 23360933,
           "login": "nuxt",
@@ -389,6 +307,31 @@
           "url": "https://api.github.com/orgs/nuxt",
           "avatar_url": "https://avatars.githubusercontent.com/u/23360933?"
         }
+      },
+      {
+        "id": "30826435602",
+        "type": "DeleteEvent",
+        "actor": {
+          "id": 28706372,
+          "login": "danielroe",
+          "display_login": "danielroe",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/danielroe",
+          "avatar_url": "https://avatars.githubusercontent.com/u/28706372?"
+        },
+        "repo": {
+          "id": 668326549,
+          "name": "danielroe/vite-plugin-vue",
+          "url": "https://api.github.com/repos/danielroe/vite-plugin-vue"
+        },
+        "payload": {
+          "ref": "fix-environment-sourcemap",
+          "ref_type": "branch",
+          "full_ref": "refs/heads/fix-environment-sourcemap",
+          "pusher_type": "user"
+        },
+        "public": true,
+        "created_at": "2026-12-19T23:52:42Z"
       }
     ]
   }

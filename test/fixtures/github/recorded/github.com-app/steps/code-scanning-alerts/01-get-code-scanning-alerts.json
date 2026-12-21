@@ -6,10 +6,10 @@
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"c385b40b16e25890529120f926cadaccfbe961d370dd23eb384003d72fb1fe06\"",
+      "etag": "W/\"e3201bef40686b00bae2a59e73dfbe56345d31a186061b31ce8700eef830b3f7\"",
       "x-ratelimit-limit": "5000",
-      "x-ratelimit-remaining": "4893",
-      "x-ratelimit-reset": "1796661683",
+      "x-ratelimit-remaining": "4945",
+      "x-ratelimit-reset": "1797857937",
       "x-ratelimit-resource": "core"
     },
     "body": [
@@ -44,7 +44,7 @@
         "tool": {
           "name": "CodeQL",
           "guid": null,
-          "version": "2.27.3"
+          "version": "2.27.7"
         },
         "most_recent_instance": {
           "ref": "refs/heads/main",

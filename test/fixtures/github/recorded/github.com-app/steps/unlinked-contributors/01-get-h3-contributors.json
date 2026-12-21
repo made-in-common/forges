@@ -7,10 +7,10 @@
     "status": 200,
     "headers": {
       "link": "<https://api.github.com/repositories/313641207/contributors?anon=1&per_page=30&page=2>; rel=\"next\", <https://api.github.com/repositories/313641207/contributors?anon=1&per_page=30&page=8>; rel=\"last\"",
-      "etag": "W/\"e0921d48b1defb42057efb067ea0e33015f16bef4a7a8ca6bcbeb5c2ab97d49b\"",
+      "etag": "W/\"ce1b13e28916b3caeda9a49445b99e3a926dfef9bbd29fce2481444ff2b91c04\"",
       "x-ratelimit-limit": "5000",
       "x-ratelimit-remaining": "4991",
-      "x-ratelimit-reset": "1797286129",
+      "x-ratelimit-reset": "1797857937",
       "x-ratelimit-resource": "core"
     },
     "body": [
@@ -34,7 +34,7 @@
         "type": "User",
         "user_view_type": "public",
         "site_admin": false,
-        "contributions": 994
+        "contributions": 996
       },
       {
         "login": "renovate[bot]",
@@ -78,7 +78,7 @@
         "type": "User",
         "user_view_type": "public",
         "site_admin": false,
-        "contributions": 62
+        "contributions": 64
       },
       {
         "login": "danielroe",
@@ -213,6 +213,28 @@
         "contributions": 11
       },
       {
+        "login": "sandros94",
+        "id": 13056429,
+        "node_id": "REDACTED",
+        "avatar_url": "https://avatars.githubusercontent.com/u/13056429?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/sandros94",
+        "html_url": "https://github.com/sandros94",
+        "followers_url": "https://api.github.com/users/sandros94/followers",
+        "following_url": "https://api.github.com/users/sandros94/following{/other_user}",
+        "gists_url": "https://api.github.com/users/sandros94/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/sandros94/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/sandros94/subscriptions",
+        "organizations_url": "https://api.github.com/users/sandros94/orgs",
+        "repos_url": "https://api.github.com/users/sandros94/repos",
+        "events_url": "https://api.github.com/users/sandros94/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/sandros94/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false,
+        "contributions": 11
+      },
+      {
         "email": "redacted@example.invalid",
         "name": "Sébastien Chopin",
         "type": "Anonymous",
@@ -235,28 +257,6 @@
         "repos_url": "https://api.github.com/users/Barbapapazes/repos",
         "events_url": "https://api.github.com/users/Barbapapazes/events{/privacy}",
         "received_events_url": "https://api.github.com/users/Barbapapazes/received_events",
-        "type": "User",
-        "user_view_type": "public",
-        "site_admin": false,
-        "contributions": 8
-      },
-      {
-        "login": "sandros94",
-        "id": 13056429,
-        "node_id": "REDACTED",
-        "avatar_url": "https://avatars.githubusercontent.com/u/13056429?v=4",
-        "gravatar_id": "",
-        "url": "https://api.github.com/users/sandros94",
-        "html_url": "https://github.com/sandros94",
-        "followers_url": "https://api.github.com/users/sandros94/followers",
-        "following_url": "https://api.github.com/users/sandros94/following{/other_user}",
-        "gists_url": "https://api.github.com/users/sandros94/gists{/gist_id}",
-        "starred_url": "https://api.github.com/users/sandros94/starred{/owner}{/repo}",
-        "subscriptions_url": "https://api.github.com/users/sandros94/subscriptions",
-        "organizations_url": "https://api.github.com/users/sandros94/orgs",
-        "repos_url": "https://api.github.com/users/sandros94/repos",
-        "events_url": "https://api.github.com/users/sandros94/events{/privacy}",
-        "received_events_url": "https://api.github.com/users/sandros94/received_events",
         "type": "User",
         "user_view_type": "public",
         "site_admin": false,

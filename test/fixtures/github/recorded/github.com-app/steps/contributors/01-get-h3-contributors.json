@@ -6,11 +6,11 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://api.github.com/repositories/313641207/contributors?per_page=3&page=2>; rel=\"next\", <https://api.github.com/repositories/313641207/contributors?per_page=3&page=70>; rel=\"last\"",
-      "etag": "W/\"80cf587cead725cb3e99ca0cbf88af501724b45d795a23e47704eec7f47b6e6b\"",
+      "link": "<https://api.github.com/repositories/313641207/contributors?per_page=3&page=2>; rel=\"next\", <https://api.github.com/repositories/313641207/contributors?per_page=3&page=72>; rel=\"last\"",
+      "etag": "W/\"97fba74a5ab3e42018c7adafd8b7bdbed311f3ed2b60281c19b622bff4987fae\"",
       "x-ratelimit-limit": "5000",
       "x-ratelimit-remaining": "4992",
-      "x-ratelimit-reset": "1797286129",
+      "x-ratelimit-reset": "1797857937",
       "x-ratelimit-resource": "core"
     },
     "body": [
@@ -34,7 +34,7 @@
         "type": "User",
         "user_view_type": "public",
         "site_admin": false,
-        "contributions": 994
+        "contributions": 996
       },
       {
         "login": "renovate[bot]",
@@ -78,7 +78,7 @@
         "type": "User",
         "user_view_type": "public",
         "site_admin": false,
-        "contributions": 62
+        "contributions": 64
       }
     ]
   }

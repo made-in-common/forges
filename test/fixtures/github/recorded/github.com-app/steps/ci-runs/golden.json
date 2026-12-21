@@ -10,29 +10,29 @@
           "owner": "h3js",
           "name": "h3"
         },
-        "id": "49151507968"
+        "id": "50763075080"
       },
       "name": "ci",
-      "state": "failure",
+      "state": "success",
       "stateRaw": "completed",
-      "number": "5014",
+      "number": "5058",
       "eventRaw": "pull_request",
-      "branch": "docs/validated-query-ambiguity-1567",
-      "sha": "6abae291c3887709d0eadb75277397d0118515e2",
-      "url": "https://github.com/h3js/h3/actions/runs/49151507968",
+      "branch": "fix/timing-validate-before-callback",
+      "sha": "0109cd6d4c9bb507577d7bd336c8c261b48c1382",
+      "url": "https://github.com/h3js/h3/actions/runs/50763075080",
       "actor": {
         "forge": "github",
         "instance": "github.com",
-        "login": "pi0x",
-        "id": "286783767",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?v=4",
-        "url": "https://github.com/pi0x",
+        "login": "obaseyi2",
+        "id": "190392151",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/190392151?v=4",
+        "url": "https://github.com/obaseyi2",
         "typeRaw": "User",
         "isBotHint": false
       },
-      "createdAt": "2026-12-13T19:10:42.000Z",
-      "startedAt": "2026-12-13T19:10:42.000Z",
-      "completedAt": "2026-12-13T19:10:42.000Z"
+      "createdAt": "2026-12-21T08:45:48.000Z",
+      "startedAt": "2026-12-21T08:45:48.000Z",
+      "completedAt": "2026-12-21T08:47:03.000Z"
     },
     {
       "ref": {
@@ -44,74 +44,74 @@
           "owner": "h3js",
           "name": "h3"
         },
-        "id": "49151507945"
-      },
-      "name": "autofix.ci",
-      "state": "failure",
-      "stateRaw": "completed",
-      "number": "4521",
-      "eventRaw": "pull_request",
-      "branch": "docs/validated-query-ambiguity-1567",
-      "sha": "6abae291c3887709d0eadb75277397d0118515e2",
-      "url": "https://github.com/h3js/h3/actions/runs/49151507945",
-      "actor": {
-        "forge": "github",
-        "instance": "github.com",
-        "login": "pi0x",
-        "id": "286783767",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?v=4",
-        "url": "https://github.com/pi0x",
-        "typeRaw": "User",
-        "isBotHint": false
-      },
-      "createdAt": "2026-12-13T19:10:42.000Z",
-      "startedAt": "2026-12-13T19:10:42.000Z",
-      "completedAt": "2026-12-13T19:10:42.000Z"
-    },
-    {
-      "ref": {
-        "forge": "github",
-        "instance": "github.com",
-        "repo": {
-          "forge": "github",
-          "instance": "github.com",
-          "owner": "h3js",
-          "name": "h3"
-        },
-        "id": "49136276417"
+        "id": "50763075062"
       },
       "name": "autofix.ci",
       "state": "success",
       "stateRaw": "completed",
-      "number": "4520",
+      "number": "4565",
       "eventRaw": "pull_request",
-      "branch": "fix/keep-handler-cache-control",
-      "sha": "c3a13fdc83046a1b79e61ab1cef7fb289e585495",
-      "url": "https://github.com/h3js/h3/actions/runs/49136276417",
+      "branch": "fix/timing-validate-before-callback",
+      "sha": "0109cd6d4c9bb507577d7bd336c8c261b48c1382",
+      "url": "https://github.com/h3js/h3/actions/runs/50763075062",
       "actor": {
         "forge": "github",
         "instance": "github.com",
-        "login": "pi0x",
-        "id": "286783767",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?v=4",
-        "url": "https://github.com/pi0x",
+        "login": "obaseyi2",
+        "id": "190392151",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/190392151?v=4",
+        "url": "https://github.com/obaseyi2",
         "typeRaw": "User",
         "isBotHint": false
       },
-      "createdAt": "2026-12-13T16:47:24.000Z",
-      "startedAt": "2026-12-13T16:47:24.000Z",
-      "completedAt": "2026-12-13T16:47:46.000Z"
+      "createdAt": "2026-12-21T08:45:48.000Z",
+      "startedAt": "2026-12-21T08:45:48.000Z",
+      "completedAt": "2026-12-21T08:46:08.000Z"
+    },
+    {
+      "ref": {
+        "forge": "github",
+        "instance": "github.com",
+        "repo": {
+          "forge": "github",
+          "instance": "github.com",
+          "owner": "h3js",
+          "name": "h3"
+        },
+        "id": "50474596136"
+      },
+      "name": "autofix.ci",
+      "state": "success",
+      "stateRaw": "completed",
+      "number": "4564",
+      "eventRaw": "pull_request",
+      "branch": "fix/iterable-string-source",
+      "sha": "47045f257f9350932e55c605c38708670ee0bffe",
+      "url": "https://github.com/h3js/h3/actions/runs/50474596136",
+      "actor": {
+        "forge": "github",
+        "instance": "github.com",
+        "login": "obaseyi2",
+        "id": "190392151",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/190392151?v=4",
+        "url": "https://github.com/obaseyi2",
+        "typeRaw": "User",
+        "isBotHint": false
+      },
+      "createdAt": "2026-12-19T10:09:47.000Z",
+      "startedAt": "2026-12-19T10:09:47.000Z",
+      "completedAt": "2026-12-19T10:10:27.000Z"
     }
   ],
-  "total": 2588,
+  "total": 2251,
   "cursor": {
     "nextUrl": "https://api.github.com/repositories/313641207/actions/runs?per_page=3&page=2",
-    "etag": "W/\"46d757e796b21858456d9239faad569737d8c3bf7f39102cee5ac3c7c3d3b7aa\""
+    "etag": "W/\"73407193b0118635b9ac2381bff3f682430f9900d7c71609509254047d66b0ef\""
   },
-  "etag": "W/\"46d757e796b21858456d9239faad569737d8c3bf7f39102cee5ac3c7c3d3b7aa\"",
+  "etag": "W/\"73407193b0118635b9ac2381bff3f682430f9900d7c71609509254047d66b0ef\"",
   "rateLimit": {
     "limit": 5000,
-    "remaining": 4965,
+    "remaining": 4963,
     "resetAt": "<now>",
     "resource": "core"
   }

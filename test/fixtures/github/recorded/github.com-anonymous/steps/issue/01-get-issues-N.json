@@ -6,10 +6,10 @@
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"513b422955b2885b7a81192f817feeeb2d2b21ceac271ec37ea1389b6df2ca9c\"",
+      "etag": "W/\"a08c93c7647e3ddda87ccadb0a636612d3970fe0f733ae2cdace194620113e61\"",
       "x-ratelimit-limit": "60",
-      "x-ratelimit-remaining": "10",
-      "x-ratelimit-reset": "1796660419",
+      "x-ratelimit-remaining": "16",
+      "x-ratelimit-reset": "1797856325",
       "x-ratelimit-resource": "core"
     },
     "body": {
@@ -54,7 +54,7 @@
       "updated_at": "2026-09-28T22:20:48Z",
       "closed_at": "2026-09-28T22:20:48Z",
       "assignee": null,
-      "author_association": "CONTRIBUTOR",
+      "author_association": "COLLABORATOR",
       "issue_field_values": [],
       "type": null,
       "status": null,

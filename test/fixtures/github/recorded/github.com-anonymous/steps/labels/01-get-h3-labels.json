@@ -7,12 +7,24 @@
     "status": 200,
     "headers": {
       "link": "<https://api.github.com/repositories/313641207/labels?per_page=3&page=2>; rel=\"next\", <https://api.github.com/repositories/313641207/labels?per_page=3&page=14>; rel=\"last\"",
-      "etag": "W/\"1c1f0a874f0c88e2b75d8c05ed0dbac7586cfda13656082884abca8933aa490e\"",
+      "etag": "W/\"d4712d2ce6f51afe09b66a744294e45d7e8a9953b18eab0a616b0be3c6f84cd9\"",
       "x-ratelimit-limit": "60",
-      "x-ratelimit-remaining": "57",
-      "x-ratelimit-reset": "1791733890"
+      "x-ratelimit-remaining": "55",
+      "x-ratelimit-reset": "1797856325",
+      "x-ratelimit-resource": "core"
     },
     "body": [
+      {
+        "id": 13382285060,
+        "node_id": "LA_kwDOErHI988AAAADHaV3BA",
+        "url": "https://api.github.com/repos/h3js/h3/labels/auto-closed",
+        "name": "auto-closed",
+        "color": "ededed",
+        "default": false,
+        "description": null,
+        "archived_at": null,
+        "archived_by": null
+      },
       {
         "id": 5793779354,
         "node_id": "LA_kwDOErHI988AAAABWVYOmg",
@@ -32,17 +44,6 @@
         "color": "d73a4a",
         "default": true,
         "description": "Something isn't working",
-        "archived_at": null,
-        "archived_by": null
-      },
-      {
-        "id": 8937778092,
-        "node_id": "LA_kwDOErHI988AAAACFLurrA",
-        "url": "https://api.github.com/repos/h3js/h3/labels/bun",
-        "name": "bun",
-        "color": "abb080",
-        "default": false,
-        "description": "",
         "archived_at": null,
         "archived_by": null
       }

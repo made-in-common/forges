@@ -103,15 +103,15 @@
       "completedAt": "2026-11-10T15:48:36.000Z"
     }
   ],
-  "total": 131,
+  "total": 122,
   "cursor": {
     "nextUrl": "https://api.github.com/repositories/313641207/actions/runs?branch=main&status=failure&per_page=3&page=2",
-    "etag": "W/\"9f430fc44614a0e457dcf9d57a1c44db4f15def9a4a9bda49358f6db0f381ac7\""
+    "etag": "W/\"5ae5d31bab1c46677aacd4569a042f6d18797b95b0e6015ae862091486d918af\""
   },
-  "etag": "W/\"9f430fc44614a0e457dcf9d57a1c44db4f15def9a4a9bda49358f6db0f381ac7\"",
+  "etag": "W/\"5ae5d31bab1c46677aacd4569a042f6d18797b95b0e6015ae862091486d918af\"",
   "rateLimit": {
     "limit": 5000,
-    "remaining": 4964,
+    "remaining": 4962,
     "resetAt": "<now>",
     "resource": "core"
   }

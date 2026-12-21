@@ -1,21 +1,21 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://api.github.com/repos/h3js/h3/commits/86af9e2cb659eafebebfa5b07c56e65852082e21/status?per_page=100"
+    "url": "https://api.github.com/repos/h3js/h3/commits/9e93af186d9702c94a3235da52f98b352a68934d/status?per_page=100"
   },
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"27d35b88292df78bce38f74a6f0ba2d1763f81f5423e4ca7d03929c33420a1ec\"",
+      "etag": "W/\"d28194e234c84fff1445e0330a7f527ae87f0562e653d7adb86a08020921cec1\"",
       "x-ratelimit-limit": "60",
-      "x-ratelimit-remaining": "11",
-      "x-ratelimit-reset": "1796660419",
+      "x-ratelimit-remaining": "17",
+      "x-ratelimit-reset": "1797856325",
       "x-ratelimit-resource": "core"
     },
     "body": {
       "state": "pending",
       "statuses": [],
-      "sha": "86af9e2cb659eafebebfa5b07c56e65852082e21",
+      "sha": "9e93af186d9702c94a3235da52f98b352a68934d",
       "total_count": 0,
       "repository": {
         "id": 313641207,
@@ -85,8 +85,8 @@
         "releases_url": "https://api.github.com/repos/h3js/h3/releases{/id}",
         "deployments_url": "https://api.github.com/repos/h3js/h3/deployments"
       },
-      "commit_url": "https://api.github.com/repos/h3js/h3/commits/86af9e2cb659eafebebfa5b07c56e65852082e21",
-      "url": "https://api.github.com/repos/h3js/h3/commits/86af9e2cb659eafebebfa5b07c56e65852082e21/status"
+      "commit_url": "https://api.github.com/repos/h3js/h3/commits/9e93af186d9702c94a3235da52f98b352a68934d",
+      "url": "https://api.github.com/repos/h3js/h3/commits/9e93af186d9702c94a3235da52f98b352a68934d/status"
     }
   }
 }

@@ -9,10 +9,78 @@
       "link": "<https://pushin.eu/api/v1/repos/pjullrich/pushin-cli/pulls?page=2&per_page=10&state=closed>; rel=\"next\"",
       "x-ratelimit-limit": "5000",
       "x-ratelimit-remaining": "4982",
-      "x-ratelimit-reset": "1797285600",
+      "x-ratelimit-reset": "1797854400",
       "x-ratelimit-resource": "core"
     },
     "body": [
+      {
+        "id": 13643,
+        "state": "closed",
+        "user": {
+          "id": 2,
+          "type": "User",
+          "login": "pjullrich",
+          "html_url": "https://pushin.eu/pjullrich",
+          "avatar_url": "https://cdn.pushin.eu/-/avatars/u_033jgKZKCNGC2kCrD0IBBG/72d51f75",
+          "node_id": "REDACTED"
+        },
+        "number": 31,
+        "title": "Add OS-aware pun update command",
+        "head": {
+          "sha": "82760541a08113c92c0d5daa9ffe6ca3db28e6e6",
+          "ref": "info/pun-655-cli-update"
+        },
+        "base": {
+          "ref": "main"
+        },
+        "body": null,
+        "labels": [],
+        "url": "https://pushin.eu/api/v1/repos/pjullrich/pushin-cli/pulls/31",
+        "updated_at": "2026-12-17T11:18:56.665734Z",
+        "merged": true,
+        "created_at": "2026-12-16T19:15:14.938376Z",
+        "draft": false,
+        "merged_at": "2026-12-17T11:18:56.640258Z",
+        "closed_at": null,
+        "merge_commit_sha": "a8324a2f186f2f9a07b672469c37d562c51927ff",
+        "html_url": "https://pushin.eu/pjullrich/pushin-cli/pulls/31",
+        "issue_url": "https://pushin.eu/api/v1/repos/pjullrich/pushin-cli/issues/31",
+        "node_id": "iss_035FqH6EDfFIhoyautHBxr"
+      },
+      {
+        "id": 13642,
+        "state": "closed",
+        "user": {
+          "id": 2,
+          "type": "User",
+          "login": "pjullrich",
+          "html_url": "https://pushin.eu/pjullrich",
+          "avatar_url": "https://cdn.pushin.eu/-/avatars/u_033jgKZKCNGC2kCrD0IBBG/72d51f75",
+          "node_id": "REDACTED"
+        },
+        "number": 30,
+        "title": "Add pr merge command",
+        "head": {
+          "sha": "345a7584ba1b38601020c1a8589728a9c209fd33",
+          "ref": "info/pun-669-add-merge-pr-action-to-api"
+        },
+        "base": {
+          "ref": "main"
+        },
+        "body": null,
+        "labels": [],
+        "url": "https://pushin.eu/api/v1/repos/pjullrich/pushin-cli/pulls/30",
+        "updated_at": "2026-12-17T11:11:20.079749Z",
+        "merged": true,
+        "created_at": "2026-12-16T19:14:58.827956Z",
+        "draft": false,
+        "merged_at": "2026-12-17T11:11:20.038599Z",
+        "closed_at": null,
+        "merge_commit_sha": "88bcd81e9d0156a6e9e005e63d150a8bb30adf72",
+        "html_url": "https://pushin.eu/pjullrich/pushin-cli/pulls/30",
+        "issue_url": "https://pushin.eu/api/v1/repos/pjullrich/pushin-cli/issues/30",
+        "node_id": "iss_035FqGgtiQ1sGP2KUE95nJ"
+      },
       {
         "id": 13350,
         "state": "closed",
@@ -30,10 +98,10 @@
           "sha": "08365126b0605c05dd214da1fb15aacedd52efcf",
           "ref": "info/pun-655-cli-update"
         },
-        "body": null,
         "base": {
           "ref": "main"
         },
+        "body": null,
         "labels": [],
         "url": "https://pushin.eu/api/v1/repos/pjullrich/pushin-cli/pulls/28",
         "updated_at": "2026-12-09T19:59:51.980757Z",
@@ -64,10 +132,10 @@
           "sha": "ca5b8447ff0824e87cb84bf41b383ef5bd5166b4",
           "ref": "explicit-github-import"
         },
-        "body": null,
         "base": {
           "ref": "main"
         },
+        "body": null,
         "labels": [],
         "url": "https://pushin.eu/api/v1/repos/pjullrich/pushin-cli/pulls/27",
         "updated_at": "2026-12-02T18:24:52.176889Z",
@@ -98,10 +166,10 @@
           "sha": "1979d1b01f0090200fdec9caa7e65b1dde0dd620",
           "ref": "info/pun-513-pun-import-from-tangled-tangled-importer"
         },
-        "body": null,
         "base": {
           "ref": "main"
         },
+        "body": null,
         "labels": [],
         "url": "https://pushin.eu/api/v1/repos/pjullrich/pushin-cli/pulls/26",
         "updated_at": "2026-12-02T17:54:22.752975Z",
@@ -132,10 +200,10 @@
           "sha": "9fc0f0c235ed56ea5a00bba433be2d762225657f",
           "ref": "info/pun-510-pun-import-from-gitlab-gitlab-importer"
         },
-        "body": null,
         "base": {
           "ref": "main"
         },
+        "body": null,
         "labels": [],
         "url": "https://pushin.eu/api/v1/repos/pjullrich/pushin-cli/pulls/25",
         "updated_at": "2026-12-02T14:11:56.532950Z",
@@ -166,10 +234,10 @@
           "sha": "dd2662af1a3a5b5e047bd7c076f0e94212e9b6a0",
           "ref": "info/pun-512-pun-import-from-gitea-gitea-importer"
         },
-        "body": null,
         "base": {
           "ref": "main"
         },
+        "body": null,
         "labels": [],
         "url": "https://pushin.eu/api/v1/repos/pjullrich/pushin-cli/pulls/24",
         "updated_at": "2026-12-02T13:06:50.794673Z",
@@ -200,10 +268,10 @@
           "sha": null,
           "ref": "info/pun-425-actions-permissions"
         },
-        "body": null,
         "base": {
           "ref": "main"
         },
+        "body": null,
         "labels": [],
         "url": "https://pushin.eu/api/v1/repos/pjullrich/pushin-cli/pulls/23",
         "updated_at": "2026-12-02T09:19:18.426009Z",
@@ -234,10 +302,10 @@
           "sha": "0770b6a085930834f8c7a7743adab7429dd0f045",
           "ref": "actions-values-catalog"
         },
-        "body": null,
         "base": {
           "ref": "main"
         },
+        "body": null,
         "labels": [],
         "url": "https://pushin.eu/api/v1/repos/pjullrich/pushin-cli/pulls/22",
         "updated_at": "2026-12-02T09:19:39.388908Z",
@@ -268,10 +336,10 @@
           "sha": "cdcdf8ba5eef488ed0ba410d52874f1f2bfbcd8b",
           "ref": "actions-permissions-catalog"
         },
-        "body": null,
         "base": {
           "ref": "main"
         },
+        "body": null,
         "labels": [],
         "url": "https://pushin.eu/api/v1/repos/pjullrich/pushin-cli/pulls/21",
         "updated_at": "2026-12-02T09:15:17.164570Z",
@@ -284,74 +352,6 @@
         "html_url": "https://pushin.eu/pjullrich/pushin-cli/pulls/21",
         "issue_url": "https://pushin.eu/api/v1/repos/pjullrich/pushin-cli/issues/21",
         "node_id": "iss_0357ciZMVzv47IqrZb8gqr"
-      },
-      {
-        "id": 11641,
-        "state": "closed",
-        "user": {
-          "id": 2,
-          "type": "User",
-          "login": "pjullrich",
-          "html_url": "https://pushin.eu/pjullrich",
-          "avatar_url": "https://cdn.pushin.eu/-/avatars/u_033jgKZKCNGC2kCrD0IBBG/72d51f75",
-          "node_id": "REDACTED"
-        },
-        "number": 20,
-        "title": "Add Forgejo Importer",
-        "head": {
-          "sha": "eeafad368033f021c32d0be3c8a2aedb79f6026c",
-          "ref": "info/pun-511-pun-import-from-forgejo-forgejo-importer"
-        },
-        "body": null,
-        "base": {
-          "ref": "main"
-        },
-        "labels": [],
-        "url": "https://pushin.eu/api/v1/repos/pjullrich/pushin-cli/pulls/20",
-        "updated_at": "2026-12-02T09:19:10.150280Z",
-        "merged": true,
-        "created_at": "2026-12-02T09:10:09.047746Z",
-        "draft": false,
-        "merged_at": "2026-12-02T09:19:10.121381Z",
-        "closed_at": null,
-        "merge_commit_sha": "29006f313e59bed5dfd83add60dc3e028928927a",
-        "html_url": "https://pushin.eu/pjullrich/pushin-cli/pulls/20",
-        "issue_url": "https://pushin.eu/api/v1/repos/pjullrich/pushin-cli/issues/20",
-        "node_id": "iss_0357cg8Tpy9h8AmVfQnLgB"
-      },
-      {
-        "id": 11622,
-        "state": "closed",
-        "user": {
-          "id": 2,
-          "type": "User",
-          "login": "pjullrich",
-          "html_url": "https://pushin.eu/pjullrich",
-          "avatar_url": "https://cdn.pushin.eu/-/avatars/u_033jgKZKCNGC2kCrD0IBBG/72d51f75",
-          "node_id": "REDACTED"
-        },
-        "number": 19,
-        "title": "Add Forgejo Importer",
-        "head": {
-          "sha": "eeafad368033f021c32d0be3c8a2aedb79f6026c",
-          "ref": "info/pun-511-pun-import-from-forgejo-forgejo-importer"
-        },
-        "body": null,
-        "base": {
-          "ref": "main"
-        },
-        "labels": [],
-        "url": "https://pushin.eu/api/v1/repos/pjullrich/pushin-cli/pulls/19",
-        "updated_at": "2026-12-01T16:41:13.020914Z",
-        "merged": true,
-        "created_at": "2026-12-01T16:38:54.527749Z",
-        "draft": false,
-        "merged_at": "2026-12-01T16:41:12.993079Z",
-        "closed_at": null,
-        "merge_commit_sha": "92b9d589a4c8b0a1abaf9f78529453d49e27d0db",
-        "html_url": "https://pushin.eu/pjullrich/pushin-cli/pulls/19",
-        "issue_url": "https://pushin.eu/api/v1/repos/pjullrich/pushin-cli/issues/19",
-        "node_id": "iss_0357ELv5DupkHHCcPwrcs2"
       }
     ]
   }

@@ -6,10 +6,10 @@
   "response": {
     "status": 302,
     "headers": {
-      "location": "https://s3.fr-par.scw.cloud/fg-par-bucket-prod-app/releases/repo_033o8EKVVoQNFqACnKgHgy/rel_035BsBJFKdkAmoW5SxmYt7/rast_035BsBSVOhiA2MmTNkDLwP?response-content-disposition=attachment%3B+filename%3D%22checksums.txt%22&response-content-type=text%2Fplain&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=REDACTED&X-Amz-Date=20261214T210800Z&X-Amz-Expires=300&X-Amz-SignedHeaders=host&X-Amz-Signature=REDACTED",
+      "location": "https://s3.fr-par.scw.cloud/fg-par-bucket-prod-app/releases/repo_033o8EKVVoQNFqACnKgHgy/rel_035BsBJFKdkAmoW5SxmYt7/rast_035BsBSVOhiA2MmTNkDLwP?response-content-disposition=attachment%3B+filename%3D%22checksums.txt%22&response-content-type=application%2Foctet-stream&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=REDACTED&X-Amz-Date=20261221T115811Z&X-Amz-Expires=300&X-Amz-SignedHeaders=host&X-Amz-Signature=REDACTED",
       "x-ratelimit-limit": "5000",
       "x-ratelimit-remaining": "4966",
-      "x-ratelimit-reset": "1797285600",
+      "x-ratelimit-reset": "1797854400",
       "x-ratelimit-resource": "core"
     }
   }

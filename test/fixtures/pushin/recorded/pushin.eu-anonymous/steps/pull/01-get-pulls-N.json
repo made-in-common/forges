@@ -8,7 +8,7 @@
     "headers": {
       "x-ratelimit-limit": "90",
       "x-ratelimit-remaining": "86",
-      "x-ratelimit-reset": "1797285600",
+      "x-ratelimit-reset": "1797854400",
       "x-ratelimit-resource": "core"
     },
     "body": {
@@ -25,13 +25,13 @@
       "number": 1,
       "title": "test pr",
       "head": {
-        "sha": null,
+        "sha": "e8b817265b1b9d09b39dc569dd48a51102ead0d7",
         "ref": "test/pr"
       },
-      "body": "here we go",
       "base": {
         "ref": "main"
       },
+      "body": "here we go",
       "labels": [],
       "url": "https://pushin.eu/api/v1/repos/danielroe/roe.dev-test/pulls/1",
       "updated_at": "2026-10-11T12:35:03.554239Z",

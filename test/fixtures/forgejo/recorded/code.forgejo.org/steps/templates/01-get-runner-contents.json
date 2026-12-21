@@ -406,9 +406,9 @@
       {
         "name": "go.mod",
         "path": "go.mod",
-        "sha": "2d1b1442107dc71dbed71122933d865d25467af7",
-        "last_commit_sha": "e5c5a19665648550c01eec099e030e2dba4c3a69",
-        "last_commit_when": "2026-12-12T01:52:34Z",
+        "sha": "b1f0a61d76d39aba12e9adad7852dac08ae6d956",
+        "last_commit_sha": "ee07b0956f4c8d2159bf21384d943aafeac3aa48",
+        "last_commit_when": "2026-12-21T11:02:33Z",
         "type": "file",
         "size": 3641,
         "encoding": null,
@@ -416,21 +416,21 @@
         "target": null,
         "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/contents/go.mod?ref=main",
         "html_url": "https://code.forgejo.org/forgejo/runner/src/branch/main/go.mod",
-        "git_url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/blobs/2d1b1442107dc71dbed71122933d865d25467af7",
+        "git_url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/blobs/b1f0a61d76d39aba12e9adad7852dac08ae6d956",
         "download_url": "https://code.forgejo.org/forgejo/runner/raw/branch/main/go.mod",
         "submodule_git_url": null,
         "_links": {
           "self": "https://code.forgejo.org/api/v1/repos/forgejo/runner/contents/go.mod?ref=main",
-          "git": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/blobs/2d1b1442107dc71dbed71122933d865d25467af7",
+          "git": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/blobs/b1f0a61d76d39aba12e9adad7852dac08ae6d956",
           "html": "https://code.forgejo.org/forgejo/runner/src/branch/main/go.mod"
         }
       },
       {
         "name": "go.sum",
         "path": "go.sum",
-        "sha": "85ad27e07362828b796666a402f1d5d39c89a356",
-        "last_commit_sha": "f41ca906a5223720e7ac15fde11804c0899fb50d",
-        "last_commit_when": "2026-11-27T00:44:59Z",
+        "sha": "3e35bd563811a383be1e03d5616e81603c8ad701",
+        "last_commit_sha": "ee07b0956f4c8d2159bf21384d943aafeac3aa48",
+        "last_commit_when": "2026-12-21T11:02:33Z",
         "type": "file",
         "size": 17674,
         "encoding": null,
@@ -438,12 +438,12 @@
         "target": null,
         "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/contents/go.sum?ref=main",
         "html_url": "https://code.forgejo.org/forgejo/runner/src/branch/main/go.sum",
-        "git_url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/blobs/85ad27e07362828b796666a402f1d5d39c89a356",
+        "git_url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/blobs/3e35bd563811a383be1e03d5616e81603c8ad701",
         "download_url": "https://code.forgejo.org/forgejo/runner/raw/branch/main/go.sum",
         "submodule_git_url": null,
         "_links": {
           "self": "https://code.forgejo.org/api/v1/repos/forgejo/runner/contents/go.sum?ref=main",
-          "git": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/blobs/85ad27e07362828b796666a402f1d5d39c89a356",
+          "git": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/blobs/3e35bd563811a383be1e03d5616e81603c8ad701",
           "html": "https://code.forgejo.org/forgejo/runner/src/branch/main/go.sum"
         }
       },

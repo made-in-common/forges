@@ -6,10 +6,10 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://codeberg.org/api/v1/repos/search?limit=3&page=2&q=forgejo>; rel=\"next\",<https://codeberg.org/api/v1/repos/search?limit=3&page=778&q=forgejo>; rel=\"last\"",
+      "link": "<https://codeberg.org/api/v1/repos/search?limit=3&page=2&q=forgejo>; rel=\"next\",<https://codeberg.org/api/v1/repos/search?limit=3&page=783&q=forgejo>; rel=\"last\"",
       "ratelimit": "\"baseline\";r=1920;t=600",
       "ratelimit-policy": "\"baseline\";q=2000;w=600",
-      "x-total-count": "2332"
+      "x-total-count": "2349"
     },
     "body": {
       "ok": true,
@@ -121,8 +121,8 @@
             "website": "https://ascochran.fyi",
             "description": "Caffeine-addled background process",
             "followers_count": 1,
-            "following_count": 15,
-            "starred_repos_count": 74,
+            "following_count": 16,
+            "starred_repos_count": 79,
             "username": "ascochran"
           },
           "name": ".forgejo",

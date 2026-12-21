@@ -1,0 +1,19 @@
+{
+  "length": 16384,
+  "head": [
+    "2026-12-21T11:14:57.0313475Z Runner 5a43e12b-0d29-4802-a9b1-0d86f7f944d1 (version:v13.3.0) received task 344961 of job build, triggered by event: pull_request",
+    "2026-12-21T11:14:57.0352719Z workflow prepared",
+    "2026-12-21T11:14:57.1157298Z 🚀  Start image=data.forgejo.org/oci/ci:3",
+    "2026-12-21T11:14:57.1158702Z The network alias is build_forgejo_runner (sanitized version of Build Forgejo Runner)",
+    "2026-12-21T11:14:57.1564033Z Cleaning up network for job Build Forgejo Runner, and network name is: WORKFLOW-df414d81fcbbdf033b28d7bccc18d549",
+    "2026-12-21T11:14:57.4231117Z   🐳  docker create image=data.forgejo.org/oci/ci:3 platform=linux/amd64 entrypoint=[\"tail\" \"-f\" \"/dev/null\"] cmd=[] network=\"WORKFLOW-df414d81fcbbdf033b28d7bccc18d549\"",
+    "2026-12-21T11:14:57.5515246Z   🐳  docker run image=data.forgejo.org/oci/ci:3 platform=linux/amd64 entrypoint=[\"tail\" \"-f\" \"/dev/null\"] cmd=[] network=\"WORKFLOW-df414d81fcbbdf033b28d7bccc18d549\"",
+    "2026-12-21T11:14:58.6105987Z   ☁️  git fetch 'https://data.forgejo.org/actions/checkout' skipped; ref=fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 cached",
+    "2026-12-21T11:14:58.8136493Z   ☁️  git fetch 'https://data.forgejo.org/actions/setup-go' skipped; ref=924ae3a1cded613372ab5595356fb5720e22ba16 cached",
+    "2026-12-21T11:14:58.9482198Z   ☁️  git fetch 'https://data.forgejo.org/actions/upload-artifact' skipped; ref=c6a366c94c3e0affe28c06c8df20a878f24da3cf cached",
+    "2026-12-21T11:14:59.0277372Z ⭐ Run Main https://data.forgejo.org/actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+    "2026-12-21T11:14:59.0418488Z   🐳  docker cp src=/home/debian/.cache/act/6e/ed26c564191146c2fc43c5d5825ac254a216440ef873d69592cfb8d3e5bd99/ dst=/var/run/act/actions/6e/ed26c564191146c2fc43c5d5825ac254a216440ef873d69592cfb8d3e5bd99/",
+    "2026-12-21T11:14:59.0959306Z   🐳  docker exec cmd=[node /var/run/act/actions/6e/ed26c564191146c2fc43c5d5825ac254a216440ef873d69592cfb8d3e5bd99/dist/index.js] user= workdir=",
+    "2026-12-21T11:14:59.4380721Z   ❓ add-matcher /run/act/actions/6e/ed26c564191146c2fc43c5"
+  ]
+}

@@ -6,9 +6,9 @@
   "response": {
     "status": 200,
     "headers": {
-      "ratelimit": "\"baseline\";r=1915;t=600",
+      "ratelimit": "\"baseline\";r=1916;t=600",
       "ratelimit-policy": "\"baseline\";q=2000;w=600",
-      "x-total-count": "107"
+      "x-total-count": "108"
     },
     "body": [
       {
@@ -118,6 +118,15 @@
         "color": "bfe5bf",
         "description": "Automated backport to v17.0",
         "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/labels/2188590"
+      },
+      {
+        "id": 2417726,
+        "name": "backport/v18.0/forgejo",
+        "exclusive": false,
+        "is_archived": false,
+        "color": "bfe5bf",
+        "description": "Automated backport to v18.0",
+        "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/labels/2417726"
       },
       {
         "id": 202906,

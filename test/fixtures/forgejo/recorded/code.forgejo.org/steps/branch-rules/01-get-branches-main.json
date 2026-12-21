@@ -9,18 +9,18 @@
     "body": {
       "name": "main",
       "commit": {
-        "id": "e5c5a19665648550c01eec099e030e2dba4c3a69",
-        "message": "Update go toolchain directive to v1.26.12 [SECURITY] (#1827)\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1827\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>\n",
-        "url": "https://code.forgejo.org/forgejo/runner/commit/e5c5a19665648550c01eec099e030e2dba4c3a69",
+        "id": "ee07b0956f4c8d2159bf21384d943aafeac3aa48",
+        "message": "Update module github.com/docker/go-connections to v0.8.2 (#1833)\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1833\nReviewed-by: Andreas Ahlenstorf <redacted@example.invalid>\n",
+        "url": "https://code.forgejo.org/forgejo/runner/commit/ee07b0956f4c8d2159bf21384d943aafeac3aa48",
         "author": {
           "name": "Renovate Bot",
           "email": "redacted@example.invalid",
           "username": "viceice-bot"
         },
         "committer": {
-          "name": "Mathieu Fenniak",
+          "name": "Andreas Ahlenstorf",
           "email": "redacted@example.invalid",
-          "username": "mfenniak"
+          "username": "aahlenst"
         },
         "verification": {
           "verified": false,
@@ -29,7 +29,7 @@
           "signer": null,
           "payload": ""
         },
-        "timestamp": "2026-12-12T01:52:34Z",
+        "timestamp": "2026-12-21T11:02:33Z",
         "added": null,
         "removed": null,
         "modified": null

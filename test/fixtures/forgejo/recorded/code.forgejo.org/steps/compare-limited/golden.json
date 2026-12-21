@@ -1,5 +1,5 @@
 {
-  "base": "bd79bf52ccd7d978be04bc50c81cb66dfd411d10",
+  "base": "9de539783766c849062fbe31e62f578ef8e63333",
   "head": "main",
   "aheadBy": 4,
   "commits": [
@@ -13,10 +13,10 @@
           "owner": "forgejo",
           "name": "runner"
         },
-        "sha": "e5c5a19665648550c01eec099e030e2dba4c3a69"
+        "sha": "ee07b0956f4c8d2159bf21384d943aafeac3aa48"
       },
-      "sha": "e5c5a19665648550c01eec099e030e2dba4c3a69",
-      "message": "Update go toolchain directive to v1.26.12 [SECURITY] (#1827)\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1827\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>\n",
+      "sha": "ee07b0956f4c8d2159bf21384d943aafeac3aa48",
+      "message": "Update module github.com/docker/go-connections to v0.8.2 (#1833)\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1833\nReviewed-by: Andreas Ahlenstorf <redacted@example.invalid>\n",
       "author": {
         "actor": {
           "forge": "forgejo",
@@ -30,32 +30,32 @@
         },
         "name": "Renovate Bot",
         "email": "redacted@example.invalid",
-        "date": "2026-12-12T01:52:34.000Z"
+        "date": "<now>"
       },
       "committer": {
         "actor": {
           "forge": "forgejo",
           "instance": "code.forgejo.org",
-          "login": "mfenniak",
-          "id": "1324",
-          "name": "Mathieu Fenniak",
-          "avatarUrl": "https://code.forgejo.org/avatars/02690dbc4a237b1617d46226d6132729cd0a2534d161edd6f7788708b68654c8",
-          "url": "https://code.forgejo.org/mfenniak",
+          "login": "aahlenst",
+          "id": "1580",
+          "name": "Andreas Ahlenstorf",
+          "avatarUrl": "https://code.forgejo.org/avatars/5d71ade99e3af4a5a8754763e636be96c46044cd6bad6d1a16762e3116ec1542",
+          "url": "https://code.forgejo.org/aahlenst",
           "typeRaw": "user",
           "isBotHint": false
         },
-        "name": "Mathieu Fenniak",
+        "name": "Andreas Ahlenstorf",
         "email": "redacted@example.invalid",
-        "date": "2026-12-12T01:52:34.000Z"
+        "date": "<now>"
       },
       "parents": [
-        "9de539783766c849062fbe31e62f578ef8e63333"
+        "976d2bef8a57a5ebf172d6cc4a7e1e1046aeb585"
       ],
-      "url": "https://code.forgejo.org/forgejo/runner/commit/e5c5a19665648550c01eec099e030e2dba4c3a69",
+      "url": "https://code.forgejo.org/forgejo/runner/commit/ee07b0956f4c8d2159bf21384d943aafeac3aa48",
       "stats": {
-        "additions": 1,
-        "deletions": 1,
-        "total": 2
+        "additions": 3,
+        "deletions": 3,
+        "total": 6
       }
     },
     {
@@ -68,49 +68,49 @@
           "owner": "forgejo",
           "name": "runner"
         },
-        "sha": "9de539783766c849062fbe31e62f578ef8e63333"
+        "sha": "976d2bef8a57a5ebf172d6cc4a7e1e1046aeb585"
       },
-      "sha": "9de539783766c849062fbe31e62f578ef8e63333",
-      "message": "feat: merge NanoCPUs into job containers (--cpus honored) (#1781)\n\nmergeJobOptions dropped the parsed --cpus value. This PR merges it with\nthe same guard semantics as --memory (a workflow may not exceed a runner\nconfig limit when set).\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1781\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>\n",
+      "sha": "976d2bef8a57a5ebf172d6cc4a7e1e1046aeb585",
+      "message": "Update golang.org/x/net (indirect) to v0.64.0 [SECURITY] (#1830)\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1830\nReviewed-by: Andreas Ahlenstorf <redacted@example.invalid>\n",
       "author": {
         "actor": {
           "forge": "forgejo",
           "instance": "code.forgejo.org",
-          "login": "FricoRico",
-          "id": "3188",
-          "avatarUrl": "https://code.forgejo.org/avatars/10c23760678fb29dbd7b90b86beeb7d093b4c4c8413512a040668c8b31e4ba06",
-          "url": "https://code.forgejo.org/FricoRico",
+          "login": "viceice-bot",
+          "id": "163",
+          "avatarUrl": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
+          "url": "https://code.forgejo.org/viceice-bot",
           "typeRaw": "user",
           "isBotHint": false
         },
-        "name": "FricoRico",
+        "name": "Renovate Bot",
         "email": "redacted@example.invalid",
-        "date": "2026-12-04T01:58:58.000Z"
+        "date": "2026-12-20T21:39:23.000Z"
       },
       "committer": {
         "actor": {
           "forge": "forgejo",
           "instance": "code.forgejo.org",
-          "login": "mfenniak",
-          "id": "1324",
-          "name": "Mathieu Fenniak",
-          "avatarUrl": "https://code.forgejo.org/avatars/02690dbc4a237b1617d46226d6132729cd0a2534d161edd6f7788708b68654c8",
-          "url": "https://code.forgejo.org/mfenniak",
+          "login": "aahlenst",
+          "id": "1580",
+          "name": "Andreas Ahlenstorf",
+          "avatarUrl": "https://code.forgejo.org/avatars/5d71ade99e3af4a5a8754763e636be96c46044cd6bad6d1a16762e3116ec1542",
+          "url": "https://code.forgejo.org/aahlenst",
           "typeRaw": "user",
           "isBotHint": false
         },
-        "name": "Mathieu Fenniak",
+        "name": "Andreas Ahlenstorf",
         "email": "redacted@example.invalid",
-        "date": "2026-12-04T01:58:58.000Z"
+        "date": "2026-12-20T21:39:23.000Z"
       },
       "parents": [
-        "49c8170cea45ed41ee3447ef3d905356bc92fca2"
+        "c57e5cf6662bfb69b05dad5b33956177bd828f4c"
       ],
-      "url": "https://code.forgejo.org/forgejo/runner/commit/9de539783766c849062fbe31e62f578ef8e63333",
+      "url": "https://code.forgejo.org/forgejo/runner/commit/976d2bef8a57a5ebf172d6cc4a7e1e1046aeb585",
       "stats": {
-        "additions": 78,
-        "deletions": 0,
-        "total": 78
+        "additions": 15,
+        "deletions": 15,
+        "total": 30
       }
     }
   ],

@@ -12,18 +12,18 @@
     "body": {
       "name": "forgejo",
       "commit": {
-        "id": "764c11b45e8ea13965507a581094dbd9193449f4",
-        "message": "Update dependency @codemirror/view to v6.44.3 (forgejo) (#15659)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15659\nReviewed-by: Gusted <redacted@example.invalid>\n",
-        "url": "https://codeberg.org/forgejo/forgejo/commit/764c11b45e8ea13965507a581094dbd9193449f4",
+        "id": "6a127ba8f1d8fd91524c1576d66f4dea9cfccaf2",
+        "message": "fix: prevent concurrent identity changes to repositories (#15672)\n\nForgejo maintains git repositories on disk in the app data path `forgejo-repositories`, with a directory `ownername/reponame`.  `git` operations in those directories are concurrency-safe because git implements locking on the repository contents.  But Forgejo does a few identity-changing operations on those directories that are not currently safe to occur concurrently because they create, delete, or rename either the `reponame` directory, or the `ownername` directory.  (identity changing operations include: creating a new repo, deleting a repo, renaming a repo, creating a new owner, deleting an owner,  renaming an owner, transferring a repository)\n\nWithout any concurrency protection on these identity-changing operations, it is possible for concurrent operations to have unexpected behaviour.  For example, an attempt to rename a repository (changing it's on-disk directory) *and* simultaneously creating a new repository at the new name, can result in data corruption.\n\nForgejo already had some locking in place for this on the operations `TransferOwnership` and `ChangeRepositoryName`, where the locking was based on the repository ID.  This PR enhances that locking by:\n- Changing the locking to a name-based lock, and during rename & transfer operations locking both the current and new target name.\n- Introducing owner-level locking that requires that no repository-level operations are occurring (e.g. you can't rename a user, and therefore their `ownername` directory, while also renaming a repository and therefore renaming their `reponame` directory).\n- Extending the locking to all identity-changing operations.\n\nThis work was developed as a security hardening measure, related to a security vulnerability that was be disclosed in https://codeberg.org/forgejo/security-announcements/issues/65.  The main risk this leaves is that locks are not re-entrant, and so holding one lock when trying to acquire the same lock will result in a goroutine freeze.\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15672\nReviewed-by: Andreas Ahlenstorf <redacted@example.invalid>\n",
+        "url": "https://codeberg.org/forgejo/forgejo/commit/6a127ba8f1d8fd91524c1576d66f4dea9cfccaf2",
         "author": {
-          "name": "Renovate Bot",
+          "name": "Mathieu Fenniak",
           "email": "redacted@example.invalid",
-          "username": "viceice-bot"
+          "username": "mfenniak"
         },
         "committer": {
-          "name": "Gusted",
+          "name": "Mathieu Fenniak",
           "email": "redacted@example.invalid",
-          "username": "Gusted"
+          "username": "mfenniak"
         },
         "verification": {
           "verified": false,
@@ -32,7 +32,7 @@
           "signer": null,
           "payload": ""
         },
-        "timestamp": "2026-12-14T01:42:10+01:00",
+        "timestamp": "2026-12-20T20:15:21+01:00",
         "added": null,
         "removed": null,
         "modified": null

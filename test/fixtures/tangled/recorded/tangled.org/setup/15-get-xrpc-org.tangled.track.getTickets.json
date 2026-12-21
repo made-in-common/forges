@@ -1,0 +1,33 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.tangled.org/xrpc/org.tangled.track.getTickets?uris=at%3A%2F%2Fdid%3Aplc%3Axd7njr4qp5dycogp5zjg6rgs%2Forg.tangled.track.ticket%2F486"
+  },
+  "response": {
+    "status": 200,
+    "headers": {},
+    "body": {
+      "items": [
+        {
+          "cid": "bafyreihbuzeig7yfa3xznqsavxqtt7qkyqcpj376gl3lrbpii6cn5album",
+          "uri": "at://did:plc:xd7njr4qp5dycogp5zjg6rgs/org.tangled.track.ticket/486",
+          "value": {
+            "$type": "org.tangled.track.ticket",
+            "body": {
+              "$type": "org.tangled.markup.markdown",
+              "text": "## Summary\n\n```text\nMission Chat plan → check Waiting or Ready → hold the targeted Tasks\n  Inbox → preview touched Lanes with New, Edited and Removed rows\n  Approve → recheck → apply Spec, Rationale and Task changes together\n  Refuse or stop → release holds without changing the plan\n```\n\nThe runner skips held Tasks, even across a restart. Removal closes Lane gaps without reusing numbers. The Apps show issue outcomes; this change adds no tracker writes. Task agents and the Final check keep their existing proposal fields.\n\n## Evidence\n\n- **Before:** Mission proposals could add Tasks but not change or remove them. A removal during setup left its workspace behind.\n  **After:** Tests verify setup cleanup, holds, stale approvals, inherited waits, issue previews and a Final check after removing the last Task. Both Apps unfold rows and show which Tasks are held.\n- Passed: lint, Rust checks, 284 Daemon tests, 368 Mac App tests (42 live tests skipped), 126 Phone App tests, 70 gallery tests with one worker and 5 kit tests.\n- `just check` still stops at the unrelated `daemon/test/tasks-stack-rebase.test.ts:502` (TS2554, expected one argument, got two). The remaining checks ran separately.\n\n## Merge Danger\n\n**Door:** one-way\n\nReverting the code does not restore Tasks the Owner already removed. Answer pending Mission proposals before rolling back.\n\n**Blast Radius:** Building\n\nOnly the Mission’s Chat can propose these changes. Approval affects Task scheduling and Lane prerequisites."
+            },
+            "createdAt": "2026-12-21T08:52:18Z",
+            "state": "completed",
+            "targetBranch": "main",
+            "title": {
+              "$type": "org.tangled.markup.markdown#inline",
+              "text": "Let the Mission’s Chat propose edits and removals of unstarted Tasks"
+            },
+            "x-tngl-editor": "did:plc:pa6hwniwfxtdh6ryrrq26kkl"
+          }
+        }
+      ]
+    }
+  }
+}

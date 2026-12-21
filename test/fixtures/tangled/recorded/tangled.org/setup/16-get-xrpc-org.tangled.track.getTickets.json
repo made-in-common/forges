@@ -1,0 +1,33 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.tangled.org/xrpc/org.tangled.track.getTickets?uris=at%3A%2F%2Fdid%3Aplc%3Axd7njr4qp5dycogp5zjg6rgs%2Forg.tangled.track.ticket%2F488"
+  },
+  "response": {
+    "status": 200,
+    "headers": {},
+    "body": {
+      "items": [
+        {
+          "cid": "bafyreibl5nsp6mqkgkycgkddjpp65nat7cnarkwli2olsntosny6ieduoy",
+          "uri": "at://did:plc:xd7njr4qp5dycogp5zjg6rgs/org.tangled.track.ticket/488",
+          "value": {
+            "$type": "org.tangled.track.ticket",
+            "body": {
+              "$type": "org.tangled.markup.markdown",
+              "text": "## Summary\n\n```text\nshot-phone → existing staged simulator + scratch Daemon → filtered live test → fresh PNGs\nApp event throws → log type, error and stack → read next event\ngallery → explicit jobs or 4 (2 above core count) → shared Review helper\n```\n\nReuse the locked iOS runner instead of duplicating staging and pairing. Use Node’s OS readings for both platforms. Keep scrolling clipped samples for real pictures. The Shell test was already split; use the default window because waiting alone failed at 760 pt. Document interactive and live checks and selection limits. The Daemon factor, retry comment, selectors and log tips were already present.\n\n## Evidence\n\n- **Before:** A thrown event hid the next sign-in warning. The narrow Shell test never showed Cancel. `shot-phone` rejected `--filter`.\n  **After:** The warning arrives and the log names the TypeError. All six Shell live tests pass. Filtered Inbox and named Unpaired runs each print two fresh PNG paths.\n- `just check`, gallery, App, Phone App and Daemon harness tests passed.\n\n## Merge Danger\n\n**Door:** two-way\n\n**Blast Radius:** App\n\nAn event that throws can leave partial state. The App logs the error and keeps reading rather than presenting a connection failure."
+            },
+            "createdAt": "2026-12-21T09:07:59Z",
+            "state": "completed",
+            "targetBranch": "main",
+            "title": {
+              "$type": "org.tangled.markup.markdown#inline",
+              "text": "Stabilize Shell and gallery tests, capture simulator pictures and log event errors"
+            },
+            "x-tngl-editor": "did:plc:pa6hwniwfxtdh6ryrrq26kkl"
+          }
+        }
+      ]
+    }
+  }
+}

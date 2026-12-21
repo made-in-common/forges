@@ -1,583 +1,467 @@
 {
-  "cursor": "1797271750505000",
+  "cursor": "1797843559390000",
   "messages": [
     {
-      "did": "did:plc:l2lmgv67ikvwsoruxh6vfzdk",
-      "time_us": 1797271750604886,
-      "cursor": 28738079915,
+      "did": "did:plc:spotblzawmua7tstcdn6ib7x",
+      "time_us": 1797843559483252,
+      "cursor": 29134490282,
       "kind": "identity",
       "identity": {
-        "did": "did:plc:l2lmgv67ikvwsoruxh6vfzdk",
-        "seq": 36490278317,
-        "time": "2026-12-14T18:09:10.414Z"
+        "did": "did:plc:spotblzawmua7tstcdn6ib7x",
+        "seq": 36708144079,
+        "time": "2026-12-21T08:59:19.320Z"
       }
     },
     {
-      "did": "did:plc:l2lmngfgs7yqt4mc7tbjkeyu",
-      "time_us": 1797271750605005,
-      "cursor": 28738079931,
+      "did": "did:plc:spotbwvuwd5mylv47zq3ljmv",
+      "time_us": 1797843559483314,
+      "cursor": 29134490295,
       "kind": "identity",
       "identity": {
-        "did": "did:plc:l2lmngfgs7yqt4mc7tbjkeyu",
-        "seq": 36490278342,
-        "time": "2026-12-14T18:09:10.498Z"
+        "did": "did:plc:spotbwvuwd5mylv47zq3ljmv",
+        "seq": 36708144092,
+        "time": "2026-12-21T08:59:19.268Z"
       }
     },
     {
-      "did": "did:plc:l2lmd32biwdvhreskburku5q",
-      "time_us": 1797271750683976,
-      "cursor": 28738079962,
+      "did": "did:plc:spot2vk5lmfrtq5co3rxy7gc",
+      "time_us": 1797843559587210,
+      "cursor": 29134490304,
       "kind": "identity",
       "identity": {
-        "did": "did:plc:l2lmd32biwdvhreskburku5q",
-        "seq": 36490278371,
-        "time": "2026-12-14T18:09:10.508Z"
+        "did": "did:plc:spot2vk5lmfrtq5co3rxy7gc",
+        "seq": 36708144104,
+        "time": "2026-12-21T08:59:18.936Z"
       }
     },
     {
-      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
-      "time_us": 1797271777086498,
-      "cursor": 28738212163,
+      "did": "did:plc:xd7njr4qp5dycogp5zjg6rgs",
+      "time_us": 1797843572884217,
+      "cursor": 29134543341,
       "kind": "commit",
       "commit": {
-        "rev": "3n4njsxaejq22",
+        "rev": "3n566dsb7fa22",
         "operation": "create",
         "collection": "org.tangled.review.patch",
-        "rkey": "bafyreifigoafxazebnhuyyxbhaocsfzm34mbp7mk46ompuxv2p4jkzpoua",
+        "rkey": "bafyreigqsqfmlvmrt6zwmkttix34mfydpmfhgqvypna3boquaxjz6zqsfm",
         "record": {
           "$type": "org.tangled.review.patch",
           "base": {
-            "$type": "org.tangled.git.oid",
-            "oid": "db57b99bbf6f51bb00edd74731989c604b079d93"
+            "oid": "73f9d8f4fb43ae044f4bb096348b4ff1cf859fb6"
           },
-          "createdAt": "2026-12-14T18:09:36Z",
+          "createdAt": "2026-12-21T08:59:32Z",
           "head": {
-            "$type": "org.tangled.git.oid",
-            "oid": "694395e32bdd2522079250947fd1770be3439f5b"
+            "oid": "d964a26f57261786098213ab102f34a380dfa6f5"
           },
           "source": {
-            "$type": "org.tangled.review.patch#source",
-            "branch": "feat/hit-model",
-            "repo": "did:plc:mnfsgqhjrebz5jdw5obnkzt4"
+            "branch": "pilot/task-399-e4af660c-1ffd-42ad-99e2-3a60d9597e7c",
+            "repo": "did:plc:xd7njr4qp5dycogp5zjg6rgs"
           },
-          "ticket": "2853",
-          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
+          "ticket": "486",
+          "x-tngl-editor": "did:plc:pa6hwniwfxtdh6ryrrq26kkl"
         },
-        "cid": "bafyreifigoafxazebnhuyyxbhaocsfzm34mbp7mk46ompuxv2p4jkzpoua"
+        "cid": "bafyreigqsqfmlvmrt6zwmkttix34mfydpmfhgqvypna3boquaxjz6zqsfm"
       }
     },
     {
-      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
-      "time_us": 1797271777184486,
-      "cursor": 28738212206,
+      "did": "did:plc:xd7njr4qp5dycogp5zjg6rgs",
+      "time_us": 1797844080184178,
+      "cursor": 29134739041,
       "kind": "commit",
       "commit": {
-        "rev": "3n4njsxdl6e22",
-        "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreicn3jvsgmsizc5ciwprzha4obj2zyxizeugnyaz2n3n5gsfunjlc4",
-        "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "$type": "org.tangled.git.oid",
-            "oid": "e50e44ec975f2944b323e004331950a8b11c868e"
-          },
-          "createdAt": "2026-12-14T18:09:36Z",
-          "head": {
-            "$type": "org.tangled.git.oid",
-            "oid": "fce1833e8274d591066fc13fac0afd6357dda3ff"
-          },
-          "source": {
-            "$type": "org.tangled.review.patch#source",
-            "branch": "docs/gauges",
-            "repo": "did:plc:mnfsgqhjrebz5jdw5obnkzt4"
-          },
-          "ticket": "2967",
-          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
-        },
-        "cid": "bafyreicn3jvsgmsizc5ciwprzha4obj2zyxizeugnyaz2n3n5gsfunjlc4"
-      }
-    },
-    {
-      "did": "did:plc:jj6ajj6duxnlthwtnob4qyuv",
-      "time_us": 1797271798493863,
-      "cursor": 28738223642,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n4njtlp3yf22",
-        "operation": "create",
-        "collection": "org.tangled.feed.reaction",
-        "rkey": "3n4njtlofshhr",
-        "record": {
-          "$type": "org.tangled.feed.reaction",
-          "createdAt": "2026-12-14T18:09:58Z",
-          "reaction": "❤️",
-          "subject": {
-            "$type": "com.atproto.repo.strongRef",
-            "cid": "bafyreifd5vsrh6gfhedge23citpc2ujsugzce2i5u3456fq4pruljcbd2e",
-            "uri": "at://did:plc:jj6ajj6duxnlthwtnob4qyuv/org.tangled.feed.comment/3n4nj7dwulxhr"
-          },
-          "x-tngl-editor": "did:plc:opkzqnnibclv3nt7rcksgj3p"
-        },
-        "cid": "bafyreib37s4b4ktyssimwtrak57q7o63thwnkadtbaqzy3hsfmrpjvkvsa"
-      }
-    },
-    {
-      "did": "did:plc:cnmfv3pj766lqkqoj2poz6zr",
-      "time_us": 1797271900184008,
-      "cursor": 28738427990,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n4njwm4ogl22",
+        "rev": "3n566sw2hyn22",
         "operation": "create",
         "collection": "org.tangled.track.ticket",
-        "rkey": "144",
+        "rkey": "488",
         "record": {
           "$type": "org.tangled.track.ticket",
-          "createdAt": "2026-12-14T18:11:39Z",
+          "body": {
+            "$type": "org.tangled.markup.markdown",
+            "text": "## Summary\n\n```text\nshot-phone → existing staged simulator + scratch Daemon → filtered live test → fresh PNGs\nApp event throws → log type, error and stack → read next event\ngallery → explicit jobs or 4 (2 above core count) → shared Review helper\n```\n\nReuse the locked iOS runner instead of duplicating staging and pairing. Use Node’s OS readings for both platforms. Keep scrolling clipped samples for real pictures. The Shell test was already split; use the default window because waiting alone failed at 760 pt. Document interactive and live checks and selection limits. The Daemon factor, retry comment, selectors and log tips were already present.\n\n## Evidence\n\n- **Before:** A thrown event hid the next sign-in warning. The narrow Shell test never showed Cancel. `shot-phone` rejected `--filter`.\n  **After:** The warning arrives and the log names the TypeError. All six Shell live tests pass. Filtered Inbox and named Unpaired runs each print two fresh PNG paths.\n- `just check`, gallery, App, Phone App and Daemon harness tests passed.\n\n## Merge Danger\n\n**Door:** two-way\n\n**Blast Radius:** App\n\nAn event that throws can leave partial state. The App logs the error and keeps reading rather than presenting a connection failure."
+          },
+          "createdAt": "2026-12-21T09:07:59Z",
           "state": "open",
           "targetBranch": "main",
           "title": {
             "$type": "org.tangled.markup.markdown#inline",
-            "text": "feat(sync): add Postgame as a follow sync app"
+            "text": "Stabilize Shell and gallery tests, capture simulator pictures and log event errors"
           },
-          "x-tngl-editor": "did:plc:uqcea5w4fzgobiuqx5codtvu"
+          "x-tngl-editor": "did:plc:pa6hwniwfxtdh6ryrrq26kkl"
         },
-        "cid": "bafyreibxczk22ccp7bhzyu5f3y6xlbzc65is72p326z2q2kcoipir6eyqq"
+        "cid": "bafyreicaphqhk6evf2cmwrisnlzmdncig2bahfpqwimv74hjjruykkzo3q"
       }
     },
     {
-      "did": "did:plc:cnmfv3pj766lqkqoj2poz6zr",
-      "time_us": 1797271900684063,
-      "cursor": 28738428204,
+      "did": "did:plc:xd7njr4qp5dycogp5zjg6rgs",
+      "time_us": 1797844080884965,
+      "cursor": 29134739253,
       "kind": "commit",
       "commit": {
-        "rev": "3n4njwn6axo22",
+        "rev": "3n566swrkfw22",
         "operation": "create",
         "collection": "org.tangled.review.patch",
-        "rkey": "bafyreigjsbsrc4xepot6xmheyupg3brh5ooo54uogovwxantg5lkyxoymm",
+        "rkey": "bafyreiaf7wb3asf2tfkclufb3eqa7dvhqpe22je5gwjgmzvmn3qptvnusy",
         "record": {
           "$type": "org.tangled.review.patch",
           "base": {
-            "$type": "org.tangled.git.oid",
-            "oid": "a259e9be5bb2802acd39814aa8fc175ae501d358"
+            "oid": "1c36e3d33352f3553dbf54cfd09920398567dd8c"
           },
-          "createdAt": "2026-12-14T18:11:40Z",
+          "createdAt": "2026-12-21T09:08:00Z",
           "head": {
-            "$type": "org.tangled.git.oid",
-            "oid": "990266c7b26f5727a561cc86b4de8f206af24ec0"
+            "oid": "08f9477fbbece509c55272f0064843ab74b2ead5"
           },
           "source": {
-            "$type": "org.tangled.review.patch#source",
-            "branch": "feat/postgame-follow-sync",
-            "repo": "did:plc:cnmfv3pj766lqkqoj2poz6zr"
+            "branch": "pilot/task-429-6511e0ec-f5d4-41fa-9c33-f07fab0f8972",
+            "repo": "did:plc:xd7njr4qp5dycogp5zjg6rgs"
           },
-          "ticket": "144",
-          "x-tngl-editor": "did:plc:uqcea5w4fzgobiuqx5codtvu"
+          "ticket": "488",
+          "x-tngl-editor": "did:plc:pa6hwniwfxtdh6ryrrq26kkl"
         },
-        "cid": "bafyreigjsbsrc4xepot6xmheyupg3brh5ooo54uogovwxantg5lkyxoymm"
+        "cid": "bafyreiaf7wb3asf2tfkclufb3eqa7dvhqpe22je5gwjgmzvmn3qptvnusy"
       }
     },
     {
-      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
-      "time_us": 1797271907582935,
-      "cursor": 28738431904,
+      "did": "did:plc:xd7njr4qp5dycogp5zjg6rgs",
+      "time_us": 1797844094583959,
+      "cursor": 29134743119,
       "kind": "commit",
       "commit": {
-        "rev": "3n4njwto2no22",
+        "rev": "3n566tdrqqo22",
+        "operation": "update",
+        "collection": "org.tangled.track.ticket",
+        "rkey": "488",
+        "record": {
+          "$type": "org.tangled.track.ticket",
+          "body": {
+            "$type": "org.tangled.markup.markdown",
+            "text": "## Summary\n\n```text\nshot-phone → existing staged simulator + scratch Daemon → filtered live test → fresh PNGs\nApp event throws → log type, error and stack → read next event\ngallery → explicit jobs or 4 (2 above core count) → shared Review helper\n```\n\nReuse the locked iOS runner instead of duplicating staging and pairing. Use Node’s OS readings for both platforms. Keep scrolling clipped samples for real pictures. The Shell test was already split; use the default window because waiting alone failed at 760 pt. Document interactive and live checks and selection limits. The Daemon factor, retry comment, selectors and log tips were already present.\n\n## Evidence\n\n- **Before:** A thrown event hid the next sign-in warning. The narrow Shell test never showed Cancel. `shot-phone` rejected `--filter`.\n  **After:** The warning arrives and the log names the TypeError. All six Shell live tests pass. Filtered Inbox and named Unpaired runs each print two fresh PNG paths.\n- `just check`, gallery, App, Phone App and Daemon harness tests passed.\n\n## Merge Danger\n\n**Door:** two-way\n\n**Blast Radius:** App\n\nAn event that throws can leave partial state. The App logs the error and keeps reading rather than presenting a connection failure."
+          },
+          "createdAt": "2026-12-21T09:07:59Z",
+          "state": "completed",
+          "targetBranch": "main",
+          "title": {
+            "$type": "org.tangled.markup.markdown#inline",
+            "text": "Stabilize Shell and gallery tests, capture simulator pictures and log event errors"
+          },
+          "x-tngl-editor": "did:plc:pa6hwniwfxtdh6ryrrq26kkl"
+        },
+        "cid": "bafyreibl5nsp6mqkgkycgkddjpp65nat7cnarkwli2olsntosny6ieduoy"
+      }
+    },
+    {
+      "did": "did:plc:xd7njr4qp5dycogp5zjg6rgs",
+      "time_us": 1797844104893369,
+      "cursor": 29134745944,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n566tnmt3n22",
+        "operation": "update",
+        "collection": "org.tangled.track.ticket",
+        "rkey": "486",
+        "record": {
+          "$type": "org.tangled.track.ticket",
+          "body": {
+            "$type": "org.tangled.markup.markdown",
+            "text": "## Summary\n\n```text\nMission Chat plan → check Waiting or Ready → hold the targeted Tasks\n  Inbox → preview touched Lanes with New, Edited and Removed rows\n  Approve → recheck → apply Spec, Rationale and Task changes together\n  Refuse or stop → release holds without changing the plan\n```\n\nThe runner skips held Tasks, even across a restart. Removal closes Lane gaps without reusing numbers. The Apps show issue outcomes; this change adds no tracker writes. Task agents and the Final check keep their existing proposal fields.\n\n## Evidence\n\n- **Before:** Mission proposals could add Tasks but not change or remove them. A removal during setup left its workspace behind.\n  **After:** Tests verify setup cleanup, holds, stale approvals, inherited waits, issue previews and a Final check after removing the last Task. Both Apps unfold rows and show which Tasks are held.\n- Passed: lint, Rust checks, 284 Daemon tests, 368 Mac App tests (42 live tests skipped), 126 Phone App tests, 70 gallery tests with one worker and 5 kit tests.\n- `just check` still stops at the unrelated `daemon/test/tasks-stack-rebase.test.ts:502` (TS2554, expected one argument, got two). The remaining checks ran separately.\n\n## Merge Danger\n\n**Door:** one-way\n\nReverting the code does not restore Tasks the Owner already removed. Answer pending Mission proposals before rolling back.\n\n**Blast Radius:** Building\n\nOnly the Mission’s Chat can propose these changes. Approval affects Task scheduling and Lane prerequisites."
+          },
+          "createdAt": "2026-12-21T08:52:18Z",
+          "state": "completed",
+          "targetBranch": "main",
+          "title": {
+            "$type": "org.tangled.markup.markdown#inline",
+            "text": "Let the Mission’s Chat propose edits and removals of unstarted Tasks"
+          },
+          "x-tngl-editor": "did:plc:pa6hwniwfxtdh6ryrrq26kkl"
+        },
+        "cid": "bafyreihbuzeig7yfa3xznqsavxqtt7qkyqcpj376gl3lrbpii6cn5album"
+      }
+    },
+    {
+      "did": "did:plc:f6ap52twj7spx33uni3q7l7p",
+      "time_us": 1797844355288631,
+      "cursor": 29134936087,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n56734goyo22",
+        "operation": "create",
+        "collection": "org.tangled.track.ticket",
+        "rkey": "95",
+        "record": {
+          "$type": "org.tangled.track.ticket",
+          "body": {
+            "$type": "org.tangled.markup.markdown",
+            "text": "An event a child gives goes to the one place in its supervisor that names its type: the child whose\n`input(..)` takes it, `output(..)`, `done(..)`, or a root's `finishes(..)`. Before, the two were\njoined by a word, so every giver and taker had to agree on one through every supervisor above them,\nand one type spelled two ways was two events.\n\n    child!(listener: Sourced<Listener>, output(Accepted));\n    child!(\n        connections: Ephemeral<connections::Supervisor>,\n        input(Accepted, Reply, Lost<store::Process>),\n        output(Request, Written)\n    );\n    child!(store: Life<store::Process>, input(Request), output(Reply));\n\n- Events are written as their types, a path and type arguments among them. The macro numbers each\n  by where it ends, which its words say, and writes an `Ends<T>` for each such place; the compiler\n  finds the one an event given goes to. A type that ends in two places, or in none, is refused at\n  the word. One written twice in the module is refused by the macro, which writes the rest of the\n  module whole, so nothing that names the supervisor is refused for want of it.\n- `Lost` and an instance's failure are types by the child's kind, `Lost<store::Process>` and\n  `InstanceFailed<lookups::Supervisor>`, so what one child loses is told from what another does and\n  a `child!` names neither. `Lost::event` is now a method.\n- `For<sorter::Process, Work>` is a `Work` for one child alone, which takes it as\n  `input(For(Work))`.\n- Two events of one last word in one `input(..)` or `output(..)` are told apart by a `type` alias,\n  since that word names a variant.\n\nGone: `lost(..)`, `failed(..)`, `Event as Own` and `Name: Type`. A child that hears an addressed\nevent names what each copy is, `input(Spoken)`, and `Misaddressed::event` names that.\n\n`ala-supervisor-shape` is gone too. It let the macro run part of the library's check as it expanded,\nand which of a supervisor's events are one is no longer something its words say. The library's\n`const` check holds every rule, and a refusal still lands on the word it is about.\n\nTwo children of one kind lose one `Lost` and cannot be sent to apart: an event for one of them alone\nis refused."
+          },
+          "createdAt": "2026-12-21T09:12:35Z",
+          "state": "open",
+          "targetBranch": "main",
+          "title": {
+            "$type": "org.tangled.markup.markdown#inline",
+            "text": "feat(supervisor)!: a supervisor wires its children by type"
+          },
+          "x-tngl-editor": "did:plc:nskh4sregdrgfarbxix5zlrz"
+        },
+        "cid": "bafyreibs65dfqpsotwcowk6ksnau45t77mwqy4exu3yl3e6lum3zdhof7a"
+      }
+    },
+    {
+      "did": "did:plc:f6ap52twj7spx33uni3q7l7p",
+      "time_us": 1797844355685612,
+      "cursor": 29134936205,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n56734vbbi22",
+        "operation": "create",
+        "collection": "org.tangled.review.patch",
+        "rkey": "bafyreiaeehd56rncsxptcrtx5y7wv4rlmkodwjfvly2fliqgf27tc5znky",
+        "record": {
+          "$type": "org.tangled.review.patch",
+          "base": {
+            "oid": "1d935eeab20ba037f817524bc3eb1a8bad8d1b44e48ac4da23f463ae792579d1"
+          },
+          "createdAt": "2026-12-21T09:12:35Z",
+          "head": {
+            "oid": "d171cc8ca15ae11fbdb5577024bbd76c7d3e3b4908d42dab54d339804fb62a44"
+          },
+          "source": {
+            "branch": "wire-by-type",
+            "repo": "did:plc:f6ap52twj7spx33uni3q7l7p"
+          },
+          "ticket": "95",
+          "x-tngl-editor": "did:plc:nskh4sregdrgfarbxix5zlrz"
+        },
+        "cid": "bafyreiaeehd56rncsxptcrtx5y7wv4rlmkodwjfvly2fliqgf27tc5znky"
+      }
+    },
+    {
+      "did": "did:plc:f6ap52twj7spx33uni3q7l7p",
+      "time_us": 1797845114685033,
+      "cursor": 29135447814,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n567rqp36s22",
+        "operation": "update",
+        "collection": "org.tangled.track.ticket",
+        "rkey": "95",
+        "record": {
+          "$type": "org.tangled.track.ticket",
+          "body": {
+            "$type": "org.tangled.markup.markdown",
+            "text": "An event a child gives goes to the one place in its supervisor that names its type: the child whose\n`input(..)` takes it, `output(..)`, `done(..)`, or a root's `finishes(..)`. Before, the two were\njoined by a word, so every giver and taker had to agree on one through every supervisor above them,\nand one type spelled two ways was two events.\n\n    child!(listener: Sourced<Listener>, output(Accepted));\n    child!(\n        connections: Ephemeral<connections::Supervisor>,\n        input(Accepted, Reply, Lost<store::Process>),\n        output(Request, Written)\n    );\n    child!(store: Life<store::Process>, input(Request), output(Reply));\n\n- Events are written as their types, a path and type arguments among them. The macro numbers each\n  by where it ends, which its words say, and writes an `Ends<T>` for each such place; the compiler\n  finds the one an event given goes to. A type that ends in two places, or in none, is refused at\n  the word. One written twice in the module is refused by the macro, which writes the rest of the\n  module whole, so nothing that names the supervisor is refused for want of it.\n- `Lost` and an instance's failure are types by the child's kind, `Lost<store::Process>` and\n  `InstanceFailed<lookups::Supervisor>`, so what one child loses is told from what another does and\n  a `child!` names neither. `Lost::event` is now a method.\n- `For<sorter::Process, Work>` is a `Work` for one child alone, which takes it as\n  `input(For(Work))`.\n- Two events of one last word in one `input(..)` or `output(..)` are told apart by a `type` alias,\n  since that word names a variant.\n\nGone: `lost(..)`, `failed(..)`, `Event as Own` and `Name: Type`. A child that hears an addressed\nevent names what each copy is, `input(Spoken)`, and `Misaddressed::event` names that.\n\n`ala-supervisor-shape` is gone too. It let the macro run part of the library's check as it expanded,\nand which of a supervisor's events are one is no longer something its words say. The library's\n`const` check holds every rule, and a refusal still lands on the word it is about.\n\nTwo children of one kind lose one `Lost` and cannot be sent to apart: an event for one of them alone\nis refused."
+          },
+          "createdAt": "2026-12-21T09:12:35Z",
+          "state": "completed",
+          "targetBranch": "main",
+          "title": {
+            "$type": "org.tangled.markup.markdown#inline",
+            "text": "feat(supervisor)!: a supervisor wires its children by type"
+          },
+          "x-tngl-editor": "did:plc:nskh4sregdrgfarbxix5zlrz"
+        },
+        "cid": "bafyreigybnsxkl252fcdyg3r5mqedqgx5x6gv53xsbpdgxg6irzqljnd34"
+      }
+    },
+    {
+      "did": "did:plc:f6ap52twj7spx33uni3q7l7p",
+      "time_us": 1797845150686169,
+      "cursor": 29135457459,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n567sszdz722",
         "operation": "create",
         "collection": "org.tangled.feed.comment",
-        "rkey": "3n4njwtn2wmhr",
+        "rkey": "3n567ssz3mymw",
         "record": {
           "$type": "org.tangled.feed.comment",
           "body": {
             "$type": "org.tangled.markup.markdown",
-            "text": "13:11 ET: 88 commits today (ET). Landed 2971; hit model 2853 approved again; tutorial messages 2964 in the queue; 2972 (floor-stack removal) sent back for a microslice test. Gauges design note PR#2967 settled with the maintainer (names, palettes, one-way feeding)."
+            "text": "Two children of one kind are not addressed apart, as this issue first asked: a `Lost` and a `For` name a child by its kind, so an event for one of two children of one kind is refused. Two children of one kind that take no events, such as two of one source, are fine.\n"
           },
-          "createdAt": "2026-12-14T18:11:47Z",
+          "createdAt": "2026-12-21T09:25:50Z",
           "subject": {
-            "$type": "com.atproto.repo.strongRef",
-            "cid": "bafyreiba2kyuqpqk46o3hwqqgqjrpbiatv3rvvep5hifugdxymooraenqa",
-            "uri": "at://did:plc:mnfsgqhjrebz5jdw5obnkzt4/org.tangled.track.ticket/152"
+            "cid": "bafyreiaja573oks6r6isaak3ic7zpico4pzqslnxkdnzrcvon22zccpk7a",
+            "uri": "at://did:plc:f6ap52twj7spx33uni3q7l7p/org.tangled.track.ticket/79"
           },
-          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
+          "x-tngl-editor": "did:plc:nskh4sregdrgfarbxix5zlrz"
         },
-        "cid": "bafyreiajzxiouyryoewpai4d7klkybqwkyf6fxylmo4lbvqpmbojnmfdou"
+        "cid": "bafyreibo6ltzbb537d336kqj4wzqkorzkesm2c5b5b5k5yrjazlvhyfuju"
       }
     },
     {
-      "did": "did:plc:xtz34eivhh2bcj7pgvoipkn5",
-      "time_us": 1797272032584140,
-      "cursor": 28738513364,
+      "did": "did:plc:f6ap52twj7spx33uni3q7l7p",
+      "time_us": 1797845153085645,
+      "cursor": 29135458122,
       "kind": "commit",
       "commit": {
-        "rev": "3n4nk2kwsqc22",
-        "operation": "create",
-        "collection": "org.tangled.feed.comment",
-        "rkey": "3n4nk2kwfuzua",
-        "record": {
-          "$type": "org.tangled.feed.comment",
-          "body": {
-            "$type": "org.tangled.markup.markdown",
-            "text": "CI ✓ `afeb9bc8e57f`: checks and machines built. [run](https://github.com/lassulus/superconfig/actions/runs/49356369256)"
-          },
-          "createdAt": "2026-12-14T18:13:52Z",
-          "subject": {
-            "$type": "com.atproto.repo.strongRef",
-            "cid": "bafyreie3goxza5ckgrubrhqroljgfgewevv4vxcse6qymrzr5dtlxu4kb4",
-            "uri": "at://did:plc:xtz34eivhh2bcj7pgvoipkn5/org.tangled.track.ticket/619"
-          },
-          "x-tngl-editor": "did:plc:vhearieesyugq7ortfgncciv"
-        },
-        "cid": "bafyreicoooprmuieou6sjhzrbxcw4ou6keliasibqzsnttwsd3ivdm4hyy"
-      }
-    },
-    {
-      "did": "did:plc:xtz34eivhh2bcj7pgvoipkn5",
-      "time_us": 1797272048483070,
-      "cursor": 28738521807,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n4nk324th222",
+        "rev": "3n567svbjlh22",
         "operation": "update",
         "collection": "org.tangled.track.ticket",
-        "rkey": "619",
+        "rkey": "79",
         "record": {
           "$type": "org.tangled.track.ticket",
           "body": {
             "$type": "org.tangled.markup.markdown",
-            "text": "Proton's winebus finds gamepads through SDL (run.sh sets SDL_JOYSTICK_DISABLE_UDEV=1 for it), but steam-run has no libSDL2, so no pad reached the game on atlas (Sunshine's virtual Xbox pad existed, winedevice never opened it).\n\nBuilt: the FHS now has libSDL2-2.0.so.0 (sdl2-compat). NOT tested yet: a pad actually reaching the game; that needs atlas deployed and the game restarted."
+            "text": "A supervisor connects its children by the words in their `child!` lists: a child that gives `Text` reaches the child that takes `Text` (`macros/supervisor/src/write/wiring.rs`). The word is the connection, so every giver and taker must agree on one word, through every supervisor above; and one type spelled two ways, `reader::Text` and an alias of it, is two events. Renaming patches part of this: `Event as Own` for inputs, and #78 asks for outputs.\n\n**Proposal.** A given event reaches whatever takes its type. The shape and its checks are unchanged, since they already work on numbers; what changes is how the macro finds the numbers.\n\n- Every event is numbered by where it ends: a child that takes it, the supervisor's output, `done`, `addressed`. The macro knows these places from the module, so it numbers events without knowing any type.\n- Each ending is one impl, `impl Ends<T> for Supervisor { const AT: EventIndex; fn event(T) -> Event }`. A type ending in two places is E0119, the one-hearer rule. A given type that ends nowhere is E0277, with the library's sentence through `#[diagnostic::on_unimplemented]`.\n- A child's outputs find their numbers through the compiler: `at_of(ChildOutput::Text)` passes the variant as a function pointer and the type is inferred, so `child!` names variants and never types. A child's input types come from the process, through `impl InputAt<I> for Input { type Type }`.\n- One type, one taker, so where one type must reach several children it is addressed by child: a type per child for its `Lost` and its instances' failures (`Lost<route>`), and a wrapper for one child (`For<route, T>`), which the supervisor unwraps. Each child gets a marker type of its own, so two children of one kind do not collide.\n- What goes: `Event as Own`, `Name: Type`, `lost(Name)`, and the refusal of event words the macros write (`Event`, `Input`, ...). #78 is superseded.\n\n**Seen**, on `main` at `0b3a795`, with a supervisor of a source, a router and a gatherer written by hand in this form and the library unchanged:\n\n- Every case passes as it does when the supervisor is written with names.\n- A router that fails delivers its `Lost` to the gatherer by type alone.\n- An ask numbered through `Ends` is refused by the ask check for its rule.\n- Planted faults are refused: a type nothing takes, a type taken twice, a broken shape.\n\n**Not yet seen:** an accepted ask, a root, an ephemeral supervisor, `addressed`.\n\n**Open:** whether a `Lost` is identified by its child; how a hearer writes it (`input(.., Lost<route>)`); that one unheard event gives two errors today, where a refused program is held to one.\n\n**Done when** every supervisor in the repository is written in this form; the accepted programs pass, renaming gone; refused programs cover a type taken twice, a type taken nowhere, and two children of one kind addressed apart; and a type spelled two ways connects as one event.\n"
           },
-          "createdAt": "2026-12-14T18:07:59Z",
+          "createdAt": "2026-12-20T05:50:39Z",
           "state": "completed",
-          "targetBranch": "master",
+          "tangledLabels": [
+            {
+              "key": "feature"
+            }
+          ],
           "title": {
             "$type": "org.tangled.markup.markdown#inline",
-            "text": "pkgs.victory-xmem: SDL2 in the Steam FHS, for gamepads"
+            "text": "A supervisor wires its children by type"
           },
-          "x-tngl-editor": "did:plc:6nk6tk76up7254wawocoekjr"
+          "x-tngl-editor": "did:plc:nskh4sregdrgfarbxix5zlrz"
         },
-        "cid": "bafyreigjptgop4fgyvegly2nlubnmw7sgfa5xsqqk2ssajzbnyqvmk7gqm"
+        "cid": "bafyreifm5whqidsngovg76objszxvlkjpzkce4fa2ibr3rr7e3waiy3izq"
       }
     },
     {
-      "did": "did:plc:hvpjiwnutiheyy2353helncq",
-      "time_us": 1797272065583506,
-      "cursor": 28738668946,
+      "did": "did:plc:f6ap52twj7spx33uni3q7l7p",
+      "time_us": 1797845155463101,
+      "cursor": 29135458716,
       "kind": "commit",
       "commit": {
-        "rev": "3n4nk3khkdv22",
-        "operation": "create",
+        "rev": "3n567sxksm222",
+        "operation": "update",
         "collection": "org.tangled.track.ticket",
-        "rkey": "42",
+        "rkey": "78",
         "record": {
           "$type": "org.tangled.track.ticket",
           "body": {
             "$type": "org.tangled.markup.markdown",
-            "text": "Addresses all 14 P1/P2 findings from independent review by GPT-6.3 Astra across PRs #32-#41 (`b8f37f5..806d458`).\n\n### P1 fixes\n- **Filter enforcement predicates (`sqlkeeper/assumptions.py`):** Boolean conjunction/disjunction (`AND`/`OR`/`NOT`) analysis, rejecting self-comparisons (`tenant = tenant`, `tenant - tenant = 0`, `tenant IN (tenant, 1)`), nested Boolean wrappers (`(tenant = 1 OR TRUE) = TRUE`), correlated scalar/set subqueries on either side (`tenant IN (SELECT tenant)`, `o.tenant - (SELECT o.tenant) = 0`), and ungrouped/empty-grouping-set `EXISTS` aggregates (`SELECT COUNT(*)`, `GROUP BY ()`).\n- **CTE column lists, UNION ordinals & DuckDB star modifiers (`sqlkeeper/assumptions.py`):** Resolves explicit CTE/derived-table alias column lists by ordinal, aligns positional `UNION` branches against leftmost outputs, handles pure DuckDB `UNION [ALL] BY NAME` by name (conservatively rejecting mixed `BY NAME` + positional chains), and honors DuckDB `SELECT * REPLACE / EXCLUDE / RENAME`.\n- **SEMI / ANTI JOIN handling (`sqlkeeper/assumptions.py`):** Includes right-hand `SEMI`/`ANTI` join tables in scope evaluation and prevents `ANTI JOIN ... ON` from crediting predicates on its preserved left side.\n- **MCP metadata tool conflicts (`sqlkeeper/backends/mcp_proxy.py`, `sqlkeeper/mcp_server.py`):** Rejects `schema_tool` / `list_tables_tool` aliasing `query_tool` statically and post-resolution.\n- **Injected SQLAlchemy engines & SQLite URI detection (`sqlkeeper/backends/direct.py`):** Attaches read-only listeners on injected real `Engine` instances using the engine's actual `url` (rejecting explicit scheme conflicts, ignoring unapplied `connect_args`), and requires both `uri=true` and a `file:` URI scheme (with exact `:memory:` or `mode=memory`) before treating a SQLite DSN as in-memory.\n- **Trino integration fixture isolation (`tests/integration/test_engines.py`):** Uses unique per-run schema/table names, drops only objects actually created by the run, and attaches cleanup failures via `add_note()` when a primary failure exists.\n\n### P2 fixes\n- Unwraps MCP v2 `structured_content == {\"result\": <list|dict|str>}` for typed list/dict tool returns (`sqlkeeper/backends/mcp_proxy.py`).\n- Strictly parses DuckDB `?read_only=` via `_parse_bool` with `keep_blank_values=True`, rejecting blank/whitespace/unknown values (`sqlkeeper/backends/direct.py`).\n- Rejects `--dry-run` without `--from-db` or combined with local source seeders (`sqlkeeper/cli.py`).\n- Preserves unselected previously-seeded table subsections on filtered `--from-db` reseeds (`sqlkeeper/knowledge/seeder.py`).\n- Passes `TANGLED_REF` directly to `scripts/verify_release_tag.py` in `.tangled/workflows/release.yml`.\n- Serializes shared `StaticPool` SQLite executions across multiple `DirectBackend` instances via a pool-keyed `WeakKeyDictionary` lock (`sqlkeeper/backends/direct.py`).\n- Requires `math.isfinite()` for `query_timeout_seconds` in `Config` and `DirectBackend`.\n\nReviewed and approved by GPT-6.3 Astra (`d29e713`)."
+            "text": "A holder can give a child's input a name of the child's own, `input(Event as Own)`, but not its output: a child's `output(..)` names each event by the name the child gives it under, and that name is the holder's event (`macros/supervisor/src/write/wiring.rs`, `ChildOutput::{name}(value) => Event::{name}(value)`). So the names a child's own macro chose for its outputs are the holder's names, and through it the names of every holder above, up to the root's `Finished`.\n\nThree things follow:\n\n- Two children that give different types under one name cannot share a holder. A process giving `Done(Report)` and another giving `Done(Summary)` are one event `Done` to the supervisor holding both, and the build fails on the types.\n- One type given under two names by two children is two events in their holder, with no way to make it one.\n- A child whose outputs are named by a generator, not by hand, puts the generator's names into every holder and the root: a holder cannot choose its own words for what its children give.\n\n**Proposal.** A child's `output(..)` may give an event another name in its holder, the other way round from `input(..)`: the child's name, then the holder's.\n\n```rust\nchild!(\n    report: Life<report::Process>,\n    input(Ask),\n    output(Done as Reported, Failed as ReportFailed: Failure),\n    lost(ReportLost)\n);\n```\n\n- `Own as Event` makes the child's `Own` the holder's `Event`; the wiring writes `ChildOutput::Own(value) => Event::Event(value)`. With `: Type` after it, the holder's event holds that type, as `Name: Type` does today when the name is not the type's.\n- The same in a root's `child!` and for an ephemeral supervisor's kind, so a name can be chosen at every level.\n- `Own as Own` is refused, as `Event as Event` is in `input(..)`, and so is one child output given two names.\n- Without `as`, every child writes exactly what it writes today.\n\n**Done when** a supervisor holds two children that give different types under one name, each renamed, and both reach their hearers; two children give one type under two names, renamed to one event with one hearer; a root finishes on a renamed event; refused programs cover `Own as Own` and one output renamed twice; and every existing test passes unchanged.\n\nIt adds to `output(..)` and breaks nothing, so it can land in 0.4 or after.\n"
           },
-          "createdAt": "2026-12-14T18:14:25Z",
+          "createdAt": "2026-12-20T04:34:48Z",
+          "state": "closed",
+          "tangledLabels": [
+            {
+              "key": "feature"
+            }
+          ],
+          "title": {
+            "$type": "org.tangled.markup.markdown#inline",
+            "text": "A holder names its child's outputs, as it names its inputs"
+          },
+          "x-tngl-editor": "did:plc:nskh4sregdrgfarbxix5zlrz"
+        },
+        "cid": "bafyreib3brwwhnmx2pp6em5ywj7jtgxaeaekz467povgj3ynx2w7zyor4y"
+      }
+    },
+    {
+      "did": "did:plc:xd7njr4qp5dycogp5zjg6rgs",
+      "time_us": 1797846126285213,
+      "cursor": 29136085800,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n56apvfhyk22",
+        "operation": "create",
+        "collection": "org.tangled.track.ticket",
+        "rkey": "489",
+        "record": {
+          "$type": "org.tangled.track.ticket",
+          "body": {
+            "$type": "org.tangled.markup.markdown",
+            "text": "## Summary\n\n```text\nNSH 0.10.1 → keep Step 3 assertion active\nPhone review → restore full diff → select Finding after range reset\nSimulator work → bounded Mac lock → workspace locks\nNative builds → workspace locks only\n```\n\n`scripts/ios.sh` owns both locks because only it knows which part of a native check needs the simulator. The probe keeps the lock file so waiters share one inode.\n\n## Evidence\n\n- **Before:** QuickJS aborted in JS_FreeRuntime on Boom. **After:** 7/7 required Artifact tests passed. Jobs passed five runs with two workers.\n- **Before:** a held simulator blocked workspace tests. **After:** a two-second wait named the holder and timed out with exit 75 without taking workspace locks.\n- **Before:** 0.10.1 reset the Phone App selection after Show in the diff. **After:** the original regression test passed. `just check`, App, Phone, gallery, kit, both native checks, simulator Artifacts and Link passed. Signed iPhone and Mac live and packaged checks remain manual.\n\n## Merge Danger\n\n**Door:** two-way\n\n**Blast Radius:** runtime\n\nThe NSH pin affects both Apps. Require the signed isolation gate before merge."
+          },
+          "createdAt": "2026-12-21T09:42:06Z",
           "state": "open",
           "targetBranch": "main",
           "title": {
             "$type": "org.tangled.markup.markdown#inline",
-            "text": "Address independent review findings across P1 batch (PRs #32-#41)"
+            "text": "Restore Artifact press errors with NSH 0.10.1 and bound simulator waits"
           },
-          "x-tngl-editor": "did:plc:cparfwjkkdr42ctu4y4umj7k"
+          "x-tngl-editor": "did:plc:pa6hwniwfxtdh6ryrrq26kkl"
         },
-        "cid": "bafyreig6b6pgl4o2pr2scjsu2hghid622wbno6qk7y76lnehoa6oh5ctn4"
+        "cid": "bafyreib4tlt6xfg7jrkh7bn5spxiblkhgbqjtibbsehifd6s4rgfyvtlvq"
       }
     },
     {
-      "did": "did:plc:hvpjiwnutiheyy2353helncq",
-      "time_us": 1797272065894779,
-      "cursor": 28738669111,
+      "did": "did:plc:xd7njr4qp5dycogp5zjg6rgs",
+      "time_us": 1797846126584560,
+      "cursor": 29136085881,
       "kind": "commit",
       "commit": {
-        "rev": "3n4nk3krmm522",
+        "rev": "3n56apvo3ld22",
         "operation": "create",
         "collection": "org.tangled.review.patch",
-        "rkey": "bafyreie2s5ckovtibbpwufcw2yfkiulkamn3g4zywxdlz6e7h54hc2pnfy",
+        "rkey": "bafyreid7l2su74tpg57vty3boo5hjqjahp6kerfvf4nyctmv2kidq2tdwa",
         "record": {
           "$type": "org.tangled.review.patch",
           "base": {
-            "$type": "org.tangled.git.oid",
-            "oid": "9e6ecb523eb2c897c0059f26b16e649a2010aba8"
+            "oid": "73f9d8f4fb43ae044f4bb096348b4ff1cf859fb6"
           },
-          "createdAt": "2026-12-14T18:14:25Z",
+          "createdAt": "2026-12-21T09:42:06Z",
           "head": {
-            "$type": "org.tangled.git.oid",
-            "oid": "d29e71333f87550683ac0f806f7a2613b0e48cb2"
+            "oid": "9a985abd5f6199a4ee09723a0b415820472c0ddd"
           },
           "source": {
-            "$type": "org.tangled.review.patch#source",
-            "branch": "fix/review-p1-batch-findings",
-            "repo": "did:plc:hvpjiwnutiheyy2353helncq"
+            "branch": "pilot/task-430-613761b3-effd-497a-8dc6-1f921548ffa0",
+            "repo": "did:plc:xd7njr4qp5dycogp5zjg6rgs"
           },
-          "ticket": "42",
-          "x-tngl-editor": "did:plc:cparfwjkkdr42ctu4y4umj7k"
+          "ticket": "489",
+          "x-tngl-editor": "did:plc:pa6hwniwfxtdh6ryrrq26kkl"
         },
-        "cid": "bafyreie2s5ckovtibbpwufcw2yfkiulkamn3g4zywxdlz6e7h54hc2pnfy"
+        "cid": "bafyreid7l2su74tpg57vty3boo5hjqjahp6kerfvf4nyctmv2kidq2tdwa"
       }
     },
     {
-      "did": "did:plc:hvpjiwnutiheyy2353helncq",
-      "time_us": 1797272103784631,
-      "cursor": 28738688817,
+      "did": "did:plc:xd7njr4qp5dycogp5zjg6rgs",
+      "time_us": 1797846149486419,
+      "cursor": 29136092405,
       "kind": "commit",
       "commit": {
-        "rev": "3n4nk4ovmte22",
+        "rev": "3n56aqljm5e22",
         "operation": "update",
         "collection": "org.tangled.track.ticket",
-        "rkey": "42",
+        "rkey": "489",
         "record": {
           "$type": "org.tangled.track.ticket",
           "body": {
             "$type": "org.tangled.markup.markdown",
-            "text": "Addresses all 14 P1/P2 findings from independent review by GPT-6.3 Astra across PRs #32-#41 (`b8f37f5..806d458`).\n\n### P1 fixes\n- **Filter enforcement predicates (`sqlkeeper/assumptions.py`):** Boolean conjunction/disjunction (`AND`/`OR`/`NOT`) analysis, rejecting self-comparisons (`tenant = tenant`, `tenant - tenant = 0`, `tenant IN (tenant, 1)`), nested Boolean wrappers (`(tenant = 1 OR TRUE) = TRUE`), correlated scalar/set subqueries on either side (`tenant IN (SELECT tenant)`, `o.tenant - (SELECT o.tenant) = 0`), and ungrouped/empty-grouping-set `EXISTS` aggregates (`SELECT COUNT(*)`, `GROUP BY ()`).\n- **CTE column lists, UNION ordinals & DuckDB star modifiers (`sqlkeeper/assumptions.py`):** Resolves explicit CTE/derived-table alias column lists by ordinal, aligns positional `UNION` branches against leftmost outputs, handles pure DuckDB `UNION [ALL] BY NAME` by name (conservatively rejecting mixed `BY NAME` + positional chains), and honors DuckDB `SELECT * REPLACE / EXCLUDE / RENAME`.\n- **SEMI / ANTI JOIN handling (`sqlkeeper/assumptions.py`):** Includes right-hand `SEMI`/`ANTI` join tables in scope evaluation and prevents `ANTI JOIN ... ON` from crediting predicates on its preserved left side.\n- **MCP metadata tool conflicts (`sqlkeeper/backends/mcp_proxy.py`, `sqlkeeper/mcp_server.py`):** Rejects `schema_tool` / `list_tables_tool` aliasing `query_tool` statically and post-resolution.\n- **Injected SQLAlchemy engines & SQLite URI detection (`sqlkeeper/backends/direct.py`):** Attaches read-only listeners on injected real `Engine` instances using the engine's actual `url` (rejecting explicit scheme conflicts, ignoring unapplied `connect_args`), and requires both `uri=true` and a `file:` URI scheme (with exact `:memory:` or `mode=memory`) before treating a SQLite DSN as in-memory.\n- **Trino integration fixture isolation (`tests/integration/test_engines.py`):** Uses unique per-run schema/table names, drops only objects actually created by the run, and attaches cleanup failures via `add_note()` when a primary failure exists.\n\n### P2 fixes\n- Unwraps MCP v2 `structured_content == {\"result\": <list|dict|str>}` for typed list/dict tool returns (`sqlkeeper/backends/mcp_proxy.py`).\n- Strictly parses DuckDB `?read_only=` via `_parse_bool` with `keep_blank_values=True`, rejecting blank/whitespace/unknown values (`sqlkeeper/backends/direct.py`).\n- Rejects `--dry-run` without `--from-db` or combined with local source seeders (`sqlkeeper/cli.py`).\n- Preserves unselected previously-seeded table subsections on filtered `--from-db` reseeds (`sqlkeeper/knowledge/seeder.py`).\n- Passes `TANGLED_REF` directly to `scripts/verify_release_tag.py` in `.tangled/workflows/release.yml`.\n- Serializes shared `StaticPool` SQLite executions across multiple `DirectBackend` instances via a pool-keyed `WeakKeyDictionary` lock (`sqlkeeper/backends/direct.py`).\n- Requires `math.isfinite()` for `query_timeout_seconds` in `Config` and `DirectBackend`.\n\nReviewed and approved by GPT-6.3 Astra (`d29e713`)."
+            "text": "## Summary\n\n```text\nNSH 0.10.1 → keep Step 3 assertion active\nPhone review → restore full diff → select Finding after range reset\nSimulator work → bounded Mac lock → workspace locks\nNative builds → workspace locks only\n```\n\n`scripts/ios.sh` owns both locks because only it knows which part of a native check needs the simulator. The probe keeps the lock file so waiters share one inode.\n\n## Evidence\n\n- **Before:** QuickJS aborted in JS_FreeRuntime on Boom. **After:** 7/7 required Artifact tests passed. Jobs passed five runs with two workers.\n- **Before:** a held simulator blocked workspace tests. **After:** a two-second wait named the holder and timed out with exit 75 without taking workspace locks.\n- **Before:** 0.10.1 reset the Phone App selection after Show in the diff. **After:** the original regression test passed. `just check`, App, Phone, gallery, kit, both native checks, simulator Artifacts and Link passed. Signed iPhone and Mac live and packaged checks remain manual.\n\n## Merge Danger\n\n**Door:** two-way\n\n**Blast Radius:** runtime\n\nThe NSH pin affects both Apps. Require the signed isolation gate before merge."
           },
-          "createdAt": "2026-12-14T18:14:25Z",
-          "state": "completed",
-          "targetBranch": "main",
-          "title": {
-            "$type": "org.tangled.markup.markdown#inline",
-            "text": "Address independent review findings across P1 batch (PRs #32-#41)"
-          },
-          "x-tngl-editor": "did:plc:cparfwjkkdr42ctu4y4umj7k"
-        },
-        "cid": "bafyreifhsel7ajl6jubcvuf3nydwsiaffc5ubgiov43uchlz6qnbbdaiqy"
-      }
-    },
-    {
-      "did": "did:plc:gfzms5rsz6tldqftqqbsmsel",
-      "time_us": 1797272175684562,
-      "cursor": 28738726202,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n4nk6tfjgc22",
-        "operation": "update",
-        "collection": "org.tangled.track.ticket",
-        "rkey": "73",
-        "record": {
-          "$type": "org.tangled.track.ticket",
-          "createdAt": "2026-12-14T13:49:47Z",
+          "createdAt": "2026-12-21T09:42:06Z",
           "state": "completed",
           "targetBranch": "main",
           "title": {
             "$type": "org.tangled.markup.markdown#inline",
-            "text": "Pleins d’améliorations"
+            "text": "Restore Artifact press errors with NSH 0.10.1 and bound simulator waits"
           },
-          "x-tngl-editor": "did:plc:k3ez3lftk4llrp5numhgujhf"
+          "x-tngl-editor": "did:plc:pa6hwniwfxtdh6ryrrq26kkl"
         },
-        "cid": "bafyreice6grmpsp7ixzx67tploozflsjywptdqfk5bfaow4dsf5tbbosxm"
+        "cid": "bafyreiafwqixpi2ielptlaygnfrpfnyugotba5ilpbdjrc4nu4mwyrv274"
       }
     },
     {
-      "did": "did:plc:gfzms5rsz6tldqftqqbsmsel",
-      "time_us": 1797272260484177,
-      "cursor": 28738771348,
+      "did": "did:plc:xd7njr4qp5dycogp5zjg6rgs",
+      "time_us": 1797846681885344,
+      "cursor": 29136305891,
       "kind": "commit",
       "commit": {
-        "rev": "3n4nkbeceow22",
+        "rev": "3n56bahb4jm22",
         "operation": "create",
         "collection": "org.tangled.track.ticket",
-        "rkey": "74",
-        "record": {
-          "$type": "org.tangled.track.ticket",
-          "createdAt": "2026-12-14T18:17:40Z",
-          "state": "open",
-          "targetBranch": "main",
-          "title": {
-            "$type": "org.tangled.markup.markdown#inline",
-            "text": "Add support por OpenSheetMusicPlayer"
-          },
-          "x-tngl-editor": "did:plc:k3ez3lftk4llrp5numhgujhf"
-        },
-        "cid": "bafyreid6mdxdqwnwt3nbmoblpuyv6bjs7fqkvtiuhqtidat4etzfweromq"
-      }
-    },
-    {
-      "did": "did:plc:gfzms5rsz6tldqftqqbsmsel",
-      "time_us": 1797272261084139,
-      "cursor": 28738771658,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n4nkbetzs622",
-        "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreidchj2q77oag5nad2dy7sufok4qlzcjrjaalvcwh2pzualacasfny",
-        "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "$type": "org.tangled.git.oid",
-            "oid": "236a48839e369102af4be7400b5a4cce70149123"
-          },
-          "createdAt": "2026-12-14T18:17:40Z",
-          "head": {
-            "$type": "org.tangled.git.oid",
-            "oid": "501e28ec3069caf560415fcb20782c32fd86a22c"
-          },
-          "source": {
-            "$type": "org.tangled.review.patch#source",
-            "branch": "midi_player",
-            "repo": "did:plc:gfzms5rsz6tldqftqqbsmsel"
-          },
-          "ticket": "74",
-          "x-tngl-editor": "did:plc:k3ez3lftk4llrp5numhgujhf"
-        },
-        "cid": "bafyreidchj2q77oag5nad2dy7sufok4qlzcjrjaalvcwh2pzualacasfny"
-      }
-    },
-    {
-      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
-      "time_us": 1797272295684159,
-      "cursor": 28738790607,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n4nkcfuysb22",
-        "operation": "create",
-        "collection": "org.tangled.track.ticket",
-        "rkey": "2975",
+        "rkey": "490",
         "record": {
           "$type": "org.tangled.track.ticket",
           "body": {
             "$type": "org.tangled.markup.markdown",
-            "text": "design/bodynet.md §5: a door exists only while it is open; switching a member's wireless off or pulling a cable closes it at once.\n\nWhat this changes:\n- A carried wireless deck's wireless door is open only while it is switched on, unjammed and (for a deck) the live deck.\n- A cable door is open while a wired link runs and the cable is not pulled.\n- `ToggleItem` now also switches a carried wireless item's wireless and the cable's plug, alongside the existing lamps; the item menu and legal actions offer them. Pulling logs \"You pull the cable.\"; switching the wireless logs the usual switch line.\n- The observation carries the runner's bodynet members and their open doors as `BodynetObservation` on `WireObservation` (derived, excluded from the state digest). The UI drawing of the new view fields is filed as ISS#2962.\n\nTests: switching the deck's wireless off closes and reopens its door; pulling the cable closes its door. No new limits or rules beyond the design's open/closed door state.\n\nGate: pre-review GREEN.\n\nRefs ISS#2817.\n"
+            "text": "## Summary\n\n```text\nQuestionCard + PhoneQuestion\n  → QuestionContext → selectable SecretMarkdown\n    → ordinary code: native Copy\n    → marked code: Secret pills only\n```\n\nThe question tool asks agents to fence commands. The gallery shows a list, inline code and a command.\n\n## Evidence\n\n- **Before:** Mac showed literal Markdown. Phone had no Copy action.\n  **After:** Both card tests copied `time make report`. The Mac test also checks a Secret pill and answering after a drag.\n- Passed `just check`, App, Phone, gallery, kit and 67 Daemon tests. Native Cmd+C and the iOS selection menu need hand checks.\n\n## Merge Danger\n\n**Door:** two-way\n\n**Blast Radius:** Inbox"
           },
-          "createdAt": "2026-12-14T18:18:15Z",
+          "createdAt": "2026-12-21T09:51:21Z",
           "state": "open",
           "targetBranch": "main",
           "title": {
             "$type": "org.tangled.markup.markdown#inline",
-            "text": "feat(bodynet): close a member's door when its wireless is off"
+            "text": "Render selectable Markdown and copy commands in Question contexts"
           },
-          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
+          "x-tngl-editor": "did:plc:pa6hwniwfxtdh6ryrrq26kkl"
         },
-        "cid": "bafyreie5t5qks3b3qpq3wzwtoltwksqge7x55gfvjmlsp2knudfdnkwndm"
-      }
-    },
-    {
-      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
-      "time_us": 1797272296290557,
-      "cursor": 28738790871,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n4nkcgf5ba22",
-        "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreifpbkutcd3cbkmvwzddfj6sdibcvimzsktym7iaybsjekcaxnz7je",
-        "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "$type": "org.tangled.git.oid",
-            "oid": "1984862d5e3bd9280205ed1b25cdb5895392bcbb"
-          },
-          "createdAt": "2026-12-14T18:18:16Z",
-          "head": {
-            "$type": "org.tangled.git.oid",
-            "oid": "502479a319a36d413f0ab0b1d951fca5eac9426f"
-          },
-          "source": {
-            "$type": "org.tangled.review.patch#source",
-            "branch": "work/bodynet-2817-doors",
-            "repo": "did:plc:mnfsgqhjrebz5jdw5obnkzt4"
-          },
-          "ticket": "2975",
-          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
-        },
-        "cid": "bafyreifpbkutcd3cbkmvwzddfj6sdibcvimzsktym7iaybsjekcaxnz7je"
-      }
-    },
-    {
-      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
-      "time_us": 1797272369384566,
-      "cursor": 28738829675,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n4nkem5v2622",
-        "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreigq5e6lexndnu7u2xwl6bldlw7h7e2kqxo5yyztruyc3gvp6fwuiq",
-        "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "$type": "org.tangled.git.oid",
-            "oid": "1984862d5e3bd9280205ed1b25cdb5895392bcbb"
-          },
-          "createdAt": "2026-12-14T18:19:29Z",
-          "head": {
-            "$type": "org.tangled.git.oid",
-            "oid": "498a264fa662ce24b32d577d1f6c19dfad696bc9"
-          },
-          "source": {
-            "$type": "org.tangled.review.patch#source",
-            "branch": "feat/2593-npc-hearing-gate",
-            "repo": "did:plc:mnfsgqhjrebz5jdw5obnkzt4"
-          },
-          "ticket": "2909",
-          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
-        },
-        "cid": "bafyreigq5e6lexndnu7u2xwl6bldlw7h7e2kqxo5yyztruyc3gvp6fwuiq"
-      }
-    },
-    {
-      "did": "did:plc:ccstqhks6rhmjgmsbpuw52dp",
-      "time_us": 1797272421106446,
-      "cursor": 28738857107,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n4nkg5f33c22",
-        "operation": "create",
-        "collection": "org.tangled.track.ticket",
-        "rkey": "1",
-        "record": {
-          "$type": "org.tangled.track.ticket",
-          "body": {
-            "$type": "org.tangled.markup.markdown",
-            "text": "When someone logs a board game session in [TableCrew](https://tablecrew.app/), it writes an `app.tablecrew.play` record. Feeding that record to an Atmochi awards 2 Social and 3 Skill before bonuses. The feeding animation, receipt, and How to Feed guide show both rewards, and the session counts as one meal.\n\n## Verification\n\n- `npm test` passed all 3,242 tests. The new integration test verifies both rewards and checks that editing the same play does not award them again.\n- `npm run typecheck` passed.\n- `npm run lint` passed with two existing warnings in the development preview."
-          },
-          "createdAt": "2026-12-14T18:20:20Z",
-          "state": "open",
-          "targetBranch": "main",
-          "title": {
-            "$type": "org.tangled.markup.markdown#inline",
-            "text": "Feed Atmochi with TableCrew plays"
-          },
-          "x-tngl-editor": "did:plc:erq7dkfm5xaq4o66rmtaas53"
-        },
-        "cid": "bafyreibldfmpjgwhd3i2qabtglzu4ujoqwzqc4qnieq5tkt3ydbgeg4w34"
-      }
-    },
-    {
-      "did": "did:plc:ccstqhks6rhmjgmsbpuw52dp",
-      "time_us": 1797272421493561,
-      "cursor": 28738857305,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n4nkg5uebp22",
-        "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreiajyqkuepsi5wle7yvsmfi3bjf55qng2mc6sbrmd4uvpsx7sl6z6u",
-        "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "$type": "org.tangled.git.oid",
-            "oid": "e28a3cf06f16dde0bcf7cdc57b08dfc9e769a718"
-          },
-          "createdAt": "2026-12-14T18:20:21Z",
-          "head": {
-            "$type": "org.tangled.git.oid",
-            "oid": "c63e219ae444c9186ff26abbf274e3c42076d29c"
-          },
-          "source": {
-            "$type": "org.tangled.review.patch#source",
-            "branch": "codex/tablecrew-snacks",
-            "repo": "did:plc:t7hrggcdoclyug3ee5ktfap5"
-          },
-          "ticket": "1",
-          "x-tngl-editor": "did:plc:erq7dkfm5xaq4o66rmtaas53"
-        },
-        "cid": "bafyreiajyqkuepsi5wle7yvsmfi3bjf55qng2mc6sbrmd4uvpsx7sl6z6u"
+        "cid": "bafyreiahmwlnti5kxkujd2z34zyf22xuxzaubvqxkxhj3gourcpqu2urbi"
       }
     }
   ]

@@ -10,12 +10,12 @@
       "hits": [
         {
           "author": "did:plc:7qksav5io2s4qfg67pe7iqqk",
-          "cid": "bafyreibyhjlm6bz4ivj5j2bpszisoocnopu4dzffg6agyxpkjpidoi7wsy",
+          "cid": "bafyreica4akv3emwo6hgtkqryjoctdllvesv5gpy2zwtxkoanwjt2ejak4",
           "commentCount": 0,
           "nsid": "org.tangled.track.ticket",
           "score": 2,
           "state": "open",
-          "uri": "at://did:plc:t73o44q7fppgagkrevtztyok/org.tangled.track.ticket/56",
+          "uri": "at://did:plc:t73o44q7fppgagkrevtztyok/org.tangled.track.ticket/112",
           "value": {
             "$type": "org.tangled.track.ticket",
             "assignees": [
@@ -23,75 +23,66 @@
             ],
             "body": {
               "$type": "org.tangled.markup.markdown",
-              "text": "Edited."
+              "text": "Opened by run 20261121100622."
             },
-            "createdAt": "2026-11-20T22:27:09Z",
+            "createdAt": "2026-11-21T10:07:12Z",
             "state": "open",
             "tangledLabels": [
               {
                 "$type": "org.tangled.label.defs#labelToken",
-                "key": "forges-seed"
+                "key": "forges-fixture-20261121100622"
               }
             ],
             "title": {
               "$type": "org.tangled.markup.markdown#inline",
-              "text": "forges fixture 20261120222708 v2"
+              "text": "forges fixture 20261121100622: labelled issue"
             },
             "x-tngl-editor": "did:plc:7qksav5io2s4qfg67pe7iqqk"
           }
         },
         {
           "author": "did:plc:7qksav5io2s4qfg67pe7iqqk",
-          "cid": "bafyreicqwnbnytfofbz6fuvgadl2gb7wu2hvznonfrxlqotkwxc5mwltwe",
+          "cid": "bafyreifp7m4hcsucmoqm7ayqjurvmnjoz35hefdh7qmemxg7snfl5vbil4",
           "commentCount": 0,
           "nsid": "org.tangled.track.ticket",
           "score": 2,
           "state": "open",
-          "uri": "at://did:plc:t73o44q7fppgagkrevtztyok/org.tangled.track.ticket/57",
+          "uri": "at://did:plc:t73o44q7fppgagkrevtztyok/org.tangled.track.ticket/113",
           "value": {
             "$type": "org.tangled.track.ticket",
             "body": {
               "$type": "org.tangled.markup.markdown",
-              "text": "A pull."
+              "text": "Opened by run 20261121100622."
             },
-            "createdAt": "2026-11-20T22:27:13Z",
+            "createdAt": "2026-11-21T10:07:14Z",
             "state": "open",
-            "targetBranch": "main",
             "title": {
               "$type": "org.tangled.markup.markdown#inline",
-              "text": "forges fixture 20261120222708 pr"
+              "text": "forges fixture 20261121100622: duplicate"
             },
             "x-tngl-editor": "did:plc:7qksav5io2s4qfg67pe7iqqk"
           }
         },
         {
           "author": "did:plc:7qksav5io2s4qfg67pe7iqqk",
-          "cid": "bafyreidgudd66ip2ebrokkimuysfbz6bri36h5bysi7ivphhwj35dqlux4",
+          "cid": "bafyreihn46ka6zpvlhzqjrct5p72menpg3wgz42v6hhk3ezuybaoeikxgm",
           "commentCount": 0,
           "nsid": "org.tangled.track.ticket",
           "score": 2,
           "state": "open",
-          "uri": "at://did:plc:t73o44q7fppgagkrevtztyok/org.tangled.track.ticket/58",
+          "uri": "at://did:plc:t73o44q7fppgagkrevtztyok/org.tangled.track.ticket/111",
           "value": {
             "$type": "org.tangled.track.ticket",
-            "assignees": [
-              "did:plc:7qksav5io2s4qfg67pe7iqqk"
-            ],
             "body": {
               "$type": "org.tangled.markup.markdown",
-              "text": "Edited."
+              "text": "Edited by run 20261121100622."
             },
-            "createdAt": "2026-11-20T22:27:47Z",
+            "createdAt": "2026-11-21T10:06:44Z",
             "state": "open",
-            "tangledLabels": [
-              {
-                "$type": "org.tangled.label.defs#labelToken",
-                "key": "forges-seed"
-              }
-            ],
+            "tangledLabels": [],
             "title": {
               "$type": "org.tangled.markup.markdown#inline",
-              "text": "forges fixture 20261120222746 v2"
+              "text": "forges fixture 20261121100622: issue, edited"
             },
             "x-tngl-editor": "did:plc:7qksav5io2s4qfg67pe7iqqk"
           }

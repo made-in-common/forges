@@ -1,28 +1,26 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://api.tangled.org/xrpc/org.tangled.repo.getRepoByRepoDid?repoDid=did%3Aplc%3Agfzms5rsz6tldqftqqbsmsel"
+    "url": "https://api.tangled.org/xrpc/org.tangled.repo.getRepoByRepoDid?repoDid=did%3Aplc%3At73o44q7fppgagkrevtztyok"
   },
   "response": {
     "status": 200,
     "headers": {},
     "body": {
-      "cid": "bafyreieedrgphtvtuvwzbvv2tr7unovsazdthjjt6wnewc5p7itx3uggrm",
+      "cid": "bafyreidwqp7izr2rl2odhtkx3xnzl7gbd2hnvh727dnkpwlyvbdekitpqq",
       "defaultBranch": "main",
       "knot": "knot1.tangled.sh",
-      "uri": "at://did:plc:gfzms5rsz6tldqftqqbsmsel/org.tangled.repo.manifest/self",
+      "uri": "at://did:plc:t73o44q7fppgagkrevtztyok/org.tangled.repo.manifest/self",
       "value": {
         "$type": "org.tangled.repo.manifest",
         "contributionPolicy": "anyone",
-        "createdAt": "2026-10-28T15:39:59Z",
+        "createdAt": "2026-10-09T17:02:20.000000Z",
         "declaration": {
-          "name": "partoches-en-liberte",
-          "owner": "did:plc:k3ez3lftk4llrp5numhgujhf"
+          "name": "forges-fixtures",
+          "owner": "did:plc:7qksav5io2s4qfg67pe7iqqk"
         },
-        "description": "Manage the music sheets for your band",
         "spindle": "did:web:spindle.tangled.network",
-        "website": "https://partoches.enliberte.fr/",
-        "x-tngl-editor": "did:plc:k3ez3lftk4llrp5numhgujhf"
+        "x-tngl-editor": "did:plc:7qksav5io2s4qfg67pe7iqqk"
       }
     }
   }

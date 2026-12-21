@@ -1,7 +1,7 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://api.tangled.org/xrpc/org.tangled.track.getTickets?uris=at%3A%2F%2Fdid%3Aplc%3Acnmfv3pj766lqkqoj2poz6zr%2Forg.tangled.track.ticket%2F144"
+    "url": "https://api.tangled.org/xrpc/org.tangled.track.getTickets?uris=at%3A%2F%2Fdid%3Aplc%3Axd7njr4qp5dycogp5zjg6rgs%2Forg.tangled.track.ticket%2F489"
   },
   "response": {
     "status": 200,
@@ -9,18 +9,22 @@
     "body": {
       "items": [
         {
-          "cid": "bafyreihczwucf5lrt6rm6dxdf77ryopuev45haxzm5yfl6gqesob5kkmwe",
-          "uri": "at://did:plc:cnmfv3pj766lqkqoj2poz6zr/org.tangled.track.ticket/144",
+          "cid": "bafyreiafwqixpi2ielptlaygnfrpfnyugotba5ilpbdjrc4nu4mwyrv274",
+          "uri": "at://did:plc:xd7njr4qp5dycogp5zjg6rgs/org.tangled.track.ticket/489",
           "value": {
             "$type": "org.tangled.track.ticket",
-            "createdAt": "2026-12-14T18:11:39Z",
+            "body": {
+              "$type": "org.tangled.markup.markdown",
+              "text": "## Summary\n\n```text\nNSH 0.10.1 → keep Step 3 assertion active\nPhone review → restore full diff → select Finding after range reset\nSimulator work → bounded Mac lock → workspace locks\nNative builds → workspace locks only\n```\n\n`scripts/ios.sh` owns both locks because only it knows which part of a native check needs the simulator. The probe keeps the lock file so waiters share one inode.\n\n## Evidence\n\n- **Before:** QuickJS aborted in JS_FreeRuntime on Boom. **After:** 7/7 required Artifact tests passed. Jobs passed five runs with two workers.\n- **Before:** a held simulator blocked workspace tests. **After:** a two-second wait named the holder and timed out with exit 75 without taking workspace locks.\n- **Before:** 0.10.1 reset the Phone App selection after Show in the diff. **After:** the original regression test passed. `just check`, App, Phone, gallery, kit, both native checks, simulator Artifacts and Link passed. Signed iPhone and Mac live and packaged checks remain manual.\n\n## Merge Danger\n\n**Door:** two-way\n\n**Blast Radius:** runtime\n\nThe NSH pin affects both Apps. Require the signed isolation gate before merge."
+            },
+            "createdAt": "2026-12-21T09:42:06Z",
             "state": "completed",
             "targetBranch": "main",
             "title": {
               "$type": "org.tangled.markup.markdown#inline",
-              "text": "feat(sync): add Postgame as a follow sync app"
+              "text": "Restore Artifact press errors with NSH 0.10.1 and bound simulator waits"
             },
-            "x-tngl-editor": "did:plc:uqcea5w4fzgobiuqx5codtvu"
+            "x-tngl-editor": "did:plc:pa6hwniwfxtdh6ryrrq26kkl"
           }
         }
       ]

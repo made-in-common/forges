@@ -1,0 +1,38 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.tangled.org/xrpc/org.tangled.track.getTickets?uris=at%3A%2F%2Fdid%3Aplc%3Af6ap52twj7spx33uni3q7l7p%2Forg.tangled.track.ticket%2F79"
+  },
+  "response": {
+    "status": 200,
+    "headers": {},
+    "body": {
+      "items": [
+        {
+          "cid": "bafyreifm5whqidsngovg76objszxvlkjpzkce4fa2ibr3rr7e3waiy3izq",
+          "uri": "at://did:plc:f6ap52twj7spx33uni3q7l7p/org.tangled.track.ticket/79",
+          "value": {
+            "$type": "org.tangled.track.ticket",
+            "body": {
+              "$type": "org.tangled.markup.markdown",
+              "text": "A supervisor connects its children by the words in their `child!` lists: a child that gives `Text` reaches the child that takes `Text` (`macros/supervisor/src/write/wiring.rs`). The word is the connection, so every giver and taker must agree on one word, through every supervisor above; and one type spelled two ways, `reader::Text` and an alias of it, is two events. Renaming patches part of this: `Event as Own` for inputs, and #78 asks for outputs.\n\n**Proposal.** A given event reaches whatever takes its type. The shape and its checks are unchanged, since they already work on numbers; what changes is how the macro finds the numbers.\n\n- Every event is numbered by where it ends: a child that takes it, the supervisor's output, `done`, `addressed`. The macro knows these places from the module, so it numbers events without knowing any type.\n- Each ending is one impl, `impl Ends<T> for Supervisor { const AT: EventIndex; fn event(T) -> Event }`. A type ending in two places is E0119, the one-hearer rule. A given type that ends nowhere is E0277, with the library's sentence through `#[diagnostic::on_unimplemented]`.\n- A child's outputs find their numbers through the compiler: `at_of(ChildOutput::Text)` passes the variant as a function pointer and the type is inferred, so `child!` names variants and never types. A child's input types come from the process, through `impl InputAt<I> for Input { type Type }`.\n- One type, one taker, so where one type must reach several children it is addressed by child: a type per child for its `Lost` and its instances' failures (`Lost<route>`), and a wrapper for one child (`For<route, T>`), which the supervisor unwraps. Each child gets a marker type of its own, so two children of one kind do not collide.\n- What goes: `Event as Own`, `Name: Type`, `lost(Name)`, and the refusal of event words the macros write (`Event`, `Input`, ...). #78 is superseded.\n\n**Seen**, on `main` at `0b3a795`, with a supervisor of a source, a router and a gatherer written by hand in this form and the library unchanged:\n\n- Every case passes as it does when the supervisor is written with names.\n- A router that fails delivers its `Lost` to the gatherer by type alone.\n- An ask numbered through `Ends` is refused by the ask check for its rule.\n- Planted faults are refused: a type nothing takes, a type taken twice, a broken shape.\n\n**Not yet seen:** an accepted ask, a root, an ephemeral supervisor, `addressed`.\n\n**Open:** whether a `Lost` is identified by its child; how a hearer writes it (`input(.., Lost<route>)`); that one unheard event gives two errors today, where a refused program is held to one.\n\n**Done when** every supervisor in the repository is written in this form; the accepted programs pass, renaming gone; refused programs cover a type taken twice, a type taken nowhere, and two children of one kind addressed apart; and a type spelled two ways connects as one event.\n"
+            },
+            "createdAt": "2026-12-20T05:50:39Z",
+            "state": "completed",
+            "tangledLabels": [
+              {
+                "$type": "org.tangled.label.defs#labelToken",
+                "key": "feature"
+              }
+            ],
+            "title": {
+              "$type": "org.tangled.markup.markdown#inline",
+              "text": "A supervisor wires its children by type"
+            },
+            "x-tngl-editor": "did:plc:nskh4sregdrgfarbxix5zlrz"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,28 +1,30 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://api.tangled.org/xrpc/org.tangled.repo.getRepoByRepoDid?repoDid=did%3Aplc%3Ahvpjiwnutiheyy2353helncq"
+    "url": "https://api.tangled.org/xrpc/org.tangled.repo.getRepoByRepoDid?repoDid=did%3Aplc%3Axd7njr4qp5dycogp5zjg6rgs"
   },
   "response": {
     "status": 200,
     "headers": {},
     "body": {
-      "cid": "bafyreihkzmcr4fsgne47cojjhbdkcfwyrqdywezg7c4qn7w3x6zq2t2w4e",
+      "cid": "bafyreicnpyo3nj6xkzdqq7e4r5smgmbpbfw4kihycentvcvsxlwbypszlm",
       "defaultBranch": "main",
-      "knot": "knot1.tangled.sh",
-      "uri": "at://did:plc:hvpjiwnutiheyy2353helncq/org.tangled.repo.manifest/self",
+      "knot": "knot.babariviere.com",
+      "uri": "at://did:plc:xd7njr4qp5dycogp5zjg6rgs/org.tangled.repo.manifest/self",
       "value": {
         "$type": "org.tangled.repo.manifest",
         "contributionPolicy": "anyone",
-        "createdAt": "2026-12-11T23:46:49Z",
+        "createdAt": "2026-12-01T20:29:52Z",
         "declaration": {
-          "$type": "org.tangled.repo.manifest#declaration",
-          "name": "sqlkeeper",
-          "owner": "did:plc:cparfwjkkdr42ctu4y4umj7k"
+          "name": "pilot",
+          "owner": "did:plc:pa6hwniwfxtdh6ryrrq26kkl"
         },
-        "description": "a lorekeeper and gatekeeper for your agentic sql queries",
-        "spindle": "did:web:spindle.tangled.network",
-        "x-tngl-editor": "did:plc:cparfwjkkdr42ctu4y4umj7k"
+        "source": {
+          "$type": "org.tangled.repo.defs#sourceExternal",
+          "uri": "https://knot1.tangled.sh/did:plc:evucch3obvhb5pl7cmd657uv"
+        },
+        "spindle": "did:web:spindle.babariviere.com",
+        "x-tngl-editor": "did:plc:pa6hwniwfxtdh6ryrrq26kkl"
       }
     }
   }

@@ -1,0 +1,33 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.tangled.org/xrpc/org.tangled.track.getTickets?uris=at%3A%2F%2Fdid%3Aplc%3Af6ap52twj7spx33uni3q7l7p%2Forg.tangled.track.ticket%2F95"
+  },
+  "response": {
+    "status": 200,
+    "headers": {},
+    "body": {
+      "items": [
+        {
+          "cid": "bafyreigybnsxkl252fcdyg3r5mqedqgx5x6gv53xsbpdgxg6irzqljnd34",
+          "uri": "at://did:plc:f6ap52twj7spx33uni3q7l7p/org.tangled.track.ticket/95",
+          "value": {
+            "$type": "org.tangled.track.ticket",
+            "body": {
+              "$type": "org.tangled.markup.markdown",
+              "text": "An event a child gives goes to the one place in its supervisor that names its type: the child whose\n`input(..)` takes it, `output(..)`, `done(..)`, or a root's `finishes(..)`. Before, the two were\njoined by a word, so every giver and taker had to agree on one through every supervisor above them,\nand one type spelled two ways was two events.\n\n    child!(listener: Sourced<Listener>, output(Accepted));\n    child!(\n        connections: Ephemeral<connections::Supervisor>,\n        input(Accepted, Reply, Lost<store::Process>),\n        output(Request, Written)\n    );\n    child!(store: Life<store::Process>, input(Request), output(Reply));\n\n- Events are written as their types, a path and type arguments among them. The macro numbers each\n  by where it ends, which its words say, and writes an `Ends<T>` for each such place; the compiler\n  finds the one an event given goes to. A type that ends in two places, or in none, is refused at\n  the word. One written twice in the module is refused by the macro, which writes the rest of the\n  module whole, so nothing that names the supervisor is refused for want of it.\n- `Lost` and an instance's failure are types by the child's kind, `Lost<store::Process>` and\n  `InstanceFailed<lookups::Supervisor>`, so what one child loses is told from what another does and\n  a `child!` names neither. `Lost::event` is now a method.\n- `For<sorter::Process, Work>` is a `Work` for one child alone, which takes it as\n  `input(For(Work))`.\n- Two events of one last word in one `input(..)` or `output(..)` are told apart by a `type` alias,\n  since that word names a variant.\n\nGone: `lost(..)`, `failed(..)`, `Event as Own` and `Name: Type`. A child that hears an addressed\nevent names what each copy is, `input(Spoken)`, and `Misaddressed::event` names that.\n\n`ala-supervisor-shape` is gone too. It let the macro run part of the library's check as it expanded,\nand which of a supervisor's events are one is no longer something its words say. The library's\n`const` check holds every rule, and a refusal still lands on the word it is about.\n\nTwo children of one kind lose one `Lost` and cannot be sent to apart: an event for one of them alone\nis refused."
+            },
+            "createdAt": "2026-12-21T09:12:35Z",
+            "state": "completed",
+            "targetBranch": "main",
+            "title": {
+              "$type": "org.tangled.markup.markdown#inline",
+              "text": "feat(supervisor)!: a supervisor wires its children by type"
+            },
+            "x-tngl-editor": "did:plc:nskh4sregdrgfarbxix5zlrz"
+          }
+        }
+      ]
+    }
+  }
+}

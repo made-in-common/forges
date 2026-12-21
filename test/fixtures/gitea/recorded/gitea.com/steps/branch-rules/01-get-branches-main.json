@@ -9,18 +9,19 @@
     "body": {
       "name": "main",
       "commit": {
-        "id": "f52696a5930f6469d50f4078ec0253394857c4290e3c6c41c5d572d92ff6db71",
-        "message": "enhance: add --all to auth setup-git (#144)\n\n`gt auth setup-git` configures one instance per run, so users with several Gitea instances repeat it for each. `--all` configures every stored instance whose active account has a token, and skips the rest with a warning. It cannot be combined with `--host` or `--user`.\n\nAssisted-by: Codet:unknown\nReviewed-on: https://gitea.com/gitea/cli/pulls/144\nReviewed-by: bircni <redacted@example.invalid>\n",
-        "url": "https://gitea.com/gitea/cli/commit/f52696a5930f6469d50f4078ec0253394857c4290e3c6c41c5d572d92ff6db71",
+        "id": "966f83398632c26e6e62cb85d6dcd9e61d16b258ca1858207957dd5061074878",
+        "tree_id": "8c3d3237bdedbd5ee01bf0652489b5383ac47f7619f62dc591b44bc423c484f6",
+        "message": "fix: correct PR selection, pagination and assorted command bugs (#149)\n\nFixes a batch of command bugs and adds a few opt-in options. Existing defaults, output formats and exit codes stay as they are.\n\n- PR selection: follows Git's push destination (`@{push}`, `pushRemote`, `remote.pushDefault`), so fork clones pick their own PR; the default branch no longer matches old merged PRs\n- `pr create`: checks for an existing open PR before pushing, computes `--fill` defaults against the selected base remote, keeps the commit body with `--fill --title`, `--web` opens a prefilled form\n- `pr merge`/`close -d`: only delete the PR's own branch, keep branches when the merged head can't be verified, warn about unpushed local commits, suggest `--auto` or `update-branch` when Gitea refuses\n- `pr checkout`: sets the branch's push remote, adds `--force` (asks before discarding commits); `pr clean` spares branches of other open PRs; `pr backport` handles fast-forward merges and stops on failed picks\n- `pr view`/`list`/`edit`: additions and deletions, no false \"conflicts\" while Gitea is checking, `--draft=false` excludes drafts, edits never write through an issue number, new `pr diff --patch`\n- Reviews and comments: interactive review defaults to Comment, reviews are pinned to the shown commit, approvals on closed PRs are refused early, `--create-if-none`\n- Issues and labels: incremental label and assignee edits so concurrent changes survive, `--mention`, `label clone`, blank milestone deadlines no longer become overdue\n- Repos: `repo create --source` refuses subdirectories, `repo fork --add-remote` reuses an existing fork remote, `repo rename` leaves foreign push URLs alone, `browse --blame`\n- Actions: `--follow` picks up jobs created mid-run, `run view --attempt` and `--exit-status`, `--log-failed` with `--job`, `run download --pattern`, empty selectors no longer widen reruns\n- Releases and search: `--notes-from-tag`, `release delete-asset`, tag names validated early, fewer requests per asset, `--include-prs`, `--merged`, stars/forks sorts\n- Pagination: filtered lists continue past empty server pages; path-filtered commit history and timelines return the requested window\n- `gt api`: `name[]` and `name[key]` fields, correct `{branch}` encoding in query strings, `--slurp` never leaves a partial file, `--dry-run --jq` filters the report\n- Auth and config: `--verify` accepts repository-only tokens, `auth status --active`, `auth switch` checks the stored credential, `alias set NAME -` reads stdin, empty `GITEA_CLI_PAGER` disables paging\n- General: jq is validated before any request, `--select` keeps `--sudo`/`--cwd`/`--remote`, connection timeouts exit 1, blank `--host` is rejected\n- Extensions and skills: skills install with all their files, `--unpin` clears pins, `extension upgrade/remove` accept `OWNER/REPO`, `--compat-gh` sets `GH_PATH`\n- Misc: `status --org/--exclude`, `notification unpin --all` only touches pinned threads, `team edit` validates first, `wiki edit` refuses stale overwrites\n\nReviewed-on: https://gitea.com/gitea/cli/pulls/149\nCo-authored-by: silverwind <redacted@example.invalid>\n",
+        "url": "https://gitea.com/gitea/cli/commit/966f83398632c26e6e62cb85d6dcd9e61d16b258ca1858207957dd5061074878",
         "author": {
-          "name": "Lunny Xiao",
+          "name": "silverwind",
           "email": "redacted@example.invalid",
-          "username": "lunny"
+          "username": "silverwind"
         },
         "committer": {
-          "name": "Lunny Xiao",
+          "name": "bircni",
           "email": "redacted@example.invalid",
-          "username": "lunny"
+          "username": "bircni"
         },
         "verification": {
           "verified": false,
@@ -29,7 +30,7 @@
           "signer": null,
           "payload": ""
         },
-        "timestamp": "2026-12-12T04:33:44Z",
+        "timestamp": "2026-12-18T22:51:01Z",
         "added": null,
         "removed": null,
         "modified": null
@@ -40,8 +41,7 @@
       "status_check_contexts": [
         "Test / Lint Build And Unit Coverage (pull_request)",
         "Test / Integration Test (pull_request)",
-        "Test / Unit Test On Windows (pull_request)",
-        "pr-title / lint-pr-title (pull_request)"
+        "Test / Unit Test On Windows (pull_request)"
       ],
       "user_can_push": false,
       "user_can_merge": false,

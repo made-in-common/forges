@@ -10,90 +10,23 @@
           "owner": "gitea",
           "name": "cli"
         },
-        "sha": "f52696a5930f6469d50f4078ec0253394857c4290e3c6c41c5d572d92ff6db71"
+        "sha": "966f83398632c26e6e62cb85d6dcd9e61d16b258ca1858207957dd5061074878"
       },
-      "sha": "f52696a5930f6469d50f4078ec0253394857c4290e3c6c41c5d572d92ff6db71",
-      "message": "enhance: add --all to auth setup-git (#144)\n\n`gt auth setup-git` configures one instance per run, so users with several Gitea instances repeat it for each. `--all` configures every stored instance whose active account has a token, and skips the rest with a warning. It cannot be combined with `--host` or `--user`.\n\nAssisted-by: Codet:unknown\nReviewed-on: https://gitea.com/gitea/cli/pulls/144\nReviewed-by: bircni <redacted@example.invalid>\n",
+      "sha": "966f83398632c26e6e62cb85d6dcd9e61d16b258ca1858207957dd5061074878",
+      "message": "fix: correct PR selection, pagination and assorted command bugs (#149)\n\nFixes a batch of command bugs and adds a few opt-in options. Existing defaults, output formats and exit codes stay as they are.\n\n- PR selection: follows Git's push destination (`@{push}`, `pushRemote`, `remote.pushDefault`), so fork clones pick their own PR; the default branch no longer matches old merged PRs\n- `pr create`: checks for an existing open PR before pushing, computes `--fill` defaults against the selected base remote, keeps the commit body with `--fill --title`, `--web` opens a prefilled form\n- `pr merge`/`close -d`: only delete the PR's own branch, keep branches when the merged head can't be verified, warn about unpushed local commits, suggest `--auto` or `update-branch` when Gitea refuses\n- `pr checkout`: sets the branch's push remote, adds `--force` (asks before discarding commits); `pr clean` spares branches of other open PRs; `pr backport` handles fast-forward merges and stops on failed picks\n- `pr view`/`list`/`edit`: additions and deletions, no false \"conflicts\" while Gitea is checking, `--draft=false` excludes drafts, edits never write through an issue number, new `pr diff --patch`\n- Reviews and comments: interactive review defaults to Comment, reviews are pinned to the shown commit, approvals on closed PRs are refused early, `--create-if-none`\n- Issues and labels: incremental label and assignee edits so concurrent changes survive, `--mention`, `label clone`, blank milestone deadlines no longer become overdue\n- Repos: `repo create --source` refuses subdirectories, `repo fork --add-remote` reuses an existing fork remote, `repo rename` leaves foreign push URLs alone, `browse --blame`\n- Actions: `--follow` picks up jobs created mid-run, `run view --attempt` and `--exit-status`, `--log-failed` with `--job`, `run download --pattern`, empty selectors no longer widen reruns\n- Releases and search: `--notes-from-tag`, `release delete-asset`, tag names validated early, fewer requests per asset, `--include-prs`, `--merged`, stars/forks sorts\n- Pagination: filtered lists continue past empty server pages; path-filtered commit history and timelines return the requested window\n- `gt api`: `name[]` and `name[key]` fields, correct `{branch}` encoding in query strings, `--slurp` never leaves a partial file, `--dry-run --jq` filters the report\n- Auth and config: `--verify` accepts repository-only tokens, `auth status --active`, `auth switch` checks the stored credential, `alias set NAME -` reads stdin, empty `GITEA_CLI_PAGER` disables paging\n- General: jq is validated before any request, `--select` keeps `--sudo`/`--cwd`/`--remote`, connection timeouts exit 1, blank `--host` is rejected\n- Extensions and skills: skills install with all their files, `--unpin` clears pins, `extension upgrade/remove` accept `OWNER/REPO`, `--compat-gh` sets `GH_PATH`\n- Misc: `status --org/--exclude`, `notification unpin --all` only touches pinned threads, `team edit` validates first, `wiki edit` refuses stale overwrites\n\nReviewed-on: https://gitea.com/gitea/cli/pulls/149\nCo-authored-by: silverwind <redacted@example.invalid>\n",
       "author": {
         "actor": {
           "forge": "gitea",
           "instance": "gitea.com",
-          "login": "lunny",
-          "id": "1",
-          "name": "Lunny Xiao",
-          "avatarUrl": "https://gitea.com/avatars/5739143ce171af62d1ff0baa027dacfd5e5ffe9c28b7b92fc4ed02d952ab1cc3",
-          "url": "https://gitea.com/lunny",
+          "login": "silverwind",
+          "id": "2021",
+          "avatarUrl": "https://gitea.com/avatars/a21c1db8b4934f6c674229dc96ad7897",
+          "url": "https://gitea.com/silverwind",
           "isBotHint": false
         },
-        "name": "Lunny Xiao",
+        "name": "silverwind",
         "email": "redacted@example.invalid",
-        "date": "2026-12-12T04:33:44.000Z"
-      },
-      "committer": {
-        "actor": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "login": "lunny",
-          "id": "1",
-          "name": "Lunny Xiao",
-          "avatarUrl": "https://gitea.com/avatars/5739143ce171af62d1ff0baa027dacfd5e5ffe9c28b7b92fc4ed02d952ab1cc3",
-          "url": "https://gitea.com/lunny",
-          "isBotHint": false
-        },
-        "name": "Lunny Xiao",
-        "email": "redacted@example.invalid",
-        "date": "2026-12-12T04:33:44.000Z"
-      },
-      "parents": [
-        "f74831827f474273d465a66da62a8393f8c7c9961007ed22cf8d51d71813d0aa"
-      ],
-      "url": "https://gitea.com/gitea/cli/commit/f52696a5930f6469d50f4078ec0253394857c4290e3c6c41c5d572d92ff6db71",
-      "stats": {
-        "additions": 71,
-        "deletions": 2,
-        "total": 73
-      },
-      "files": [
-        {
-          "path": "internal/app/git_credentials.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "internal/app/git_credentials_test.go",
-          "status": "modified",
-          "statusRaw": "modified"
-        }
-      ]
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "sha": "f74831827f474273d465a66da62a8393f8c7c9961007ed22cf8d51d71813d0aa"
-      },
-      "sha": "f74831827f474273d465a66da62a8393f8c7c9961007ed22cf8d51d71813d0aa",
-      "message": "chore(deps): update dependencies (#142)\n\nThis PR contains the following updates:\n\n| Package | Type | Update | Change | Pending | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) |\n|---|---|---|---|---|---|---|\n| [actions/setup-node](https://github.com/actions/setup-node) ([changelog](https://github.com/actions/setup-node/compare/949feb2413d6458794dcd2491c4babbbce0c15c1..8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)) | action | digest | `949feb2` → `8fccf15` |  |  |  |\n| [charm.land/bubbletea/v2](https://github.com/charmbracelet/bubbletea) | require | minor | `v2.1.3` → `v2.2.0` | `v2.3.0` | ![age](https://developer.mend.io/api/mc/badges/age/go/charm.land%2fbubbletea%2fv2/v2.2.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/charm.land%2fbubbletea%2fv2/v2.1.3/v2.2.0?slim=true) |\n| [charm.land/glamour/v2](https://github.com/charmbracelet/glamour) | require | minor | `v2.0.1` → `v2.1.0` |  | ![age](https://developer.mend.io/api/mc/badges/age/go/charm.land%2fglamour%2fv2/v2.1.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/charm.land%2fglamour%2fv2/v2.0.1/v2.1.0?slim=true) |\n| [github.com/charmbracelet/x/ansi](https://github.com/charmbracelet/x) | require | minor | `v0.11.10` → `v0.12.0` |  | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fcharmbracelet%2fx%2fansi/v0.12.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fcharmbracelet%2fx%2fansi/v0.11.10/v0.12.0?slim=true) |\n| [golang.org/x/crypto](https://pkg.go.dev/golang.org/x/crypto) | require | minor | [`v0.59.0` → `v0.60.0`](https://cs.opensource.google/go/x/crypto/+/refs/tags/v0.59.0...refs/tags/v0.60.0) | `v0.61.0` | ![age](https://developer.mend.io/api/mc/badges/age/go/golang.org%2fx%2fcrypto/v0.60.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/golang.org%2fx%2fcrypto/v0.59.0/v0.60.0?slim=true) |\n| [golang.org/x/sys](https://pkg.go.dev/golang.org/x/sys) | require | minor | [`v0.50.0` → `v0.51.0`](https://cs.opensource.google/go/x/sys/+/refs/tags/v0.50.0...refs/tags/v0.51.0) |  | ![age](https://developer.mend.io/api/mc/badges/age/go/golang.org%2fx%2fsys/v0.51.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/golang.org%2fx%2fsys/v0.50.0/v0.51.0?slim=true) |\n\n---\n\n### Release Notes\n\n<details>\n<summary>charmbracelet/bubbletea (charm.land/bubbletea/v2)</summary>\n\n### [`v2.2.0`](https://github.com/charmbracelet/bubbletea/releases/tag/v2.2.0)\n\n[Compare Source](https://github.com/charmbracelet/bubbletea/compare/v2.1.3...v2.2.0)\n\n### Resume your programs\n\nThis new protocol for Rex came out 12 hours ago and…Bubble Tea supports it! ✌️\n\n#### OSC 7577: Program Resume Protocol\n\n<p><img width=\"800\" alt=\"Demo\" src=\"https://github.com/user-attachments/assets/6e6facd0-f88b-4e72-a087-89ce04454e1f\" /></p>\n\nBubble Tea programs can now tell the terminal how to bring them back after it restarts. Set `ProgramResume` on your view with the command that restarts your program, and optionally the folder to run it in:\n\n```go\nfunc (m model) View() tea.View {\n\tv := tea.NewView(m.render())\n\tif !m.quitting {\n\t\tv.ProgramResume = &tea.ProgramResume{\n\t\t\tArgs: []string{m.exe, \"--session\", m.sessionID},\n\t\t\tDir:  m.dir,\n\t\t}\n\t}\n\treturn v\n}\n```\n\nPut everything the program needs to pick up where it left off in the command, like a session ID or the path to a state file.\n\n##### Detecting support\n\nTerminals that support the protocol set `OSC7577_TOKEN`. Bubble Tea sends you a `tea.EnvMsg` at startup, so check for it there:\n\n```go\nfunc (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {\n\tswitch msg := msg.(type) {\n\tcase tea.EnvMsg:\n\t\tm.canResume = msg.Getenv(\"OSC7577_TOKEN\") != \"\"\n\t}\n\treturn m, nil\n}\n```\n\nYou only need the `tea.EnvMsg` check if your app should act differently depending on support, for example to show \"this session will survive a restart\" or to skip saving resume state.\n\nRead the [spec](https://www.superlogical.com/rex/docs/build/program-resume) for all the details.\n\nHave a nice week,\nCharm ⭐\n\n#### Changelog\n\n##### New!\n\n- [`bb45cb6`](https://github.com/charmbracelet/bubbletea/commit/bb45cb61b7642babc469c8e21950d2a0ec1e11a2): feat: program resume protocol (OSC 7577) ([#&#8203;1908](https://github.com/charmbracelet/bubbletea/issues/1908)) ([@&#8203;andrinoff](https://github.com/andrinoff))\n\n##### Other stuff\n\n- [`f510168`](https://github.com/charmbracelet/bubbletea/commit/f510168f189558d57c36ea990c4509c7ba9778f1): v2.2.0 ([@&#8203;andrinoff](https://github.com/andrinoff))\n\n***\n\n<a href=\"https://charm.land/\"><img alt=\"The Charm logo\" src=\"https://stuff.charm.sh/charm-banner-next.jpg\" width=\"400\"></a>\n\nThoughts? Questions? We love hearing from you. Feel free to reach out on [X](https://x.com/charmcli), [Discord](https://charm.land/discord), [Slack](https://charm.land/slack), [The Fediverse](https://mastodon.social/@charmcli), [Bluesky](https://bsky.app/profile/charm.land).\n\n</details>\n\n<details>\n<summary>charmbracelet/glamour (charm.land/glamour/v2)</summary>\n\n### [`v2.1.0`](https://github.com/charmbracelet/glamour/releases/tag/v2.1.0)\n\n[Compare Source](https://github.com/charmbracelet/glamour/compare/v2.0.1...v2.1.0)\n\n### Pictures, please!\n\nGlamour can now show images! Right in the terminal, right where they sit in your Markdown. Links got a cleaner look, too, and rendering got faster along the way.\n\n#### Images\n\nImages now render inline using the Kitty graphics protocol or Sixel. PNG, JPEG, GIF and SVG are all supported, and SVG even handles `rgba()` colors (thank [@&#8203;CLHatch](https://github.com/CLHatch)).\n\n```go\nr, _ := glamour.NewTermRenderer(\n\tglamour.WithAutoStyle(),\n\tglamour.WithImageProtocol(ansi.ImageProtocolKitty),\n\tglamour.WithMaxImageSize(80, 20),\n)\n```\n\nImages are off by default, so nothing changes until you ask for them. Without a protocol, images keep rendering as styled text and links, just like before.\n\n##### Images in TUIs\n\nBuilding a full-screen app with Bubble Tea? Use `ansi.ImageProtocolKittyPlaceholders`. Images are placed with Unicode placeholders, so they survive cell-based renderers and scroll along with the text without being sent again. Write the commands from `GraphicsCommands()` to the terminal before showing the document.\n\n##### Safe by default\n\nRemote images stay off until you turn them on with `WithRemoteImages()`. Fetching them shares your reader's IP with the image's host, much like a tracking pixel. When they're off, Glamour adds a short note after the image URL. Change it, or remove it, with `WithRemoteImageNotLoadedNote()`.\n\nHuge images are skipped before they're decoded, so a giant file can't eat all your memory. Set your own limit with `WithMaxImagePixels()`.\n\n#### Prettier links 🔗\n\nShow only the link text, underlined and clickable, with the URL tucked away:\n\n```go\nglamour.WithHyperlinkMode(ansi.HyperlinkModeInline)\n```\n\nThe default stays link text followed by the URL.\n\nBig thanks to everyone who contributed to this release! 💘\n\nHave a great, picture-worth week,\nCharm XX ☄️\n\n***\n\n#### Changelog\n\n##### New!\n\n- [`a91c74f`](https://github.com/charmbracelet/glamour/commit/a91c74f925372a0732a29a09f4aaa7f8a63c1d52): feat: hyperlink mode ([#&#8203;603](https://github.com/charmbracelet/glamour/issues/603)) ([@&#8203;andrinoff](https://github.com/andrinoff))\n- [`e8e818d`](https://github.com/charmbracelet/glamour/commit/e8e818de371bc713c5fe31626ee3d07a90842199): feat: image display ([#&#8203;598](https://github.com/charmbracelet/glamour/issues/598)) ([@&#8203;andrinoff](https://github.com/andrinoff))\n\n##### Fixed\n\n- [`010543c`](https://github.com/charmbracelet/glamour/commit/010543cac1a07c9bfd9969e58d683f2ddef4c8f7): fix(ansi): always resolve relative URL ([#&#8203;639](https://github.com/charmbracelet/glamour/issues/639)) ([@&#8203;heaths](https://github.com/heaths))\n- [`796d313`](https://github.com/charmbracelet/glamour/commit/796d313ae2fa5066d6c7bb36615137833e7b561e): fix(ansi): build the chroma style per render instead of registering it once ([#&#8203;634](https://github.com/charmbracelet/glamour/issues/634)) ([@&#8203;janearc](https://github.com/janearc))\n- [`d51d81f`](https://github.com/charmbracelet/glamour/commit/d51d81f9097828c932dd781eeb9d33d92f857020): fix(ansi): support rgba() colors in SVG images ([#&#8203;663](https://github.com/charmbracelet/glamour/issues/663)) ([@&#8203;CLHatch](https://github.com/CLHatch))\n- [`f71347d`](https://github.com/charmbracelet/glamour/commit/f71347d1b2f386d31f36392fc2c905ae338c968c): fix: decode HTML entities inside links ([#&#8203;635](https://github.com/charmbracelet/glamour/issues/635)) ([@&#8203;andrinoff](https://github.com/andrinoff))\n\n##### Docs\n\n- [`9fd8fa0`](https://github.com/charmbracelet/glamour/commit/9fd8fa033bd657805946af629341893944f27142): docs(readme): update godoc link to /v2 ([@&#8203;andreynering](https://github.com/andreynering))\n- [`0edb652`](https://github.com/charmbracelet/glamour/commit/0edb652e0044570fa5b7cdeb189e45585aa5d710): docs: add install and v2 upgrade info ([#&#8203;665](https://github.com/charmbracelet/glamour/issues/665)) ([@&#8203;andrinoff](https://github.com/andrinoff))\n\n##### Other stuff\n\n- [`c81971c`](https://github.com/charmbracelet/glamour/commit/c81971cec6cdffc4a1c866842518f83cf0815bff): ci: bump up and down the deps ([#&#8203;661](https://github.com/charmbracelet/glamour/issues/661)) ([@&#8203;andrinoff](https://github.com/andrinoff))\n- [`d0a7199`](https://github.com/charmbracelet/glamour/commit/d0a719943b7b399fc17f0a98454c7b70443ce29b): ci: sync dependabot config ([#&#8203;600](https://github.com/charmbracelet/glamour/issues/600)) ([@&#8203;charmcli](https://github.com/charmcli))\n- [`bec8f2d`](https://github.com/charmbracelet/glamour/commit/bec8f2d9c2773a9e19704f8badd6a22c5e9201a8): perf(ansi): build the padding and indent cells once ([@&#8203;taciturnaxolotl](https://github.com/taciturnaxolotl))\n- [`8c9050c`](https://github.com/charmbracelet/glamour/commit/8c9050c4b7aa055ce2820bc648ee88d41bf4c5bd): perf(ansi): forward whole lines through the indent and padding writers ([@&#8203;taciturnaxolotl](https://github.com/taciturnaxolotl))\n- [`2faf2f4`](https://github.com/charmbracelet/glamour/commit/2faf2f470aa1e41a46e15893f871ae9cbd86726d): perf(ansi): size the render buffer and drop the unused margin wrap writer ([@&#8203;taciturnaxolotl](https://github.com/taciturnaxolotl))\n- [`e673700`](https://github.com/charmbracelet/glamour/commit/e67370051a286e62de7961fc82dbe9f5d90a1e23): v2.1.0 ([@&#8203;andrinoff](https://github.com/andrinoff))\n\n***\n\n<a href=\"https://charm.land/\"><img alt=\"The Charm logo\" src=\"https://stuff.charm.sh/charm-banner-next.jpg\" width=\"400\"></a>\n\nThoughts? Questions? We love hearing from you. Feel free to reach out on [X](https://x.com/charmcli), [Discord](https://charm.land/discord), [Slack](https://charm.land/slack), [The Fediverse](https://mastodon.social/@charmcli), [Bluesky](https://bsky.app/profile/charm.land).\n\n</details>\n\n---\n\n### Configuration\n\n📅 **Schedule**: (UTC)\n\n- Branch creation\n  - Between 12:00 AM and 03:59 AM, only on Monday (`* 0-3 * * 1`)\n- Automerge\n  - At any time (no schedule defined)\n\n🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.\n\n♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.\n\n👻 **Immortal**: This PR will be recreated if closed unmerged. Get [config help](https://github.com/renovatebot/renovate/discussions) if that's undesired.\n\n---\n\n - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box\n\n---\n\nThis PR has been generated by [Mend Renovate CLI](https://github.com/renovatebot/renovate).\n<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS40LjAiLCJsYWJlbHMiOltdLCJ0YXJnZXRCcmFuY2giOiJtYWluIiwidXBkYXRlZEluVmVyIjoiNDUuMTcuMCJ9-->\n\nReviewed-on: https://gitea.com/gitea/cli/pulls/142\nReviewed-by: bircni <redacted@example.invalid>\nCo-authored-by: Renovate Bot <redacted@example.invalid>\n",
-      "author": {
-        "actor": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "login": "renovate-bot",
-          "id": "44044",
-          "name": "Renovate Bot",
-          "avatarUrl": "https://gitea.com/avatars/a7012524a51bf2c579579dca81161ad6d64bc1cc3ea8e16098d9cbec42a84216",
-          "url": "https://gitea.com/renovate-bot",
-          "isBotHint": false
-        },
-        "name": "Renovate Bot",
-        "email": "redacted@example.invalid",
-        "date": "2026-12-10T16:37:28.000Z"
+        "date": "2026-12-18T22:51:01.000Z"
       },
       "committer": {
         "actor": {
@@ -108,133 +41,82 @@
         },
         "name": "bircni",
         "email": "redacted@example.invalid",
-        "date": "2026-12-10T16:37:28.000Z"
+        "date": "2026-12-18T22:51:01.000Z"
       },
       "parents": [
-        "9cf7d40f729c96489e0257bee815d55c705b76974135ee5db14d6feefb95b773"
+        "14688deb2e19c73054e4c95fb3311911e49814b6ea3ae18ffa77b59bfa602c7d"
       ],
-      "url": "https://gitea.com/gitea/cli/commit/f74831827f474273d465a66da62a8393f8c7c9961007ed22cf8d51d71813d0aa",
+      "url": "https://gitea.com/gitea/cli/commit/966f83398632c26e6e62cb85d6dcd9e61d16b258ca1858207957dd5061074878",
       "stats": {
-        "additions": 37,
-        "deletions": 25,
-        "total": 62
+        "additions": 6467,
+        "deletions": 3707,
+        "total": 10174
       },
       "files": [
         {
-          "path": ".gitea/workflows/pull-pr-title.yml",
+          "path": "internal/services/commits_test.go",
+          "status": "added",
+          "statusRaw": "added"
+        },
+        {
+          "path": "docs/example-workflows.md",
           "status": "modified",
           "statusRaw": "modified"
         },
         {
-          "path": "go.mod",
+          "path": "internal/app/action_jobs.go",
           "status": "modified",
           "statusRaw": "modified"
         },
         {
-          "path": "go.sum",
+          "path": "internal/app/action_logs.go",
           "status": "modified",
           "statusRaw": "modified"
-        }
-      ]
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "sha": "9cf7d40f729c96489e0257bee815d55c705b76974135ee5db14d6feefb95b773"
-      },
-      "sha": "9cf7d40f729c96489e0257bee815d55c705b76974135ee5db14d6feefb95b773",
-      "message": "feat: add gt skill to install agent skills from repositories (preview) (#59)\n\nCo-authored-by: Lunny Xiao <redacted@example.invalid>\n",
-      "author": {
-        "actor": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "login": "lunny",
-          "id": "1",
-          "name": "Lunny Xiao",
-          "avatarUrl": "https://gitea.com/avatars/5739143ce171af62d1ff0baa027dacfd5e5ffe9c28b7b92fc4ed02d952ab1cc3",
-          "url": "https://gitea.com/lunny",
-          "isBotHint": false
-        },
-        "name": "Lunny Xiao",
-        "email": "redacted@example.invalid",
-        "date": "2026-11-30T18:55:16.000Z"
-      },
-      "committer": {
-        "actor": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "login": "bircni",
-          "id": "173651",
-          "name": "bircni",
-          "avatarUrl": "https://gitea.com/avatars/9b753b6bef510146768e173e70a1a3904a76262c3a0b95e6579d06976650f3d4",
-          "url": "https://gitea.com/bircni",
-          "isBotHint": false
-        },
-        "name": "bircni",
-        "email": "redacted@example.invalid",
-        "date": "2026-11-30T18:55:16.000Z"
-      },
-      "parents": [
-        "44c1b9da7dcc675036377d3be5c76010ed79a9ae2a1ac50aa78cf0f3c35b7f48"
-      ],
-      "url": "https://gitea.com/gitea/cli/commit/9cf7d40f729c96489e0257bee815d55c705b76974135ee5db14d6feefb95b773",
-      "stats": {
-        "additions": 2818,
-        "deletions": 28,
-        "total": 2846
-      },
-      "files": [
-        {
-          "path": "internal/app/skill.go",
-          "status": "added",
-          "statusRaw": "added"
         },
         {
-          "path": "internal/app/skill_command_test.go",
-          "status": "added",
-          "statusRaw": "added"
+          "path": "internal/app/action_logs_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
         },
         {
-          "path": "internal/app/skill_install.go",
-          "status": "added",
-          "statusRaw": "added"
+          "path": "internal/app/action_runs.go",
+          "status": "modified",
+          "statusRaw": "modified"
         },
         {
-          "path": "internal/app/skill_integration_test.go",
-          "status": "added",
-          "statusRaw": "added"
+          "path": "internal/app/action_runs_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
         },
         {
-          "path": "internal/app/skill_list.go",
-          "status": "added",
-          "statusRaw": "added"
+          "path": "internal/app/action_values.go",
+          "status": "modified",
+          "statusRaw": "modified"
         },
         {
-          "path": "internal/app/skill_source.go",
-          "status": "added",
-          "statusRaw": "added"
+          "path": "internal/app/action_values_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
         },
         {
-          "path": "internal/skills/agents.go",
-          "status": "added",
-          "statusRaw": "added"
+          "path": "internal/app/actions.go",
+          "status": "modified",
+          "statusRaw": "modified"
         },
         {
-          "path": "internal/skills/skills.go",
-          "status": "added",
-          "statusRaw": "added"
+          "path": "internal/app/actions_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
         },
         {
-          "path": "internal/skills/skills_test.go",
-          "status": "added",
-          "statusRaw": "added"
+          "path": "internal/app/api.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/api_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
         },
         {
           "path": "internal/app/app.go",
@@ -242,7 +124,207 @@
           "statusRaw": "modified"
         },
         {
-          "path": "internal/app/dry_run_test.go",
+          "path": "internal/app/app_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/args.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/artifacts.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/artifacts_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/auth.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/auth_accounts.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/auth_login.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/auth_status.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/auth_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/branches.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/branches_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/browse.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/browse_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/checkout.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/checkout_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/clone_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/comments.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/comments_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/commits.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/commits_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/completion.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/completion_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/config.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/config_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/diff_filter.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/diff_review.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/diff_review_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/discussion_search.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/discussion_search_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/discussion_view.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/discussion_view_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/doctor.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/doctor_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/download.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/dry_run.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/dry_run_writes_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/error_json.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/error_json_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/errors.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/errors_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/extension_commands.go",
           "status": "modified",
           "statusRaw": "modified"
         },
@@ -257,7 +339,432 @@
           "statusRaw": "modified"
         },
         {
+          "path": "internal/app/extensions_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/gh_shim.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/git_credentials.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/git_credentials_integration_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/git_credentials_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/gpg_keys.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/gpg_keys_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
           "path": "internal/app/help_topics.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/helpers_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/human_output.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/human_output_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/issue_edit.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/issue_edit_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/issues.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/issues_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/label_export.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/label_export_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/labelfile_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/labels.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/list_select.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/list_select_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/metadata_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/milestone_issues.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/notifications.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/notifications_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/owner_scope.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/packages.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/packages_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/project.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/project_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/project_workflow_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/prompts.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/pull_backport_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/pull_clean.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/pull_clean_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/pull_closed_lookup_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/pull_create.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/pull_create_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/pull_edit.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/pull_edit_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/pull_list_local.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/pull_mutations.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/pull_mutations_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/pull_options_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/pull_review.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/pull_review_form_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/pull_review_lifecycle.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/pull_review_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/pulls.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/pulls_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/ref.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/ref_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/release_assets.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/release_assets_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/release_run_api_integration_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/releases.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/releases_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/repo_clone.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/repo_create.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/repo_create_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/repo_edit.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/repo_edit_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/repo_mutations.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/repo_mutations_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/repo_sync.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/repo_sync_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/repos.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/repos_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/run_view_options_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/runners_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/search.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/skill_command_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/skill_install.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/skill_list.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/skill_source.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/ssh_keys.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/ssh_keys_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/status.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/status_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/tags_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/target.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/target_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/teams.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/teams_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/time.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/time_test.go",
           "status": "modified",
           "statusRaw": "modified"
         },
@@ -267,34 +774,719 @@
           "statusRaw": "modified"
         },
         {
-          "path": "internal/extensions/github/github.go",
+          "path": "internal/app/wiki.go",
           "status": "modified",
           "statusRaw": "modified"
         },
         {
-          "path": "internal/extensions/github/github_test.go",
+          "path": "internal/app/wiki_test.go",
           "status": "modified",
           "statusRaw": "modified"
         },
         {
-          "path": "internal/services/extensions.go",
+          "path": "internal/auth/gitcredential.go",
           "status": "modified",
           "statusRaw": "modified"
         },
         {
-          "path": "internal/services/extensions_test.go",
+          "path": "internal/auth/gitcredential_test.go",
           "status": "modified",
           "statusRaw": "modified"
         },
         {
-          "path": "internal/terminal/choice.go",
+          "path": "internal/auth/oauth.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/clierr/errors.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/extensions/extensions.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/extensions/extensions_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/git/backport.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/git/backport_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/git/branch.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/git/branch_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/git/checkout.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/git/checkout_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/git/clean.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/git/reads.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/git/reads_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/git/runner_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/git/sync_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/action_logs.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/action_logs_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/action_runs.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/actions.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/actions_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/activity.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/attachments.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/attachments_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/branches.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/checks.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/checks_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/commits.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/helpers.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/identity.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/identity_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/issue_create_selectables.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/issue_labels_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/issues_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/label_selection.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/metadata.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/milestone_selection.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/milestone_selection_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/notifications.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/notifications_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/pagination_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/poll_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/project_manage.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/pull_create_selectables.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/pulls.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/pulls_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/raw.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/releases.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/releases_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/repositories.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/reviews.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/reviews_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/search.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/search_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/status.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/tags.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/teams.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/teams_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/timeline.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/timeline_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/wiki.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/skills/skills.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/terminal/form_fields_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/terminal/issue_form.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/terminal/issue_form_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/terminal/milestone_form_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/terminal/output.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/terminal/output_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/terminal/release_form.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/terminal/release_form_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/terminal/review_form.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/terminal/review_form_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/terminal/template.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/terminal/template_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "skills/gt/SKILL.md",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "skills/gt/references/api.md",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "skills/gt/references/automation.md",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "skills/gt/references/monitoring.md",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "skills/gt/references/resources.md",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "skills/gt/references/search.md",
+          "status": "modified",
+          "statusRaw": "modified"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "sha": "14688deb2e19c73054e4c95fb3311911e49814b6ea3ae18ffa77b59bfa602c7d"
+      },
+      "sha": "14688deb2e19c73054e4c95fb3311911e49814b6ea3ae18ffa77b59bfa602c7d",
+      "message": "fix: handle the default runner group and misleading not-found errors\n\nThe Default runner group has ID 0, which runner group view, token and runner list --group rejected. Code search named a missing --ref as a missing repository, and removing a repository that is no workflow source said the repository was not found. Branch protect now names deleters that Gitea dropped for lacking write access and skips checking saved rules in a dry run, and release edit refuses --latest auto as a separate value.\n\nAssisted-by: claude-code:claude-opus-5-5\n",
+      "author": {
+        "actor": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "login": "silverwind",
+          "id": "2021",
+          "avatarUrl": "https://gitea.com/avatars/a21c1db8b4934f6c674229dc96ad7897",
+          "url": "https://gitea.com/silverwind",
+          "isBotHint": false
+        },
+        "name": "silverwind",
+        "email": "redacted@example.invalid",
+        "date": "2026-12-18T10:02:44.000Z"
+      },
+      "committer": {
+        "actor": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "login": "bircni",
+          "id": "173651",
+          "name": "bircni",
+          "avatarUrl": "https://gitea.com/avatars/9b753b6bef510146768e173e70a1a3904a76262c3a0b95e6579d06976650f3d4",
+          "url": "https://gitea.com/bircni",
+          "isBotHint": false
+        },
+        "name": "bircni",
+        "email": "redacted@example.invalid",
+        "date": "2026-12-18T22:09:55.000Z"
+      },
+      "parents": [
+        "7800b0a40c5d2134f0abb703ee8f762b7b3bc56d670c66e0482ddbb63b5ab074"
+      ],
+      "url": "https://gitea.com/gitea/cli/commit/14688deb2e19c73054e4c95fb3311911e49814b6ea3ae18ffa77b59bfa602c7d",
+      "stats": {
+        "additions": 68,
+        "deletions": 31,
+        "total": 99
+      },
+      "files": [
+        {
+          "path": "internal/app/branches.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/branches_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/code_search_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/releases.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/runner_groups.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/runners.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/runners_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/validation_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/workflow_sources_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/branches.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/code_search.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/workflow_sources.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "sha": "7800b0a40c5d2134f0abb703ee8f762b7b3bc56d670c66e0482ddbb63b5ab074"
+      },
+      "sha": "7800b0a40c5d2134f0abb703ee8f762b7b3bc56d670c66e0482ddbb63b5ab074",
+      "message": "refactor: trim the Gitea 29 commands\n\nReuse existing helpers, drop scope branches that commands already rule out, shorten help and errors, and fold the new tests into existing ones.\n\nAssisted-by: claude-code:claude-opus-5-5\n",
+      "author": {
+        "actor": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "login": "silverwind",
+          "id": "2021",
+          "avatarUrl": "https://gitea.com/avatars/a21c1db8b4934f6c674229dc96ad7897",
+          "url": "https://gitea.com/silverwind",
+          "isBotHint": false
+        },
+        "name": "silverwind",
+        "email": "redacted@example.invalid",
+        "date": "2026-12-18T09:47:01.000Z"
+      },
+      "committer": {
+        "actor": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "login": "bircni",
+          "id": "173651",
+          "name": "bircni",
+          "avatarUrl": "https://gitea.com/avatars/9b753b6bef510146768e173e70a1a3904a76262c3a0b95e6579d06976650f3d4",
+          "url": "https://gitea.com/bircni",
+          "isBotHint": false
+        },
+        "name": "bircni",
+        "email": "redacted@example.invalid",
+        "date": "2026-12-18T22:09:55.000Z"
+      },
+      "parents": [
+        "7b2c2356de8e4a2f7075a8a6f87a7e23d09ad133140b2f455a631a13eef6606e"
+      ],
+      "url": "https://gitea.com/gitea/cli/commit/7800b0a40c5d2134f0abb703ee8f762b7b3bc56d670c66e0482ddbb63b5ab074",
+      "stats": {
+        "additions": 83,
+        "deletions": 159,
+        "total": 242
+      },
+      "files": [
+        {
+          "path": "internal/app/action_values_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/branch_protections.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/branches.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/branches_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/code_search.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/commits_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/pull_mutations.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/pull_queue.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/pull_queue_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/pull_review_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/repo_edit.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/repo_edit_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/runner_groups.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/runners_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/validation_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/webhook_deliveries.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/webhooks_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/workflow_sources.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/app/workflow_sources_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/code_search.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/merge_queue.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/repositories.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/runner_groups.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/webhooks.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "internal/services/workflow_sources.go",
           "status": "modified",
           "statusRaw": "modified"
         }
       ]
     }
   ],
-  "total": 853,
+  "total": 878,
   "cursor": {
     "nextUrl": "https://gitea.com/api/v1/repos/gitea/cli/commits?limit=3&page=2"
   }

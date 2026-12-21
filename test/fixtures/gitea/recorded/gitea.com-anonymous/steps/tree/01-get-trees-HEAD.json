@@ -6,11 +6,11 @@
   "response": {
     "status": 200,
     "headers": {
-      "x-total-count": "29"
+      "x-total-count": "30"
     },
     "body": {
-      "sha": "2904350e8f85b593d6fe2315aaa2562cd79244ab5063c75bea96bc05f9baf9d6",
-      "url": "https://gitea.com/api/v1/repos/gitea/cli/git/trees/2904350e8f85b593d6fe2315aaa2562cd79244ab5063c75bea96bc05f9baf9d6",
+      "sha": "8c3d3237bdedbd5ee01bf0652489b5383ac47f7619f62dc591b44bc423c484f6",
+      "url": "https://gitea.com/api/v1/repos/gitea/cli/git/trees/8c3d3237bdedbd5ee01bf0652489b5383ac47f7619f62dc591b44bc423c484f6",
       "tree": [
         {
           "path": ".devcontainer",
@@ -39,7 +39,7 @@
       ],
       "truncated": true,
       "page": 1,
-      "total_count": 29
+      "total_count": 30
     }
   }
 }

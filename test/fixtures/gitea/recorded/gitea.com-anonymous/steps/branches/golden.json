@@ -2,21 +2,21 @@
   "items": [
     {
       "name": "renovate/dependencies",
-      "sha": "b943078ef0fcfbb678880b156b7d24ae7b462c79a291d1ecef4d693fc2c8cbfd",
+      "sha": "3571190d233591351bc76c22444191c54ecde7fbd5334cf91d4ed12119f563f6",
       "isProtected": false
     },
     {
-      "name": "gitea-29-fixes",
-      "sha": "82a36d316407e8cbeba6f3a26eda6c1b6b09411d13815c1ba498162156ff0a72",
+      "name": "feat/list-exclude-label",
+      "sha": "588d96b155af389f9e87bc51322a26fed93bbb0b341b378f80c0860b8519b0fd",
       "isProtected": false
     },
     {
       "name": "main",
-      "sha": "f52696a5930f6469d50f4078ec0253394857c4290e3c6c41c5d572d92ff6db71",
+      "sha": "966f83398632c26e6e62cb85d6dcd9e61d16b258ca1858207957dd5061074878",
       "isProtected": true
     }
   ],
-  "total": 7,
+  "total": 8,
   "cursor": {
     "nextUrl": "https://gitea.com/api/v1/repos/gitea/cli/branches?limit=3&page=2"
   }

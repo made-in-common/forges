@@ -8,15 +8,15 @@
       "owner": "gitea",
       "name": "cli"
     },
-    "id": "1450527"
+    "id": "1493485"
   },
-  "name": "pull-pr-title.yml",
-  "state": "success",
+  "name": "test-pr.yml",
+  "state": "failure",
   "stateRaw": "completed",
-  "number": "731",
+  "number": "768",
   "eventRaw": "pull_request",
-  "sha": "b943078ef0fcfbb678880b156b7d24ae7b462c79a291d1ecef4d693fc2c8cbfd",
-  "url": "https://gitea.com/gitea/cli/actions/runs/1450527",
+  "sha": "3571190d233591351bc76c22444191c54ecde7fbd5334cf91d4ed12119f563f6",
+  "url": "https://gitea.com/gitea/cli/actions/runs/1493485",
   "actor": {
     "forge": "gitea",
     "instance": "gitea.com",
@@ -27,7 +27,7 @@
     "url": "https://gitea.com/renovate-bot",
     "isBotHint": false
   },
-  "createdAt": "2026-12-14T18:02:44.000Z",
-  "startedAt": "2026-12-14T18:03:09.000Z",
-  "completedAt": "2026-12-14T18:03:19.000Z"
+  "createdAt": "2026-12-21T00:04:37.000Z",
+  "startedAt": "2026-12-21T00:05:17.000Z",
+  "completedAt": "2026-12-21T00:27:37.000Z"
 }

@@ -10,34 +10,34 @@
         "name": "cli"
       },
       "kind": "pull_request",
-      "number": "144",
-      "externalId": "535620"
+      "number": "151",
+      "externalId": "538798"
     },
     "kind": "pull_request",
-    "title": "enhance: add --all to auth setup-git",
-    "body": "`gt auth setup-git` configures one instance per run, so users with several Gitea instances repeat it for each. `--all` configures every stored instance whose active account has a token, and skips the rest with a warning. It cannot be combined with `--host` or `--user`.\n\nAssisted-by: Codet:unknown",
+    "title": "docs: add a privacy statement",
+    "body": "Adds PRIVACY.md, a privacy statement for gt. Package repositories ask for one: the winget submission (https://github.com/microsoft/winget-pkgs/pull/460321) needs a `PrivacyUrl` that covers how gt stores credentials and what it sends over the network.\n\nIt states that gt has no telemetry, names every host it contacts (the user's instances, gitea.com for the daily release check, dl.gitea.com for `gt upgrade`, and the repositories named for extensions and skills), and says where tokens, configuration and data are kept.\n",
     "state": "merged",
     "stateRaw": "closed",
     "isDraft": false,
     "author": {
       "forge": "gitea",
       "instance": "gitea.com",
-      "login": "lunny",
-      "id": "1",
-      "name": "Lunny Xiao",
-      "avatarUrl": "https://gitea.com/avatars/5739143ce171af62d1ff0baa027dacfd5e5ffe9c28b7b92fc4ed02d952ab1cc3",
-      "url": "https://gitea.com/lunny",
+      "login": "bircni",
+      "id": "173651",
+      "name": "bircni",
+      "avatarUrl": "https://gitea.com/avatars/9b753b6bef510146768e173e70a1a3904a76262c3a0b95e6579d06976650f3d4",
+      "url": "https://gitea.com/bircni",
       "isBotHint": false
     },
     "assignees": [],
     "reviewers": [],
     "labels": [],
-    "url": "https://gitea.com/gitea/cli/pulls/144",
-    "createdAt": "2026-12-10T19:56:45.000Z",
-    "updatedAt": "2026-12-12T04:33:45.000Z",
-    "closedAt": "2026-12-12T04:33:44.000Z",
-    "mergedAt": "2026-12-12T04:33:44.000Z",
-    "lastActivityAt": "2026-12-12T04:33:45.000Z",
+    "url": "https://gitea.com/gitea/cli/pulls/151",
+    "createdAt": "2026-12-18T21:59:45.000Z",
+    "updatedAt": "2026-12-18T22:09:26.000Z",
+    "closedAt": "2026-12-18T22:09:24.000Z",
+    "mergedAt": "2026-12-18T22:09:24.000Z",
+    "lastActivityAt": "2026-12-18T22:09:26.000Z",
     "locked": false,
     "commentCount": 0
   },
@@ -52,65 +52,50 @@
         "name": "cli"
       },
       "kind": "pull_request",
-      "number": "144",
-      "externalId": "221048"
+      "number": "151",
+      "externalId": "223601"
     },
     "kind": "pull_request",
-    "title": "enhance: add --all to auth setup-git",
-    "body": "`gt auth setup-git` configures one instance per run, so users with several Gitea instances repeat it for each. `--all` configures every stored instance whose active account has a token, and skips the rest with a warning. It cannot be combined with `--host` or `--user`.\n\nAssisted-by: Codet:unknown",
+    "title": "docs: add a privacy statement",
+    "body": "Adds PRIVACY.md, a privacy statement for gt. Package repositories ask for one: the winget submission (https://github.com/microsoft/winget-pkgs/pull/460321) needs a `PrivacyUrl` that covers how gt stores credentials and what it sends over the network.\n\nIt states that gt has no telemetry, names every host it contacts (the user's instances, gitea.com for the daily release check, dl.gitea.com for `gt upgrade`, and the repositories named for extensions and skills), and says where tokens, configuration and data are kept.\n",
     "state": "merged",
     "stateRaw": "closed",
     "isDraft": false,
     "author": {
       "forge": "gitea",
       "instance": "gitea.com",
-      "login": "lunny",
-      "id": "1",
-      "name": "Lunny Xiao",
-      "avatarUrl": "https://gitea.com/avatars/5739143ce171af62d1ff0baa027dacfd5e5ffe9c28b7b92fc4ed02d952ab1cc3",
-      "url": "https://gitea.com/lunny",
+      "login": "bircni",
+      "id": "173651",
+      "name": "bircni",
+      "avatarUrl": "https://gitea.com/avatars/9b753b6bef510146768e173e70a1a3904a76262c3a0b95e6579d06976650f3d4",
+      "url": "https://gitea.com/bircni",
       "isBotHint": false
     },
     "assignees": [],
-    "reviewers": [
-      {
-        "actor": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "login": "bircni",
-          "id": "173651",
-          "name": "bircni",
-          "avatarUrl": "https://gitea.com/avatars/9b753b6bef510146768e173e70a1a3904a76262c3a0b95e6579d06976650f3d4",
-          "url": "https://gitea.com/bircni",
-          "isBotHint": false
-        },
-        "state": "pending",
-        "stateRaw": "requested"
-      }
-    ],
+    "reviewers": [],
     "labels": [],
-    "url": "https://gitea.com/gitea/cli/pulls/144",
-    "createdAt": "2026-12-10T19:56:45.000Z",
-    "updatedAt": "2026-12-12T04:33:45.000Z",
-    "closedAt": "2026-12-12T04:33:44.000Z",
-    "mergedAt": "2026-12-12T04:33:44.000Z",
+    "url": "https://gitea.com/gitea/cli/pulls/151",
+    "createdAt": "2026-12-18T21:59:45.000Z",
+    "updatedAt": "2026-12-18T22:09:26.000Z",
+    "closedAt": "2026-12-18T22:09:24.000Z",
+    "mergedAt": "2026-12-18T22:09:24.000Z",
     "mergedBy": {
       "forge": "gitea",
       "instance": "gitea.com",
-      "login": "lunny",
-      "id": "1",
-      "name": "Lunny Xiao",
-      "avatarUrl": "https://gitea.com/avatars/5739143ce171af62d1ff0baa027dacfd5e5ffe9c28b7b92fc4ed02d952ab1cc3",
-      "url": "https://gitea.com/lunny",
+      "login": "bircni",
+      "id": "173651",
+      "name": "bircni",
+      "avatarUrl": "https://gitea.com/avatars/9b753b6bef510146768e173e70a1a3904a76262c3a0b95e6579d06976650f3d4",
+      "url": "https://gitea.com/bircni",
       "isBotHint": false
     },
-    "lastActivityAt": "2026-12-12T04:33:45.000Z",
+    "lastActivityAt": "2026-12-18T22:09:26.000Z",
     "locked": false,
     "commentCount": 0,
     "branches": {
       "head": {
-        "ref": "refs/pull/144/head",
-        "sha": "11376c58674489915ed6a4b925bcbfee57518208426ca30ab8ae2f81419b66d6",
+        "ref": "refs/pull/151/head",
+        "sha": "ebefce8f2a03e3e2eab26181a03326466cb7989f5bdf399da06ec5aa3d08c09c",
         "repo": {
           "forge": "gitea",
           "instance": "gitea.com",
@@ -121,14 +106,14 @@
       },
       "base": {
         "ref": "main",
-        "sha": "f52696a5930f6469d50f4078ec0253394857c4290e3c6c41c5d572d92ff6db71"
+        "sha": "966f83398632c26e6e62cb85d6dcd9e61d16b258ca1858207957dd5061074878"
       },
-      "mergeCommitSha": "f52696a5930f6469d50f4078ec0253394857c4290e3c6c41c5d572d92ff6db71"
+      "mergeCommitSha": "4aec185fbeea6e667bd9d30504be1c9f9db515800abfb008888827bff4e1e3c5"
     },
     "stats": {
-      "additions": 71,
-      "deletions": 2,
-      "changedFileCount": 2
+      "additions": 41,
+      "deletions": 0,
+      "changedFileCount": 1
     },
     "checks": {
       "state": "success",

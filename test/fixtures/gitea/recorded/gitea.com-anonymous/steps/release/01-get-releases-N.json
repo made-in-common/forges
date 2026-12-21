@@ -1,26 +1,26 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://gitea.com/api/v1/repos/gitea/cli/releases/1037936"
+    "url": "https://gitea.com/api/v1/repos/gitea/cli/releases/1053608"
   },
   "response": {
     "status": 200,
     "headers": {},
     "body": {
-      "id": 1037936,
-      "tag_name": "v2.1.0",
-      "target_commitish": "9cf7d40f729c96489e0257bee815d55c705b76974135ee5db14d6feefb95b773",
-      "name": "v2.1.0",
-      "body": "gt 2.1.0 adds `gt skill` to install agent skills from repositories, a persistent setting to turn off update notifications and webhook names, and fixes many edge cases found while testing against Gitea 28.\n\n## Features\n\n- **`gt skill` (preview)** installs agent skills (directories with a `SKILL.md`) from a repository on any Gitea instance, or a public repository on github.com, into the skills directory of a coding agent such as GitHub Copilot, Claude Code, Cursor or Codex. Like `gh skill`, it offers `install`, `list`, `preview` and `update`, picks the agent with `--agent` and the location with `--scope project|user` or `--dir`. Installed skills record where they came from, and `gt skill update` refuses a repository whose ID changed, so a re-registered name is not trusted. As with `gh skill`, the command is a preview and not covered by the compatibility promise ([#59](https://gitea.com/gitea/cli/pulls/59)).\n- `gt config set update_notifier disabled` turns the release check off for good, without `GITEA_CLI_NO_UPDATE_NOTIFIER` in the shell profile. The environment variable keeps working and shows as the source in `gt config get update_notifier --show-source` ([#134](https://gitea.com/gitea/cli/pulls/134)).\n- `gt webhook create` and `gt webhook edit` take `--name`; `--name=` clears it ([#136](https://gitea.com/gitea/cli/pulls/136)).\n\n## Fixes\n\n- `gt auth login` waits for the browser to receive the OAuth callback response before shutting down the callback server, which fixes intermittent EOF errors in the browser ([#130](https://gitea.com/gitea/cli/pulls/130)).\n- `--dry-run` shows boolean fields such as `must_change_password` instead of `[REDACTED]`, and a secret shorter than 8 characters is no longer redacted inside words such as \"password\" or in URLs ([#137](https://gitea.com/gitea/cli/pulls/137)).\n- `gt commit list` lists no commits for an empty repository instead of a raw HTTP 409, and for a `--path` that no commit changed instead of blaming the ref; it names a missing ref. `gt commit compare` refuses extra `...` segments before any request ([#137](https://gitea.com/gitea/cli/pulls/137)).\n- `gt pr create` no longer pushes a head branch that is behind its remote copy, and refuses your own login as reviewer and an empty `--title` before creating the pull request ([#137](https://gitea.com/gitea/cli/pulls/137)).\n- `gt pr edit` refuses the head branch as the new base, `gt pr merge` refuses `--subject` and `--body` for rebase and fast-forward-only merges, `gt pr review resolve`/`unresolve` check that the comment belongs to the pull request, `gt pr checkout` reuses the branch of an earlier checkout once the head branch is deleted, and `gt pr list` fails on an unknown `--assignee` instead of listing nothing ([#137](https://gitea.com/gitea/cli/pulls/137)).\n- `gt browse` refuses issue number 0, `gt repo create` refuses `/NAME` without an owner, `branch delete` and `tag delete` refuse a name given twice, `tag create` says when the repository is empty, and `branch protect --dry-run` shows the update the real run sends for an existing rule ([#137](https://gitea.com/gitea/cli/pulls/137)).\n- `gt release edit` refuses a new target for a published release whose tag exists, which Gitea would not move, and `gt run download` refuses artifact entries that differ only in case before extracting ([#137](https://gitea.com/gitea/cli/pulls/137)).\n- `gt admin org create` applies `--repo-admins-can-change-team-access`, which the admin endpoint ignores ([#137](https://gitea.com/gitea/cli/pulls/137)).\n- `gt doctor` warns instead of failing for a `GITEA_TOKEN` without `read:user` ([#137](https://gitea.com/gitea/cli/pulls/137)).\n- `gt api` keeps an error response in `--output-file`, and exits 1 for an unreadable `-F @file` as it does for `--input` ([#137](https://gitea.com/gitea/cli/pulls/137)).\n- `gt repo list` no longer shows a repository on two pages when the server hides counted items, and an empty page past the first is named instead of reported as an empty list ([#137](https://gitea.com/gitea/cli/pulls/137)).\n- Smaller fixes to usage errors and help text: `issue move` names the missing argument, the help of `label create --archived` and `label edit --archived` says what it does, `notification mark-read --all --dry-run` no longer reports no matches, `config` asks for `HOST/OWNER` when an extension owner is only an instance URL, `schema` tells a command whose JSON fields vary from one without JSON, and `search` checks its flags before looking up the account ([#137](https://gitea.com/gitea/cli/pulls/137)).\n",
-      "url": "https://gitea.com/api/v1/repos/gitea/cli/releases/1037936",
-      "html_url": "https://gitea.com/gitea/cli/releases/tag/v2.1.0",
-      "tarball_url": "https://gitea.com/gitea/cli/archive/v2.1.0.tar.gz",
-      "zipball_url": "https://gitea.com/gitea/cli/archive/v2.1.0.zip",
-      "upload_url": "https://gitea.com/api/v1/repos/gitea/cli/releases/1037936/assets",
+      "id": 1053608,
+      "tag_name": "v2.3.0",
+      "target_commitish": "966f83398632c26e6e62cb85d6dcd9e61d16b258ca1858207957dd5061074878",
+      "name": "v2.3.0",
+      "body": "gt 2.3.0 adds commands for the new APIs of Gitea 29, such as merge queues, code search and runner groups, and fixes a long list of bugs in pull request, issue, Actions and release commands.\n\n## Features\n\nThese need Gitea 29, and gt reports that before sending a request to an older server ([#148](https://gitea.com/gitea/cli/pulls/148)).\n\n- `gt pr queue add|remove|view|list|clear` manages merge queues. `gt branch protect --require-merge-queue` and the `--merge-queue-*` flags set them up, and `gt pr merge` now reports a pull request that Gitea queued instead of merging it ([#148](https://gitea.com/gitea/cli/pulls/148))\n- `gt search code` searches the code of the instance, or of one repository with `--repo` and `--ref` ([#148](https://gitea.com/gitea/cli/pulls/148))\n- `gt runner group list|view|token` and `gt runner list --group` work with runner groups, and `gt workflow source list|add|remove` with scoped workflow sources ([#148](https://gitea.com/gitea/cli/pulls/148))\n- `gt webhook delivery list|view` shows the delivery history of repository and organization webhooks ([#148](https://gitea.com/gitea/cli/pulls/148))\n- `gt pr review edit` changes the body of a submitted review, and `gt pr view` shows the mergeable state and a scheduled auto-merge ([#148](https://gitea.com/gitea/cli/pulls/148))\n- `gt release create|edit --latest` chooses the latest release, `gt variable --global` manages instance variables, and `gt org list --all --query` filters organizations ([#148](https://gitea.com/gitea/cli/pulls/148))\n- `gt branch protect --allow-delete` sets who may delete a branch, and `gt repo edit` takes `--squash-message`, `--pull-request-creation` and `--issue-creation` ([#148](https://gitea.com/gitea/cli/pulls/148))\n- `gt repo migrate --service bitbucket` imports from bitbucket.org, `gt commit compare` shows the merge base, and `gt package view` shows file properties ([#148](https://gitea.com/gitea/cli/pulls/148))\n- Extension installs verify the SHA-256 digest Gitea records for release assets, with `checksums.txt` as the fallback ([#148](https://gitea.com/gitea/cli/pulls/148))\n- New options: `gt pr checkout --force`, `gt pr diff --patch`, `gt pr create --web` opens a prefilled form, `gt run view --attempt` and `--exit-status`, `gt run download --pattern`, `gt release create --notes-from-tag`, `gt release delete-asset`, `gt label clone`, `gt issue list --mention`, `gt browse --blame`, `gt auth status --active`, and `name[]` and `name[key]` fields in `gt api` ([#149](https://gitea.com/gitea/cli/pulls/149))\n\n## Fixes\n\n- gt finds the pull request of a branch through its push destination, so fork clones pick their own pull request and the default branch no longer matches old merged ones ([#149](https://gitea.com/gitea/cli/pulls/149))\n- `gt pr create` checks for an existing pull request before pushing, `gt pr merge -d` and `gt pr close -d` delete only the pull request's own branch, and `gt pr clean` spares the branches of other open pull requests ([#149](https://gitea.com/gitea/cli/pulls/149))\n- Label and assignee edits change only what you name, so concurrent changes survive, and blank milestone deadlines no longer show as overdue ([#149](https://gitea.com/gitea/cli/pulls/149))\n- Filtered lists continue past empty server pages, and path-filtered commit history and timelines return the requested window ([#149](https://gitea.com/gitea/cli/pulls/149))\n- `--follow` picks up jobs created during a run, and empty selectors no longer widen reruns ([#149](https://gitea.com/gitea/cli/pulls/149))\n",
+      "url": "https://gitea.com/api/v1/repos/gitea/cli/releases/1053608",
+      "html_url": "https://gitea.com/gitea/cli/releases/tag/v2.3.0",
+      "tarball_url": "https://gitea.com/gitea/cli/archive/v2.3.0.tar.gz",
+      "zipball_url": "https://gitea.com/gitea/cli/archive/v2.3.0.zip",
+      "upload_url": "https://gitea.com/api/v1/repos/gitea/cli/releases/1053608/assets",
       "draft": false,
       "prerelease": false,
-      "created_at": "2026-11-30T18:55:16Z",
-      "published_at": "2026-11-30T19:15:21Z",
+      "created_at": "2026-12-18T22:51:01Z",
+      "published_at": "2026-12-18T22:58:17Z",
       "author": {
         "id": 469,
         "login": "giteabot",
@@ -41,472 +41,524 @@
       },
       "assets": [
         {
-          "id": 116351,
+          "id": 120334,
           "name": "checksums.txt",
           "size": 3578,
-          "download_count": 604,
-          "created_at": "2026-11-30T19:15:26Z",
-          "uuid": "76313f1a-64c2-4d76-8f51-64736c5d0649",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/checksums.txt"
+          "digest": "sha256:1268221bd1ef246541a8240dcc62d180b4d92f85d5c7620645fcd9256f864b90",
+          "download_count": 203,
+          "created_at": "2026-12-18T22:58:25Z",
+          "uuid": "5923ed1b-f812-4ef6-a583-a80585fbecff",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/checksums.txt"
         },
         {
-          "id": 116352,
+          "id": 120342,
           "name": "checksums.txt.sig",
           "size": 566,
-          "download_count": 37,
-          "created_at": "2026-11-30T19:15:26Z",
-          "uuid": "0ea7d580-5e0a-44a0-be0d-ab26de40e59e",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/checksums.txt.sig"
-        },
-        {
-          "id": 116342,
-          "name": "gitea-cli-2.1.0-1-aarch64.pkg.tar.zst",
-          "size": 10676988,
-          "download_count": 8,
-          "created_at": "2026-11-30T19:15:23Z",
-          "uuid": "0a932993-3b34-455e-b83a-a580b4c5f565",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-1-aarch64.pkg.tar.zst"
-        },
-        {
-          "id": 116340,
-          "name": "gitea-cli-2.1.0-1-armv7h.pkg.tar.zst",
-          "size": 11125100,
-          "download_count": 7,
-          "created_at": "2026-11-30T19:15:23Z",
-          "uuid": "51dbf693-cd7f-4bc3-b36c-53d1ea716258",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-1-armv7h.pkg.tar.zst"
-        },
-        {
-          "id": 116343,
-          "name": "gitea-cli-2.1.0-1-x86_64.pkg.tar.zst",
-          "size": 11761552,
-          "download_count": 13,
-          "created_at": "2026-11-30T19:15:24Z",
-          "uuid": "0d888cd0-5e55-4a88-b69f-6346666bb5b5",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-1-x86_64.pkg.tar.zst"
-        },
-        {
-          "id": 116387,
-          "name": "gitea-cli-2.1.0-1.aarch64.rpm",
-          "size": 11257146,
-          "download_count": 10,
-          "created_at": "2026-11-30T19:15:40Z",
-          "uuid": "0fffd3e6-0a0a-4e31-abf1-3abd706cd57a",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-1.aarch64.rpm"
-        },
-        {
-          "id": 116344,
-          "name": "gitea-cli-2.1.0-1.armv7hl.rpm",
-          "size": 11761622,
-          "download_count": 8,
-          "created_at": "2026-11-30T19:15:24Z",
-          "uuid": "abed1cb4-90c5-49ce-b7ee-2aeae08206bf",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-1.armv7hl.rpm"
-        },
-        {
-          "id": 116345,
-          "name": "gitea-cli-2.1.0-1.x86_64.rpm",
-          "size": 12352170,
-          "download_count": 25,
-          "created_at": "2026-11-30T19:15:25Z",
-          "uuid": "3cfddc5a-02e1-498b-a26e-f56618411cec",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-1.x86_64.rpm"
-        },
-        {
-          "id": 116367,
-          "name": "gitea-cli-2.1.0-darwin-amd64",
-          "size": 36394592,
-          "download_count": 12,
-          "created_at": "2026-11-30T19:15:29Z",
-          "uuid": "2e51ea24-66c5-427f-bebf-84cc2fae2b3f",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-darwin-amd64"
-        },
-        {
-          "id": 116356,
-          "name": "gitea-cli-2.1.0-darwin-amd64.xz",
-          "size": 8386624,
-          "download_count": 8,
-          "created_at": "2026-11-30T19:15:27Z",
-          "uuid": "9adbdd3f-5fb7-463e-9563-a9ef3a028f40",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-darwin-amd64.xz"
-        },
-        {
-          "id": 116360,
-          "name": "gitea-cli-2.1.0-darwin-amd64.xz.sha256",
-          "size": 97,
-          "download_count": 5,
-          "created_at": "2026-11-30T19:15:28Z",
-          "uuid": "628247c9-dfc0-4a37-b50d-be023ca24671",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-darwin-amd64.xz.sha256"
-        },
-        {
-          "id": 116346,
-          "name": "gitea-cli-2.1.0-darwin-arm64",
-          "size": 33177714,
-          "download_count": 39,
-          "created_at": "2026-11-30T19:15:25Z",
-          "uuid": "7f5f32ba-ec7b-4d26-a61e-2c0df00cdda3",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-darwin-arm64"
-        },
-        {
-          "id": 116355,
-          "name": "gitea-cli-2.1.0-darwin-arm64.xz",
-          "size": 7467288,
-          "download_count": 41,
-          "created_at": "2026-11-30T19:15:27Z",
-          "uuid": "fc023b42-c7bf-4747-a5e9-feeb4fa72ba8",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-darwin-arm64.xz"
-        },
-        {
-          "id": 116363,
-          "name": "gitea-cli-2.1.0-darwin-arm64.xz.sha256",
-          "size": 97,
-          "download_count": 53,
-          "created_at": "2026-11-30T19:15:29Z",
-          "uuid": "65498cfc-7b20-461a-ad0c-6d5c9a8b05d8",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-darwin-arm64.xz.sha256"
-        },
-        {
-          "id": 116358,
-          "name": "gitea-cli-2.1.0-docs.tar.xz",
-          "size": 119048,
-          "download_count": 17,
-          "created_at": "2026-11-30T19:15:28Z",
-          "uuid": "58265bbc-9132-4bab-8047-b305a8c76539",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-docs.tar.xz"
-        },
-        {
-          "id": 116375,
-          "name": "gitea-cli-2.1.0-docs.tar.xz.sha256",
-          "size": 93,
-          "download_count": 7,
-          "created_at": "2026-11-30T19:15:31Z",
-          "uuid": "7351e501-7f87-4dcb-aceb-263e03ba2381",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-docs.tar.xz.sha256"
-        },
-        {
-          "id": 116350,
-          "name": "gitea-cli-2.1.0-freebsd-amd64",
-          "size": 35696810,
-          "download_count": 9,
-          "created_at": "2026-11-30T19:15:26Z",
-          "uuid": "20d5b85f-44da-4fc1-8659-5a7fb88ae14e",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-freebsd-amd64"
-        },
-        {
-          "id": 116385,
-          "name": "gitea-cli-2.1.0-freebsd-amd64.xz",
-          "size": 8254416,
-          "download_count": 6,
-          "created_at": "2026-11-30T19:15:38Z",
-          "uuid": "7e11d1ae-837c-4e58-ad73-374bca4bda5f",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-freebsd-amd64.xz"
-        },
-        {
-          "id": 116361,
-          "name": "gitea-cli-2.1.0-freebsd-amd64.xz.sha256",
-          "size": 98,
-          "download_count": 1,
-          "created_at": "2026-11-30T19:15:28Z",
-          "uuid": "310297bb-cf93-4d5f-935b-2e227737bd19",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-freebsd-amd64.xz.sha256"
-        },
-        {
-          "id": 116388,
-          "name": "gitea-cli-2.1.0-linux-amd64",
-          "size": 36122784,
-          "download_count": 819,
-          "created_at": "2026-11-30T19:15:42Z",
-          "uuid": "99f70d51-8ff7-4522-8f1c-cb0517e58883",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-linux-amd64"
-        },
-        {
-          "id": 116377,
-          "name": "gitea-cli-2.1.0-linux-amd64.xz",
-          "size": 8374704,
-          "download_count": 219,
-          "created_at": "2026-11-30T19:15:31Z",
-          "uuid": "b03f0bee-aee8-4576-9a62-fe358b1cd3a9",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-linux-amd64.xz"
-        },
-        {
-          "id": 116364,
-          "name": "gitea-cli-2.1.0-linux-amd64.xz.sha256",
-          "size": 96,
-          "download_count": 170,
-          "created_at": "2026-11-30T19:15:29Z",
-          "uuid": "3c6435cc-e097-4e8d-8b7c-a45d7f0878c6",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-linux-amd64.xz.sha256"
-        },
-        {
-          "id": 116378,
-          "name": "gitea-cli-2.1.0-linux-arm-5",
-          "size": 33947808,
-          "download_count": 7,
-          "created_at": "2026-11-30T19:15:31Z",
-          "uuid": "dc802f21-febf-45bc-bafe-c1ef1a2a55a7",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-linux-arm-5"
-        },
-        {
-          "id": 116373,
-          "name": "gitea-cli-2.1.0-linux-arm-5.xz",
-          "size": 7460672,
-          "download_count": 6,
-          "created_at": "2026-11-30T19:15:30Z",
-          "uuid": "b48ef187-243a-4e4a-9e3e-d96e7b319d29",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-linux-arm-5.xz"
-        },
-        {
-          "id": 116365,
-          "name": "gitea-cli-2.1.0-linux-arm-5.xz.sha256",
-          "size": 96,
-          "download_count": 2,
-          "created_at": "2026-11-30T19:15:29Z",
-          "uuid": "084125ec-0448-4da8-8625-4f3b0685b61f",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-linux-arm-5.xz.sha256"
-        },
-        {
-          "id": 116380,
-          "name": "gitea-cli-2.1.0-linux-arm-6",
-          "size": 33816736,
-          "download_count": 7,
-          "created_at": "2026-11-30T19:15:32Z",
-          "uuid": "2e938df4-ede3-4e62-85e5-505ae4b0ba15",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-linux-arm-6"
-        },
-        {
-          "id": 116381,
-          "name": "gitea-cli-2.1.0-linux-arm-6.xz",
-          "size": 7445480,
-          "download_count": 6,
-          "created_at": "2026-11-30T19:15:33Z",
-          "uuid": "d1ec5465-8221-44c7-949f-142f3edfc34e",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-linux-arm-6.xz"
-        },
-        {
-          "id": 116354,
-          "name": "gitea-cli-2.1.0-linux-arm-6.xz.sha256",
-          "size": 96,
-          "download_count": 2,
-          "created_at": "2026-11-30T19:15:27Z",
-          "uuid": "3bab85d7-9cb6-4440-bece-4beec6bb740a",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-linux-arm-6.xz.sha256"
-        },
-        {
-          "id": 116382,
-          "name": "gitea-cli-2.1.0-linux-arm-7",
-          "size": 33816736,
-          "download_count": 8,
-          "created_at": "2026-11-30T19:15:35Z",
-          "uuid": "dc26c918-ac1a-4d54-85eb-cc66b2993db2",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-linux-arm-7"
-        },
-        {
-          "id": 116383,
-          "name": "gitea-cli-2.1.0-linux-arm-7.xz",
-          "size": 7431136,
-          "download_count": 6,
-          "created_at": "2026-11-30T19:15:38Z",
-          "uuid": "d68bacd4-8b23-44b4-9bb4-0593a7ad2ac5",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-linux-arm-7.xz"
-        },
-        {
-          "id": 116366,
-          "name": "gitea-cli-2.1.0-linux-arm-7.xz.sha256",
-          "size": 96,
-          "download_count": 2,
-          "created_at": "2026-11-30T19:15:29Z",
-          "uuid": "ddc96d48-e92f-4b29-a882-1cbccce0d701",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-linux-arm-7.xz.sha256"
-        },
-        {
-          "id": 116347,
-          "name": "gitea-cli-2.1.0-linux-arm64",
-          "size": 32702624,
-          "download_count": 50,
-          "created_at": "2026-11-30T19:15:25Z",
-          "uuid": "3402b8bb-3a4f-4cd7-9b98-384f82cabbb1",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-linux-arm64"
-        },
-        {
-          "id": 116379,
-          "name": "gitea-cli-2.1.0-linux-arm64.xz",
-          "size": 7187712,
-          "download_count": 37,
-          "created_at": "2026-11-30T19:15:32Z",
-          "uuid": "cbac5e62-77de-4347-833c-76b22bb7ae17",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-linux-arm64.xz"
-        },
-        {
-          "id": 116370,
-          "name": "gitea-cli-2.1.0-linux-arm64.xz.sha256",
-          "size": 96,
-          "download_count": 55,
-          "created_at": "2026-11-30T19:15:30Z",
-          "uuid": "5c1ea958-9c6f-45e4-9113-89822f4d6544",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-linux-arm64.xz.sha256"
-        },
-        {
-          "id": 116362,
-          "name": "gitea-cli-2.1.0-openbsd-amd64",
-          "size": 36077851,
-          "download_count": 8,
-          "created_at": "2026-11-30T19:15:28Z",
-          "uuid": "e74bdeae-00e5-4184-bd82-638bc2cf1cc0",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-openbsd-amd64"
-        },
-        {
-          "id": 116386,
-          "name": "gitea-cli-2.1.0-openbsd-amd64.xz",
-          "size": 8353920,
-          "download_count": 6,
-          "created_at": "2026-11-30T19:15:39Z",
-          "uuid": "3f95ba42-7637-4c99-9298-3d598de48da3",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-openbsd-amd64.xz"
-        },
-        {
-          "id": 116369,
-          "name": "gitea-cli-2.1.0-openbsd-amd64.xz.sha256",
-          "size": 98,
-          "download_count": 2,
-          "created_at": "2026-11-30T19:15:30Z",
-          "uuid": "28d53712-ad34-48c4-9109-3cfdfb512aa2",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-openbsd-amd64.xz.sha256"
-        },
-        {
-          "id": 116389,
-          "name": "gitea-cli-2.1.0-openbsd-arm64",
-          "size": 32637211,
-          "download_count": 8,
-          "created_at": "2026-11-30T19:15:45Z",
-          "uuid": "01c62885-9755-4500-b549-5e284c2ed1bd",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-openbsd-arm64"
-        },
-        {
-          "id": 116371,
-          "name": "gitea-cli-2.1.0-openbsd-arm64.xz",
-          "size": 7159032,
-          "download_count": 6,
-          "created_at": "2026-11-30T19:15:30Z",
-          "uuid": "398f99fd-d6f2-4315-b05c-ded6d419702d",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-openbsd-arm64.xz"
-        },
-        {
-          "id": 116374,
-          "name": "gitea-cli-2.1.0-openbsd-arm64.xz.sha256",
-          "size": 98,
-          "download_count": 3,
-          "created_at": "2026-11-30T19:15:31Z",
-          "uuid": "67f4de8e-2af2-4f46-a040-80ac7921b3b4",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-openbsd-arm64.xz.sha256"
-        },
-        {
-          "id": 116348,
-          "name": "gitea-cli-2.1.0-windows-amd64.exe",
-          "size": 36633600,
-          "download_count": 112,
-          "created_at": "2026-11-30T19:15:25Z",
-          "uuid": "c72c3081-b5fa-4ae0-98a1-322cbe7b1a71",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-windows-amd64.exe"
-        },
-        {
-          "id": 116384,
-          "name": "gitea-cli-2.1.0-windows-amd64.exe.xz",
-          "size": 8487404,
-          "download_count": 121,
-          "created_at": "2026-11-30T19:15:38Z",
-          "uuid": "ceadf5d1-9231-47bc-90a4-ee7286fcaf7c",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-windows-amd64.exe.xz"
-        },
-        {
-          "id": 116376,
-          "name": "gitea-cli-2.1.0-windows-amd64.exe.xz.sha256",
-          "size": 102,
-          "download_count": 27,
-          "created_at": "2026-11-30T19:15:31Z",
-          "uuid": "2bf097ae-ca71-421c-80b1-e28e20e3840c",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-windows-amd64.exe.xz.sha256"
-        },
-        {
-          "id": 116390,
-          "name": "gitea-cli-2.1.0-windows-arm64.exe",
-          "size": 32730112,
-          "download_count": 35,
-          "created_at": "2026-11-30T19:15:46Z",
-          "uuid": "e10421b3-2886-4a14-af9c-c12f69cf0abe",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-windows-arm64.exe"
-        },
-        {
-          "id": 116372,
-          "name": "gitea-cli-2.1.0-windows-arm64.exe.xz",
-          "size": 7178252,
-          "download_count": 59,
-          "created_at": "2026-11-30T19:15:30Z",
-          "uuid": "ee7392c2-c9b6-4f78-94ed-1dd90691661e",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-windows-arm64.exe.xz"
-        },
-        {
-          "id": 116368,
-          "name": "gitea-cli-2.1.0-windows-arm64.exe.xz.sha256",
-          "size": 102,
-          "download_count": 8,
-          "created_at": "2026-11-30T19:15:30Z",
-          "uuid": "03b5bcd0-9c3a-402f-b600-8d44ae335990",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-windows-arm64.exe.xz.sha256"
-        },
-        {
-          "id": 116339,
-          "name": "gitea-cli_2.1.0_aarch64.apk",
-          "size": 11350551,
-          "download_count": 23,
-          "created_at": "2026-11-30T19:15:23Z",
-          "uuid": "2c388c9a-d12b-4b34-ba93-f81ce3f27c3d",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli_2.1.0_aarch64.apk"
-        },
-        {
-          "id": 116353,
-          "name": "gitea-cli_2.1.0_amd64.deb",
-          "size": 11931294,
-          "download_count": 102,
-          "created_at": "2026-11-30T19:15:26Z",
-          "uuid": "9fc730a5-cd78-40d9-a719-8d19d0c37759",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli_2.1.0_amd64.deb"
-        },
-        {
-          "id": 116359,
-          "name": "gitea-cli_2.1.0_arm64.deb",
-          "size": 10832524,
-          "download_count": 37,
-          "created_at": "2026-11-30T19:15:28Z",
-          "uuid": "ebcf75af-fed6-4847-ae07-c606a88207ab",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli_2.1.0_arm64.deb"
-        },
-        {
-          "id": 116349,
-          "name": "gitea-cli_2.1.0_armhf.deb",
-          "size": 11354760,
-          "download_count": 26,
-          "created_at": "2026-11-30T19:15:25Z",
-          "uuid": "5919b00d-8948-40a4-89a9-eb5045360263",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli_2.1.0_armhf.deb"
-        },
-        {
-          "id": 116341,
-          "name": "gitea-cli_2.1.0_armv7.apk",
-          "size": 11910389,
-          "download_count": 20,
-          "created_at": "2026-11-30T19:15:23Z",
-          "uuid": "12de32ab-2a39-4fa6-8d77-df1f91aa8cc2",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli_2.1.0_armv7.apk"
-        },
-        {
-          "id": 116357,
-          "name": "gitea-cli_2.1.0_x86_64.apk",
-          "size": 12575936,
+          "digest": "sha256:04477b9f8491c6be1164679b47f5557fb1de3750e0c07a5c3bf79ae19b8dbf0d",
           "download_count": 19,
-          "created_at": "2026-11-30T19:15:27Z",
-          "uuid": "6f5b8a5a-819c-4cf1-aa4f-26b2a2bb7d1f",
-          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli_2.1.0_x86_64.apk"
+          "created_at": "2026-12-18T22:58:26Z",
+          "uuid": "98320ce7-3963-4273-82ba-2ae5ffe5e789",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/checksums.txt.sig"
+        },
+        {
+          "id": 120330,
+          "name": "gitea-cli-2.3.0-1-aarch64.pkg.tar.zst",
+          "size": 11575115,
+          "digest": "sha256:edee2c660af0e1a0399d6dd49f9faf0d9c1e029a3b176bbedad1d330de3d5531",
+          "download_count": 4,
+          "created_at": "2026-12-18T22:58:24Z",
+          "uuid": "86874b88-1927-49de-a4ab-008efa8c775a",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-1-aarch64.pkg.tar.zst"
+        },
+        {
+          "id": 120312,
+          "name": "gitea-cli-2.3.0-1-armv7h.pkg.tar.zst",
+          "size": 12022922,
+          "digest": "sha256:62ec2135acba08c1aafb175af2d923de9e95e399776e6ef9aa704ab56ec0eab4",
+          "download_count": 13,
+          "created_at": "2026-12-18T22:58:21Z",
+          "uuid": "5a9c5b23-1128-4544-bd7c-96b2d370019b",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-1-armv7h.pkg.tar.zst"
+        },
+        {
+          "id": 120324,
+          "name": "gitea-cli-2.3.0-1-x86_64.pkg.tar.zst",
+          "size": 12848054,
+          "digest": "sha256:4497fde7df6edad19e64a81e9c0cecbdfa87b1c045df700506fbe2f8eafadb60",
+          "download_count": 13,
+          "created_at": "2026-12-18T22:58:23Z",
+          "uuid": "75d91182-1814-456c-8f8f-de267f843d9b",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-1-x86_64.pkg.tar.zst"
+        },
+        {
+          "id": 120323,
+          "name": "gitea-cli-2.3.0-1.aarch64.rpm",
+          "size": 12264892,
+          "digest": "sha256:b577eb9a928330c1f03fb6f0d14f117dba116063f4a708e02cd9a22173d36ebb",
+          "download_count": 10,
+          "created_at": "2026-12-18T22:58:23Z",
+          "uuid": "8fff228c-78a5-4bee-b054-6b2a3c53e295",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-1.aarch64.rpm"
+        },
+        {
+          "id": 120337,
+          "name": "gitea-cli-2.3.0-1.armv7hl.rpm",
+          "size": 12797179,
+          "digest": "sha256:1882fd6b8312a7a4e1fbb081c2ed918ab96ba18436253abf9e371254aed09e87",
+          "download_count": 4,
+          "created_at": "2026-12-18T22:58:26Z",
+          "uuid": "87902745-8750-498e-9e82-325e381ec803",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-1.armv7hl.rpm"
+        },
+        {
+          "id": 120331,
+          "name": "gitea-cli-2.3.0-1.x86_64.rpm",
+          "size": 13468745,
+          "digest": "sha256:c3094b32c0984a0111e53c1350ecb557bf28a2102dd709f331d2cf954e17b5a3",
+          "download_count": 37,
+          "created_at": "2026-12-18T22:58:25Z",
+          "uuid": "0c6c5da7-d074-4c2f-a032-5727ee137d60",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-1.x86_64.rpm"
+        },
+        {
+          "id": 120321,
+          "name": "gitea-cli-2.3.0-darwin-amd64",
+          "size": 38850992,
+          "digest": "sha256:1ef63dc0cf6d924dc35e5d55d26e4296f27473ee29211fa539aafe506e3a9442",
+          "download_count": 26,
+          "created_at": "2026-12-18T22:58:23Z",
+          "uuid": "e330532d-4493-4b82-8eae-34fb4afefa67",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-darwin-amd64"
+        },
+        {
+          "id": 120359,
+          "name": "gitea-cli-2.3.0-darwin-amd64.xz",
+          "size": 9136496,
+          "digest": "sha256:ecd1299827b870646d4ff581339e74dc8fd97325636db3bfa06e8bb042d67491",
+          "download_count": 8,
+          "created_at": "2026-12-18T22:58:27Z",
+          "uuid": "1f5c77c7-2296-451a-894a-de40992540d4",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-darwin-amd64.xz"
+        },
+        {
+          "id": 120341,
+          "name": "gitea-cli-2.3.0-darwin-amd64.xz.sha256",
+          "size": 97,
+          "digest": "sha256:5a78fe1ca59798e83d33b0be9a3aa1f84dcd522068954e0cc9c6f357a465b6f0",
+          "download_count": 25,
+          "created_at": "2026-12-18T22:58:26Z",
+          "uuid": "56b41418-8987-4937-80af-8080ec857163",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-darwin-amd64.xz.sha256"
+        },
+        {
+          "id": 120320,
+          "name": "gitea-cli-2.3.0-darwin-arm64",
+          "size": 35504706,
+          "digest": "sha256:12cf5b1f09d307019af52a2edde987cab82a4e69ccda358fd38b3ff6a464bc9b",
+          "download_count": 13,
+          "created_at": "2026-12-18T22:58:23Z",
+          "uuid": "40b6749d-07eb-41f9-b95b-5e31777bac79",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-darwin-arm64"
+        },
+        {
+          "id": 120349,
+          "name": "gitea-cli-2.3.0-darwin-arm64.xz",
+          "size": 8178632,
+          "digest": "sha256:5a8825bb19274b1fbe0bfd46f9b66d24f1a5ed093819bb908cb2cad74df88a3f",
+          "download_count": 36,
+          "created_at": "2026-12-18T22:58:27Z",
+          "uuid": "2a1abf51-47bd-4a29-946c-e9fc4348cd35",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-darwin-arm64.xz"
+        },
+        {
+          "id": 120360,
+          "name": "gitea-cli-2.3.0-darwin-arm64.xz.sha256",
+          "size": 97,
+          "digest": "sha256:eda7d717b38277792ca55839a3aa849910b059f1be90c43ef3579b757a47fcf6",
+          "download_count": 31,
+          "created_at": "2026-12-18T22:58:27Z",
+          "uuid": "7a944438-baaa-42c3-8747-e7f622a40a7e",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-darwin-arm64.xz.sha256"
+        },
+        {
+          "id": 120346,
+          "name": "gitea-cli-2.3.0-docs.tar.xz",
+          "size": 126476,
+          "digest": "sha256:ab060cf477bcce7b33a4296b6087e643144561767f0c512baa3aeda29ba88861",
+          "download_count": 56,
+          "created_at": "2026-12-18T22:58:26Z",
+          "uuid": "a36f3cec-0cbd-4571-98d0-9d08c9fc3fcf",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-docs.tar.xz"
+        },
+        {
+          "id": 120353,
+          "name": "gitea-cli-2.3.0-docs.tar.xz.sha256",
+          "size": 93,
+          "digest": "sha256:bc82e54ca34cc95ad7ef2966634ec1eb23f42b5c95034d79a350d5eea9480d59",
+          "download_count": 35,
+          "created_at": "2026-12-18T22:58:27Z",
+          "uuid": "94bfb314-7486-4fdf-9dcc-4b8622b4ad36",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-docs.tar.xz.sha256"
+        },
+        {
+          "id": 120316,
+          "name": "gitea-cli-2.3.0-freebsd-amd64",
+          "size": 38101162,
+          "digest": "sha256:1333647134a525a302eab3dfc06fcd1d091b48fa89994d39ebd434f7e2fc798d",
+          "download_count": 19,
+          "created_at": "2026-12-18T22:58:23Z",
+          "uuid": "f528a991-74b4-4318-ab57-9a61549c0a73",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-freebsd-amd64"
+        },
+        {
+          "id": 120339,
+          "name": "gitea-cli-2.3.0-freebsd-amd64.xz",
+          "size": 8998312,
+          "digest": "sha256:e5c0813aa65a301f2c2768332ca063c243940b654d69388d9cb80088c34696fd",
+          "download_count": 15,
+          "created_at": "2026-12-18T22:58:26Z",
+          "uuid": "8062310e-1cb5-47a1-9b7e-05190a555c99",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-freebsd-amd64.xz"
+        },
+        {
+          "id": 120338,
+          "name": "gitea-cli-2.3.0-freebsd-amd64.xz.sha256",
+          "size": 98,
+          "digest": "sha256:894dd9becfa3b089512c96b2e62706d659e9eaf88b8cea240d926d04773d9afa",
+          "download_count": 12,
+          "created_at": "2026-12-18T22:58:26Z",
+          "uuid": "4e56d5b1-f18e-4015-a876-5eca32e66582",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-freebsd-amd64.xz.sha256"
+        },
+        {
+          "id": 120319,
+          "name": "gitea-cli-2.3.0-linux-amd64",
+          "size": 38527136,
+          "digest": "sha256:b0d151bd85c26b95b779acc18d898fd62558ddc30dcdc7053222c29a29f9c884",
+          "download_count": 200,
+          "created_at": "2026-12-18T22:58:23Z",
+          "uuid": "e71536ad-fbe5-4f40-ab90-2dd99321d6df",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-linux-amd64"
+        },
+        {
+          "id": 120333,
+          "name": "gitea-cli-2.3.0-linux-amd64.xz",
+          "size": 9120372,
+          "digest": "sha256:75ec6a309b9594c4aad0b36dfd64ebd0e8563ac0cdb51bc000371a247bcb2ef0",
+          "download_count": 181,
+          "created_at": "2026-12-18T22:58:25Z",
+          "uuid": "41394002-19d8-4f05-b850-cfba0a14da41",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-linux-amd64.xz"
+        },
+        {
+          "id": 120345,
+          "name": "gitea-cli-2.3.0-linux-amd64.xz.sha256",
+          "size": 96,
+          "digest": "sha256:5147178372aa52c37a946d76e0781a466dc5d1336d3c3be8dd5ad0bf9e2ae520",
+          "download_count": 174,
+          "created_at": "2026-12-18T22:58:26Z",
+          "uuid": "f147e0ed-62c1-4c2a-a1b1-aadf770fd86b",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-linux-amd64.xz.sha256"
+        },
+        {
+          "id": 120317,
+          "name": "gitea-cli-2.3.0-linux-arm-5",
+          "size": 36307104,
+          "digest": "sha256:4cfccaaefb771f76cd886331f3c56d3c2d16ad892286ca6235a86a6021027517",
+          "download_count": 4,
+          "created_at": "2026-12-18T22:58:23Z",
+          "uuid": "8e9d4fa0-c27e-40e2-a2eb-c6fb580ca3ff",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-linux-arm-5"
+        },
+        {
+          "id": 120344,
+          "name": "gitea-cli-2.3.0-linux-arm-5.xz",
+          "size": 8150924,
+          "digest": "sha256:65f37e8d19c6ddff62857b8537c23aeb147ecceb090d2a64726d21b62ae05f32",
+          "download_count": 15,
+          "created_at": "2026-12-18T22:58:26Z",
+          "uuid": "530bc194-0752-4a7e-a98d-3cbb3ccd97a9",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-linux-arm-5.xz"
+        },
+        {
+          "id": 120358,
+          "name": "gitea-cli-2.3.0-linux-arm-5.xz.sha256",
+          "size": 96,
+          "digest": "sha256:192ad5876be14b6d257b05a2658b0dcd713bf6f423f8367667caaf1e041a0990",
+          "download_count": 1,
+          "created_at": "2026-12-18T22:58:27Z",
+          "uuid": "4c4705b5-64dd-43bf-9c7b-e991f55fe0af",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-linux-arm-5.xz.sha256"
+        },
+        {
+          "id": 120322,
+          "name": "gitea-cli-2.3.0-linux-arm-6",
+          "size": 36110496,
+          "digest": "sha256:390c259c67109275dcd8e515f50348a298caa1d8e5d31acfd2c16142c7ab75d8",
+          "download_count": 4,
+          "created_at": "2026-12-18T22:58:23Z",
+          "uuid": "e2b1b546-3ea0-4e9f-a149-649534bfe695",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-linux-arm-6"
+        },
+        {
+          "id": 120348,
+          "name": "gitea-cli-2.3.0-linux-arm-6.xz",
+          "size": 8125764,
+          "digest": "sha256:79c8f006a3845b565cfcfd15477482263f206a0367f081c7cc74c81082fbcffb",
+          "download_count": 22,
+          "created_at": "2026-12-18T22:58:26Z",
+          "uuid": "78e16099-eb71-4e9e-a4d5-e7cbaddaf5df",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-linux-arm-6.xz"
+        },
+        {
+          "id": 120340,
+          "name": "gitea-cli-2.3.0-linux-arm-6.xz.sha256",
+          "size": 96,
+          "digest": "sha256:1a2fde3fecb937984771f53485ca8256a5b11ec33c78a9a8ad95d148861cec54",
+          "download_count": 11,
+          "created_at": "2026-12-18T22:58:26Z",
+          "uuid": "49a69c07-37be-4c55-a4af-2199e468dc4e",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-linux-arm-6.xz.sha256"
+        },
+        {
+          "id": 120328,
+          "name": "gitea-cli-2.3.0-linux-arm-7",
+          "size": 36044960,
+          "digest": "sha256:0e0a6d7112b99e1af7c3b0263d061c92af3a7e5835737a87ff243f504d5f12f8",
+          "download_count": 15,
+          "created_at": "2026-12-18T22:58:24Z",
+          "uuid": "5b5d0e2d-2275-46c8-b151-6c1619a5a3b7",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-linux-arm-7"
+        },
+        {
+          "id": 120336,
+          "name": "gitea-cli-2.3.0-linux-arm-7.xz",
+          "size": 8116796,
+          "digest": "sha256:ebd93282b9076161cf63140450882250a6f4ae3a6c6499c4c5ed6f3438ccdd10",
+          "download_count": 4,
+          "created_at": "2026-12-18T22:58:26Z",
+          "uuid": "6c725b69-00bc-474e-9b25-b762cb69eed6",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-linux-arm-7.xz"
+        },
+        {
+          "id": 120355,
+          "name": "gitea-cli-2.3.0-linux-arm-7.xz.sha256",
+          "size": 96,
+          "digest": "sha256:673ba7f6df9359e8f2e244f57353751857d1223efabd0d823212ac7fe9752dfe",
+          "download_count": 1,
+          "created_at": "2026-12-18T22:58:27Z",
+          "uuid": "b6371f2b-e806-4ebf-9976-bbe973779ec4",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-linux-arm-7.xz.sha256"
+        },
+        {
+          "id": 120329,
+          "name": "gitea-cli-2.3.0-linux-arm64",
+          "size": 34930848,
+          "digest": "sha256:10479699e4d7e8401a57d8bb97f79664fef94c26ca97c470af21d3e6643842ff",
+          "download_count": 10,
+          "created_at": "2026-12-18T22:58:24Z",
+          "uuid": "f5a3b9ca-8d71-45d1-85b9-11dc052e6a9a",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-linux-arm64"
+        },
+        {
+          "id": 120361,
+          "name": "gitea-cli-2.3.0-linux-arm64.xz",
+          "size": 7861420,
+          "digest": "sha256:83617a4a56ac34288f03bc09e0e7d656d503e31b3300eb1bcee9d2cd0297d408",
+          "download_count": 32,
+          "created_at": "2026-12-18T22:58:27Z",
+          "uuid": "b28b245c-dcd1-4286-8418-1d994071a28b",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-linux-arm64.xz"
+        },
+        {
+          "id": 120350,
+          "name": "gitea-cli-2.3.0-linux-arm64.xz.sha256",
+          "size": 96,
+          "digest": "sha256:641fb911e1a2edb4dd8ace03ac4692ba90cd118b38e60b5073643ff1879a6ad7",
+          "download_count": 29,
+          "created_at": "2026-12-18T22:58:27Z",
+          "uuid": "49f44c4a-24b2-40d7-97c8-15d4ac690c9c",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-linux-arm64.xz.sha256"
+        },
+        {
+          "id": 120327,
+          "name": "gitea-cli-2.3.0-openbsd-amd64",
+          "size": 38482203,
+          "digest": "sha256:64f9a65ecc798d94ac25185c43bffb0303930fff19cfdf3999f8f29039b22649",
+          "download_count": 4,
+          "created_at": "2026-12-18T22:58:24Z",
+          "uuid": "e3e7789b-9262-400a-9027-82390058ea76",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-openbsd-amd64"
+        },
+        {
+          "id": 120362,
+          "name": "gitea-cli-2.3.0-openbsd-amd64.xz",
+          "size": 9096688,
+          "digest": "sha256:a1d1a3dd9e4a0cb7f73f9b4186242e410bfdd0ddca15a69e114313469a6fef03",
+          "download_count": 13,
+          "created_at": "2026-12-18T22:58:27Z",
+          "uuid": "29a045e2-a428-48fc-b7c6-5851fd2ae408",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-openbsd-amd64.xz"
+        },
+        {
+          "id": 120347,
+          "name": "gitea-cli-2.3.0-openbsd-amd64.xz.sha256",
+          "size": 98,
+          "digest": "sha256:c2d7ea2aa6ae661e67f43cbdc18bd2064ae22922a869112632cb587dfa1038e0",
+          "download_count": 12,
+          "created_at": "2026-12-18T22:58:26Z",
+          "uuid": "2e73dbb8-34c0-402d-8409-41ec4317a070",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-openbsd-amd64.xz.sha256"
+        },
+        {
+          "id": 120326,
+          "name": "gitea-cli-2.3.0-openbsd-arm64",
+          "size": 34930971,
+          "digest": "sha256:c40dbc929def760dacb7ebe21cd7ac5e2c628e39582bbeab6a1ad95dcf2fd6db",
+          "download_count": 26,
+          "created_at": "2026-12-18T22:58:24Z",
+          "uuid": "b99f567e-6eff-4aae-85da-9ebf1786aaf5",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-openbsd-arm64"
+        },
+        {
+          "id": 120352,
+          "name": "gitea-cli-2.3.0-openbsd-arm64.xz",
+          "size": 7836296,
+          "digest": "sha256:8f4b6968b72e31d85a90bf4e33e3abe5550815fad5177b812bde8d857d7635fb",
+          "download_count": 15,
+          "created_at": "2026-12-18T22:58:27Z",
+          "uuid": "93dabd19-6df2-45b3-bb04-ec638bac12c1",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-openbsd-arm64.xz"
+        },
+        {
+          "id": 120356,
+          "name": "gitea-cli-2.3.0-openbsd-arm64.xz.sha256",
+          "size": 98,
+          "digest": "sha256:602d46ea766fbd91743fbdb100a89076db70c28a742da12acb5e536d71ef614a",
+          "download_count": 22,
+          "created_at": "2026-12-18T22:58:27Z",
+          "uuid": "b41bf660-475d-46c9-b2c0-770ebdb76860",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-openbsd-arm64.xz.sha256"
+        },
+        {
+          "id": 120318,
+          "name": "gitea-cli-2.3.0-windows-amd64.exe",
+          "size": 39069696,
+          "digest": "sha256:933875c0a28861a909b27fa3cc2f2d81050efdaef8cee41c460d35cdae910f4c",
+          "download_count": 51,
+          "created_at": "2026-12-18T22:58:23Z",
+          "uuid": "5d57a738-a524-49ae-a17d-444f6832e95d",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-windows-amd64.exe"
+        },
+        {
+          "id": 120363,
+          "name": "gitea-cli-2.3.0-windows-amd64.exe.xz",
+          "size": 9227996,
+          "digest": "sha256:5a43208d7a26338c80cbb131f0b6da6dd84f44d5e19dc5a2d525f4e6e862cb51",
+          "download_count": 73,
+          "created_at": "2026-12-18T22:58:28Z",
+          "uuid": "ab553ffc-9670-481b-8d84-ea555d3feb5d",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-windows-amd64.exe.xz"
+        },
+        {
+          "id": 120357,
+          "name": "gitea-cli-2.3.0-windows-amd64.exe.xz.sha256",
+          "size": 102,
+          "digest": "sha256:e08119bc74b1467015021b389517be8eb8776fc49e811329b50bd706918a34ed",
+          "download_count": 28,
+          "created_at": "2026-12-18T22:58:27Z",
+          "uuid": "32df7ed9-4c21-475d-9fb4-299f799bad2f",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-windows-amd64.exe.xz.sha256"
+        },
+        {
+          "id": 120325,
+          "name": "gitea-cli-2.3.0-windows-arm64.exe",
+          "size": 34997248,
+          "digest": "sha256:3b4caf0f890e7be0dfebd61c09259ab09ea5ce5acedb082aa3db26638c5bf8d8",
+          "download_count": 37,
+          "created_at": "2026-12-18T22:58:24Z",
+          "uuid": "61881984-e271-4b0d-a20c-d45551336474",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-windows-arm64.exe"
+        },
+        {
+          "id": 120351,
+          "name": "gitea-cli-2.3.0-windows-arm64.exe.xz",
+          "size": 7852936,
+          "digest": "sha256:aa23b59ccf5732b76072f8f826f0d2c82e59d861f19c556338311f198bfe7998",
+          "download_count": 21,
+          "created_at": "2026-12-18T22:58:27Z",
+          "uuid": "bfa1917b-a1ec-4a74-a473-dfe85cb24622",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-windows-arm64.exe.xz"
+        },
+        {
+          "id": 120354,
+          "name": "gitea-cli-2.3.0-windows-arm64.exe.xz.sha256",
+          "size": 102,
+          "digest": "sha256:cb525f60af603df4702da373664f11bf57988e37bf82d0460505570eebd47158",
+          "download_count": 37,
+          "created_at": "2026-12-18T22:58:27Z",
+          "uuid": "ab566156-2f97-46f1-be01-acba1b75622f",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-windows-arm64.exe.xz.sha256"
+        },
+        {
+          "id": 120313,
+          "name": "gitea-cli_2.3.0_aarch64.apk",
+          "size": 12392401,
+          "digest": "sha256:23f0ee04142bbe1ac55ce4d34a01dcc81986bff2b945513bdd847c58a44effb7",
+          "download_count": 16,
+          "created_at": "2026-12-18T22:58:21Z",
+          "uuid": "628b8fd1-cbe5-4f49-8ad0-6471ff9719e3",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli_2.3.0_aarch64.apk"
+        },
+        {
+          "id": 120343,
+          "name": "gitea-cli_2.3.0_amd64.deb",
+          "size": 12982204,
+          "digest": "sha256:ee9b23161c94e1a9575ae2014738ff156c10d39f40e6b0e07e652039a7f6e95d",
+          "download_count": 67,
+          "created_at": "2026-12-18T22:58:26Z",
+          "uuid": "dd330930-946f-4b66-ad82-4e04d44d1c2b",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli_2.3.0_amd64.deb"
+        },
+        {
+          "id": 120335,
+          "name": "gitea-cli_2.3.0_arm64.deb",
+          "size": 11822802,
+          "digest": "sha256:61e5a1a8fd10d64244879353bd370abd0bd73dd0d8cc1a31083f8a15eb0b95b5",
+          "download_count": 37,
+          "created_at": "2026-12-18T22:58:26Z",
+          "uuid": "a92dfd2e-467f-44e4-aa89-190e900ca9f2",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli_2.3.0_arm64.deb"
+        },
+        {
+          "id": 120332,
+          "name": "gitea-cli_2.3.0_armhf.deb",
+          "size": 12363954,
+          "digest": "sha256:c4b23dc269ea88a20b1111c6cef1a2f949709dcf7e6b367c832edfaa530227ec",
+          "download_count": 39,
+          "created_at": "2026-12-18T22:58:25Z",
+          "uuid": "587d4ec6-5bf7-4154-89d4-3942bb81ac56",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli_2.3.0_armhf.deb"
+        },
+        {
+          "id": 120315,
+          "name": "gitea-cli_2.3.0_armv7.apk",
+          "size": 12923468,
+          "digest": "sha256:b98f1cb2566687249be1b8d59ae97aaa87e64a0ef328d86936a14b24606ff774",
+          "download_count": 20,
+          "created_at": "2026-12-18T22:58:21Z",
+          "uuid": "74fef14d-df71-48ba-96a3-8aac011f84f4",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli_2.3.0_armv7.apk"
+        },
+        {
+          "id": 120314,
+          "name": "gitea-cli_2.3.0_x86_64.apk",
+          "size": 13610635,
+          "digest": "sha256:95c27b3b30056ff4688b6532c0e21bd11503632f09cb445b635ef5e4d942e283",
+          "download_count": 16,
+          "created_at": "2026-12-18T22:58:21Z",
+          "uuid": "024747ab-bd33-4829-b09c-6d9991fb9596",
+          "browser_download_url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli_2.3.0_x86_64.apk"
         }
       ]
     }

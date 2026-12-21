@@ -8,7 +8,7 @@
       "owner": "gitea",
       "name": "cli"
     },
-    "id": "2212605",
+    "id": "2310174",
     "run": {
       "forge": "gitea",
       "instance": "gitea.com",
@@ -18,13 +18,13 @@
         "owner": "gitea",
         "name": "cli"
       },
-      "id": "1450527"
+      "id": "1493485"
     }
   },
-  "name": "lint-pr-title",
+  "name": "Lint Build And Unit Coverage",
   "state": "success",
   "stateRaw": "completed",
-  "url": "https://gitea.com/gitea/cli/actions/runs/1450527/jobs/2212605",
-  "startedAt": "2026-12-14T18:03:09.000Z",
-  "completedAt": "2026-12-14T18:03:19.000Z"
+  "url": "https://gitea.com/gitea/cli/actions/runs/1493485/jobs/2310174",
+  "startedAt": "2026-12-21T00:05:17.000Z",
+  "completedAt": "2026-12-21T00:12:24.000Z"
 }

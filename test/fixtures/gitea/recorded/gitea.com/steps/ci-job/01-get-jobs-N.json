@@ -1,88 +1,152 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://gitea.com/api/v1/repos/gitea/cli/actions/jobs/2212605"
+    "url": "https://gitea.com/api/v1/repos/gitea/cli/actions/jobs/2310174"
   },
   "response": {
     "status": 200,
     "headers": {},
     "body": {
-      "id": 2212605,
-      "url": "https://gitea.com/api/v1/repos/gitea/cli/actions/jobs/2212605",
-      "html_url": "https://gitea.com/gitea/cli/actions/runs/1450527/jobs/2212605",
-      "run_id": 1450527,
-      "run_url": "https://gitea.com/api/v1/repos/gitea/cli/actions/runs/1450527",
-      "name": "lint-pr-title",
+      "id": 2310174,
+      "url": "https://gitea.com/api/v1/repos/gitea/cli/actions/jobs/2310174",
+      "html_url": "https://gitea.com/gitea/cli/actions/runs/1493485/jobs/2310174",
+      "run_id": 1493485,
+      "run_url": "https://gitea.com/api/v1/repos/gitea/cli/actions/runs/1493485",
+      "name": "Lint Build And Unit Coverage",
       "labels": [
         "ubuntu-latest"
       ],
       "run_attempt": 1,
-      "head_sha": "b943078ef0fcfbb678880b156b7d24ae7b462c79a291d1ecef4d693fc2c8cbfd",
+      "head_sha": "3571190d233591351bc76c22444191c54ecde7fbd5334cf91d4ed12119f563f6",
       "status": "completed",
       "conclusion": "success",
-      "runner_id": 4770,
-      "runner_name": "d-gitea-com-gitea-org-0003",
+      "runner_id": 4768,
+      "runner_name": "d-gitea-com-gitea-org-0001",
       "steps": [
         {
           "name": "Set up job",
           "number": 0,
           "status": "completed",
           "conclusion": "success",
-          "started_at": "2026-12-14T18:03:10Z",
-          "completed_at": "2026-12-14T18:03:10Z"
+          "started_at": "2026-12-21T00:05:18Z",
+          "completed_at": "2026-12-21T00:05:18Z"
         },
         {
           "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
           "number": 1,
           "status": "completed",
           "conclusion": "success",
-          "started_at": "2026-12-14T18:03:10Z",
-          "completed_at": "2026-12-14T18:03:10Z"
+          "started_at": "2026-12-21T00:05:18Z",
+          "completed_at": "2026-12-21T00:05:19Z"
         },
         {
-          "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+          "name": "Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
           "number": 2,
           "status": "completed",
           "conclusion": "success",
-          "started_at": "2026-12-14T18:03:10Z",
-          "completed_at": "2026-12-14T18:03:14Z"
+          "started_at": "2026-12-21T00:05:19Z",
+          "completed_at": "2026-12-21T00:05:27Z"
         },
         {
-          "name": "Run make lint-pr-title",
+          "name": "Clean",
           "number": 3,
           "status": "completed",
           "conclusion": "success",
-          "started_at": "2026-12-14T18:03:14Z",
-          "completed_at": "2026-12-14T18:03:14Z"
+          "started_at": "2026-12-21T00:05:27Z",
+          "completed_at": "2026-12-21T00:05:28Z"
         },
         {
-          "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+          "name": "Vet",
           "number": 4,
           "status": "completed",
           "conclusion": "success",
-          "started_at": "2026-12-14T18:03:14Z",
-          "completed_at": "2026-12-14T18:03:15Z"
+          "started_at": "2026-12-21T00:05:28Z",
+          "completed_at": "2026-12-21T00:06:01Z"
         },
         {
-          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "name": "Lint",
           "number": 5,
           "status": "completed",
           "conclusion": "success",
-          "started_at": "2026-12-14T18:03:15Z",
-          "completed_at": "2026-12-14T18:03:15Z"
+          "started_at": "2026-12-21T00:06:01Z",
+          "completed_at": "2026-12-21T00:06:49Z"
         },
         {
-          "name": "Complete job",
+          "name": "Check deadcode",
           "number": 6,
           "status": "completed",
           "conclusion": "success",
-          "started_at": "2026-12-14T18:03:15Z",
-          "completed_at": "2026-12-14T18:03:18Z"
+          "started_at": "2026-12-21T00:06:49Z",
+          "completed_at": "2026-12-21T00:06:55Z"
+        },
+        {
+          "name": "Check tidy",
+          "number": 7,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-21T00:06:55Z",
+          "completed_at": "2026-12-21T00:06:55Z"
+        },
+        {
+          "name": "Check formatting",
+          "number": 8,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-21T00:06:55Z",
+          "completed_at": "2026-12-21T00:06:58Z"
+        },
+        {
+          "name": "Build",
+          "number": 9,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-21T00:06:58Z",
+          "completed_at": "2026-12-21T00:06:59Z"
+        },
+        {
+          "name": "Vet the other release systems",
+          "number": 10,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-21T00:06:59Z",
+          "completed_at": "2026-12-21T00:08:43Z"
+        },
+        {
+          "name": "Unit test and coverage",
+          "number": 11,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-21T00:08:43Z",
+          "completed_at": "2026-12-21T00:12:14Z"
+        },
+        {
+          "name": "Post Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
+          "number": 12,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-21T00:12:14Z",
+          "completed_at": "2026-12-21T00:12:19Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 13,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-21T00:12:19Z",
+          "completed_at": "2026-12-21T00:12:20Z"
+        },
+        {
+          "name": "Complete job",
+          "number": 14,
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-21T00:12:20Z",
+          "completed_at": "2026-12-21T00:12:23Z"
         }
       ],
-      "created_at": "2026-12-14T18:02:44Z",
-      "started_at": "2026-12-14T18:03:09Z",
-      "completed_at": "2026-12-14T18:03:19Z"
+      "created_at": "2026-12-21T00:04:37Z",
+      "started_at": "2026-12-21T00:05:17Z",
+      "completed_at": "2026-12-21T00:12:24Z"
     }
   }
 }

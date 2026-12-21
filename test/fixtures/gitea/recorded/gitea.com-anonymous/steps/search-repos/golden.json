@@ -166,9 +166,9 @@
         "ssh": "git@gitea.com:gitea/cli.git"
       },
       "createdAt": "2026-10-18T18:45:00.000Z",
-      "updatedAt": "2026-12-14T18:02:40.000Z",
-      "openIssueCount": 7,
-      "openPullCount": 3,
+      "updatedAt": "2026-12-21T00:04:33.000Z",
+      "openIssueCount": 8,
+      "openPullCount": 4,
       "owner": {
         "forge": "gitea",
         "instance": "gitea.com",
@@ -180,7 +180,7 @@
       },
       "language": "Go",
       "licence": "MIT",
-      "stars": 34,
+      "stars": 35,
       "forks": 10,
       "watchers": 63,
       "mergeMethods": [
@@ -206,7 +206,7 @@
       }
     }
   ],
-  "total": 368,
+  "total": 367,
   "cursor": {
     "nextUrl": "https://gitea.com/api/v1/repos/search?limit=3&page=2&q=cli"
   }

@@ -7,7 +7,7 @@
     "status": 200,
     "headers": {
       "link": "<https://gitea.com/api/v1/users/lunny/repos?limit=3&page=2>; rel=\"next\",<https://gitea.com/api/v1/users/lunny/repos?limit=3&page=40>; rel=\"last\"",
-      "x-total-count": "118"
+      "x-total-count": "119"
     },
     "body": [
       {
@@ -27,7 +27,7 @@
           "description": "",
           "followers_count": 117,
           "following_count": 96,
-          "starred_repos_count": 365,
+          "starred_repos_count": 364,
           "username": "lunny"
         },
         "name": "levelqueue",
@@ -129,7 +129,7 @@
           "description": "",
           "followers_count": 117,
           "following_count": 96,
-          "starred_repos_count": 365,
+          "starred_repos_count": 364,
           "username": "lunny"
         },
         "name": "timestamp",
@@ -228,7 +228,7 @@
           "description": "",
           "followers_count": 117,
           "following_count": 96,
-          "starred_repos_count": 365,
+          "starred_repos_count": 364,
           "username": "lunny"
         },
         "name": "chapinyin",

@@ -10,25 +10,25 @@
           "owner": "gitlab-org",
           "name": "cli"
         },
-        "sha": "a43e15383fc5b9fb9a1bc1b1b192553192c3198f"
+        "sha": "cedb3a01b52c236742e53c6db3ba7b80a1913a68"
       },
-      "sha": "a43e15383fc5b9fb9a1bc1b1b192553192c3198f",
-      "message": "Merge branch 'rw/df-rate-limit-followups' into 'main'\n\nfix(dependency-firewall): keep time for the call when a rate-limit pause ends\n\nSee merge request https://gitlab.com/gitlab-org/cli/-/merge_requests/4718\n\nMerged-by: Ryan Wells <redacted@example.invalid>\nApproved-by: GitLab Duo <redacted@example.invalid>\nApproved-by: Bala Kumar <redacted@example.invalid>\nReviewed-by: GitLab Duo <redacted@example.invalid>\n",
+      "sha": "cedb3a01b52c236742e53c6db3ba7b80a1913a68",
+      "message": "Merge branch 'andrew-jung/8891-drop-session-file-scope-and-lock' into 'main'\n\nrefactor(minder): name session files by PID and start time, drop the session lock\n\nCloses #8891\n\nSee merge request https://gitlab.com/gitlab-org/cli/-/merge_requests/4802\n\nMerged-by: Jay McCure <redacted@example.invalid>\nApproved-by: GitLab Duo <redacted@example.invalid>\nApproved-by: Jay McCure <redacted@example.invalid>\nCo-authored-by: Andrew Jung <redacted@example.invalid>",
       "author": {
-        "name": "Ryan Wells",
+        "name": "Jay McCure",
         "email": "redacted@example.invalid",
-        "date": "2026-12-14T15:59:36.000Z"
+        "date": "2026-12-21T04:28:49.000Z"
       },
       "committer": {
         "name": "GitLab",
         "email": "redacted@example.invalid",
-        "date": "2026-12-14T15:59:36.000Z"
+        "date": "2026-12-21T04:28:49.000Z"
       },
       "parents": [
-        "3c0f70bf3015cc642019b458a5086f1eb6227bd8",
-        "740f90edfd2d99c08577839f2ef6695be459f31f"
+        "23f8fffa1732f9e45f3c59e61ec6e2b7aceaf525",
+        "aa8f05a5a31e7c1ff1835f75648dc565eba09bbb"
       ],
-      "url": "https://gitlab.com/gitlab-org/cli/-/commit/a43e15383fc5b9fb9a1bc1b1b192553192c3198f"
+      "url": "https://gitlab.com/gitlab-org/cli/-/commit/cedb3a01b52c236742e53c6db3ba7b80a1913a68"
     },
     {
       "ref": {
@@ -40,24 +40,24 @@
           "owner": "gitlab-org",
           "name": "cli"
         },
-        "sha": "740f90edfd2d99c08577839f2ef6695be459f31f"
+        "sha": "aa8f05a5a31e7c1ff1835f75648dc565eba09bbb"
       },
-      "sha": "740f90edfd2d99c08577839f2ef6695be459f31f",
-      "message": "fix(dependency-firewall): keep time for the call when a rate-limit pause ends\n",
+      "sha": "aa8f05a5a31e7c1ff1835f75648dc565eba09bbb",
+      "message": "refactor(minder): name session files by PID and start time, drop the session lock\n",
       "author": {
-        "name": "Ryan Wells",
+        "name": "Andrew Jung",
         "email": "redacted@example.invalid",
-        "date": "2026-12-14T15:59:23.000Z"
+        "date": "2026-12-18T20:10:15.000Z"
       },
       "committer": {
-        "name": "GitLab",
+        "name": "Jay McCure",
         "email": "redacted@example.invalid",
-        "date": "2026-12-14T15:59:23.000Z"
+        "date": "2026-12-21T04:07:09.000Z"
       },
       "parents": [
-        "3c0f70bf3015cc642019b458a5086f1eb6227bd8"
+        "23f8fffa1732f9e45f3c59e61ec6e2b7aceaf525"
       ],
-      "url": "https://gitlab.com/gitlab-org/cli/-/commit/740f90edfd2d99c08577839f2ef6695be459f31f"
+      "url": "https://gitlab.com/gitlab-org/cli/-/commit/aa8f05a5a31e7c1ff1835f75648dc565eba09bbb"
     },
     {
       "ref": {
@@ -69,35 +69,35 @@
           "owner": "gitlab-org",
           "name": "cli"
         },
-        "sha": "3c0f70bf3015cc642019b458a5086f1eb6227bd8"
+        "sha": "23f8fffa1732f9e45f3c59e61ec6e2b7aceaf525"
       },
-      "sha": "3c0f70bf3015cc642019b458a5086f1eb6227bd8",
-      "message": "Merge branch 'fix/issue-8845-note-url-args' into 'main'\n\nfeat: accept note URLs in issue and mr note update and delete\n\nCloses #8845\n\nSee merge request https://gitlab.com/gitlab-org/cli/-/merge_requests/4717\n\nMerged-by: Tomas Vik <redacted@example.invalid>\nApproved-by: GitLab Duo <redacted@example.invalid>\nApproved-by: Vitali Tatarintev <redacted@example.invalid>\nApproved-by: Tomas Vik <redacted@example.invalid>\nReviewed-by: Tomas Vik <redacted@example.invalid>\nReviewed-by: Vitali Tatarintev <redacted@example.invalid>\nReviewed-by: GitLab Duo <redacted@example.invalid>\nCo-authored-by: Giannis Kepas <redacted@example.invalid>",
+      "sha": "23f8fffa1732f9e45f3c59e61ec6e2b7aceaf525",
+      "message": "Merge branch 'andrew-jung/8891-session-key-returns-id' into 'main'\n\nrefactor(minder): drop the fallback session key, return the session ID\n\nSee merge request https://gitlab.com/gitlab-org/cli/-/merge_requests/4801\n\nMerged-by: Jay McCure <redacted@example.invalid>\nApproved-by: GitLab Duo <redacted@example.invalid>\nApproved-by: Jay McCure <redacted@example.invalid>\nReviewed-by: GitLab Duo <redacted@example.invalid>\nCo-authored-by: Andrew Jung <redacted@example.invalid>",
       "author": {
-        "name": "Tomas Vik",
+        "name": "Jay McCure",
         "email": "redacted@example.invalid",
-        "date": "2026-12-14T11:29:45.000Z"
+        "date": "2026-12-21T04:03:35.000Z"
       },
       "committer": {
         "name": "GitLab",
         "email": "redacted@example.invalid",
-        "date": "2026-12-14T11:29:45.000Z"
+        "date": "2026-12-21T04:03:35.000Z"
       },
       "parents": [
-        "1f2de4fd59dc08e61bb48eaa606c871384b97787",
-        "93383eaaa9574055fde9e3c98986265a497009d4"
+        "7a0798ffa7d51ea630ca9f66ceffbc283bf66c3e",
+        "e45f363b1a1c97770471fe818f9bd4b94bf7d29d"
       ],
-      "url": "https://gitlab.com/gitlab-org/cli/-/commit/3c0f70bf3015cc642019b458a5086f1eb6227bd8"
+      "url": "https://gitlab.com/gitlab-org/cli/-/commit/23f8fffa1732f9e45f3c59e61ec6e2b7aceaf525"
     }
   ],
   "cursor": {
     "nextUrl": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/repository/commits?id=gitlab-org%2Fcli&order=default&page=2&pagination=legacy&per_page=3&trailers=false",
-    "etag": "W/\"d8381acce800c385878e40a060b94be4\""
+    "etag": "W/\"767e71ce8be8028fd642a8f0da2afd21\""
   },
-  "etag": "W/\"d8381acce800c385878e40a060b94be4\"",
+  "etag": "W/\"767e71ce8be8028fd642a8f0da2afd21\"",
   "rateLimit": {
     "limit": 100,
-    "remaining": 14,
+    "remaining": 48,
     "resetAt": "<now>",
     "resource": "burst_traffic_per_user_free_plan"
   }

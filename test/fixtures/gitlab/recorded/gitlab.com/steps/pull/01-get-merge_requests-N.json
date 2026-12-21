@@ -6,10 +6,10 @@
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"5541399d587bd6f1eaa999ccb9934ca9\"",
+      "etag": "W/\"3239d2441c04ed7dc5b4ca2738d64417\"",
       "ratelimit-limit": "100",
-      "ratelimit-remaining": "76",
-      "ratelimit-reset": "1797282540",
+      "ratelimit-remaining": "75",
+      "ratelimit-reset": "1797854325",
       "ratelimit-name": "burst_traffic_per_user_free_plan"
     },
     "body": {
@@ -28,7 +28,7 @@
         "name": "Jay McCure",
         "state": "active",
         "locked": false,
-        "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1797236859",
+        "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1797835210",
         "web_url": "https://gitlab.com/jay_mccure"
       },
       "merge_user": {
@@ -38,7 +38,7 @@
         "name": "Jay McCure",
         "state": "active",
         "locked": false,
-        "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1797236859",
+        "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1797835210",
         "web_url": "https://gitlab.com/jay_mccure"
       },
       "merged_at": "2026-10-01T23:49:46.956Z",
@@ -90,7 +90,7 @@
           "name": "Jay McCure",
           "state": "active",
           "locked": false,
-          "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1797236859",
+          "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1797835210",
           "web_url": "https://gitlab.com/jay_mccure"
         }
       ],
@@ -183,7 +183,7 @@
           "name": "Jay McCure",
           "state": "active",
           "locked": false,
-          "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1797236859",
+          "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1797835210",
           "web_url": "https://gitlab.com/jay_mccure"
         },
         "started_at": "2026-10-01T23:42:13.675Z",

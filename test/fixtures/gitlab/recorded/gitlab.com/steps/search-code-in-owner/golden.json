@@ -4,38 +4,38 @@
       "repo": {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "owner": "gitlab-org/ai-engineering/agent-foundations",
-        "name": "agentic-productivity",
-        "externalId": "80045070"
+        "owner": "gitlab-org",
+        "name": "University",
+        "externalId": "593728"
       },
-      "path": "angusryer/harnex/framework/verification/import_extractors.py",
-      "ref": "main",
+      "path": "source/stylesheets/gitlab-com.css.scss",
+      "ref": "master",
       "fragments": [
         {
-          "text": "@dataclass(frozen=True)\nclass Import:\n    specifier: str\n",
-          "line": 47
+          "text": "\n.import {\n  margin-bottom: 9%;\n",
+          "line": 239
         },
         {
-          "text": "\ndef extract_imports(file_path: Path) -> list[Import]:\n    \"\"\"Return the imports in file_path as Import(specifier, kind, line).\n",
-          "line": 53
+          "text": "\n.import-image {\n  background: url(\"/images/gitlab-com/import_options.png\");\n",
+          "line": 243
         },
         {
-          "text": "\"\"\"Import extractor for the boundary check (#127, INV-BOUNDARY-001).\n\n",
+          "text": "@import \"variables\";\n\n",
           "line": 1
         }
       ],
-      "url": "https://gitlab.com/gitlab-org/ai-engineering/agent-foundations/agentic-productivity/-/blob/main/angusryer/harnex/framework/verification/import_extractors.py#L47"
+      "url": "https://gitlab.com/gitlab-org/University/-/blob/master/source/stylesheets/gitlab-com.css.scss#L239"
     }
   ],
-  "total": 2638,
+  "total": 237,
   "cursor": {
     "nextUrl": "https://gitlab.com/api/v4/groups/gitlab-org/search?id=gitlab-org&include_archived=false&page=2&per_page=3&scope=blobs&search=import",
-    "etag": "W/\"3296e800e124f86e31673ce9a12cc61b\""
+    "etag": "W/\"e1a5b8798c1808d0c5a23716542565f2\""
   },
-  "etag": "W/\"3296e800e124f86e31673ce9a12cc61b\"",
+  "etag": "W/\"e1a5b8798c1808d0c5a23716542565f2\"",
   "rateLimit": {
     "limit": 100,
-    "remaining": 0,
+    "remaining": 34,
     "resetAt": "<now>",
     "resource": "burst_traffic_per_user_free_plan"
   }

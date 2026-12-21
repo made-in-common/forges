@@ -6,10 +6,10 @@
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"3654023b7cda262d267c452ae2b5f590\"",
+      "etag": "W/\"48bc276fe8a1526281c020bc445d2aa1\"",
       "ratelimit-limit": "100",
-      "ratelimit-remaining": "40",
-      "ratelimit-reset": "1797282540",
+      "ratelimit-remaining": "78",
+      "ratelimit-reset": "1797854385",
       "ratelimit-name": "burst_traffic_per_user_free_plan"
     },
     "body": {
@@ -37,8 +37,9 @@
       "followers": 9,
       "following": 0,
       "is_followed": false,
-      "local_time": "9:08 PM",
-      "bio_html": "Beep Boop: Managed by the Maintainers of https://gitlab.com/gitlab-org/frontend/renovate-gitlab-bot and in Slack #renovate-gitlab. &#x000A; Don't confuse me with https://gitlab.com/gitlab-dependency-bot."
+      "local_time": "11:58 AM",
+      "bio_html": "Beep Boop: Managed by the Maintainers of https://gitlab.com/gitlab-org/frontend/renovate-gitlab-bot and in Slack #renovate-gitlab. &#x000A; Don't confuse me with https://gitlab.com/gitlab-dependency-bot.",
+      "local_time_iso8601": "2026-12-21T11:58:50"
     }
   }
 }

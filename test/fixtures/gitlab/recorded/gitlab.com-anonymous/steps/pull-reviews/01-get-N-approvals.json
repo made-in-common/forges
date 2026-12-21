@@ -6,10 +6,10 @@
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"092cc7038eabb34341b78f4c0f3c293b\"",
+      "etag": "W/\"2d012fcae116d4ef32307a5dc9bbe8d3\"",
       "ratelimit-limit": "500",
       "ratelimit-remaining": "477",
-      "ratelimit-reset": "1797282660",
+      "ratelimit-reset": "1797854408",
       "ratelimit-name": "throttle_unauthenticated_api"
     },
     "body": {
@@ -35,7 +35,7 @@
             "name": "Jay McCure",
             "state": "active",
             "locked": false,
-            "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1797236859",
+            "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1797835210",
             "web_url": "https://gitlab.com/jay_mccure"
           },
           "approved_at": "2026-10-01T23:42:04.629Z"

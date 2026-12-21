@@ -1,101 +1,143 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/jobs/18968537871"
+    "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/jobs/19179287466"
   },
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"c5c9d80413e3556eb4b652700926429d\"",
+      "etag": "W/\"c2ea2855b19719b12e3c8dfc9e6e2631\"",
       "ratelimit-limit": "100",
-      "ratelimit-remaining": "24",
-      "ratelimit-reset": "1797282540",
+      "ratelimit-remaining": "62",
+      "ratelimit-reset": "1797854386",
       "ratelimit-name": "burst_traffic_per_user_free_plan"
     },
     "body": {
-      "id": 18968537871,
-      "status": "manual",
-      "stage": "review",
-      "name": "review-docs-cleanup",
-      "ref": "refs/merge-requests/4751/merge",
+      "id": 19179287466,
+      "status": "success",
+      "stage": "build",
+      "name": "workload",
+      "ref": "refs/workloads/1eaa9069201",
       "tag": false,
       "coverage": null,
-      "allow_failure": true,
-      "created_at": "2026-12-14T20:16:38.141Z",
-      "started_at": null,
-      "finished_at": null,
+      "allow_failure": false,
+      "created_at": "2026-12-21T11:51:26.169Z",
+      "started_at": "2026-12-21T11:51:26.671Z",
+      "finished_at": "2026-12-21T11:52:31.214Z",
       "erased_at": null,
-      "duration": null,
-      "queued_duration": null,
+      "duration": 64.54305,
+      "queued_duration": 0.245518,
       "user": {
-        "id": 27487407,
-        "username": "jeanvdw",
-        "public_email": "redacted@example.invalid",
-        "name": "Jean van der Walt",
+        "id": 44054570,
+        "username": "ai-mr-risk-labeler-gitlab-org",
+        "public_email": null,
+        "name": "MR Risk Labeler",
         "state": "active",
         "locked": false,
-        "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/27487407/avatar.png?v=1797280420",
-        "web_url": "https://gitlab.com/jeanvdw",
-        "created_at": "2025-04-27T20:04:06.395Z",
+        "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/44054570/custom-flow-5.png?v=1797811547",
+        "web_url": "https://gitlab.com/ai-mr-risk-labeler-gitlab-org",
+        "created_at": "2026-11-03T17:22:34.348Z",
         "bio": "",
-        "location": "Australia",
+        "location": "",
         "linkedin": "",
         "twitter": "",
         "discord": "",
         "website_url": "",
         "github": "",
-        "job_title": "Staff Backend Engineer",
-        "pronouns": "",
-        "organization": "Gitlab",
-        "bot": false,
-        "work_information": "Staff Backend Engineer at Gitlab",
+        "job_title": "",
+        "pronouns": null,
+        "organization": "",
+        "bot": true,
+        "work_information": null,
         "followers": 2,
         "following": 0,
-        "local_time": "8:08 AM"
+        "local_time": null
       },
       "commit": {
-        "id": "7925853e1668a4375b69d6861644742dab8cbb10",
-        "short_id": "7925853e",
-        "created_at": "2026-12-15T07:16:36.000+11:00",
+        "id": "cedb3a01b52c236742e53c6db3ba7b80a1913a68",
+        "short_id": "cedb3a01",
+        "created_at": "2026-12-21T14:28:49.000+10:00",
         "parent_ids": [
-          "758631261db9065c89bed78d0a11811f9eb6a060",
-          "0adffda6ab7b38e372dc9a041ebe0829137035a5"
+          "23f8fffa1732f9e45f3c59e61ec6e2b7aceaf525",
+          "aa8f05a5a31e7c1ff1835f75648dc565eba09bbb"
         ],
-        "title": "Merge branch '634680-opencode-policy-plugin' into '634680-opencode-policy-hook'",
-        "message": "Merge branch '634680-opencode-policy-plugin' into '634680-opencode-policy-hook'\n\nDraft: feat(minder): check OpenCode tool calls against tool-call policies\n\nSee merge request https://gitlab.com/gitlab-org/cli/-/merge_requests/4751\n\nMerged-by: Jean van der Walt <redacted@example.invalid>\n",
-        "author_name": "Jean van der Walt",
+        "title": "Merge branch 'andrew-jung/8891-drop-session-file-scope-and-lock' into 'main'",
+        "message": "Merge branch 'andrew-jung/8891-drop-session-file-scope-and-lock' into 'main'\n\nrefactor(minder): name session files by PID and start time, drop the session lock\n\nCloses #8891\n\nSee merge request https://gitlab.com/gitlab-org/cli/-/merge_requests/4802\n\nMerged-by: Jay McCure <redacted@example.invalid>\nApproved-by: GitLab Duo <redacted@example.invalid>\nApproved-by: Jay McCure <redacted@example.invalid>\nCo-authored-by: Andrew Jung <redacted@example.invalid>",
+        "author_name": "Jay McCure",
         "author_email": "redacted@example.invalid",
-        "authored_date": "2026-12-15T07:16:36.000+11:00",
+        "authored_date": "2026-12-21T14:28:49.000+10:00",
         "committer_name": "GitLab",
         "committer_email": "redacted@example.invalid",
-        "committed_date": "2026-12-15T07:16:36.000+11:00",
+        "committed_date": "2026-12-21T14:28:49.000+10:00",
         "trailers": {},
         "extended_trailers": {},
-        "web_url": "https://gitlab.com/gitlab-org/cli/-/commit/7925853e1668a4375b69d6861644742dab8cbb10"
+        "web_url": "https://gitlab.com/gitlab-org/cli/-/commit/cedb3a01b52c236742e53c6db3ba7b80a1913a68"
       },
       "pipeline": {
-        "id": 3198538964,
-        "iid": 21509,
+        "id": 3228046476,
+        "iid": 22232,
         "project_id": 34675721,
-        "sha": "7925853e1668a4375b69d6861644742dab8cbb10",
-        "ref": "refs/merge-requests/4751/merge",
+        "sha": "cedb3a01b52c236742e53c6db3ba7b80a1913a68",
+        "ref": "refs/workloads/1eaa9069201",
         "status": "success",
-        "source": "merge_request_event",
-        "created_at": "2026-12-14T20:16:38.020Z",
-        "updated_at": "2026-12-14T20:27:44.439Z",
-        "web_url": "https://gitlab.com/gitlab-org/cli/-/pipelines/3198538964"
+        "source": "duo_workflow",
+        "created_at": "2026-12-21T11:51:26.124Z",
+        "updated_at": "2026-12-21T11:52:32.709Z",
+        "web_url": "https://gitlab.com/gitlab-org/cli/-/pipelines/3228046476"
       },
-      "web_url": "https://gitlab.com/gitlab-org/cli/-/jobs/18968537871",
+      "web_url": "https://gitlab.com/gitlab-org/cli/-/jobs/19179287466",
       "project": {
         "ci_job_token_scope_enabled": false
       },
-      "artifacts": [],
-      "runner": null,
-      "runner_manager": null,
+      "artifacts": [
+        {
+          "file_type": "trace",
+          "size": 243928,
+          "filename": "job.log",
+          "file_format": null
+        }
+      ],
+      "runner": {
+        "id": 58536463,
+        "description": "k8s.saas-linux-small-amd64.runners-manager.gitlab.com/duo",
+        "ip_address": null,
+        "active": true,
+        "paused": false,
+        "is_shared": true,
+        "runner_type": "instance_type",
+        "name": null,
+        "online": true,
+        "created_by": {
+          "id": 5372863,
+          "username": "igorwwwwwwwwwwwwwwwwwwww-admin",
+          "public_email": "",
+          "name": "Igor Wiedler",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://secure.gravatar.com/avatar/509321df9ad78093586110676a0f3e0517e2744bce4c1963fac9ad5acd19f4f0?s=80&d=identicon",
+          "web_url": "https://gitlab.com/igorwwwwwwwwwwwwwwwwwwww-admin"
+        },
+        "created_at": "2026-11-05T10:08:44.826Z",
+        "status": "online",
+        "job_execution_status": "active"
+      },
+      "runner_manager": {
+        "id": 178958672,
+        "system_id": "r_7KEmIYsAQDAu",
+        "version": "19.8.0~pre.26.g50d9c9e6",
+        "revision": "50d9c9e6",
+        "platform": "linux",
+        "architecture": "amd64",
+        "created_at": "2026-12-17T18:55:17.759Z",
+        "contacted_at": "2026-12-21T11:58:54.926Z",
+        "ip_address": "10.218.11.50",
+        "status": "online",
+        "job_execution_status": "active"
+      },
       "artifacts_expire_at": null,
       "archived": false,
       "tag_list": [
-        "saas-linux-medium-amd64"
+        "gitlab--duo"
       ]
     }
   }

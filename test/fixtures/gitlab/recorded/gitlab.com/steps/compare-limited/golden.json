@@ -1,5 +1,5 @@
 {
-  "base": "1f2de4fd59dc08e61bb48eaa606c871384b97787",
+  "base": "7a0798ffa7d51ea630ca9f66ceffbc283bf66c3e",
   "head": "main",
   "aheadBy": 4,
   "commits": [
@@ -13,25 +13,25 @@
           "owner": "gitlab-org",
           "name": "cli"
         },
-        "sha": "a43e15383fc5b9fb9a1bc1b1b192553192c3198f"
+        "sha": "cedb3a01b52c236742e53c6db3ba7b80a1913a68"
       },
-      "sha": "a43e15383fc5b9fb9a1bc1b1b192553192c3198f",
-      "message": "Merge branch 'rw/df-rate-limit-followups' into 'main'\n\nfix(dependency-firewall): keep time for the call when a rate-limit pause ends\n\nSee merge request https://gitlab.com/gitlab-org/cli/-/merge_requests/4718\n\nMerged-by: Ryan Wells <redacted@example.invalid>\nApproved-by: GitLab Duo <redacted@example.invalid>\nApproved-by: Bala Kumar <redacted@example.invalid>\nReviewed-by: GitLab Duo <redacted@example.invalid>\n",
+      "sha": "cedb3a01b52c236742e53c6db3ba7b80a1913a68",
+      "message": "Merge branch 'andrew-jung/8891-drop-session-file-scope-and-lock' into 'main'\n\nrefactor(minder): name session files by PID and start time, drop the session lock\n\nCloses #8891\n\nSee merge request https://gitlab.com/gitlab-org/cli/-/merge_requests/4802\n\nMerged-by: Jay McCure <redacted@example.invalid>\nApproved-by: GitLab Duo <redacted@example.invalid>\nApproved-by: Jay McCure <redacted@example.invalid>\nCo-authored-by: Andrew Jung <redacted@example.invalid>",
       "author": {
-        "name": "Ryan Wells",
+        "name": "Jay McCure",
         "email": "redacted@example.invalid",
-        "date": "2026-12-14T15:59:36.000Z"
+        "date": "2026-12-21T04:28:49.000Z"
       },
       "committer": {
         "name": "GitLab",
         "email": "redacted@example.invalid",
-        "date": "2026-12-14T15:59:36.000Z"
+        "date": "2026-12-21T04:28:49.000Z"
       },
       "parents": [
-        "3c0f70bf3015cc642019b458a5086f1eb6227bd8",
-        "740f90edfd2d99c08577839f2ef6695be459f31f"
+        "23f8fffa1732f9e45f3c59e61ec6e2b7aceaf525",
+        "aa8f05a5a31e7c1ff1835f75648dc565eba09bbb"
       ],
-      "url": "https://gitlab.com/gitlab-org/cli/-/commit/a43e15383fc5b9fb9a1bc1b1b192553192c3198f"
+      "url": "https://gitlab.com/gitlab-org/cli/-/commit/cedb3a01b52c236742e53c6db3ba7b80a1913a68"
     },
     {
       "ref": {
@@ -43,24 +43,24 @@
           "owner": "gitlab-org",
           "name": "cli"
         },
-        "sha": "740f90edfd2d99c08577839f2ef6695be459f31f"
+        "sha": "aa8f05a5a31e7c1ff1835f75648dc565eba09bbb"
       },
-      "sha": "740f90edfd2d99c08577839f2ef6695be459f31f",
-      "message": "fix(dependency-firewall): keep time for the call when a rate-limit pause ends\n",
+      "sha": "aa8f05a5a31e7c1ff1835f75648dc565eba09bbb",
+      "message": "refactor(minder): name session files by PID and start time, drop the session lock\n",
       "author": {
-        "name": "Ryan Wells",
+        "name": "Andrew Jung",
         "email": "redacted@example.invalid",
-        "date": "2026-12-14T15:59:23.000Z"
+        "date": "2026-12-18T20:10:15.000Z"
       },
       "committer": {
-        "name": "GitLab",
+        "name": "Jay McCure",
         "email": "redacted@example.invalid",
-        "date": "2026-12-14T15:59:23.000Z"
+        "date": "2026-12-21T04:07:09.000Z"
       },
       "parents": [
-        "3c0f70bf3015cc642019b458a5086f1eb6227bd8"
+        "23f8fffa1732f9e45f3c59e61ec6e2b7aceaf525"
       ],
-      "url": "https://gitlab.com/gitlab-org/cli/-/commit/740f90edfd2d99c08577839f2ef6695be459f31f"
+      "url": "https://gitlab.com/gitlab-org/cli/-/commit/aa8f05a5a31e7c1ff1835f75648dc565eba09bbb"
     }
   ],
   "files": []

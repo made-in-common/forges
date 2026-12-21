@@ -4,45 +4,20 @@
       "ref": {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "owner": "marcelopm240",
-        "name": "Ciclistas_Hopper",
-        "externalId": "90316496"
+        "owner": "mschmidt2",
+        "name": "copr-bkr-client-improved",
+        "externalId": "90567726"
       },
-      "defaultBranch": "main",
-      "visibility": "public",
-      "visibilityRaw": "public",
-      "isFork": false,
-      "isArchived": false,
-      "topics": [],
-      "url": "https://gitlab.com/marcelopm240/Ciclistas_Hopper",
-      "cloneUrls": {
-        "https": "https://gitlab.com/marcelopm240/Ciclistas_Hopper.git",
-        "ssh": "git@gitlab.com:marcelopm240/Ciclistas_Hopper.git"
-      },
-      "createdAt": "<now>",
-      "updatedAt": "<now>",
-      "stars": 0,
-      "forks": 0
-    },
-    {
-      "ref": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "owner": "tehnate",
-        "name": "npu-king",
-        "externalId": "90316101"
-      },
-      "description": "Android NPU compute client — standalone device probe or worker for a BatchDaddy tracker.",
       "defaultBranch": "master",
       "visibility": "public",
       "visibilityRaw": "public",
       "isFork": false,
       "isArchived": false,
       "topics": [],
-      "url": "https://gitlab.com/tehnate/npu-king",
+      "url": "https://gitlab.com/mschmidt2/copr-bkr-client-improved",
       "cloneUrls": {
-        "https": "https://gitlab.com/tehnate/npu-king.git",
-        "ssh": "git@gitlab.com:tehnate/npu-king.git"
+        "https": "https://gitlab.com/mschmidt2/copr-bkr-client-improved.git",
+        "ssh": "git@gitlab.com:mschmidt2/copr-bkr-client-improved.git"
       },
       "createdAt": "<now>",
       "updatedAt": "<now>",
@@ -53,33 +28,58 @@
       "ref": {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "owner": "tehnate",
-        "name": "EmailTheCode",
-        "externalId": "90316097"
+        "owner": "paoweenatorg-group",
+        "name": "STTV-M3E",
+        "externalId": "90566140"
       },
-      "description": "Self-hosted, Resend-shaped transactional email API and Node.js client",
+      "description": "A Twitch client fork based on STTV for Android TV and Google TV. Watch live streams, browse VODs, and chat with your remote in a Material 3 Expressive interface.",
       "defaultBranch": "main",
       "visibility": "public",
       "visibilityRaw": "public",
       "isFork": false,
       "isArchived": false,
       "topics": [],
-      "url": "https://gitlab.com/tehnate/EmailTheCode",
+      "url": "https://gitlab.com/paoweenatorg-group/STTV-M3E",
       "cloneUrls": {
-        "https": "https://gitlab.com/tehnate/EmailTheCode.git",
-        "ssh": "git@gitlab.com:tehnate/EmailTheCode.git"
+        "https": "https://gitlab.com/paoweenatorg-group/STTV-M3E.git",
+        "ssh": "git@gitlab.com:paoweenatorg-group/STTV-M3E.git"
       },
-      "createdAt": "<now>",
-      "updatedAt": "<now>",
+      "createdAt": "2026-12-21T10:26:29.840Z",
+      "updatedAt": "2026-12-21T10:26:29.754Z",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "ref": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "owner": "Smit1011",
+        "name": "muse-lens",
+        "externalId": "90565600"
+      },
+      "description": "",
+      "defaultBranch": "main",
+      "visibility": "public",
+      "visibilityRaw": "public",
+      "isFork": false,
+      "isArchived": false,
+      "topics": [],
+      "url": "https://gitlab.com/Smit1011/muse-lens",
+      "cloneUrls": {
+        "https": "https://gitlab.com/Smit1011/muse-lens.git",
+        "ssh": "git@gitlab.com:Smit1011/muse-lens.git"
+      },
+      "createdAt": "2026-12-21T10:11:26.788Z",
+      "updatedAt": "2026-12-21T10:14:44.790Z",
       "stars": 0,
       "forks": 0
     }
   ],
   "cursor": {
     "nextUrl": "https://gitlab.com/api/v4/projects?imported=false&include_hidden=false&membership=false&order_by=created_at&owned=false&page=2&per_page=3&repository_checksum_failed=false&search=cli&simple=false&sort=desc&starred=false&statistics=false&wiki_checksum_failed=false&with_custom_attributes=false&with_issues_enabled=false&with_merge_requests_enabled=false",
-    "etag": "W/\"8cce650b969a89f769487cbdb113e7b1\""
+    "etag": "W/\"6bdd4ee86bcf7ad3a7468fd55f40a4f6\""
   },
-  "etag": "W/\"8cce650b969a89f769487cbdb113e7b1\"",
+  "etag": "W/\"6bdd4ee86bcf7ad3a7468fd55f40a4f6\"",
   "rateLimit": {
     "limit": 500,
     "remaining": 428,

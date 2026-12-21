@@ -6,33 +6,33 @@
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"0129f322e4cf679675a66dd1c9fcc087\"",
+      "etag": "W/\"b9afa7dee0896e8ecb5c153998ef5b70\"",
       "ratelimit-limit": "100",
-      "ratelimit-remaining": "82",
-      "ratelimit-reset": "1797282540",
+      "ratelimit-remaining": "79",
+      "ratelimit-reset": "1797854325",
       "ratelimit-name": "burst_traffic_per_user_free_plan"
     },
     "body": {
       "name": "main",
       "commit": {
-        "id": "a43e15383fc5b9fb9a1bc1b1b192553192c3198f",
-        "short_id": "a43e1538",
-        "created_at": "2026-12-14T15:59:36.000+00:00",
+        "id": "cedb3a01b52c236742e53c6db3ba7b80a1913a68",
+        "short_id": "cedb3a01",
+        "created_at": "2026-12-21T14:28:49.000+10:00",
         "parent_ids": [
-          "3c0f70bf3015cc642019b458a5086f1eb6227bd8",
-          "740f90edfd2d99c08577839f2ef6695be459f31f"
+          "23f8fffa1732f9e45f3c59e61ec6e2b7aceaf525",
+          "aa8f05a5a31e7c1ff1835f75648dc565eba09bbb"
         ],
-        "title": "Merge branch 'rw/df-rate-limit-followups' into 'main'",
-        "message": "Merge branch 'rw/df-rate-limit-followups' into 'main'\n\nfix(dependency-firewall): keep time for the call when a rate-limit pause ends\n\nSee merge request https://gitlab.com/gitlab-org/cli/-/merge_requests/4718\n\nMerged-by: Ryan Wells <redacted@example.invalid>\nApproved-by: GitLab Duo <redacted@example.invalid>\nApproved-by: Bala Kumar <redacted@example.invalid>\nReviewed-by: GitLab Duo <redacted@example.invalid>\n",
-        "author_name": "Ryan Wells",
+        "title": "Merge branch 'andrew-jung/8891-drop-session-file-scope-and-lock' into 'main'",
+        "message": "Merge branch 'andrew-jung/8891-drop-session-file-scope-and-lock' into 'main'\n\nrefactor(minder): name session files by PID and start time, drop the session lock\n\nCloses #8891\n\nSee merge request https://gitlab.com/gitlab-org/cli/-/merge_requests/4802\n\nMerged-by: Jay McCure <redacted@example.invalid>\nApproved-by: GitLab Duo <redacted@example.invalid>\nApproved-by: Jay McCure <redacted@example.invalid>\nCo-authored-by: Andrew Jung <redacted@example.invalid>",
+        "author_name": "Jay McCure",
         "author_email": "redacted@example.invalid",
-        "authored_date": "2026-12-14T15:59:36.000+00:00",
+        "authored_date": "2026-12-21T14:28:49.000+10:00",
         "committer_name": "GitLab",
         "committer_email": "redacted@example.invalid",
-        "committed_date": "2026-12-14T15:59:36.000+00:00",
+        "committed_date": "2026-12-21T14:28:49.000+10:00",
         "trailers": {},
         "extended_trailers": {},
-        "web_url": "https://gitlab.com/gitlab-org/cli/-/commit/a43e15383fc5b9fb9a1bc1b1b192553192c3198f"
+        "web_url": "https://gitlab.com/gitlab-org/cli/-/commit/cedb3a01b52c236742e53c6db3ba7b80a1913a68"
       },
       "merged": false,
       "protected": true,

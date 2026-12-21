@@ -7,10 +7,10 @@
     "status": 200,
     "headers": {
       "link": "<https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/repository/tree?id=gitlab-org%2Fcli&page=2&pagination=legacy&per_page=3&recursive=false&with_last_commit=false>; rel=\"next\", <https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/repository/tree?id=gitlab-org%2Fcli&page=1&pagination=legacy&per_page=3&recursive=false&with_last_commit=false>; rel=\"first\", <https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/repository/tree?id=gitlab-org%2Fcli&page=12&pagination=legacy&per_page=3&recursive=false&with_last_commit=false>; rel=\"last\"",
-      "etag": "W/\"4aac1db572d9f6499f8c3fa1e4385179\"",
+      "etag": "W/\"a4d0bc55481c03478daf943438ea1f74\"",
       "ratelimit-limit": "100",
-      "ratelimit-remaining": "18",
-      "ratelimit-reset": "1797282540",
+      "ratelimit-remaining": "52",
+      "ratelimit-reset": "1797854386",
       "ratelimit-name": "burst_traffic_per_user_free_plan",
       "x-total": "34",
       "x-total-pages": "12",
@@ -27,7 +27,7 @@
         "mode": "040000"
       },
       {
-        "id": "d2a49cdd9adbb15bbd8a2818c2ad6f2a419b48db",
+        "id": "d3faa748938d9ef8e39702fa1c5e5038f5dfaf89",
         "name": ".gitlab",
         "type": "tree",
         "path": ".gitlab",

@@ -406,6 +406,56 @@ describe('gitee label filters', () => {
   })
 })
 
+describe('gitee repository search without text', () => {
+  it('uses the repository issue listing when there is no search text', async () => {
+    const urls: string[] = []
+    const instance = gitee({
+      auth: { type: 'token', token: 't' },
+      fetch: async (url) => {
+        urls.push(String(url))
+        if (new URL(String(url)).pathname === '/api/v5/search/issues') {
+          return Response.json({
+            messages: ['q is empty'],
+          }, { status: 400 })
+        }
+        return Response.json([
+          {
+            id: 1,
+            number: 'I1',
+            title: 'Crash on save',
+            state: 'open',
+            labels: [
+              { name: 'bug' },
+            ],
+          },
+        ], {
+          headers: { total_count: '1' },
+        })
+      },
+    })
+
+    const page = await instance.search.threads({
+      repo,
+      kind: 'issue',
+      state: 'open',
+      perPage: 1,
+      author: 'ada',
+      assignee: 'grace',
+      labels: ['bug'],
+    }).page()
+
+    expect(page.items.map(thread => thread.title)).toEqual(['Crash on save'])
+    expect(page.total).toBe(1)
+    const requested = new URL(urls[0]!)
+    expect(requested.pathname).toBe('/api/v5/repos/acme/widgets/issues')
+    expect(requested.searchParams.get('q')).toBeNull()
+    expect(requested.searchParams.get('state')).toBe('open')
+    expect(requested.searchParams.get('creator')).toBe('ada')
+    expect(requested.searchParams.get('assignee')).toBe('grace')
+    expect(requested.searchParams.get('labels')).toBe('bug')
+  })
+})
+
 describe('gitee thread updates', () => {
   function provider(overrides = {}) {
     const { fetch, calls } = fixtureFetch('gitee', overrides)

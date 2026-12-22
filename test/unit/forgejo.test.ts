@@ -907,6 +907,66 @@ describe('forgejo search filters', () => {
   })
 })
 
+describe('forgejo repository-scoped search', () => {
+  const repo = {
+    forge: 'forgejo',
+    instance: 'codeberg.org',
+    owner: 'acme',
+    name: 'widgets',
+  }
+  const repository = {
+    id: 64021,
+    name: 'widgets',
+    full_name: 'acme/widgets',
+    owner: { id: 4001, login: 'acme' },
+  }
+  const widget = {
+    id: 1,
+    number: 1,
+    title: 'Widget issue',
+    state: 'open',
+    repository,
+  }
+  const other = {
+    id: 2,
+    number: 2,
+    title: 'Other repo issue',
+    state: 'open',
+    repository: {
+      ...repository,
+      id: 64022,
+      name: 'gadgets',
+      full_name: 'acme/gadgets',
+    },
+  }
+
+  it('takes the total and results from the repository-scoped issue listing', async () => {
+    const urls: string[] = []
+    const instance = forgejo({
+      auth: { type: 'token', token: 't' },
+      fetch: async (url) => {
+        urls.push(String(url))
+        if (String(url).includes('/repos/acme/widgets/issues')) {
+          return Response.json([widget], {
+            headers: { 'x-total-count': '1' },
+          })
+        }
+        return Response.json([widget, other], {
+          headers: { 'x-total-count': '2' },
+        })
+      },
+    })
+
+    const page = await instance.search.threads({ repo, state: 'open' }).page()
+
+    expect(page.items.map(thread => thread.title)).toEqual(['Widget issue'])
+    expect(page.total).toBe(1)
+    const requested = new URL(urls[0]!)
+    expect(requested.pathname).toBe('/api/v1/repos/acme/widgets/issues')
+    expect(requested.searchParams.get('state')).toBe('open')
+  })
+})
+
 describe('forgejo label webhooks', () => {
   it.each([
     ['label_updated', 'edited'],

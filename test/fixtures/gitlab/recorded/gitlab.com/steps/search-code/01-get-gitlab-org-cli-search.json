@@ -6,14 +6,14 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/search?id=gitlab-org%2Fcli&page=2&per_page=3&scope=blobs&search=import>; rel=\"next\", <https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/search?id=gitlab-org%2Fcli&page=1&per_page=3&scope=blobs&search=import>; rel=\"first\", <https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/search?id=gitlab-org%2Fcli&page=541&per_page=3&scope=blobs&search=import>; rel=\"last\"",
+      "link": "<https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/search?id=gitlab-org%2Fcli&page=2&per_page=3&scope=blobs&search=import>; rel=\"next\", <https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/search?id=gitlab-org%2Fcli&page=1&per_page=3&scope=blobs&search=import>; rel=\"first\", <https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/search?id=gitlab-org%2Fcli&page=554&per_page=3&scope=blobs&search=import>; rel=\"last\"",
       "etag": "W/\"b4a2a0661912cf5aaaaf63ae886dbb7f\"",
       "ratelimit-limit": "100",
-      "ratelimit-remaining": "1",
-      "ratelimit-reset": "1797282540",
+      "ratelimit-remaining": "35",
+      "ratelimit-reset": "1797854386",
       "ratelimit-name": "burst_traffic_per_user_free_plan",
-      "x-total": "1621",
-      "x-total-pages": "541",
+      "x-total": "1661",
+      "x-total-pages": "554",
       "x-next-page": "2",
       "x-page": "1",
       "x-per-page": "3"

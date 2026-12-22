@@ -7,10 +7,10 @@
     "status": 200,
     "headers": {
       "link": "<https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/merge_requests/4122/closes_issues?id=gitlab-org%2Fcli&merge_request_iid=4122&page=1&per_page=3>; rel=\"first\", <https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/merge_requests/4122/closes_issues?id=gitlab-org%2Fcli&merge_request_iid=4122&page=1&per_page=3>; rel=\"last\"",
-      "etag": "W/\"cb1a887a8da4eb0d10f1dcfec142bb8a\"",
+      "etag": "W/\"d2ad0be6b79fc226759852c1fdbb61bd\"",
       "ratelimit-limit": "500",
       "ratelimit-remaining": "470",
-      "ratelimit-reset": "1797282660",
+      "ratelimit-reset": "1797854408",
       "ratelimit-name": "throttle_unauthenticated_api",
       "x-total": "1",
       "x-total-pages": "1",
@@ -36,7 +36,7 @@
           "name": "Kai Armstrong",
           "state": "active",
           "locked": false,
-          "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/2935693/avatar.png?v=1797280537",
+          "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/2935693/avatar.png?v=1797822353",
           "web_url": "https://gitlab.com/phikai"
         },
         "labels": [
@@ -59,7 +59,7 @@
             "name": "BoxBoxJason",
             "state": "active",
             "locked": false,
-            "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/25983954/avatar.png?v=1797206604",
+            "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/25983954/avatar.png?v=1797802945",
             "web_url": "https://gitlab.com/BoxBoxJason"
           }
         ],
@@ -70,7 +70,7 @@
           "name": "BoxBoxJason",
           "state": "active",
           "locked": false,
-          "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/25983954/avatar.png?v=1797206604",
+          "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/25983954/avatar.png?v=1797802945",
           "web_url": "https://gitlab.com/BoxBoxJason"
         },
         "type": "ISSUE",
@@ -81,7 +81,7 @@
           "name": "BoxBoxJason",
           "state": "active",
           "locked": false,
-          "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/25983954/avatar.png?v=1797206604",
+          "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/25983954/avatar.png?v=1797802945",
           "web_url": "https://gitlab.com/BoxBoxJason"
         },
         "user_notes_count": 4,

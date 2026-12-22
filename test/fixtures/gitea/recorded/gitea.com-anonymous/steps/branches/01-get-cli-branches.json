@@ -7,15 +7,16 @@
     "status": 200,
     "headers": {
       "link": "<https://gitea.com/api/v1/repos/gitea/cli/branches?limit=3&page=2>; rel=\"next\",<https://gitea.com/api/v1/repos/gitea/cli/branches?limit=3&page=3>; rel=\"last\"",
-      "x-total-count": "7"
+      "x-total-count": "8"
     },
     "body": [
       {
         "name": "renovate/dependencies",
         "commit": {
-          "id": "b943078ef0fcfbb678880b156b7d24ae7b462c79a291d1ecef4d693fc2c8cbfd",
-          "message": "fix(deps): update dependencies\n",
-          "url": "https://gitea.com/gitea/cli/commit/b943078ef0fcfbb678880b156b7d24ae7b462c79a291d1ecef4d693fc2c8cbfd",
+          "id": "3571190d233591351bc76c22444191c54ecde7fbd5334cf91d4ed12119f563f6",
+          "tree_id": "22610a85ad4a652b62a9a468ec851f10ee0fd01a1b96497f4a4e7ff3ba0dd420",
+          "message": "chore(deps): update dependencies\n",
+          "url": "https://gitea.com/gitea/cli/commit/3571190d233591351bc76c22444191c54ecde7fbd5334cf91d4ed12119f563f6",
           "author": {
             "name": "Renovate Bot",
             "email": "redacted@example.invalid",
@@ -33,7 +34,7 @@
             "signer": null,
             "payload": ""
           },
-          "timestamp": "2026-12-14T18:02:38Z",
+          "timestamp": "2026-12-21T00:04:32Z",
           "added": null,
           "removed": null,
           "modified": null
@@ -47,11 +48,12 @@
         "effective_branch_protection_name": ""
       },
       {
-        "name": "gitea-29-fixes",
+        "name": "feat/list-exclude-label",
         "commit": {
-          "id": "82a36d316407e8cbeba6f3a26eda6c1b6b09411d13815c1ba498162156ff0a72",
-          "message": "Merge branch 'main' into gitea-29-fixes\n",
-          "url": "https://gitea.com/gitea/cli/commit/82a36d316407e8cbeba6f3a26eda6c1b6b09411d13815c1ba498162156ff0a72",
+          "id": "588d96b155af389f9e87bc51322a26fed93bbb0b341b378f80c0860b8519b0fd",
+          "tree_id": "ce65eb7e7ad286893f963d5692bda8e1fe1377087dc0d98e5d7504ff746050cf",
+          "message": "test: drop empty exclude-label case\n\nCo-authored-by: Codet <redacted@example.invalid>\n",
+          "url": "https://gitea.com/gitea/cli/commit/588d96b155af389f9e87bc51322a26fed93bbb0b341b378f80c0860b8519b0fd",
           "author": {
             "name": "Lunny Xiao",
             "email": "redacted@example.invalid",
@@ -69,7 +71,7 @@
             "signer": null,
             "payload": ""
           },
-          "timestamp": "2026-12-12T04:33:57Z",
+          "timestamp": "2026-12-20T12:40:41-08:00",
           "added": null,
           "removed": null,
           "modified": null
@@ -85,18 +87,19 @@
       {
         "name": "main",
         "commit": {
-          "id": "f52696a5930f6469d50f4078ec0253394857c4290e3c6c41c5d572d92ff6db71",
-          "message": "enhance: add --all to auth setup-git (#144)\n\n`gt auth setup-git` configures one instance per run, so users with several Gitea instances repeat it for each. `--all` configures every stored instance whose active account has a token, and skips the rest with a warning. It cannot be combined with `--host` or `--user`.\n\nAssisted-by: Codet:unknown\nReviewed-on: https://gitea.com/gitea/cli/pulls/144\nReviewed-by: bircni <redacted@example.invalid>\n",
-          "url": "https://gitea.com/gitea/cli/commit/f52696a5930f6469d50f4078ec0253394857c4290e3c6c41c5d572d92ff6db71",
+          "id": "966f83398632c26e6e62cb85d6dcd9e61d16b258ca1858207957dd5061074878",
+          "tree_id": "8c3d3237bdedbd5ee01bf0652489b5383ac47f7619f62dc591b44bc423c484f6",
+          "message": "fix: correct PR selection, pagination and assorted command bugs (#149)\n\nFixes a batch of command bugs and adds a few opt-in options. Existing defaults, output formats and exit codes stay as they are.\n\n- PR selection: follows Git's push destination (`@{push}`, `pushRemote`, `remote.pushDefault`), so fork clones pick their own PR; the default branch no longer matches old merged PRs\n- `pr create`: checks for an existing open PR before pushing, computes `--fill` defaults against the selected base remote, keeps the commit body with `--fill --title`, `--web` opens a prefilled form\n- `pr merge`/`close -d`: only delete the PR's own branch, keep branches when the merged head can't be verified, warn about unpushed local commits, suggest `--auto` or `update-branch` when Gitea refuses\n- `pr checkout`: sets the branch's push remote, adds `--force` (asks before discarding commits); `pr clean` spares branches of other open PRs; `pr backport` handles fast-forward merges and stops on failed picks\n- `pr view`/`list`/`edit`: additions and deletions, no false \"conflicts\" while Gitea is checking, `--draft=false` excludes drafts, edits never write through an issue number, new `pr diff --patch`\n- Reviews and comments: interactive review defaults to Comment, reviews are pinned to the shown commit, approvals on closed PRs are refused early, `--create-if-none`\n- Issues and labels: incremental label and assignee edits so concurrent changes survive, `--mention`, `label clone`, blank milestone deadlines no longer become overdue\n- Repos: `repo create --source` refuses subdirectories, `repo fork --add-remote` reuses an existing fork remote, `repo rename` leaves foreign push URLs alone, `browse --blame`\n- Actions: `--follow` picks up jobs created mid-run, `run view --attempt` and `--exit-status`, `--log-failed` with `--job`, `run download --pattern`, empty selectors no longer widen reruns\n- Releases and search: `--notes-from-tag`, `release delete-asset`, tag names validated early, fewer requests per asset, `--include-prs`, `--merged`, stars/forks sorts\n- Pagination: filtered lists continue past empty server pages; path-filtered commit history and timelines return the requested window\n- `gt api`: `name[]` and `name[key]` fields, correct `{branch}` encoding in query strings, `--slurp` never leaves a partial file, `--dry-run --jq` filters the report\n- Auth and config: `--verify` accepts repository-only tokens, `auth status --active`, `auth switch` checks the stored credential, `alias set NAME -` reads stdin, empty `GITEA_CLI_PAGER` disables paging\n- General: jq is validated before any request, `--select` keeps `--sudo`/`--cwd`/`--remote`, connection timeouts exit 1, blank `--host` is rejected\n- Extensions and skills: skills install with all their files, `--unpin` clears pins, `extension upgrade/remove` accept `OWNER/REPO`, `--compat-gh` sets `GH_PATH`\n- Misc: `status --org/--exclude`, `notification unpin --all` only touches pinned threads, `team edit` validates first, `wiki edit` refuses stale overwrites\n\nReviewed-on: https://gitea.com/gitea/cli/pulls/149\nCo-authored-by: silverwind <redacted@example.invalid>\n",
+          "url": "https://gitea.com/gitea/cli/commit/966f83398632c26e6e62cb85d6dcd9e61d16b258ca1858207957dd5061074878",
           "author": {
-            "name": "Lunny Xiao",
+            "name": "silverwind",
             "email": "redacted@example.invalid",
-            "username": "lunny"
+            "username": "silverwind"
           },
           "committer": {
-            "name": "Lunny Xiao",
+            "name": "bircni",
             "email": "redacted@example.invalid",
-            "username": "lunny"
+            "username": "bircni"
           },
           "verification": {
             "verified": false,
@@ -105,7 +108,7 @@
             "signer": null,
             "payload": ""
           },
-          "timestamp": "2026-12-12T04:33:44Z",
+          "timestamp": "2026-12-18T22:51:01Z",
           "added": null,
           "removed": null,
           "modified": null
@@ -116,8 +119,7 @@
         "status_check_contexts": [
           "Test / Lint Build And Unit Coverage (pull_request)",
           "Test / Integration Test (pull_request)",
-          "Test / Unit Test On Windows (pull_request)",
-          "pr-title / lint-pr-title (pull_request)"
+          "Test / Unit Test On Windows (pull_request)"
         ],
         "user_can_push": false,
         "user_can_merge": false,

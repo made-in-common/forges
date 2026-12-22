@@ -6,15 +6,15 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://api.github.com/repositories/313641207/actions/runs?branch=main&status=failure&per_page=3&page=2>; rel=\"next\", <https://api.github.com/repositories/313641207/actions/runs?branch=main&status=failure&per_page=3&page=44>; rel=\"last\"",
-      "etag": "W/\"9f430fc44614a0e457dcf9d57a1c44db4f15def9a4a9bda49358f6db0f381ac7\"",
+      "link": "<https://api.github.com/repositories/313641207/actions/runs?branch=main&status=failure&per_page=3&page=2>; rel=\"next\", <https://api.github.com/repositories/313641207/actions/runs?branch=main&status=failure&per_page=3&page=41>; rel=\"last\"",
+      "etag": "W/\"5ae5d31bab1c46677aacd4569a042f6d18797b95b0e6015ae862091486d918af\"",
       "x-ratelimit-limit": "5000",
-      "x-ratelimit-remaining": "4964",
-      "x-ratelimit-reset": "1797286132",
+      "x-ratelimit-remaining": "4962",
+      "x-ratelimit-reset": "1797857941",
       "x-ratelimit-resource": "core"
     },
     "body": {
-      "total_count": 131,
+      "total_count": 122,
       "workflow_runs": [
         {
           "id": 48444559170,
@@ -40,7 +40,7 @@
               "number": 28,
               "head": {
                 "ref": "main",
-                "sha": "13f2211349a16ba0cf04531691acf70ed177489b",
+                "sha": "238aa8ae9ec53ed0a70d37df9f0e525daaf62b1e",
                 "repo": {
                   "id": 313641207,
                   "url": "https://api.github.com/repos/h3js/h3",
@@ -288,7 +288,7 @@
               "number": 28,
               "head": {
                 "ref": "main",
-                "sha": "13f2211349a16ba0cf04531691acf70ed177489b",
+                "sha": "238aa8ae9ec53ed0a70d37df9f0e525daaf62b1e",
                 "repo": {
                   "id": 313641207,
                   "url": "https://api.github.com/repos/h3js/h3",
@@ -536,7 +536,7 @@
               "number": 28,
               "head": {
                 "ref": "main",
-                "sha": "13f2211349a16ba0cf04531691acf70ed177489b",
+                "sha": "238aa8ae9ec53ed0a70d37df9f0e525daaf62b1e",
                 "repo": {
                   "id": 313641207,
                   "url": "https://api.github.com/repos/h3js/h3",

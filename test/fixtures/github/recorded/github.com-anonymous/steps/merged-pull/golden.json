@@ -10,22 +10,22 @@
         "name": "h3"
       },
       "kind": "pull_request",
-      "number": "1643",
-      "externalId": "PR_kwDOErHI988AAAABOHDmtQ"
+      "number": "1740",
+      "externalId": "PR_kwDOErHI988AAAABYE0MeA"
     },
     "kind": "pull_request",
-    "title": "fix(proxy): preserve content-length for unencoded responses",
-    "body": "`proxy` / `proxyRequest` always stripped `Content-Length` from upstream responses. Byte-range responses (e.g. MP4 `206` through Nitro) lost their length even though the body was relayed unchanged. Related to #891.\n\nThis PR forwards the upstream `Content-Length` only when it still describes the body the client receives. It stays dropped when:\n\n- **The body may have been decoded.** `Content-Encoding` is anything other than `identity`. Node, Bun and Deno decompress in `fetch` but keep the compressed length.\n- **The response is CORS-filtered** (`response.type === \"cors\"`). Browsers expose `Content-Length` but can hide `Content-Encoding`.\n- **`Transfer-Encoding` is present.** Internal (`/path`) targets skip the HTTP parser that rejects this combination. Forwarding the length there could hang or silently truncate the response.\n- **The status is `204`.** RFC 9110 forbids a length on 204.\n- **There is no body,** unless the downstream request is `HEAD` or the status is `304`. For those, the representation length is meaningful. This stops a GET proxied upstream as HEAD from promising bytes it never sends.\n\n`content-length` moves out of the static `ignoredResponseHeaders` set. It is still stripped when the upstream `Connection` header nominates it.\n\n> [!NOTE]\n> Proxied responses can now carry `Content-Length`. Code that rewrites a proxied body (a proxy `onResponse` hook or middleware that copies the headers) must drop `content-length` itself.\n\n<details>\n<summary>Minimal reproduction</summary>\n\nSave as `repro.mjs`, then run `npm install h3@2.0.8 && node repro.mjs` with Node.js 24. To check a local build, run `pnpm build`, then `node repro.mjs file:///path/to/h3/dist/_entries/node.mjs`.\n\n```js\nimport assert from \"node:assert/strict\";\nimport { createServer } from \"node:http\";\n\nconst { H3, proxyRequest, toNodeHandler } = await import(process.argv[2] || \"h3\");\nconst app = new H3();\nconst server = createServer(toNodeHandler(app));\nawait new Promise((resolve) => server.listen(0, \"127.0.0.1\", resolve));\nconst origin = `http://127.0.0.1:${server.address().port}`;\n\napp.get(\"/upstream\", () => new Response(new Uint8Array([0, 255]), {\n  status: 206,\n  headers: {\n    \"content-type\": \"video/mp4\",\n    \"content-length\": \"2\",\n    \"content-range\": \"bytes 0-1/100\",\n    \"accept-ranges\": \"bytes\",\n  },\n}));\napp.get(\"/proxy\", (event) => proxyRequest(event, `${origin}/upstream`));\n\ntry {\n  const results = [];\n  for (const path of [\"/upstream\", \"/proxy\"]) {\n    const response = await fetch(`${origin}${path}`, { headers: { range: \"bytes=0-1\" } });\n    results.push({\n      path,\n      status: response.status,\n      contentLength: response.headers.get(\"content-length\"),\n      bytes: Array.from(new Uint8Array(await response.arrayBuffer())),\n    });\n  }\n  console.table(results);\n  assert.equal(results[1].contentLength, results[0].contentLength);\n  assert.deepEqual(results[1].bytes, results[0].bytes);\n} finally {\n  await new Promise((resolve) => server.close(resolve));\n}\n```\n\nOn 2.0.8 the proxied response has no `Content-Length`, so the assertion fails.\n\n</details>\n\n## Tests\n\n`test/proxy-response.test.ts` runs in both web and node modes. It covers:\n\n- 200/206 ranges and `identity` encoding\n- HEAD and 304 lengths\n- a HEAD fetch serving a GET\n- 204 for GET and HEAD\n- `Transfer-Encoding` conflicts\n- gzip, deflate and br decompression\n- `Connection`-nominated stripping\n- CORS-filtered responses\n\n`pnpm test` passes (3,136 tests).\n\n🤖 Generated with AI assistant\n",
+    "title": "fix(validate): preserve null returned by a custom validator",
+    "body": "A custom validator can return a transformed value. When that value was explicitly `null`, the validation helper returned the original input instead. Keep `null` as the validated result and retain the existing pass-through behavior for `true` and `undefined`.\r\n\r\nVerified with the validation, handler, and router suites (87 tests), TypeScript, and lint and formatting on the changed files.\r\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n- **Bug Fixes**\n  - Custom validators can return values such as `null` without those results being replaced by the original input. Synchronous and asynchronous body validation preserve `null` in the response as `{ value: null }`.\n- **Documentation**\n  - Clarified how validation results are handled: `true` or `undefined` returns the parsed input, `false` triggers validation failure, and other results are returned directly.\n- **Tests**\n  - Added coverage for preserving `null` from synchronous and asynchronous validators.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
     "state": "merged",
     "stateRaw": "closed",
     "isDraft": false,
     "author": {
       "forge": "github",
       "instance": "github.com",
-      "login": "caiquecastro",
-      "id": "3316550",
-      "avatarUrl": "https://avatars.githubusercontent.com/u/3316550?v=4",
-      "url": "https://github.com/caiquecastro",
+      "login": "obaseyi2",
+      "id": "190392151",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/190392151?v=4",
+      "url": "https://github.com/obaseyi2",
       "typeRaw": "User",
       "isBotHint": false
     },
@@ -33,13 +33,19 @@
     "authorAssociationRaw": "CONTRIBUTOR",
     "assignees": [],
     "reviewers": [],
-    "labels": [],
-    "url": "https://github.com/h3js/h3/pull/1643",
-    "createdAt": "2026-11-10T13:13:21.000Z",
-    "updatedAt": "2026-11-10T15:10:24.000Z",
-    "closedAt": "2026-11-10T15:10:05.000Z",
-    "mergedAt": "2026-11-10T15:10:04.000Z",
-    "lastActivityAt": "2026-11-10T15:10:24.000Z",
+    "labels": [
+      {
+        "name": "bug",
+        "colour": "d73a4a",
+        "description": "Something isn't working"
+      }
+    ],
+    "url": "https://github.com/h3js/h3/pull/1740",
+    "createdAt": "2026-12-18T16:13:51.000Z",
+    "updatedAt": "2026-12-18T23:09:51.000Z",
+    "closedAt": "2026-12-18T23:09:51.000Z",
+    "mergedAt": "2026-12-18T23:09:50.000Z",
+    "lastActivityAt": "2026-12-18T23:09:51.000Z",
     "locked": false,
     "commentCount": 1,
     "reactions": {
@@ -58,22 +64,22 @@
         "name": "h3"
       },
       "kind": "pull_request",
-      "number": "1643",
-      "externalId": "PR_kwDOErHI988AAAABOHDmtQ"
+      "number": "1740",
+      "externalId": "PR_kwDOErHI988AAAABYE0MeA"
     },
     "kind": "pull_request",
-    "title": "fix(proxy): preserve content-length for unencoded responses",
-    "body": "`proxy` / `proxyRequest` always stripped `Content-Length` from upstream responses. Byte-range responses (e.g. MP4 `206` through Nitro) lost their length even though the body was relayed unchanged. Related to #891.\n\nThis PR forwards the upstream `Content-Length` only when it still describes the body the client receives. It stays dropped when:\n\n- **The body may have been decoded.** `Content-Encoding` is anything other than `identity`. Node, Bun and Deno decompress in `fetch` but keep the compressed length.\n- **The response is CORS-filtered** (`response.type === \"cors\"`). Browsers expose `Content-Length` but can hide `Content-Encoding`.\n- **`Transfer-Encoding` is present.** Internal (`/path`) targets skip the HTTP parser that rejects this combination. Forwarding the length there could hang or silently truncate the response.\n- **The status is `204`.** RFC 9110 forbids a length on 204.\n- **There is no body,** unless the downstream request is `HEAD` or the status is `304`. For those, the representation length is meaningful. This stops a GET proxied upstream as HEAD from promising bytes it never sends.\n\n`content-length` moves out of the static `ignoredResponseHeaders` set. It is still stripped when the upstream `Connection` header nominates it.\n\n> [!NOTE]\n> Proxied responses can now carry `Content-Length`. Code that rewrites a proxied body (a proxy `onResponse` hook or middleware that copies the headers) must drop `content-length` itself.\n\n<details>\n<summary>Minimal reproduction</summary>\n\nSave as `repro.mjs`, then run `npm install h3@2.0.8 && node repro.mjs` with Node.js 24. To check a local build, run `pnpm build`, then `node repro.mjs file:///path/to/h3/dist/_entries/node.mjs`.\n\n```js\nimport assert from \"node:assert/strict\";\nimport { createServer } from \"node:http\";\n\nconst { H3, proxyRequest, toNodeHandler } = await import(process.argv[2] || \"h3\");\nconst app = new H3();\nconst server = createServer(toNodeHandler(app));\nawait new Promise((resolve) => server.listen(0, \"127.0.0.1\", resolve));\nconst origin = `http://127.0.0.1:${server.address().port}`;\n\napp.get(\"/upstream\", () => new Response(new Uint8Array([0, 255]), {\n  status: 206,\n  headers: {\n    \"content-type\": \"video/mp4\",\n    \"content-length\": \"2\",\n    \"content-range\": \"bytes 0-1/100\",\n    \"accept-ranges\": \"bytes\",\n  },\n}));\napp.get(\"/proxy\", (event) => proxyRequest(event, `${origin}/upstream`));\n\ntry {\n  const results = [];\n  for (const path of [\"/upstream\", \"/proxy\"]) {\n    const response = await fetch(`${origin}${path}`, { headers: { range: \"bytes=0-1\" } });\n    results.push({\n      path,\n      status: response.status,\n      contentLength: response.headers.get(\"content-length\"),\n      bytes: Array.from(new Uint8Array(await response.arrayBuffer())),\n    });\n  }\n  console.table(results);\n  assert.equal(results[1].contentLength, results[0].contentLength);\n  assert.deepEqual(results[1].bytes, results[0].bytes);\n} finally {\n  await new Promise((resolve) => server.close(resolve));\n}\n```\n\nOn 2.0.8 the proxied response has no `Content-Length`, so the assertion fails.\n\n</details>\n\n## Tests\n\n`test/proxy-response.test.ts` runs in both web and node modes. It covers:\n\n- 200/206 ranges and `identity` encoding\n- HEAD and 304 lengths\n- a HEAD fetch serving a GET\n- 204 for GET and HEAD\n- `Transfer-Encoding` conflicts\n- gzip, deflate and br decompression\n- `Connection`-nominated stripping\n- CORS-filtered responses\n\n`pnpm test` passes (3,136 tests).\n\n🤖 Generated with AI assistant\n",
+    "title": "fix(validate): preserve null returned by a custom validator",
+    "body": "A custom validator can return a transformed value. When that value was explicitly `null`, the validation helper returned the original input instead. Keep `null` as the validated result and retain the existing pass-through behavior for `true` and `undefined`.\r\n\r\nVerified with the validation, handler, and router suites (87 tests), TypeScript, and lint and formatting on the changed files.\r\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n- **Bug Fixes**\n  - Custom validators can return values such as `null` without those results being replaced by the original input. Synchronous and asynchronous body validation preserve `null` in the response as `{ value: null }`.\n- **Documentation**\n  - Clarified how validation results are handled: `true` or `undefined` returns the parsed input, `false` triggers validation failure, and other results are returned directly.\n- **Tests**\n  - Added coverage for preserving `null` from synchronous and asynchronous validators.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
     "state": "merged",
     "stateRaw": "closed",
     "isDraft": false,
     "author": {
       "forge": "github",
       "instance": "github.com",
-      "login": "caiquecastro",
-      "id": "3316550",
-      "avatarUrl": "https://avatars.githubusercontent.com/u/3316550?v=4",
-      "url": "https://github.com/caiquecastro",
+      "login": "obaseyi2",
+      "id": "190392151",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/190392151?v=4",
+      "url": "https://github.com/obaseyi2",
       "typeRaw": "User",
       "isBotHint": false
     },
@@ -81,12 +87,18 @@
     "authorAssociationRaw": "CONTRIBUTOR",
     "assignees": [],
     "reviewers": [],
-    "labels": [],
-    "url": "https://github.com/h3js/h3/pull/1643",
-    "createdAt": "2026-11-10T13:13:21.000Z",
-    "updatedAt": "2026-11-10T15:10:24.000Z",
-    "closedAt": "2026-11-10T15:10:05.000Z",
-    "mergedAt": "2026-11-10T15:10:04.000Z",
+    "labels": [
+      {
+        "name": "bug",
+        "colour": "d73a4a",
+        "description": "Something isn't working"
+      }
+    ],
+    "url": "https://github.com/h3js/h3/pull/1740",
+    "createdAt": "2026-12-18T16:13:51.000Z",
+    "updatedAt": "2026-12-18T23:09:51.000Z",
+    "closedAt": "2026-12-18T23:09:51.000Z",
+    "mergedAt": "2026-12-18T23:09:50.000Z",
     "mergedBy": {
       "forge": "github",
       "instance": "github.com",
@@ -97,38 +109,38 @@
       "typeRaw": "User",
       "isBotHint": false
     },
-    "lastActivityAt": "2026-11-10T15:10:24.000Z",
+    "lastActivityAt": "2026-12-18T23:09:51.000Z",
     "locked": false,
     "commentCount": 1,
     "branches": {
       "head": {
-        "ref": "codex/fix-proxy-content-length",
-        "sha": "86af9e2cb659eafebebfa5b07c56e65852082e21",
+        "ref": "fix/validator-null-result",
+        "sha": "9e93af186d9702c94a3235da52f98b352a68934d",
         "repo": {
           "forge": "github",
           "instance": "github.com",
-          "owner": "caiquecastro",
+          "owner": "obaseyi2",
           "name": "h3",
-          "externalId": "1452681372"
+          "externalId": "1455007668"
         }
       },
       "base": {
         "ref": "main",
-        "sha": "f0e17808ac2439b6434bb10609a961067f4d555b"
+        "sha": "ce221eac342d83b63cc7e731f4aac569b9154751"
       },
-      "mergeCommitSha": "fb2a9943b5e91c03ea0b457f60650d080e96afc7"
+      "mergeCommitSha": "3d0a43c09327ae8bd3f289b8e23d642c411efefc"
     },
     "stats": {
-      "additions": 211,
-      "deletions": 7,
+      "additions": 24,
+      "deletions": 5,
       "changedFileCount": 4,
-      "commitCount": 5
+      "commitCount": 2
     },
     "checks": {
-      "state": "failure",
+      "state": "success",
       "total": 3,
-      "failed": 1,
-      "url": "https://github.com/h3js/h3/pull/1643/checks"
+      "failed": 0,
+      "url": "https://github.com/h3js/h3/pull/1740/checks"
     }
   }
 }

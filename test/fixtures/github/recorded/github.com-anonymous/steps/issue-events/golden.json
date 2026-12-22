@@ -106,10 +106,11 @@
       "action": "closed"
     }
   ],
-  "etag": "W/\"7e0c24a43714f2f57b3644f5bc81437c442514f5127d74e0bc8142db93322aa0\"",
+  "etag": "W/\"821001584cba73622342571b1ef5e85a4cd05b548264627b2049a1cc83672612\"",
   "rateLimit": {
     "limit": 60,
-    "remaining": 36,
-    "resetAt": "<now>"
+    "remaining": 13,
+    "resetAt": "<now>",
+    "resource": "core"
   }
 }

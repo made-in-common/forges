@@ -6,14 +6,14 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/repository/contributors?id=gitlab-org%2Fcli&order_by=commits&page=2&per_page=3&sort=desc>; rel=\"next\", <https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/repository/contributors?id=gitlab-org%2Fcli&order_by=commits&page=1&per_page=3&sort=desc>; rel=\"first\", <https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/repository/contributors?id=gitlab-org%2Fcli&order_by=commits&page=68&per_page=3&sort=desc>; rel=\"last\"",
-      "etag": "W/\"17f6384f680e1e0f4a49e901f44c402c\"",
+      "link": "<https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/repository/contributors?id=gitlab-org%2Fcli&order_by=commits&page=2&per_page=3&sort=desc>; rel=\"next\", <https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/repository/contributors?id=gitlab-org%2Fcli&order_by=commits&page=1&per_page=3&sort=desc>; rel=\"first\", <https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/repository/contributors?id=gitlab-org%2Fcli&order_by=commits&page=69&per_page=3&sort=desc>; rel=\"last\"",
+      "etag": "W/\"9ce9bb40ffcd9cc3550ee8fb3d251add\"",
       "ratelimit-limit": "100",
-      "ratelimit-remaining": "94",
-      "ratelimit-reset": "1797282540",
+      "ratelimit-remaining": "93",
+      "ratelimit-reset": "1797854325",
       "ratelimit-name": "burst_traffic_per_user_free_plan",
-      "x-total": "204",
-      "x-total-pages": "68",
+      "x-total": "205",
+      "x-total-pages": "69",
       "x-next-page": "2",
       "x-page": "1",
       "x-per-page": "3"
@@ -22,7 +22,7 @@
       {
         "name": "GitLab Renovate Bot",
         "email": "redacted@example.invalid",
-        "commits": 378,
+        "commits": 373,
         "additions": 0,
         "deletions": 0
       },
@@ -36,7 +36,7 @@
       {
         "name": "Timo Furrer",
         "email": "redacted@example.invalid",
-        "commits": 172,
+        "commits": 171,
         "additions": 0,
         "deletions": 0
       }

@@ -3,8 +3,8 @@
     {
       "forge": "forgejo",
       "instance": "codeberg.org",
-      "id": "274391129",
-      "kindRaw": "comment_issue",
+      "id": "278534372",
+      "kindRaw": "comment_pull",
       "kind": "comment",
       "action": "created",
       "thread": {
@@ -17,8 +17,8 @@
           "name": "forgejo",
           "externalId": "73144"
         },
-        "kind": "issue",
-        "number": "1654"
+        "kind": "pull_request",
+        "number": "15537"
       },
       "detail": {
         "type": "comment",
@@ -35,23 +35,22 @@
               "name": "forgejo",
               "externalId": "73144"
             },
-            "kind": "issue",
-            "number": "1654"
+            "kind": "pull_request",
+            "number": "15537"
           },
-          "id": "29872709"
+          "id": "30366380"
         },
-        "body": "@AwesomeAdam54321 really happy to see someone picking this up! ❤️\r\n\r\ni had to step back from this last year, but never fully lost interest.\r\n\r\nif i understood correctly, the main remaining challenge involves automating the generation of licensing information and corresponding source archives through webpack, rather than maintaining another dependency list manually.\r\n\r\neven if this goes no further for now, i appreciate how much further you already took it than i ever managed myself!"
+        "body": "@whitequark wrote in https://codeberg.org/forgejo/forgejo/pulls/15537#issuecomment-30361295:\r\n\r\n> @docwhozee wrote in #15537 (Kommentar):\r\n> \r\n> > Sure, yet the released version [fixes go at 1.26](https://codeberg.org/forgejo/forgejo/src/commit/6a127ba8f1d8fd91524c1576d66f4dea9cfccaf2/go.mod#L3). Running it unmodified results in mldsa44-ed25519 being not supported.\r\n> \r\n> This is a [minimum version](https://go.dev/doc/modules/gomod-ref#go), not a fixed one. From the Go manual:\r\n> \r\n> > Indicates that the module was written assuming the semantics of the Go version specified by the directive.\r\n> > minimum-go-version\r\n> > The minimum version of Go required to compile packages in this module.\r\n\r\nI understand all that. My only point is — having updated to forgejo v17.0.3 to gain mldsa44-ed25519 support and then having to chase down a number of rabbit holes to find out why mldsa44-ed25519 keys were still not accepted because the code as downloaded just required go 1.26 — that the release notes could be improved."
       },
-      "summary": "cregox commented on issue 1654",
-      "occurredAt": "2026-12-14T19:17:07.000Z",
+      "summary": "docwhozee commented on pull request 15537",
+      "occurredAt": "<now>",
       "actor": {
         "forge": "forgejo",
         "instance": "codeberg.org",
-        "login": "cregox",
-        "id": "12606",
-        "name": "a cauema rego",
-        "avatarUrl": "https://codeberg.org/avatars/f1598f22cceeba7f2ba8c0bbc8cc2236c970ef0b7733ed3a8ca92499ec9bbdac",
-        "url": "https://codeberg.org/cregox",
+        "login": "docwhozee",
+        "id": "1750991",
+        "avatarUrl": "https://codeberg.org/avatars/3885df0e6d1e7648b20258e01ba2882a",
+        "url": "https://codeberg.org/docwhozee",
         "isBotHint": false
       },
       "repo": {
@@ -67,8 +66,53 @@
     {
       "forge": "forgejo",
       "instance": "codeberg.org",
-      "id": "274387739",
-      "kindRaw": "comment_issue",
+      "id": "278528231",
+      "kindRaw": "close_pull_request",
+      "kind": "state_change",
+      "action": "closed",
+      "thread": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "owner": "forgejo",
+          "name": "forgejo",
+          "externalId": "73144"
+        },
+        "kind": "pull_request",
+        "number": "15680"
+      },
+      "detail": {
+        "type": "state_change",
+        "state": "closed"
+      },
+      "summary": "famfo-cb closed pull request 15680",
+      "occurredAt": "<now>",
+      "actor": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "login": "famfo-cb",
+        "id": "1280705",
+        "avatarUrl": "https://codeberg.org/avatars/e7ebcefa6a9b60bf0c20bbaf0da14408f96a511b26d015736bcf0b3292d47d91",
+        "url": "https://codeberg.org/famfo-cb",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "owner": "forgejo",
+        "name": "forgejo",
+        "externalId": "73144"
+      },
+      "isPublic": true,
+      "source": "poll"
+    },
+    {
+      "forge": "forgejo",
+      "instance": "codeberg.org",
+      "id": "278527898",
+      "kindRaw": "comment_pull",
       "kind": "comment",
       "action": "created",
       "thread": {
@@ -81,8 +125,8 @@
           "name": "forgejo",
           "externalId": "73144"
         },
-        "kind": "issue",
-        "number": "15329"
+        "kind": "pull_request",
+        "number": "15680"
       },
       "detail": {
         "type": "comment",
@@ -99,22 +143,22 @@
               "name": "forgejo",
               "externalId": "73144"
             },
-            "kind": "issue",
-            "number": "15329"
+            "kind": "pull_request",
+            "number": "15680"
           },
-          "id": "29872400"
+          "id": "30365966"
         },
-        "body": "This would be great. Just adding another usecase:\r\n\r\nI host forgejo on a mesh network shared with friends/collaborators and it's hosted locally,  it would be nice if I could have my local rproxy just serve within my local rootdn natively.\r\n\r\nThere are lots of ways for me to access it without this feature and under the single base, but it would be great to have native support for this."
+        "body": "Closing since the branch cut already happened, I don't think it's worth the time on this one."
       },
-      "summary": "P-O-T-A-T-O commented on issue 15329",
-      "occurredAt": "2026-12-14T19:11:44.000Z",
+      "summary": "famfo-cb commented on pull request 15680",
+      "occurredAt": "<now>",
       "actor": {
         "forge": "forgejo",
         "instance": "codeberg.org",
-        "login": "P-O-T-A-T-O",
-        "id": "40081",
-        "avatarUrl": "https://codeberg.org/avatars/9821fe70b982965b98f969ad3141799e",
-        "url": "https://codeberg.org/P-O-T-A-T-O",
+        "login": "famfo-cb",
+        "id": "1280705",
+        "avatarUrl": "https://codeberg.org/avatars/e7ebcefa6a9b60bf0c20bbaf0da14408f96a511b26d015736bcf0b3292d47d91",
+        "url": "https://codeberg.org/famfo-cb",
         "isBotHint": false
       },
       "repo": {
@@ -130,8 +174,134 @@
     {
       "forge": "forgejo",
       "instance": "codeberg.org",
-      "id": "274375340",
-      "kindRaw": "create_issue",
+      "id": "278527454",
+      "kindRaw": "comment_pull",
+      "kind": "comment",
+      "action": "created",
+      "thread": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "owner": "forgejo",
+          "name": "forgejo",
+          "externalId": "73144"
+        },
+        "kind": "pull_request",
+        "number": "15537"
+      },
+      "detail": {
+        "type": "comment",
+        "comment": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "thread": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo",
+              "externalId": "73144"
+            },
+            "kind": "pull_request",
+            "number": "15537"
+          },
+          "id": "30365954"
+        },
+        "body": "See https://codeberg.org/forgejo/forgejo/pulls/15680\r\n\r\nThe branch cut for v18 has already happened, I will not update alpine as well for the v17 containers."
+      },
+      "summary": "famfo-cb commented on pull request 15537",
+      "occurredAt": "<now>",
+      "actor": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "login": "famfo-cb",
+        "id": "1280705",
+        "avatarUrl": "https://codeberg.org/avatars/e7ebcefa6a9b60bf0c20bbaf0da14408f96a511b26d015736bcf0b3292d47d91",
+        "url": "https://codeberg.org/famfo-cb",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "owner": "forgejo",
+        "name": "forgejo",
+        "externalId": "73144"
+      },
+      "isPublic": true,
+      "source": "poll"
+    },
+    {
+      "forge": "forgejo",
+      "instance": "codeberg.org",
+      "id": "278526212",
+      "kindRaw": "comment_pull",
+      "kind": "comment",
+      "action": "created",
+      "thread": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "owner": "forgejo",
+          "name": "forgejo",
+          "externalId": "73144"
+        },
+        "kind": "pull_request",
+        "number": "13542"
+      },
+      "detail": {
+        "type": "comment",
+        "comment": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "thread": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo",
+              "externalId": "73144"
+            },
+            "kind": "pull_request",
+            "number": "13542"
+          },
+          "id": "30365840"
+        },
+        "body": "Is there more context? Was MariaDB updated? Did new fixtures get added?"
+      },
+      "summary": "famfo-cb commented on pull request 13542",
+      "occurredAt": "<now>",
+      "actor": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "login": "famfo-cb",
+        "id": "1280705",
+        "avatarUrl": "https://codeberg.org/avatars/e7ebcefa6a9b60bf0c20bbaf0da14408f96a511b26d015736bcf0b3292d47d91",
+        "url": "https://codeberg.org/famfo-cb",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "owner": "forgejo",
+        "name": "forgejo",
+        "externalId": "73144"
+      },
+      "isPublic": true,
+      "source": "poll"
+    },
+    {
+      "forge": "forgejo",
+      "instance": "codeberg.org",
+      "id": "278516510",
+      "kindRaw": "create_pull_request",
       "kind": "state_change",
       "action": "opened",
       "thread": {
@@ -144,25 +314,26 @@
           "name": "forgejo",
           "externalId": "73144"
         },
-        "kind": "issue",
-        "number": "15671"
+        "kind": "pull_request",
+        "number": "15738"
       },
       "threadSnapshot": {
-        "title": "bug: job whose runner died keeps its dependent jobs blocked, run never finishes"
+        "title": "cascading-pr from https://code.forgejo.org/forgejo/runner refs/heads/main to runner-refs/heads/main"
       },
       "detail": {
         "type": "state_change",
         "state": "open"
       },
-      "summary": "thomass opened issue 15671",
-      "occurredAt": "2026-12-14T18:46:54.000Z",
+      "summary": "forgejo-cascading-pr opened pull request 15738",
+      "occurredAt": "<now>",
       "actor": {
         "forge": "forgejo",
         "instance": "codeberg.org",
-        "login": "thomass",
-        "id": "1088939",
-        "avatarUrl": "https://codeberg.org/avatars/2ce4402eeccee2e97ac8a2b928aad1e8",
-        "url": "https://codeberg.org/thomass",
+        "login": "forgejo-cascading-pr",
+        "id": "148134",
+        "name": "Cascading PR proxy",
+        "avatarUrl": "https://codeberg.org/avatars/4cd0cb6b01b985c6e62f3c18f3c93ec1182ecc57c30511b39d39f20bd54cb9cd",
+        "url": "https://codeberg.org/forgejo-cascading-pr",
         "isBotHint": false
       },
       "repo": {
@@ -178,7 +349,7 @@
     {
       "forge": "forgejo",
       "instance": "codeberg.org",
-      "id": "274355999",
+      "id": "278511785",
       "kindRaw": "comment_pull",
       "kind": "comment",
       "action": "created",
@@ -193,7 +364,7 @@
           "externalId": "73144"
         },
         "kind": "pull_request",
-        "number": "15669"
+        "number": "15537"
       },
       "detail": {
         "type": "comment",
@@ -211,22 +382,21 @@
               "externalId": "73144"
             },
             "kind": "pull_request",
-            "number": "15669"
+            "number": "15537"
           },
-          "id": "29869178"
+          "id": "30364649"
         },
-        "body": "I will leave the test and release note flag open for the checking maintainer :)"
+        "body": "Docker releases are also still on golang 1.26: https://codeberg.org/forgejo/forgejo/src/commit/a6161221d8ee540e12e947f9ce8deca6acde2404/Dockerfile#L3"
       },
-      "summary": "zoe commented on pull request 15669",
-      "occurredAt": "2026-12-14T18:09:23.000Z",
+      "summary": "variety commented on pull request 15537",
+      "occurredAt": "<now>",
       "actor": {
         "forge": "forgejo",
         "instance": "codeberg.org",
-        "login": "zoe",
-        "id": "491131",
-        "name": "Zoë Finja Emilia Kron",
-        "avatarUrl": "https://codeberg.org/avatars/e3298315250201c467e8e74cf7d562c7e0f3a672792ebdcd5671de3bed8a3a71",
-        "url": "https://codeberg.org/zoe",
+        "login": "variety",
+        "id": "61623",
+        "avatarUrl": "https://codeberg.org/avatars/bb58356a9214524e359bdf1095a69d0e",
+        "url": "https://codeberg.org/variety",
         "isBotHint": false
       },
       "repo": {
@@ -242,55 +412,7 @@
     {
       "forge": "forgejo",
       "instance": "codeberg.org",
-      "id": "274340642",
-      "kindRaw": "create_issue",
-      "kind": "state_change",
-      "action": "opened",
-      "thread": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "repo": {
-          "forge": "forgejo",
-          "instance": "codeberg.org",
-          "owner": "forgejo",
-          "name": "forgejo",
-          "externalId": "73144"
-        },
-        "kind": "issue",
-        "number": "15670"
-      },
-      "threadSnapshot": {
-        "title": "bug: non-empty repository with no branches causes a redirect loop"
-      },
-      "detail": {
-        "type": "state_change",
-        "state": "open"
-      },
-      "summary": "sdomi opened issue 15670",
-      "occurredAt": "2026-12-14T17:42:01.000Z",
-      "actor": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "login": "sdomi",
-        "id": "145721",
-        "avatarUrl": "https://codeberg.org/avatars/100ecd75e15f7acb1830eba53906a0dbba8d35b652b9efcf4b87596f803f8e11",
-        "url": "https://codeberg.org/sdomi",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "owner": "forgejo",
-        "name": "forgejo",
-        "externalId": "73144"
-      },
-      "isPublic": true,
-      "source": "poll"
-    },
-    {
-      "forge": "forgejo",
-      "instance": "codeberg.org",
-      "id": "274329953",
+      "id": "278478425",
       "kindRaw": "comment_pull",
       "kind": "comment",
       "action": "created",
@@ -305,7 +427,7 @@
           "externalId": "73144"
         },
         "kind": "pull_request",
-        "number": "15379"
+        "number": "15537"
       },
       "detail": {
         "type": "comment",
@@ -323,21 +445,22 @@
               "externalId": "73144"
             },
             "kind": "pull_request",
-            "number": "15379"
+            "number": "15537"
           },
-          "id": "29866886"
+          "id": "30361295"
         },
-        "body": "<details>\n<summary>Where does that come from?</summary>\nThe following is a preview of the release notes for this pull request, as they will appear in the upcoming release. They are derived from the content of the `release-notes/15379.md` file, if it exists, or the title of the pull request. They were also added at the bottom of the description of this pull request for easier reference.\n\nThis message and the release notes originate from a call to the [release-notes-assistant](https://code.forgejo.org/forgejo/release-notes-assistant).\n\n```diff\n@@ -34,2 +34,10 @@\n \n The content of the `release-notes/<pull request number>.md` file will serve as the basis for the release notes. If the file does not exist, the title of the pull request will be used instead.\n+\n+<!--start release-notes-assistant-->\n+\n+## Release notes\n+<!--URL:https://codeberg.org/forgejo/forgejo-->\n+- Features\n+  - [PR](https://codeberg.org/forgejo/forgejo/pulls/15379): <!--number 15379 --><!--line 0 --><!--description cGVyZjogc3RvcCByZWNhbGN1bGF0aW5nIGJhc2UgcmVwb3NpdG9yeSBwZXJtaXNzaW9uIHVubmVjZXNzYXJpbHk=-->perf: stop recalculating base repository permission unnecessarily<!--description-->\n+<!--end release-notes-assistant-->\n\n```\n\n</details>\n\n\n<!--start release-notes-assistant-->\n\n## Release notes\n<!--URL:https://codeberg.org/forgejo/forgejo-->\n- Features\n  - [PR](https://codeberg.org/forgejo/forgejo/pulls/15379): <!--number 15379 --><!--line 0 --><!--description cGVyZjogc3RvcCByZWNhbGN1bGF0aW5nIGJhc2UgcmVwb3NpdG9yeSBwZXJtaXNzaW9uIHVubmVjZXNzYXJpbHk=-->perf: stop recalculating base repository permission unnecessarily<!--description-->\n<!--end release-notes-assistant-->\n\n"
+        "body": "@docwhozee wrote in https://codeberg.org/forgejo/forgejo/pulls/15537#issuecomment-30356513:\n\n> Sure, yet the released version [fixes go at 1.26](https://codeberg.org/forgejo/forgejo/src/commit/6a127ba8f1d8fd91524c1576d66f4dea9cfccaf2/go.mod#L3). Running it unmodified results in mldsa44-ed25519 being not supported.\n\nThis is a [minimum version](https://go.dev/doc/modules/gomod-ref#go), not a fixed one. From the Go manual:\n\n> Indicates that the module was written assuming the semantics of the Go version specified by the directive.\n>\n> minimum-go-version\n>    The minimum version of Go required to compile packages in this module."
       },
-      "summary": "forgejo-release-notes-assistant commented on pull request 15379",
-      "occurredAt": "2026-12-14T17:22:57.000Z",
+      "summary": "whitequark commented on pull request 15537",
+      "occurredAt": "2026-12-21T09:56:44.000Z",
       "actor": {
         "forge": "forgejo",
         "instance": "codeberg.org",
-        "login": "forgejo-release-notes-assistant",
-        "id": "194062",
-        "avatarUrl": "https://codeberg.org/avatars/5148e0e8238d55952a9bcdb6437f879f95ab9843357a21c08ef9857bfe31e156",
-        "url": "https://codeberg.org/forgejo-release-notes-assistant",
+        "login": "whitequark",
+        "id": "363735",
+        "name": "Catherine",
+        "avatarUrl": "https://codeberg.org/avatars/47018ce4739b642a796f78142ff69a45541db3bfde16a159d075bdad357f1a3a",
+        "url": "https://codeberg.org/whitequark",
         "isBotHint": false
       },
       "repo": {
@@ -353,7 +476,7 @@
     {
       "forge": "forgejo",
       "instance": "codeberg.org",
-      "id": "274329233",
+      "id": "278435444",
       "kindRaw": "comment_pull",
       "kind": "comment",
       "action": "created",
@@ -368,7 +491,7 @@
           "externalId": "73144"
         },
         "kind": "pull_request",
-        "number": "15408"
+        "number": "15537"
       },
       "detail": {
         "type": "comment",
@@ -386,21 +509,21 @@
               "externalId": "73144"
             },
             "kind": "pull_request",
-            "number": "15408"
+            "number": "15537"
           },
-          "id": "29866829"
+          "id": "30356513"
         },
-        "body": "<details>\n<summary>Where does that come from?</summary>\nThe following is a preview of the release notes for this pull request, as they will appear in the upcoming release. They are derived from the content of the `release-notes/15408.md` file, if it exists, or the title of the pull request. They were also added at the bottom of the description of this pull request for easier reference.\n\nThis message and the release notes originate from a call to the [release-notes-assistant](https://code.forgejo.org/forgejo/release-notes-assistant).\n\n```diff\n@@ -38,2 +38,10 @@\n \n The content of the `release-notes/<pull request number>.md` file will serve as the basis for the release notes. If the file does not exist, the title of the pull request will be used instead.\n+\n+<!--start release-notes-assistant-->\n+\n+## Release notes\n+<!--URL:https://codeberg.org/forgejo/forgejo-->\n+- Features\n+  - [PR](https://codeberg.org/forgejo/forgejo/pulls/15408): <!--number 15408 --><!--line 0 --><!--description cGVyZjogc3RvcCBsb2FkaW5nIGNvbW1lbnQgYXR0YWNobWVudHMsIHBvc3RlcnMgYW5kIHJldmlld3MgdHdpY2Ugb24gaXNzdWUvUFIgcGFnZQ==-->perf: stop loading comment attachments, posters and reviews twice on issue/PR page<!--description-->\n+<!--end release-notes-assistant-->\n\n```\n\n</details>\n\n\n<!--start release-notes-assistant-->\n\n## Release notes\n<!--URL:https://codeberg.org/forgejo/forgejo-->\n- Features\n  - [PR](https://codeberg.org/forgejo/forgejo/pulls/15408): <!--number 15408 --><!--line 0 --><!--description cGVyZjogc3RvcCBsb2FkaW5nIGNvbW1lbnQgYXR0YWNobWVudHMsIHBvc3RlcnMgYW5kIHJldmlld3MgdHdpY2Ugb24gaXNzdWUvUFIgcGFnZQ==-->perf: stop loading comment attachments, posters and reviews twice on issue/PR page<!--description-->\n<!--end release-notes-assistant-->\n\n"
+        "body": "Sure, yet the released version [fixes go at 1.26](https://codeberg.org/forgejo/forgejo/src/commit/6a127ba8f1d8fd91524c1576d66f4dea9cfccaf2/go.mod#L3). Running it unmodified results in mldsa44-ed25519 being not supported."
       },
-      "summary": "forgejo-release-notes-assistant commented on pull request 15408",
-      "occurredAt": "2026-12-14T17:22:01.000Z",
+      "summary": "docwhozee commented on pull request 15537",
+      "occurredAt": "2026-12-21T08:31:24.000Z",
       "actor": {
         "forge": "forgejo",
         "instance": "codeberg.org",
-        "login": "forgejo-release-notes-assistant",
-        "id": "194062",
-        "avatarUrl": "https://codeberg.org/avatars/5148e0e8238d55952a9bcdb6437f879f95ab9843357a21c08ef9857bfe31e156",
-        "url": "https://codeberg.org/forgejo-release-notes-assistant",
+        "login": "docwhozee",
+        "id": "1750991",
+        "avatarUrl": "https://codeberg.org/avatars/3885df0e6d1e7648b20258e01ba2882a",
+        "url": "https://codeberg.org/docwhozee",
         "isBotHint": false
       },
       "repo": {
@@ -416,7 +539,7 @@
     {
       "forge": "forgejo",
       "instance": "codeberg.org",
-      "id": "274325675",
+      "id": "278431451",
       "kindRaw": "comment_pull",
       "kind": "comment",
       "action": "created",
@@ -431,7 +554,7 @@
           "externalId": "73144"
         },
         "kind": "pull_request",
-        "number": "15168"
+        "number": "15537"
       },
       "detail": {
         "type": "comment",
@@ -449,147 +572,22 @@
               "externalId": "73144"
             },
             "kind": "pull_request",
-            "number": "15168"
+            "number": "15537"
           },
-          "id": "29866394"
+          "id": "30356024"
         },
-        "body": "<details>\n<summary>Where does that come from?</summary>\nThe following is a preview of the release notes for this pull request, as they will appear in the upcoming release. They are derived from the content of the `release-notes/15168.md` file, if it exists, or the title of the pull request. They were also added at the bottom of the description of this pull request for easier reference.\n\nThis message and the release notes originate from a call to the [release-notes-assistant](https://code.forgejo.org/forgejo/release-notes-assistant).\n\n```diff\n@@ -42,5 +42,5 @@\n ## Release notes\n <!--URL:https://codeberg.org/forgejo/forgejo-->\n-- Other changes without a feature or bug label\n+- Features\n   - [PR](https://codeberg.org/forgejo/forgejo/pulls/15168): <!--number 15168 --><!--line 0 --><!--description Y2hvcmUoZGVwcyk6IHVwZGF0ZSBtZXJtYWlkLmpzLCBlbmFibGluZyBlbGsgbGF5b3V0cw==-->chore(deps): update mermaid.js, enabling elk layouts<!--description-->\n <!--end release-notes-assistant-->\n\n```\n\n</details>\n\n\n<!--start release-notes-assistant-->\n\n## Release notes\n<!--URL:https://codeberg.org/forgejo/forgejo-->\n- Features\n  - [PR](https://codeberg.org/forgejo/forgejo/pulls/15168): <!--number 15168 --><!--line 0 --><!--description Y2hvcmUoZGVwcyk6IHVwZGF0ZSBtZXJtYWlkLmpzLCBlbmFibGluZyBlbGsgbGF5b3V0cw==-->chore(deps): update mermaid.js, enabling elk layouts<!--description-->\n<!--end release-notes-assistant-->\n\n"
+        "body": "Well, it is supported and it works perfectly when forgejo is built with 1.27. This is the case on NixOS, and I've immediately switched to using mldsa44-ed25519 after installing 17.0.3."
       },
-      "summary": "forgejo-release-notes-assistant commented on pull request 15168",
-      "occurredAt": "2026-12-14T17:16:28.000Z",
+      "summary": "arjan5 commented on pull request 15537",
+      "occurredAt": "2026-12-21T08:24:18.000Z",
       "actor": {
         "forge": "forgejo",
         "instance": "codeberg.org",
-        "login": "forgejo-release-notes-assistant",
-        "id": "194062",
-        "avatarUrl": "https://codeberg.org/avatars/5148e0e8238d55952a9bcdb6437f879f95ab9843357a21c08ef9857bfe31e156",
-        "url": "https://codeberg.org/forgejo-release-notes-assistant",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "owner": "forgejo",
-        "name": "forgejo",
-        "externalId": "73144"
-      },
-      "isPublic": true,
-      "source": "poll"
-    },
-    {
-      "forge": "forgejo",
-      "instance": "codeberg.org",
-      "id": "274325333",
-      "kindRaw": "comment_pull",
-      "kind": "comment",
-      "action": "created",
-      "thread": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "repo": {
-          "forge": "forgejo",
-          "instance": "codeberg.org",
-          "owner": "forgejo",
-          "name": "forgejo",
-          "externalId": "73144"
-        },
-        "kind": "pull_request",
-        "number": "14703"
-      },
-      "detail": {
-        "type": "comment",
-        "comment": {
-          "forge": "forgejo",
-          "instance": "codeberg.org",
-          "thread": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo",
-              "externalId": "73144"
-            },
-            "kind": "pull_request",
-            "number": "14703"
-          },
-          "id": "29866391"
-        },
-        "body": "<details>\n<summary>Where does that come from?</summary>\nThe following is a preview of the release notes for this pull request, as they will appear in the upcoming release. They are derived from the content of the `release-notes/14703.md` file, if it exists, or the title of the pull request. They were also added at the bottom of the description of this pull request for easier reference.\n\nThis message and the release notes originate from a call to the [release-notes-assistant](https://code.forgejo.org/forgejo/release-notes-assistant).\n\n```diff\n@@ -18,5 +18,5 @@\n ## Release notes\n <!--URL:https://codeberg.org/forgejo/forgejo-->\n-- Other changes without a feature or bug label\n+- Features\n   - [PR](https://codeberg.org/forgejo/forgejo/pulls/14703): <!--number 14703 --><!--line 0 --><!--description dXNlIERCIGluZGV4IHdoZW4gYWNjZXNzaW5nIEFQSSBgR0VUIC97b3duZXJ9L3tyZXBvfS9hY3Rpb25zL3J1bnM/aGVhZF9zaGE9Li4uYA==-->use DB index when accessing API `GET /{owner}/{repo}/actions/runs?head_sha=...`<!--description-->\n <!--end release-notes-assistant-->\n\n```\n\n</details>\n\n\n<!--start release-notes-assistant-->\n\n## Release notes\n<!--URL:https://codeberg.org/forgejo/forgejo-->\n- Features\n  - [PR](https://codeberg.org/forgejo/forgejo/pulls/14703): <!--number 14703 --><!--line 0 --><!--description dXNlIERCIGluZGV4IHdoZW4gYWNjZXNzaW5nIEFQSSBgR0VUIC97b3duZXJ9L3tyZXBvfS9hY3Rpb25zL3J1bnM/aGVhZF9zaGE9Li4uYA==-->use DB index when accessing API `GET /{owner}/{repo}/actions/runs?head_sha=...`<!--description-->\n<!--end release-notes-assistant-->\n\n"
-      },
-      "summary": "forgejo-release-notes-assistant commented on pull request 14703",
-      "occurredAt": "2026-12-14T17:16:27.000Z",
-      "actor": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "login": "forgejo-release-notes-assistant",
-        "id": "194062",
-        "avatarUrl": "https://codeberg.org/avatars/5148e0e8238d55952a9bcdb6437f879f95ab9843357a21c08ef9857bfe31e156",
-        "url": "https://codeberg.org/forgejo-release-notes-assistant",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "owner": "forgejo",
-        "name": "forgejo",
-        "externalId": "73144"
-      },
-      "isPublic": true,
-      "source": "poll"
-    },
-    {
-      "forge": "forgejo",
-      "instance": "codeberg.org",
-      "id": "274324448",
-      "kindRaw": "comment_pull",
-      "kind": "comment",
-      "action": "created",
-      "thread": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "repo": {
-          "forge": "forgejo",
-          "instance": "codeberg.org",
-          "owner": "forgejo",
-          "name": "forgejo",
-          "externalId": "73144"
-        },
-        "kind": "pull_request",
-        "number": "15355"
-      },
-      "detail": {
-        "type": "comment",
-        "comment": {
-          "forge": "forgejo",
-          "instance": "codeberg.org",
-          "thread": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo",
-              "externalId": "73144"
-            },
-            "kind": "pull_request",
-            "number": "15355"
-          },
-          "id": "29866352"
-        },
-        "body": "<details>\n<summary>Where does that come from?</summary>\nThe following is a preview of the release notes for this pull request, as they will appear in the upcoming release. They are derived from the content of the `release-notes/15355.md` file, if it exists, or the title of the pull request. They were also added at the bottom of the description of this pull request for easier reference.\n\nThis message and the release notes originate from a call to the [release-notes-assistant](https://code.forgejo.org/forgejo/release-notes-assistant).\n\n```diff\n@@ -44,5 +44,5 @@\n ## Release notes\n <!--URL:https://codeberg.org/forgejo/forgejo-->\n-- Other changes without a feature or bug label\n+- Features\n   - [PR](https://codeberg.org/forgejo/forgejo/pulls/15355): <!--number 15355 --><!--line 0 --><!--description cGVyZjogc3RvcCBsb2FkaW5nIHJlcG8gdG9waWNzIHR3aWNl-->perf: stop loading repo topics twice<!--description-->\n <!--end release-notes-assistant-->\n\n```\n\n</details>\n\n\n<!--start release-notes-assistant-->\n\n## Release notes\n<!--URL:https://codeberg.org/forgejo/forgejo-->\n- Features\n  - [PR](https://codeberg.org/forgejo/forgejo/pulls/15355): <!--number 15355 --><!--line 0 --><!--description cGVyZjogc3RvcCBsb2FkaW5nIHJlcG8gdG9waWNzIHR3aWNl-->perf: stop loading repo topics twice<!--description-->\n<!--end release-notes-assistant-->\n\n"
-      },
-      "summary": "forgejo-release-notes-assistant commented on pull request 15355",
-      "occurredAt": "2026-12-14T17:15:33.000Z",
-      "actor": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "login": "forgejo-release-notes-assistant",
-        "id": "194062",
-        "avatarUrl": "https://codeberg.org/avatars/5148e0e8238d55952a9bcdb6437f879f95ab9843357a21c08ef9857bfe31e156",
-        "url": "https://codeberg.org/forgejo-release-notes-assistant",
+        "login": "arjan5",
+        "id": "8328",
+        "name": "Arjan Schrijver",
+        "avatarUrl": "https://codeberg.org/avatars/062701e9e41bf869f33f6e30411a2da6",
+        "url": "https://codeberg.org/arjan5",
         "isBotHint": false
       },
       "repo": {
@@ -603,7 +601,7 @@
       "source": "poll"
     }
   ],
-  "total": 105466,
+  "total": 105779,
   "cursor": {
     "nextUrl": "https://codeberg.org/api/v1/repos/forgejo/forgejo/activities/feeds?limit=10&page=2"
   },

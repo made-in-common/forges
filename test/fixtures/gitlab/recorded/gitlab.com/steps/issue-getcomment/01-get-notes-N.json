@@ -6,10 +6,10 @@
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"e9c7065ec317957e3736def6878988aa\"",
+      "etag": "W/\"0b58cb5f99190f88c71585ca3188abec\"",
       "ratelimit-limit": "100",
-      "ratelimit-remaining": "49",
-      "ratelimit-reset": "1797282540",
+      "ratelimit-remaining": "87",
+      "ratelimit-reset": "1797854386",
       "ratelimit-name": "burst_traffic_per_user_free_plan"
     },
     "body": {
@@ -23,7 +23,7 @@
         "name": "Kai Armstrong",
         "state": "active",
         "locked": false,
-        "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/2935693/avatar.png?v=1797280537",
+        "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/2935693/avatar.png?v=1797822353",
         "web_url": "https://gitlab.com/phikai"
       },
       "created_at": "2026-10-01T09:05:14.170Z",

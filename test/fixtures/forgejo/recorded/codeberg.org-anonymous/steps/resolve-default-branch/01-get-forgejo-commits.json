@@ -6,36 +6,36 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://codeberg.org/api/v1/repos/forgejo/forgejo/commits?limit=1&page=2&sha=forgejo&stat=false>; rel=\"next\",<https://codeberg.org/api/v1/repos/forgejo/forgejo/commits?limit=1&page=26255&sha=forgejo&stat=false>; rel=\"last\"",
+      "link": "<https://codeberg.org/api/v1/repos/forgejo/forgejo/commits?limit=1&page=2&sha=forgejo&stat=false>; rel=\"next\",<https://codeberg.org/api/v1/repos/forgejo/forgejo/commits?limit=1&page=26281&sha=forgejo&stat=false>; rel=\"last\"",
       "ratelimit": "\"baseline\";r=1865;t=600",
       "ratelimit-policy": "\"baseline\";q=2000;w=600",
-      "x-total": "26255",
-      "x-total-count": "26255",
+      "x-total": "26281",
+      "x-total-count": "26281",
       "x-page": "1"
     },
     "body": [
       {
-        "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/764c11b45e8ea13965507a581094dbd9193449f4",
-        "sha": "764c11b45e8ea13965507a581094dbd9193449f4",
-        "created": "2026-12-14T01:42:10+01:00",
-        "html_url": "https://codeberg.org/forgejo/forgejo/commit/764c11b45e8ea13965507a581094dbd9193449f4",
+        "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/6a127ba8f1d8fd91524c1576d66f4dea9cfccaf2",
+        "sha": "6a127ba8f1d8fd91524c1576d66f4dea9cfccaf2",
+        "created": "2026-12-20T20:15:21+01:00",
+        "html_url": "https://codeberg.org/forgejo/forgejo/commit/6a127ba8f1d8fd91524c1576d66f4dea9cfccaf2",
         "commit": {
-          "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/764c11b45e8ea13965507a581094dbd9193449f4",
+          "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/6a127ba8f1d8fd91524c1576d66f4dea9cfccaf2",
           "author": {
-            "name": "Renovate Bot",
+            "name": "Mathieu Fenniak",
             "email": "redacted@example.invalid",
-            "date": "2026-12-14T01:42:10+01:00"
+            "date": "2026-12-20T20:15:21+01:00"
           },
           "committer": {
-            "name": "Gusted",
+            "name": "Mathieu Fenniak",
             "email": "redacted@example.invalid",
-            "date": "2026-12-14T01:42:10+01:00"
+            "date": "2026-12-20T20:15:21+01:00"
           },
-          "message": "Update dependency @codemirror/view to v6.44.3 (forgejo) (#15659)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15659\nReviewed-by: Gusted <redacted@example.invalid>\n",
+          "message": "fix: prevent concurrent identity changes to repositories (#15672)\n\nForgejo maintains git repositories on disk in the app data path `forgejo-repositories`, with a directory `ownername/reponame`.  `git` operations in those directories are concurrency-safe because git implements locking on the repository contents.  But Forgejo does a few identity-changing operations on those directories that are not currently safe to occur concurrently because they create, delete, or rename either the `reponame` directory, or the `ownername` directory.  (identity changing operations include: creating a new repo, deleting a repo, renaming a repo, creating a new owner, deleting an owner,  renaming an owner, transferring a repository)\n\nWithout any concurrency protection on these identity-changing operations, it is possible for concurrent operations to have unexpected behaviour.  For example, an attempt to rename a repository (changing it's on-disk directory) *and* simultaneously creating a new repository at the new name, can result in data corruption.\n\nForgejo already had some locking in place for this on the operations `TransferOwnership` and `ChangeRepositoryName`, where the locking was based on the repository ID.  This PR enhances that locking by:\n- Changing the locking to a name-based lock, and during rename & transfer operations locking both the current and new target name.\n- Introducing owner-level locking that requires that no repository-level operations are occurring (e.g. you can't rename a user, and therefore their `ownername` directory, while also renaming a repository and therefore renaming their `reponame` directory).\n- Extending the locking to all identity-changing operations.\n\nThis work was developed as a security hardening measure, related to a security vulnerability that was be disclosed in https://codeberg.org/forgejo/security-announcements/issues/65.  The main risk this leaves is that locks are not re-entrant, and so holding one lock when trying to acquire the same lock will result in a goroutine freeze.\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15672\nReviewed-by: Andreas Ahlenstorf <redacted@example.invalid>\n",
           "tree": {
-            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/trees/764c11b45e8ea13965507a581094dbd9193449f4",
-            "sha": "764c11b45e8ea13965507a581094dbd9193449f4",
-            "created": "2026-12-14T01:42:10+01:00"
+            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/trees/6a127ba8f1d8fd91524c1576d66f4dea9cfccaf2",
+            "sha": "6a127ba8f1d8fd91524c1576d66f4dea9cfccaf2",
+            "created": "2026-12-20T20:15:21+01:00"
           },
           "verification": {
             "verified": false,
@@ -46,56 +46,120 @@
           }
         },
         "author": {
-          "id": 141082,
-          "login": "viceice-bot",
+          "id": 222642,
+          "login": "mfenniak",
           "source_id": 0,
-          "full_name": "",
+          "full_name": "Mathieu Fenniak",
           "email": "redacted@example.invalid",
-          "avatar_url": "https://codeberg.org/avatars/b25a3a294c6f5514eb9f56b9c808425d05578e5f414b0d36ac88ade50e166d02",
-          "html_url": "https://codeberg.org/viceice-bot",
+          "avatar_url": "https://codeberg.org/avatars/561ee781e72bbbfd2865db7b4ba4fbf50f64da3d3cb0f4e1897b6da25224a2a7",
+          "html_url": "https://codeberg.org/mfenniak",
           "active": false,
-          "location": "",
-          "pronouns": "",
-          "website": "",
-          "description": "I'm a bot from @viceice",
-          "followers_count": 6,
-          "following_count": 1,
-          "starred_repos_count": 2,
-          "username": "viceice-bot"
+          "location": "Calgary, Alberta, Canada",
+          "pronouns": "he/him",
+          "website": "https://mathieu.fenniak.net/",
+          "description": "Open Source Software Developer. My hobbies include poorly maintaining too many bicycles, running distances that are too far, GM-ing TTRPGs, and, well, more software development obviously.",
+          "followers_count": 22,
+          "following_count": 0,
+          "starred_repos_count": 4,
+          "username": "mfenniak"
         },
         "committer": {
-          "id": 26734,
-          "login": "Gusted",
+          "id": 222642,
+          "login": "mfenniak",
           "source_id": 0,
-          "full_name": "",
+          "full_name": "Mathieu Fenniak",
           "email": "redacted@example.invalid",
-          "avatar_url": "https://codeberg.org/avatars/44a59264e976fa585ed9f0a92abad9d7",
-          "html_url": "https://codeberg.org/Gusted",
+          "avatar_url": "https://codeberg.org/avatars/561ee781e72bbbfd2865db7b4ba4fbf50f64da3d3cb0f4e1897b6da25224a2a7",
+          "html_url": "https://codeberg.org/mfenniak",
           "active": false,
-          "location": "Error 451",
-          "pronouns": "",
-          "website": "https://gusted.xyz",
-          "description": "I’m aware (and the NSA is), that I’m pretty 🌈.\r\n\r\nForgejo contributor  \r\nCodeberg executive board member 2025-2026  \r\nCodeberg presidium member 2025-2027  \r\n\r\nFor more interesting repositories: https://git.gusted.xyz/Gusted",
-          "followers_count": 169,
-          "following_count": 30,
-          "starred_repos_count": 103,
-          "username": "Gusted"
+          "location": "Calgary, Alberta, Canada",
+          "pronouns": "he/him",
+          "website": "https://mathieu.fenniak.net/",
+          "description": "Open Source Software Developer. My hobbies include poorly maintaining too many bicycles, running distances that are too far, GM-ing TTRPGs, and, well, more software development obviously.",
+          "followers_count": 22,
+          "following_count": 0,
+          "starred_repos_count": 4,
+          "username": "mfenniak"
         },
         "parents": [
           {
-            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/1cb4c79d401e3c89c6b9807abe32388a776a3933",
-            "sha": "1cb4c79d401e3c89c6b9807abe32388a776a3933",
+            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/511f8dd674b2dd4b3f0e39188b7268a5d1d0dbb6",
+            "sha": "511f8dd674b2dd4b3f0e39188b7268a5d1d0dbb6",
             "created": "0001-01-01T00:00:00Z"
           }
         ],
         "files": [
           {
-            "filename": "package-lock.json",
+            "filename": ".deadcode-out",
             "status": "modified"
           },
           {
-            "filename": "package.json",
+            "filename": "models/organization/org.go",
             "status": "modified"
+          },
+          {
+            "filename": "models/user/user.go",
+            "status": "modified"
+          },
+          {
+            "filename": "modules/sync/mutex_map.go",
+            "status": "modified"
+          },
+          {
+            "filename": "routers/api/v1/repo/repo.go",
+            "status": "modified"
+          },
+          {
+            "filename": "routers/web/repo/setting/setting.go",
+            "status": "modified"
+          },
+          {
+            "filename": "services/org/org.go",
+            "status": "modified"
+          },
+          {
+            "filename": "services/repository/adopt.go",
+            "status": "modified"
+          },
+          {
+            "filename": "services/repository/create.go",
+            "status": "modified"
+          },
+          {
+            "filename": "services/repository/delete.go",
+            "status": "modified"
+          },
+          {
+            "filename": "services/repository/fork.go",
+            "status": "modified"
+          },
+          {
+            "filename": "services/repository/template.go",
+            "status": "modified"
+          },
+          {
+            "filename": "services/repository/transfer.go",
+            "status": "modified"
+          },
+          {
+            "filename": "services/user/user.go",
+            "status": "modified"
+          },
+          {
+            "filename": "modules/sync/rwmutex_map.go",
+            "status": "added"
+          },
+          {
+            "filename": "modules/sync/rwmutex_map_test.go",
+            "status": "added"
+          },
+          {
+            "filename": "services/repository/locking/locking.go",
+            "status": "added"
+          },
+          {
+            "filename": "services/repository/locking/locking_test.go",
+            "status": "added"
           }
         ],
         "stats": null

@@ -224,6 +224,134 @@
           ],
           "files": [
             {
+              "filename": "internal/app/activity.go",
+              "status": "added"
+            },
+            {
+              "filename": "internal/app/activity_integration_test.go",
+              "status": "added"
+            },
+            {
+              "filename": "internal/app/activity_test.go",
+              "status": "added"
+            },
+            {
+              "filename": "internal/app/branch_protections.go",
+              "status": "added"
+            },
+            {
+              "filename": "internal/app/branch_protections_integration_test.go",
+              "status": "added"
+            },
+            {
+              "filename": "internal/app/branch_protections_test.go",
+              "status": "added"
+            },
+            {
+              "filename": "internal/app/dry_run_integration_test.go",
+              "status": "added"
+            },
+            {
+              "filename": "internal/app/gpg_keys_integration_test.go",
+              "status": "added"
+            },
+            {
+              "filename": "internal/app/integration_repo_helpers_test.go",
+              "status": "added"
+            },
+            {
+              "filename": "internal/app/issue_actions_integration_test.go",
+              "status": "added"
+            },
+            {
+              "filename": "internal/app/output_template_integration_test.go",
+              "status": "added"
+            },
+            {
+              "filename": "internal/app/pull_actions_integration_test.go",
+              "status": "added"
+            },
+            {
+              "filename": "internal/app/release_run_api_integration_test.go",
+              "status": "added"
+            },
+            {
+              "filename": "internal/app/repo_templates_integration_test.go",
+              "status": "added"
+            },
+            {
+              "filename": "internal/app/run_view_options_test.go",
+              "status": "added"
+            },
+            {
+              "filename": "internal/app/runners_integration_test.go",
+              "status": "added"
+            },
+            {
+              "filename": "internal/app/tags.go",
+              "status": "added"
+            },
+            {
+              "filename": "internal/app/tags_integration_test.go",
+              "status": "added"
+            },
+            {
+              "filename": "internal/app/tags_test.go",
+              "status": "added"
+            },
+            {
+              "filename": "internal/app/time_stopwatch_integration_test.go",
+              "status": "added"
+            },
+            {
+              "filename": "internal/app/time_stopwatch_test.go",
+              "status": "added"
+            },
+            {
+              "filename": "internal/git/reads.go",
+              "status": "added"
+            },
+            {
+              "filename": "internal/git/reads_test.go",
+              "status": "added"
+            },
+            {
+              "filename": "internal/services/activity.go",
+              "status": "added"
+            },
+            {
+              "filename": "internal/services/branch_protections.go",
+              "status": "added"
+            },
+            {
+              "filename": "internal/services/tags.go",
+              "status": "added"
+            },
+            {
+              "filename": "internal/settings/atomic_other.go",
+              "status": "added"
+            },
+            {
+              "filename": "internal/settings/atomic_windows.go",
+              "status": "added"
+            },
+            {
+              "filename": "internal/settings/atomic_windows_test.go",
+              "status": "added"
+            },
+            {
+              "filename": ".revive.toml",
+              "status": "removed"
+            },
+            {
+              "filename": "internal/settings/rename_other.go",
+              "status": "removed"
+            },
+            {
+              "filename": "internal/settings/rename_windows.go",
+              "status": "removed"
+            },
+            {
               "filename": ".golangci.yml",
               "status": "modified"
             },
@@ -1386,134 +1514,6 @@
             {
               "filename": "tools/cli-docs/main.go",
               "status": "modified"
-            },
-            {
-              "filename": "internal/app/activity.go",
-              "status": "added"
-            },
-            {
-              "filename": "internal/app/activity_integration_test.go",
-              "status": "added"
-            },
-            {
-              "filename": "internal/app/activity_test.go",
-              "status": "added"
-            },
-            {
-              "filename": "internal/app/branch_protections.go",
-              "status": "added"
-            },
-            {
-              "filename": "internal/app/branch_protections_integration_test.go",
-              "status": "added"
-            },
-            {
-              "filename": "internal/app/branch_protections_test.go",
-              "status": "added"
-            },
-            {
-              "filename": "internal/app/dry_run_integration_test.go",
-              "status": "added"
-            },
-            {
-              "filename": "internal/app/gpg_keys_integration_test.go",
-              "status": "added"
-            },
-            {
-              "filename": "internal/app/integration_repo_helpers_test.go",
-              "status": "added"
-            },
-            {
-              "filename": "internal/app/issue_actions_integration_test.go",
-              "status": "added"
-            },
-            {
-              "filename": "internal/app/output_template_integration_test.go",
-              "status": "added"
-            },
-            {
-              "filename": "internal/app/pull_actions_integration_test.go",
-              "status": "added"
-            },
-            {
-              "filename": "internal/app/release_run_api_integration_test.go",
-              "status": "added"
-            },
-            {
-              "filename": "internal/app/repo_templates_integration_test.go",
-              "status": "added"
-            },
-            {
-              "filename": "internal/app/run_view_options_test.go",
-              "status": "added"
-            },
-            {
-              "filename": "internal/app/runners_integration_test.go",
-              "status": "added"
-            },
-            {
-              "filename": "internal/app/tags.go",
-              "status": "added"
-            },
-            {
-              "filename": "internal/app/tags_integration_test.go",
-              "status": "added"
-            },
-            {
-              "filename": "internal/app/tags_test.go",
-              "status": "added"
-            },
-            {
-              "filename": "internal/app/time_stopwatch_integration_test.go",
-              "status": "added"
-            },
-            {
-              "filename": "internal/app/time_stopwatch_test.go",
-              "status": "added"
-            },
-            {
-              "filename": "internal/git/reads.go",
-              "status": "added"
-            },
-            {
-              "filename": "internal/git/reads_test.go",
-              "status": "added"
-            },
-            {
-              "filename": "internal/services/activity.go",
-              "status": "added"
-            },
-            {
-              "filename": "internal/services/branch_protections.go",
-              "status": "added"
-            },
-            {
-              "filename": "internal/services/tags.go",
-              "status": "added"
-            },
-            {
-              "filename": "internal/settings/atomic_other.go",
-              "status": "added"
-            },
-            {
-              "filename": "internal/settings/atomic_windows.go",
-              "status": "added"
-            },
-            {
-              "filename": "internal/settings/atomic_windows_test.go",
-              "status": "added"
-            },
-            {
-              "filename": ".revive.toml",
-              "status": "removed"
-            },
-            {
-              "filename": "internal/settings/rename_other.go",
-              "status": "removed"
-            },
-            {
-              "filename": "internal/settings/rename_windows.go",
-              "status": "removed"
             }
           ],
           "stats": {
@@ -1682,7 +1682,7 @@
             "description": "",
             "followers_count": 117,
             "following_count": 96,
-            "starred_repos_count": 365,
+            "starred_repos_count": 364,
             "username": "lunny"
           },
           "committer": {
@@ -1700,7 +1700,7 @@
             "description": "",
             "followers_count": 117,
             "following_count": 96,
-            "starred_repos_count": 365,
+            "starred_repos_count": 364,
             "username": "lunny"
           },
           "parents": [
@@ -1768,7 +1768,7 @@
             "description": "",
             "followers_count": 117,
             "following_count": 96,
-            "starred_repos_count": 365,
+            "starred_repos_count": 364,
             "username": "lunny"
           },
           "committer": {
@@ -1786,7 +1786,7 @@
             "description": "",
             "followers_count": 117,
             "following_count": 96,
-            "starred_repos_count": 365,
+            "starred_repos_count": 364,
             "username": "lunny"
           },
           "parents": [
@@ -1797,26 +1797,6 @@
             }
           ],
           "files": [
-            {
-              "filename": "internal/app/commits.go",
-              "status": "added"
-            },
-            {
-              "filename": "internal/app/commits_test.go",
-              "status": "added"
-            },
-            {
-              "filename": "internal/app/diff_filter.go",
-              "status": "added"
-            },
-            {
-              "filename": "internal/app/diff_filter_test.go",
-              "status": "added"
-            },
-            {
-              "filename": "internal/services/commits.go",
-              "status": "added"
-            },
             {
               "filename": "internal/app/app.go",
               "status": "modified"
@@ -1836,6 +1816,26 @@
             {
               "filename": "skills/gt/references/resources.md",
               "status": "modified"
+            },
+            {
+              "filename": "internal/app/commits.go",
+              "status": "added"
+            },
+            {
+              "filename": "internal/app/commits_test.go",
+              "status": "added"
+            },
+            {
+              "filename": "internal/app/diff_filter.go",
+              "status": "added"
+            },
+            {
+              "filename": "internal/app/diff_filter_test.go",
+              "status": "added"
+            },
+            {
+              "filename": "internal/services/commits.go",
+              "status": "added"
             }
           ],
           "stats": {
@@ -1844,7 +1844,84 @@
             "deletions": 19
           }
         }
-      ]
+      ],
+      "merge_base_commit": {
+        "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/88220edc60c8375b9564def0e5da4cf9388b0f7b98b360d9620ef61f84a1778d",
+        "sha": "88220edc60c8375b9564def0e5da4cf9388b0f7b98b360d9620ef61f84a1778d",
+        "created": "2026-11-09T20:36:28Z",
+        "html_url": "https://gitea.com/gitea/cli/commit/88220edc60c8375b9564def0e5da4cf9388b0f7b98b360d9620ef61f84a1778d",
+        "commit": {
+          "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/88220edc60c8375b9564def0e5da4cf9388b0f7b98b360d9620ef61f84a1778d",
+          "author": {
+            "name": "bircni",
+            "email": "redacted@example.invalid",
+            "date": "2026-11-09T20:36:28Z"
+          },
+          "committer": {
+            "name": "bircni",
+            "email": "redacted@example.invalid",
+            "date": "2026-11-09T20:36:28Z"
+          },
+          "message": "fix(settings): retry reading a file being replaced on Windows (#105)\n\nOn Windows, opening `config.yml` while another process replaces it fails with a sharing violation. `AtomicWrite` already retries its rename, but the unlocked reads did not, so any `gt` could fail while another updated its settings. This also made `TestConcurrentUpdatesAndHostSeparation` flaky in CI.\n\nReads of the settings and credential files now retry for up to 2 seconds on that error only, so a file that really is unreadable still fails at once.\n\n---------\n\nCo-authored-by: silverwind <redacted@example.invalid>\nReviewed-on: https://gitea.com/gitea/cli/pulls/105\nReviewed-by: Zettat123 <redacted@example.invalid>\n",
+          "tree": {
+            "url": "https://gitea.com/api/v1/repos/gitea/cli/git/trees/f9075e69def94bdfec04e73dc634119f5da26786125da967c69fa9d3f8e4085f",
+            "sha": "f9075e69def94bdfec04e73dc634119f5da26786125da967c69fa9d3f8e4085f",
+            "created": "2026-11-09T20:36:28Z"
+          },
+          "verification": {
+            "verified": false,
+            "reason": "gpg.error.not_signed_commit",
+            "signature": "",
+            "signer": null,
+            "payload": ""
+          }
+        },
+        "author": {
+          "id": 173651,
+          "login": "bircni",
+          "type": "User",
+          "source_id": 0,
+          "full_name": "bircni",
+          "email": "redacted@example.invalid",
+          "avatar_url": "https://gitea.com/avatars/9b753b6bef510146768e173e70a1a3904a76262c3a0b95e6579d06976650f3d4",
+          "html_url": "https://gitea.com/bircni",
+          "active": false,
+          "location": "",
+          "website": "",
+          "description": "",
+          "followers_count": 1,
+          "following_count": 2,
+          "starred_repos_count": 2,
+          "username": "bircni"
+        },
+        "committer": {
+          "id": 173651,
+          "login": "bircni",
+          "type": "User",
+          "source_id": 0,
+          "full_name": "bircni",
+          "email": "redacted@example.invalid",
+          "avatar_url": "https://gitea.com/avatars/9b753b6bef510146768e173e70a1a3904a76262c3a0b95e6579d06976650f3d4",
+          "html_url": "https://gitea.com/bircni",
+          "active": false,
+          "location": "",
+          "website": "",
+          "description": "",
+          "followers_count": 1,
+          "following_count": 2,
+          "starred_repos_count": 2,
+          "username": "bircni"
+        },
+        "parents": [
+          {
+            "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/03db312892302c481d16be6bff9480e656a747e8fcbfeaf5b2463bc0ed79138d",
+            "sha": "03db312892302c481d16be6bff9480e656a747e8fcbfeaf5b2463bc0ed79138d",
+            "created": "0001-01-01T00:00:00Z"
+          }
+        ],
+        "files": null,
+        "stats": null
+      }
     }
   }
 }

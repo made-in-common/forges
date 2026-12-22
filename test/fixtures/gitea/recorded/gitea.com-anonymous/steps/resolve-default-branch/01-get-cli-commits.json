@@ -6,34 +6,34 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://gitea.com/api/v1/repos/gitea/cli/commits?limit=1&page=2&sha=main&stat=false>; rel=\"next\",<https://gitea.com/api/v1/repos/gitea/cli/commits?limit=1&page=853&sha=main&stat=false>; rel=\"last\"",
-      "x-total": "853",
-      "x-total-count": "853",
+      "link": "<https://gitea.com/api/v1/repos/gitea/cli/commits?limit=1&page=2&sha=main&stat=false>; rel=\"next\",<https://gitea.com/api/v1/repos/gitea/cli/commits?limit=1&page=878&sha=main&stat=false>; rel=\"last\"",
+      "x-total": "878",
+      "x-total-count": "878",
       "x-page": "1"
     },
     "body": [
       {
-        "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/f52696a5930f6469d50f4078ec0253394857c4290e3c6c41c5d572d92ff6db71",
-        "sha": "f52696a5930f6469d50f4078ec0253394857c4290e3c6c41c5d572d92ff6db71",
-        "created": "2026-12-12T04:33:44Z",
-        "html_url": "https://gitea.com/gitea/cli/commit/f52696a5930f6469d50f4078ec0253394857c4290e3c6c41c5d572d92ff6db71",
+        "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/966f83398632c26e6e62cb85d6dcd9e61d16b258ca1858207957dd5061074878",
+        "sha": "966f83398632c26e6e62cb85d6dcd9e61d16b258ca1858207957dd5061074878",
+        "created": "2026-12-18T22:51:01Z",
+        "html_url": "https://gitea.com/gitea/cli/commit/966f83398632c26e6e62cb85d6dcd9e61d16b258ca1858207957dd5061074878",
         "commit": {
-          "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/f52696a5930f6469d50f4078ec0253394857c4290e3c6c41c5d572d92ff6db71",
+          "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/966f83398632c26e6e62cb85d6dcd9e61d16b258ca1858207957dd5061074878",
           "author": {
-            "name": "Lunny Xiao",
+            "name": "silverwind",
             "email": "redacted@example.invalid",
-            "date": "2026-12-12T04:33:44Z"
+            "date": "2026-12-18T22:51:01Z"
           },
           "committer": {
-            "name": "Lunny Xiao",
+            "name": "bircni",
             "email": "redacted@example.invalid",
-            "date": "2026-12-12T04:33:44Z"
+            "date": "2026-12-18T22:51:01Z"
           },
-          "message": "enhance: add --all to auth setup-git (#144)\n\n`gt auth setup-git` configures one instance per run, so users with several Gitea instances repeat it for each. `--all` configures every stored instance whose active account has a token, and skips the rest with a warning. It cannot be combined with `--host` or `--user`.\n\nAssisted-by: Codet:unknown\nReviewed-on: https://gitea.com/gitea/cli/pulls/144\nReviewed-by: bircni <redacted@example.invalid>\n",
+          "message": "fix: correct PR selection, pagination and assorted command bugs (#149)\n\nFixes a batch of command bugs and adds a few opt-in options. Existing defaults, output formats and exit codes stay as they are.\n\n- PR selection: follows Git's push destination (`@{push}`, `pushRemote`, `remote.pushDefault`), so fork clones pick their own PR; the default branch no longer matches old merged PRs\n- `pr create`: checks for an existing open PR before pushing, computes `--fill` defaults against the selected base remote, keeps the commit body with `--fill --title`, `--web` opens a prefilled form\n- `pr merge`/`close -d`: only delete the PR's own branch, keep branches when the merged head can't be verified, warn about unpushed local commits, suggest `--auto` or `update-branch` when Gitea refuses\n- `pr checkout`: sets the branch's push remote, adds `--force` (asks before discarding commits); `pr clean` spares branches of other open PRs; `pr backport` handles fast-forward merges and stops on failed picks\n- `pr view`/`list`/`edit`: additions and deletions, no false \"conflicts\" while Gitea is checking, `--draft=false` excludes drafts, edits never write through an issue number, new `pr diff --patch`\n- Reviews and comments: interactive review defaults to Comment, reviews are pinned to the shown commit, approvals on closed PRs are refused early, `--create-if-none`\n- Issues and labels: incremental label and assignee edits so concurrent changes survive, `--mention`, `label clone`, blank milestone deadlines no longer become overdue\n- Repos: `repo create --source` refuses subdirectories, `repo fork --add-remote` reuses an existing fork remote, `repo rename` leaves foreign push URLs alone, `browse --blame`\n- Actions: `--follow` picks up jobs created mid-run, `run view --attempt` and `--exit-status`, `--log-failed` with `--job`, `run download --pattern`, empty selectors no longer widen reruns\n- Releases and search: `--notes-from-tag`, `release delete-asset`, tag names validated early, fewer requests per asset, `--include-prs`, `--merged`, stars/forks sorts\n- Pagination: filtered lists continue past empty server pages; path-filtered commit history and timelines return the requested window\n- `gt api`: `name[]` and `name[key]` fields, correct `{branch}` encoding in query strings, `--slurp` never leaves a partial file, `--dry-run --jq` filters the report\n- Auth and config: `--verify` accepts repository-only tokens, `auth status --active`, `auth switch` checks the stored credential, `alias set NAME -` reads stdin, empty `GITEA_CLI_PAGER` disables paging\n- General: jq is validated before any request, `--select` keeps `--sudo`/`--cwd`/`--remote`, connection timeouts exit 1, blank `--host` is rejected\n- Extensions and skills: skills install with all their files, `--unpin` clears pins, `extension upgrade/remove` accept `OWNER/REPO`, `--compat-gh` sets `GH_PATH`\n- Misc: `status --org/--exclude`, `notification unpin --all` only touches pinned threads, `team edit` validates first, `wiki edit` refuses stale overwrites\n\nReviewed-on: https://gitea.com/gitea/cli/pulls/149\nCo-authored-by: silverwind <redacted@example.invalid>\n",
           "tree": {
-            "url": "https://gitea.com/api/v1/repos/gitea/cli/git/trees/2904350e8f85b593d6fe2315aaa2562cd79244ab5063c75bea96bc05f9baf9d6",
-            "sha": "2904350e8f85b593d6fe2315aaa2562cd79244ab5063c75bea96bc05f9baf9d6",
-            "created": "2026-12-12T04:33:44Z"
+            "url": "https://gitea.com/api/v1/repos/gitea/cli/git/trees/8c3d3237bdedbd5ee01bf0652489b5383ac47f7619f62dc591b44bc423c484f6",
+            "sha": "8c3d3237bdedbd5ee01bf0652489b5383ac47f7619f62dc591b44bc423c484f6",
+            "created": "2026-12-18T22:51:01Z"
           },
           "verification": {
             "verified": false,
@@ -44,55 +44,955 @@
           }
         },
         "author": {
-          "id": 1,
-          "login": "lunny",
+          "id": 2021,
+          "login": "silverwind",
           "type": "User",
           "source_id": 0,
-          "full_name": "Lunny Xiao",
+          "full_name": "",
           "email": "redacted@example.invalid",
-          "avatar_url": "https://gitea.com/avatars/5739143ce171af62d1ff0baa027dacfd5e5ffe9c28b7b92fc4ed02d952ab1cc3",
-          "html_url": "https://gitea.com/lunny",
+          "avatar_url": "https://gitea.com/avatars/a21c1db8b4934f6c674229dc96ad7897",
+          "html_url": "https://gitea.com/silverwind",
           "active": false,
-          "location": "Silicon Valley",
-          "website": "https://gitea.com",
+          "location": "",
+          "website": "",
           "description": "",
-          "followers_count": 117,
-          "following_count": 96,
-          "starred_repos_count": 365,
-          "username": "lunny"
+          "followers_count": 1,
+          "following_count": 1,
+          "starred_repos_count": 30,
+          "username": "silverwind"
         },
         "committer": {
-          "id": 1,
-          "login": "lunny",
+          "id": 173651,
+          "login": "bircni",
           "type": "User",
           "source_id": 0,
-          "full_name": "Lunny Xiao",
+          "full_name": "bircni",
           "email": "redacted@example.invalid",
-          "avatar_url": "https://gitea.com/avatars/5739143ce171af62d1ff0baa027dacfd5e5ffe9c28b7b92fc4ed02d952ab1cc3",
-          "html_url": "https://gitea.com/lunny",
+          "avatar_url": "https://gitea.com/avatars/9b753b6bef510146768e173e70a1a3904a76262c3a0b95e6579d06976650f3d4",
+          "html_url": "https://gitea.com/bircni",
           "active": false,
-          "location": "Silicon Valley",
-          "website": "https://gitea.com",
+          "location": "",
+          "website": "",
           "description": "",
-          "followers_count": 117,
-          "following_count": 96,
-          "starred_repos_count": 365,
-          "username": "lunny"
+          "followers_count": 1,
+          "following_count": 2,
+          "starred_repos_count": 2,
+          "username": "bircni"
         },
         "parents": [
           {
-            "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/f74831827f474273d465a66da62a8393f8c7c9961007ed22cf8d51d71813d0aa",
-            "sha": "f74831827f474273d465a66da62a8393f8c7c9961007ed22cf8d51d71813d0aa",
+            "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/14688deb2e19c73054e4c95fb3311911e49814b6ea3ae18ffa77b59bfa602c7d",
+            "sha": "14688deb2e19c73054e4c95fb3311911e49814b6ea3ae18ffa77b59bfa602c7d",
             "created": "0001-01-01T00:00:00Z"
           }
         ],
         "files": [
           {
+            "filename": "internal/services/commits_test.go",
+            "status": "added"
+          },
+          {
+            "filename": "docs/example-workflows.md",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/action_jobs.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/action_logs.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/action_logs_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/action_runs.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/action_runs_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/action_values.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/action_values_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/actions.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/actions_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/api.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/api_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/app.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/app_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/args.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/artifacts.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/artifacts_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/auth.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/auth_accounts.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/auth_login.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/auth_status.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/auth_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/branches.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/branches_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/browse.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/browse_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/checkout.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/checkout_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/clone_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/comments.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/comments_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/commits.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/commits_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/completion.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/completion_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/config.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/config_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/diff_filter.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/diff_review.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/diff_review_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/discussion_search.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/discussion_search_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/discussion_view.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/discussion_view_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/doctor.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/doctor_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/download.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/dry_run.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/dry_run_writes_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/error_json.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/error_json_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/errors.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/errors_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/extension_commands.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/extension_install.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/extensions.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/extensions_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/gh_shim.go",
+            "status": "modified"
+          },
+          {
             "filename": "internal/app/git_credentials.go",
             "status": "modified"
           },
           {
+            "filename": "internal/app/git_credentials_integration_test.go",
+            "status": "modified"
+          },
+          {
             "filename": "internal/app/git_credentials_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/gpg_keys.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/gpg_keys_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/help_topics.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/helpers_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/human_output.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/human_output_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/issue_edit.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/issue_edit_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/issues.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/issues_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/label_export.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/label_export_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/labelfile_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/labels.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/list_select.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/list_select_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/metadata_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/milestone_issues.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/notifications.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/notifications_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/owner_scope.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/packages.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/packages_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/project.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/project_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/project_workflow_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/prompts.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/pull_backport_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/pull_clean.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/pull_clean_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/pull_closed_lookup_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/pull_create.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/pull_create_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/pull_edit.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/pull_edit_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/pull_list_local.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/pull_mutations.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/pull_mutations_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/pull_options_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/pull_review.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/pull_review_form_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/pull_review_lifecycle.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/pull_review_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/pulls.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/pulls_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/ref.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/ref_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/release_assets.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/release_assets_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/release_run_api_integration_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/releases.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/releases_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/repo_clone.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/repo_create.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/repo_create_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/repo_edit.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/repo_edit_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/repo_mutations.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/repo_mutations_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/repo_sync.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/repo_sync_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/repos.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/repos_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/run_view_options_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/runners_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/search.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/skill_command_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/skill_install.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/skill_list.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/skill_source.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/ssh_keys.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/ssh_keys_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/status.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/status_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/tags_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/target.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/target_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/teams.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/teams_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/time.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/time_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/validation_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/wiki.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/app/wiki_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/auth/gitcredential.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/auth/gitcredential_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/auth/oauth.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/clierr/errors.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/extensions/extensions.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/extensions/extensions_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/git/backport.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/git/backport_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/git/branch.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/git/branch_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/git/checkout.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/git/checkout_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/git/clean.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/git/reads.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/git/reads_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/git/runner_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/git/sync_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/action_logs.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/action_logs_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/action_runs.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/actions.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/actions_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/activity.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/attachments.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/attachments_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/branches.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/checks.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/checks_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/commits.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/helpers.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/identity.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/identity_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/issue_create_selectables.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/issue_labels_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/issues_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/label_selection.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/metadata.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/milestone_selection.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/milestone_selection_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/notifications.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/notifications_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/pagination_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/poll_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/project_manage.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/pull_create_selectables.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/pulls.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/pulls_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/raw.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/releases.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/releases_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/repositories.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/reviews.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/reviews_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/search.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/search_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/status.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/tags.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/teams.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/teams_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/timeline.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/timeline_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/services/wiki.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/skills/skills.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/terminal/form_fields_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/terminal/issue_form.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/terminal/issue_form_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/terminal/milestone_form_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/terminal/output.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/terminal/output_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/terminal/release_form.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/terminal/release_form_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/terminal/review_form.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/terminal/review_form_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/terminal/template.go",
+            "status": "modified"
+          },
+          {
+            "filename": "internal/terminal/template_test.go",
+            "status": "modified"
+          },
+          {
+            "filename": "skills/gt/SKILL.md",
+            "status": "modified"
+          },
+          {
+            "filename": "skills/gt/references/api.md",
+            "status": "modified"
+          },
+          {
+            "filename": "skills/gt/references/automation.md",
+            "status": "modified"
+          },
+          {
+            "filename": "skills/gt/references/monitoring.md",
+            "status": "modified"
+          },
+          {
+            "filename": "skills/gt/references/resources.md",
+            "status": "modified"
+          },
+          {
+            "filename": "skills/gt/references/search.md",
             "status": "modified"
           }
         ],

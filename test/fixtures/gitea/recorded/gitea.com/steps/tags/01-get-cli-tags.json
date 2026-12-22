@@ -6,9 +6,33 @@
   "response": {
     "status": 200,
     "headers": {
-      "x-total-count": "8"
+      "x-total-count": "10"
     },
     "body": [
+      {
+        "name": "v2.3.0",
+        "message": "fix: correct PR selection, pagination and assorted command bugs (#149)\n\nFixes a batch of command bugs and adds a few opt-in options. Existing defaults, output formats and exit codes stay as they are.\n\n- PR selection: follows Git's push destination (`@{push}`, `pushRemote`, `remote.pushDefault`), so fork clones pick their own PR; the default branch no longer matches old merged PRs\n- `pr create`: checks for an existing open PR before pushing, computes `--fill` defaults against the selected base remote, keeps the commit body with `--fill --title`, `--web` opens a prefilled form\n- `pr merge`/`close -d`: only delete the PR's own branch, keep branches when the merged head can't be verified, warn about unpushed local commits, suggest `--auto` or `update-branch` when Gitea refuses\n- `pr checkout`: sets the branch's push remote, adds `--force` (asks before discarding commits); `pr clean` spares branches of other open PRs; `pr backport` handles fast-forward merges and stops on failed picks\n- `pr view`/`list`/`edit`: additions and deletions, no false \"conflicts\" while Gitea is checking, `--draft=false` excludes drafts, edits never write through an issue number, new `pr diff --patch`\n- Reviews and comments: interactive review defaults to Comment, reviews are pinned to the shown commit, approvals on closed PRs are refused early, `--create-if-none`\n- Issues and labels: incremental label and assignee edits so concurrent changes survive, `--mention`, `label clone`, blank milestone deadlines no longer become overdue\n- Repos: `repo create --source` refuses subdirectories, `repo fork --add-remote` reuses an existing fork remote, `repo rename` leaves foreign push URLs alone, `browse --blame`\n- Actions: `--follow` picks up jobs created mid-run, `run view --attempt` and `--exit-status`, `--log-failed` with `--job`, `run download --pattern`, empty selectors no longer widen reruns\n- Releases and search: `--notes-from-tag`, `release delete-asset`, tag names validated early, fewer requests per asset, `--include-prs`, `--merged`, stars/forks sorts\n- Pagination: filtered lists continue past empty server pages; path-filtered commit history and timelines return the requested window\n- `gt api`: `name[]` and `name[key]` fields, correct `{branch}` encoding in query strings, `--slurp` never leaves a partial file, `--dry-run --jq` filters the report\n- Auth and config: `--verify` accepts repository-only tokens, `auth status --active`, `auth switch` checks the stored credential, `alias set NAME -` reads stdin, empty `GITEA_CLI_PAGER` disables paging\n- General: jq is validated before any request, `--select` keeps `--sudo`/`--cwd`/`--remote`, connection timeouts exit 1, blank `--host` is rejected\n- Extensions and skills: skills install with all their files, `--unpin` clears pins, `extension upgrade/remove` accept `OWNER/REPO`, `--compat-gh` sets `GH_PATH`\n- Misc: `status --org/--exclude`, `notification unpin --all` only touches pinned threads, `team edit` validates first, `wiki edit` refuses stale overwrites\n\nReviewed-on: https://gitea.com/gitea/cli/pulls/149\nCo-authored-by: silverwind <redacted@example.invalid>\n",
+        "id": "966f83398632c26e6e62cb85d6dcd9e61d16b258ca1858207957dd5061074878",
+        "commit": {
+          "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/966f83398632c26e6e62cb85d6dcd9e61d16b258ca1858207957dd5061074878",
+          "sha": "966f83398632c26e6e62cb85d6dcd9e61d16b258ca1858207957dd5061074878",
+          "created": "2026-12-18T22:51:01Z"
+        },
+        "zipball_url": "https://gitea.com/gitea/cli/archive/v2.3.0.zip",
+        "tarball_url": "https://gitea.com/gitea/cli/archive/v2.3.0.tar.gz"
+      },
+      {
+        "name": "v2.2.0",
+        "message": "fix: count running and custom commit statuses as pending (#140)\n\nGitea 29 adds the `running` commit status state and accepts custom states, and its combined status counts both as pending (https://github.com/go-gitea/gitea/pull/40396). gt counted every state other than pending, success and skipped as failing, so `gt pr checks` and `gt commit status` exited 1 while CI was still running. gt now follows Gitea's rule: error, failure and warning fail, success and skipped pass, and anything else is pending.\n\nAlso drops the dry-run status of the unadopted repositories API, which Gitea 29 removes (https://github.com/go-gitea/gitea/pull/40181), and lets `gt auth login --scopes` take the new `read:commitstatus` and `write:commitstatus` scopes (https://github.com/go-gitea/gitea/pull/40144).\n\n---------\n\nCo-authored-by: Lunny Xiao <redacted@example.invalid>\nReviewed-on: https://gitea.com/gitea/cli/pulls/140\nReviewed-by: Lunny Xiao <redacted@example.invalid>\n",
+        "id": "51e2be270024471ea63b698e641d04d2f459607187987bc0d98fd70704ad8b10",
+        "commit": {
+          "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/51e2be270024471ea63b698e641d04d2f459607187987bc0d98fd70704ad8b10",
+          "sha": "51e2be270024471ea63b698e641d04d2f459607187987bc0d98fd70704ad8b10",
+          "created": "2026-12-16T10:42:24Z"
+        },
+        "zipball_url": "https://gitea.com/gitea/cli/archive/v2.2.0.zip",
+        "tarball_url": "https://gitea.com/gitea/cli/archive/v2.2.0.tar.gz"
+      },
       {
         "name": "v2.1.0",
         "message": "feat: add gt skill to install agent skills from repositories (preview) (#59)\n\nCo-authored-by: Lunny Xiao <redacted@example.invalid>\n",
@@ -20,30 +44,6 @@
         },
         "zipball_url": "https://gitea.com/gitea/cli/archive/v2.1.0.zip",
         "tarball_url": "https://gitea.com/gitea/cli/archive/v2.1.0.tar.gz"
-      },
-      {
-        "name": "v2.0.0",
-        "message": "fix: fix issue, pull request, commit and status edge cases (#120)\n\n`gt issue create --blocked-by/--blocking` created the issue and then failed on a missing dependency; missing issues are now refused first. Pin, unpin and unlock acted again on items already in that state; like lock and gh, they now report it and change nothing, and issue and pull request JSON gains `locked` (and `pinned` for pull requests). Merging a pull request blocked by an open dependency surfaced a bare server error; it now names the blocking issues, and `gt pr view` tells a deleted head branch or open blockers apart from conflicts. `gt pr checks --required` named the head branch instead of the base branch. `gt commit pr` printed nothing without `--json` and failed on abbreviated SHAs. `gt status --json` printed `mentions: null`. `gt pr review --pending` named the wrong flag in its body error, `gt pr review reply` checked an empty body only after a request, and `gt time cancel` asked to discard a stopwatch that was not running.\n\nReviewed-on: https://gitea.com/gitea/cli/pulls/120\n",
-        "id": "2c36ce96a1efd1bcd06264b2f62160c49feb6fe32705c78264c45c8bd3442d25",
-        "commit": {
-          "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/2c36ce96a1efd1bcd06264b2f62160c49feb6fe32705c78264c45c8bd3442d25",
-          "sha": "2c36ce96a1efd1bcd06264b2f62160c49feb6fe32705c78264c45c8bd3442d25",
-          "created": "2026-11-18T20:14:31Z"
-        },
-        "zipball_url": "https://gitea.com/gitea/cli/archive/v2.0.0.zip",
-        "tarball_url": "https://gitea.com/gitea/cli/archive/v2.0.0.tar.gz"
-      },
-      {
-        "name": "v1.2.0",
-        "message": "feat: add --admin, --match-head-commit, --disable-auto, --required and --fill-first/--fill-verbose to the pr commands (#97)\n\n`gh pr merge`, `checks` and `create` have options that `gt pr` lacked:\n\n- `gt pr merge --admin` merges past the branch protection (Gitea's `force_merge`, for those who administer the repository). `--match-head-commit SHA` merges only while the head is still that commit and fails with the `head_mismatch` exit status otherwise, so a push after the review is not merged unseen. `--disable-auto` cancels the merge that `--auto` scheduled and merges nothing; with none scheduled it says so.\n- `gt pr checks --required` shows and awaits only the checks that the protection rule of the base branch requires (`effective_branch_protection_name`, then its `status_check_contexts`, where `*` and `?` match). A flaky optional check no longer holds `--watch` back, and a branch that requires none has nothing to show.\n- `gt pr create --fill-first` takes the title and body from the first commit of the branch whatever their number; `--fill-verbose` takes the body from the full message of every commit, oldest first. `--fill` is unchanged. `--fill`, `--fill-first` and `--fill-verbose` cannot be combined, like gh.\n\n`gh pr checks --fail-fast` is not added: `gt pr checks --watch` already stops at the first failure.\n\nTested against fake servers, and on the disposable Gitea 28 instance by three integration tests: a merge with a moved head, an administrator merging past a protection that wants an approval, a scheduled merge that is canceled and then does not happen, required against optional checks with `--watch`, and `--fill-first` and `--fill-verbose` from a real clone. The test of the cancel showed that Gitea answers a cancel with nothing scheduled with the same bare 404 as for a missing pull request, which the code now reads as \"nothing scheduled\".\n\n---------\n\nCo-authored-by: bircni <redacted@example.invalid>\nReviewed-on: https://gitea.com/gitea/cli/pulls/97\nReviewed-by: bircni <redacted@example.invalid>\nCo-authored-by: Lunny Xiao <redacted@example.invalid>\n",
-        "id": "44a4491137259f2bae2be355137e5118749f3bd74e3bc74066cdfb65d85f390d",
-        "commit": {
-          "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/44a4491137259f2bae2be355137e5118749f3bd74e3bc74066cdfb65d85f390d",
-          "sha": "44a4491137259f2bae2be355137e5118749f3bd74e3bc74066cdfb65d85f390d",
-          "created": "2026-11-09T22:17:44Z"
-        },
-        "zipball_url": "https://gitea.com/gitea/cli/archive/v1.2.0.zip",
-        "tarball_url": "https://gitea.com/gitea/cli/archive/v1.2.0.tar.gz"
       }
     ]
   }

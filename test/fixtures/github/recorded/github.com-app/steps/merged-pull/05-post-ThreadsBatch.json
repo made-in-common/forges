@@ -6,42 +6,42 @@
     "variables": {
       "o0": "h3js",
       "n0": "h3",
-      "k0": 1722,
+      "k0": 1740,
       "o1": "h3js",
       "n1": "h3",
-      "k1": 1721,
+      "k1": 1739,
       "o2": "h3js",
       "n2": "h3",
-      "k2": 1720,
+      "k2": 1738,
       "o3": "h3js",
       "n3": "h3",
-      "k3": 1717,
+      "k3": 1737,
       "o4": "h3js",
       "n4": "h3",
-      "k4": 1716,
+      "k4": 1734,
       "o5": "h3js",
       "n5": "h3",
-      "k5": 1713,
+      "k5": 1732,
       "o6": "h3js",
       "n6": "h3",
-      "k6": 1712,
+      "k6": 1731,
       "o7": "h3js",
       "n7": "h3",
-      "k7": 1711,
+      "k7": 1729,
       "o8": "h3js",
       "n8": "h3",
-      "k8": 1709,
+      "k8": 1727,
       "o9": "h3js",
       "n9": "h3",
-      "k9": 1708
+      "k9": 1726
     }
   },
   "response": {
     "status": 200,
     "headers": {
       "x-ratelimit-limit": "5000",
-      "x-ratelimit-remaining": "4993",
-      "x-ratelimit-reset": "1797286140",
+      "x-ratelimit-remaining": "4996",
+      "x-ratelimit-reset": "1797857948",
       "x-ratelimit-resource": "graphql"
     },
     "body": {
@@ -49,27 +49,27 @@
         "t0": {
           "issueOrPullRequest": {
             "__typename": "PullRequest",
-            "id": "PR_kwDOErHI988AAAABWCkgtw",
-            "number": 1722,
-            "title": "perf(node): avoid `FastResponse` materialization when merging staged headers",
-            "body": "Closes #1715 (header merge). The per-event cookie cache, the second part of #1715, moves to #1723.\n\nWhen `prepareResponse` merges staged `event.res.headers` into a `Response` returned by a handler, it read `val.body`. On Node, srvx's `NodeResponse` then builds the native `Response`, which caused two problems:\n\n- Merged responses were sent with chunked encoding instead of `content-length`, and this path was much slower (see below).\n- A module-level `FastResponse` returned together with staged headers failed on its 2nd request (`ERR_INVALID_STATE: ReadableStream is locked`), and the connection was dropped.\n\n### Changes\n\n- Bump `srvx` from `^1.0.9` to `^1.0.10`. 1.0.10 adds the internal `NodeResponse._withHeaders(headers, nullBody?)` (h3js/srvx#387).\n- The merge branch of `prepareResponse` calls `val._withHeaders?.(mergedHeaders, stripBody)` when the method exists. Otherwise it uses the existing `new FastResponse(...)` code, which still covers native `Response`, older srvx and non-Node runtimes.\n- h3 keeps its merge rules: `set-cookie`, `server-timing` and `vary` are still appended (#1622, #1685).\n- The HEAD-strip branch is unchanged.\n- Bundle budgets go up by the measured +48 B: H3Core 8062 → 8110 B, defineHandler 7222 → 7270 B.\n- The lockfile also moves `h3-nightly`, a dev dependency pinned to `latest` that pnpm re-resolves whenever the lockfile is updated.\n\n### Performance\n\nSetup: Node 24.22, `node:http` + `toNodeHandler`, server pinned to one core, oha with 32 connections for 6 s per run, 3 alternating rounds of `main` (d2c01642) vs this branch. A middleware stages `x-staged: 1`, and handlers return a `FastResponse`. Throughput in req/s, median of the 3 rounds (range in parentheses):\n\n| route | main | this PR | change |\n|---|---:|---:|---:|\n| `FastResponse` 2 KB + staged header | 18.5k (17.2–19.2k) | 29.7k (25.7–29.8k) | **+60%** |\n| `FastResponse` 50 KB + staged header | 10.0k (8.3–10.5k) | 16.7k (14.9–17.7k) | **+68%** |\n| same 2 KB, + `setCookie()` | 17.6k (16.0–18.8k) | 27.6k (23.1–27.7k) | **+57%** |\n| control: string return, no staged headers | 32.5k (30.6–33.1k) | 34.4k (29.4–34.5k) | noise |\n\nThe gain applies on Node to routes that return a `Response` and also have staged headers (CORS, `setCookie`, route-rule headers, cached/ISR pages in Nitro). Handlers that return strings or JSON, and Bun, Deno and Workers, are unaffected.\n\nWire output for `GET /res2k` with a staged header:\n\n```\nmain:     transfer-encoding: chunked\nthis PR:  content-length: 2048\n```\n\n### Tests (`test/app.test.ts`)\n\nAll four failed before this change:\n\n- A reused `FastResponse` with staged headers is served on repeated requests (web and node).\n- Node: a merged GET response sends `content-length` and the implicit `content-type`, not chunked.\n- Node: on HEAD, the stream body of a merged response is released (cancelled).\n- Staged `server-timing` and `set-cookie` are appended to a returned `FastResponse`'s own values.\n\n`pnpm test` passes: lint, typecheck, and 3516 tests with coverage.\n\n🤖 Generated with AI assistant\n",
+            "id": "PR_kwDOErHI988AAAABYE0MeA",
+            "number": 1740,
+            "title": "fix(validate): preserve null returned by a custom validator",
+            "body": "A custom validator can return a transformed value. When that value was explicitly `null`, the validation helper returned the original input instead. Keep `null` as the validated result and retain the existing pass-through behavior for `true` and `undefined`.\r\n\r\nVerified with the validation, handler, and router suites (87 tests), TypeScript, and lint and formatting on the changed files.\r\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n- **Bug Fixes**\n  - Custom validators can return values such as `null` without those results being replaced by the original input. Synchronous and asynchronous body validation preserve `null` in the response as `{ value: null }`.\n- **Documentation**\n  - Clarified how validation results are handled: `true` or `undefined` returns the parsed input, `false` triggers validation failure, and other results are returned directly.\n- **Tests**\n  - Added coverage for preserving `null` from synchronous and asynchronous validators.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
             "state": "MERGED",
             "isDraft": false,
-            "createdAt": "2026-12-11T11:32:14Z",
-            "updatedAt": "2026-12-11T11:53:18Z",
-            "closedAt": "2026-12-11T11:53:16Z",
-            "mergedAt": "2026-12-11T11:53:16Z",
-            "url": "https://github.com/h3js/h3/pull/1722",
+            "createdAt": "2026-12-18T16:13:51Z",
+            "updatedAt": "2026-12-18T23:09:51Z",
+            "closedAt": "2026-12-18T23:09:51Z",
+            "mergedAt": "2026-12-18T23:09:50Z",
+            "url": "https://github.com/h3js/h3/pull/1740",
             "locked": false,
             "author": {
               "__typename": "User",
-              "login": "pi0x",
-              "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?u=880c7e98a9e910cc2184cf6ed383350bed41cb08&v=4",
-              "url": "https://github.com/pi0x",
-              "databaseId": 286783767,
-              "name": "pi0x"
+              "login": "obaseyi2",
+              "avatarUrl": "https://avatars.githubusercontent.com/u/190392151?u=8aecb6057de2255263ae79689ad6dd11b9db5af4&v=4",
+              "url": "https://github.com/obaseyi2",
+              "databaseId": 190392151,
+              "name": "Akinfenwa Obaseyi"
             },
-            "authorAssociation": "COLLABORATOR",
+            "authorAssociation": "CONTRIBUTOR",
             "mergedBy": {
               "__typename": "User",
               "login": "pi0",
@@ -82,20 +82,26 @@
               "nodes": []
             },
             "labels": {
-              "nodes": []
+              "nodes": [
+                {
+                  "name": "bug",
+                  "color": "d73a4a",
+                  "description": "Something isn't working"
+                }
+              ]
             },
             "comments": {
-              "totalCount": 4
+              "totalCount": 1
             },
             "participants": {
               "nodes": [
                 {
                   "__typename": "User",
-                  "login": "pi0x",
-                  "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?u=880c7e98a9e910cc2184cf6ed383350bed41cb08&v=4",
-                  "url": "https://github.com/pi0x",
-                  "databaseId": 286783767,
-                  "name": "pi0x"
+                  "login": "obaseyi2",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/190392151?u=8aecb6057de2255263ae79689ad6dd11b9db5af4&v=4",
+                  "url": "https://github.com/obaseyi2",
+                  "databaseId": 190392151,
+                  "name": "Akinfenwa Obaseyi"
                 },
                 {
                   "__typename": "User",
@@ -104,28 +110,241 @@
                   "url": "https://github.com/pi0",
                   "databaseId": 5158436,
                   "name": "Pooya Parsa"
+                },
+                {
+                  "__typename": "User",
+                  "login": "pi0x",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?u=880c7e98a9e910cc2184cf6ed383350bed41cb08&v=4",
+                  "url": "https://github.com/pi0x",
+                  "databaseId": 286783767,
+                  "name": "pi0x"
                 }
               ]
             },
             "milestone": null,
             "viewerSubscription": "UNSUBSCRIBED",
-            "headRefName": "perf/fast-response-with-headers",
-            "headRefOid": "2e073e40a70ee2d2946ca9eead7e555abb8d4a4a",
+            "headRefName": "fix/validator-null-result",
+            "headRefOid": "9e93af186d9702c94a3235da52f98b352a68934d",
             "baseRefName": "main",
-            "baseRefOid": "d2c016422577bbfbd10aaedf74245b87720b0ba1",
+            "baseRefOid": "ce221eac342d83b63cc7e731f4aac569b9154751",
             "headRepository": {
-              "databaseId": 313641207,
+              "databaseId": 1455007668,
               "name": "h3",
               "owner": {
-                "login": "h3js"
+                "login": "obaseyi2"
               }
             },
             "mergeCommit": {
-              "oid": "7c2c9a2f9af97495b9245e9cfa0540fa67de1a2f"
+              "oid": "3d0a43c09327ae8bd3f289b8e23d642c411efefc"
             },
-            "additions": 124,
-            "deletions": 29,
-            "changedFiles": 5,
+            "additions": 24,
+            "deletions": 5,
+            "changedFiles": 4,
+            "commits": {
+              "totalCount": 2,
+              "nodes": [
+                {
+                  "commit": {
+                    "statusCheckRollup": {
+                      "state": "SUCCESS",
+                      "contexts": {
+                        "totalCount": 3,
+                        "checkRunCountsByState": [
+                          {
+                            "state": "ACTION_REQUIRED",
+                            "count": 0
+                          },
+                          {
+                            "state": "CANCELLED",
+                            "count": 0
+                          },
+                          {
+                            "state": "COMPLETED",
+                            "count": 0
+                          },
+                          {
+                            "state": "FAILURE",
+                            "count": 0
+                          },
+                          {
+                            "state": "IN_PROGRESS",
+                            "count": 0
+                          },
+                          {
+                            "state": "NEUTRAL",
+                            "count": 0
+                          },
+                          {
+                            "state": "PENDING",
+                            "count": 0
+                          },
+                          {
+                            "state": "QUEUED",
+                            "count": 0
+                          },
+                          {
+                            "state": "SKIPPED",
+                            "count": 0
+                          },
+                          {
+                            "state": "STALE",
+                            "count": 0
+                          },
+                          {
+                            "state": "STARTUP_FAILURE",
+                            "count": 0
+                          },
+                          {
+                            "state": "SUCCESS",
+                            "count": 3
+                          },
+                          {
+                            "state": "TIMED_OUT",
+                            "count": 0
+                          },
+                          {
+                            "state": "WAITING",
+                            "count": 0
+                          }
+                        ],
+                        "statusContextCountsByState": [
+                          {
+                            "state": "EXPECTED",
+                            "count": 0
+                          },
+                          {
+                            "state": "ERROR",
+                            "count": 0
+                          },
+                          {
+                            "state": "FAILURE",
+                            "count": 0
+                          },
+                          {
+                            "state": "PENDING",
+                            "count": 0
+                          },
+                          {
+                            "state": "SUCCESS",
+                            "count": 0
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "reviewRequests": {
+              "nodes": []
+            },
+            "timelineItems": {
+              "nodes": [
+                {
+                  "createdAt": "2026-12-18T16:13:52Z",
+                  "requestedReviewer": {
+                    "__typename": "User",
+                    "login": "pi0"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "t1": {
+          "issueOrPullRequest": {
+            "__typename": "PullRequest",
+            "id": "PR_kwDOErHI988AAAABYEvP1g",
+            "number": 1739,
+            "title": "fix(sse): handle thenables returned by onClosed",
+            "body": "`EventStream.onClosed` handled rejected native promises, but ignored promise-like return values. Resolve the callback result before attaching rejection handling so a rejected thenable follows the same cleanup path as a rejected native promise.\n\nVerified with the SSE unit and integration suites (54 tests), TypeScript, and lint and formatting on the changed files.\r\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Improved handling of promise-like results from event-stream close callbacks. Rejections from these callbacks are now handled consistently, including when the callback returns a thenable rather than a native promise.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+            "state": "MERGED",
+            "isDraft": false,
+            "createdAt": "2026-12-18T16:08:56Z",
+            "updatedAt": "2026-12-18T23:09:59Z",
+            "closedAt": "2026-12-18T23:08:32Z",
+            "mergedAt": "2026-12-18T23:08:32Z",
+            "url": "https://github.com/h3js/h3/pull/1739",
+            "locked": false,
+            "author": {
+              "__typename": "User",
+              "login": "obaseyi2",
+              "avatarUrl": "https://avatars.githubusercontent.com/u/190392151?u=8aecb6057de2255263ae79689ad6dd11b9db5af4&v=4",
+              "url": "https://github.com/obaseyi2",
+              "databaseId": 190392151,
+              "name": "Akinfenwa Obaseyi"
+            },
+            "authorAssociation": "CONTRIBUTOR",
+            "mergedBy": {
+              "__typename": "User",
+              "login": "pi0",
+              "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
+              "url": "https://github.com/pi0",
+              "databaseId": 5158436,
+              "name": "Pooya Parsa"
+            },
+            "assignees": {
+              "nodes": []
+            },
+            "labels": {
+              "nodes": [
+                {
+                  "name": "bug",
+                  "color": "d73a4a",
+                  "description": "Something isn't working"
+                }
+              ]
+            },
+            "comments": {
+              "totalCount": 2
+            },
+            "participants": {
+              "nodes": [
+                {
+                  "__typename": "User",
+                  "login": "obaseyi2",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/190392151?u=8aecb6057de2255263ae79689ad6dd11b9db5af4&v=4",
+                  "url": "https://github.com/obaseyi2",
+                  "databaseId": 190392151,
+                  "name": "Akinfenwa Obaseyi"
+                },
+                {
+                  "__typename": "User",
+                  "login": "pi0",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
+                  "url": "https://github.com/pi0",
+                  "databaseId": 5158436,
+                  "name": "Pooya Parsa"
+                },
+                {
+                  "__typename": "User",
+                  "login": "pi0x",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?u=880c7e98a9e910cc2184cf6ed383350bed41cb08&v=4",
+                  "url": "https://github.com/pi0x",
+                  "databaseId": 286783767,
+                  "name": "pi0x"
+                }
+              ]
+            },
+            "milestone": null,
+            "viewerSubscription": "UNSUBSCRIBED",
+            "headRefName": "fix/event-stream-close-thenables",
+            "headRefOid": "47be2d38100cc97d74ee0f2e1807d4ae054491bb",
+            "baseRefName": "main",
+            "baseRefOid": "ce221eac342d83b63cc7e731f4aac569b9154751",
+            "headRepository": {
+              "databaseId": 1455007668,
+              "name": "h3",
+              "owner": {
+                "login": "obaseyi2"
+              }
+            },
+            "mergeCommit": {
+              "oid": "c31bf44547afc48d9857d51736af3d78d5729b61"
+            },
+            "additions": 14,
+            "deletions": 4,
+            "changedFiles": 2,
             "commits": {
               "totalCount": 1,
               "nodes": [
@@ -151,404 +370,6 @@
                           {
                             "state": "FAILURE",
                             "count": 0
-                          },
-                          {
-                            "state": "IN_PROGRESS",
-                            "count": 0
-                          },
-                          {
-                            "state": "NEUTRAL",
-                            "count": 0
-                          },
-                          {
-                            "state": "PENDING",
-                            "count": 0
-                          },
-                          {
-                            "state": "QUEUED",
-                            "count": 0
-                          },
-                          {
-                            "state": "SKIPPED",
-                            "count": 0
-                          },
-                          {
-                            "state": "STALE",
-                            "count": 0
-                          },
-                          {
-                            "state": "STARTUP_FAILURE",
-                            "count": 0
-                          },
-                          {
-                            "state": "SUCCESS",
-                            "count": 8
-                          },
-                          {
-                            "state": "TIMED_OUT",
-                            "count": 0
-                          },
-                          {
-                            "state": "WAITING",
-                            "count": 0
-                          }
-                        ],
-                        "statusContextCountsByState": [
-                          {
-                            "state": "EXPECTED",
-                            "count": 0
-                          },
-                          {
-                            "state": "ERROR",
-                            "count": 0
-                          },
-                          {
-                            "state": "FAILURE",
-                            "count": 0
-                          },
-                          {
-                            "state": "PENDING",
-                            "count": 0
-                          },
-                          {
-                            "state": "SUCCESS",
-                            "count": 0
-                          }
-                        ]
-                      }
-                    }
-                  }
-                }
-              ]
-            },
-            "reviewRequests": {
-              "nodes": []
-            },
-            "timelineItems": {
-              "nodes": [
-                {
-                  "createdAt": "2026-12-11T11:32:15Z",
-                  "requestedReviewer": {
-                    "__typename": "User",
-                    "login": "pi0"
-                  }
-                }
-              ]
-            }
-          }
-        },
-        "t1": {
-          "issueOrPullRequest": {
-            "__typename": "PullRequest",
-            "id": "PR_kwDOErHI988AAAABWCcFVw",
-            "number": 1721,
-            "title": "types: drop redundant type assertions and annotations",
-            "body": "Drops casts, `!` and local annotations TypeScript already infers; no runtime or .d.ts change.\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Refactor**\n  * Simplified internal type handling across request, response, middleware, caching, and other processing paths.\n  * Runtime behavior and public APIs remain unchanged; there are no end-user-visible changes.\n  * No new features or behavior changes are included in this release.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
-            "state": "MERGED",
-            "isDraft": false,
-            "createdAt": "2026-12-11T11:22:14Z",
-            "updatedAt": "2026-12-11T12:22:25Z",
-            "closedAt": "2026-12-11T12:20:35Z",
-            "mergedAt": "2026-12-11T12:20:35Z",
-            "url": "https://github.com/h3js/h3/pull/1721",
-            "locked": false,
-            "author": {
-              "__typename": "User",
-              "login": "DamianGlowala",
-              "avatarUrl": "https://avatars.githubusercontent.com/u/48835293?u=35e90ee7a0b11b84c26484c178bcecee8e77daa8&v=4",
-              "url": "https://github.com/DamianGlowala",
-              "databaseId": 48835293,
-              "name": "Damian Głowala"
-            },
-            "authorAssociation": "CONTRIBUTOR",
-            "mergedBy": {
-              "__typename": "User",
-              "login": "pi0",
-              "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
-              "url": "https://github.com/pi0",
-              "databaseId": 5158436,
-              "name": "Pooya Parsa"
-            },
-            "assignees": {
-              "nodes": []
-            },
-            "labels": {
-              "nodes": []
-            },
-            "comments": {
-              "totalCount": 3
-            },
-            "participants": {
-              "nodes": [
-                {
-                  "__typename": "User",
-                  "login": "DamianGlowala",
-                  "avatarUrl": "https://avatars.githubusercontent.com/u/48835293?u=35e90ee7a0b11b84c26484c178bcecee8e77daa8&v=4",
-                  "url": "https://github.com/DamianGlowala",
-                  "databaseId": 48835293,
-                  "name": "Damian Głowala"
-                },
-                {
-                  "__typename": "User",
-                  "login": "pi0",
-                  "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
-                  "url": "https://github.com/pi0",
-                  "databaseId": 5158436,
-                  "name": "Pooya Parsa"
-                },
-                {
-                  "__typename": "User",
-                  "login": "pi0x",
-                  "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?u=880c7e98a9e910cc2184cf6ed383350bed41cb08&v=4",
-                  "url": "https://github.com/pi0x",
-                  "databaseId": 286783767,
-                  "name": "pi0x"
-                }
-              ]
-            },
-            "milestone": null,
-            "viewerSubscription": "UNSUBSCRIBED",
-            "headRefName": "types/drop-redundant-assertions",
-            "headRefOid": "312574ad1520aa852d27e3161db185c68a3a2c5e",
-            "baseRefName": "main",
-            "baseRefOid": "7c2c9a2f9af97495b9245e9cfa0540fa67de1a2f",
-            "headRepository": {
-              "databaseId": 713540757,
-              "name": "h3",
-              "owner": {
-                "login": "DamianGlowala"
-              }
-            },
-            "mergeCommit": {
-              "oid": "d1dd86e5ed3ccacf4fe79070c8c4ab6df5d3067c"
-            },
-            "additions": 46,
-            "deletions": 57,
-            "changedFiles": 21,
-            "commits": {
-              "totalCount": 2,
-              "nodes": [
-                {
-                  "commit": {
-                    "statusCheckRollup": {
-                      "state": "SUCCESS",
-                      "contexts": {
-                        "totalCount": 8,
-                        "checkRunCountsByState": [
-                          {
-                            "state": "ACTION_REQUIRED",
-                            "count": 0
-                          },
-                          {
-                            "state": "CANCELLED",
-                            "count": 0
-                          },
-                          {
-                            "state": "COMPLETED",
-                            "count": 0
-                          },
-                          {
-                            "state": "FAILURE",
-                            "count": 0
-                          },
-                          {
-                            "state": "IN_PROGRESS",
-                            "count": 0
-                          },
-                          {
-                            "state": "NEUTRAL",
-                            "count": 0
-                          },
-                          {
-                            "state": "PENDING",
-                            "count": 0
-                          },
-                          {
-                            "state": "QUEUED",
-                            "count": 0
-                          },
-                          {
-                            "state": "SKIPPED",
-                            "count": 0
-                          },
-                          {
-                            "state": "STALE",
-                            "count": 0
-                          },
-                          {
-                            "state": "STARTUP_FAILURE",
-                            "count": 0
-                          },
-                          {
-                            "state": "SUCCESS",
-                            "count": 8
-                          },
-                          {
-                            "state": "TIMED_OUT",
-                            "count": 0
-                          },
-                          {
-                            "state": "WAITING",
-                            "count": 0
-                          }
-                        ],
-                        "statusContextCountsByState": [
-                          {
-                            "state": "EXPECTED",
-                            "count": 0
-                          },
-                          {
-                            "state": "ERROR",
-                            "count": 0
-                          },
-                          {
-                            "state": "FAILURE",
-                            "count": 0
-                          },
-                          {
-                            "state": "PENDING",
-                            "count": 0
-                          },
-                          {
-                            "state": "SUCCESS",
-                            "count": 0
-                          }
-                        ]
-                      }
-                    }
-                  }
-                }
-              ]
-            },
-            "reviewRequests": {
-              "nodes": []
-            },
-            "timelineItems": {
-              "nodes": [
-                {
-                  "createdAt": "2026-12-11T11:22:15Z",
-                  "requestedReviewer": {
-                    "__typename": "User",
-                    "login": "pi0"
-                  }
-                }
-              ]
-            }
-          }
-        },
-        "t2": {
-          "issueOrPullRequest": {
-            "__typename": "PullRequest",
-            "id": "PR_kwDOErHI988AAAABWBvkpg",
-            "number": 1720,
-            "title": "types: drop remaining `as any` casts",
-            "body": "Removes all 34 `as any` casts from `src`.\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Developer Experience**\n  * JSON-RPC handler configuration now requires an options object.\n  * `readRawBody` has clearer typing for text and byte-array results.\n* **Bug Fixes**\n  * Sessions verified using the legacy seal fallback are resealed when retrieved, in addition to sessions that reach the existing idle-window threshold.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
-            "state": "MERGED",
-            "isDraft": false,
-            "createdAt": "2026-12-11T10:32:53Z",
-            "updatedAt": "2026-12-11T10:55:25Z",
-            "closedAt": "2026-12-11T10:48:58Z",
-            "mergedAt": "2026-12-11T10:48:58Z",
-            "url": "https://github.com/h3js/h3/pull/1720",
-            "locked": false,
-            "author": {
-              "__typename": "User",
-              "login": "DamianGlowala",
-              "avatarUrl": "https://avatars.githubusercontent.com/u/48835293?u=35e90ee7a0b11b84c26484c178bcecee8e77daa8&v=4",
-              "url": "https://github.com/DamianGlowala",
-              "databaseId": 48835293,
-              "name": "Damian Głowala"
-            },
-            "authorAssociation": "CONTRIBUTOR",
-            "mergedBy": {
-              "__typename": "User",
-              "login": "pi0",
-              "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
-              "url": "https://github.com/pi0",
-              "databaseId": 5158436,
-              "name": "Pooya Parsa"
-            },
-            "assignees": {
-              "nodes": []
-            },
-            "labels": {
-              "nodes": []
-            },
-            "comments": {
-              "totalCount": 3
-            },
-            "participants": {
-              "nodes": [
-                {
-                  "__typename": "User",
-                  "login": "DamianGlowala",
-                  "avatarUrl": "https://avatars.githubusercontent.com/u/48835293?u=35e90ee7a0b11b84c26484c178bcecee8e77daa8&v=4",
-                  "url": "https://github.com/DamianGlowala",
-                  "databaseId": 48835293,
-                  "name": "Damian Głowala"
-                },
-                {
-                  "__typename": "User",
-                  "login": "pi0x",
-                  "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?u=880c7e98a9e910cc2184cf6ed383350bed41cb08&v=4",
-                  "url": "https://github.com/pi0x",
-                  "databaseId": 286783767,
-                  "name": "pi0x"
-                },
-                {
-                  "__typename": "User",
-                  "login": "pi0",
-                  "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
-                  "url": "https://github.com/pi0",
-                  "databaseId": 5158436,
-                  "name": "Pooya Parsa"
-                }
-              ]
-            },
-            "milestone": null,
-            "viewerSubscription": "UNSUBSCRIBED",
-            "headRefName": "types/drop-as-any-casts",
-            "headRefOid": "f1e21b24f91f71a20099673ff115ab050137ea5b",
-            "baseRefName": "main",
-            "baseRefOid": "5124d0e1f13a2fd1fade7753746292b60329bb38",
-            "headRepository": {
-              "databaseId": 713540757,
-              "name": "h3",
-              "owner": {
-                "login": "DamianGlowala"
-              }
-            },
-            "mergeCommit": {
-              "oid": "d2c016422577bbfbd10aaedf74245b87720b0ba1"
-            },
-            "additions": 113,
-            "deletions": 68,
-            "changedFiles": 12,
-            "commits": {
-              "totalCount": 2,
-              "nodes": [
-                {
-                  "commit": {
-                    "statusCheckRollup": {
-                      "state": "FAILURE",
-                      "contexts": {
-                        "totalCount": 8,
-                        "checkRunCountsByState": [
-                          {
-                            "state": "ACTION_REQUIRED",
-                            "count": 0
-                          },
-                          {
-                            "state": "CANCELLED",
-                            "count": 0
-                          },
-                          {
-                            "state": "COMPLETED",
-                            "count": 0
-                          },
-                          {
-                            "state": "FAILURE",
-                            "count": 1
                           },
                           {
                             "state": "IN_PROGRESS",
@@ -610,6 +431,211 @@
                           },
                           {
                             "state": "SUCCESS",
+                            "count": 1
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "reviewRequests": {
+              "nodes": []
+            },
+            "timelineItems": {
+              "nodes": [
+                {
+                  "createdAt": "2026-12-18T16:08:56Z",
+                  "requestedReviewer": {
+                    "__typename": "User",
+                    "login": "pi0"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "t2": {
+          "issueOrPullRequest": {
+            "__typename": "PullRequest",
+            "id": "PR_kwDOErHI988AAAABYEmF5g",
+            "number": 1738,
+            "title": "fix(response): close iterators when serialization fails",
+            "body": "When a serializer throws while streaming a value from `iterable()`, the response body rejects but the iterator stays open. For a generator, this leaves its `finally` block unexecuted.\n\nClose the iterator using the same cleanup path as stream cancellation and preserve the original serialization error. The regression test checks both the rejected read and the generator’s cleanup.\n\nAll 62 iterable tests passed. Type checking, lint, and formatting passed.\r\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Improved response handling when serialization fails: the original error is preserved, and the underlying stream is closed when possible. Cleanup failures no longer interfere with reporting the serialization error.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+            "state": "MERGED",
+            "isDraft": false,
+            "createdAt": "2026-12-18T15:59:32Z",
+            "updatedAt": "2026-12-18T23:09:21Z",
+            "closedAt": "2026-12-18T23:09:21Z",
+            "mergedAt": "2026-12-18T23:09:21Z",
+            "url": "https://github.com/h3js/h3/pull/1738",
+            "locked": false,
+            "author": {
+              "__typename": "User",
+              "login": "obaseyi2",
+              "avatarUrl": "https://avatars.githubusercontent.com/u/190392151?u=8aecb6057de2255263ae79689ad6dd11b9db5af4&v=4",
+              "url": "https://github.com/obaseyi2",
+              "databaseId": 190392151,
+              "name": "Akinfenwa Obaseyi"
+            },
+            "authorAssociation": "CONTRIBUTOR",
+            "mergedBy": {
+              "__typename": "User",
+              "login": "pi0",
+              "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
+              "url": "https://github.com/pi0",
+              "databaseId": 5158436,
+              "name": "Pooya Parsa"
+            },
+            "assignees": {
+              "nodes": []
+            },
+            "labels": {
+              "nodes": [
+                {
+                  "name": "bug",
+                  "color": "d73a4a",
+                  "description": "Something isn't working"
+                }
+              ]
+            },
+            "comments": {
+              "totalCount": 1
+            },
+            "participants": {
+              "nodes": [
+                {
+                  "__typename": "User",
+                  "login": "obaseyi2",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/190392151?u=8aecb6057de2255263ae79689ad6dd11b9db5af4&v=4",
+                  "url": "https://github.com/obaseyi2",
+                  "databaseId": 190392151,
+                  "name": "Akinfenwa Obaseyi"
+                },
+                {
+                  "__typename": "User",
+                  "login": "pi0",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
+                  "url": "https://github.com/pi0",
+                  "databaseId": 5158436,
+                  "name": "Pooya Parsa"
+                },
+                {
+                  "__typename": "User",
+                  "login": "pi0x",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?u=880c7e98a9e910cc2184cf6ed383350bed41cb08&v=4",
+                  "url": "https://github.com/pi0x",
+                  "databaseId": 286783767,
+                  "name": "pi0x"
+                }
+              ]
+            },
+            "milestone": null,
+            "viewerSubscription": "UNSUBSCRIBED",
+            "headRefName": "fix/iterable-close-on-error",
+            "headRefOid": "bd843532474868c07dc4386dca98d742227d6769",
+            "baseRefName": "main",
+            "baseRefOid": "ce221eac342d83b63cc7e731f4aac569b9154751",
+            "headRepository": {
+              "databaseId": 1455007668,
+              "name": "h3",
+              "owner": {
+                "login": "obaseyi2"
+              }
+            },
+            "mergeCommit": {
+              "oid": "bb281043873c6e4ab345c6dc9d19f8e18c6ffd24"
+            },
+            "additions": 38,
+            "deletions": 9,
+            "changedFiles": 2,
+            "commits": {
+              "totalCount": 1,
+              "nodes": [
+                {
+                  "commit": {
+                    "statusCheckRollup": {
+                      "state": "SUCCESS",
+                      "contexts": {
+                        "totalCount": 3,
+                        "checkRunCountsByState": [
+                          {
+                            "state": "ACTION_REQUIRED",
+                            "count": 0
+                          },
+                          {
+                            "state": "CANCELLED",
+                            "count": 0
+                          },
+                          {
+                            "state": "COMPLETED",
+                            "count": 0
+                          },
+                          {
+                            "state": "FAILURE",
+                            "count": 0
+                          },
+                          {
+                            "state": "IN_PROGRESS",
+                            "count": 0
+                          },
+                          {
+                            "state": "NEUTRAL",
+                            "count": 0
+                          },
+                          {
+                            "state": "PENDING",
+                            "count": 0
+                          },
+                          {
+                            "state": "QUEUED",
+                            "count": 0
+                          },
+                          {
+                            "state": "SKIPPED",
+                            "count": 0
+                          },
+                          {
+                            "state": "STALE",
+                            "count": 0
+                          },
+                          {
+                            "state": "STARTUP_FAILURE",
+                            "count": 0
+                          },
+                          {
+                            "state": "SUCCESS",
+                            "count": 3
+                          },
+                          {
+                            "state": "TIMED_OUT",
+                            "count": 0
+                          },
+                          {
+                            "state": "WAITING",
+                            "count": 0
+                          }
+                        ],
+                        "statusContextCountsByState": [
+                          {
+                            "state": "EXPECTED",
+                            "count": 0
+                          },
+                          {
+                            "state": "ERROR",
+                            "count": 0
+                          },
+                          {
+                            "state": "FAILURE",
+                            "count": 0
+                          },
+                          {
+                            "state": "PENDING",
+                            "count": 0
+                          },
+                          {
+                            "state": "SUCCESS",
                             "count": 0
                           }
                         ]
@@ -620,22 +646,12 @@
               ]
             },
             "reviewRequests": {
-              "nodes": [
-                {
-                  "requestedReviewer": {
-                    "__typename": "User",
-                    "login": "pi0",
-                    "databaseId": 5158436,
-                    "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
-                    "url": "https://github.com/pi0"
-                  }
-                }
-              ]
+              "nodes": []
             },
             "timelineItems": {
               "nodes": [
                 {
-                  "createdAt": "2026-12-11T10:32:54Z",
+                  "createdAt": "2026-12-18T15:59:33Z",
                   "requestedReviewer": {
                     "__typename": "User",
                     "login": "pi0"
@@ -648,17 +664,17 @@
         "t3": {
           "issueOrPullRequest": {
             "__typename": "PullRequest",
-            "id": "PR_kwDOErHI988AAAABV5w3ag",
-            "number": 1717,
-            "title": "perf(response): call sync `onResponse` inline and only chain when it returns a promise",
-            "body": "Resolves #1647\n\n`toResponse` used to run the global `onResponse` hook through `Promise.resolve().then(hook).catch().then()` on every request, even when the hook was synchronous. That is three promise reactions, and `app.fetch()` always returned a Promise. Nitro always sets this hook.\n\nNow the hook is called inline:\n\n- If it returns a thenable, the result is chained as before: the rejection is logged, then dispose is observed, then the response is returned.\n- Otherwise `toResponse` returns the `Response` synchronously, the same way it already did when no hook is set.\n- Sync throws are still caught and logged, and `onError` is not called. The `.then` check runs inside the `try`, so a hostile thenable whose `then` getter throws is absorbed too.\n- Dispose observation moves into a small `observeDispose()` helper that both paths share.\n\n### Observable differences\n\n- With a sync handler and a sync hook, `app.fetch()` returns a `Response` instead of a `Promise`. It is already typed `Response | Promise<Response>`, and it already did this when no hook was set.\n- A sync hook now runs before `fetch()` returns, not one microtask later.\n\n### Perf\n\nThis is an in-process `app.fetch()` loop: 300k requests, best of 5 rounds, `GET /` returning `\"ok\"`, run against `src/`. The no-hook path is unchanged code, so its difference is run-to-run noise.\n\n| | main | this PR |\n|---|---|---|\n| Node 24.22, sync hook | ~1.78M/s | ~2.25M/s (**+26%**) |\n| Node 24.22, async hook | ~1.6M/s | ~1.9M/s (+15%) |\n| Node 24.22, no hook | ~2.45M/s | ~2.4M/s (noise) |\n| Bun 1.4.3, sync hook | 1.18M/s | 1.52M/s (**+29%**) |\n| Bun 1.4.3, async hook | 1.11M/s | 1.27M/s (+14%) |\n\n### Bundle\n\nThe minified bundle grows by 88 B (gzip: +28 B for H3Core, +33 B for defineHandler), so the budgets are raised:\n\n- `H3Core`: 7994 → 8082 B (budget 8000 → 8100; gzip 3210 → 3240)\n- `defineHandler`: 7154 → 7242 B (budget 7160 → 7250; gzip 2920 → 2950)\n\n### Tests\n\n`test/unit/h3.test.ts` adds 5 tests:\n\n- A sync hook runs before `fetch()` returns a plain `Response`. Fails on main.\n- A sync throw is absorbed and logged, and the response is still returned synchronously. Fails on main.\n- A thenable whose `then` getter throws is absorbed. Fails on main.\n- An async hook is awaited before the response resolves.\n- A rejected async hook is absorbed and logged.\n\nThe full suite passes (3509 tests), and lint and typecheck are clean.\n\n🤖 Generated with AI assistant\n",
+            "id": "PR_kwDOErHI988AAAABXj-w7A",
+            "number": 1737,
+            "title": "docs: minor updates",
+            "body": "- **Middleware guide:** global middleware applies to the request URLs its pattern matches, not to a handler. A handler reachable from a path the pattern doesn't match is not covered, so access checks belong on the route that serves the data. Links to [Route Rules: Authentication](https://h3.dev/guide/rules#authentication).\n- **`serveStatic` JSDoc** (and the generated `docs/2.utils/2.response.md`): the filesystem caveat now also covers Windows file aliases. NTFS streams (`::$DATA`) and 8.3 short names open the same file under another name, so allow/deny checks have to compare the resolved path, not the request spelling.\n\n🤖 Generated with AI assistant\n",
             "state": "MERGED",
             "isDraft": false,
-            "createdAt": "2026-12-10T23:06:27Z",
-            "updatedAt": "2026-12-10T23:08:28Z",
-            "closedAt": "2026-12-10T23:08:14Z",
-            "mergedAt": "2026-12-10T23:08:14Z",
-            "url": "https://github.com/h3js/h3/pull/1717",
+            "createdAt": "2026-12-16T23:26:17Z",
+            "updatedAt": "2026-12-16T23:27:25Z",
+            "closedAt": "2026-12-16T23:27:14Z",
+            "mergedAt": "2026-12-16T23:27:14Z",
+            "url": "https://github.com/h3js/h3/pull/1737",
             "locked": false,
             "author": {
               "__typename": "User",
@@ -684,7 +700,7 @@
               "nodes": []
             },
             "comments": {
-              "totalCount": 3
+              "totalCount": 2
             },
             "participants": {
               "nodes": [
@@ -708,10 +724,10 @@
             },
             "milestone": null,
             "viewerSubscription": "UNSUBSCRIBED",
-            "headRefName": "perf/sync-on-response",
-            "headRefOid": "b5da065ad232546e0d31126471819c5862bc3000",
+            "headRefName": "docs/misc-updates",
+            "headRefOid": "54943c3fd787f54e091ac131c7565cea572c8c13",
             "baseRefName": "main",
-            "baseRefOid": "911ce3e34e494ef8c3ee4bad8ef8a6b4cf7f9cb0",
+            "baseRefOid": "6747e3515563ff0a99eeafed5e9a036cf6c87e84",
             "headRepository": {
               "databaseId": 313641207,
               "name": "h3",
@@ -720,10 +736,10 @@
               }
             },
             "mergeCommit": {
-              "oid": "088ecfb43609b83c6c63eadf492e20eabc9e697a"
+              "oid": "f5bde0fae9ad371c0779c52733fc264ff699380a"
             },
-            "additions": 107,
-            "deletions": 22,
+            "additions": 10,
+            "deletions": 4,
             "changedFiles": 3,
             "commits": {
               "totalCount": 1,
@@ -821,579 +837,6 @@
               ]
             },
             "reviewRequests": {
-              "nodes": []
-            },
-            "timelineItems": {
-              "nodes": [
-                {
-                  "createdAt": "2026-12-10T23:06:28Z",
-                  "requestedReviewer": {
-                    "__typename": "User",
-                    "login": "pi0"
-                  }
-                }
-              ]
-            }
-          }
-        },
-        "t4": {
-          "issueOrPullRequest": {
-            "__typename": "PullRequest",
-            "id": "PR_kwDOErHI988AAAABV5OUcA",
-            "number": 1716,
-            "title": "docs(rules): document `headersOnly` cache rules and their credential caveat",
-            "body": "Resolves #1714.\n\nThe route rules guide never mentioned `cache: { headersOnly: true }`. Its \"Credentials and Cookies\" section reads as if every `cache` rule strips `Cookie` / `Authorization` / `Proxy-Authorization`. That isn't true for `headersOnly` (`src/rules/cache.ts` passes the handler unwrapped):\n\n- the handler runs on every request and receives the original request: query string, cookies and credentials;\n- nothing is stored;\n- with `maxAge`, the response still gets `Cache-Control: public, max-age=N, s-maxage=N`.\n\n### Changes\n- **Guide:** new \"Conditional Requests Only (`headersOnly`)\" section. It covers what the option does (304s from the handler's own `ETag` / `Last-Modified`), what the handler receives, and the generated `public` header. It recommends `Cache-Control: private` (or `no-store`) for per-user responses, and notes that `sendCacheControl: false` only removes the generated header and does not forbid downstream storage.\n- **Guide:** cross-references from \"What Reaches a Cached Handler\" and the \"Credentials and Cookies\" callout.\n- **`CacheRuleOptions.headersOnly` JSDoc:** the same caveat.\n\nDocs only, no behaviour change. The issue's third point is whether `headersOnly` should also apply the request-header filter, or stop emitting a public `Cache-Control`. That is a design decision and is left out of this PR.\n\n### Verified on main\nEach behaviour described above was checked with an ad hoc test (not committed): credentials reach the handler, the `public` header is emitted, a handler `private, no-store` is preserved (via `event.res.headers`, `Response` and `HTTPResponse`), the query string is unstripped, and `If-None-Match` returns 304. `pnpm lint` passes and `test/rules` passes (726 tests).\n\n🤖 Generated with AI assistant\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Documentation**\n  * Clarified that `headersOnly` handlers run on every request with the original request and credentials, and that their responses are not stored.\n  * Documented conditional `304` responses based on `ETag` and `Last-Modified`, and that setting `maxAge` generates public cache-control headers.\n  * Added guidance to set `Cache-Control: private` or `no-store` when responses depend on the user.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
-            "state": "MERGED",
-            "isDraft": false,
-            "createdAt": "2026-12-10T22:24:38Z",
-            "updatedAt": "2026-12-10T22:30:18Z",
-            "closedAt": "2026-12-10T22:28:38Z",
-            "mergedAt": "2026-12-10T22:28:38Z",
-            "url": "https://github.com/h3js/h3/pull/1716",
-            "locked": false,
-            "author": {
-              "__typename": "User",
-              "login": "pi0x",
-              "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?u=880c7e98a9e910cc2184cf6ed383350bed41cb08&v=4",
-              "url": "https://github.com/pi0x",
-              "databaseId": 286783767,
-              "name": "pi0x"
-            },
-            "authorAssociation": "COLLABORATOR",
-            "mergedBy": {
-              "__typename": "User",
-              "login": "pi0",
-              "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
-              "url": "https://github.com/pi0",
-              "databaseId": 5158436,
-              "name": "Pooya Parsa"
-            },
-            "assignees": {
-              "nodes": []
-            },
-            "labels": {
-              "nodes": []
-            },
-            "comments": {
-              "totalCount": 3
-            },
-            "participants": {
-              "nodes": [
-                {
-                  "__typename": "User",
-                  "login": "pi0x",
-                  "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?u=880c7e98a9e910cc2184cf6ed383350bed41cb08&v=4",
-                  "url": "https://github.com/pi0x",
-                  "databaseId": 286783767,
-                  "name": "pi0x"
-                },
-                {
-                  "__typename": "User",
-                  "login": "pi0",
-                  "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
-                  "url": "https://github.com/pi0",
-                  "databaseId": 5158436,
-                  "name": "Pooya Parsa"
-                }
-              ]
-            },
-            "milestone": null,
-            "viewerSubscription": "UNSUBSCRIBED",
-            "headRefName": "docs/rules-cache-headers-only",
-            "headRefOid": "ab6598322f2070650cf1ad3ce881fb1b3a5f4970",
-            "baseRefName": "main",
-            "baseRefOid": "257d6752952c5eee26a47528d6c8826c7b56060e",
-            "headRepository": {
-              "databaseId": 313641207,
-              "name": "h3",
-              "owner": {
-                "login": "h3js"
-              }
-            },
-            "mergeCommit": {
-              "oid": "2c367d5b76c83a66896e0307b9f8e9f319639474"
-            },
-            "additions": 27,
-            "deletions": 2,
-            "changedFiles": 2,
-            "commits": {
-              "totalCount": 1,
-              "nodes": [
-                {
-                  "commit": {
-                    "statusCheckRollup": {
-                      "state": "FAILURE",
-                      "contexts": {
-                        "totalCount": 8,
-                        "checkRunCountsByState": [
-                          {
-                            "state": "ACTION_REQUIRED",
-                            "count": 0
-                          },
-                          {
-                            "state": "CANCELLED",
-                            "count": 1
-                          },
-                          {
-                            "state": "COMPLETED",
-                            "count": 0
-                          },
-                          {
-                            "state": "FAILURE",
-                            "count": 0
-                          },
-                          {
-                            "state": "IN_PROGRESS",
-                            "count": 0
-                          },
-                          {
-                            "state": "NEUTRAL",
-                            "count": 0
-                          },
-                          {
-                            "state": "PENDING",
-                            "count": 0
-                          },
-                          {
-                            "state": "QUEUED",
-                            "count": 0
-                          },
-                          {
-                            "state": "SKIPPED",
-                            "count": 0
-                          },
-                          {
-                            "state": "STALE",
-                            "count": 0
-                          },
-                          {
-                            "state": "STARTUP_FAILURE",
-                            "count": 0
-                          },
-                          {
-                            "state": "SUCCESS",
-                            "count": 7
-                          },
-                          {
-                            "state": "TIMED_OUT",
-                            "count": 0
-                          },
-                          {
-                            "state": "WAITING",
-                            "count": 0
-                          }
-                        ],
-                        "statusContextCountsByState": [
-                          {
-                            "state": "EXPECTED",
-                            "count": 0
-                          },
-                          {
-                            "state": "ERROR",
-                            "count": 0
-                          },
-                          {
-                            "state": "FAILURE",
-                            "count": 0
-                          },
-                          {
-                            "state": "PENDING",
-                            "count": 0
-                          },
-                          {
-                            "state": "SUCCESS",
-                            "count": 0
-                          }
-                        ]
-                      }
-                    }
-                  }
-                }
-              ]
-            },
-            "reviewRequests": {
-              "nodes": []
-            },
-            "timelineItems": {
-              "nodes": [
-                {
-                  "createdAt": "2026-12-10T22:24:39Z",
-                  "requestedReviewer": {
-                    "__typename": "User",
-                    "login": "pi0"
-                  }
-                }
-              ]
-            }
-          }
-        },
-        "t5": {
-          "issueOrPullRequest": {
-            "__typename": "PullRequest",
-            "id": "PR_kwDOErHI988AAAABV4f-kQ",
-            "number": 1713,
-            "title": "fix(middleware): catch unmatched route 404 in `onError` middleware",
-            "body": "Closes #1689\n\nWhen no route matches, the dispatcher *returns* the `kNotFound` sentinel instead of throwing, so `onError()` middleware (which only wraps `await next()` in try/catch) never sees the 404. Only the app-level `onError` config hook does.\n\n## Fix\n\n- `src/h3.ts`: each app's dispatcher gets a `notFound` fallback in place of `NoHandler`. It still returns `kNotFound`. When the event belongs to this app (`event.app === app`), it also marks the event, which means the miss is final.\n- `src/utils/middleware.ts`: `onError()` turns a marked `kNotFound` into the same 404 `HTTPError` (same message) and passes it to the hook. If the hook returns nothing, the error is rethrown, so the response and the global `onError` hook behave as before.\n\nThe other two cases keep their current behavior:\n- **Nested apps** (`toMiddleware(app)`, `app.use(sub.handler)`): the event belongs to the outer app, so the inner miss stays unmarked and the request falls through to the outer app. The outer app's `onError()` gets the 404 if nothing else serves it.\n- **404 fast path from #1695**: apps without `onError()` middleware still render the miss without constructing an `HTTPError`.\n\n## Tests\n\nNew `describeMatrix(\"onError middleware\")` in `test/middleware.test.ts` (web + node):\n- an unmatched route reaches `onError()` middleware\n- the default 404 body is kept when the hook returns nothing\n- an inner app with its own `onError()` still falls through to the outer app, and the final 404 reaches the outer app's `onError()`\n\nWithout the fix, the first and third fail on both targets. The full suite, lint and typecheck pass.\n\nThe `H3Core` bundle budget moves 7970→8000 B and 3200→3210 B gzip (actual 7994 / 3206).\n\n## Notes\n\n- A handler that explicitly *returns* `kNotFound` or an `Error` still bypasses `onError()` middleware, as before. This PR only covers the unmatched-route case from the issue.\n- Alternatives: #1690 (open) and #1704 (closed) take a broader approach, with a `kEventNested` flag, an `H3.handler()` override and returned-`Error` handling. This PR is the minimal version.\n\n🤖 Generated with AI assistant\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n- **Bug Fixes**\n  - Unmatched requests now return a 404 response and can be handled by error middleware, including when requests pass through nested apps.\n  - Matched routes continue to respond successfully when error middleware is used.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
-            "state": "MERGED",
-            "isDraft": false,
-            "createdAt": "2026-12-10T21:33:19Z",
-            "updatedAt": "2026-12-10T21:39:29Z",
-            "closedAt": "2026-12-10T21:37:51Z",
-            "mergedAt": "2026-12-10T21:37:51Z",
-            "url": "https://github.com/h3js/h3/pull/1713",
-            "locked": false,
-            "author": {
-              "__typename": "User",
-              "login": "pi0x",
-              "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?u=880c7e98a9e910cc2184cf6ed383350bed41cb08&v=4",
-              "url": "https://github.com/pi0x",
-              "databaseId": 286783767,
-              "name": "pi0x"
-            },
-            "authorAssociation": "COLLABORATOR",
-            "mergedBy": {
-              "__typename": "User",
-              "login": "pi0",
-              "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
-              "url": "https://github.com/pi0",
-              "databaseId": 5158436,
-              "name": "Pooya Parsa"
-            },
-            "assignees": {
-              "nodes": []
-            },
-            "labels": {
-              "nodes": []
-            },
-            "comments": {
-              "totalCount": 3
-            },
-            "participants": {
-              "nodes": [
-                {
-                  "__typename": "User",
-                  "login": "pi0x",
-                  "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?u=880c7e98a9e910cc2184cf6ed383350bed41cb08&v=4",
-                  "url": "https://github.com/pi0x",
-                  "databaseId": 286783767,
-                  "name": "pi0x"
-                },
-                {
-                  "__typename": "User",
-                  "login": "pi0",
-                  "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
-                  "url": "https://github.com/pi0",
-                  "databaseId": 5158436,
-                  "name": "Pooya Parsa"
-                }
-              ]
-            },
-            "milestone": null,
-            "viewerSubscription": "UNSUBSCRIBED",
-            "headRefName": "fix/on-error-404",
-            "headRefOid": "161f4295849eb73d21b815d2562ab621d09523c3",
-            "baseRefName": "main",
-            "baseRefOid": "efae1849677b9fa4839b7a7423c0691c34509212",
-            "headRepository": {
-              "databaseId": 313641207,
-              "name": "h3",
-              "owner": {
-                "login": "h3js"
-              }
-            },
-            "mergeCommit": {
-              "oid": "257d6752952c5eee26a47528d6c8826c7b56060e"
-            },
-            "additions": 66,
-            "deletions": 10,
-            "changedFiles": 4,
-            "commits": {
-              "totalCount": 1,
-              "nodes": [
-                {
-                  "commit": {
-                    "statusCheckRollup": {
-                      "state": "FAILURE",
-                      "contexts": {
-                        "totalCount": 8,
-                        "checkRunCountsByState": [
-                          {
-                            "state": "ACTION_REQUIRED",
-                            "count": 0
-                          },
-                          {
-                            "state": "CANCELLED",
-                            "count": 1
-                          },
-                          {
-                            "state": "COMPLETED",
-                            "count": 0
-                          },
-                          {
-                            "state": "FAILURE",
-                            "count": 0
-                          },
-                          {
-                            "state": "IN_PROGRESS",
-                            "count": 0
-                          },
-                          {
-                            "state": "NEUTRAL",
-                            "count": 0
-                          },
-                          {
-                            "state": "PENDING",
-                            "count": 0
-                          },
-                          {
-                            "state": "QUEUED",
-                            "count": 0
-                          },
-                          {
-                            "state": "SKIPPED",
-                            "count": 0
-                          },
-                          {
-                            "state": "STALE",
-                            "count": 0
-                          },
-                          {
-                            "state": "STARTUP_FAILURE",
-                            "count": 0
-                          },
-                          {
-                            "state": "SUCCESS",
-                            "count": 7
-                          },
-                          {
-                            "state": "TIMED_OUT",
-                            "count": 0
-                          },
-                          {
-                            "state": "WAITING",
-                            "count": 0
-                          }
-                        ],
-                        "statusContextCountsByState": [
-                          {
-                            "state": "EXPECTED",
-                            "count": 0
-                          },
-                          {
-                            "state": "ERROR",
-                            "count": 0
-                          },
-                          {
-                            "state": "FAILURE",
-                            "count": 0
-                          },
-                          {
-                            "state": "PENDING",
-                            "count": 0
-                          },
-                          {
-                            "state": "SUCCESS",
-                            "count": 0
-                          }
-                        ]
-                      }
-                    }
-                  }
-                }
-              ]
-            },
-            "reviewRequests": {
-              "nodes": []
-            },
-            "timelineItems": {
-              "nodes": [
-                {
-                  "createdAt": "2026-12-10T21:33:20Z",
-                  "requestedReviewer": {
-                    "__typename": "User",
-                    "login": "pi0"
-                  }
-                }
-              ]
-            }
-          }
-        },
-        "t6": {
-          "issueOrPullRequest": {
-            "__typename": "PullRequest",
-            "id": "PR_kwDOErHI988AAAABV4ahzw",
-            "number": 1712,
-            "title": "build: don't require optional `crossws` peer to typecheck declarations",
-            "body": "Follow-up to #1711. Fixes the second error from #1657.\n\n### Problem\n\n`dist/index.d.mts` re-exports the WebSocket types from `crossws`, which is an optional peer. If a consumer has `skipLibCheck: false` and no `crossws` installed, `tsc` fails even when they never use WebSockets:\n\n```\nnode_modules/h3/dist/index.d.mts(3,106): error TS2307: Cannot find module 'crossws' or its corresponding type declarations.\n```\n\n### Fix\n\nA small `renderChunk` plugin in `build.config.ts` puts `// @ts-ignore -- optional peer dependency` above the `crossws` import in the emitted `.d.mts` files.\n\n- With `crossws` installed, nothing changes: `WebSocketPeer`, `WebSocketHooks` and `WebSocketMessage` are still the real `crossws` types. I checked that `WebSocketPeer` is assignable to `crossws`'s `Peer`, and `defineWebSocketHandler` hook params don't fall back to implicit `any`.\n- Without `crossws`, those types become `any` and the declarations typecheck.\n- `crossws` stays an optional peer, so there's no new dependency and no breaking subpath move.\n\nThe repo's own `tsc` still typechecks `src` against the real `crossws` imports. If `crossws` ever renames an export, that check still fails, even though the `@ts-ignore` would hide it in `dist`.\n\n### Tests\n\n`test/dist.test.ts` now runs the consumer typecheck as a matrix of {with, without} `crossws` × lib {`ES2022`, `ESNext`}:\n\n- **Without `crossws`:** `h3` is installed as a copy of `package.json` and `dist/`, not a symlink, so `crossws` can't resolve. These cases fail on `main` with TS2307 and pass with this change.\n- **With `crossws`:** the consumer also defines a WebSocket handler under `strict`, so the test fails if the `crossws` types stop resolving.\n\n`pnpm lint`, `pnpm typecheck` and the full vitest suite pass.\n\n🤖 Generated with AI assistant\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Improved TypeScript declaration compatibility for projects with or without the optional `crossws` package.\n  * Added coverage for declaration type checking across multiple TypeScript target versions and optional-package configurations.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
-            "state": "MERGED",
-            "isDraft": false,
-            "createdAt": "2026-12-10T21:27:27Z",
-            "updatedAt": "2026-12-10T21:33:56Z",
-            "closedAt": "2026-12-10T21:29:20Z",
-            "mergedAt": "2026-12-10T21:29:20Z",
-            "url": "https://github.com/h3js/h3/pull/1712",
-            "locked": false,
-            "author": {
-              "__typename": "User",
-              "login": "pi0x",
-              "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?u=880c7e98a9e910cc2184cf6ed383350bed41cb08&v=4",
-              "url": "https://github.com/pi0x",
-              "databaseId": 286783767,
-              "name": "pi0x"
-            },
-            "authorAssociation": "COLLABORATOR",
-            "mergedBy": {
-              "__typename": "User",
-              "login": "pi0",
-              "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
-              "url": "https://github.com/pi0",
-              "databaseId": 5158436,
-              "name": "Pooya Parsa"
-            },
-            "assignees": {
-              "nodes": []
-            },
-            "labels": {
-              "nodes": []
-            },
-            "comments": {
-              "totalCount": 3
-            },
-            "participants": {
-              "nodes": [
-                {
-                  "__typename": "User",
-                  "login": "pi0x",
-                  "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?u=880c7e98a9e910cc2184cf6ed383350bed41cb08&v=4",
-                  "url": "https://github.com/pi0x",
-                  "databaseId": 286783767,
-                  "name": "pi0x"
-                },
-                {
-                  "__typename": "User",
-                  "login": "pi0",
-                  "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
-                  "url": "https://github.com/pi0",
-                  "databaseId": 5158436,
-                  "name": "Pooya Parsa"
-                }
-              ]
-            },
-            "milestone": null,
-            "viewerSubscription": "UNSUBSCRIBED",
-            "headRefName": "fix/dts-optional-crossws",
-            "headRefOid": "2649aa1579b76ff514b168d7e7421a096463283b",
-            "baseRefName": "main",
-            "baseRefOid": "542eb7ba9ba2d8f334f997d30de7ebc24e07e68f",
-            "headRepository": {
-              "databaseId": 313641207,
-              "name": "h3",
-              "owner": {
-                "login": "h3js"
-              }
-            },
-            "mergeCommit": {
-              "oid": "efae1849677b9fa4839b7a7423c0691c34509212"
-            },
-            "additions": 102,
-            "deletions": 39,
-            "changedFiles": 2,
-            "commits": {
-              "totalCount": 1,
-              "nodes": [
-                {
-                  "commit": {
-                    "statusCheckRollup": {
-                      "state": "FAILURE",
-                      "contexts": {
-                        "totalCount": 8,
-                        "checkRunCountsByState": [
-                          {
-                            "state": "ACTION_REQUIRED",
-                            "count": 0
-                          },
-                          {
-                            "state": "CANCELLED",
-                            "count": 1
-                          },
-                          {
-                            "state": "COMPLETED",
-                            "count": 0
-                          },
-                          {
-                            "state": "FAILURE",
-                            "count": 0
-                          },
-                          {
-                            "state": "IN_PROGRESS",
-                            "count": 0
-                          },
-                          {
-                            "state": "NEUTRAL",
-                            "count": 0
-                          },
-                          {
-                            "state": "PENDING",
-                            "count": 0
-                          },
-                          {
-                            "state": "QUEUED",
-                            "count": 0
-                          },
-                          {
-                            "state": "SKIPPED",
-                            "count": 0
-                          },
-                          {
-                            "state": "STALE",
-                            "count": 0
-                          },
-                          {
-                            "state": "STARTUP_FAILURE",
-                            "count": 0
-                          },
-                          {
-                            "state": "SUCCESS",
-                            "count": 7
-                          },
-                          {
-                            "state": "TIMED_OUT",
-                            "count": 0
-                          },
-                          {
-                            "state": "WAITING",
-                            "count": 0
-                          }
-                        ],
-                        "statusContextCountsByState": [
-                          {
-                            "state": "EXPECTED",
-                            "count": 0
-                          },
-                          {
-                            "state": "ERROR",
-                            "count": 0
-                          },
-                          {
-                            "state": "FAILURE",
-                            "count": 0
-                          },
-                          {
-                            "state": "PENDING",
-                            "count": 0
-                          },
-                          {
-                            "state": "SUCCESS",
-                            "count": 0
-                          }
-                        ]
-                      }
-                    }
-                  }
-                }
-              ]
-            },
-            "reviewRequests": {
               "nodes": [
                 {
                   "requestedReviewer": {
@@ -1409,7 +852,7 @@
             "timelineItems": {
               "nodes": [
                 {
-                  "createdAt": "2026-12-10T21:27:28Z",
+                  "createdAt": "2026-12-16T23:26:18Z",
                   "requestedReviewer": {
                     "__typename": "User",
                     "login": "pi0"
@@ -1419,20 +862,20 @@
             }
           }
         },
-        "t7": {
+        "t4": {
           "issueOrPullRequest": {
             "__typename": "PullRequest",
-            "id": "PR_kwDOErHI988AAAABVnOCRw",
-            "number": 1711,
-            "title": "fix(error): drop `override` from `HTTPError.isError` declaration",
-            "body": "Part of #1657 (first of the two errors).\n\n### Problem\n\n`HTTPError` is emitted as `static override isError(...)` in `dist/h3.d.mts`. `Error.isError` only exists in TypeScript's `esnext` lib, so a consumer with `skipLibCheck: false` and any lower `lib` (e.g. `ES2022`) gets:\n\n```\nnode_modules/h3/dist/h3.d.mts: error TS4113: This member cannot have an 'override' modifier because it is not declared in the base class 'Error'.\n```\n\n### Fix\n\nDrop `override` from `HTTPError.isError`. The repo's own `tsc` uses lib `ESNext` + `noImplicitOverride`, so the source suppresses TS4114 on that one member with `@ts-ignore` (the same pattern `error.ts` already uses for `super(message, { cause })`). `noImplicitOverride` doesn't apply to declaration files, so the emitted `.d.mts` checks under both `ES2022` and `ESNext`. Runtime output and the public type are unchanged.\n\n### Tests\n\n`test/dist.test.ts` (runs against the built `dist/`, like the existing checks there) now typechecks a tiny consumer with `skipLibCheck: false` and `noImplicitOverride` under lib `ES2022` and `ESNext`. The `ES2022` case fails on `main` with TS4113 and passes with this change. Takes about 0.5s.\n\nI also checked by hand with a consumer that has copies of `dist/`, TypeScript 6.0.3 and 7.0.2, lib `ES2022`/`ESNext`, and `crossws` installed. All pass.\n\n### Not in this PR: the `crossws` import\n\nThe second error from #1657 is still there: `TS2307: Cannot find module 'crossws'` from `dist/index.d.mts` when the optional `crossws` peer isn't installed. There's more than one reasonable fix (add a `// @ts-ignore` to the emitted import, make `crossws` a regular dependency, or move the WebSocket types to a subpath), so that choice is left to a maintainer. The in-repo test links `h3` to the repo, where `crossws` is installed, so it doesn't cover that case.\n\n🤖 Generated with AI assistant\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Improved TypeScript compatibility for consumers using ES2022 or ESNext configurations, including projects with strict override checking. The HTTP error type guard retains its existing runtime behavior and type-checking role.\n* **Tests**\n  * Added checks that verify the package’s declarations compile successfully in temporary consumer projects with library checking enabled.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+            "id": "PR_kwDOErHI988AAAABXYOFUw",
+            "number": 1734,
+            "title": "docs(rules): proxy upstream responsibilities and handler-level auth",
+            "body": "Docs-only update to the route rules guide (`docs/1.guide/2.rules.md`). No source changes.\n\n- **Proxying → Upstream Responsibilities** (new): the `proxy` rule is a standard reverse proxy. h3 interprets the path per the URL standard and RFC 3986 and forwards the rest unchanged. A server that gives a path extra meaning has to check access on the path it ends up with. A wildcard target limits which URL is requested and is not access control for the upstream. `Cookie` and `Authorization` are forwarded by default, with a `filterHeaders` example (the rule's object form accepts `proxyRequest` options).\n- **Authentication**: the \"Built-in Rules\" note now recommends enforcing auth where the protected handler is defined (`requireBasicAuth`), in line with Nitro's routing docs. There is a new short \"Security → Authentication\" subsection that says route rules are not a security boundary and shows a handler-level check.\n- **Ordering**: the guide now says that `redirect` and `proxy` answer before middleware registered after `routeRules()`, so authentication there does not run for them. It says this in Execution Order, in the new Authentication subsection and in \"Cached Routes and Global Middleware\". That last section dropped the \"only surprising for `cache`\" sentence that contradicted it. The global middleware examples there now use `rateLimit` instead of `requireAuth`. They still explain ordering, but no longer suggest that auth belongs in global middleware.\n\nThe claims were checked against `src/rules/proxy.ts`, `src/rules/handlers/_utils.ts`, `src/rules/normalize.ts` and `src/utils/proxy.ts`. A throwaway test (not committed) confirmed the ordering and the header forwarding.\n\n🤖 Generated with AI assistant\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Documentation**\n  * Clarified that route rules match URLs, while protected handlers require their own access checks.\n  * Explained how redirects, proxy responses, and cache hits can bypass later middleware or handler checks.\n  * Added guidance on forwarding paths and headers to upstream services and where upstream access checks belong.\n  * Updated cached-route examples to use rate limiting and describe cache-hit, per-route middleware, and bypass behavior.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
             "state": "MERGED",
             "isDraft": false,
-            "createdAt": "2026-12-10T01:08:46Z",
-            "updatedAt": "2026-12-10T20:54:15Z",
-            "closedAt": "2026-12-10T20:54:12Z",
-            "mergedAt": "2026-12-10T20:54:12Z",
-            "url": "https://github.com/h3js/h3/pull/1711",
+            "createdAt": "2026-12-16T11:27:57Z",
+            "updatedAt": "2026-12-16T17:51:10Z",
+            "closedAt": "2026-12-16T17:50:10Z",
+            "mergedAt": "2026-12-16T17:50:10Z",
+            "url": "https://github.com/h3js/h3/pull/1734",
             "locked": false,
             "author": {
               "__typename": "User",
@@ -1482,10 +925,10 @@
             },
             "milestone": null,
             "viewerSubscription": "UNSUBSCRIBED",
-            "headRefName": "fix/dts-skiplibcheck",
-            "headRefOid": "497246f165514800dd1097df022a0714e91a9c4d",
+            "headRefName": "docs/rules-proxy-auth",
+            "headRefOid": "e6d442b6a4c5b8bb8b4c57b86d49046275a6831c",
             "baseRefName": "main",
-            "baseRefOid": "3bdc5d672d37c2c03ce8f8f4cc3dfb598c5d77e9",
+            "baseRefOid": "98e6de0d5599c26e20bc29bf4caf397ced0020f7",
             "headRepository": {
               "databaseId": 313641207,
               "name": "h3",
@@ -1494,13 +937,212 @@
               }
             },
             "mergeCommit": {
-              "oid": "b48a0ba17e46b44108a98188ff8722eb1a3e69fd"
+              "oid": "6747e3515563ff0a99eeafed5e9a036cf6c87e84"
             },
-            "additions": 68,
-            "deletions": 3,
-            "changedFiles": 2,
+            "additions": 54,
+            "deletions": 6,
+            "changedFiles": 1,
             "commits": {
-              "totalCount": 1,
+              "totalCount": 3,
+              "nodes": [
+                {
+                  "commit": {
+                    "statusCheckRollup": {
+                      "state": "FAILURE",
+                      "contexts": {
+                        "totalCount": 8,
+                        "checkRunCountsByState": [
+                          {
+                            "state": "ACTION_REQUIRED",
+                            "count": 0
+                          },
+                          {
+                            "state": "CANCELLED",
+                            "count": 1
+                          },
+                          {
+                            "state": "COMPLETED",
+                            "count": 0
+                          },
+                          {
+                            "state": "FAILURE",
+                            "count": 0
+                          },
+                          {
+                            "state": "IN_PROGRESS",
+                            "count": 0
+                          },
+                          {
+                            "state": "NEUTRAL",
+                            "count": 0
+                          },
+                          {
+                            "state": "PENDING",
+                            "count": 0
+                          },
+                          {
+                            "state": "QUEUED",
+                            "count": 0
+                          },
+                          {
+                            "state": "SKIPPED",
+                            "count": 0
+                          },
+                          {
+                            "state": "STALE",
+                            "count": 0
+                          },
+                          {
+                            "state": "STARTUP_FAILURE",
+                            "count": 0
+                          },
+                          {
+                            "state": "SUCCESS",
+                            "count": 7
+                          },
+                          {
+                            "state": "TIMED_OUT",
+                            "count": 0
+                          },
+                          {
+                            "state": "WAITING",
+                            "count": 0
+                          }
+                        ],
+                        "statusContextCountsByState": [
+                          {
+                            "state": "EXPECTED",
+                            "count": 0
+                          },
+                          {
+                            "state": "ERROR",
+                            "count": 0
+                          },
+                          {
+                            "state": "FAILURE",
+                            "count": 0
+                          },
+                          {
+                            "state": "PENDING",
+                            "count": 0
+                          },
+                          {
+                            "state": "SUCCESS",
+                            "count": 0
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "reviewRequests": {
+              "nodes": []
+            },
+            "timelineItems": {
+              "nodes": [
+                {
+                  "createdAt": "2026-12-16T11:27:58Z",
+                  "requestedReviewer": {
+                    "__typename": "User",
+                    "login": "pi0"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "t5": {
+          "issueOrPullRequest": {
+            "__typename": "PullRequest",
+            "id": "PR_kwDOErHI988AAAABXOapsQ",
+            "number": 1732,
+            "title": "perf(validate): avoid unnecessary awaits for synchronous validation",
+            "body": "Following up on [Pooya's suggestion in #1491](https://github.com/h3js/h3/pull/1491#discussion_r3617776919). This ideally should be (rebased and) merged after whatever happens to #1501, #1502 and #1730/#1731\n\nWe currently `await` validation results even when the validator is synchronous. This avoids those unnecessary microtasks in both `defineValidatedHandler` and the standalone validation utils, while preserving async support and the existing Promise return types.\n\nOne observable difference is that synchronous validation failures now call `onError` before returning the rejected Promise.\n\nIn local benchmarks with synchronous Zod schemas, `getValidatedQuery` took ~21% less time and `app.request` with headers and query validation ~6% less. Tho I might be biased on WSL or other stuff.\n\nBenchmark: [`node test/bench/validation.ts`](https://github.com/h3js/h3/compare/main...sandros94:perf/validation?expand=1#diff-21c421999a417581ef691d0bf862421aff72f3062bab05276832691792884be4)\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Improvements**\n  * Request validation supports synchronous and asynchronous validators for headers, query parameters, and request bodies.\n  * Synchronous validation results are applied immediately; asynchronous results are awaited when needed.\n  * Query validation runs after successful header validation, and body validation preserves existing HTTP errors.\n* **Bug Fixes**\n  * Invalid request bodies continue to return a 400 response, while validation errors retain their appropriate status codes.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+            "state": "MERGED",
+            "isDraft": false,
+            "createdAt": "2026-12-15T22:25:15Z",
+            "updatedAt": "2026-12-17T13:55:21Z",
+            "closedAt": "2026-12-17T00:51:53Z",
+            "mergedAt": "2026-12-17T00:51:53Z",
+            "url": "https://github.com/h3js/h3/pull/1732",
+            "locked": false,
+            "author": {
+              "__typename": "User",
+              "login": "sandros94",
+              "avatarUrl": "https://avatars.githubusercontent.com/u/13056429?u=37da263a037d4051ba41dc01eb3cae656191e7ca&v=4",
+              "url": "https://github.com/sandros94",
+              "databaseId": 13056429,
+              "name": "Sandro Circi"
+            },
+            "authorAssociation": "MEMBER",
+            "mergedBy": {
+              "__typename": "User",
+              "login": "pi0",
+              "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
+              "url": "https://github.com/pi0",
+              "databaseId": 5158436,
+              "name": "Pooya Parsa"
+            },
+            "assignees": {
+              "nodes": []
+            },
+            "labels": {
+              "nodes": []
+            },
+            "comments": {
+              "totalCount": 3
+            },
+            "participants": {
+              "nodes": [
+                {
+                  "__typename": "User",
+                  "login": "sandros94",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/13056429?u=37da263a037d4051ba41dc01eb3cae656191e7ca&v=4",
+                  "url": "https://github.com/sandros94",
+                  "databaseId": 13056429,
+                  "name": "Sandro Circi"
+                },
+                {
+                  "__typename": "User",
+                  "login": "pi0",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
+                  "url": "https://github.com/pi0",
+                  "databaseId": 5158436,
+                  "name": "Pooya Parsa"
+                },
+                {
+                  "__typename": "User",
+                  "login": "pi0x",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?u=880c7e98a9e910cc2184cf6ed383350bed41cb08&v=4",
+                  "url": "https://github.com/pi0x",
+                  "databaseId": 286783767,
+                  "name": "pi0x"
+                }
+              ]
+            },
+            "milestone": null,
+            "viewerSubscription": "UNSUBSCRIBED",
+            "headRefName": "perf/validation",
+            "headRefOid": "1a3ccd41dd7659ee85ffbc7615fbab7ab3d3e471",
+            "baseRefName": "main",
+            "baseRefOid": "b5265033a121286baab97951fac0ed6deeb6e880",
+            "headRepository": {
+              "databaseId": 923619984,
+              "name": "h3",
+              "owner": {
+                "login": "sandros94"
+              }
+            },
+            "mergeCommit": {
+              "oid": "ce221eac342d83b63cc7e731f4aac569b9154751"
+            },
+            "additions": 301,
+            "deletions": 80,
+            "changedFiles": 5,
+            "commits": {
+              "totalCount": 5,
               "nodes": [
                 {
                   "commit": {
@@ -1600,7 +1242,7 @@
             "timelineItems": {
               "nodes": [
                 {
-                  "createdAt": "2026-12-10T01:08:47Z",
+                  "createdAt": "2026-12-15T22:25:16Z",
                   "requestedReviewer": {
                     "__typename": "User",
                     "login": "pi0"
@@ -1610,28 +1252,28 @@
             }
           }
         },
-        "t8": {
+        "t6": {
           "issueOrPullRequest": {
             "__typename": "PullRequest",
-            "id": "PR_kwDOErHI988AAAABVdYnrw",
-            "number": 1709,
-            "title": "fix(body): reject `multipart/form-data` and match exact media types",
-            "body": "spotted in https://github.com/nuxt/nuxt/pull/37456 thanks to @atinux \n\ncalling `readBody(event)` on a `multipart/form-data` request currently buffers the whole upload via `event.req.text()`, consumes the body stream, and _then_ throws 400 Invalid JSON body:\n\n```ts\napp.post(\"/upload\", async (event) => {\n  await readBody(event); // 400 Invalid JSON body (bodyUsed is now true)\n});\n```\n\nand a suffixed media type like `application/x-www-form-urlencoded+json` gets parsed as form data instead of JSON:\n\n```ts\nawait app.fetch(\n  new Request(\"http://localhost/\", {\n    method: \"POST\",\n    headers: { \"content-type\": \"application/x-www-form-urlencoded+json\" },\n    body: JSON.stringify({ ok: true }),\n  }),\n); // returns { '{\"ok\":true}': '' }\n```\n\nthis happens because `readBody` has no early check for `multipart/form-data` when `options.type` is unset, and uses `startsWith` on the full `content-type` header for URL-encoded bodies.\n\nthis PR parses the base media type (before parameters, trimmed and lowercased), rejects `multipart/form-data` with 415 Unsupported Media Type before touching the body stream when `options.type` is unset, and matches exact media types for both checks.\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Multipart form-data requests now receive a 415 response unless a body type is explicitly selected, and are rejected without reading the body.\n  * Improved content-type matching for URL-encoded and JSON requests, including handling of whitespace and capitalization.\n  * Explicit text reading of multipart requests remains supported.\n* **Documentation**\n  * Clarified how multipart form-data requests are handled.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+            "id": "PR_kwDOErHI988AAAABXM22yA",
+            "number": 1731,
+            "title": "fix(validate): preserve custom validation error details and log unhandled errors once",
+            "body": "Resolves #1728. This PR includes the changes from #1730.\n\nOne visible change: `data` and `body` returned from a validation `onError` hook are now sent to the client (previously ignored, #1728). Review what your hook returns. Thrown errors keep their `status`/`headers` as before, and validators that throw still return `400`.\n\n### Validation (`onError` hook)\n\n- `data` and `body` returned from `onError` now reach the response. Before, `data` was always replaced with `{ issues, message }` (#1728). An `Error` instance returned from `onError` is still treated like a thrown error, as before.\n- Deprecated `statusCode`/`statusMessage` returned from `onError` are honored.\n- A schema result can no longer override the request's `_source` passed to `validate.onError` (`{ ...result, _source }`).\n- `onError` for function validators is typed `(result: FailureResult) => ErrorDetails`, which matches what it already receives at runtime.\n- Errors thrown by a validator behave exactly as before (`400`, thrown message). Their `data`/`body` are still not sent to the client.\n\n### Unhandled errors\n\n- When the app `onError` hook returns nothing, the unhandled error is logged once instead of twice. The rendered response is unchanged.\n\n### Docs\n\n- Added a \"Custom Validation Errors\" section (including what happens when a validator throws) to the validation example and fixed the error name (`400 Validation failed`).\n\n---\n\nEarlier revisions of this PR also ignored `status`/`headers` on non-`HTTPError` errors, turned validator exceptions into `500`s and changed `fromNodeHandler` error forwarding. Those changes are breaking: `Error` objects carrying a `status` have shaped the response since v1, `http-errors` errors from express middleware depend on it, and `readValidatedBody(event, schema.parse)` was documented in v1.8. They were dropped from this PR. The previous head was 234b8d99 if anyone wants to revisit them for a future major.\n\n🤖 Generated with AI assistant\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **New Features**\n  * Validation error handlers can inspect validation results and customize response status, headers, message, data, and body. Request validation errors identify their source.\n* **Bug Fixes**\n  * Prevented duplicate logging when rendering errors handled by custom validation error callbacks.\n  * Preserved falsy validation data and custom error details in responses, and prevented thrown validator errors from unintentionally supplying response data or body.\n* **Documentation**\n  * Updated validation examples and guidance for custom errors, safe parsing, schema issue exposure, UUID validation, and the default “400 Validation failed” message.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->\n\n",
             "state": "MERGED",
             "isDraft": false,
-            "createdAt": "2026-12-09T14:13:31Z",
-            "updatedAt": "2026-12-10T21:02:07Z",
-            "closedAt": "2026-12-10T21:02:05Z",
-            "mergedAt": "2026-12-10T21:02:05Z",
-            "url": "https://github.com/h3js/h3/pull/1709",
+            "createdAt": "2026-12-15T20:39:14Z",
+            "updatedAt": "2026-12-20T12:20:56Z",
+            "closedAt": "2026-12-18T23:15:16Z",
+            "mergedAt": "2026-12-18T23:15:16Z",
+            "url": "https://github.com/h3js/h3/pull/1731",
             "locked": false,
             "author": {
               "__typename": "User",
-              "login": "danielroe",
-              "avatarUrl": "https://avatars.githubusercontent.com/u/28706372?u=c4a5aa5232c09c3248533366d5c93a138d7e8987&v=4",
-              "url": "https://github.com/danielroe",
-              "databaseId": 28706372,
-              "name": "Daniel Roe"
+              "login": "sandros94",
+              "avatarUrl": "https://avatars.githubusercontent.com/u/13056429?u=37da263a037d4051ba41dc01eb3cae656191e7ca&v=4",
+              "url": "https://github.com/sandros94",
+              "databaseId": 13056429,
+              "name": "Sandro Circi"
             },
             "authorAssociation": "MEMBER",
             "mergedBy": {
@@ -1655,25 +1297,17 @@
               ]
             },
             "comments": {
-              "totalCount": 3
+              "totalCount": 5
             },
             "participants": {
               "nodes": [
                 {
                   "__typename": "User",
-                  "login": "danielroe",
-                  "avatarUrl": "https://avatars.githubusercontent.com/u/28706372?u=c4a5aa5232c09c3248533366d5c93a138d7e8987&v=4",
-                  "url": "https://github.com/danielroe",
-                  "databaseId": 28706372,
-                  "name": "Daniel Roe"
-                },
-                {
-                  "__typename": "User",
-                  "login": "pi0",
-                  "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
-                  "url": "https://github.com/pi0",
-                  "databaseId": 5158436,
-                  "name": "Pooya Parsa"
+                  "login": "sandros94",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/13056429?u=37da263a037d4051ba41dc01eb3cae656191e7ca&v=4",
+                  "url": "https://github.com/sandros94",
+                  "databaseId": 13056429,
+                  "name": "Sandro Circi"
                 },
                 {
                   "__typename": "User",
@@ -1682,30 +1316,38 @@
                   "url": "https://github.com/pi0x",
                   "databaseId": 286783767,
                   "name": "pi0x"
+                },
+                {
+                  "__typename": "User",
+                  "login": "pi0",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
+                  "url": "https://github.com/pi0",
+                  "databaseId": 5158436,
+                  "name": "Pooya Parsa"
                 }
               ]
             },
             "milestone": null,
             "viewerSubscription": "UNSUBSCRIBED",
-            "headRefName": "fix-read-body-multipart",
-            "headRefOid": "cff4b4247d98763b14ba84e48293a641877b79ec",
+            "headRefName": "fix/unhandled-errors",
+            "headRefOid": "fad26b09e0bfcad4b6b7fc4ac30cb1782fcd0943",
             "baseRefName": "main",
-            "baseRefOid": "3bdc5d672d37c2c03ce8f8f4cc3dfb598c5d77e9",
+            "baseRefOid": "3d0a43c09327ae8bd3f289b8e23d642c411efefc",
             "headRepository": {
-              "databaseId": 313641207,
+              "databaseId": 923619984,
               "name": "h3",
               "owner": {
-                "login": "h3js"
+                "login": "sandros94"
               }
             },
             "mergeCommit": {
-              "oid": "7f9052edc0dbd9770ff656002b274e7aff1a45b6"
+              "oid": "6ba6005f3abd1e9202d11c8e0730e014fe82fb63"
             },
-            "additions": 104,
-            "deletions": 15,
-            "changedFiles": 4,
+            "additions": 275,
+            "deletions": 39,
+            "changedFiles": 12,
             "commits": {
-              "totalCount": 2,
+              "totalCount": 3,
               "nodes": [
                 {
                   "commit": {
@@ -1805,7 +1447,7 @@
             "timelineItems": {
               "nodes": [
                 {
-                  "createdAt": "2026-12-09T14:13:32Z",
+                  "createdAt": "2026-12-15T20:39:15Z",
                   "requestedReviewer": {
                     "__typename": "User",
                     "login": "pi0"
@@ -1815,28 +1457,28 @@
             }
           }
         },
-        "t9": {
+        "t7": {
           "issueOrPullRequest": {
             "__typename": "PullRequest",
-            "id": "PR_kwDOErHI988AAAABVT9ILA",
-            "number": 1708,
-            "title": "fix(request): fall back to the request url host in `getRequestHost`",
-            "body": "HTTP/2 requests carry the host in the `:authority` pseudo-header rather than a `host` header, so `getRequestHost` returned an empty string for them, for example under srvx with TLS, where HTTP/2 is on by default. srvx already puts the authority into the request URL, so `getRequestHost` now falls back to the host of `event.req.url` when the `host` header is missing. The regression test runs in web mode only, as the Node test client always sends a `host` header.\n\nCloses #1706\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Request host detection now falls back to the request URL when the `Host` header is missing, returning an empty string if no host can be determined.\n  * The `Host` header remains preferred when present. When enabled, forwarded-host handling continues to take precedence over the URL fallback.\n* **Documentation**\n  * Updated the request utility documentation to explain host fallback behavior.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+            "id": "PR_kwDOErHI988AAAABXJYDaw",
+            "number": 1729,
+            "title": "docs(migration): fix v2 routing and lazy handler migration examples",
+            "body": "### 🔗 Linked issue\n\nResolves #1678\n\n### ❓ Type of change\n\n- [x] 📖 Documentation (updates to the documentation, readme, or JSdoc examples)\n- [ ] 🐞 Bug fix (a non-breaking change that fixes an issue)\n- [ ] 👌 Enhancement (improving an existing functionality)\n- [ ] ✨ New feature (a non-breaking change that adds functionality)\n- [ ] 🧹 Chore (updates to the build process or auxiliary tools and libraries)\n- [ ] ⚠️ Breaking change (fix or feature that would cause existing functionality to change)\n\n### 📚 Description\n\nUpdates the v1-to-v2 migration guide (`MIGRATION.md` / `docs/5.migration/0.index.md`) under **H3 and Router**:\n\n- Replaced the incorrect `router.add(method: Method, path)` note with accurate v2 migration guidance: v2 `H3` has no `.add()` method, so migrate single-method routes to `app.on(method, path, handler)` (or method shortcuts such as `app.get(path, handler)`), omitted methods to `app.all(path, handler)`, and method arrays to separate `app.on(...)` calls.\n- Updated `router.use(path, handler)` to point to `app.all(path, handler)` rather than `router.all`.\n- Removed the obsolete `{ lazy: true }` option from the `app.use(defineLazyEventHandler(() => handler))` example (since v2 `MiddlewareOptions` does not accept `lazy` and `defineLazyEventHandler` handles lazy loading itself) and fixed the `no supported` typo.\n\n### 📝 Checklist\n\n- [x] I have linked an issue or discussion.\n- [x] I have updated the documentation accordingly.\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Documentation**\n  * Updated the H3 v1-to-v2 migration guide with revised router migration guidance and lazy-handler usage.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
             "state": "MERGED",
             "isDraft": false,
-            "createdAt": "2026-12-09T02:11:54Z",
-            "updatedAt": "2026-12-13T00:05:53Z",
-            "closedAt": "2026-12-10T20:54:47Z",
-            "mergedAt": "2026-12-10T20:54:47Z",
-            "url": "https://github.com/h3js/h3/pull/1708",
+            "createdAt": "2026-12-15T17:03:01Z",
+            "updatedAt": "2026-12-16T23:30:03Z",
+            "closedAt": "2026-12-16T23:29:24Z",
+            "mergedAt": "2026-12-16T23:29:24Z",
+            "url": "https://github.com/h3js/h3/pull/1729",
             "locked": false,
             "author": {
               "__typename": "User",
-              "login": "dargmuesli",
-              "avatarUrl": "https://avatars.githubusercontent.com/u/4778485?u=f24b7d72b8d7e9c48099cbd717db3de7d0059e72&v=4",
-              "url": "https://github.com/dargmuesli",
-              "databaseId": 4778485,
-              "name": "Jonas Thelemann"
+              "login": "HoosseinRahimi",
+              "avatarUrl": "https://avatars.githubusercontent.com/u/120735962?u=243b024e53125fa561c4482b955637d14f70eefb&v=4",
+              "url": "https://github.com/HoosseinRahimi",
+              "databaseId": 120735962,
+              "name": "Hossein Rahimi"
             },
             "authorAssociation": "CONTRIBUTOR",
             "mergedBy": {
@@ -1853,24 +1495,245 @@
             "labels": {
               "nodes": [
                 {
-                  "name": "bug",
-                  "color": "d73a4a",
-                  "description": "Something isn't working"
+                  "name": "documentation",
+                  "color": "0075ca",
+                  "description": "Improvements or additions to documentation"
                 }
               ]
             },
             "comments": {
-              "totalCount": 4
+              "totalCount": 1
             },
             "participants": {
               "nodes": [
                 {
                   "__typename": "User",
-                  "login": "dargmuesli",
-                  "avatarUrl": "https://avatars.githubusercontent.com/u/4778485?u=f24b7d72b8d7e9c48099cbd717db3de7d0059e72&v=4",
-                  "url": "https://github.com/dargmuesli",
-                  "databaseId": 4778485,
-                  "name": "Jonas Thelemann"
+                  "login": "HoosseinRahimi",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/120735962?u=243b024e53125fa561c4482b955637d14f70eefb&v=4",
+                  "url": "https://github.com/HoosseinRahimi",
+                  "databaseId": 120735962,
+                  "name": "Hossein Rahimi"
+                },
+                {
+                  "__typename": "User",
+                  "login": "pi0",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
+                  "url": "https://github.com/pi0",
+                  "databaseId": 5158436,
+                  "name": "Pooya Parsa"
+                },
+                {
+                  "__typename": "User",
+                  "login": "Copilot",
+                  "avatarUrl": "https://avatars.githubusercontent.com/in/946600?v=4",
+                  "url": "https://github.com/Copilot",
+                  "databaseId": 175728472,
+                  "name": null
+                },
+                {
+                  "__typename": "User",
+                  "login": "pi0x",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?u=880c7e98a9e910cc2184cf6ed383350bed41cb08&v=4",
+                  "url": "https://github.com/pi0x",
+                  "databaseId": 286783767,
+                  "name": "pi0x"
+                }
+              ]
+            },
+            "milestone": null,
+            "viewerSubscription": "UNSUBSCRIBED",
+            "headRefName": "docs/fix-v2-migration-routing-and-lazy",
+            "headRefOid": "23fc3c357e2ccadedeeb8bc45198f69660d2b9fe",
+            "baseRefName": "main",
+            "baseRefOid": "f5bde0fae9ad371c0779c52733fc264ff699380a",
+            "headRepository": {
+              "databaseId": 1498096523,
+              "name": "h3",
+              "owner": {
+                "login": "HoosseinRahimi"
+              }
+            },
+            "mergeCommit": {
+              "oid": "b5265033a121286baab97951fac0ed6deeb6e880"
+            },
+            "additions": 3,
+            "deletions": 3,
+            "changedFiles": 1,
+            "commits": {
+              "totalCount": 1,
+              "nodes": [
+                {
+                  "commit": {
+                    "statusCheckRollup": {
+                      "state": "SUCCESS",
+                      "contexts": {
+                        "totalCount": 3,
+                        "checkRunCountsByState": [
+                          {
+                            "state": "ACTION_REQUIRED",
+                            "count": 0
+                          },
+                          {
+                            "state": "CANCELLED",
+                            "count": 0
+                          },
+                          {
+                            "state": "COMPLETED",
+                            "count": 0
+                          },
+                          {
+                            "state": "FAILURE",
+                            "count": 0
+                          },
+                          {
+                            "state": "IN_PROGRESS",
+                            "count": 0
+                          },
+                          {
+                            "state": "NEUTRAL",
+                            "count": 0
+                          },
+                          {
+                            "state": "PENDING",
+                            "count": 0
+                          },
+                          {
+                            "state": "QUEUED",
+                            "count": 0
+                          },
+                          {
+                            "state": "SKIPPED",
+                            "count": 1
+                          },
+                          {
+                            "state": "STALE",
+                            "count": 0
+                          },
+                          {
+                            "state": "STARTUP_FAILURE",
+                            "count": 0
+                          },
+                          {
+                            "state": "SUCCESS",
+                            "count": 2
+                          },
+                          {
+                            "state": "TIMED_OUT",
+                            "count": 0
+                          },
+                          {
+                            "state": "WAITING",
+                            "count": 0
+                          }
+                        ],
+                        "statusContextCountsByState": [
+                          {
+                            "state": "EXPECTED",
+                            "count": 0
+                          },
+                          {
+                            "state": "ERROR",
+                            "count": 0
+                          },
+                          {
+                            "state": "FAILURE",
+                            "count": 0
+                          },
+                          {
+                            "state": "PENDING",
+                            "count": 0
+                          },
+                          {
+                            "state": "SUCCESS",
+                            "count": 0
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "reviewRequests": {
+              "nodes": []
+            },
+            "timelineItems": {
+              "nodes": [
+                {
+                  "createdAt": "2026-12-15T17:03:02Z",
+                  "requestedReviewer": {
+                    "__typename": "User",
+                    "login": "pi0"
+                  }
+                },
+                {
+                  "createdAt": "2026-12-15T17:03:03Z",
+                  "requestedReviewer": {
+                    "__typename": "Bot",
+                    "login": "copilot-pull-request-reviewer"
+                  }
+                },
+                {
+                  "createdAt": "2026-12-16T23:28:36Z",
+                  "requestedReviewer": {
+                    "__typename": "Bot",
+                    "login": "copilot-pull-request-reviewer"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "t8": {
+          "issueOrPullRequest": {
+            "__typename": "PullRequest",
+            "id": "PR_kwDOErHI988AAAABWhE_jw",
+            "number": 1727,
+            "title": "perf(cookie): cache parsed cookies per event",
+            "body": "Closes #1723\n\n## Summary\n\n- Cache parsed request cookies per `HTTPEvent` under a module-private symbol (`kParsedCookies`), storing `[rawCookieHeader, parsedCookies]`.\n- Revalidate against `event.req.headers.get(\"cookie\") || \"\"` on each lookup so mid-request header updates (`headers.set` / `headers.delete` / `req` swaps) immediately invalidate and re-parse.\n- Keep `parseCookies(event)` returning a fresh `Object.create(null)` copy so caller mutations (and validators calling `parseCookies`) cannot corrupt the cached object.\n- Read the cached object directly in `getCookie(event, name)` and `getChunkedCookie(event, name)`.\n- Check `Object.hasOwn(event, kParsedCookies)` and write non-enumerably (`enumerable: false` when extensible), skipping cache storage on frozen/sealed/non-extensible events and restrictive `Proxy` traps without throwing, and isolating derived objects (`Object.create(event)` / `{ ...event }`).\n\n## Verification\n\n- `oxfmt --check src/utils/cookie.ts test/cookies.test.ts test/unit/cookie-perf.test.ts`: passed\n- `oxlint .`: 0 warnings, 0 errors across 208 files\n- `tsc --noEmit`: passed\n- `obuild`: built 38 files cleanly\n- Targeted Vitest suite (`test/unit/cookie-perf.test.ts`, `test/cookies.test.ts`, `test/unit/cookie-validation.test.ts`, `test/session.test.ts`, `test/bench/bundle.test.ts`): 5 files, 247/247 tests passed\n- Bundle size (`test/bench/bundle.test.ts`): `H3` 27,442 B (`11,031` B gzip), `H3Core` 8,110 B (`3,256` B gzip), `defineHandler` 7,270 B (`2,964` B gzip) — unchanged when cookies are unused; standalone cookie utilities (`getCookie`, `parseCookies`, `getChunkedCookie`) measure `1,675 B` minified / `883 B` gzip (`+307 B` / `+156 B` gzip vs `main`).\n- Local Node v26.13.1 microbenchmark (200k iterations on a 5-cookie header):\n  - `getCookie` x5 per event: `438,696` -> `984,322` ops/s (**2.24x faster**)\n  - Repeated `getCookie` cache hit: `2,651,097` -> `19,797,276` ops/s (**7.47x faster**)\n  - Single uncached `getCookie` x1 per new event: `1,613,667` -> `1,298,625` ops/s (~150 ns difference for own-symbol definition)\n\n---\n*AI-assisted contribution (reviewed, audited, and locally verified).*\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Cookie reads now reflect changes to a request’s cookie header, including cookies added during the request.\n  * Changes made to a parsed cookie result no longer affect later cookie reads or results.\n  * Cookie names such as `__proto__` and `constructor` are handled safely.\n* **Performance**\n  * Repeated cookie lookups within a request reuse parsed data when the cookie header is unchanged.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+            "state": "MERGED",
+            "isDraft": false,
+            "createdAt": "2026-12-13T14:55:25Z",
+            "updatedAt": "2026-12-15T11:09:37Z",
+            "closedAt": "2026-12-15T11:09:37Z",
+            "mergedAt": "2026-12-15T11:09:37Z",
+            "url": "https://github.com/h3js/h3/pull/1727",
+            "locked": false,
+            "author": {
+              "__typename": "User",
+              "login": "jaimecab",
+              "avatarUrl": "https://avatars.githubusercontent.com/u/72805181?v=4",
+              "url": "https://github.com/jaimecab",
+              "databaseId": 72805181,
+              "name": "Jaime Cabrera"
+            },
+            "authorAssociation": "CONTRIBUTOR",
+            "mergedBy": {
+              "__typename": "User",
+              "login": "pi0",
+              "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
+              "url": "https://github.com/pi0",
+              "databaseId": 5158436,
+              "name": "Pooya Parsa"
+            },
+            "assignees": {
+              "nodes": []
+            },
+            "labels": {
+              "nodes": []
+            },
+            "comments": {
+              "totalCount": 1
+            },
+            "participants": {
+              "nodes": [
+                {
+                  "__typename": "User",
+                  "login": "jaimecab",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/72805181?v=4",
+                  "url": "https://github.com/jaimecab",
+                  "databaseId": 72805181,
+                  "name": "Jaime Cabrera"
                 },
                 {
                   "__typename": "User",
@@ -1892,25 +1755,243 @@
             },
             "milestone": null,
             "viewerSubscription": "UNSUBSCRIBED",
-            "headRefName": "fix/request/host-fallback",
-            "headRefOid": "7aad35fe8e0a2afa6a0e839f117d13b0f30c04e7",
+            "headRefName": "perf/cache-parsed-cookies",
+            "headRefOid": "44edd285509466a34fcb32c05e59dbae7c4c6ede",
             "baseRefName": "main",
-            "baseRefOid": "3bdc5d672d37c2c03ce8f8f4cc3dfb598c5d77e9",
+            "baseRefOid": "13f2211349a16ba0cf04531691acf70ed177489b",
             "headRepository": {
-              "databaseId": 1489270534,
+              "databaseId": 1495146880,
               "name": "h3",
               "owner": {
-                "login": "dargmuesli"
+                "login": "jaimecab"
               }
             },
             "mergeCommit": {
-              "oid": "9c442ca6142c89f6f6bf9206c543a2e34e38b329"
+              "oid": "b2f127333652f5e593239f4c5e58f20280d9b03a"
             },
-            "additions": 55,
+            "additions": 191,
             "deletions": 4,
-            "changedFiles": 4,
+            "changedFiles": 3,
             "commits": {
-              "totalCount": 4,
+              "totalCount": 2,
+              "nodes": [
+                {
+                  "commit": {
+                    "statusCheckRollup": {
+                      "state": "SUCCESS",
+                      "contexts": {
+                        "totalCount": 3,
+                        "checkRunCountsByState": [
+                          {
+                            "state": "ACTION_REQUIRED",
+                            "count": 0
+                          },
+                          {
+                            "state": "CANCELLED",
+                            "count": 0
+                          },
+                          {
+                            "state": "COMPLETED",
+                            "count": 0
+                          },
+                          {
+                            "state": "FAILURE",
+                            "count": 0
+                          },
+                          {
+                            "state": "IN_PROGRESS",
+                            "count": 0
+                          },
+                          {
+                            "state": "NEUTRAL",
+                            "count": 0
+                          },
+                          {
+                            "state": "PENDING",
+                            "count": 0
+                          },
+                          {
+                            "state": "QUEUED",
+                            "count": 0
+                          },
+                          {
+                            "state": "SKIPPED",
+                            "count": 0
+                          },
+                          {
+                            "state": "STALE",
+                            "count": 0
+                          },
+                          {
+                            "state": "STARTUP_FAILURE",
+                            "count": 0
+                          },
+                          {
+                            "state": "SUCCESS",
+                            "count": 3
+                          },
+                          {
+                            "state": "TIMED_OUT",
+                            "count": 0
+                          },
+                          {
+                            "state": "WAITING",
+                            "count": 0
+                          }
+                        ],
+                        "statusContextCountsByState": [
+                          {
+                            "state": "EXPECTED",
+                            "count": 0
+                          },
+                          {
+                            "state": "ERROR",
+                            "count": 0
+                          },
+                          {
+                            "state": "FAILURE",
+                            "count": 0
+                          },
+                          {
+                            "state": "PENDING",
+                            "count": 0
+                          },
+                          {
+                            "state": "SUCCESS",
+                            "count": 0
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "reviewRequests": {
+              "nodes": []
+            },
+            "timelineItems": {
+              "nodes": [
+                {
+                  "createdAt": "2026-12-13T14:55:26Z",
+                  "requestedReviewer": {
+                    "__typename": "User",
+                    "login": "pi0"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "t9": {
+          "issueOrPullRequest": {
+            "__typename": "PullRequest",
+            "id": "PR_kwDOErHI988AAAABWSQOUg",
+            "number": 1726,
+            "title": "fix(cache): ignore `If-Modified-Since` that is not a valid HTTP-date",
+            "body": "`handleCacheHeaders` and `serveStatic` answer `304 Not Modified` to requests like `If-Modified-Since: 2099-01-01` or `If-Modified-Since: 2099`, because `isCacheMatch` parses the header with `new Date()`, which accepts far more than an HTTP-date. RFC 9110 §13.1.3 says a recipient MUST ignore the header if the value is not a valid HTTP-date, so these requests should get the full response.\n\n`isCacheMatch` now uses the `parseHTTPDate` helper that `If-Unmodified-Since` already goes through (#1703), so both date validators accept the same three formats and reject everything else, including impossible dates such as `31 Feb`.\n\nTests added for `handleCacheHeaders` and `serveStatic`. They fail on `main` (expected 200, got 304) and pass with this change.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01A5wBavctE6JnJQ6Ma7E6zv\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Cache validation now recognizes only valid HTTP-date values in `If-Modified-Since` requests. Invalid or impossible dates no longer incorrectly trigger a “not modified” response.\n  * Valid HTTP-date formats, including older standard formats, continue to be supported.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+            "state": "MERGED",
+            "isDraft": false,
+            "createdAt": "2026-12-12T09:53:24Z",
+            "updatedAt": "2026-12-15T11:10:04Z",
+            "closedAt": "2026-12-15T11:09:08Z",
+            "mergedAt": "2026-12-15T11:09:07Z",
+            "url": "https://github.com/h3js/h3/pull/1726",
+            "locked": false,
+            "author": {
+              "__typename": "User",
+              "login": "santoshtanugula",
+              "avatarUrl": "https://avatars.githubusercontent.com/u/13051436?u=e82518ab8fda865293723e7ba2aae2406af8d957&v=4",
+              "url": "https://github.com/santoshtanugula",
+              "databaseId": 13051436,
+              "name": "Santosh Revant Tanugula"
+            },
+            "authorAssociation": "CONTRIBUTOR",
+            "mergedBy": {
+              "__typename": "User",
+              "login": "pi0",
+              "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
+              "url": "https://github.com/pi0",
+              "databaseId": 5158436,
+              "name": "Pooya Parsa"
+            },
+            "assignees": {
+              "nodes": []
+            },
+            "labels": {
+              "nodes": [
+                {
+                  "name": "bug",
+                  "color": "d73a4a",
+                  "description": "Something isn't working"
+                },
+                {
+                  "name": "auto-closed",
+                  "color": "ededed",
+                  "description": null
+                }
+              ]
+            },
+            "comments": {
+              "totalCount": 4
+            },
+            "participants": {
+              "nodes": [
+                {
+                  "__typename": "User",
+                  "login": "santoshtanugula",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/13051436?u=e82518ab8fda865293723e7ba2aae2406af8d957&v=4",
+                  "url": "https://github.com/santoshtanugula",
+                  "databaseId": 13051436,
+                  "name": "Santosh Revant Tanugula"
+                },
+                {
+                  "__typename": "User",
+                  "login": "pi0x",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?u=880c7e98a9e910cc2184cf6ed383350bed41cb08&v=4",
+                  "url": "https://github.com/pi0x",
+                  "databaseId": 286783767,
+                  "name": "pi0x"
+                },
+                {
+                  "__typename": "User",
+                  "login": "pi0",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?u=3609b2822870b982f2b93c432569ee017e970148&v=4",
+                  "url": "https://github.com/pi0",
+                  "databaseId": 5158436,
+                  "name": "Pooya Parsa"
+                },
+                {
+                  "__typename": "User",
+                  "login": "claude",
+                  "avatarUrl": "https://avatars.githubusercontent.com/u/81847?u=577eaff0520b33aadc0f9fb6d11f5cdb2dd9486e&v=4",
+                  "url": "https://github.com/claude",
+                  "databaseId": 81847,
+                  "name": "Claude"
+                }
+              ]
+            },
+            "milestone": null,
+            "viewerSubscription": "UNSUBSCRIBED",
+            "headRefName": "fix/if-modified-since-http-date",
+            "headRefOid": "b72fc70d49b3e9a74dc8be6e38ff2a26519a19ff",
+            "baseRefName": "main",
+            "baseRefOid": "13f2211349a16ba0cf04531691acf70ed177489b",
+            "headRepository": {
+              "databaseId": 1493738754,
+              "name": "h3",
+              "owner": {
+                "login": "santoshtanugula"
+              }
+            },
+            "mergeCommit": {
+              "oid": "d5a452d978b930557efa67fa3f1cf7af8cf4e9d9"
+            },
+            "additions": 53,
+            "deletions": 2,
+            "changedFiles": 3,
+            "commits": {
+              "totalCount": 1,
               "nodes": [
                 {
                   "commit": {
@@ -1965,7 +2046,7 @@
                           },
                           {
                             "state": "SUCCESS",
-                            "count": 8
+                            "count": 7
                           },
                           {
                             "state": "TIMED_OUT",
@@ -1995,7 +2076,7 @@
                           },
                           {
                             "state": "SUCCESS",
-                            "count": 0
+                            "count": 1
                           }
                         ]
                       }
@@ -2010,7 +2091,7 @@
             "timelineItems": {
               "nodes": [
                 {
-                  "createdAt": "2026-12-09T02:11:55Z",
+                  "createdAt": "2026-12-12T09:53:25Z",
                   "requestedReviewer": {
                     "__typename": "User",
                     "login": "pi0"

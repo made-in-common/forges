@@ -4,20 +4,20 @@
       "ref": {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "owner": "marcelopm240",
-        "name": "Ciclistas_Hopper",
-        "externalId": "90316496"
+        "owner": "mschmidt2",
+        "name": "copr-bkr-client-improved",
+        "externalId": "90567726"
       },
-      "defaultBranch": "main",
+      "defaultBranch": "master",
       "visibility": "public",
       "visibilityRaw": "public",
       "isFork": false,
       "isArchived": false,
       "topics": [],
-      "url": "https://gitlab.com/marcelopm240/Ciclistas_Hopper",
+      "url": "https://gitlab.com/mschmidt2/copr-bkr-client-improved",
       "cloneUrls": {
-        "https": "https://gitlab.com/marcelopm240/Ciclistas_Hopper.git",
-        "ssh": "git@gitlab.com:marcelopm240/Ciclistas_Hopper.git"
+        "https": "https://gitlab.com/mschmidt2/copr-bkr-client-improved.git",
+        "ssh": "git@gitlab.com:mschmidt2/copr-bkr-client-improved.git"
       },
       "createdAt": "<now>",
       "updatedAt": "<now>",
@@ -25,11 +25,11 @@
       "owner": {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "login": "marcelopm240",
-        "id": "33502334",
-        "name": "ZetgameFox",
-        "avatarUrl": "https://secure.gravatar.com/avatar/d401acf72b9bb38b1fa27ef08684f5d4e20706d2b6821f18e8759fd593cb2a87?s=80&d=identicon",
-        "url": "https://gitlab.com/marcelopm240",
+        "login": "mschmidt2",
+        "id": "7993432",
+        "name": "Michal Schmidt",
+        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/7993432/avatar.png?v=1797840269",
+        "url": "https://gitlab.com/mschmidt2",
         "isBotHint": false
       },
       "stars": 0,
@@ -60,25 +60,24 @@
       "ref": {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "owner": "tehnate",
-        "name": "npu-king",
-        "externalId": "90316101"
+        "owner": "paoweenatorg-group",
+        "name": "STTV-M3E",
+        "externalId": "90566140"
       },
-      "description": "Android NPU compute client — standalone device probe or worker for a BatchDaddy tracker.",
-      "defaultBranch": "master",
+      "description": "A Twitch client fork based on STTV for Android TV and Google TV. Watch live streams, browse VODs, and chat with your remote in a Material 3 Expressive interface.",
+      "defaultBranch": "main",
       "visibility": "public",
       "visibilityRaw": "public",
       "isFork": false,
       "isArchived": false,
       "topics": [],
-      "url": "https://gitlab.com/tehnate/npu-king",
+      "url": "https://gitlab.com/paoweenatorg-group/STTV-M3E",
       "cloneUrls": {
-        "https": "https://gitlab.com/tehnate/npu-king.git",
-        "ssh": "git@gitlab.com:tehnate/npu-king.git"
+        "https": "https://gitlab.com/paoweenatorg-group/STTV-M3E.git",
+        "ssh": "git@gitlab.com:paoweenatorg-group/STTV-M3E.git"
       },
-      "createdAt": "<now>",
-      "updatedAt": "<now>",
-      "openIssueCount": 0,
+      "createdAt": "2026-12-21T10:26:29.840Z",
+      "updatedAt": "2026-12-21T10:26:29.754Z",
       "stars": 0,
       "forks": 0,
       "mergeMethods": [
@@ -88,10 +87,10 @@
       "defaultMergeMethod": "merge",
       "deleteBranchOnMerge": true,
       "features": {
-        "issues": true,
-        "pullRequests": true,
+        "issues": false,
+        "pullRequests": false,
         "discussions": false,
-        "wiki": true,
+        "wiki": false,
         "projects": false,
         "releases": true
       },
@@ -107,25 +106,35 @@
       "ref": {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "owner": "tehnate",
-        "name": "EmailTheCode",
-        "externalId": "90316097"
+        "owner": "Smit1011",
+        "name": "muse-lens",
+        "externalId": "90565600"
       },
-      "description": "Self-hosted, Resend-shaped transactional email API and Node.js client",
+      "description": "",
       "defaultBranch": "main",
       "visibility": "public",
       "visibilityRaw": "public",
       "isFork": false,
       "isArchived": false,
       "topics": [],
-      "url": "https://gitlab.com/tehnate/EmailTheCode",
+      "url": "https://gitlab.com/Smit1011/muse-lens",
       "cloneUrls": {
-        "https": "https://gitlab.com/tehnate/EmailTheCode.git",
-        "ssh": "git@gitlab.com:tehnate/EmailTheCode.git"
+        "https": "https://gitlab.com/Smit1011/muse-lens.git",
+        "ssh": "git@gitlab.com:Smit1011/muse-lens.git"
       },
-      "createdAt": "<now>",
-      "updatedAt": "<now>",
+      "createdAt": "2026-12-21T10:11:26.788Z",
+      "updatedAt": "2026-12-21T10:14:44.790Z",
       "openIssueCount": 0,
+      "owner": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "login": "Smit1011",
+        "id": "39561296",
+        "name": "Smit Sangani",
+        "avatarUrl": "https://secure.gravatar.com/avatar/7801446ea53a8819af2dfa8d17f9cd9fd193a3896e636956f424cfa3c76e59db?s=80&d=identicon",
+        "url": "https://gitlab.com/Smit1011",
+        "isBotHint": false
+      },
       "stars": 0,
       "forks": 0,
       "mergeMethods": [
@@ -153,12 +162,12 @@
   ],
   "cursor": {
     "nextUrl": "https://gitlab.com/api/v4/projects?imported=false&include_hidden=false&membership=false&order_by=created_at&owned=false&page=2&per_page=3&repository_checksum_failed=false&search=cli&simple=false&sort=desc&starred=false&statistics=false&wiki_checksum_failed=false&with_custom_attributes=false&with_issues_enabled=false&with_merge_requests_enabled=false",
-    "etag": "W/\"aee38ab892581c7f99809c1778f0c6fb\""
+    "etag": "W/\"5fc3f7afa0f5d42d9f076399236e35cb\""
   },
-  "etag": "W/\"aee38ab892581c7f99809c1778f0c6fb\"",
+  "etag": "W/\"5fc3f7afa0f5d42d9f076399236e35cb\"",
   "rateLimit": {
     "limit": 100,
-    "remaining": 3,
+    "remaining": 37,
     "resetAt": "<now>",
     "resource": "burst_traffic_per_user_free_plan"
   }

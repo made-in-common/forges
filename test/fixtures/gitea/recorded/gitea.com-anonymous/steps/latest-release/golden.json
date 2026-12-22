@@ -8,12 +8,12 @@
       "owner": "gitea",
       "name": "cli"
     },
-    "id": "1037936",
-    "tag": "v2.1.0"
+    "id": "1053608",
+    "tag": "v2.3.0"
   },
-  "name": "v2.1.0",
-  "tag": "v2.1.0",
-  "body": "gt 2.1.0 adds `gt skill` to install agent skills from repositories, a persistent setting to turn off update notifications and webhook names, and fixes many edge cases found while testing against Gitea 28.\n\n## Features\n\n- **`gt skill` (preview)** installs agent skills (directories with a `SKILL.md`) from a repository on any Gitea instance, or a public repository on github.com, into the skills directory of a coding agent such as GitHub Copilot, Claude Code, Cursor or Codex. Like `gh skill`, it offers `install`, `list`, `preview` and `update`, picks the agent with `--agent` and the location with `--scope project|user` or `--dir`. Installed skills record where they came from, and `gt skill update` refuses a repository whose ID changed, so a re-registered name is not trusted. As with `gh skill`, the command is a preview and not covered by the compatibility promise ([#59](https://gitea.com/gitea/cli/pulls/59)).\n- `gt config set update_notifier disabled` turns the release check off for good, without `GITEA_CLI_NO_UPDATE_NOTIFIER` in the shell profile. The environment variable keeps working and shows as the source in `gt config get update_notifier --show-source` ([#134](https://gitea.com/gitea/cli/pulls/134)).\n- `gt webhook create` and `gt webhook edit` take `--name`; `--name=` clears it ([#136](https://gitea.com/gitea/cli/pulls/136)).\n\n## Fixes\n\n- `gt auth login` waits for the browser to receive the OAuth callback response before shutting down the callback server, which fixes intermittent EOF errors in the browser ([#130](https://gitea.com/gitea/cli/pulls/130)).\n- `--dry-run` shows boolean fields such as `must_change_password` instead of `[REDACTED]`, and a secret shorter than 8 characters is no longer redacted inside words such as \"password\" or in URLs ([#137](https://gitea.com/gitea/cli/pulls/137)).\n- `gt commit list` lists no commits for an empty repository instead of a raw HTTP 409, and for a `--path` that no commit changed instead of blaming the ref; it names a missing ref. `gt commit compare` refuses extra `...` segments before any request ([#137](https://gitea.com/gitea/cli/pulls/137)).\n- `gt pr create` no longer pushes a head branch that is behind its remote copy, and refuses your own login as reviewer and an empty `--title` before creating the pull request ([#137](https://gitea.com/gitea/cli/pulls/137)).\n- `gt pr edit` refuses the head branch as the new base, `gt pr merge` refuses `--subject` and `--body` for rebase and fast-forward-only merges, `gt pr review resolve`/`unresolve` check that the comment belongs to the pull request, `gt pr checkout` reuses the branch of an earlier checkout once the head branch is deleted, and `gt pr list` fails on an unknown `--assignee` instead of listing nothing ([#137](https://gitea.com/gitea/cli/pulls/137)).\n- `gt browse` refuses issue number 0, `gt repo create` refuses `/NAME` without an owner, `branch delete` and `tag delete` refuse a name given twice, `tag create` says when the repository is empty, and `branch protect --dry-run` shows the update the real run sends for an existing rule ([#137](https://gitea.com/gitea/cli/pulls/137)).\n- `gt release edit` refuses a new target for a published release whose tag exists, which Gitea would not move, and `gt run download` refuses artifact entries that differ only in case before extracting ([#137](https://gitea.com/gitea/cli/pulls/137)).\n- `gt admin org create` applies `--repo-admins-can-change-team-access`, which the admin endpoint ignores ([#137](https://gitea.com/gitea/cli/pulls/137)).\n- `gt doctor` warns instead of failing for a `GITEA_TOKEN` without `read:user` ([#137](https://gitea.com/gitea/cli/pulls/137)).\n- `gt api` keeps an error response in `--output-file`, and exits 1 for an unreadable `-F @file` as it does for `--input` ([#137](https://gitea.com/gitea/cli/pulls/137)).\n- `gt repo list` no longer shows a repository on two pages when the server hides counted items, and an empty page past the first is named instead of reported as an empty list ([#137](https://gitea.com/gitea/cli/pulls/137)).\n- Smaller fixes to usage errors and help text: `issue move` names the missing argument, the help of `label create --archived` and `label edit --archived` says what it does, `notification mark-read --all --dry-run` no longer reports no matches, `config` asks for `HOST/OWNER` when an extension owner is only an instance URL, `schema` tells a command whose JSON fields vary from one without JSON, and `search` checks its flags before looking up the account ([#137](https://gitea.com/gitea/cli/pulls/137)).\n",
+  "name": "v2.3.0",
+  "tag": "v2.3.0",
+  "body": "gt 2.3.0 adds commands for the new APIs of Gitea 29, such as merge queues, code search and runner groups, and fixes a long list of bugs in pull request, issue, Actions and release commands.\n\n## Features\n\nThese need Gitea 29, and gt reports that before sending a request to an older server ([#148](https://gitea.com/gitea/cli/pulls/148)).\n\n- `gt pr queue add|remove|view|list|clear` manages merge queues. `gt branch protect --require-merge-queue` and the `--merge-queue-*` flags set them up, and `gt pr merge` now reports a pull request that Gitea queued instead of merging it ([#148](https://gitea.com/gitea/cli/pulls/148))\n- `gt search code` searches the code of the instance, or of one repository with `--repo` and `--ref` ([#148](https://gitea.com/gitea/cli/pulls/148))\n- `gt runner group list|view|token` and `gt runner list --group` work with runner groups, and `gt workflow source list|add|remove` with scoped workflow sources ([#148](https://gitea.com/gitea/cli/pulls/148))\n- `gt webhook delivery list|view` shows the delivery history of repository and organization webhooks ([#148](https://gitea.com/gitea/cli/pulls/148))\n- `gt pr review edit` changes the body of a submitted review, and `gt pr view` shows the mergeable state and a scheduled auto-merge ([#148](https://gitea.com/gitea/cli/pulls/148))\n- `gt release create|edit --latest` chooses the latest release, `gt variable --global` manages instance variables, and `gt org list --all --query` filters organizations ([#148](https://gitea.com/gitea/cli/pulls/148))\n- `gt branch protect --allow-delete` sets who may delete a branch, and `gt repo edit` takes `--squash-message`, `--pull-request-creation` and `--issue-creation` ([#148](https://gitea.com/gitea/cli/pulls/148))\n- `gt repo migrate --service bitbucket` imports from bitbucket.org, `gt commit compare` shows the merge base, and `gt package view` shows file properties ([#148](https://gitea.com/gitea/cli/pulls/148))\n- Extension installs verify the SHA-256 digest Gitea records for release assets, with `checksums.txt` as the fallback ([#148](https://gitea.com/gitea/cli/pulls/148))\n- New options: `gt pr checkout --force`, `gt pr diff --patch`, `gt pr create --web` opens a prefilled form, `gt run view --attempt` and `--exit-status`, `gt run download --pattern`, `gt release create --notes-from-tag`, `gt release delete-asset`, `gt label clone`, `gt issue list --mention`, `gt browse --blame`, `gt auth status --active`, and `name[]` and `name[key]` fields in `gt api` ([#149](https://gitea.com/gitea/cli/pulls/149))\n\n## Fixes\n\n- gt finds the pull request of a branch through its push destination, so fork clones pick their own pull request and the default branch no longer matches old merged ones ([#149](https://gitea.com/gitea/cli/pulls/149))\n- `gt pr create` checks for an existing pull request before pushing, `gt pr merge -d` and `gt pr close -d` delete only the pull request's own branch, and `gt pr clean` spares the branches of other open pull requests ([#149](https://gitea.com/gitea/cli/pulls/149))\n- Label and assignee edits change only what you name, so concurrent changes survive, and blank milestone deadlines no longer show as overdue ([#149](https://gitea.com/gitea/cli/pulls/149))\n- Filtered lists continue past empty server pages, and path-filtered commit history and timelines return the requested window ([#149](https://gitea.com/gitea/cli/pulls/149))\n- `--follow` picks up jobs created during a run, and empty selectors no longer widen reruns ([#149](https://gitea.com/gitea/cli/pulls/149))\n",
   "isDraft": false,
   "isPrerelease": false,
   "author": {
@@ -27,9 +27,9 @@
     "url": "https://gitea.com/giteabot",
     "isBotHint": false
   },
-  "publishedAt": "2026-11-30T19:15:21.000Z",
-  "createdAt": "2026-11-30T18:55:16.000Z",
-  "url": "https://gitea.com/gitea/cli/releases/tag/v2.1.0",
+  "publishedAt": "2026-12-18T22:58:17.000Z",
+  "createdAt": "2026-12-18T22:51:01.000Z",
+  "url": "https://gitea.com/gitea/cli/releases/tag/v2.3.0",
   "assets": [
     {
       "ref": {
@@ -50,15 +50,15 @@
             "owner": "gitea",
             "name": "cli"
           },
-          "id": "1037936",
-          "tag": "v2.1.0"
+          "id": "1053608",
+          "tag": "v2.3.0"
         },
-        "id": "116351"
+        "id": "120334"
       },
       "name": "checksums.txt",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/checksums.txt",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/checksums.txt",
       "size": 3578,
-      "downloadCount": 604
+      "downloadCount": 203
     },
     {
       "ref": {
@@ -79,15 +79,15 @@
             "owner": "gitea",
             "name": "cli"
           },
-          "id": "1037936",
-          "tag": "v2.1.0"
+          "id": "1053608",
+          "tag": "v2.3.0"
         },
-        "id": "116352"
+        "id": "120342"
       },
       "name": "checksums.txt.sig",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/checksums.txt.sig",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/checksums.txt.sig",
       "size": 566,
-      "downloadCount": 37
+      "downloadCount": 19
     },
     {
       "ref": {
@@ -108,15 +108,15 @@
             "owner": "gitea",
             "name": "cli"
           },
-          "id": "1037936",
-          "tag": "v2.1.0"
+          "id": "1053608",
+          "tag": "v2.3.0"
         },
-        "id": "116342"
+        "id": "120330"
       },
-      "name": "gitea-cli-2.1.0-1-aarch64.pkg.tar.zst",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-1-aarch64.pkg.tar.zst",
-      "size": 10676988,
-      "downloadCount": 8
+      "name": "gitea-cli-2.3.0-1-aarch64.pkg.tar.zst",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-1-aarch64.pkg.tar.zst",
+      "size": 11575115,
+      "downloadCount": 4
     },
     {
       "ref": {
@@ -137,43 +137,14 @@
             "owner": "gitea",
             "name": "cli"
           },
-          "id": "1037936",
-          "tag": "v2.1.0"
+          "id": "1053608",
+          "tag": "v2.3.0"
         },
-        "id": "116340"
+        "id": "120312"
       },
-      "name": "gitea-cli-2.1.0-1-armv7h.pkg.tar.zst",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-1-armv7h.pkg.tar.zst",
-      "size": 11125100,
-      "downloadCount": 7
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116343"
-      },
-      "name": "gitea-cli-2.1.0-1-x86_64.pkg.tar.zst",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-1-x86_64.pkg.tar.zst",
-      "size": 11761552,
+      "name": "gitea-cli-2.3.0-1-armv7h.pkg.tar.zst",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-1-armv7h.pkg.tar.zst",
+      "size": 12022922,
       "downloadCount": 13
     },
     {
@@ -195,14 +166,43 @@
             "owner": "gitea",
             "name": "cli"
           },
-          "id": "1037936",
-          "tag": "v2.1.0"
+          "id": "1053608",
+          "tag": "v2.3.0"
         },
-        "id": "116387"
+        "id": "120324"
       },
-      "name": "gitea-cli-2.1.0-1.aarch64.rpm",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-1.aarch64.rpm",
-      "size": 11257146,
+      "name": "gitea-cli-2.3.0-1-x86_64.pkg.tar.zst",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-1-x86_64.pkg.tar.zst",
+      "size": 12848054,
+      "downloadCount": 13
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120323"
+      },
+      "name": "gitea-cli-2.3.0-1.aarch64.rpm",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-1.aarch64.rpm",
+      "size": 12264892,
       "downloadCount": 10
     },
     {
@@ -224,15 +224,15 @@
             "owner": "gitea",
             "name": "cli"
           },
-          "id": "1037936",
-          "tag": "v2.1.0"
+          "id": "1053608",
+          "tag": "v2.3.0"
         },
-        "id": "116344"
+        "id": "120337"
       },
-      "name": "gitea-cli-2.1.0-1.armv7hl.rpm",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-1.armv7hl.rpm",
-      "size": 11761622,
-      "downloadCount": 8
+      "name": "gitea-cli-2.3.0-1.armv7hl.rpm",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-1.armv7hl.rpm",
+      "size": 12797179,
+      "downloadCount": 4
     },
     {
       "ref": {
@@ -253,739 +253,14 @@
             "owner": "gitea",
             "name": "cli"
           },
-          "id": "1037936",
-          "tag": "v2.1.0"
+          "id": "1053608",
+          "tag": "v2.3.0"
         },
-        "id": "116345"
+        "id": "120331"
       },
-      "name": "gitea-cli-2.1.0-1.x86_64.rpm",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-1.x86_64.rpm",
-      "size": 12352170,
-      "downloadCount": 25
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116367"
-      },
-      "name": "gitea-cli-2.1.0-darwin-amd64",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-darwin-amd64",
-      "size": 36394592,
-      "downloadCount": 12
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116356"
-      },
-      "name": "gitea-cli-2.1.0-darwin-amd64.xz",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-darwin-amd64.xz",
-      "size": 8386624,
-      "downloadCount": 8
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116360"
-      },
-      "name": "gitea-cli-2.1.0-darwin-amd64.xz.sha256",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-darwin-amd64.xz.sha256",
-      "size": 97,
-      "downloadCount": 5
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116346"
-      },
-      "name": "gitea-cli-2.1.0-darwin-arm64",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-darwin-arm64",
-      "size": 33177714,
-      "downloadCount": 39
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116355"
-      },
-      "name": "gitea-cli-2.1.0-darwin-arm64.xz",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-darwin-arm64.xz",
-      "size": 7467288,
-      "downloadCount": 41
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116363"
-      },
-      "name": "gitea-cli-2.1.0-darwin-arm64.xz.sha256",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-darwin-arm64.xz.sha256",
-      "size": 97,
-      "downloadCount": 53
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116358"
-      },
-      "name": "gitea-cli-2.1.0-docs.tar.xz",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-docs.tar.xz",
-      "size": 119048,
-      "downloadCount": 17
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116375"
-      },
-      "name": "gitea-cli-2.1.0-docs.tar.xz.sha256",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-docs.tar.xz.sha256",
-      "size": 93,
-      "downloadCount": 7
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116350"
-      },
-      "name": "gitea-cli-2.1.0-freebsd-amd64",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-freebsd-amd64",
-      "size": 35696810,
-      "downloadCount": 9
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116385"
-      },
-      "name": "gitea-cli-2.1.0-freebsd-amd64.xz",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-freebsd-amd64.xz",
-      "size": 8254416,
-      "downloadCount": 6
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116361"
-      },
-      "name": "gitea-cli-2.1.0-freebsd-amd64.xz.sha256",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-freebsd-amd64.xz.sha256",
-      "size": 98,
-      "downloadCount": 1
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116388"
-      },
-      "name": "gitea-cli-2.1.0-linux-amd64",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-linux-amd64",
-      "size": 36122784,
-      "downloadCount": 819
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116377"
-      },
-      "name": "gitea-cli-2.1.0-linux-amd64.xz",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-linux-amd64.xz",
-      "size": 8374704,
-      "downloadCount": 219
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116364"
-      },
-      "name": "gitea-cli-2.1.0-linux-amd64.xz.sha256",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-linux-amd64.xz.sha256",
-      "size": 96,
-      "downloadCount": 170
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116378"
-      },
-      "name": "gitea-cli-2.1.0-linux-arm-5",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-linux-arm-5",
-      "size": 33947808,
-      "downloadCount": 7
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116373"
-      },
-      "name": "gitea-cli-2.1.0-linux-arm-5.xz",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-linux-arm-5.xz",
-      "size": 7460672,
-      "downloadCount": 6
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116365"
-      },
-      "name": "gitea-cli-2.1.0-linux-arm-5.xz.sha256",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-linux-arm-5.xz.sha256",
-      "size": 96,
-      "downloadCount": 2
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116380"
-      },
-      "name": "gitea-cli-2.1.0-linux-arm-6",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-linux-arm-6",
-      "size": 33816736,
-      "downloadCount": 7
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116381"
-      },
-      "name": "gitea-cli-2.1.0-linux-arm-6.xz",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-linux-arm-6.xz",
-      "size": 7445480,
-      "downloadCount": 6
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116354"
-      },
-      "name": "gitea-cli-2.1.0-linux-arm-6.xz.sha256",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-linux-arm-6.xz.sha256",
-      "size": 96,
-      "downloadCount": 2
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116382"
-      },
-      "name": "gitea-cli-2.1.0-linux-arm-7",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-linux-arm-7",
-      "size": 33816736,
-      "downloadCount": 8
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116383"
-      },
-      "name": "gitea-cli-2.1.0-linux-arm-7.xz",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-linux-arm-7.xz",
-      "size": 7431136,
-      "downloadCount": 6
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116366"
-      },
-      "name": "gitea-cli-2.1.0-linux-arm-7.xz.sha256",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-linux-arm-7.xz.sha256",
-      "size": 96,
-      "downloadCount": 2
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116347"
-      },
-      "name": "gitea-cli-2.1.0-linux-arm64",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-linux-arm64",
-      "size": 32702624,
-      "downloadCount": 50
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116379"
-      },
-      "name": "gitea-cli-2.1.0-linux-arm64.xz",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-linux-arm64.xz",
-      "size": 7187712,
+      "name": "gitea-cli-2.3.0-1.x86_64.rpm",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-1.x86_64.rpm",
+      "size": 13468745,
       "downloadCount": 37
     },
     {
@@ -1007,478 +282,14 @@
             "owner": "gitea",
             "name": "cli"
           },
-          "id": "1037936",
-          "tag": "v2.1.0"
+          "id": "1053608",
+          "tag": "v2.3.0"
         },
-        "id": "116370"
+        "id": "120321"
       },
-      "name": "gitea-cli-2.1.0-linux-arm64.xz.sha256",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-linux-arm64.xz.sha256",
-      "size": 96,
-      "downloadCount": 55
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116362"
-      },
-      "name": "gitea-cli-2.1.0-openbsd-amd64",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-openbsd-amd64",
-      "size": 36077851,
-      "downloadCount": 8
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116386"
-      },
-      "name": "gitea-cli-2.1.0-openbsd-amd64.xz",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-openbsd-amd64.xz",
-      "size": 8353920,
-      "downloadCount": 6
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116369"
-      },
-      "name": "gitea-cli-2.1.0-openbsd-amd64.xz.sha256",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-openbsd-amd64.xz.sha256",
-      "size": 98,
-      "downloadCount": 2
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116389"
-      },
-      "name": "gitea-cli-2.1.0-openbsd-arm64",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-openbsd-arm64",
-      "size": 32637211,
-      "downloadCount": 8
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116371"
-      },
-      "name": "gitea-cli-2.1.0-openbsd-arm64.xz",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-openbsd-arm64.xz",
-      "size": 7159032,
-      "downloadCount": 6
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116374"
-      },
-      "name": "gitea-cli-2.1.0-openbsd-arm64.xz.sha256",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-openbsd-arm64.xz.sha256",
-      "size": 98,
-      "downloadCount": 3
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116348"
-      },
-      "name": "gitea-cli-2.1.0-windows-amd64.exe",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-windows-amd64.exe",
-      "size": 36633600,
-      "downloadCount": 112
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116384"
-      },
-      "name": "gitea-cli-2.1.0-windows-amd64.exe.xz",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-windows-amd64.exe.xz",
-      "size": 8487404,
-      "downloadCount": 121
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116376"
-      },
-      "name": "gitea-cli-2.1.0-windows-amd64.exe.xz.sha256",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-windows-amd64.exe.xz.sha256",
-      "size": 102,
-      "downloadCount": 27
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116390"
-      },
-      "name": "gitea-cli-2.1.0-windows-arm64.exe",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-windows-arm64.exe",
-      "size": 32730112,
-      "downloadCount": 35
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116372"
-      },
-      "name": "gitea-cli-2.1.0-windows-arm64.exe.xz",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-windows-arm64.exe.xz",
-      "size": 7178252,
-      "downloadCount": 59
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116368"
-      },
-      "name": "gitea-cli-2.1.0-windows-arm64.exe.xz.sha256",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli-2.1.0-windows-arm64.exe.xz.sha256",
-      "size": 102,
-      "downloadCount": 8
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116339"
-      },
-      "name": "gitea-cli_2.1.0_aarch64.apk",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli_2.1.0_aarch64.apk",
-      "size": 11350551,
-      "downloadCount": 23
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116353"
-      },
-      "name": "gitea-cli_2.1.0_amd64.deb",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli_2.1.0_amd64.deb",
-      "size": 11931294,
-      "downloadCount": 102
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116359"
-      },
-      "name": "gitea-cli_2.1.0_arm64.deb",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli_2.1.0_arm64.deb",
-      "size": 10832524,
-      "downloadCount": 37
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "release": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1037936",
-          "tag": "v2.1.0"
-        },
-        "id": "116349"
-      },
-      "name": "gitea-cli_2.1.0_armhf.deb",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli_2.1.0_armhf.deb",
-      "size": 11354760,
+      "name": "gitea-cli-2.3.0-darwin-amd64",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-darwin-amd64",
+      "size": 38850992,
       "downloadCount": 26
     },
     {
@@ -1500,14 +311,1203 @@
             "owner": "gitea",
             "name": "cli"
           },
-          "id": "1037936",
-          "tag": "v2.1.0"
+          "id": "1053608",
+          "tag": "v2.3.0"
         },
-        "id": "116341"
+        "id": "120359"
       },
-      "name": "gitea-cli_2.1.0_armv7.apk",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli_2.1.0_armv7.apk",
-      "size": 11910389,
+      "name": "gitea-cli-2.3.0-darwin-amd64.xz",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-darwin-amd64.xz",
+      "size": 9136496,
+      "downloadCount": 8
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120341"
+      },
+      "name": "gitea-cli-2.3.0-darwin-amd64.xz.sha256",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-darwin-amd64.xz.sha256",
+      "size": 97,
+      "downloadCount": 25
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120320"
+      },
+      "name": "gitea-cli-2.3.0-darwin-arm64",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-darwin-arm64",
+      "size": 35504706,
+      "downloadCount": 13
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120349"
+      },
+      "name": "gitea-cli-2.3.0-darwin-arm64.xz",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-darwin-arm64.xz",
+      "size": 8178632,
+      "downloadCount": 36
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120360"
+      },
+      "name": "gitea-cli-2.3.0-darwin-arm64.xz.sha256",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-darwin-arm64.xz.sha256",
+      "size": 97,
+      "downloadCount": 31
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120346"
+      },
+      "name": "gitea-cli-2.3.0-docs.tar.xz",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-docs.tar.xz",
+      "size": 126476,
+      "downloadCount": 56
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120353"
+      },
+      "name": "gitea-cli-2.3.0-docs.tar.xz.sha256",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-docs.tar.xz.sha256",
+      "size": 93,
+      "downloadCount": 35
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120316"
+      },
+      "name": "gitea-cli-2.3.0-freebsd-amd64",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-freebsd-amd64",
+      "size": 38101162,
+      "downloadCount": 19
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120339"
+      },
+      "name": "gitea-cli-2.3.0-freebsd-amd64.xz",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-freebsd-amd64.xz",
+      "size": 8998312,
+      "downloadCount": 15
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120338"
+      },
+      "name": "gitea-cli-2.3.0-freebsd-amd64.xz.sha256",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-freebsd-amd64.xz.sha256",
+      "size": 98,
+      "downloadCount": 12
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120319"
+      },
+      "name": "gitea-cli-2.3.0-linux-amd64",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-linux-amd64",
+      "size": 38527136,
+      "downloadCount": 200
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120333"
+      },
+      "name": "gitea-cli-2.3.0-linux-amd64.xz",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-linux-amd64.xz",
+      "size": 9120372,
+      "downloadCount": 181
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120345"
+      },
+      "name": "gitea-cli-2.3.0-linux-amd64.xz.sha256",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-linux-amd64.xz.sha256",
+      "size": 96,
+      "downloadCount": 174
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120317"
+      },
+      "name": "gitea-cli-2.3.0-linux-arm-5",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-linux-arm-5",
+      "size": 36307104,
+      "downloadCount": 4
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120344"
+      },
+      "name": "gitea-cli-2.3.0-linux-arm-5.xz",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-linux-arm-5.xz",
+      "size": 8150924,
+      "downloadCount": 15
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120358"
+      },
+      "name": "gitea-cli-2.3.0-linux-arm-5.xz.sha256",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-linux-arm-5.xz.sha256",
+      "size": 96,
+      "downloadCount": 1
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120322"
+      },
+      "name": "gitea-cli-2.3.0-linux-arm-6",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-linux-arm-6",
+      "size": 36110496,
+      "downloadCount": 4
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120348"
+      },
+      "name": "gitea-cli-2.3.0-linux-arm-6.xz",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-linux-arm-6.xz",
+      "size": 8125764,
+      "downloadCount": 22
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120340"
+      },
+      "name": "gitea-cli-2.3.0-linux-arm-6.xz.sha256",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-linux-arm-6.xz.sha256",
+      "size": 96,
+      "downloadCount": 11
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120328"
+      },
+      "name": "gitea-cli-2.3.0-linux-arm-7",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-linux-arm-7",
+      "size": 36044960,
+      "downloadCount": 15
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120336"
+      },
+      "name": "gitea-cli-2.3.0-linux-arm-7.xz",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-linux-arm-7.xz",
+      "size": 8116796,
+      "downloadCount": 4
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120355"
+      },
+      "name": "gitea-cli-2.3.0-linux-arm-7.xz.sha256",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-linux-arm-7.xz.sha256",
+      "size": 96,
+      "downloadCount": 1
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120329"
+      },
+      "name": "gitea-cli-2.3.0-linux-arm64",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-linux-arm64",
+      "size": 34930848,
+      "downloadCount": 10
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120361"
+      },
+      "name": "gitea-cli-2.3.0-linux-arm64.xz",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-linux-arm64.xz",
+      "size": 7861420,
+      "downloadCount": 32
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120350"
+      },
+      "name": "gitea-cli-2.3.0-linux-arm64.xz.sha256",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-linux-arm64.xz.sha256",
+      "size": 96,
+      "downloadCount": 29
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120327"
+      },
+      "name": "gitea-cli-2.3.0-openbsd-amd64",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-openbsd-amd64",
+      "size": 38482203,
+      "downloadCount": 4
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120362"
+      },
+      "name": "gitea-cli-2.3.0-openbsd-amd64.xz",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-openbsd-amd64.xz",
+      "size": 9096688,
+      "downloadCount": 13
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120347"
+      },
+      "name": "gitea-cli-2.3.0-openbsd-amd64.xz.sha256",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-openbsd-amd64.xz.sha256",
+      "size": 98,
+      "downloadCount": 12
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120326"
+      },
+      "name": "gitea-cli-2.3.0-openbsd-arm64",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-openbsd-arm64",
+      "size": 34930971,
+      "downloadCount": 26
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120352"
+      },
+      "name": "gitea-cli-2.3.0-openbsd-arm64.xz",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-openbsd-arm64.xz",
+      "size": 7836296,
+      "downloadCount": 15
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120356"
+      },
+      "name": "gitea-cli-2.3.0-openbsd-arm64.xz.sha256",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-openbsd-arm64.xz.sha256",
+      "size": 98,
+      "downloadCount": 22
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120318"
+      },
+      "name": "gitea-cli-2.3.0-windows-amd64.exe",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-windows-amd64.exe",
+      "size": 39069696,
+      "downloadCount": 51
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120363"
+      },
+      "name": "gitea-cli-2.3.0-windows-amd64.exe.xz",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-windows-amd64.exe.xz",
+      "size": 9227996,
+      "downloadCount": 73
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120357"
+      },
+      "name": "gitea-cli-2.3.0-windows-amd64.exe.xz.sha256",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-windows-amd64.exe.xz.sha256",
+      "size": 102,
+      "downloadCount": 28
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120325"
+      },
+      "name": "gitea-cli-2.3.0-windows-arm64.exe",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-windows-arm64.exe",
+      "size": 34997248,
+      "downloadCount": 37
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120351"
+      },
+      "name": "gitea-cli-2.3.0-windows-arm64.exe.xz",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-windows-arm64.exe.xz",
+      "size": 7852936,
+      "downloadCount": 21
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120354"
+      },
+      "name": "gitea-cli-2.3.0-windows-arm64.exe.xz.sha256",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli-2.3.0-windows-arm64.exe.xz.sha256",
+      "size": 102,
+      "downloadCount": 37
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120313"
+      },
+      "name": "gitea-cli_2.3.0_aarch64.apk",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli_2.3.0_aarch64.apk",
+      "size": 12392401,
+      "downloadCount": 16
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120343"
+      },
+      "name": "gitea-cli_2.3.0_amd64.deb",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli_2.3.0_amd64.deb",
+      "size": 12982204,
+      "downloadCount": 67
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120335"
+      },
+      "name": "gitea-cli_2.3.0_arm64.deb",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli_2.3.0_arm64.deb",
+      "size": 11822802,
+      "downloadCount": 37
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120332"
+      },
+      "name": "gitea-cli_2.3.0_armhf.deb",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli_2.3.0_armhf.deb",
+      "size": 12363954,
+      "downloadCount": 39
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "release": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "repo": {
+            "forge": "gitea",
+            "instance": "gitea.com",
+            "owner": "gitea",
+            "name": "cli"
+          },
+          "id": "1053608",
+          "tag": "v2.3.0"
+        },
+        "id": "120315"
+      },
+      "name": "gitea-cli_2.3.0_armv7.apk",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli_2.3.0_armv7.apk",
+      "size": 12923468,
       "downloadCount": 20
     },
     {
@@ -1529,15 +1529,15 @@
             "owner": "gitea",
             "name": "cli"
           },
-          "id": "1037936",
-          "tag": "v2.1.0"
+          "id": "1053608",
+          "tag": "v2.3.0"
         },
-        "id": "116357"
+        "id": "120314"
       },
-      "name": "gitea-cli_2.1.0_x86_64.apk",
-      "url": "https://gitea.com/gitea/cli/releases/download/v2.1.0/gitea-cli_2.1.0_x86_64.apk",
-      "size": 12575936,
-      "downloadCount": 19
+      "name": "gitea-cli_2.3.0_x86_64.apk",
+      "url": "https://gitea.com/gitea/cli/releases/download/v2.3.0/gitea-cli_2.3.0_x86_64.apk",
+      "size": 13610635,
+      "downloadCount": 16
     }
   ]
 }

@@ -10,138 +10,10 @@
           "owner": "forgejo",
           "name": "forgejo"
         },
-        "sha": "764c11b45e8ea13965507a581094dbd9193449f4"
+        "sha": "6a127ba8f1d8fd91524c1576d66f4dea9cfccaf2"
       },
-      "sha": "764c11b45e8ea13965507a581094dbd9193449f4",
-      "message": "Update dependency @codemirror/view to v6.44.3 (forgejo) (#15659)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15659\nReviewed-by: Gusted <redacted@example.invalid>\n",
-      "author": {
-        "actor": {
-          "forge": "forgejo",
-          "instance": "codeberg.org",
-          "login": "viceice-bot",
-          "id": "141082",
-          "avatarUrl": "https://codeberg.org/avatars/b25a3a294c6f5514eb9f56b9c808425d05578e5f414b0d36ac88ade50e166d02",
-          "url": "https://codeberg.org/viceice-bot",
-          "isBotHint": false
-        },
-        "name": "Renovate Bot",
-        "email": "redacted@example.invalid",
-        "date": "2026-12-14T00:42:10.000Z"
-      },
-      "committer": {
-        "actor": {
-          "forge": "forgejo",
-          "instance": "codeberg.org",
-          "login": "Gusted",
-          "id": "26734",
-          "avatarUrl": "https://codeberg.org/avatars/44a59264e976fa585ed9f0a92abad9d7",
-          "url": "https://codeberg.org/Gusted",
-          "isBotHint": false
-        },
-        "name": "Gusted",
-        "email": "redacted@example.invalid",
-        "date": "2026-12-14T00:42:10.000Z"
-      },
-      "parents": [
-        "1cb4c79d401e3c89c6b9807abe32388a776a3933"
-      ],
-      "url": "https://codeberg.org/forgejo/forgejo/commit/764c11b45e8ea13965507a581094dbd9193449f4",
-      "stats": {
-        "additions": 5,
-        "deletions": 5,
-        "total": 10
-      },
-      "files": [
-        {
-          "path": "package-lock.json",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "package.json",
-          "status": "modified",
-          "statusRaw": "modified"
-        }
-      ]
-    },
-    {
-      "ref": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "repo": {
-          "forge": "forgejo",
-          "instance": "codeberg.org",
-          "owner": "forgejo",
-          "name": "forgejo"
-        },
-        "sha": "1cb4c79d401e3c89c6b9807abe32388a776a3933"
-      },
-      "sha": "1cb4c79d401e3c89c6b9807abe32388a776a3933",
-      "message": "Update module github.com/go-openapi/spec to v1.0.3 (forgejo) (#15652)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15652\nReviewed-by: Gusted <redacted@example.invalid>\n",
-      "author": {
-        "actor": {
-          "forge": "forgejo",
-          "instance": "codeberg.org",
-          "login": "viceice-bot",
-          "id": "141082",
-          "avatarUrl": "https://codeberg.org/avatars/b25a3a294c6f5514eb9f56b9c808425d05578e5f414b0d36ac88ade50e166d02",
-          "url": "https://codeberg.org/viceice-bot",
-          "isBotHint": false
-        },
-        "name": "Renovate Bot",
-        "email": "redacted@example.invalid",
-        "date": "2026-12-13T17:22:40.000Z"
-      },
-      "committer": {
-        "actor": {
-          "forge": "forgejo",
-          "instance": "codeberg.org",
-          "login": "Gusted",
-          "id": "26734",
-          "avatarUrl": "https://codeberg.org/avatars/44a59264e976fa585ed9f0a92abad9d7",
-          "url": "https://codeberg.org/Gusted",
-          "isBotHint": false
-        },
-        "name": "Gusted",
-        "email": "redacted@example.invalid",
-        "date": "2026-12-13T17:22:40.000Z"
-      },
-      "parents": [
-        "9e3d54c5a42f6978b78571683a03cc41fdc88cad"
-      ],
-      "url": "https://codeberg.org/forgejo/forgejo/commit/1cb4c79d401e3c89c6b9807abe32388a776a3933",
-      "stats": {
-        "additions": 45,
-        "deletions": 39,
-        "total": 84
-      },
-      "files": [
-        {
-          "path": "go.mod",
-          "status": "modified",
-          "statusRaw": "modified"
-        },
-        {
-          "path": "go.sum",
-          "status": "modified",
-          "statusRaw": "modified"
-        }
-      ]
-    },
-    {
-      "ref": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "repo": {
-          "forge": "forgejo",
-          "instance": "codeberg.org",
-          "owner": "forgejo",
-          "name": "forgejo"
-        },
-        "sha": "9e3d54c5a42f6978b78571683a03cc41fdc88cad"
-      },
-      "sha": "9e3d54c5a42f6978b78571683a03cc41fdc88cad",
-      "message": "ci: fix semgrep failure after https://codeberg.org/forgejo/forgejo/pulls/15373 (#15654)\n\nFix semgrep failure introduced in https://codeberg.org/forgejo/forgejo/pulls/15373 (semgrep rule didn't exist in last tested revision before merge).\n\nFailure is https://codeberg.org/forgejo/forgejo/actions/runs/227026/jobs/11/attempt/1\n\n```\n    modules/git/patch_compare.go\n   ❯❯❱ semgrep.config.unsafe-goroutine\n          ❰❰ Blocking ❱❱\n          Spawning a goroutine without a `recover()` within it introduces a risk where any panic in the\n          goroutine will cause a server process crash.  To fix this, add a recover block, use\n          `donotpanic.SafeFunc`, or use `graceful.GetManager().SafeRunWithShutdownContext()`.\n\n          355┆ go func() {\n          356┆    parseCommitFileChanges(&retval, stdout)\n          357┆    close(done)\n          358┆ }()\n```\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15654\nReviewed-by: Gusted <redacted@example.invalid>\n",
+      "sha": "6a127ba8f1d8fd91524c1576d66f4dea9cfccaf2",
+      "message": "fix: prevent concurrent identity changes to repositories (#15672)\n\nForgejo maintains git repositories on disk in the app data path `forgejo-repositories`, with a directory `ownername/reponame`.  `git` operations in those directories are concurrency-safe because git implements locking on the repository contents.  But Forgejo does a few identity-changing operations on those directories that are not currently safe to occur concurrently because they create, delete, or rename either the `reponame` directory, or the `ownername` directory.  (identity changing operations include: creating a new repo, deleting a repo, renaming a repo, creating a new owner, deleting an owner,  renaming an owner, transferring a repository)\n\nWithout any concurrency protection on these identity-changing operations, it is possible for concurrent operations to have unexpected behaviour.  For example, an attempt to rename a repository (changing it's on-disk directory) *and* simultaneously creating a new repository at the new name, can result in data corruption.\n\nForgejo already had some locking in place for this on the operations `TransferOwnership` and `ChangeRepositoryName`, where the locking was based on the repository ID.  This PR enhances that locking by:\n- Changing the locking to a name-based lock, and during rename & transfer operations locking both the current and new target name.\n- Introducing owner-level locking that requires that no repository-level operations are occurring (e.g. you can't rename a user, and therefore their `ownername` directory, while also renaming a repository and therefore renaming their `reponame` directory).\n- Extending the locking to all identity-changing operations.\n\nThis work was developed as a security hardening measure, related to a security vulnerability that was be disclosed in https://codeberg.org/forgejo/security-announcements/issues/65.  The main risk this leaves is that locks are not re-entrant, and so holding one lock when trying to acquire the same lock will result in a goroutine freeze.\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15672\nReviewed-by: Andreas Ahlenstorf <redacted@example.invalid>\n",
       "author": {
         "actor": {
           "forge": "forgejo",
@@ -155,7 +27,213 @@
         },
         "name": "Mathieu Fenniak",
         "email": "redacted@example.invalid",
-        "date": "2026-12-13T08:49:17.000Z"
+        "date": "2026-12-20T19:15:21.000Z"
+      },
+      "committer": {
+        "actor": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "login": "mfenniak",
+          "id": "222642",
+          "name": "Mathieu Fenniak",
+          "avatarUrl": "https://codeberg.org/avatars/561ee781e72bbbfd2865db7b4ba4fbf50f64da3d3cb0f4e1897b6da25224a2a7",
+          "url": "https://codeberg.org/mfenniak",
+          "isBotHint": false
+        },
+        "name": "Mathieu Fenniak",
+        "email": "redacted@example.invalid",
+        "date": "2026-12-20T19:15:21.000Z"
+      },
+      "parents": [
+        "511f8dd674b2dd4b3f0e39188b7268a5d1d0dbb6"
+      ],
+      "url": "https://codeberg.org/forgejo/forgejo/commit/6a127ba8f1d8fd91524c1576d66f4dea9cfccaf2",
+      "stats": {
+        "additions": 790,
+        "deletions": 16,
+        "total": 806
+      },
+      "files": [
+        {
+          "path": "modules/sync/rwmutex_map.go",
+          "status": "added",
+          "statusRaw": "added"
+        },
+        {
+          "path": "modules/sync/rwmutex_map_test.go",
+          "status": "added",
+          "statusRaw": "added"
+        },
+        {
+          "path": "services/repository/locking/locking.go",
+          "status": "added",
+          "statusRaw": "added"
+        },
+        {
+          "path": "services/repository/locking/locking_test.go",
+          "status": "added",
+          "statusRaw": "added"
+        },
+        {
+          "path": ".deadcode-out",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "models/organization/org.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "models/user/user.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "modules/sync/mutex_map.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "routers/api/v1/repo/repo.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "routers/web/repo/setting/setting.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "services/org/org.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "services/repository/adopt.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "services/repository/create.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "services/repository/delete.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "services/repository/fork.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "services/repository/template.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "services/repository/transfer.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "services/user/user.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "owner": "forgejo",
+          "name": "forgejo"
+        },
+        "sha": "511f8dd674b2dd4b3f0e39188b7268a5d1d0dbb6"
+      },
+      "sha": "511f8dd674b2dd4b3f0e39188b7268a5d1d0dbb6",
+      "message": "fix(ci): fix TestRangeDiff w/ older git releases (#15726)\n\nFixes failures in the minimum git version testing in testing-integration.yml:\n\n```\n        range_diff_test.go:144:\n            \tError Trace:\t/workspace/***/forgejo/tests/integration/range_diff_test.go:144\n            \t            \t\t\t\t/workspace/***/forgejo/tests/integration/html_helper.go:35\n            \t            \t\t\t\t/workspace/***/forgejo/tests/integration/range_diff_test.go:136\n            \tError:      \tNot equal:\n            \t            \texpected: 1\n            \t            \tactual  : 0\n            \tTest:       \tTestRangeDiff/Display_Each_Commit_Modification_Type\n        range_diff_test.go:145:\n            \tError Trace:\t/workspace/***/forgejo/tests/integration/range_diff_test.go:145\n            \t            \t\t\t\t/workspace/***/forgejo/tests/integration/html_helper.go:35\n            \t            \t\t\t\t/workspace/***/forgejo/tests/integration/range_diff_test.go:136\n            \tError:      \tNot equal:\n            \t            \texpected: 1\n            \t            \tactual  : 0\n            \tTest:       \tTestRangeDiff/Display_Each_Commit_Modification_Type\n        range_diff_test.go:156:\n            \tError Trace:\t/workspace/***/forgejo/tests/integration/range_diff_test.go:156\n            \t            \t\t\t\t/workspace/***/forgejo/tests/integration/html_helper.go:35\n            \t            \t\t\t\t/workspace/***/forgejo/tests/integration/range_diff_test.go:148\n            \tError:      \tNot equal:\n            \t            \texpected: 1\n            \t            \tactual  : 0\n            \tTest:       \tTestRangeDiff/Display_Each_Commit_Modification_Type\n        range_diff_test.go:167:\n            \tError Trace:\t/workspace/***/forgejo/tests/integration/range_diff_test.go:167\n            \t            \t\t\t\t/workspace/***/forgejo/tests/integration/html_helper.go:35\n            \t            \t\t\t\t/workspace/***/forgejo/tests/integration/range_diff_test.go:159\n            \tError:      \tNot equal:\n            \t            \texpected: 1\n            \t            \tactual  : 0\n            \tTest:       \tTestRangeDiff/Display_Each_Commit_Modification_Type\n        range_diff_test.go:178:\n            \tError Trace:\t/workspace/***/forgejo/tests/integration/range_diff_test.go:178\n            \t            \t\t\t\t/workspace/***/forgejo/tests/integration/html_helper.go:35\n            \t            \t\t\t\t/workspace/***/forgejo/tests/integration/range_diff_test.go:170\n            \tError:      \tNot equal:\n            \t            \texpected: 1\n            \t            \tactual  : 0\n            \tTest:       \tTestRangeDiff/Display_Each_Commit_Modification_Type\n        range_diff_test.go:179:\n            \tError Trace:\t/workspace/***/forgejo/tests/integration/range_diff_test.go:179\n            \t            \t\t\t\t/workspace/***/forgejo/tests/integration/html_helper.go:35\n            \t            \t\t\t\t/workspace/***/forgejo/tests/integration/range_diff_test.go:170\n            \tError:      \tNot equal:\n            \t            \texpected: 1\n            \t            \tactual  : 0\n            \tTest:       \tTestRangeDiff/Display_Each_Commit_Modification_Type\n```\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15726\nReviewed-by: Andreas Ahlenstorf <redacted@example.invalid>\n",
+      "author": {
+        "actor": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "login": "mfenniak",
+          "id": "222642",
+          "name": "Mathieu Fenniak",
+          "avatarUrl": "https://codeberg.org/avatars/561ee781e72bbbfd2865db7b4ba4fbf50f64da3d3cb0f4e1897b6da25224a2a7",
+          "url": "https://codeberg.org/mfenniak",
+          "isBotHint": false
+        },
+        "name": "Mathieu Fenniak",
+        "email": "redacted@example.invalid",
+        "date": "2026-12-20T16:45:14.000Z"
+      },
+      "committer": {
+        "actor": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "login": "mfenniak",
+          "id": "222642",
+          "name": "Mathieu Fenniak",
+          "avatarUrl": "https://codeberg.org/avatars/561ee781e72bbbfd2865db7b4ba4fbf50f64da3d3cb0f4e1897b6da25224a2a7",
+          "url": "https://codeberg.org/mfenniak",
+          "isBotHint": false
+        },
+        "name": "Mathieu Fenniak",
+        "email": "redacted@example.invalid",
+        "date": "2026-12-20T16:45:14.000Z"
+      },
+      "parents": [
+        "2e266579950ea75c1b55c67fd3d8ceefb940da43"
+      ],
+      "url": "https://codeberg.org/forgejo/forgejo/commit/511f8dd674b2dd4b3f0e39188b7268a5d1d0dbb6",
+      "stats": {
+        "additions": 13,
+        "deletions": 0,
+        "total": 13
+      },
+      "files": [
+        {
+          "path": "tests/integration/range_diff_test.go",
+          "status": "modified",
+          "statusRaw": "modified"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "owner": "forgejo",
+          "name": "forgejo"
+        },
+        "sha": "2e266579950ea75c1b55c67fd3d8ceefb940da43"
+      },
+      "sha": "2e266579950ea75c1b55c67fd3d8ceefb940da43",
+      "message": "Update module github.com/huandu/xstrings to v1.6.12 (forgejo) (#15660)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15660\nReviewed-by: Gusted <redacted@example.invalid>\n",
+      "author": {
+        "actor": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "login": "viceice-bot",
+          "id": "141082",
+          "avatarUrl": "https://codeberg.org/avatars/b25a3a294c6f5514eb9f56b9c808425d05578e5f414b0d36ac88ade50e166d02",
+          "url": "https://codeberg.org/viceice-bot",
+          "isBotHint": false
+        },
+        "name": "Renovate Bot",
+        "email": "redacted@example.invalid",
+        "date": "2026-12-19T09:04:04.000Z"
       },
       "committer": {
         "actor": {
@@ -169,27 +247,32 @@
         },
         "name": "Gusted",
         "email": "redacted@example.invalid",
-        "date": "2026-12-13T08:49:17.000Z"
+        "date": "2026-12-19T09:04:04.000Z"
       },
       "parents": [
-        "595f6ae932c3c4b9e614f6b298a60a1b2cde632b"
+        "644fc55c9e90166e49485f4eef4e123660b07b39"
       ],
-      "url": "https://codeberg.org/forgejo/forgejo/commit/9e3d54c5a42f6978b78571683a03cc41fdc88cad",
+      "url": "https://codeberg.org/forgejo/forgejo/commit/2e266579950ea75c1b55c67fd3d8ceefb940da43",
       "stats": {
         "additions": 3,
-        "deletions": 2,
-        "total": 5
+        "deletions": 3,
+        "total": 6
       },
       "files": [
         {
-          "path": "modules/git/patch_compare.go",
+          "path": "go.mod",
+          "status": "modified",
+          "statusRaw": "modified"
+        },
+        {
+          "path": "go.sum",
           "status": "modified",
           "statusRaw": "modified"
         }
       ]
     }
   ],
-  "total": 26255,
+  "total": 26281,
   "cursor": {
     "nextUrl": "https://codeberg.org/api/v1/repos/forgejo/forgejo/commits?limit=3&page=2"
   },

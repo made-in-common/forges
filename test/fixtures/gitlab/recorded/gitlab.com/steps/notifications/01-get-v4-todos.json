@@ -7,10 +7,10 @@
     "status": 200,
     "headers": {
       "link": "<https://gitlab.com/api/v4/todos?page=2&per_page=3&state=pending>; rel=\"next\", <https://gitlab.com/api/v4/todos?page=1&per_page=3&state=pending>; rel=\"first\", <https://gitlab.com/api/v4/todos?page=4&per_page=3&state=pending>; rel=\"last\"",
-      "etag": "W/\"219869afaa5e29444077683d088ba44f\"",
+      "etag": "W/\"d69ce5fd9343f88a8a1718316f8b8836\"",
       "ratelimit-limit": "100",
-      "ratelimit-remaining": "31",
-      "ratelimit-reset": "1797282540",
+      "ratelimit-remaining": "69",
+      "ratelimit-reset": "1797854385",
       "ratelimit-name": "burst_traffic_per_user_free_plan",
       "x-total": "11",
       "x-total-pages": "4",
@@ -218,7 +218,7 @@
           "name": "24-bot",
           "state": "active",
           "locked": false,
-          "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/9575078/avatar.png?v=1797206624",
+          "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/9575078/avatar.png?v=1797811411",
           "web_url": "https://gitlab.com/dsi11"
         },
         "action_name": "mentioned",
@@ -242,7 +242,7 @@
             "name": "Titouan-Joseph CICORELLA",
             "state": "active",
             "locked": false,
-            "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/8184503/avatar.png?v=1797206616",
+            "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/8184503/avatar.png?v=1797846665",
             "web_url": "https://gitlab.com/titouan-joseph"
           },
           "closed_at": "2023-07-11T10:20:04.483Z",
@@ -258,7 +258,7 @@
             "name": "24-bot",
             "state": "active",
             "locked": false,
-            "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/9575078/avatar.png?v=1797206624",
+            "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/9575078/avatar.png?v=1797811411",
             "web_url": "https://gitlab.com/dsi11",
             "bot": false
           },
@@ -346,7 +346,7 @@
           "name": "24-bot",
           "state": "active",
           "locked": false,
-          "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/9575078/avatar.png?v=1797206624",
+          "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/9575078/avatar.png?v=1797811411",
           "web_url": "https://gitlab.com/dsi11"
         },
         "action_name": "mentioned",
@@ -370,7 +370,7 @@
             "name": "Titouan-Joseph CICORELLA",
             "state": "active",
             "locked": false,
-            "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/8184503/avatar.png?v=1797206616",
+            "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/8184503/avatar.png?v=1797846665",
             "web_url": "https://gitlab.com/titouan-joseph"
           },
           "closed_at": "2023-07-11T10:20:30.131Z",
@@ -386,7 +386,7 @@
             "name": "24-bot",
             "state": "active",
             "locked": false,
-            "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/9575078/avatar.png?v=1797206624",
+            "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/9575078/avatar.png?v=1797811411",
             "web_url": "https://gitlab.com/dsi11",
             "bot": false
           },

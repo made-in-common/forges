@@ -1,34 +1,28 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://api.tangled.org/xrpc/org.tangled.repo.getRepoByRepoDid?repoDid=did%3Aplc%3Acnmfv3pj766lqkqoj2poz6zr"
+    "url": "https://api.tangled.org/xrpc/org.tangled.repo.getRepoByRepoDid?repoDid=did%3Aplc%3Af6ap52twj7spx33uni3q7l7p"
   },
   "response": {
     "status": 200,
     "headers": {},
     "body": {
-      "cid": "bafyreien5a462ttf5zq2skphut4h4mv6roeo4bcfcy7xdfarzucno2t4eq",
+      "cid": "bafyreigax5bkorsvxeq6pbqavcpbg47p2p5eeqoexttqa3iladv3b7bafy",
       "defaultBranch": "main",
-      "knot": "knot1.tangled.sh",
-      "uri": "at://did:plc:cnmfv3pj766lqkqoj2poz6zr/org.tangled.repo.manifest/self",
+      "knot": "knot.beeauvin.com",
+      "uri": "at://did:plc:f6ap52twj7spx33uni3q7l7p/org.tangled.repo.manifest/self",
       "value": {
         "$type": "org.tangled.repo.manifest",
         "contributionPolicy": "anyone",
-        "createdAt": "2026-04-03T15:15:17.000000Z",
+        "createdAt": "2026-12-10T09:11:11Z",
         "declaration": {
-          "name": "airglow",
-          "owner": "did:plc:tztfs5zp6b4feo4u64adfvmq"
+          "name": "ala",
+          "owner": "did:plc:nskh4sregdrgfarbxix5zlrz"
         },
-        "description": "Automations and webhooks for the AT Protocol",
-        "spindle": "did:web:spindle.tangled.network",
-        "topics": [
-          "automation",
-          "webhook",
-          "atproto",
-          "atprotocol"
-        ],
-        "website": "https://airglow.run",
-        "x-tngl-editor": "did:plc:tztfs5zp6b4feo4u64adfvmq"
+        "description": "à la is the core of an event model, in Rust: a few small crates, each one floor, each usable alone.",
+        "spindle": "did:web:spindle.beeauvin.com",
+        "website": "https://crates.io/crates/ala",
+        "x-tngl-editor": "did:plc:nskh4sregdrgfarbxix5zlrz"
       }
     }
   }

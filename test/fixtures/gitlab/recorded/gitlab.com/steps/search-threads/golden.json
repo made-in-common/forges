@@ -11,103 +11,43 @@
           "name": "cli"
         },
         "kind": "issue",
-        "number": "8874",
-        "externalId": "214847489"
+        "number": "8886",
+        "externalId": "215250114"
       },
       "kind": "issue",
-      "title": "Show link URL in help text when hyperlinks are disabled",
-      "body": "## Problem\n\nWhen hyperlinks are off, `IOStreams.Hyperlink` returns only the display text and drops the URL (`internal/iostreams/iostreams.go`). `text.ConvertMarkdownLinks` uses it to render `[text](url)` links in `Long` and `Example` help text (`cmd/glab/main.go`).\n\nHyperlinks are off when:\n\n- Output is piped or sent to a pager.\n- `display_hyperlinks` is `never`.\n- `display_hyperlinks` is `auto` and the terminal is not a TTY.\n\nIn these cases, a reader of `glab <command> --help` sees only the link text, with no way to reach the page. This includes agents and scripts that read `--help` output. For example, `glab job artifact --help` shows `see troubleshooting.` with nothing to follow.\n\n## Proposal\n\nWhen hyperlinks are off, render help-text links as `displayText (url)` instead of `displayText`.\n\nScope the fallback to help text. Other commands, such as list commands, also call `IOStreams.Hyperlink`, and adding `(url)` there would clutter their output. For example, apply the fallback where `text.ConvertMarkdownLinks` converts `Long` and `Example` in `cmd/glab/main.go`, rather than changing `Hyperlink` for every caller.\n\nThis fixes every command that uses a Markdown link in its help text. Commands no longer need to write bare URLs, as in `deploy-token create` and https://gitlab.com/gitlab-org/cli/-/merge_requests/4702. Skip the suffix when the display text already equals the URL.\n\n## References\n\n- https://gitlab.com/gitlab-org/cli/-/merge_requests/4702#note_4474289041",
+      "title": "Credential writes from a separate GLAB_CONFIG_DIR delete the user's OS keyring credentials",
+      "body": "## Summary\n\nThe OS keyring is keyed by host (`glab:<host>:<key>`), not by configuration directory. When glab writes a credential (`token`, `oauth2_refresh_token`, `job_token`) for a host whose entry has no `use_keyring: \"true\"`, it deletes the keyring copy for that host. So a tool running glab with its own `GLAB_CONFIG_DIR` deletes the **user's** keyring credentials for that host when it writes or clears a credential there, for example with `glab auth logout`, `glab auth login`, or an OAuth refresh that persists a token.\n\nFound by code reading; not yet reproduced. Raised by GitLab Duo on https://gitlab.com/gitlab-org/cli/-/merge_requests/4786#note_4507843905 (point 4).\n\n## Cause\n\nReferences are to `main` at `e09d3f0f0`; still present at `cedb3a01b`.\n\n- `internal/config/config.go:604-626` (`syncKeyring`): the `case useKeyring == \"true\" || !InCI():` branch calls `deleteFromKeyring(hostname, key)` on every file-mode write outside CI. It exists so that switching from keyring to file mode, or logging out, does not orphan a secret. That is right for the user's own configuration, but a separate `GLAB_CONFIG_DIR` never wrote those keyring entries.\n- A fresh configuration from `NewBlankRoot` has a `gitlab.com` host entry with no `use_keyring`, so `gitlab.com` is the host most likely to be hit.\n\n## Why it matters\n\nSince https://gitlab.com/gitlab-org/editor-extensions/gitlab-lsp/-/merge_requests/5255 (merged 2026-12-18), the GitLab Duo CLI runs agent `glab` commands with its own `GLAB_CONFIG_DIR` when it signs in with a token of its own (a personal access token or its own OAuth). It doesn't set one when it uses the user's `glab` login, and keeps a preset `GLAB_CONFIG_DIR`.\n\nAn agent that runs `glab auth login` or `glab auth logout` in such a session would silently delete the user's keyring credentials for that host. OAuth refresh no longer triggers it for the Duo CLI: since https://gitlab.com/gitlab-org/cli/-/merge_requests/4787, glab doesn't refresh or store an OAuth token that comes from the environment.\n\nThe read side, https://gitlab.com/gitlab-org/cli/-/work_items/8885, is fixed by https://gitlab.com/gitlab-org/cli/-/merge_requests/4787. https://gitlab.com/gitlab-org/cli/-/merge_requests/4786 documents this limit in the `GLAB_CONFIG_DIR` row of the authentication docs.\n\n## Possible fix\n\nScope keyring access to the configuration that owns it, for example: only fall back to, or delete from, the keyring when the configuration is the default global directory, or when the host entry itself says `use_keyring: \"true\"`. The keyring read fallback in `GetWithSource` (`config.go:323-331`) could follow the same rule, but it serves existing users of the default directory and must keep working for them.\n\n## Implementation notes\n\n- Use go-keyring's mock (`keyring.MockInit()`). **Do not reproduce against a real keychain**: it would delete the developer's own credentials.\n- Cover: a write from a non-default configuration directory leaves a pre-seeded `glab:gitlab.com:*` entry alone; switching keyring to file mode, and logging out, in the default directory still delete the keyring copy as today.\n\n## Acceptance criteria\n\n- [ ] A unit test with a mock keyring reproduces the deletion and passes after the fix.\n- [ ] Credential writes from a non-default `GLAB_CONFIG_DIR` never delete keyring entries they did not create.\n- [ ] Keyring cleanup in the default configuration directory is unchanged.\n\nRelated to https://gitlab.com/gitlab-org/cli/-/work_items/8885 (closed).",
       "state": "open",
       "stateRaw": "opened",
       "isDraft": false,
-      "assignees": [],
-      "reviewers": [],
-      "lastActivityAt": "<now>",
-      "author": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "login": "lyspin",
-        "id": "15455058",
-        "name": "Lysanne Pinto",
-        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/15455058/avatar.png?v=1797270223",
-        "url": "https://gitlab.com/lyspin",
-        "isBotHint": false
-      },
-      "url": "https://gitlab.com/gitlab-org/cli/-/work_items/8874",
-      "createdAt": "2026-12-14T18:31:54.690Z",
-      "updatedAt": "<now>",
-      "labels": [
+      "assignees": [
         {
-          "name": "automation:quick-win"
-        },
-        {
-          "name": "automation:quick-win-judged"
-        },
-        {
-          "name": "devops::ai clients"
-        },
-        {
-          "name": "group::developer clients"
-        },
-        {
-          "name": "quick win"
-        },
-        {
-          "name": "section::ai"
-        },
-        {
-          "name": "type::feature"
-        }
-      ],
-      "commentCount": 3,
-      "reactions": {
-        "total": 0,
-        "counts": {}
-      }
-    },
-    {
-      "ref": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "repo": {
           "forge": "gitlab",
           "instance": "gitlab.com",
-          "owner": "gitlab-org",
-          "name": "cli"
-        },
-        "kind": "issue",
-        "number": "8694",
-        "externalId": "208413700"
-      },
-      "kind": "issue",
-      "title": "Duo CLI takes multiple failed round trips (including a red-herring auth check) to resolve a group-level work item URL",
-      "body": "## Summary\nWhen asked to look up a **group-level** work item (e.g. an epic/work item under `gitlab-org` as a group, not a project), GitLab Duo CLI took multiple failed API round trips guessing at the wrong endpoint/query shape before landing on the correct one. An unrelated `glab auth status` check was inserted in the middle of this, which added a round trip but didn't contribute to the fix — authentication was never the actual problem.\n\n## Environment\n- Tool: GitLab Duo CLI (`glab duo cli`)\n- Task: \"Can you summarize these issues?\" with three `https://gitlab.com/groups/gitlab-org/-/work_items/...` URLs\n\n## Steps to reproduce / Evidence\nActual transcript for one of the three URLs (`.../groups/gitlab-org/-/work_items/22955`):\n\n1. `glab api \"groups/gitlab-org/work_items/22955\"` → `{\"error\":\"404 Not Found\"}` (this REST path doesn't exist for a group-level work item)\n2. Internal `gitlab_api_get` tool call to the same REST path (`/api/v4/groups/gitlab-org/work_items/22955`) → same failure\n3. GraphQL query using `workItem(id: \"gid://gitlab/WorkItem/22955\")` (a bare global-ID lookup) → `\"resource that you are attempting to access does not exist or you don't have permission...\"` — wrong query shape for a group-scoped work item\n4. `glab auth status` → confirms `✓ Logged in to gitlab.com as odupre (keyring)` — authentication was fine the entire time; this command added a round trip without resolving anything\n5. GraphQL query restructured as `group(fullPath: \"gitlab-org\") { workItem(iid: \"22955\") { ... } }` → this is the correct shape and (implicitly) succeeds\n\n## Expected behavior\nGiven a `gitlab.com/groups/<group>/-/work_items/<iid>` URL, the CLI should recognize this is a group-scoped work item and go straight to the correct GraphQL query shape (`group(fullPath) { workItem(iid) }`), without first trying a nonexistent REST endpoint and an ID-based GraphQL query that only applies to a different resolution path.\n\n## Actual behavior\nThe CLI needed 4 failed/wasted round trips (2 wrong-shape API attempts, 1 misdiagnosis detour into an auth check, then 1 more attempt) before succeeding on the 5th call with the correct query. None of the failures were caused by an actual auth problem, and the `auth status` check didn't contribute to the eventual fix — it was an unproductive diagnostic detour triggered by the earlier errors' ambiguous wording (\"don't have permission\").\n\n```shell\n> Can you summarize these issues?\n  * https://gitlab.com/groups/gitlab-org/-/work_items/22955\n  * https://gitlab.com/groups/gitlab-org/-/work_items/20707\n  * https://gitlab.com/groups/gitlab-org/-/work_items/22590\n\n┃ → Read /Users/odupre/.gitlab/duo/skills/cli-bundled/use-glab/SKILL.md\n\n┃ Run command\n┃ $ glab api \"groups/gitlab-org/work_items/22955\" 2>/dev/null || echo \"FAILED\"\n┃   Exit code: 0\n┃   {\"error\":\"404 Not Found\"}FAILED\n\n┃ gitlab_api_get\n┃   Input:\n┃   {\n┃     \"endpoint\": \"/api/v4/groups/gitlab-org/work_items/22955\"\n┃   }\n┃   Output:\n┃   An error occurred when executing the tool: Making GitLab API request: /api/v4/groups/gitlab-org/work_items/22955\n\n┃ Run command\n┃ $ glab api \"graphql\" -f query=' {   workItem(id: \"gid://gitlab/WorkItem/22955\") {     title     description     state     workItemType { name }     widgets {       ... on WorkItemWidgetDescription { description\n┃  }     }   } } ' 2>&1 | head -100\n┃   Exit code: 0\n┃   {\"errors\":[{\"message\":\"The resource that you are attempting to access does not exist or you don't have permission to ...\n┃   (truncated)\n\n┃ Run command\n┃ $ glab auth status 2>&1\n┃   Exit code: 0\n┃   gitlab.com\n┃     ✓ Logged in to gitlab.com as odupre (keyring)\n┃     ✓ Git operations for gitlab.com configured to use ssh protocol.\n┃     ✓ API calls for gitlab.com are made over https protocol.\n┃   (truncated)\n\n┃ Run command?\n┃ $ glab api \"graphql\" -f query=' {   group(fullPath: \"gitlab-org\") {     workItem(iid: \"22955\") {       title       state       workItemType { name }       description       widgets {         ... on\n┃ WorkItemWidgetDescription { description }       }     }   } } ' 2>&1 | head -200\n```\n\n## Impact\nEach of these round trips is a real API call and a real delay; for a task involving multiple group-level work items (three in this case), the wasted attempts multiply. It also suggests the CLI doesn't have a clear internal mapping from a `groups/.../work_items/<iid>` URL pattern to the correct GraphQL resolution path, and falls back to trial-and-error, including chasing a red herring (auth) based on ambiguous GraphQL error wording rather than the actual cause.\n\n## Suggested improvement\nRecognize the `groups/<path>/-/work_items/<iid>` URL shape upfront and route directly to `group(fullPath: \"<path>\") { workItem(iid: \"<iid>\") { ... } }`, skipping the REST attempt and the ID-based GraphQL lookup that don't apply to this resource type.",
-      "state": "open",
-      "stateRaw": "opened",
-      "isDraft": false,
-      "assignees": [],
+          "login": "jay_mccure",
+          "id": "11809982",
+          "name": "Jay McCure",
+          "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1797835210",
+          "url": "https://gitlab.com/jay_mccure",
+          "isBotHint": false
+        }
+      ],
       "reviewers": [],
-      "lastActivityAt": "2026-12-14T11:25:26.033Z",
+      "lastActivityAt": "2026-12-21T06:35:26.718Z",
       "author": {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "login": "odupre",
-        "id": "14509426",
-        "name": "Olivier Dupré",
-        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/14509426/avatar.png?v=1797276263",
-        "url": "https://gitlab.com/odupre",
+        "login": "jay_mccure",
+        "id": "11809982",
+        "name": "Jay McCure",
+        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1797835210",
+        "url": "https://gitlab.com/jay_mccure",
         "isBotHint": false
       },
-      "url": "https://gitlab.com/gitlab-org/cli/-/work_items/8694",
-      "createdAt": "2026-09-21T16:48:27.875Z",
-      "updatedAt": "2026-12-14T11:25:26.033Z",
+      "url": "https://gitlab.com/gitlab-org/cli/-/work_items/8886",
+      "createdAt": "2026-12-17T07:40:59.081Z",
+      "updatedAt": "2026-12-21T06:35:26.718Z",
       "labels": [
-        {
-          "name": "automation:ml"
-        },
-        {
-          "name": "backend"
-        },
         {
           "name": "category:gitlab cli"
         },
@@ -124,21 +64,13 @@
           "name": "severity::4"
         },
         {
-          "name": "type::feature"
+          "name": "type::bug"
         },
         {
-          "name": "workflow::scheduling"
+          "name": "workflow::validation backlog"
         }
       ],
-      "commentCount": 3,
-      "milestone": {
-        "id": "7324674",
-        "title": "19.7",
-        "state": "open",
-        "description": "",
-        "dueOn": "2026-12-11T00:00:00.000Z",
-        "url": "https://gitlab.com/groups/gitlab-org/-/milestones/145"
-      },
+      "commentCount": 0,
       "reactions": {
         "total": 0,
         "counts": {}
@@ -155,12 +87,88 @@
           "name": "cli"
         },
         "kind": "issue",
-        "number": "8710",
-        "externalId": "208852244"
+        "number": "8777",
+        "externalId": "211090970"
       },
       "kind": "issue",
-      "title": "glab telemetry sends properties that GitLab instances older than 19.4 reject, causing an InvalidPropertyError flood",
-      "body": "### Summary\n\nglab sends `additional_properties` with its usage event (`POST /api/v4/usage_data/track_event`) that only GitLab 19.4+ recognises. Older self-managed instances log a `Gitlab::Tracking::EventValidator::InvalidPropertyError` for each unknown property, so every glab command produces several exceptions. Commands still work, but the instance's error tracking gets flooded.\n\n### Customer impact\n\nA large self-managed Ultimate customer on **18.11** started seeing this in October 2026. The exception volume has been climbing steeply since, and they asked how to stop it.\n\n- The instance has no admin setting to reject or silence these events.\n- The only workaround is on the client: turn telemetry off on every developer machine and CI image (`GLAB_SEND_TELEMETRY=false` or `glab config set telemetry false --global`). This is hard to roll out across a large engineering org, and GitLab loses their usage data.\n- Upgrading to 19.5+ fixes it, but customers can't always upgrade quickly. This customer is mid-way through a multi-version upgrade.\n\n### Steps to reproduce\n\nRun any glab v1.117+ command with telemetry on against an instance older than 19.4, then check the instance logs for `InvalidPropertyError` on `POST /api/:version/usage_data/track_event`.\n\n### What is the current _bug_ behavior?\n\nglab sends the same telemetry properties to every instance, whatever its version. Older instances reject the unknown properties and log an exception for each one.\n\n### What is the expected _correct_ behavior?\n\nglab should only send telemetry properties that the target instance supports, so older instances don't log errors.",
+      "title": "Query and chart GitLab analytics with glab analytics (GLQL)",
+      "body": "### Problem to solve\n\nAs someone who works in the terminal, I want to query GitLab analytics and see the results as tables and charts, so I can check pipeline health, merge request throughput and other metrics without opening the browser.\n\nThe GLQL API (`POST /api/v4/glql`, GitLab 18.7 and later) compiles and runs GitLab Query Language (GLQL) queries on the server, including analytics-mode queries with dimensions and metrics (GitLab 19.1 and later).\n\n### Proposal\n\nAdd a `glab analytics` command family on top of the GLQL API, shipped in small steps:\n\n1. **`glab analytics query`**, the minimal command, released in glab v1.140.0:\n   - Takes a bare query as the argument, or `-` to read a query or GLQL block (YAML or front matter) from standard input.\n   - Runs in `--group`, `--repo` or the current project, unless the block or the query names its own scope.\n   - Prints the first page as a table built from `fields[].label`, or the API response unchanged with `--output json`.\n   - Never retries, marked experimental, and safe for MCP.\n2. **Follow-ups** add field discovery, terminal charts, ready-made CI/CD and merge request views, and `--watch`. They are tracked as tasks on this issue.\n\n### Further details\n\nGoals:\n\n- One command that runs any GLQL query from the terminal or from scripts, with output that pipes cleanly.\n- Charts for analytics-mode results in an interactive terminal, falling back to tables when output is piped.\n- Ready-made views for the questions people ask most often, such as pipeline success rate, duration, and merge request throughput.\n\nDecisions, from the review on https://gitlab.com/gitlab-org/cli/-/merge_requests/4500 (https://gitlab.com/gitlab-org/cli/-/merge_requests/4500#note_4472008235):\n\n- **GLQL only.** If data isn't queryable through GLQL, GLQL should be fixed rather than worked around with other APIs.\n- **Experimental.** The `analytics` parent and its commands are experimental, so names and output can still change.\n- **Naming:** `glab analytics <area> <metric>`, such as `ci stats` and `mr throughput`, with no names that clash with existing `glab` commands.\n\nConstraints:\n\n- **Don't retry `503` or `429`.** A query that times out is limited to one timeout per 15 minutes per query, for everyone, so a retry only uses up that budget.\n- **Explain a `404`** as needing GitLab 18.7 or later.\n- **Keep new dependencies out.** The chart layer draws with block characters and glab's own color palette, without `ntcharts`.\n\nThe prototype in https://gitlab.com/gitlab-org/cli/-/merge_requests/4416 shows the full feature set. It is a reference, not for merge.\n\n### Plan\n\nTicked when the work is merged.\n\n**1. Minimal command**\n\n- [x] `glab analytics query`: https://gitlab.com/gitlab-org/cli/-/merge_requests/4500, released in v1.140.0\n- [x] https://gitlab.com/gitlab-org/cli/-/work_items/8779 GLQL blocks with front matter, delivered in https://gitlab.com/gitlab-org/cli/-/merge_requests/4500\n\n**2. Make the query command useful on its own** (any order)\n\n- [x] https://gitlab.com/gitlab-org/cli/-/work_items/8781 build a GLQL block from flags, with `--repo`/`--group` hints when a query outside a repository needs a scope: https://gitlab.com/gitlab-org/cli/-/merge_requests/4753\n- [ ] https://gitlab.com/gitlab-org/cli/-/work_items/8782 format terminal table cells\n  - [x] Rates, durations, users, nested objects and connections: https://gitlab.com/gitlab-org/cli/-/merge_requests/4754\n  - [ ] Dates and statuses\n  - [ ] Right-aligned metric columns\n- [ ] https://gitlab.com/gitlab-org/cli/-/work_items/8780 `glab analytics fields`\n- [ ] https://gitlab.com/gitlab-org/cli/-/work_items/8864 tell agents which command to use, between `search`, `orbit query` and `analytics query`\n\n**3. Charts**\n\n- [ ] https://gitlab.com/gitlab-org/cli/-/work_items/8783 the chart layer (vertical and horizontal bars), with single-dimension charts in `query` and `--no-chart`: https://gitlab.com/gitlab-org/cli/-/merge_requests/4755 (in review)\n- [ ] https://gitlab.com/gitlab-org/cli/-/work_items/8784 the rest of the `query` charts: two-dimension stacked bars, up to three metrics, and legends\n- [ ] https://gitlab.com/gitlab-org/cli/-/work_items/8881 colors for 256-color terminals, and a series palette for stacked charts\n\n**4. Ready-made views, built on the chart layer**\n\n- [ ] https://gitlab.com/gitlab-org/cli/-/work_items/8785 `mr throughput`\n- [ ] https://gitlab.com/gitlab-org/cli/-/work_items/8786 `ci stats` and `ci duration`, adding the braille line chart, headline cards, sparklines and status glyphs\n- [ ] https://gitlab.com/gitlab-org/cli/-/work_items/8787 `ci jobs`, blocked until GLQL has a jobs analytics source (https://gitlab.com/gitlab-org/glql/-/work_items/278)\n\n**5. Across all views**\n\n- [ ] https://gitlab.com/gitlab-org/cli/-/work_items/8788 `--watch`\n- [ ] https://gitlab.com/gitlab-org/cli/-/work_items/8778 the shared relative date flag, now available from https://gitlab.com/gitlab-org/cli/-/work_items/8593\n\n### Links / references\n\n- Prototype: https://gitlab.com/gitlab-org/cli/-/merge_requests/4416\n- GLQL documentation: https://docs.gitlab.com/user/glql/\n- Shared relative date flag: https://gitlab.com/gitlab-org/cli/-/work_items/8593",
+      "state": "open",
+      "stateRaw": "opened",
+      "isDraft": false,
+      "assignees": [
+        {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "login": "ekigbo",
+          "id": "3397881",
+          "name": "Ezekiel Kigbo",
+          "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/3397881/avatar.png?v=1797848303",
+          "url": "https://gitlab.com/ekigbo",
+          "isBotHint": false
+        }
+      ],
+      "reviewers": [],
+      "lastActivityAt": "2026-12-21T04:57:22.044Z",
+      "author": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "login": "ekigbo",
+        "id": "3397881",
+        "name": "Ezekiel Kigbo",
+        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/3397881/avatar.png?v=1797848303",
+        "url": "https://gitlab.com/ekigbo",
+        "isBotHint": false
+      },
+      "url": "https://gitlab.com/gitlab-org/cli/-/work_items/8777",
+      "createdAt": "2026-11-19T05:58:54.393Z",
+      "updatedAt": "2026-12-21T04:57:22.044Z",
+      "labels": [
+        {
+          "name": "category:gitlab cli"
+        },
+        {
+          "name": "devops::ai clients"
+        },
+        {
+          "name": "group::developer clients"
+        },
+        {
+          "name": "section::ai"
+        },
+        {
+          "name": "suppress-contributor-links"
+        },
+        {
+          "name": "type::feature"
+        },
+        {
+          "name": "workflow::in dev"
+        }
+      ],
+      "commentCount": 2,
+      "reactions": {
+        "total": 0,
+        "counts": {}
+      }
+    },
+    {
+      "ref": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "repo": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "owner": "gitlab-org",
+          "name": "cli"
+        },
+        "kind": "issue",
+        "number": "8892",
+        "externalId": "215622841"
+      },
+      "kind": "issue",
+      "title": "Telemetry fails with 401 in CI jobs that authenticate with a job token",
+      "body": "## Summary\n\nIn a CI job where glab signs in with the CI job token (`GLAB_ENABLE_CI_AUTOLOGIN=true`), every command still sends its usage event to `POST /api/v4/usage_data/track_event`. That endpoint doesn't accept job tokens, so GitLab answers `401` and records nothing. Each command makes a request that can never succeed, and it can wait up to 2 seconds for that request before exiting.\n\nOn GitLab.com, the two commands that only run in Dependency Firewall CI jobs failed 99% of the time over 24 hours (to 2026-12-19 16:04 UTC, `pubsub-rails-inf-gprd*`, `meta.client_name: glab`):\n\n| Command in the event | Requests | `401` | `200` |\n|---|---|---|---|\n| `dependency-firewall job-proxy start` | 260,213 | 257,578 | 2,635 |\n| `dependency-firewall ci-summary` | 255,793 | 253,172 | 2,621 |\n\n256,774 of the `job-proxy start` events came from `gitlab-org/gitlab` pipelines, and all of them were `401`. The `200`s all came from a single user authenticated with a personal access token. The `401`s show no user, only an IP (`meta.client_id: ip/…`). [Kibana view](https://log.gprd.gitlab.net/app/discover#/?_g=(time:(from:now-24h,to:now))&_a=(columns:!(json.status,json.params.value,json.meta.client_id),dataSource:(dataViewId:'7092c4e2-4eb5-46f2-8305-a7da2edad090',type:dataView),query:(language:kuery,query:'json.route:%22/api/:version/usage_data/track_event%22%20and%20json.params.value:%22dependency-firewall%20job-proxy%20start%22'))) (GitLab team members only).\n\nThe same applies to any glab command in a CI job that authenticates with the job token, not only Dependency Firewall ones.\n\n## Cause\n\n- [`buildTelemetryEvent`](https://gitlab.com/gitlab-org/cli/-/blob/86fadabff31980c459edf55eda17fc3734bf1ae7/cmd/glab/telemetry.go#L233-L255) sends the event with the command's own client, which in CI holds the job token.\n- The endpoint authenticates with [`authenticate_non_get!`](https://gitlab.com/gitlab-org/gitlab/-/blob/f615687495312242486080fc9ae0a7ae9a8e4e61/lib/api/usage_data_track.rb#L5) and doesn't opt in to job tokens. Its documentation says it [requires a personal access token with the `api` or `ai_workflows` scope](https://gitlab.com/gitlab-org/gitlab/-/blob/f615687495312242486080fc9ae0a7ae9a8e4e61/lib/api/usage_data_track.rb#L24). By contrast, endpoints that take job tokens set `job_token_allowed: true`, as the Dependency Firewall [`evaluate`](https://gitlab.com/gitlab-org/gitlab/-/blob/f615687495312242486080fc9ae0a7ae9a8e4e61/ee/lib/api/security/dependency_firewall/evaluations.rb#L93) endpoint does.\n\n## Impact\n\n- Up to [`telemetrySendTimeout`](https://gitlab.com/gitlab-org/cli/-/blob/86fadabff31980c459edf55eda17fc3734bf1ae7/cmd/glab/telemetry.go#L24) (2 s) added to each command for a request that can't succeed (see #8626).\n- About 510,000 failed requests a day from `gitlab-org/gitlab` pipelines alone, plus `401` noise in every instance's logs.\n- No usage data from CI job-token runs. #8765 (a `ci` execution context) and #8882 (`auth_type: job-token`) plan values that can't arrive from these runs until this is fixed.\n\n## Steps to reproduce\n\n1. In a CI job, run any glab command with `GLAB_ENABLE_CI_AUTOLOGIN=true` and telemetry on (the default), for example `glab dependency-firewall package pkg:npm/left-pad@1.3.0`.\n1. In the instance's `api_json.log`, find `POST /api/:version/usage_data/track_event` with status `401` and `meta.client_id: ip/…`.\n\nI reproduced this in a GDK on `master` with glab v1.140.0 on a Docker-executor runner. Each job sent 2 events, `job-proxy start` and `ci-summary`, and both got `401`. The same event sent with a personal access token from a laptop got `200`.\n\n## Proposal\n\n1. **Now: skip telemetry when the credential is a job token.** [`Client.CredentialKind`](https://gitlab.com/gitlab-org/cli/-/blob/86fadabff31980c459edf55eda17fc3734bf1ae7/internal/api/credential.go#L86) already reports `job-token`. This is a client-only change that needs no instance upgrade. It removes the wait and the failed requests at once.\n1. **If you want CI usage data: accept job tokens on `track_event` in GitLab.** That means adding `route_setting :authentication, job_token_allowed: true` to the endpoint, which then attributes the event to the user who started the job. It widens what a job token can reach, so it needs agreement from Analytics Instrumentation (the endpoint's `service_ping` category) and AppSec, and it only works on instances that ship it. Once it ships, glab can send again from job-token runs on those versions.",
       "state": "open",
       "stateRaw": "opened",
       "isDraft": false,
@@ -171,38 +179,32 @@
           "login": "jay_mccure",
           "id": "11809982",
           "name": "Jay McCure",
-          "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1797236859",
+          "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1797835210",
           "url": "https://gitlab.com/jay_mccure",
           "isBotHint": false
         }
       ],
       "reviewers": [],
-      "lastActivityAt": "2026-12-14T08:02:00.339Z",
+      "lastActivityAt": "2026-12-21T02:57:07.297Z",
       "author": {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "login": "melkhedel",
-        "id": "40861987",
-        "name": "Muhammad ElKhedel",
-        "avatarUrl": "https://secure.gravatar.com/avatar/f5bc01a29172437d0bea271aa8cc0a0de742bd4bf7a2e29dd57602bc1fbe2e8f?s=80&d=identicon",
-        "url": "https://gitlab.com/melkhedel",
+        "login": "bala.kumar",
+        "id": "9253328",
+        "name": "Bala Kumar",
+        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/9253328/avatar.png?v=1797852867",
+        "url": "https://gitlab.com/bala.kumar",
         "isBotHint": false
       },
-      "url": "https://gitlab.com/gitlab-org/cli/-/work_items/8710",
-      "createdAt": "2026-11-02T15:00:12.691Z",
-      "updatedAt": "2026-12-14T08:02:00.339Z",
+      "url": "https://gitlab.com/gitlab-org/cli/-/work_items/8892",
+      "createdAt": "2026-12-19T16:13:04.700Z",
+      "updatedAt": "2026-12-21T02:57:07.297Z",
       "labels": [
         {
-          "name": "Deliverable"
-        },
-        {
-          "name": "automation:ml"
+          "name": "automation:quick-win"
         },
         {
           "name": "automation:quick-win-judged"
-        },
-        {
-          "name": "backend"
         },
         {
           "name": "bug"
@@ -220,26 +222,26 @@
           "name": "group::developer clients"
         },
         {
-          "name": "section::ai"
+          "name": "quick win"
         },
         {
-          "name": "suppress-contributor-links"
+          "name": "section::ai"
         },
         {
           "name": "type::bug"
         },
         {
-          "name": "workflow::in dev"
+          "name": "workflow::in review"
         }
       ],
-      "commentCount": 3,
+      "commentCount": 2,
       "milestone": {
-        "id": "7324674",
-        "title": "19.7",
+        "id": "7324679",
+        "title": "19.8",
         "state": "open",
         "description": "",
-        "dueOn": "2026-12-11T00:00:00.000Z",
-        "url": "https://gitlab.com/groups/gitlab-org/-/milestones/145"
+        "dueOn": "2027-01-15T00:00:00.000Z",
+        "url": "https://gitlab.com/groups/gitlab-org/-/milestones/146"
       },
       "reactions": {
         "total": 0,
@@ -247,15 +249,15 @@
       }
     }
   ],
-  "total": 735,
+  "total": 738,
   "cursor": {
     "nextUrl": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/issues?id=gitlab-org%2Fcli&in=title%2Cdescription&order_by=updated_at&page=2&per_page=3&search=fix&sort=desc&state=all&with_labels_details=false",
-    "etag": "W/\"3e435cf239940fcf8aed908d0e4f1c6b\"",
+    "etag": "W/\"f03be222e260b4e4cb9a7d02d485453a\"",
     "token": "0:"
   },
   "rateLimit": {
     "limit": 100,
-    "remaining": 4,
+    "remaining": 38,
     "resetAt": "<now>",
     "resource": "burst_traffic_per_user_free_plan"
   }

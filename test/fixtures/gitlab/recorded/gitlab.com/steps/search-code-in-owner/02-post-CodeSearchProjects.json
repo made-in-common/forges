@@ -5,17 +5,17 @@
     "operationName": "CodeSearchProjects",
     "variables": {
       "ids": [
-        "gid://gitlab/Project/80045070"
+        "gid://gitlab/Project/593728"
       ]
     }
   },
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"b4c614d61a923c4e8549993ecb85c9bc\"",
+      "etag": "W/\"30917de7e93fc6fe3bcbd9929eb40c3c\"",
       "ratelimit-limit": "100",
-      "ratelimit-remaining": "98",
-      "ratelimit-reset": "1797282660",
+      "ratelimit-remaining": "33",
+      "ratelimit-reset": "1797854385",
       "ratelimit-name": "burst_traffic_per_user_free_plan"
     },
     "body": {
@@ -23,8 +23,8 @@
         "projects": {
           "nodes": [
             {
-              "id": "gid://gitlab/Project/80045070",
-              "fullPath": "gitlab-org/ai-engineering/agent-foundations/agentic-productivity"
+              "id": "gid://gitlab/Project/593728",
+              "fullPath": "gitlab-org/University"
             }
           ]
         }

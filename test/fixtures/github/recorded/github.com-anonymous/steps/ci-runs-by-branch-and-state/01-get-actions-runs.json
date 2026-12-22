@@ -6,33 +6,33 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://api.github.com/repositories/313641207/actions/runs?branch=main&status=failure&per_page=3&page=2>; rel=\"next\", <https://api.github.com/repositories/313641207/actions/runs?branch=main&status=failure&per_page=3&page=49>; rel=\"last\"",
-      "etag": "W/\"b9d4269005464fd76c8bfa82bbf69bd03f6e5fb0b6bface5de7600cb090140b4\"",
+      "link": "<https://api.github.com/repositories/313641207/actions/runs?branch=main&status=failure&per_page=3&page=2>; rel=\"next\", <https://api.github.com/repositories/313641207/actions/runs?branch=main&status=failure&per_page=3&page=41>; rel=\"last\"",
+      "etag": "W/\"19fdda7a3129a93a46d2f06e1e34001e788d8eec3af181d62fb4fed85c3fd1ac\"",
       "x-ratelimit-limit": "60",
-      "x-ratelimit-remaining": "6",
-      "x-ratelimit-reset": "1792387146",
+      "x-ratelimit-remaining": "0",
+      "x-ratelimit-reset": "1797856325",
       "x-ratelimit-resource": "core"
     },
     "body": {
-      "total_count": 145,
+      "total_count": 122,
       "workflow_runs": [
         {
-          "id": 39134083187,
-          "name": "publish",
-          "node_id": "WFR_kwLOErHI988AAAAJHJK4cw",
+          "id": 48444559170,
+          "name": "ci",
+          "node_id": "WFR_kwLOErHI988AAAALR4VPQg",
           "head_branch": "main",
-          "head_sha": "48d650be89422cd5d06f4cd7a02fcbf4300d96df",
-          "path": ".github/workflows/publish.yml",
-          "display_title": "publish",
-          "run_number": 95,
-          "event": "workflow_run",
+          "head_sha": "b6e6e089aa9c2dafef8fa7b38e712656aa17c199",
+          "path": ".github/workflows/ci.yml",
+          "display_title": "chore: update dependencies",
+          "run_number": 4931,
+          "event": "push",
           "status": "completed",
           "conclusion": "failure",
-          "workflow_id": 337638631,
-          "check_suite_id": 106048939917,
-          "check_suite_node_id": "CS_kwDOErHI988AAAAYsQJnjQ",
-          "url": "https://api.github.com/repos/h3js/h3/actions/runs/39134083187",
-          "html_url": "https://github.com/h3js/h3/actions/runs/39134083187",
+          "workflow_id": 3761293,
+          "check_suite_id": 130961476282,
+          "check_suite_node_id": "CS_kwDOErHI988AAAAefemKug",
+          "url": "https://api.github.com/repos/h3js/h3/actions/runs/48444559170",
+          "html_url": "https://github.com/h3js/h3/actions/runs/48444559170",
           "pull_requests": [
             {
               "url": "https://api.github.com/repos/nonomal/h3/pulls/28",
@@ -40,7 +40,7 @@
               "number": 28,
               "head": {
                 "ref": "main",
-                "sha": "48d650be89422cd5d06f4cd7a02fcbf4300d96df",
+                "sha": "238aa8ae9ec53ed0a70d37df9f0e525daaf62b1e",
                 "repo": {
                   "id": 313641207,
                   "url": "https://api.github.com/repos/h3js/h3",
@@ -58,8 +58,8 @@
               }
             }
           ],
-          "created_at": "2026-10-18T14:00:56Z",
-          "updated_at": "2026-10-18T14:01:18Z",
+          "created_at": "2026-12-10T00:59:34Z",
+          "updated_at": "2026-12-10T01:00:16Z",
           "actor": {
             "login": "pi0x",
             "id": 286783767,
@@ -83,7 +83,7 @@
           },
           "run_attempt": 1,
           "referenced_workflows": [],
-          "run_started_at": "2026-10-18T14:00:56Z",
+          "run_started_at": "2026-12-10T00:59:34Z",
           "triggering_actor": {
             "login": "pi0x",
             "id": 286783767,
@@ -105,19 +105,19 @@
             "user_view_type": "public",
             "site_admin": false
           },
-          "jobs_url": "https://api.github.com/repos/h3js/h3/actions/runs/39134083187/jobs",
-          "logs_url": "https://api.github.com/repos/h3js/h3/actions/runs/39134083187/logs",
-          "check_suite_url": "https://api.github.com/repos/h3js/h3/check-suites/106048939917",
-          "artifacts_url": "https://api.github.com/repos/h3js/h3/actions/runs/39134083187/artifacts",
-          "cancel_url": "https://api.github.com/repos/h3js/h3/actions/runs/39134083187/cancel",
-          "rerun_url": "https://api.github.com/repos/h3js/h3/actions/runs/39134083187/rerun",
+          "jobs_url": "https://api.github.com/repos/h3js/h3/actions/runs/48444559170/jobs",
+          "logs_url": "https://api.github.com/repos/h3js/h3/actions/runs/48444559170/logs",
+          "check_suite_url": "https://api.github.com/repos/h3js/h3/check-suites/130961476282",
+          "artifacts_url": "https://api.github.com/repos/h3js/h3/actions/runs/48444559170/artifacts",
+          "cancel_url": "https://api.github.com/repos/h3js/h3/actions/runs/48444559170/cancel",
+          "rerun_url": "https://api.github.com/repos/h3js/h3/actions/runs/48444559170/rerun",
           "previous_attempt_url": null,
-          "workflow_url": "https://api.github.com/repos/h3js/h3/actions/workflows/337638631",
+          "workflow_url": "https://api.github.com/repos/h3js/h3/actions/workflows/3761293",
           "head_commit": {
-            "id": "48d650be89422cd5d06f4cd7a02fcbf4300d96df",
-            "tree_id": "f60a2a47abeb5c7bf7b5e46049cc312f2239f930",
-            "message": "fix(rules): fill target `**` for named catch-all keys (`/**:name`)\n\nResolves #1603",
-            "timestamp": "2026-10-18T13:59:46Z",
+            "id": "b6e6e089aa9c2dafef8fa7b38e712656aa17c199",
+            "tree_id": "10a6566eb4cf2d6ce1259f8da7db6939d8ceeb16",
+            "message": "chore: update dependencies\n\n- update all deps to latest (hono v5, vitest 5.1, vite 8.4, oxlint 1.97, oxfmt 0.82, srvx 1.0.9, ...)\n- update pnpm to 12.28.0\n- test: use `hono/mount` (`Hono#mount` was removed in hono v5)",
+            "timestamp": "2026-12-10T00:59:29Z",
             "author": {
               "name": "Pooya Parsa",
               "email": "redacted@example.invalid"
@@ -265,22 +265,22 @@
           }
         },
         {
-          "id": 39090941994,
-          "name": "publish",
-          "node_id": "WFR_kwLOErHI988AAAAJGgBwKg",
+          "id": 42869475578,
+          "name": "ci",
+          "node_id": "WFR_kwLOErHI988AAAAJ-zhI-g",
           "head_branch": "main",
-          "head_sha": "b64166ae78a68dd15c41e5bdf21af4d235804876",
-          "path": ".github/workflows/publish.yml",
-          "display_title": "publish",
-          "run_number": 94,
-          "event": "workflow_run",
+          "head_sha": "2f29b875617e8daf39d25118f7474fd4c24fbfe1",
+          "path": ".github/workflows/ci.yml",
+          "display_title": "fix(static): join `indexNames` on a single `/` while keeping extensio…",
+          "run_number": 4862,
+          "event": "push",
           "status": "completed",
           "conclusion": "failure",
-          "workflow_id": 337638631,
-          "check_suite_id": 105934922374,
-          "check_suite_node_id": "CS_kwDOErHI988AAAAYqjaihg",
-          "url": "https://api.github.com/repos/h3js/h3/actions/runs/39090941994",
-          "html_url": "https://github.com/h3js/h3/actions/runs/39090941994",
+          "workflow_id": 3761293,
+          "check_suite_id": 116101131607,
+          "check_suite_node_id": "CS_kwDOErHI988AAAAbCCqtVw",
+          "url": "https://api.github.com/repos/h3js/h3/actions/runs/42869475578",
+          "html_url": "https://github.com/h3js/h3/actions/runs/42869475578",
           "pull_requests": [
             {
               "url": "https://api.github.com/repos/nonomal/h3/pulls/28",
@@ -288,7 +288,7 @@
               "number": 28,
               "head": {
                 "ref": "main",
-                "sha": "48d650be89422cd5d06f4cd7a02fcbf4300d96df",
+                "sha": "238aa8ae9ec53ed0a70d37df9f0e525daaf62b1e",
                 "repo": {
                   "id": 313641207,
                   "url": "https://api.github.com/repos/h3js/h3",
@@ -306,8 +306,8 @@
               }
             }
           ],
-          "created_at": "2026-10-18T02:40:41Z",
-          "updated_at": "2026-10-18T02:41:02Z",
+          "created_at": "2026-11-10T17:53:04Z",
+          "updated_at": "2026-11-10T17:53:33Z",
           "actor": {
             "login": "pi0",
             "id": 5158436,
@@ -331,7 +331,7 @@
           },
           "run_attempt": 1,
           "referenced_workflows": [],
-          "run_started_at": "2026-10-18T02:40:41Z",
+          "run_started_at": "2026-11-10T17:53:04Z",
           "triggering_actor": {
             "login": "pi0",
             "id": 5158436,
@@ -353,25 +353,25 @@
             "user_view_type": "public",
             "site_admin": false
           },
-          "jobs_url": "https://api.github.com/repos/h3js/h3/actions/runs/39090941994/jobs",
-          "logs_url": "https://api.github.com/repos/h3js/h3/actions/runs/39090941994/logs",
-          "check_suite_url": "https://api.github.com/repos/h3js/h3/check-suites/105934922374",
-          "artifacts_url": "https://api.github.com/repos/h3js/h3/actions/runs/39090941994/artifacts",
-          "cancel_url": "https://api.github.com/repos/h3js/h3/actions/runs/39090941994/cancel",
-          "rerun_url": "https://api.github.com/repos/h3js/h3/actions/runs/39090941994/rerun",
+          "jobs_url": "https://api.github.com/repos/h3js/h3/actions/runs/42869475578/jobs",
+          "logs_url": "https://api.github.com/repos/h3js/h3/actions/runs/42869475578/logs",
+          "check_suite_url": "https://api.github.com/repos/h3js/h3/check-suites/116101131607",
+          "artifacts_url": "https://api.github.com/repos/h3js/h3/actions/runs/42869475578/artifacts",
+          "cancel_url": "https://api.github.com/repos/h3js/h3/actions/runs/42869475578/cancel",
+          "rerun_url": "https://api.github.com/repos/h3js/h3/actions/runs/42869475578/rerun",
           "previous_attempt_url": null,
-          "workflow_url": "https://api.github.com/repos/h3js/h3/actions/workflows/337638631",
+          "workflow_url": "https://api.github.com/repos/h3js/h3/actions/workflows/3761293",
           "head_commit": {
-            "id": "b64166ae78a68dd15c41e5bdf21af4d235804876",
-            "tree_id": "bad8b18bb91e5ad05ab79d6c4fb94b3b1dfd6f8e",
-            "message": "chore(release): v2.0.5",
-            "timestamp": "2026-10-18T02:39:39Z",
+            "id": "2f29b875617e8daf39d25118f7474fd4c24fbfe1",
+            "tree_id": "d182d568d137d5dd33326824bb30891ae4e8a635",
+            "message": "fix(static): join `indexNames` on a single `/` while keeping extension fallbacks (#1585)",
+            "timestamp": "2026-11-10T17:53:00Z",
             "author": {
-              "name": "Pooya Parsa",
+              "name": "Talha Shafeeq",
               "email": "redacted@example.invalid"
             },
             "committer": {
-              "name": "Pooya Parsa",
+              "name": "GitHub",
               "email": "redacted@example.invalid"
             }
           },
@@ -513,22 +513,22 @@
           }
         },
         {
-          "id": 39090874824,
-          "name": "publish",
-          "node_id": "WFR_kwLOErHI988AAAAJGf9pyA",
+          "id": 42848113007,
+          "name": "ci",
+          "node_id": "WFR_kwLOErHI988AAAAJ-fJRbw",
           "head_branch": "main",
-          "head_sha": "7150b0e1476a63daeae2abdff0040a34cc5ff4ae",
-          "path": ".github/workflows/publish.yml",
-          "display_title": "publish",
-          "run_number": 93,
-          "event": "workflow_run",
+          "head_sha": "3a7ed0e7ca674247e314faae36bfef62763b3060",
+          "path": ".github/workflows/ci.yml",
+          "display_title": "fix(response): absorb rejected `iterator.return()` when `iterable` is…",
+          "run_number": 4859,
+          "event": "push",
           "status": "completed",
           "conclusion": "failure",
-          "workflow_id": 337638631,
-          "check_suite_id": 105934751318,
-          "check_suite_node_id": "CS_kwDOErHI988AAAAYqjQGVg",
-          "url": "https://api.github.com/repos/h3js/h3/actions/runs/39090874824",
-          "html_url": "https://github.com/h3js/h3/actions/runs/39090874824",
+          "workflow_id": 3761293,
+          "check_suite_id": 116042170980,
+          "check_suite_node_id": "CS_kwDOErHI988AAAAbBKcCZA",
+          "url": "https://api.github.com/repos/h3js/h3/actions/runs/42848113007",
+          "html_url": "https://github.com/h3js/h3/actions/runs/42848113007",
           "pull_requests": [
             {
               "url": "https://api.github.com/repos/nonomal/h3/pulls/28",
@@ -536,7 +536,7 @@
               "number": 28,
               "head": {
                 "ref": "main",
-                "sha": "48d650be89422cd5d06f4cd7a02fcbf4300d96df",
+                "sha": "238aa8ae9ec53ed0a70d37df9f0e525daaf62b1e",
                 "repo": {
                   "id": 313641207,
                   "url": "https://api.github.com/repos/h3js/h3",
@@ -554,8 +554,8 @@
               }
             }
           ],
-          "created_at": "2026-10-18T02:39:35Z",
-          "updated_at": "2026-10-18T02:39:56Z",
+          "created_at": "2026-11-10T15:47:55Z",
+          "updated_at": "2026-11-10T15:48:36Z",
           "actor": {
             "login": "pi0x",
             "id": 286783767,
@@ -579,7 +579,7 @@
           },
           "run_attempt": 1,
           "referenced_workflows": [],
-          "run_started_at": "2026-10-18T02:39:35Z",
+          "run_started_at": "2026-11-10T15:47:55Z",
           "triggering_actor": {
             "login": "pi0x",
             "id": 286783767,
@@ -601,19 +601,19 @@
             "user_view_type": "public",
             "site_admin": false
           },
-          "jobs_url": "https://api.github.com/repos/h3js/h3/actions/runs/39090874824/jobs",
-          "logs_url": "https://api.github.com/repos/h3js/h3/actions/runs/39090874824/logs",
-          "check_suite_url": "https://api.github.com/repos/h3js/h3/check-suites/105934751318",
-          "artifacts_url": "https://api.github.com/repos/h3js/h3/actions/runs/39090874824/artifacts",
-          "cancel_url": "https://api.github.com/repos/h3js/h3/actions/runs/39090874824/cancel",
-          "rerun_url": "https://api.github.com/repos/h3js/h3/actions/runs/39090874824/rerun",
+          "jobs_url": "https://api.github.com/repos/h3js/h3/actions/runs/42848113007/jobs",
+          "logs_url": "https://api.github.com/repos/h3js/h3/actions/runs/42848113007/logs",
+          "check_suite_url": "https://api.github.com/repos/h3js/h3/check-suites/116042170980",
+          "artifacts_url": "https://api.github.com/repos/h3js/h3/actions/runs/42848113007/artifacts",
+          "cancel_url": "https://api.github.com/repos/h3js/h3/actions/runs/42848113007/cancel",
+          "rerun_url": "https://api.github.com/repos/h3js/h3/actions/runs/42848113007/rerun",
           "previous_attempt_url": null,
-          "workflow_url": "https://api.github.com/repos/h3js/h3/actions/workflows/337638631",
+          "workflow_url": "https://api.github.com/repos/h3js/h3/actions/workflows/3761293",
           "head_commit": {
-            "id": "7150b0e1476a63daeae2abdff0040a34cc5ff4ae",
-            "tree_id": "8868dc53766c37c5b5a1dac1d5325281691715f6",
-            "message": "fix(cli): harden `h3 docs` page handling\n\n- Only open URLs whose origin is `https://h3.dev` (rejects absolute URLs,\n  `file:`/`javascript:`, `//host`, `\\\\host`, whitespace-prefixed hosts).\n- On Windows, open via `rundll32 url.dll,FileProtocolHandler` (absolute\n  System32 path) instead of `cmd /c start`, so cmd.exe metacharacters in\n  the page (`&`, `|`, `%VAR%`) can no longer inject commands.\n- Strip userinfo and collapse repeated slashes in the path.",
-            "timestamp": "2026-10-18T02:32:22Z",
+            "id": "3a7ed0e7ca674247e314faae36bfef62763b3060",
+            "tree_id": "aaee69b53d359d0aa44a02fe2dad0beb63a68dc5",
+            "message": "fix(response): absorb rejected `iterator.return()` when `iterable` is cancelled\n\nResolves #1645",
+            "timestamp": "2026-11-10T15:47:32Z",
             "author": {
               "name": "Pooya Parsa",
               "email": "redacted@example.invalid"

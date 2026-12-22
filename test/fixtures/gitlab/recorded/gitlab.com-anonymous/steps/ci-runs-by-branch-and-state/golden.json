@@ -10,6 +10,28 @@
           "owner": "gitlab-org",
           "name": "cli"
         },
+        "id": "3202899322"
+      },
+      "name": "push",
+      "state": "failure",
+      "stateRaw": "failed",
+      "number": "21597",
+      "eventRaw": "push",
+      "branch": "main",
+      "sha": "99aabd2074f19fb56faa451e33d891523cc8e21a",
+      "url": "https://gitlab.com/gitlab-org/cli/-/pipelines/3202899322",
+      "createdAt": "2026-12-15T15:22:16.494Z"
+    },
+    {
+      "ref": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "repo": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "owner": "gitlab-org",
+          "name": "cli"
+        },
         "id": "3183949076"
       },
       "name": "push",
@@ -43,36 +65,13 @@
       "sha": "d40643f8fcb36236b30ec555b053bd945911ccfe",
       "url": "https://gitlab.com/gitlab-org/cli/-/pipelines/3183722651",
       "createdAt": "2026-12-11T02:20:34.694Z"
-    },
-    {
-      "ref": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "repo": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "owner": "gitlab-org",
-          "name": "cli"
-        },
-        "id": "3183589703"
-      },
-      "name": "push",
-      "state": "failure",
-      "stateRaw": "failed",
-      "number": "21071",
-      "eventRaw": "push",
-      "branch": "main",
-      "sha": "5024a39b5038c5cbd2d43296d4482d3531cc7a19",
-      "url": "https://gitlab.com/gitlab-org/cli/-/pipelines/3183589703",
-      "createdAt": "2026-12-11T01:25:53.675Z"
     }
   ],
-  "total": 145,
   "cursor": {
     "nextUrl": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/pipelines?id=gitlab-org%2Fcli&order_by=id&page=2&per_page=3&ref=main&sort=desc&status=failed",
-    "etag": "W/\"13de7114b177df466646f6404abf2076\""
+    "etag": "W/\"cbb7584e96ea243f556c7465dd6d135a\""
   },
-  "etag": "W/\"13de7114b177df466646f6404abf2076\"",
+  "etag": "W/\"cbb7584e96ea243f556c7465dd6d135a\"",
   "rateLimit": {
     "limit": 500,
     "remaining": 450,

@@ -1,15 +1,15 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://codeberg.org/attachments/0bdbccc5-4b7b-422c-8d34-af4f3d45760a"
+    "url": "https://codeberg.org/attachments/624aee59-0113-4c1b-b654-be11009525c8"
   },
   "response": {
     "status": 200,
     "headers": {
-      "etag": "\"0bdbccc5-4b7b-422c-8d34-af4f3d45760a\"",
+      "etag": "\"624aee59-0113-4c1b-b654-be11009525c8\"",
       "ratelimit": "\"baseline\";r=1922;t=600",
       "ratelimit-policy": "\"baseline\";q=2000;w=600"
     },
-    "body": "0d280c62a81afe013526093d5189e343453b983493374f9f6f10d820115ebdda  forgejo-src-17.0.3.tar.gz\n"
+    "body": "b9161e550ac0e361e318f76381d98c53cc42a051e88d64a5a3e11be805eee78c  forgejo-src-17.0.4.tar.gz\n"
   }
 }

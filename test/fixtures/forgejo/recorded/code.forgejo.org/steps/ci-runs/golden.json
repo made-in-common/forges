@@ -10,15 +10,48 @@
           "owner": "forgejo",
           "name": "runner"
         },
-        "id": "205135"
+        "id": "205973"
+      },
+      "name": "test.yml",
+      "state": "success",
+      "stateRaw": "success",
+      "number": "24900",
+      "eventRaw": "pull_request",
+      "sha": "75424f055873f0a6cbffb666fd65da5b9f2f7008",
+      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24900",
+      "actor": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "login": "viceice-bot",
+        "id": "163",
+        "avatarUrl": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
+        "url": "https://code.forgejo.org/viceice-bot",
+        "typeRaw": "user",
+        "isBotHint": false
+      },
+      "createdAt": "<now>",
+      "startedAt": "<now>",
+      "completedAt": "<now>"
+    },
+    {
+      "ref": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "code.forgejo.org",
+          "owner": "forgejo",
+          "name": "runner"
+        },
+        "id": "205972"
       },
       "name": "test-multi-platform.yml",
       "state": "neutral",
       "stateRaw": "skipped",
-      "number": "24815",
+      "number": "24899",
       "eventRaw": "pull_request",
-      "sha": "9aac081b445086e0c66f0a482bc1b922f670d7ad",
-      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24815",
+      "sha": "75424f055873f0a6cbffb666fd65da5b9f2f7008",
+      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24899",
       "actor": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
@@ -29,8 +62,8 @@
         "typeRaw": "user",
         "isBotHint": false
       },
-      "createdAt": "2026-12-14T01:01:16.000Z",
-      "completedAt": "2026-12-14T01:01:16.000Z"
+      "createdAt": "<now>",
+      "completedAt": "<now>"
     },
     {
       "ref": {
@@ -42,15 +75,15 @@
           "owner": "forgejo",
           "name": "runner"
         },
-        "id": "205134"
+        "id": "205971"
       },
-      "name": "release-notes-assistant.yml",
-      "state": "neutral",
-      "stateRaw": "skipped",
-      "number": "24814",
-      "eventRaw": "pull_request_target",
-      "sha": "9aac081b445086e0c66f0a482bc1b922f670d7ad",
-      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24814",
+      "name": "example-lxc-systemd.yml",
+      "state": "failure",
+      "stateRaw": "failure",
+      "number": "24898",
+      "eventRaw": "pull_request",
+      "sha": "75424f055873f0a6cbffb666fd65da5b9f2f7008",
+      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24898",
       "actor": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
@@ -61,43 +94,12 @@
         "typeRaw": "user",
         "isBotHint": false
       },
-      "createdAt": "2026-12-14T01:01:16.000Z",
-      "completedAt": "2026-12-14T01:01:16.000Z"
-    },
-    {
-      "ref": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "repo": {
-          "forge": "forgejo",
-          "instance": "code.forgejo.org",
-          "owner": "forgejo",
-          "name": "runner"
-        },
-        "id": "205133"
-      },
-      "name": "cascade-setup-forgejo.yml",
-      "state": "neutral",
-      "stateRaw": "skipped",
-      "number": "24813",
-      "eventRaw": "pull_request_target",
-      "sha": "9aac081b445086e0c66f0a482bc1b922f670d7ad",
-      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24813",
-      "actor": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "login": "viceice-bot",
-        "id": "163",
-        "avatarUrl": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
-        "url": "https://code.forgejo.org/viceice-bot",
-        "typeRaw": "user",
-        "isBotHint": false
-      },
-      "createdAt": "2026-12-14T01:01:16.000Z",
-      "completedAt": "2026-12-14T01:01:16.000Z"
+      "createdAt": "<now>",
+      "startedAt": "<now>",
+      "completedAt": "<now>"
     }
   ],
-  "total": 24815,
+  "total": 24900,
   "cursor": {
     "nextUrl": "https://code.forgejo.org/api/v1/repos/forgejo/runner/actions/runs?page=2&limit=3"
   }

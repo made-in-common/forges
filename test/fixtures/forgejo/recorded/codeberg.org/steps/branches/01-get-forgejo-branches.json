@@ -6,18 +6,18 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://codeberg.org/api/v1/repos/forgejo/forgejo/branches?limit=3&page=2>; rel=\"next\",<https://codeberg.org/api/v1/repos/forgejo/forgejo/branches?limit=3&page=10>; rel=\"last\"",
+      "link": "<https://codeberg.org/api/v1/repos/forgejo/forgejo/branches?limit=3&page=2>; rel=\"next\",<https://codeberg.org/api/v1/repos/forgejo/forgejo/branches?limit=3&page=11>; rel=\"last\"",
       "ratelimit": "\"baseline\";r=1935;t=600",
       "ratelimit-policy": "\"baseline\";q=2000;w=600",
-      "x-total-count": "30"
+      "x-total-count": "31"
     },
     "body": [
       {
-        "name": "renovate/forgejo-github.com-huandu-xstrings-1.x",
+        "name": "renovate/forgejo-minimatch-11.x",
         "commit": {
-          "id": "d852a6d70299d2c2e9c22934357ee69be70f247b",
-          "message": "Update module github.com/huandu/xstrings to v1.6.10\n",
-          "url": "https://codeberg.org/forgejo/forgejo/commit/d852a6d70299d2c2e9c22934357ee69be70f247b",
+          "id": "e6a9b5b975366618590b0e1fc9b653319229b313",
+          "message": "Update dependency minimatch to v11.0.18\n",
+          "url": "https://codeberg.org/forgejo/forgejo/commit/e6a9b5b975366618590b0e1fc9b653319229b313",
           "author": {
             "name": "Renovate Bot",
             "email": "redacted@example.invalid",
@@ -31,15 +31,15 @@
           "verification": {
             "verified": true,
             "reason": "viceice-bot / 8AC4BEEB5900F976",
-            "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQT3nQW3uNw+hzJoFlCKxL7rWQD5dgUCax+IQwAKCRCKxL7rWQD5\ndmr4AQDB4Ha2WodUZnT9RUCfGLo9oHkFAQXsHE9ozuiItKGqYwEAmWKAfD9P8Gnp\nu6u9m0q5bGelFrsRXpQci4Q45+5x3QM=\n=N9QU\n-----END PGP SIGNATURE-----\n",
+            "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQT3nQW3uNw+hzJoFlCKxL7rWQD5dgUCayjCxwAKCRCKxL7rWQD5\ndqCwAQCAKThtEL9CQTMvZeO8WUON2L0CY3rkTrj7jxg2oJjpagD9FI/F3+p7Iut8\nyNBPWVpZPj81c6HA351G4+OZePii1AY=\n=MaRG\n-----END PGP SIGNATURE-----\n",
             "signer": {
               "name": "viceice-bot",
               "email": "redacted@example.invalid",
               "username": ""
             },
-            "payload": "tree acb2f82f552648d47885e01d10b112fc8964c5e6\nparent 764c11b45e8ea13965507a581094dbd9193449f4\nauthor Renovate Bot <redacted@example.invalid> 1797228611 +0000\ncommitter Renovate Bot <redacted@example.invalid> 1797228611 +0000\n\nUpdate module github.com/huandu/xstrings to v1.6.10\n"
+            "payload": "tree 97619bdcd8837cf8f26e73605d529dc41d41460a\nparent 6a127ba8f1d8fd91524c1576d66f4dea9cfccaf2\nauthor Renovate Bot <redacted@example.invalid> 1797833415 +0000\ncommitter Renovate Bot <redacted@example.invalid> 1797833415 +0000\n\nUpdate dependency minimatch to v11.0.18\n"
           },
-          "timestamp": "2026-12-14T06:10:11Z",
+          "timestamp": "2026-12-21T06:10:15Z",
           "added": null,
           "removed": null,
           "modified": null
@@ -53,11 +53,11 @@
         "effective_branch_protection_name": ""
       },
       {
-        "name": "renovate/forgejo-github.com-ulikunitz-xz-0.x",
+        "name": "renovate/forgejo-codemirror",
         "commit": {
-          "id": "21d6a9c7f7823db6a725313d51b045a8e525e3a0",
-          "message": "Update module github.com/ulikunitz/xz to v0.5.18\n",
-          "url": "https://codeberg.org/forgejo/forgejo/commit/21d6a9c7f7823db6a725313d51b045a8e525e3a0",
+          "id": "3d8f90cc00dd46ff1380c7204c313986cad5f9ee",
+          "message": "Update CodeMirror\n",
+          "url": "https://codeberg.org/forgejo/forgejo/commit/3d8f90cc00dd46ff1380c7204c313986cad5f9ee",
           "author": {
             "name": "Renovate Bot",
             "email": "redacted@example.invalid",
@@ -71,15 +71,15 @@
           "verification": {
             "verified": true,
             "reason": "viceice-bot / 8AC4BEEB5900F976",
-            "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQT3nQW3uNw+hzJoFlCKxL7rWQD5dgUCax9BegAKCRCKxL7rWQD5\nduwhAP9REDjttIwzDegHY9yea+X1PXCoeA4OYiXMYGk89zLYpQEA5rU0KbIIC/KZ\nGR+zDemd59ECvcZXaD1C8J0Dw0/UEgY=\n=Zamt\n-----END PGP SIGNATURE-----\n",
+            "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQT3nQW3uNw+hzJoFlCKxL7rWQD5dgUCayhu2wAKCRCKxL7rWQD5\ndhRVAQDRSooXXqhDwDw8jb88Vh9xALFVi2/oCokLrqn1XXkPSAEA7bIv7z+MkwDu\nZjq3bpaYCmvWEZFaxEX4zKTRpgHCPA8=\n=rUIZ\n-----END PGP SIGNATURE-----\n",
             "signer": {
               "name": "viceice-bot",
               "email": "redacted@example.invalid",
               "username": ""
             },
-            "payload": "tree 3f93fda172b8e3a4fb1330b43fb0108e62410d08\nparent 764c11b45e8ea13965507a581094dbd9193449f4\nauthor Renovate Bot <redacted@example.invalid> 1797210490 +0000\ncommitter Renovate Bot <redacted@example.invalid> 1797210490 +0000\n\nUpdate module github.com/ulikunitz/xz to v0.5.18\n"
+            "payload": "tree bbea5724b74a70b3fd720200e3aad0b3126a77c3\nparent 6a127ba8f1d8fd91524c1576d66f4dea9cfccaf2\nauthor Renovate Bot <redacted@example.invalid> 1797811931 +0000\ncommitter Renovate Bot <redacted@example.invalid> 1797811931 +0000\n\nUpdate CodeMirror\n"
           },
-          "timestamp": "2026-12-14T01:08:10Z",
+          "timestamp": "2026-12-21T00:12:11Z",
           "added": null,
           "removed": null,
           "modified": null
@@ -95,18 +95,18 @@
       {
         "name": "forgejo",
         "commit": {
-          "id": "764c11b45e8ea13965507a581094dbd9193449f4",
-          "message": "Update dependency @codemirror/view to v6.44.3 (forgejo) (#15659)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15659\nReviewed-by: Gusted <redacted@example.invalid>\n",
-          "url": "https://codeberg.org/forgejo/forgejo/commit/764c11b45e8ea13965507a581094dbd9193449f4",
+          "id": "6a127ba8f1d8fd91524c1576d66f4dea9cfccaf2",
+          "message": "fix: prevent concurrent identity changes to repositories (#15672)\n\nForgejo maintains git repositories on disk in the app data path `forgejo-repositories`, with a directory `ownername/reponame`.  `git` operations in those directories are concurrency-safe because git implements locking on the repository contents.  But Forgejo does a few identity-changing operations on those directories that are not currently safe to occur concurrently because they create, delete, or rename either the `reponame` directory, or the `ownername` directory.  (identity changing operations include: creating a new repo, deleting a repo, renaming a repo, creating a new owner, deleting an owner,  renaming an owner, transferring a repository)\n\nWithout any concurrency protection on these identity-changing operations, it is possible for concurrent operations to have unexpected behaviour.  For example, an attempt to rename a repository (changing it's on-disk directory) *and* simultaneously creating a new repository at the new name, can result in data corruption.\n\nForgejo already had some locking in place for this on the operations `TransferOwnership` and `ChangeRepositoryName`, where the locking was based on the repository ID.  This PR enhances that locking by:\n- Changing the locking to a name-based lock, and during rename & transfer operations locking both the current and new target name.\n- Introducing owner-level locking that requires that no repository-level operations are occurring (e.g. you can't rename a user, and therefore their `ownername` directory, while also renaming a repository and therefore renaming their `reponame` directory).\n- Extending the locking to all identity-changing operations.\n\nThis work was developed as a security hardening measure, related to a security vulnerability that was be disclosed in https://codeberg.org/forgejo/security-announcements/issues/65.  The main risk this leaves is that locks are not re-entrant, and so holding one lock when trying to acquire the same lock will result in a goroutine freeze.\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15672\nReviewed-by: Andreas Ahlenstorf <redacted@example.invalid>\n",
+          "url": "https://codeberg.org/forgejo/forgejo/commit/6a127ba8f1d8fd91524c1576d66f4dea9cfccaf2",
           "author": {
-            "name": "Renovate Bot",
+            "name": "Mathieu Fenniak",
             "email": "redacted@example.invalid",
-            "username": "viceice-bot"
+            "username": "mfenniak"
           },
           "committer": {
-            "name": "Gusted",
+            "name": "Mathieu Fenniak",
             "email": "redacted@example.invalid",
-            "username": "Gusted"
+            "username": "mfenniak"
           },
           "verification": {
             "verified": false,
@@ -115,7 +115,7 @@
             "signer": null,
             "payload": ""
           },
-          "timestamp": "2026-12-14T01:42:10+01:00",
+          "timestamp": "2026-12-20T20:15:21+01:00",
           "added": null,
           "removed": null,
           "modified": null

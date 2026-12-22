@@ -1,42 +1,42 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://api.github.com/repos/h3js/h3/commits/86af9e2cb659eafebebfa5b07c56e65852082e21/check-runs?per_page=100"
+    "url": "https://api.github.com/repos/h3js/h3/commits/9e93af186d9702c94a3235da52f98b352a68934d/check-runs?per_page=100"
   },
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"ea7100ff0439fc0715b09bd0f88b78d76ce1105dc79267fdf5aaf6d9969294c3\"",
+      "etag": "W/\"f1db366e743751110b805cc3deaba5e80b44d101c79af3408289ad4a5c217f8c\"",
       "x-ratelimit-limit": "60",
-      "x-ratelimit-remaining": "12",
-      "x-ratelimit-reset": "1796660419",
+      "x-ratelimit-remaining": "18",
+      "x-ratelimit-reset": "1797856325",
       "x-ratelimit-resource": "core"
     },
     "body": {
       "total_count": 3,
       "check_runs": [
         {
-          "id": 129916524717,
+          "id": 155525945055,
           "name": "Socket Security: Pull Request Alerts",
-          "node_id": "CR_kwDOErHI988AAAAeP6DYrQ",
-          "head_sha": "86af9e2cb659eafebebfa5b07c56e65852082e21",
-          "external_id": "218888132",
-          "url": "https://api.github.com/repos/h3js/h3/check-runs/129916524717",
-          "html_url": "https://github.com/h3js/h3/runs/129916524717",
+          "node_id": "CR_kwDOErHI988AAAAkNhGW3w",
+          "head_sha": "9e93af186d9702c94a3235da52f98b352a68934d",
+          "external_id": "271960462",
+          "url": "https://api.github.com/repos/h3js/h3/check-runs/155525945055",
+          "html_url": "https://github.com/h3js/h3/runs/155525945055",
           "details_url": "https://socket.dev",
           "status": "completed",
           "conclusion": "success",
-          "started_at": "2026-11-10T15:08:01Z",
-          "completed_at": "2026-11-10T15:08:10Z",
+          "started_at": "2026-12-18T23:08:19Z",
+          "completed_at": "2026-12-18T23:08:22Z",
           "output": {
-            "title": "Pull Request #1643 Alerts: Skipped",
-            "summary": "|Report|Status|Message|\n|---|---|---|\n|PR #1643 Alerts|✅|Pull request contains no net changes to dependencies|\n\nPull request alerts notify when new issues are detected between the diff of the pull request and it's target branch.",
+            "title": "Pull Request #1740 Alerts: Skipped",
+            "summary": "|Report|Status|Message|\n|---|---|---|\n|PR #1740 Alerts|✅|Pull request contains no net changes to dependencies|\n\nPull request alerts notify when new issues are detected between the diff of the pull request and it's target branch.",
             "text": "**No dependency changes detected.** Learn more about [Socket for GitHub](https://socket.dev?utm_medium=gh).\n\n👍 No dependency changes detected in pull request",
             "annotations_count": 0,
-            "annotations_url": "https://api.github.com/repos/h3js/h3/check-runs/129916524717/annotations"
+            "annotations_url": "https://api.github.com/repos/h3js/h3/check-runs/155525945055/annotations"
           },
           "check_suite": {
-            "id": 116022898222
+            "id": 136226734957
           },
           "app": {
             "id": 156372,
@@ -97,27 +97,27 @@
           "pull_requests": []
         },
         {
-          "id": 129916490607,
+          "id": 155525785173,
           "name": "CodeRabbit",
-          "node_id": "CR_kwDOErHI988AAAAeP6BTbw",
-          "head_sha": "86af9e2cb659eafebebfa5b07c56e65852082e21",
-          "external_id": "coderabbit-review-progress-v1:b99b8348a4ca4f7d1f8478025b93d5c19642d22432a05ffc43f87ff8abd1c9c6",
-          "url": "https://api.github.com/repos/h3js/h3/check-runs/129916490607",
-          "html_url": "https://github.com/h3js/h3/runs/129916490607",
-          "details_url": "https://app.coderabbit.ai/change-stack/h3js/h3/pull/1643?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA",
+          "node_id": "CR_kwDOErHI988AAAAkNg8mVQ",
+          "head_sha": "9e93af186d9702c94a3235da52f98b352a68934d",
+          "external_id": "coderabbit-review-progress-v1:5f2e0d967269d205a1ab34f5d42c8260e1f96474f4e66931c76c3a06aa134d7e",
+          "url": "https://api.github.com/repos/h3js/h3/check-runs/155525785173",
+          "html_url": "https://github.com/h3js/h3/runs/155525785173",
+          "details_url": "https://app.coderabbit.ai/change-stack/h3js/h3/pull/1740?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA",
           "status": "completed",
-          "conclusion": "cancelled",
-          "started_at": "2026-11-10T15:08:06Z",
-          "completed_at": "2026-11-10T15:10:26Z",
+          "conclusion": "success",
+          "started_at": "2026-12-18T23:08:01Z",
+          "completed_at": "2026-12-18T23:09:54Z",
           "output": {
-            "title": "Review cancelled",
-            "summary": "Result: Cancelled - Pull request is closed\nRun ID: `9c847b0a-d27a-4ee2-a8a1-6e1819ba7ace`\nCodeRabbit Review: [Open CodeRabbit Review](https://app.coderabbit.ai/change-stack/h3js/h3/pull/1643?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA)\n\n| Step | Status | Time |\n| --- | --- | --- |\n| Prepare review scope | Completed | 19s 431ms |\n| Prepare repository workspace | Completed | 3ms |\n| Run analysis checks | Skipped | 2m 19s 887ms |\n| Generate review feedback | Skipped | 0s |\n| Publish review results | Skipped | 0s |\n| Time taken | | 2m 39s 322ms |",
+            "title": "Finished",
+            "summary": "Result: Success - Review completed\nRun ID: `27be8607-9b7d-448b-99b8-22b715c7c957`\nCodeRabbit Review: [Open CodeRabbit Review](https://app.coderabbit.ai/change-stack/h3js/h3/pull/1740?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA)\n\n| Step | Status | Time |\n| --- | --- | --- |\n| Prepare review scope | Completed | 10s 18ms |\n| Prepare repository workspace | Completed | 114ms |\n| Run analysis checks | Completed | 37s 373ms |\n| Generate review feedback | Completed | 1m 11s 618ms |\n| Publish review results | Completed | 3s 366ms |\n| Time taken | | 2m 2s 885ms |\n| Recorded elapsed | | 2m 4s 30ms |",
             "text": null,
             "annotations_count": 0,
-            "annotations_url": "https://api.github.com/repos/h3js/h3/check-runs/129916490607/annotations"
+            "annotations_url": "https://api.github.com/repos/h3js/h3/check-runs/155525785173/annotations"
           },
           "check_suite": {
-            "id": 116023030439
+            "id": 136226760299
           },
           "app": {
             "id": 347564,
@@ -184,27 +184,27 @@
           "pull_requests": []
         },
         {
-          "id": 129916322151,
+          "id": 155525753605,
           "name": "Socket Security: Project Report",
-          "node_id": "CR_kwDOErHI988AAAAeP53BZw",
-          "head_sha": "86af9e2cb659eafebebfa5b07c56e65852082e21",
-          "external_id": "218887810",
-          "url": "https://api.github.com/repos/h3js/h3/check-runs/129916322151",
-          "html_url": "https://github.com/h3js/h3/runs/129916322151",
-          "details_url": "https://socket.dev/dashboard/org/h3-ui9rj3jx/sbom/b3817ae5-4151-40c0-b819-ea42e88b836a",
+          "node_id": "CR_kwDOErHI988AAAAkNg6rBQ",
+          "head_sha": "9e93af186d9702c94a3235da52f98b352a68934d",
+          "external_id": "271960046",
+          "url": "https://api.github.com/repos/h3js/h3/check-runs/155525753605",
+          "html_url": "https://github.com/h3js/h3/runs/155525753605",
+          "details_url": "https://socket.dev/dashboard/org/h3-ui9rj3jx/sbom/ef47d34a-bbe8-4ce5-9cf3-d2906bf23989",
           "status": "completed",
           "conclusion": "success",
-          "started_at": "2026-11-10T15:07:48Z",
-          "completed_at": "2026-11-10T15:08:00Z",
+          "started_at": "2026-12-18T23:07:56Z",
+          "completed_at": "2026-12-18T23:08:18Z",
           "output": {
             "title": "Project Report: Success",
-            "summary": "|Report|Status|Message|\n|---|---|---|\n|Project report|✅|[View full report](https://socket.dev/dashboard/org/h3-ui9rj3jx/sbom/b3817ae5-4151-40c0-b819-ea42e88b836a)|\n\nClick through to the see the full socket security project report page for this commit to see information about every dependency in this project.",
+            "summary": "|Report|Status|Message|\n|---|---|---|\n|Project report|✅|[View full report](https://socket.dev/dashboard/org/h3-ui9rj3jx/sbom/ef47d34a-bbe8-4ce5-9cf3-d2906bf23989)|\n\nClick through to the see the full socket security project report page for this commit to see information about every dependency in this project.",
             "text": null,
             "annotations_count": 0,
-            "annotations_url": "https://api.github.com/repos/h3js/h3/check-runs/129916322151/annotations"
+            "annotations_url": "https://api.github.com/repos/h3js/h3/check-runs/155525753605/annotations"
           },
           "check_suite": {
-            "id": 116022898222
+            "id": 136226734957
           },
           "app": {
             "id": 156372,

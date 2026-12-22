@@ -1,7 +1,7 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/compare/bd79bf52ccd7d978be04bc50c81cb66dfd411d10...main?files=false"
+    "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/compare/9de539783766c849062fbe31e62f578ef8e63333...main?files=false"
   },
   "response": {
     "status": 200,
@@ -9,6 +9,255 @@
     "body": {
       "total_commits": 4,
       "commits": [
+        {
+          "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/ee07b0956f4c8d2159bf21384d943aafeac3aa48",
+          "sha": "ee07b0956f4c8d2159bf21384d943aafeac3aa48",
+          "created": "2026-12-21T11:02:33Z",
+          "html_url": "https://code.forgejo.org/forgejo/runner/commit/ee07b0956f4c8d2159bf21384d943aafeac3aa48",
+          "commit": {
+            "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/ee07b0956f4c8d2159bf21384d943aafeac3aa48",
+            "author": {
+              "name": "Renovate Bot",
+              "email": "redacted@example.invalid",
+              "date": "2026-12-21T11:02:33Z"
+            },
+            "committer": {
+              "name": "Andreas Ahlenstorf",
+              "email": "redacted@example.invalid",
+              "date": "2026-12-21T11:02:33Z"
+            },
+            "message": "Update module github.com/docker/go-connections to v0.8.2 (#1833)\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1833\nReviewed-by: Andreas Ahlenstorf <redacted@example.invalid>\n",
+            "tree": {
+              "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/trees/ee07b0956f4c8d2159bf21384d943aafeac3aa48",
+              "sha": "ee07b0956f4c8d2159bf21384d943aafeac3aa48",
+              "created": "2026-12-21T11:02:33Z"
+            },
+            "verification": {
+              "verified": false,
+              "reason": "gpg.error.not_signed_commit",
+              "signature": "",
+              "signer": null,
+              "payload": ""
+            }
+          },
+          "author": {
+            "id": 163,
+            "login": "viceice-bot",
+            "source_id": 0,
+            "full_name": "",
+            "email": "redacted@example.invalid",
+            "avatar_url": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
+            "html_url": "https://code.forgejo.org/viceice-bot",
+            "active": false,
+            "location": "",
+            "pronouns": "",
+            "is_bot": false,
+            "website": "",
+            "description": "I'm a bot from @viceice",
+            "followers_count": 2,
+            "following_count": 1,
+            "starred_repos_count": 2,
+            "username": "viceice-bot"
+          },
+          "committer": {
+            "id": 1580,
+            "login": "aahlenst",
+            "source_id": 0,
+            "full_name": "Andreas Ahlenstorf",
+            "email": "redacted@example.invalid",
+            "avatar_url": "https://code.forgejo.org/avatars/5d71ade99e3af4a5a8754763e636be96c46044cd6bad6d1a16762e3116ec1542",
+            "html_url": "https://code.forgejo.org/aahlenst",
+            "active": false,
+            "location": "Switzerland",
+            "pronouns": "he/him",
+            "is_bot": false,
+            "website": "https://aahlenst.dev/",
+            "description": "",
+            "followers_count": 0,
+            "following_count": 0,
+            "starred_repos_count": 0,
+            "username": "aahlenst"
+          },
+          "parents": [
+            {
+              "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/976d2bef8a57a5ebf172d6cc4a7e1e1046aeb585",
+              "sha": "976d2bef8a57a5ebf172d6cc4a7e1e1046aeb585",
+              "created": "0001-01-01T00:00:00Z"
+            }
+          ],
+          "files": null,
+          "stats": {
+            "total": 6,
+            "additions": 3,
+            "deletions": 3
+          }
+        },
+        {
+          "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/976d2bef8a57a5ebf172d6cc4a7e1e1046aeb585",
+          "sha": "976d2bef8a57a5ebf172d6cc4a7e1e1046aeb585",
+          "created": "2026-12-20T21:39:23Z",
+          "html_url": "https://code.forgejo.org/forgejo/runner/commit/976d2bef8a57a5ebf172d6cc4a7e1e1046aeb585",
+          "commit": {
+            "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/976d2bef8a57a5ebf172d6cc4a7e1e1046aeb585",
+            "author": {
+              "name": "Renovate Bot",
+              "email": "redacted@example.invalid",
+              "date": "2026-12-20T21:39:23Z"
+            },
+            "committer": {
+              "name": "Andreas Ahlenstorf",
+              "email": "redacted@example.invalid",
+              "date": "2026-12-20T21:39:23Z"
+            },
+            "message": "Update golang.org/x/net (indirect) to v0.64.0 [SECURITY] (#1830)\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1830\nReviewed-by: Andreas Ahlenstorf <redacted@example.invalid>\n",
+            "tree": {
+              "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/trees/976d2bef8a57a5ebf172d6cc4a7e1e1046aeb585",
+              "sha": "976d2bef8a57a5ebf172d6cc4a7e1e1046aeb585",
+              "created": "2026-12-20T21:39:23Z"
+            },
+            "verification": {
+              "verified": false,
+              "reason": "gpg.error.not_signed_commit",
+              "signature": "",
+              "signer": null,
+              "payload": ""
+            }
+          },
+          "author": {
+            "id": 163,
+            "login": "viceice-bot",
+            "source_id": 0,
+            "full_name": "",
+            "email": "redacted@example.invalid",
+            "avatar_url": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
+            "html_url": "https://code.forgejo.org/viceice-bot",
+            "active": false,
+            "location": "",
+            "pronouns": "",
+            "is_bot": false,
+            "website": "",
+            "description": "I'm a bot from @viceice",
+            "followers_count": 2,
+            "following_count": 1,
+            "starred_repos_count": 2,
+            "username": "viceice-bot"
+          },
+          "committer": {
+            "id": 1580,
+            "login": "aahlenst",
+            "source_id": 0,
+            "full_name": "Andreas Ahlenstorf",
+            "email": "redacted@example.invalid",
+            "avatar_url": "https://code.forgejo.org/avatars/5d71ade99e3af4a5a8754763e636be96c46044cd6bad6d1a16762e3116ec1542",
+            "html_url": "https://code.forgejo.org/aahlenst",
+            "active": false,
+            "location": "Switzerland",
+            "pronouns": "he/him",
+            "is_bot": false,
+            "website": "https://aahlenst.dev/",
+            "description": "",
+            "followers_count": 0,
+            "following_count": 0,
+            "starred_repos_count": 0,
+            "username": "aahlenst"
+          },
+          "parents": [
+            {
+              "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/c57e5cf6662bfb69b05dad5b33956177bd828f4c",
+              "sha": "c57e5cf6662bfb69b05dad5b33956177bd828f4c",
+              "created": "0001-01-01T00:00:00Z"
+            }
+          ],
+          "files": null,
+          "stats": {
+            "total": 30,
+            "additions": 15,
+            "deletions": 15
+          }
+        },
+        {
+          "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/c57e5cf6662bfb69b05dad5b33956177bd828f4c",
+          "sha": "c57e5cf6662bfb69b05dad5b33956177bd828f4c",
+          "created": "2026-12-20T20:32:12Z",
+          "html_url": "https://code.forgejo.org/forgejo/runner/commit/c57e5cf6662bfb69b05dad5b33956177bd828f4c",
+          "commit": {
+            "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/c57e5cf6662bfb69b05dad5b33956177bd828f4c",
+            "author": {
+              "name": "Renovate Bot",
+              "email": "redacted@example.invalid",
+              "date": "2026-12-20T20:32:12Z"
+            },
+            "committer": {
+              "name": "Andreas Ahlenstorf",
+              "email": "redacted@example.invalid",
+              "date": "2026-12-20T20:32:12Z"
+            },
+            "message": "Update module connectrpc.com/connect to v1.21.1 (#1826)\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1826\nReviewed-by: Andreas Ahlenstorf <redacted@example.invalid>\n",
+            "tree": {
+              "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/trees/c57e5cf6662bfb69b05dad5b33956177bd828f4c",
+              "sha": "c57e5cf6662bfb69b05dad5b33956177bd828f4c",
+              "created": "2026-12-20T20:32:12Z"
+            },
+            "verification": {
+              "verified": false,
+              "reason": "gpg.error.not_signed_commit",
+              "signature": "",
+              "signer": null,
+              "payload": ""
+            }
+          },
+          "author": {
+            "id": 163,
+            "login": "viceice-bot",
+            "source_id": 0,
+            "full_name": "",
+            "email": "redacted@example.invalid",
+            "avatar_url": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
+            "html_url": "https://code.forgejo.org/viceice-bot",
+            "active": false,
+            "location": "",
+            "pronouns": "",
+            "is_bot": false,
+            "website": "",
+            "description": "I'm a bot from @viceice",
+            "followers_count": 2,
+            "following_count": 1,
+            "starred_repos_count": 2,
+            "username": "viceice-bot"
+          },
+          "committer": {
+            "id": 1580,
+            "login": "aahlenst",
+            "source_id": 0,
+            "full_name": "Andreas Ahlenstorf",
+            "email": "redacted@example.invalid",
+            "avatar_url": "https://code.forgejo.org/avatars/5d71ade99e3af4a5a8754763e636be96c46044cd6bad6d1a16762e3116ec1542",
+            "html_url": "https://code.forgejo.org/aahlenst",
+            "active": false,
+            "location": "Switzerland",
+            "pronouns": "he/him",
+            "is_bot": false,
+            "website": "https://aahlenst.dev/",
+            "description": "",
+            "followers_count": 0,
+            "following_count": 0,
+            "starred_repos_count": 0,
+            "username": "aahlenst"
+          },
+          "parents": [
+            {
+              "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/e5c5a19665648550c01eec099e030e2dba4c3a69",
+              "sha": "e5c5a19665648550c01eec099e030e2dba4c3a69",
+              "created": "0001-01-01T00:00:00Z"
+            }
+          ],
+          "files": null,
+          "stats": {
+            "total": 6,
+            "additions": 3,
+            "deletions": 3
+          }
+        },
         {
           "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/e5c5a19665648550c01eec099e030e2dba4c3a69",
           "sha": "e5c5a19665648550c01eec099e030e2dba4c3a69",
@@ -90,255 +339,6 @@
             "total": 2,
             "additions": 1,
             "deletions": 1
-          }
-        },
-        {
-          "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/9de539783766c849062fbe31e62f578ef8e63333",
-          "sha": "9de539783766c849062fbe31e62f578ef8e63333",
-          "created": "2026-12-04T01:58:58Z",
-          "html_url": "https://code.forgejo.org/forgejo/runner/commit/9de539783766c849062fbe31e62f578ef8e63333",
-          "commit": {
-            "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/9de539783766c849062fbe31e62f578ef8e63333",
-            "author": {
-              "name": "FricoRico",
-              "email": "redacted@example.invalid",
-              "date": "2026-12-04T01:58:58Z"
-            },
-            "committer": {
-              "name": "Mathieu Fenniak",
-              "email": "redacted@example.invalid",
-              "date": "2026-12-04T01:58:58Z"
-            },
-            "message": "feat: merge NanoCPUs into job containers (--cpus honored) (#1781)\n\nmergeJobOptions dropped the parsed --cpus value. This PR merges it with\nthe same guard semantics as --memory (a workflow may not exceed a runner\nconfig limit when set).\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1781\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>\n",
-            "tree": {
-              "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/trees/9de539783766c849062fbe31e62f578ef8e63333",
-              "sha": "9de539783766c849062fbe31e62f578ef8e63333",
-              "created": "2026-12-04T01:58:58Z"
-            },
-            "verification": {
-              "verified": false,
-              "reason": "gpg.error.not_signed_commit",
-              "signature": "",
-              "signer": null,
-              "payload": ""
-            }
-          },
-          "author": {
-            "id": 3188,
-            "login": "FricoRico",
-            "source_id": 0,
-            "full_name": "",
-            "email": "redacted@example.invalid",
-            "avatar_url": "https://code.forgejo.org/avatars/10c23760678fb29dbd7b90b86beeb7d093b4c4c8413512a040668c8b31e4ba06",
-            "html_url": "https://code.forgejo.org/FricoRico",
-            "active": false,
-            "location": "",
-            "pronouns": "",
-            "is_bot": false,
-            "website": "",
-            "description": "",
-            "followers_count": 0,
-            "following_count": 0,
-            "starred_repos_count": 0,
-            "username": "FricoRico"
-          },
-          "committer": {
-            "id": 1324,
-            "login": "mfenniak",
-            "source_id": 0,
-            "full_name": "Mathieu Fenniak",
-            "email": "redacted@example.invalid",
-            "avatar_url": "https://code.forgejo.org/avatars/02690dbc4a237b1617d46226d6132729cd0a2534d161edd6f7788708b68654c8",
-            "html_url": "https://code.forgejo.org/mfenniak",
-            "active": false,
-            "location": "Calgary, Alberta, Canada",
-            "pronouns": "he/him",
-            "is_bot": false,
-            "website": "https://mathieu.fenniak.net/",
-            "description": "Open Source Software Developer. My hobbies include poorly maintaining too many bicycles, running distances that are too far, GM-ing TTRPGs, and, well, more software development obviously.",
-            "followers_count": 0,
-            "following_count": 0,
-            "starred_repos_count": 0,
-            "username": "mfenniak"
-          },
-          "parents": [
-            {
-              "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/49c8170cea45ed41ee3447ef3d905356bc92fca2",
-              "sha": "49c8170cea45ed41ee3447ef3d905356bc92fca2",
-              "created": "0001-01-01T00:00:00Z"
-            }
-          ],
-          "files": null,
-          "stats": {
-            "total": 78,
-            "additions": 78,
-            "deletions": 0
-          }
-        },
-        {
-          "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/49c8170cea45ed41ee3447ef3d905356bc92fca2",
-          "sha": "49c8170cea45ed41ee3447ef3d905356bc92fca2",
-          "created": "2026-12-01T20:55:47Z",
-          "html_url": "https://code.forgejo.org/forgejo/runner/commit/49c8170cea45ed41ee3447ef3d905356bc92fca2",
-          "commit": {
-            "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/49c8170cea45ed41ee3447ef3d905356bc92fca2",
-            "author": {
-              "name": "Renovate Bot",
-              "email": "redacted@example.invalid",
-              "date": "2026-12-01T20:55:47Z"
-            },
-            "committer": {
-              "name": "Mathieu Fenniak",
-              "email": "redacted@example.invalid",
-              "date": "2026-12-01T20:55:47Z"
-            },
-            "message": "Update forgejo-runner to v13.3.0 (#1810)\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1810\nReviewed-by: Michael Kriese <redacted@example.invalid>\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>\n",
-            "tree": {
-              "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/trees/49c8170cea45ed41ee3447ef3d905356bc92fca2",
-              "sha": "49c8170cea45ed41ee3447ef3d905356bc92fca2",
-              "created": "2026-12-01T20:55:47Z"
-            },
-            "verification": {
-              "verified": false,
-              "reason": "gpg.error.not_signed_commit",
-              "signature": "",
-              "signer": null,
-              "payload": ""
-            }
-          },
-          "author": {
-            "id": 163,
-            "login": "viceice-bot",
-            "source_id": 0,
-            "full_name": "",
-            "email": "redacted@example.invalid",
-            "avatar_url": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
-            "html_url": "https://code.forgejo.org/viceice-bot",
-            "active": false,
-            "location": "",
-            "pronouns": "",
-            "is_bot": false,
-            "website": "",
-            "description": "I'm a bot from @viceice",
-            "followers_count": 2,
-            "following_count": 1,
-            "starred_repos_count": 2,
-            "username": "viceice-bot"
-          },
-          "committer": {
-            "id": 1324,
-            "login": "mfenniak",
-            "source_id": 0,
-            "full_name": "Mathieu Fenniak",
-            "email": "redacted@example.invalid",
-            "avatar_url": "https://code.forgejo.org/avatars/02690dbc4a237b1617d46226d6132729cd0a2534d161edd6f7788708b68654c8",
-            "html_url": "https://code.forgejo.org/mfenniak",
-            "active": false,
-            "location": "Calgary, Alberta, Canada",
-            "pronouns": "he/him",
-            "is_bot": false,
-            "website": "https://mathieu.fenniak.net/",
-            "description": "Open Source Software Developer. My hobbies include poorly maintaining too many bicycles, running distances that are too far, GM-ing TTRPGs, and, well, more software development obviously.",
-            "followers_count": 0,
-            "following_count": 0,
-            "starred_repos_count": 0,
-            "username": "mfenniak"
-          },
-          "parents": [
-            {
-              "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/141cae9de4e13c32c489d99b94bdffa38ca0a431",
-              "sha": "141cae9de4e13c32c489d99b94bdffa38ca0a431",
-              "created": "0001-01-01T00:00:00Z"
-            }
-          ],
-          "files": null,
-          "stats": {
-            "total": 6,
-            "additions": 3,
-            "deletions": 3
-          }
-        },
-        {
-          "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/141cae9de4e13c32c489d99b94bdffa38ca0a431",
-          "sha": "141cae9de4e13c32c489d99b94bdffa38ca0a431",
-          "created": "2026-12-01T16:37:43Z",
-          "html_url": "https://code.forgejo.org/forgejo/runner/commit/141cae9de4e13c32c489d99b94bdffa38ca0a431",
-          "commit": {
-            "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/141cae9de4e13c32c489d99b94bdffa38ca0a431",
-            "author": {
-              "name": "Mathieu Fenniak",
-              "email": "redacted@example.invalid",
-              "date": "2026-12-01T16:37:43Z"
-            },
-            "committer": {
-              "name": "Mathieu Fenniak",
-              "email": "redacted@example.invalid",
-              "date": "2026-12-01T16:37:43Z"
-            },
-            "message": "fix: prevent the usage of unsanitized user data in step script path names (#1825)\n\nCurrently Forgejo Runner creates scripts for a step's `run:...` in a filename based upon the step's `id`.  This value isn't sanitized at all, which allows it to contain path traversal elements.  The security team has been informed that combined with a private docker vulnerability, this behaviour can be chained together to create a container escape and mutate data in the runner's host environment.  It's also probably bad for a host-based executor.\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1825\nReviewed-by: Michael Kriese <redacted@example.invalid>\n",
-            "tree": {
-              "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/trees/141cae9de4e13c32c489d99b94bdffa38ca0a431",
-              "sha": "141cae9de4e13c32c489d99b94bdffa38ca0a431",
-              "created": "2026-12-01T16:37:43Z"
-            },
-            "verification": {
-              "verified": false,
-              "reason": "gpg.error.not_signed_commit",
-              "signature": "",
-              "signer": null,
-              "payload": ""
-            }
-          },
-          "author": {
-            "id": 1324,
-            "login": "mfenniak",
-            "source_id": 0,
-            "full_name": "Mathieu Fenniak",
-            "email": "redacted@example.invalid",
-            "avatar_url": "https://code.forgejo.org/avatars/02690dbc4a237b1617d46226d6132729cd0a2534d161edd6f7788708b68654c8",
-            "html_url": "https://code.forgejo.org/mfenniak",
-            "active": false,
-            "location": "Calgary, Alberta, Canada",
-            "pronouns": "he/him",
-            "is_bot": false,
-            "website": "https://mathieu.fenniak.net/",
-            "description": "Open Source Software Developer. My hobbies include poorly maintaining too many bicycles, running distances that are too far, GM-ing TTRPGs, and, well, more software development obviously.",
-            "followers_count": 0,
-            "following_count": 0,
-            "starred_repos_count": 0,
-            "username": "mfenniak"
-          },
-          "committer": {
-            "id": 1324,
-            "login": "mfenniak",
-            "source_id": 0,
-            "full_name": "Mathieu Fenniak",
-            "email": "redacted@example.invalid",
-            "avatar_url": "https://code.forgejo.org/avatars/02690dbc4a237b1617d46226d6132729cd0a2534d161edd6f7788708b68654c8",
-            "html_url": "https://code.forgejo.org/mfenniak",
-            "active": false,
-            "location": "Calgary, Alberta, Canada",
-            "pronouns": "he/him",
-            "is_bot": false,
-            "website": "https://mathieu.fenniak.net/",
-            "description": "Open Source Software Developer. My hobbies include poorly maintaining too many bicycles, running distances that are too far, GM-ing TTRPGs, and, well, more software development obviously.",
-            "followers_count": 0,
-            "following_count": 0,
-            "starred_repos_count": 0,
-            "username": "mfenniak"
-          },
-          "parents": [
-            {
-              "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/commits/bd79bf52ccd7d978be04bc50c81cb66dfd411d10",
-              "sha": "bd79bf52ccd7d978be04bc50c81cb66dfd411d10",
-              "created": "0001-01-01T00:00:00Z"
-            }
-          ],
-          "files": null,
-          "stats": {
-            "total": 33,
-            "additions": 30,
-            "deletions": 3
           }
         }
       ],

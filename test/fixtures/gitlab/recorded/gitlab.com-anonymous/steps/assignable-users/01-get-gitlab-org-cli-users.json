@@ -6,14 +6,14 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/users?id=gitlab-org%2Fcli&page=2&per_page=3>; rel=\"next\", <https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/users?id=gitlab-org%2Fcli&page=1&per_page=3>; rel=\"first\", <https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/users?id=gitlab-org%2Fcli&page=1080&per_page=3>; rel=\"last\"",
-      "etag": "W/\"c0b1388aa06f0afceb27c953e57be31a\"",
+      "link": "<https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/users?id=gitlab-org%2Fcli&page=2&per_page=3>; rel=\"next\", <https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/users?id=gitlab-org%2Fcli&page=1&per_page=3>; rel=\"first\", <https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/users?id=gitlab-org%2Fcli&page=1084&per_page=3>; rel=\"last\"",
+      "etag": "W/\"81d04750da5e13145e9818984832fdd5\"",
       "ratelimit-limit": "500",
       "ratelimit-remaining": "483",
-      "ratelimit-reset": "1797282660",
+      "ratelimit-reset": "1797854408",
       "ratelimit-name": "throttle_unauthenticated_api",
-      "x-total": "3238",
-      "x-total-pages": "1080",
+      "x-total": "3251",
+      "x-total-pages": "1084",
       "x-next-page": "2",
       "x-page": "1",
       "x-per-page": "3"
@@ -36,7 +36,7 @@
         "name": "Balasankar 'Balu' C",
         "state": "active",
         "locked": false,
-        "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/4849/avatar.png?v=1797282079",
+        "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/4849/avatar.png?v=1797854011",
         "web_url": "https://gitlab.com/balasankarc"
       },
       {
@@ -46,7 +46,7 @@
         "name": "Ben Bodenmiller",
         "state": "active",
         "locked": false,
-        "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/5332/avatar.png?v=1797225140",
+        "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/5332/avatar.png?v=1797750504",
         "web_url": "https://gitlab.com/bbodenmiller"
       }
     ]

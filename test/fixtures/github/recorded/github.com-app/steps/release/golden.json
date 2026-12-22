@@ -8,12 +8,12 @@
       "owner": "h3js",
       "name": "h3"
     },
-    "id": "478142881",
-    "tag": "v2.1.1"
+    "id": "488591063",
+    "tag": "v2.1.2"
   },
   "name": "",
-  "tag": "v2.1.1",
-  "body": "[compare changes](https://github.com/h3js/h3/compare/v2.1.0...v2.1.1)\r\n\r\n### 🔥 Performance\r\n\r\n- **response:** Merge prepared headers without materializing `FastResponse` ([#1722](https://github.com/h3js/h3/pull/1722))\r\n\r\n### 🌊 Types\r\n\r\n- Drop remaining `as any` casts ([#1720](https://github.com/h3js/h3/pull/1720))\r\n- Drop redundant type assertions and annotations ([#1721](https://github.com/h3js/h3/pull/1721))\r\n\r\n### ❤️ Contributors\r\n\r\n- @DamianGlowala]",
+  "tag": "v2.1.2",
+  "body": "[compare changes](https://github.com/h3js/h3/compare/v2.1.1...v2.1.2)\r\n\r\n### 🔥 Performance\r\n\r\n- **cookie:** Cache parsed cookies per event ([#1727](https://github.com/h3js/h3/pull/1727))\r\n- **validate:** Avoid unnecessary awaits for synchronous validation ([#1732](https://github.com/h3js/h3/pull/1732))\r\n\r\n### 🩹 Fixes\r\n\r\n- **cache:** Ignore `If-Modified-Since` that is not a valid HTTP-date ([#1726](https://github.com/h3js/h3/pull/1726))\r\n- Share one staged-header merge ([#1725](https://github.com/h3js/h3/pull/1725))\r\n- **sse:** Handle thenables returned by onClosed ([#1739](https://github.com/h3js/h3/pull/1739))\r\n- **response:** Close iterators when serialization fails ([#1738](https://github.com/h3js/h3/pull/1738))\r\n- **validate:** Preserve null returned by a custom validator ([#1740](https://github.com/h3js/h3/pull/1740))\r\n- **validate:** Preserve custom validation error details and log unhandled errors once ([#1731](https://github.com/h3js/h3/pull/1731))\r\n\r\n### 📖 Documentation\r\n\r\n- **request:** Clarify query validation behavior ([#1626](https://github.com/h3js/h3/pull/1626))\r\n- **rules:** Proxy upstream responsibilities and handler-level auth ([#1734](https://github.com/h3js/h3/pull/1734))\r\n- Minor updates ([#1737](https://github.com/h3js/h3/pull/1737))\r\n- **migration:** Fix v2 routing and lazy handler migration examples ([#1729](https://github.com/h3js/h3/pull/1729))\r\n\r\n### 🏡 Chore\r\n\r\n- Update deps ([d830643](https://github.com/h3js/h3/commit/d830643))\r\n\r\n### ✅ Tests\r\n\r\n- **cache:** Cover `Server-Timing` on cache hits and misses ([#1621](https://github.com/h3js/h3/pull/1621))\r\n\r\n### ❤️ Contributors\r\n\r\n- Pooya Parsa ([@pi0](https://github.com/pi0))\r\n- Rihan Arfan ([@RihanArfan](https://github.com/RihanArfan))\r\n- Sandro Circi ([@sandros94](https://github.com/sandros94))\r\n- Akinfenwa Obaseyi ([@obaseyi2](https://github.com/obaseyi2))\r\n- Hossein Rahimi ([@HoosseinRahimi](https://github.com/HoosseinRahimi))\r\n- Sajid Mahamud ([@sajidmahamud835](https://github.com/sajidmahamud835))\r\n- Jaime Cabrera ([@jaimecab](https://github.com/jaimecab))\r\n- Santosh Revant Tanugula ([@santoshtanugula](https://github.com/santoshtanugula))",
   "isDraft": false,
   "isPrerelease": false,
   "immutable": false,
@@ -27,8 +27,8 @@
     "typeRaw": "User",
     "isBotHint": false
   },
-  "publishedAt": "2026-12-11T12:24:30.000Z",
-  "createdAt": "2026-12-11T12:23:41.000Z",
-  "url": "https://github.com/h3js/h3/releases/tag/v2.1.1",
+  "publishedAt": "2026-12-18T23:23:02.000Z",
+  "createdAt": "2026-12-18T23:22:00.000Z",
+  "url": "https://github.com/h3js/h3/releases/tag/v2.1.2",
   "assets": []
 }

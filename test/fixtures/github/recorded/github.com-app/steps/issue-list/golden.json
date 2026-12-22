@@ -11,73 +11,27 @@
           "name": "h3"
         },
         "kind": "issue",
-        "number": "1723",
-        "externalId": "I_kwDOErHI988AAAABneLOnA"
+        "number": "1736",
+        "externalId": "I_kwDOErHI988AAAABpFmEDg"
       },
       "kind": "issue",
-      "title": "perf(cookie): cache parsed cookies per event",
-      "body": "Follow-up to #1715, part 2. Part 1, the header merge, is in #1722.\n\n`parseCookies()` (and so `getCookie()`) runs `parseCookie()` on the `cookie` header every time it is called (`src/utils/cookie.ts`). #1472 already made `getChunkedCookie()` parse only once per call, but a request that reads several cookies (session, auth, preferences, ...) still parses the same header again for each one.\n\n### Proposal\n\n- Cache the parsed result on the event under a symbol, together with the raw header string it came from.\n- Reuse the cache only while `event.req.headers.get(\"cookie\")` still equals that raw string, and re-parse when the header changes.\n- Do not use a `WeakMap<HTTPEvent, …>`. In the #1715 investigation it made the most common case, one `getCookie()` per request, slower.\n- `parseCookies()` keeps returning a fresh copy (`Object.create(null)` + assign), so caller mutations never reach the cache. `getCookie()` / `getChunkedCookie()` read the cache directly.\n- `HTTPEvent` can be a plain `{ req }` object. The cache has to work, or be skipped, for those as well.\n\n### Numbers from the #1715 investigation\n\nLoad test with oha, 32 connections, Node 24, server pinned to one core. Throughput in req/s:\n\n| route | main | WeakMap | symbol on event |\n|---|---:|---:|---:|\n| `getCookie` ×1 | 29.6–30.7k | 25.3–28.0k (−6…−15%) | 28.8–29.1k (≈ noise) |\n| `getCookie` ×5 | 23.0–24.3k | 25.5–27.4k | 27.7–28.5k (+17–20%) |\n\n### Tests\n\n- Repeated `getCookie()` calls return the same values as today.\n- The cache is invalidated when the `cookie` header changes mid-request.\n- Mutating the object returned by `parseCookies()` does not affect later calls.\n- Plain `{ req }` events work.\n- Bundle-size budget stays within a few bytes.\n\n🤖 Generated with AI assistant\n",
+      "title": "feat: preserve validation failure details for server-side error hooks",
+      "body": "### Describe the feature\n\nWhile working on #1730 and #1731 I realized that there's actually another aspect of validation errors that I haven't properly addressed in either PR.\n\nEssentially, there are two separate decisions here:\n\n1. what information the application needs to understand why a request failed validation\n2. what information the application wants to share with the client (crucial for i18n)\n\nFor example, considering the changes proposed in #1730:\n\n```ts\nvalidate: {\n  onError: ({ source, issues }) => ({\n    status: 422,\n    message: \"Invalid input\",\n  }),\n}\n```\n\nI might intentionally not want to expose either `source` or `issues` to the client, but still want to access both from my error reporting middleware, where I also have access to the event, its context, etc.\n\nAt that point though, I've basically discarded that information myself.\n\nThis is actually pretty similar to the reasoning behind #1731, where attaching HTTP metadata to an exception shouldn't implicitly instruct h3 to forward it to the client.\n\nIMO the same reasoning applies here, but the other way around: choosing not to send certain information to the client shouldn't mean losing it server-side either.\n\nIdeally I'd like to be able to do something along the lines of:\n\n```ts\nonError((error, event) => {\n  error.validation?.source\n  error.validation?.issues\n  error.data\n})\n```\n\nWhere the first two are the original validation failure details, independently of how I've customized the error response.\n\nI don't have a particular preference on the API yet. One thing to consider is how this would interact with returning an existing `HTTPError` from `validate.onError`, which we currently preserve as is.\n\nI'd rather keep this separate from both PRs for now and work on it once those are settled. In the meantime I'm going to experiment whatever my mid comes up with into [h3-route-tools](https://github.com/sandros94/h3-route-tools). But as always I think this belongs to h3, not a downstream.\n\n### Additional information\n\n- [x] Would you be willing to help implement this feature?",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
       "author": {
         "forge": "github",
         "instance": "github.com",
-        "login": "pi0x",
-        "id": "286783767",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?v=4",
-        "url": "https://github.com/pi0x",
+        "login": "sandros94",
+        "id": "13056429",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/13056429?v=4",
+        "url": "https://github.com/sandros94",
         "typeRaw": "User",
         "isBotHint": false
       },
-      "authorAssociation": "collaborator",
-      "authorAssociationRaw": "COLLABORATOR",
-      "assignees": [],
-      "reviewers": [],
-      "labels": [],
-      "url": "https://github.com/h3js/h3/issues/1723",
-      "createdAt": "2026-12-11T11:51:18.000Z",
-      "updatedAt": "2026-12-11T11:51:18.000Z",
-      "lastActivityAt": "2026-12-11T11:51:18.000Z",
-      "locked": false,
-      "commentCount": 0,
-      "reactions": {
-        "total": 0,
-        "counts": {}
-      }
-    },
-    {
-      "ref": {
-        "forge": "github",
-        "instance": "github.com",
-        "repo": {
-          "forge": "github",
-          "instance": "github.com",
-          "owner": "h3js",
-          "name": "h3"
-        },
-        "kind": "issue",
-        "number": "1718",
-        "externalId": "I_kwDOErHI988AAAABnVStzQ"
-      },
-      "kind": "issue",
-      "title": "perf(router): route matching is ~13% of mixed-workload CPU",
-      "body": "## Summary\n\nRoute matching is paid by every request. Profiling a mixed workload (Zipfian over 200 routes + params + wildcards + 3% misses) on `main` (v2.1.0) shows the rou3 matcher and path handling are a measurable slice of total dispatch cost:\n\n| component | self-time share (mixed GET, `--cpu-prof`) |\n| --- | ---: |\n| `findRoute` (rou3) | 7.9% |\n| `splitPath` (rou3) | 5.3% |\n| URL `parse` | 8.0% |\n| `H3Event` constructor | 3.0% |\n\n`findRoute` + `splitPath` ≈ **13%** of self time. Instruction counts (`perf stat -e instructions:u`, N=100k, min-of-3, harness control subtracted):\n\n| workload | instructions/req |\n| --- | ---: |\n| mixed GET (3% misses) | 12,541 |\n| static hit only | 9,149 |\n\nA build-time compiled rou3 matcher (`compileRouter` from `rou3/compiler`, swapped in as `~findRoute`) measures **11,322 insn/req (−9.7%)** on the same mixed workload in a local harness, and 8,984 (−1.8%) on hit-only traffic. The core does not use it today; the only mention is in `src/utils/path.ts` docs for user-built compiled routers.\n\n## Questions for maintainers\n\n1. Should the core compile the matcher by default (invalidating/recompiling on `addRoute`), or expose it as an opt-in config?\n2. Is there a cheaper `findRoute` input path — e.g. avoiding full `URL` materialization in `H3Event` when only `pathname` is needed for matching?\n3. Would a `splitPath` optimization in rou3 upstream be preferred over h3-side changes?\n\nHappy to prototype and measure whichever direction fits the roadmap.\n\n## Reproduction\n\nMachine: i5-8300H, Fedora, `powersave` governor. Node v26.12.1, Bun 1.4.5.\n\n```bash\n# in-process pooled requests, deterministic instruction count\nperf stat -e instructions:u node app.mjs   # app with ~200 routes, mixed paths\n\n# JS-level profile\nnode --cpu-prof app.mjs  # look at findRoute / splitPath self time\n```\n\nWorkload: pre-built `Request` pool cycled (no per-request `Request` construction in the timed region), 80% static Zipf-skewed over 200 routes, 12% params, 5% wildcard, 3% miss. Deno/Workers: UNMEASURED.\n",
-      "state": "open",
-      "stateRaw": "open",
-      "isDraft": false,
-      "author": {
-        "forge": "github",
-        "instance": "github.com",
-        "login": "0xTanzim",
-        "id": "60542516",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/60542516?v=4",
-        "url": "https://github.com/0xTanzim",
-        "typeRaw": "User",
-        "isBotHint": false
-      },
-      "authorAssociation": "contributor",
-      "authorAssociationRaw": "CONTRIBUTOR",
+      "authorAssociation": "member",
+      "authorAssociationRaw": "MEMBER",
       "assignees": [],
       "reviewers": [],
       "labels": [
@@ -87,12 +41,12 @@
           "description": "New feature or request"
         }
       ],
-      "url": "https://github.com/h3js/h3/issues/1718",
-      "createdAt": "2026-12-11T01:30:04.000Z",
-      "updatedAt": "2026-12-11T01:35:13.000Z",
-      "lastActivityAt": "2026-12-11T01:35:13.000Z",
+      "url": "https://github.com/h3js/h3/issues/1736",
+      "createdAt": "2026-12-16T12:38:11.000Z",
+      "updatedAt": "2026-12-16T12:40:47.000Z",
+      "lastActivityAt": "2026-12-16T12:40:47.000Z",
       "locked": false,
-      "commentCount": 1,
+      "commentCount": 0,
       "issueType": {
         "id": "IT_kwDODGx6VM4BlHjs",
         "name": "Feature",
@@ -107,12 +61,13 @@
     }
   ],
   "cursor": {
-    "nextUrl": "https://api.github.com/repositories/313641207/issues?state=open&sort=created&direction=desc&per_page=3&after=Y3Vyc29yOnYyOpLPAAABoliIDSjPAAAAAZppC70%3D&page=3",
-    "etag": "W/\"57836f3c96783f955ed26da031422f6db77ba289bb060cd1e4a9a0b975ca94e7\""
+    "nextUrl": "https://api.github.com/repositories/313641207/issues?state=open&sort=created&direction=desc&per_page=3&after=Y3Vyc29yOnYyOpLPAAABon7cNzjPAAAAAaRZhA4%3D&page=2",
+    "etag": "W/\"c97b37e0a286382765f84b7e35cf9db0488769883aa0d1c7215e0cab792994c7\""
   },
+  "etag": "W/\"c97b37e0a286382765f84b7e35cf9db0488769883aa0d1c7215e0cab792994c7\"",
   "rateLimit": {
     "limit": 5000,
-    "remaining": 4976,
+    "remaining": 4974,
     "resetAt": "<now>",
     "resource": "core"
   }

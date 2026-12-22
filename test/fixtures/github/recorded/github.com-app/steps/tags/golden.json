@@ -1,24 +1,24 @@
 {
   "items": [
     {
+      "name": "v2.1.2",
+      "sha": "238aa8ae9ec53ed0a70d37df9f0e525daaf62b1e"
+    },
+    {
       "name": "v2.1.1",
       "sha": "13f2211349a16ba0cf04531691acf70ed177489b"
     },
     {
       "name": "v2.1.0",
       "sha": "5124d0e1f13a2fd1fade7753746292b60329bb38"
-    },
-    {
-      "name": "v2.0.8",
-      "sha": "f0e17808ac2439b6434bb10609a961067f4d555b"
     }
   ],
   "total": 177,
   "cursor": {
     "nextUrl": "https://api.github.com/repositories/313641207/tags?per_page=3&page=2",
-    "etag": "W/\"ac96f19f5404d146512fcc4e5033db0529e7c120d7000cce3fdfc82386866edb\""
+    "etag": "W/\"702ee27a6733cc887e308e28ecd6ef0127a1c90adbbcccccaf1af013ff220cc3\""
   },
-  "etag": "W/\"ac96f19f5404d146512fcc4e5033db0529e7c120d7000cce3fdfc82386866edb\"",
+  "etag": "W/\"702ee27a6733cc887e308e28ecd6ef0127a1c90adbbcccccaf1af013ff220cc3\"",
   "rateLimit": {
     "limit": 5000,
     "remaining": 4954,

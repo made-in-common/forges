@@ -1,95 +1,347 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://gitea.com/api/v1/repos/gitea/cli/actions/runs/1450527/jobs?page=1&limit=3"
+    "url": "https://gitea.com/api/v1/repos/gitea/cli/actions/runs/1493485/jobs?page=1&limit=3"
   },
   "response": {
     "status": 200,
     "headers": {
-      "x-total-count": "1"
+      "x-total-count": "3"
     },
     "body": {
       "jobs": [
         {
-          "id": 2212605,
-          "url": "https://gitea.com/api/v1/repos/gitea/cli/actions/jobs/2212605",
-          "html_url": "https://gitea.com/gitea/cli/actions/runs/1450527/jobs/2212605",
-          "run_id": 1450527,
-          "run_url": "https://gitea.com/api/v1/repos/gitea/cli/actions/runs/1450527",
-          "name": "lint-pr-title",
+          "id": 2310174,
+          "url": "https://gitea.com/api/v1/repos/gitea/cli/actions/jobs/2310174",
+          "html_url": "https://gitea.com/gitea/cli/actions/runs/1493485/jobs/2310174",
+          "run_id": 1493485,
+          "run_url": "https://gitea.com/api/v1/repos/gitea/cli/actions/runs/1493485",
+          "name": "Lint Build And Unit Coverage",
           "labels": [
             "ubuntu-latest"
           ],
           "run_attempt": 1,
-          "head_sha": "b943078ef0fcfbb678880b156b7d24ae7b462c79a291d1ecef4d693fc2c8cbfd",
+          "head_sha": "3571190d233591351bc76c22444191c54ecde7fbd5334cf91d4ed12119f563f6",
           "status": "completed",
           "conclusion": "success",
-          "runner_id": 4770,
-          "runner_name": "d-gitea-com-gitea-org-0003",
+          "runner_id": 4768,
+          "runner_name": "d-gitea-com-gitea-org-0001",
           "steps": [
             {
               "name": "Set up job",
               "number": 0,
               "status": "completed",
               "conclusion": "success",
-              "started_at": "2026-12-14T18:03:10Z",
-              "completed_at": "2026-12-14T18:03:10Z"
+              "started_at": "2026-12-21T00:05:18Z",
+              "completed_at": "2026-12-21T00:05:18Z"
             },
             {
               "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
               "number": 1,
               "status": "completed",
               "conclusion": "success",
-              "started_at": "2026-12-14T18:03:10Z",
-              "completed_at": "2026-12-14T18:03:10Z"
+              "started_at": "2026-12-21T00:05:18Z",
+              "completed_at": "2026-12-21T00:05:19Z"
             },
             {
-              "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+              "name": "Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
               "number": 2,
               "status": "completed",
               "conclusion": "success",
-              "started_at": "2026-12-14T18:03:10Z",
-              "completed_at": "2026-12-14T18:03:14Z"
+              "started_at": "2026-12-21T00:05:19Z",
+              "completed_at": "2026-12-21T00:05:27Z"
             },
             {
-              "name": "Run make lint-pr-title",
+              "name": "Clean",
               "number": 3,
               "status": "completed",
               "conclusion": "success",
-              "started_at": "2026-12-14T18:03:14Z",
-              "completed_at": "2026-12-14T18:03:14Z"
+              "started_at": "2026-12-21T00:05:27Z",
+              "completed_at": "2026-12-21T00:05:28Z"
             },
             {
-              "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+              "name": "Vet",
               "number": 4,
               "status": "completed",
               "conclusion": "success",
-              "started_at": "2026-12-14T18:03:14Z",
-              "completed_at": "2026-12-14T18:03:15Z"
+              "started_at": "2026-12-21T00:05:28Z",
+              "completed_at": "2026-12-21T00:06:01Z"
             },
             {
-              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "name": "Lint",
               "number": 5,
               "status": "completed",
               "conclusion": "success",
-              "started_at": "2026-12-14T18:03:15Z",
-              "completed_at": "2026-12-14T18:03:15Z"
+              "started_at": "2026-12-21T00:06:01Z",
+              "completed_at": "2026-12-21T00:06:49Z"
             },
             {
-              "name": "Complete job",
+              "name": "Check deadcode",
               "number": 6,
               "status": "completed",
               "conclusion": "success",
-              "started_at": "2026-12-14T18:03:15Z",
-              "completed_at": "2026-12-14T18:03:18Z"
+              "started_at": "2026-12-21T00:06:49Z",
+              "completed_at": "2026-12-21T00:06:55Z"
+            },
+            {
+              "name": "Check tidy",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-21T00:06:55Z",
+              "completed_at": "2026-12-21T00:06:55Z"
+            },
+            {
+              "name": "Check formatting",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-21T00:06:55Z",
+              "completed_at": "2026-12-21T00:06:58Z"
+            },
+            {
+              "name": "Build",
+              "number": 9,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-21T00:06:58Z",
+              "completed_at": "2026-12-21T00:06:59Z"
+            },
+            {
+              "name": "Vet the other release systems",
+              "number": 10,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-21T00:06:59Z",
+              "completed_at": "2026-12-21T00:08:43Z"
+            },
+            {
+              "name": "Unit test and coverage",
+              "number": 11,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-21T00:08:43Z",
+              "completed_at": "2026-12-21T00:12:14Z"
+            },
+            {
+              "name": "Post Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
+              "number": 12,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-21T00:12:14Z",
+              "completed_at": "2026-12-21T00:12:19Z"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "number": 13,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-21T00:12:19Z",
+              "completed_at": "2026-12-21T00:12:20Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 14,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-21T00:12:20Z",
+              "completed_at": "2026-12-21T00:12:23Z"
             }
           ],
-          "created_at": "2026-12-14T18:02:44Z",
-          "started_at": "2026-12-14T18:03:09Z",
-          "completed_at": "2026-12-14T18:03:19Z"
+          "created_at": "2026-12-21T00:04:37Z",
+          "started_at": "2026-12-21T00:05:17Z",
+          "completed_at": "2026-12-21T00:12:24Z"
+        },
+        {
+          "id": 2310175,
+          "url": "https://gitea.com/api/v1/repos/gitea/cli/actions/jobs/2310175",
+          "html_url": "https://gitea.com/gitea/cli/actions/runs/1493485/jobs/2310175",
+          "run_id": 1493485,
+          "run_url": "https://gitea.com/api/v1/repos/gitea/cli/actions/runs/1493485",
+          "name": "Unit Test On Windows",
+          "labels": [
+            "ubuntu-latest-kvm"
+          ],
+          "run_attempt": 1,
+          "head_sha": "3571190d233591351bc76c22444191c54ecde7fbd5334cf91d4ed12119f563f6",
+          "status": "completed",
+          "conclusion": "failure",
+          "runner_id": 5707,
+          "runner_name": "d-gitea-com-gitea-org-kvm-0001",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 0,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-21T00:05:42Z",
+              "completed_at": "2026-12-21T00:05:42Z"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-21T00:05:42Z",
+              "completed_at": "2026-12-21T00:05:44Z"
+            },
+            {
+              "name": "Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-21T00:05:44Z",
+              "completed_at": "2026-12-21T00:05:50Z"
+            },
+            {
+              "name": "Prepare anonymous docker config",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-21T00:05:50Z",
+              "completed_at": "2026-12-21T00:05:50Z"
+            },
+            {
+              "name": "Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-21T00:05:50Z",
+              "completed_at": "2026-12-21T00:05:51Z"
+            },
+            {
+              "name": "Unit test on Windows",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "failure",
+              "started_at": "2026-12-21T00:05:51Z",
+              "completed_at": "2026-12-21T00:26:17Z"
+            },
+            {
+              "name": "Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-21T00:26:17Z",
+              "completed_at": "2026-12-21T00:27:34Z"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-21T00:27:34Z",
+              "completed_at": "2026-12-21T00:27:34Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-21T00:27:34Z",
+              "completed_at": "2026-12-21T00:27:37Z"
+            }
+          ],
+          "created_at": "2026-12-21T00:04:37Z",
+          "started_at": "2026-12-21T00:05:41Z",
+          "completed_at": "2026-12-21T00:27:37Z"
+        },
+        {
+          "id": 2310176,
+          "url": "https://gitea.com/api/v1/repos/gitea/cli/actions/jobs/2310176",
+          "html_url": "https://gitea.com/gitea/cli/actions/runs/1493485/jobs/2310176",
+          "run_id": 1493485,
+          "run_url": "https://gitea.com/api/v1/repos/gitea/cli/actions/runs/1493485",
+          "name": "Integration Test",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "run_attempt": 1,
+          "head_sha": "3571190d233591351bc76c22444191c54ecde7fbd5334cf91d4ed12119f563f6",
+          "status": "completed",
+          "conclusion": "success",
+          "runner_id": 4772,
+          "runner_name": "d-gitea-com-gitea-org-0005",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 0,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-21T00:05:54Z",
+              "completed_at": "2026-12-21T00:05:54Z"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-21T00:05:54Z",
+              "completed_at": "2026-12-21T00:05:55Z"
+            },
+            {
+              "name": "Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-21T00:05:55Z",
+              "completed_at": "2026-12-21T00:06:04Z"
+            },
+            {
+              "name": "wait for the gitea instance to be ready",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-21T00:06:04Z",
+              "completed_at": "2026-12-21T00:06:04Z"
+            },
+            {
+              "name": "create private token fixtures",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-21T00:06:04Z",
+              "completed_at": "2026-12-21T00:06:05Z"
+            },
+            {
+              "name": "integration test",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-21T00:06:05Z",
+              "completed_at": "2026-12-21T00:09:33Z"
+            },
+            {
+              "name": "Post Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-21T00:09:33Z",
+              "completed_at": "2026-12-21T00:09:36Z"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-21T00:09:36Z",
+              "completed_at": "2026-12-21T00:09:36Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-21T00:09:36Z",
+              "completed_at": "2026-12-21T00:09:40Z"
+            }
+          ],
+          "created_at": "2026-12-21T00:04:37Z",
+          "started_at": "2026-12-21T00:05:51Z",
+          "completed_at": "2026-12-21T00:09:40Z"
         }
       ],
-      "total_count": 1
+      "total_count": 3
     }
   }
 }

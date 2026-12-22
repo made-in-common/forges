@@ -6,10 +6,10 @@
   "response": {
     "status": 200,
     "headers": {
-      "etag": "\"d182d568d137d5dd33326824bb30891ae4e8a635\"",
+      "etag": "\"87f27948bbdf2f040a594a361d3c6ac3bb9b2133\"",
       "x-ratelimit-limit": "60",
-      "x-ratelimit-remaining": "50",
-      "x-ratelimit-reset": "1796660419",
+      "x-ratelimit-remaining": "51",
+      "x-ratelimit-reset": "1797856325",
       "x-ratelimit-resource": "core"
     },
     "body": [
@@ -112,16 +112,16 @@
       {
         "name": "CHANGELOG.md",
         "path": "CHANGELOG.md",
-        "sha": "cb5fe718c160c3e38a90a62fbcdc674e2c889342",
-        "size": 131785,
+        "sha": "044aa0214682415e83681eb61d4b7c09fa088b19",
+        "size": 140787,
         "url": "https://api.github.com/repos/h3js/h3/contents/CHANGELOG.md?ref=main",
         "html_url": "https://github.com/h3js/h3/blob/main/CHANGELOG.md",
-        "git_url": "https://api.github.com/repos/h3js/h3/git/blobs/cb5fe718c160c3e38a90a62fbcdc674e2c889342",
+        "git_url": "https://api.github.com/repos/h3js/h3/git/blobs/044aa0214682415e83681eb61d4b7c09fa088b19",
         "download_url": "https://raw.githubusercontent.com/h3js/h3/main/CHANGELOG.md",
         "type": "file",
         "_links": {
           "self": "https://api.github.com/repos/h3js/h3/contents/CHANGELOG.md?ref=main",
-          "git": "https://api.github.com/repos/h3js/h3/git/blobs/cb5fe718c160c3e38a90a62fbcdc674e2c889342",
+          "git": "https://api.github.com/repos/h3js/h3/git/blobs/044aa0214682415e83681eb61d4b7c09fa088b19",
           "html": "https://github.com/h3js/h3/blob/main/CHANGELOG.md"
         }
       },
@@ -160,16 +160,16 @@
       {
         "name": "MIGRATION.md",
         "path": "MIGRATION.md",
-        "sha": "3b6e445def4b9123d788476449b788f61b0155f7",
-        "size": 10904,
+        "sha": "05ee95ed6a9235dd3452edd80433657cdfadd7f8",
+        "size": 11146,
         "url": "https://api.github.com/repos/h3js/h3/contents/MIGRATION.md?ref=main",
         "html_url": "https://github.com/h3js/h3/blob/main/MIGRATION.md",
-        "git_url": "https://api.github.com/repos/h3js/h3/git/blobs/3b6e445def4b9123d788476449b788f61b0155f7",
+        "git_url": "https://api.github.com/repos/h3js/h3/git/blobs/05ee95ed6a9235dd3452edd80433657cdfadd7f8",
         "download_url": "https://raw.githubusercontent.com/h3js/h3/main/MIGRATION.md",
         "type": "file",
         "_links": {
           "self": "https://api.github.com/repos/h3js/h3/contents/MIGRATION.md?ref=main",
-          "git": "https://api.github.com/repos/h3js/h3/git/blobs/3b6e445def4b9123d788476449b788f61b0155f7",
+          "git": "https://api.github.com/repos/h3js/h3/git/blobs/05ee95ed6a9235dd3452edd80433657cdfadd7f8",
           "html": "https://github.com/h3js/h3/blob/main/MIGRATION.md"
         }
       },
@@ -208,96 +208,96 @@
       {
         "name": "build.config.ts",
         "path": "build.config.ts",
-        "sha": "fff8ea999e555b9498a58dd5103eb6fa919211bb",
-        "size": 1525,
+        "sha": "e1175ede6755ba99b2685eeefdf63f01e1c81ad2",
+        "size": 2590,
         "url": "https://api.github.com/repos/h3js/h3/contents/build.config.ts?ref=main",
         "html_url": "https://github.com/h3js/h3/blob/main/build.config.ts",
-        "git_url": "https://api.github.com/repos/h3js/h3/git/blobs/fff8ea999e555b9498a58dd5103eb6fa919211bb",
+        "git_url": "https://api.github.com/repos/h3js/h3/git/blobs/e1175ede6755ba99b2685eeefdf63f01e1c81ad2",
         "download_url": "https://raw.githubusercontent.com/h3js/h3/main/build.config.ts",
         "type": "file",
         "_links": {
           "self": "https://api.github.com/repos/h3js/h3/contents/build.config.ts?ref=main",
-          "git": "https://api.github.com/repos/h3js/h3/git/blobs/fff8ea999e555b9498a58dd5103eb6fa919211bb",
+          "git": "https://api.github.com/repos/h3js/h3/git/blobs/e1175ede6755ba99b2685eeefdf63f01e1c81ad2",
           "html": "https://github.com/h3js/h3/blob/main/build.config.ts"
         }
       },
       {
         "name": "docs",
         "path": "docs",
-        "sha": "3303e3564511a7e3c5ceeda1d800f151e7bca58c",
+        "sha": "22b7589fbf31495688637cc092a9e7ebf6c131d6",
         "size": 0,
         "url": "https://api.github.com/repos/h3js/h3/contents/docs?ref=main",
         "html_url": "https://github.com/h3js/h3/tree/main/docs",
-        "git_url": "https://api.github.com/repos/h3js/h3/git/trees/3303e3564511a7e3c5ceeda1d800f151e7bca58c",
+        "git_url": "https://api.github.com/repos/h3js/h3/git/trees/22b7589fbf31495688637cc092a9e7ebf6c131d6",
         "download_url": null,
         "type": "dir",
         "_links": {
           "self": "https://api.github.com/repos/h3js/h3/contents/docs?ref=main",
-          "git": "https://api.github.com/repos/h3js/h3/git/trees/3303e3564511a7e3c5ceeda1d800f151e7bca58c",
+          "git": "https://api.github.com/repos/h3js/h3/git/trees/22b7589fbf31495688637cc092a9e7ebf6c131d6",
           "html": "https://github.com/h3js/h3/tree/main/docs"
         }
       },
       {
         "name": "examples",
         "path": "examples",
-        "sha": "0acf88b54ec999cbc63c67bf236094264b49cda4",
+        "sha": "a7d80607c5c8729103cdd2e73f1f33025fa100be",
         "size": 0,
         "url": "https://api.github.com/repos/h3js/h3/contents/examples?ref=main",
         "html_url": "https://github.com/h3js/h3/tree/main/examples",
-        "git_url": "https://api.github.com/repos/h3js/h3/git/trees/0acf88b54ec999cbc63c67bf236094264b49cda4",
+        "git_url": "https://api.github.com/repos/h3js/h3/git/trees/a7d80607c5c8729103cdd2e73f1f33025fa100be",
         "download_url": null,
         "type": "dir",
         "_links": {
           "self": "https://api.github.com/repos/h3js/h3/contents/examples?ref=main",
-          "git": "https://api.github.com/repos/h3js/h3/git/trees/0acf88b54ec999cbc63c67bf236094264b49cda4",
+          "git": "https://api.github.com/repos/h3js/h3/git/trees/a7d80607c5c8729103cdd2e73f1f33025fa100be",
           "html": "https://github.com/h3js/h3/tree/main/examples"
         }
       },
       {
         "name": "package.json",
         "path": "package.json",
-        "sha": "9290373e5ecf6bd416ac67a5d4915daca044447b",
-        "size": 3662,
+        "sha": "21a4f1c7dbbd9f6d3878afe09723c716a7985479",
+        "size": 3663,
         "url": "https://api.github.com/repos/h3js/h3/contents/package.json?ref=main",
         "html_url": "https://github.com/h3js/h3/blob/main/package.json",
-        "git_url": "https://api.github.com/repos/h3js/h3/git/blobs/9290373e5ecf6bd416ac67a5d4915daca044447b",
+        "git_url": "https://api.github.com/repos/h3js/h3/git/blobs/21a4f1c7dbbd9f6d3878afe09723c716a7985479",
         "download_url": "https://raw.githubusercontent.com/h3js/h3/main/package.json",
         "type": "file",
         "_links": {
           "self": "https://api.github.com/repos/h3js/h3/contents/package.json?ref=main",
-          "git": "https://api.github.com/repos/h3js/h3/git/blobs/9290373e5ecf6bd416ac67a5d4915daca044447b",
+          "git": "https://api.github.com/repos/h3js/h3/git/blobs/21a4f1c7dbbd9f6d3878afe09723c716a7985479",
           "html": "https://github.com/h3js/h3/blob/main/package.json"
         }
       },
       {
         "name": "playground",
         "path": "playground",
-        "sha": "0880e6a64b53ea62e2db4a643dd5caaaf7223de6",
+        "sha": "44a76fbca14b7c313e5c498075c3cc48334ff4f6",
         "size": 0,
         "url": "https://api.github.com/repos/h3js/h3/contents/playground?ref=main",
         "html_url": "https://github.com/h3js/h3/tree/main/playground",
-        "git_url": "https://api.github.com/repos/h3js/h3/git/trees/0880e6a64b53ea62e2db4a643dd5caaaf7223de6",
+        "git_url": "https://api.github.com/repos/h3js/h3/git/trees/44a76fbca14b7c313e5c498075c3cc48334ff4f6",
         "download_url": null,
         "type": "dir",
         "_links": {
           "self": "https://api.github.com/repos/h3js/h3/contents/playground?ref=main",
-          "git": "https://api.github.com/repos/h3js/h3/git/trees/0880e6a64b53ea62e2db4a643dd5caaaf7223de6",
+          "git": "https://api.github.com/repos/h3js/h3/git/trees/44a76fbca14b7c313e5c498075c3cc48334ff4f6",
           "html": "https://github.com/h3js/h3/tree/main/playground"
         }
       },
       {
         "name": "pnpm-lock.yaml",
         "path": "pnpm-lock.yaml",
-        "sha": "09be2e59c50da202cc7a0441a59387225da804c7",
-        "size": 131087,
+        "sha": "6d902d837ee3afac7823dcc2bd049094c223f1db",
+        "size": 134776,
         "url": "https://api.github.com/repos/h3js/h3/contents/pnpm-lock.yaml?ref=main",
         "html_url": "https://github.com/h3js/h3/blob/main/pnpm-lock.yaml",
-        "git_url": "https://api.github.com/repos/h3js/h3/git/blobs/09be2e59c50da202cc7a0441a59387225da804c7",
+        "git_url": "https://api.github.com/repos/h3js/h3/git/blobs/6d902d837ee3afac7823dcc2bd049094c223f1db",
         "download_url": "https://raw.githubusercontent.com/h3js/h3/main/pnpm-lock.yaml",
         "type": "file",
         "_links": {
           "self": "https://api.github.com/repos/h3js/h3/contents/pnpm-lock.yaml?ref=main",
-          "git": "https://api.github.com/repos/h3js/h3/git/blobs/09be2e59c50da202cc7a0441a59387225da804c7",
+          "git": "https://api.github.com/repos/h3js/h3/git/blobs/6d902d837ee3afac7823dcc2bd049094c223f1db",
           "html": "https://github.com/h3js/h3/blob/main/pnpm-lock.yaml"
         }
       },
@@ -336,32 +336,32 @@
       {
         "name": "src",
         "path": "src",
-        "sha": "f01c92a9db71006940ea87043b488d2beeeb2f9c",
+        "sha": "57ae35b0c38db95edac593f6f06b5686abf0b328",
         "size": 0,
         "url": "https://api.github.com/repos/h3js/h3/contents/src?ref=main",
         "html_url": "https://github.com/h3js/h3/tree/main/src",
-        "git_url": "https://api.github.com/repos/h3js/h3/git/trees/f01c92a9db71006940ea87043b488d2beeeb2f9c",
+        "git_url": "https://api.github.com/repos/h3js/h3/git/trees/57ae35b0c38db95edac593f6f06b5686abf0b328",
         "download_url": null,
         "type": "dir",
         "_links": {
           "self": "https://api.github.com/repos/h3js/h3/contents/src?ref=main",
-          "git": "https://api.github.com/repos/h3js/h3/git/trees/f01c92a9db71006940ea87043b488d2beeeb2f9c",
+          "git": "https://api.github.com/repos/h3js/h3/git/trees/57ae35b0c38db95edac593f6f06b5686abf0b328",
           "html": "https://github.com/h3js/h3/tree/main/src"
         }
       },
       {
         "name": "test",
         "path": "test",
-        "sha": "417094902993e16feaf354b0662b4c5fd3334e13",
+        "sha": "3669f54dce102b3cff87b2d8f24f5a6d96f365ff",
         "size": 0,
         "url": "https://api.github.com/repos/h3js/h3/contents/test?ref=main",
         "html_url": "https://github.com/h3js/h3/tree/main/test",
-        "git_url": "https://api.github.com/repos/h3js/h3/git/trees/417094902993e16feaf354b0662b4c5fd3334e13",
+        "git_url": "https://api.github.com/repos/h3js/h3/git/trees/3669f54dce102b3cff87b2d8f24f5a6d96f365ff",
         "download_url": null,
         "type": "dir",
         "_links": {
           "self": "https://api.github.com/repos/h3js/h3/contents/test?ref=main",
-          "git": "https://api.github.com/repos/h3js/h3/git/trees/417094902993e16feaf354b0662b4c5fd3334e13",
+          "git": "https://api.github.com/repos/h3js/h3/git/trees/3669f54dce102b3cff87b2d8f24f5a6d96f365ff",
           "html": "https://github.com/h3js/h3/tree/main/test"
         }
       },

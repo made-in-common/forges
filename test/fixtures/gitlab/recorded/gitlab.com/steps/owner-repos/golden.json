@@ -4,85 +4,27 @@
       "ref": {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "owner": "gitlab-org",
-        "name": "omnibus-gitlab",
-        "externalId": "20699"
+        "owner": "gitlab-org/quality",
+        "name": "sitespeed-runway",
+        "externalId": "68824173"
       },
-      "description": "This project creates full-stack platform-specific downloadable packages for GitLab. ",
-      "defaultBranch": "master",
-      "visibility": "public",
-      "visibilityRaw": "public",
-      "isFork": false,
-      "isArchived": false,
-      "topics": [
-        "bug",
-        "confirmed",
-        "critical",
-        "discussion",
-        "documentation",
-        "enhancement",
-        "feature",
-        "hacktoberfest",
-        "suggestion",
-        "support"
-      ],
-      "url": "https://gitlab.com/gitlab-org/omnibus-gitlab",
-      "cloneUrls": {
-        "https": "https://gitlab.com/gitlab-org/omnibus-gitlab.git",
-        "ssh": "git@gitlab.com:gitlab-org/omnibus-gitlab.git"
-      },
-      "createdAt": "2013-12-02T12:36:52.000Z",
-      "updatedAt": "<now>",
-      "openIssueCount": 1163,
-      "stars": 694,
-      "forks": 1477,
-      "mergeMethods": [
-        "merge",
-        "squash"
-      ],
-      "defaultMergeMethod": "squash",
-      "deleteBranchOnMerge": true,
-      "mergeCommit": {
-        "merge": {
-          "template": "Merge branch '%{source_branch}' into '%{target_branch}'\r\n\r\n%{title}\r\n\r\n%{issues}\r\n\r\nSee merge request %{url}\r\n\r\nMerged-by: %{merged_by}\r\n%{approved_by}\r\n%{reviewed_by}\r\n%{co_authored_by}"
-        },
-        "squash": {
-          "template": "%{first_commit}"
-        }
-      },
-      "features": {
-        "issues": true,
-        "pullRequests": true,
-        "discussions": false,
-        "wiki": false,
-        "projects": false,
-        "releases": true
-      }
-    },
-    {
-      "ref": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "owner": "gitlab-org",
-        "name": "gitlab-rebased",
-        "externalId": "85606680"
-      },
+      "description": "Sitespeed.io deployment for Runway",
       "defaultBranch": "main",
       "visibility": "public",
       "visibilityRaw": "public",
       "isFork": false,
       "isArchived": false,
       "topics": [],
-      "url": "https://gitlab.com/gitlab-org/gitlab-rebased",
+      "url": "https://gitlab.com/gitlab-org/quality/sitespeed-runway",
       "cloneUrls": {
-        "https": "https://gitlab.com/gitlab-org/gitlab-rebased.git",
-        "ssh": "git@gitlab.com:gitlab-org/gitlab-rebased.git"
+        "https": "https://gitlab.com/gitlab-org/quality/sitespeed-runway.git",
+        "ssh": "git@gitlab.com:gitlab-org/quality/sitespeed-runway.git"
       },
-      "createdAt": "2026-08-20T21:08:27.169Z",
+      "createdAt": "2025-04-09T13:45:54.701Z",
       "updatedAt": "<now>",
-      "openIssueCount": 13,
-      "stars": 13,
-      "forks": 133,
+      "openIssueCount": 22,
+      "stars": 0,
+      "forks": 3,
       "mergeMethods": [
         "merge",
         "squash"
@@ -102,26 +44,80 @@
       "ref": {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "owner": "gitlab-org/ci-cd/runner-tools",
-        "name": "releaser",
-        "externalId": "43259188"
+        "owner": "gitlab-org/developer-relations/contributor-success",
+        "name": "contributors-gitlab-com",
+        "externalId": "56614952"
       },
+      "description": "",
       "defaultBranch": "main",
       "visibility": "public",
       "visibilityRaw": "public",
       "isFork": false,
       "isArchived": false,
-      "topics": [],
-      "url": "https://gitlab.com/gitlab-org/ci-cd/runner-tools/releaser",
+      "topics": [
+        "hacktoberfest"
+      ],
+      "url": "https://gitlab.com/gitlab-org/developer-relations/contributor-success/contributors-gitlab-com",
       "cloneUrls": {
-        "https": "https://gitlab.com/gitlab-org/ci-cd/runner-tools/releaser.git",
-        "ssh": "git@gitlab.com:gitlab-org/ci-cd/runner-tools/releaser.git"
+        "https": "https://gitlab.com/gitlab-org/developer-relations/contributor-success/contributors-gitlab-com.git",
+        "ssh": "git@gitlab.com:gitlab-org/developer-relations/contributor-success/contributors-gitlab-com.git"
       },
-      "createdAt": "2023-02-06T15:57:49.235Z",
+      "createdAt": "2024-04-08T10:19:20.660Z",
       "updatedAt": "<now>",
-      "openIssueCount": 12,
-      "stars": 2,
-      "forks": 2,
+      "openIssueCount": 188,
+      "stars": 32,
+      "forks": 106,
+      "mergeMethods": [
+        "merge",
+        "squash"
+      ],
+      "defaultMergeMethod": "squash",
+      "deleteBranchOnMerge": true,
+      "mergeCommit": {
+        "squash": {
+          "template": "%{first_commit}"
+        }
+      },
+      "features": {
+        "issues": true,
+        "pullRequests": true,
+        "discussions": false,
+        "wiki": true,
+        "projects": false,
+        "releases": true
+      }
+    },
+    {
+      "ref": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "owner": "gitlab-org/modelops/applied-ml/code-suggestions",
+        "name": "ai-assist",
+        "externalId": "39903947"
+      },
+      "description": "GitLab AI Gateway is a standalone-service that will give access to AI features to all users of GitLab, no matter which instance they are using: self-managed, dedicated or GitLab.com.",
+      "defaultBranch": "main",
+      "visibility": "public",
+      "visibilityRaw": "public",
+      "isFork": false,
+      "isArchived": false,
+      "topics": [
+        "fastapi",
+        "poetry",
+        "pydantic",
+        "python",
+        "runway-workloads"
+      ],
+      "url": "https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist",
+      "cloneUrls": {
+        "https": "https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist.git",
+        "ssh": "git@gitlab.com:gitlab-org/modelops/applied-ml/code-suggestions/ai-assist.git"
+      },
+      "createdAt": "2022-10-03T09:46:11.219Z",
+      "updatedAt": "<now>",
+      "openIssueCount": 957,
+      "stars": 67,
+      "forks": 183,
       "mergeMethods": [
         "merge",
         "squash"
@@ -138,15 +134,15 @@
       }
     }
   ],
-  "total": 4058,
+  "total": 4089,
   "cursor": {
     "nextUrl": "https://gitlab.com/api/v4/groups/gitlab-org/projects?id=gitlab-org&include_ancestor_groups=false&include_subgroups=true&order_by=updated_at&owned=false&page=2&per_page=3&simple=false&sort=desc&starred=false&visibility=public&with_custom_attributes=false&with_issues_enabled=false&with_merge_requests_enabled=false&with_security_reports=false&with_shared=false",
-    "etag": "W/\"417f1835eb46c279fefd718099addffc\""
+    "etag": "W/\"d1c3c4244a9b2cd8d02c9040335e8b88\""
   },
-  "etag": "W/\"417f1835eb46c279fefd718099addffc\"",
+  "etag": "W/\"d1c3c4244a9b2cd8d02c9040335e8b88\"",
   "rateLimit": {
     "limit": 100,
-    "remaining": 34,
+    "remaining": 72,
     "resetAt": "<now>",
     "resource": "burst_traffic_per_user_free_plan"
   }

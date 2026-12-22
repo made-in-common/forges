@@ -11,24 +11,24 @@
           "name": "cli"
         },
         "kind": "pull_request",
-        "number": "4751",
-        "externalId": "588453620"
+        "number": "4816",
+        "externalId": "592933648"
       },
       "kind": "pull_request",
-      "title": "Draft: feat(minder): check OpenCode tool calls against tool-call policies",
-      "body": "## Description\n\nTargets `634680-opencode-policy-hook` (https://gitlab.com/gitlab-org/cli/-/merge_requests/4746). Merge that one first; this then targets `main`.\n\nhttps://gitlab.com/gitlab-org/cli/-/merge_requests/4746 taught `glab minder policy pre-tool-use` to read OpenCode tool calls. This MR installs the OpenCode plugin that calls it.\n\n- `glab minder setup --tool-call-policies` (hidden, experimental) now installs `glab-govern-policy.js` in OpenCode's plugin folder when OpenCode is among the agents, next to the sync plugin. It still installs the Claude Code policy hooks when Claude Code is among them. The flag now needs one of the two.\n- The plugin is a separate file, so syncing stays on for everyone and policies stay opt-in. Like the Claude Code policy hooks, a later setup keeps and updates it, and `glab minder setup --uninstall` removes it. A file glab didn't install at that path is left alone, and setup only refuses it when the flag asks for the plugin.\n- The `opencodeplugin` functions become methods of a `Plugin` type with `Sync` and `Policy` values, so both plugins share the install, update and removal logic. Most of the diff outside `setup` is the rename to `opencodeplugin.Sync`.\n\nHow the plugin works (OpenCode 2):\n\n- When OpenCode loads it for a folder, it runs `glab minder policy fetch --hook` there, and again when a new session makes its first tool call, as Claude Code does at `SessionStart`. That tool call waits for the fetch. `--hook` keeps fetch from sending telemetry and checking for updates, which the call would otherwise wait on.\n- Before each tool call it runs `glab minder policy pre-tool-use --agent opencode` with the call on stdin. On `deny` it throws, and OpenCode fails the call with the policy's message.\n- It fails open. A missing glab, a non-zero exit, output it can't read, or no answer within 5 seconds lets the call run.\n- It drops `CLAUDE_PROJECT_DIR`, which OpenCode inherits when started from Claude Code.\n\nLimits:\n\n- OpenCode 1 calls `server`, which does nothing here, so its tool calls aren't checked, and the setup prompt says so. Its tool names and inputs differ, so it would need its own reader in `pre-tool-use`.\n- The policy plugin is opt-in per agent. Someone with the Claude Code policy hooks who later adds OpenCode with a plain `--agents opencode` doesn't get it until they pass `--tool-call-policies` again.\n- `ask_user` policies block, as in https://gitlab.com/gitlab-org/cli/-/merge_requests/4746, because glab can't ask in OpenCode. OpenCode's `permission.evaluate` hook could turn them into a real prompt later.\n- `glab minder doctor` doesn't check the policy plugin, the same as for the Claude Code policy hooks.\n\n## How has this been tested?\n\n- Unit tests for both plugins in `opencodeplugin`, and for the setup, prompt and uninstall paths.\n- A test that the commands and flags the plugin runs exist, so a rename can't quietly turn enforcement off.\n- The plugin run under Node with a fake `glab` (deny, allow, non-zero exit, bad JSON, timeout, missing glab, slow fetch, a second session). Then with a glab built from this branch and a saved snapshot: `rm -rf build` and an `ask_user` read of `.env` were blocked with the policy messages, while `ls` and other reads ran.",
+      "title": "feat(token): create fine-grained tokens with --granular-scope",
+      "body": "## Description\n\n`glab token create` only sends classic scopes, so it cannot create a fine-grained personal access token. This adds a repeatable `--granular-scope` flag, used in place of `--scope`, in the form `<access>:<permissions>[:<resources>]`.\n\n- `<resources>` names projects and groups by ID or path. It is accepted only with `selected_memberships`, and required there: GitLab ignores projects and groups on any other access, and builds no scope from `selected_memberships` without them.\n- The flag requires `--user`, because only personal access tokens can be fine-grained. It cannot be combined with `--scope`, and the default `--scope` is not sent with it, because GitLab accepts exactly one of the two.\n- GitLab takes `granular_scopes` for the current user since 19.2, and for another user (administrators only) since 19.6. The help text says so.\n- The calls that list and create tokens now receive the command's context, as in `glab token rotate`.\n\nCommands without the flag send the same requests as before.\n\n## Related Issues\n\nCloses https://gitlab.com/gitlab-org/cli/-/issues/8893\n\n## How has this been tested?\n\nI ran the built binary against a local stub of the API, not a real GitLab instance:\n\n```shell\n$ glab token create --user @me --granular-scope personal_projects:read_code,read_merge_request --granular-scope selected_memberships:read_job:group=my-group,project=other-group/my-project ci-reader --duration 7d\nexample-token\n```\n\nglab looked up the project and the group, then sent:\n\n```plaintext\nPOST /api/v4/user/personal_access_tokens\n{\"name\": \"ci-reader\", \"expires_at\": \"2026-12-28\", \"granular_scopes\": [\n  {\"access\": \"personal_projects\", \"permissions\": [\"read_code\", \"read_merge_request\"]},\n  {\"access\": \"selected_memberships\", \"permissions\": [\"read_job\"], \"group_ids\": [7], \"project_ids\": [42]}]}\n```\n\nOn `main` the same command fails with `unknown flag: --granular-scope`.\n\nNew tests cover the parsing, the lookups, both create endpoints and each refusal. The ones that use the flag fail on `main`. The checks of `make check` pass, and `make generate` and `make gen-docs` leave no diff.\n\n## Checklist\n\n- [ ] This merge request meets the [merge request expectations](https://gitlab.com/gitlab-org/cli/-/blob/main/CONTRIBUTING.md#merge-request-expectations): I am the author, it links an agreed issue I am assigned to (unless it is a trivial fix), it is small and focused, it adds tests for new behavior, it shows that it works, I ran `make check`, and I disclosed any AI-generated content.\n\nI left the box unticked for one reason: the issue is assigned to me, but no maintainer has confirmed the approach there yet. If you prefer another shape for the flag, I can change it.\n\nThis contribution was developed with AI assistance (Claude Code). I reviewed, tested and own every change.",
       "state": "open",
       "stateRaw": "opened",
-      "isDraft": true,
+      "isDraft": false,
       "assignees": [
         {
           "forge": "gitlab",
           "instance": "gitlab.com",
-          "login": "jeanvdw",
-          "id": "27487407",
-          "name": "Jean van der Walt",
-          "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/27487407/avatar.png?v=1797280420",
-          "url": "https://gitlab.com/jeanvdw",
+          "login": "jmrp",
+          "id": "15767218",
+          "name": "José M. Requena Plens",
+          "avatarUrl": "https://secure.gravatar.com/avatar/c5d10bf280469d6655142b8b82c29bf87dde9ccf0184ac928f0e9738b229ef49?s=80&d=identicon",
+          "url": "https://gitlab.com/jmrp",
           "isBotHint": false
         }
       ],
@@ -36,35 +36,51 @@
       "lastActivityAt": "<now>",
       "branches": {
         "head": {
-          "ref": "634680-opencode-policy-plugin",
-          "sha": "0adffda6ab7b38e372dc9a041ebe0829137035a5",
-          "repo": {
-            "forge": "gitlab",
-            "instance": "gitlab.com",
-            "owner": "gitlab-org",
-            "name": "cli"
-          }
+          "ref": "jmrp-token-create-granular",
+          "sha": "be9b167e8c2cb4a9d4034693ed7db61d954432d4"
         },
         "base": {
-          "ref": "634680-opencode-policy-hook"
+          "ref": "main"
         }
       },
       "author": {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "login": "jeanvdw",
-        "id": "27487407",
-        "name": "Jean van der Walt",
-        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/27487407/avatar.png?v=1797280420",
-        "url": "https://gitlab.com/jeanvdw",
+        "login": "jmrp",
+        "id": "15767218",
+        "name": "José M. Requena Plens",
+        "avatarUrl": "https://secure.gravatar.com/avatar/c5d10bf280469d6655142b8b82c29bf87dde9ccf0184ac928f0e9738b229ef49?s=80&d=identicon",
+        "url": "https://gitlab.com/jmrp",
         "typeRaw": "user",
         "isBotHint": false
       },
-      "url": "https://gitlab.com/gitlab-org/cli/-/merge_requests/4751",
+      "url": "https://gitlab.com/gitlab-org/cli/-/merge_requests/4816",
       "createdAt": "<now>",
       "updatedAt": "<now>",
-      "labels": [],
-      "commentCount": 0,
+      "labels": [
+        {
+          "name": "Community contribution"
+        },
+        {
+          "name": "devops::ai clients"
+        },
+        {
+          "name": "group::developer clients"
+        },
+        {
+          "name": "linked-issue"
+        },
+        {
+          "name": "section::ai"
+        },
+        {
+          "name": "type::feature"
+        },
+        {
+          "name": "workflow::in dev"
+        }
+      ],
+      "commentCount": 1,
       "reactions": {
         "total": 0,
         "counts": {}
@@ -81,24 +97,24 @@
           "name": "cli"
         },
         "kind": "pull_request",
-        "number": "4750",
-        "externalId": "588210233"
+        "number": "4815",
+        "externalId": "592815977"
       },
       "kind": "pull_request",
-      "title": "docs(skills): explain how to target a fork in glab",
-      "body": "## Description\n\nIn a fork checkout, `glab mr create --push` can push the source branch to the fork while targeting the upstream project for the merge request.\n\nThis change updates the bundled `glab` skill (`internal/commands/skills/bundled/assets/glab/SKILL.md`) to:\n\n- Warn that `--push` in a fork checkout can push to the fork while targeting upstream.\n- Instruct agents to check both source and target projects before submission.\n- Show an explicit example that passes `--repo` (target) and `--head` (source) to open a merge request within the fork itself.\n\n## Related Issues\n\nRelated to https://gitlab.com/pedropombeiro/work-friction/-/work_items/88 (trivial documentation fix).\n\n## How has this been tested?\n\nRan the skills package tests:\n\n```shell\n$ go test ./internal/commands/skills/...\n?   \tgitlab.com/gitlab-org/cli/internal/commands/skills\t[no test files]\nok  \tgitlab.com/gitlab-org/cli/internal/commands/skills/bundled\t0.479s\nok  \tgitlab.com/gitlab-org/cli/internal/commands/skills/get\t0.500s\nok  \tgitlab.com/gitlab-org/cli/internal/commands/skills/install\t0.575s\nok  \tgitlab.com/gitlab-org/cli/internal/commands/skills/installed\t0.470s\nok  \tgitlab.com/gitlab-org/cli/internal/commands/skills/list\t0.310s\nok  \tgitlab.com/gitlab-org/cli/internal/commands/skills/registry\t0.231s\nok  \tgitlab.com/gitlab-org/cli/internal/commands/skills/remote\t(cached)\nok  \tgitlab.com/gitlab-org/cli/internal/commands/skills/skill\t(cached)\nok  \tgitlab.com/gitlab-org/cli/internal/commands/skills/update\t0.528s\n```\n\n## Checklist\n\n- [x] This merge request meets the [merge request expectations](https://gitlab.com/gitlab-org/cli/-/blob/main/CONTRIBUTING.md#merge-request-expectations): I am the author, it is a trivial documentation fix, it is small and focused, it passes `./internal/commands/skills/...` tests, and AI assistance was used to draft the skill text and MR description.",
+      "title": "Draft: fix(df): apply pnpm's own no-proxy rules to its outbound proxy",
+      "body": "## Description\n\nStacked on !4814 (`df-pnpm-global-config`); review only the top commit.\n\nUntil now, glab applied npm's no-proxy rules to pnpm: `noproxy` and `NO_PROXY` both applied. pnpm's own rules differ, so glab could connect directly to a registry that pnpm sends through the proxy. For example, take `NO_PROXY=registry.npmjs.org` with `no-proxy=other.example` in `~/.npmrc`. pnpm uses the proxy for the registry, but glab connected directly. On a network without direct egress, that failed.\n\nglab now follows pnpm's rules:\n\n- A configured `no-proxy`, then `noproxy`, then the `no_proxy` variable: each replaces the next instead of adding to it.\n- An entry matches whole host labels, from the right. A leading `.` changes nothing. An entry with a port, a CIDR range or `*` never matches.\n- `noProxy: true` bypasses the proxy for every host.\n- pnpm 11 ignores `noproxy` in `.npmrc` files, and pnpm 12 reads it as `no-proxy`. `PNPM_CONFIG_NO_PROXY` applies from pnpm 11. pnpm 12 checks `NO_PROXY` before `no_proxy`.\n\nglab reads these settings from the variables, the `.npmrc` files and `auth.ini`, and `noProxy` or `noproxy` in `config.yaml`.\n\n| MR | Adds |\n|---|---|\n| !4698 | pnpm's proxy variables, by the version that runs, following `--dir` |\n| !4813 | the user `.npmrc`, and pnpm 10's `$PREFIX/etc/npmrc` and `<configDir>/rc` |\n| !4814 | pnpm 11's global `config.yaml` and `auth.ini` |\n| !4815, this one | pnpm's own no-proxy rules |\n\n:robot: Written with an AI coding agent (Claude).\n\n## Related Issues\n\nRelated to gitlab-org/gitlab#608590<br>\nRelated to gitlab-org&24327\n\n## How has this been tested?\n\n<details><summary>pnpm runs and unit tests</summary>\n\npnpm 10.34.9, 11.28.9 and 12.16.1 ran on Node 22.23.5 with `glab dependency-firewall pnpm install`, each case in a fresh container. A listener on `127.0.0.1:18090` stood in for the corporate proxy: it logged the first request line and closed the connection. \"Used\" means glab's registry connection went to it (`CONNECT registry.npmjs.org:443`). \"Not used\" means glab connected directly and the install succeeded. The builds were !4814 at `3331b7cb5` and this MR at `6799a3d20`.\n\n| Settings | Build | pnpm 10.34.9 | pnpm 11.28.9 | pnpm 12.16.1 |\n|---|---|---|---|---|\n| `~/.npmrc` with `https-proxy` and `no-proxy=other.example`; `NO_PROXY=registry.npmjs.org` | !4814 | not used | not used | not used |\n| `~/.npmrc` with `https-proxy` and `no-proxy=other.example`; `NO_PROXY=registry.npmjs.org` | this MR | used | used | used |\n| `config.yaml` with `httpsProxy` and `noProxy: true` | !4814 | not used | used | used |\n| `config.yaml` with `httpsProxy` and `noProxy: true` | this MR | not used | not used | not used |\n\npnpm 10 doesn't read `config.yaml`, so \"not used\" is correct there on both builds.\n\nChecks on `6799a3d20`:\n\n- `go build ./...` and `go vet` on `pm` and `commands/df/...` pass.\n- `go test ./internal/dependencyfirewall/... ./internal/commands/df/...` passes. `TestPnpmUpstreamProxyByVersion` adds 7 no-proxy cases, observed with the same three pnpm versions.\n- `golangci-lint run` on `pm/...` and `commands/df/...` reports 0 issues on macOS and with `GOOS=windows`.\n- `gofmt -l` and `comment-overlap` report nothing.\n- `make gen-docs` changes nothing.\n- The lefthook `pre-push` hook passed, including 1,744 tests in the changed packages and their dependents.\n\n</details>\n\n## Checklist\n\n- [ ] This merge request meets the [merge request expectations](https://gitlab.com/gitlab-org/cli/-/blob/main/CONTRIBUTING.md#merge-request-expectations): I am the author, it links an agreed issue I am assigned to (unless it is a trivial fix), it is small and focused, it adds tests for new behavior, it shows that it works, I ran `make check`, and I disclosed any AI-generated content.",
       "state": "open",
       "stateRaw": "opened",
-      "isDraft": false,
+      "isDraft": true,
       "assignees": [
         {
           "forge": "gitlab",
           "instance": "gitlab.com",
-          "login": "pedropombeiro",
-          "id": "1388762",
-          "name": "Pedro Pombeiro",
-          "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/1388762/avatar.png?v=1797280220",
-          "url": "https://gitlab.com/pedropombeiro",
+          "login": "arpitgogia",
+          "id": "12347103",
+          "name": "Arpit Gogia",
+          "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/12347103/avatar.png?v=1797854170",
+          "url": "https://gitlab.com/arpitgogia",
           "isBotHint": false
         }
       ],
@@ -117,11 +133,11 @@
           "state": "unknown"
         }
       ],
-      "lastActivityAt": "2026-12-14T17:04:58.016Z",
+      "lastActivityAt": "2026-12-21T09:11:54.302Z",
       "branches": {
         "head": {
-          "ref": "docs/fork-mr-target",
-          "sha": "ae2720fdabd9bb8120d6a5648c3e4028c7a2bcc4",
+          "ref": "df-pnpm-no-proxy",
+          "sha": "6799a3d204aa6d96daa30494b59b992c206779eb",
           "repo": {
             "forge": "gitlab",
             "instance": "gitlab.com",
@@ -130,52 +146,41 @@
           }
         },
         "base": {
-          "ref": "main"
+          "ref": "df-pnpm-global-config"
         }
       },
       "author": {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "login": "pedropombeiro",
-        "id": "1388762",
-        "name": "Pedro Pombeiro",
-        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/1388762/avatar.png?v=1797280220",
-        "url": "https://gitlab.com/pedropombeiro",
+        "login": "arpitgogia",
+        "id": "12347103",
+        "name": "Arpit Gogia",
+        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/12347103/avatar.png?v=1797854170",
+        "url": "https://gitlab.com/arpitgogia",
         "typeRaw": "user",
         "isBotHint": false
       },
-      "url": "https://gitlab.com/gitlab-org/cli/-/merge_requests/4750",
-      "createdAt": "2026-12-14T16:04:35.511Z",
-      "updatedAt": "2026-12-14T17:04:58.016Z",
+      "url": "https://gitlab.com/gitlab-org/cli/-/merge_requests/4815",
+      "createdAt": "2026-12-21T09:07:37.043Z",
+      "updatedAt": "2026-12-21T09:11:54.302Z",
       "labels": [
         {
-          "name": "category:gitlab cli"
+          "name": "Category:Dependency Firewall"
         },
         {
-          "name": "devops::ai clients"
+          "name": "devops::security platform"
         },
         {
-          "name": "documentation"
+          "name": "group::dependency firewall"
         },
         {
-          "name": "group::developer clients"
+          "name": "section::sec"
         },
         {
-          "name": "section::ai"
-        },
-        {
-          "name": "type::maintenance"
+          "name": "type::feature"
         }
       ],
-      "commentCount": 1,
-      "milestone": {
-        "id": "7324679",
-        "title": "19.8",
-        "state": "open",
-        "description": "",
-        "dueOn": "2027-01-15T00:00:00.000Z",
-        "url": "https://gitlab.com/groups/gitlab-org/-/milestones/146"
-      },
+      "commentCount": 2,
       "reactions": {
         "total": 0,
         "counts": {}
@@ -192,24 +197,24 @@
           "name": "cli"
         },
         "kind": "pull_request",
-        "number": "4749",
-        "externalId": "587972480"
+        "number": "4814",
+        "externalId": "592815941"
       },
       "kind": "pull_request",
-      "title": "chore(deps): update module github.com/coder/websocket to v1.8.16",
-      "body": "This MR contains the following updates:\n\n| Package | Type | Update | Change |\n|---|---|---|---|\n| [github.com/coder/websocket](https://github.com/coder/websocket) | require | patch | `v1.8.15` → `v1.8.16` |\n\n---\n\n> ⚠️ **Warning**\n> \n> Some dependencies could not be looked up. Check the warning logs for more information.\n\nMR created with the help of [gitlab-org/frontend/renovate-gitlab-bot](https://gitlab.com/gitlab-org/frontend/renovate-gitlab-bot)\n\n---\n\n### Release Notes\n\n<details>\n<summary>coder/websocket (github.com/coder/websocket)</summary>\n\n### [`v1.8.16`](https://github.com/coder/websocket/releases/tag/v1.8.16)\n\n[Compare Source](https://github.com/coder/websocket/compare/v1.8.15...v1.8.16)\n\n#### What's Changed\n\n- build: update to Go 1.26 by [@&#8203;jub0bs](https://github.com/jub0bs) in [#&#8203;581](https://github.com/coder/websocket/pull/581)\n- chore(example): use actual links by [@&#8203;aleksandr4842](https://github.com/aleksandr4842) in [#&#8203;567](https://github.com/coder/websocket/pull/567)\n- ci: remove dev branch jobs from daily workflow by [@&#8203;mafredri](https://github.com/mafredri) in [#&#8203;549](https://github.com/coder/websocket/pull/549)\n- chore: replace stale nhooyr references by [@&#8203;mafredri](https://github.com/mafredri) in [#&#8203;582](https://github.com/coder/websocket/pull/582)\n- test: retry TestWasm when Chrome does not start in time by [@&#8203;mafredri](https://github.com/mafredri) in [#&#8203;584](https://github.com/coder/websocket/pull/584)\n- ci: use -test.gocoverdir and add make static by [@&#8203;mafredri](https://github.com/mafredri) in [#&#8203;592](https://github.com/coder/websocket/pull/592)\n- docs(internal/examples): fix cd paths in chat and echo READMEs by [@&#8203;mafredri](https://github.com/mafredri) in [#&#8203;593](https://github.com/coder/websocket/pull/593)\n- ci: run the test jobs on Go 1.26 and 1.27 by [@&#8203;mafredri](https://github.com/mafredri) in [#&#8203;594](https://github.com/coder/websocket/pull/594)\n- fix: skip body read when Dial fails after a 101 response by [@&#8203;mafredri](https://github.com/mafredri) in [#&#8203;591](https://github.com/coder/websocket/pull/591)\n- feat: add ErrBadStatus for non-101 Dial responses by [@&#8203;mafredri](https://github.com/mafredri) in [#&#8203;587](https://github.com/coder/websocket/pull/587)\n- fix: send a close frame for over-long reasons and invalid codes by [@&#8203;mafredri](https://github.com/mafredri) in [#&#8203;583](https://github.com/coder/websocket/pull/583)\n- ci: move the daily run to 00:43 by [@&#8203;mafredri](https://github.com/mafredri) in [#&#8203;600](https://github.com/coder/websocket/pull/600)\n- test: wait for the Autobahn server to start by [@&#8203;mafredri](https://github.com/mafredri) in [#&#8203;599](https://github.com/coder/websocket/pull/599)\n- perf: parse WebSocket handshake headers lazily by [@&#8203;Emyrk](https://github.com/Emyrk) in [#&#8203;610](https://github.com/coder/websocket/pull/610)\n\n#### New Contributors\n\n- [@&#8203;jub0bs](https://github.com/jub0bs) made their first contribution in [#&#8203;581](https://github.com/coder/websocket/pull/581)\n- [@&#8203;aleksandr4842](https://github.com/aleksandr4842) made their first contribution in [#&#8203;567](https://github.com/coder/websocket/pull/567)\n\n**Full Changelog**: <https://github.com/coder/websocket/compare/v1.8.15...v1.8.16>\n\n</details>\n\n---\n\n### Configuration\n\n📅 **Schedule**: (UTC)\n\n- Branch creation\n  - At any time (no schedule defined)\n- Automerge\n  - At any time (no schedule defined)\n\n🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.\n\n♻ **Rebasing**: Whenever MR becomes conflicted, or you tick the rebase/retry checkbox.\n\n🔕 **Ignore**: Close this MR and you won't be reminded about this update again.\n\n---\n\n - [ ] <!-- rebase-check -->If you want to rebase/retry this MR, check this box\n\n---\n\nThis MR has been generated by [Mend Renovate CLI](https://github.com/renovatebot/renovate).\n<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NC4xMDEuMC1naXRsYWIiLCJ1cGRhdGVkSW5WZXIiOiI0NC4xMDEuMC1naXRsYWIiLCJ0YXJnZXRCcmFuY2giOiJtYWluIiwibGFiZWxzIjpbImF1dG9tYXRpb246Ym90LWF1dGhvcmVkIiwiY2F0ZWdvcnk6Z2l0bGFiIGNsaSIsImRldm9wczo6YWkgY2xpZW50cyIsImdyb3VwOjpkZXZlbG9wZXIgY2xpZW50cyIsIm1haW50ZW5hbmNlOjpkZXBlbmRlbmN5Iiwic2VjdGlvbjo6YWkiLCJ0eXBlOjptYWludGVuYW5jZSJdfQ==-->",
+      "title": "Draft: feat(df): read pnpm's global config.yaml and auth.ini for proxies",
+      "body": "## Description\n\nStacked on !4813 (`df-pnpm-npmrc`); review only the top commit.\n\npnpm 11 and 12 also read proxy settings from two files in pnpm's config directory: the global `config.yaml` (`httpsProxy`, `proxy`) and `auth.ini` (`https-proxy`, `proxy`). After !4813, glab still ignored both, so a corporate proxy set there wasn't used for glab's registry connections.\n\nglab now reads them for pnpm 11 and later, as pnpm does:\n\n- `config.yaml` outranks `auth.ini`, and both outrank the user `.npmrc`.\n- `npmrcAuthFile` in `config.yaml` moves the user `.npmrc`. It ranks below the `PNPM_CONFIG_*` variables and above `npm_config_userconfig`.\n- `${VAR}` expands in `config.yaml`. A null or a list value is ignored.\n- The config directory is `$XDG_CONFIG_HOME/pnpm`. Without `XDG_CONFIG_HOME`, it is `~/Library/Preferences/pnpm` on macOS, `%LOCALAPPDATA%\\pnpm\\config` on Windows, and `~/.config/pnpm` elsewhere. A config directory inside the project isn't read.\n\npnpm 10 reads neither file. The no-proxy keys in `config.yaml` come with !4815.\n\nThe `pnpm` help lists both files, and the `dependency-firewall` help names pnpm's global `config.yaml`. `docs/source/` is regenerated.\n\n| MR | Adds |\n|---|---|\n| !4698 | pnpm's proxy variables, by the version that runs, following `--dir` |\n| !4813 | the user `.npmrc`, and pnpm 10's `$PREFIX/etc/npmrc` and `<configDir>/rc` |\n| !4814, this one | pnpm 11's global `config.yaml` and `auth.ini` |\n| !4815 | pnpm's own no-proxy rules |\n\n:robot: Written with an AI coding agent (Claude).\n\n## Related Issues\n\nRelated to gitlab-org/gitlab#608590<br>\nRelated to gitlab-org&24327\n\n## How has this been tested?\n\n<details><summary>pnpm runs and unit tests</summary>\n\npnpm 10.34.9, 11.28.9 and 12.16.1 ran on Node 22.23.5 with `glab dependency-firewall pnpm install`, each case in a fresh container. A listener on `127.0.0.1:18090` stood in for the corporate proxy: it logged the first request line and closed the connection. \"Used\" means glab's registry connection went to it (`CONNECT registry.npmjs.org:443`). \"Not used\" means glab connected directly and the install succeeded. The builds were !4813 at `57d1cb0c9` and this MR at `3331b7cb5`.\n\n| Corporate proxy in | Build | pnpm 10.34.9 | pnpm 11.28.9 | pnpm 12.16.1 |\n|---|---|---|---|---|\n| global `config.yaml` (`httpsProxy`) | !4813 | not used | not used | not used |\n| global `config.yaml` (`httpsProxy`) | this MR | not used | used | used |\n| `auth.ini` (`https-proxy`) | !4813 | not used | not used | not used |\n| `auth.ini` (`https-proxy`) | this MR | not used | used | used |\n\nChecks on `3331b7cb5`:\n\n- `go build ./...` and `go vet` on `pm` and `commands/df/...` pass.\n- `go test ./internal/dependencyfirewall/pm/ ./internal/commands/df/...` passes.\n  - `TestPnpmUpstreamProxyByVersion` adds 7 cases, observed with the same three pnpm versions, and its project-directory case now includes a `config.yaml`.\n  - `TestRunSendsPnpmRegistryTrafficThroughGlobalConfigProxy` runs the whole path, from `Run` through the inspection proxy to a corporate proxy named in `config.yaml`.\n  - `TestOwnProxyConfigFilesAreRead` covers both files.\n- `golangci-lint run` on `pm/...` and `commands/df/...` reports 0 issues on macOS and with `GOOS=windows`.\n- `gofmt -l` and `comment-overlap` report nothing.\n- `make gen-docs` regenerated `_index.md` and `pnpm.md`, which are in the commit.\n- The lefthook `pre-push` hook passed, including 1,744 tests in the changed packages and their dependents.\n\n</details>\n\n## Checklist\n\n- [ ] This merge request meets the [merge request expectations](https://gitlab.com/gitlab-org/cli/-/blob/main/CONTRIBUTING.md#merge-request-expectations): I am the author, it links an agreed issue I am assigned to (unless it is a trivial fix), it is small and focused, it adds tests for new behavior, it shows that it works, I ran `make check`, and I disclosed any AI-generated content.",
       "state": "open",
       "stateRaw": "opened",
-      "isDraft": false,
+      "isDraft": true,
       "assignees": [
         {
           "forge": "gitlab",
           "instance": "gitlab.com",
-          "login": "gitlab-dependency-update-bot",
-          "id": "8420142",
-          "name": "GitLab Dependency Bot",
-          "avatarUrl": "https://secure.gravatar.com/avatar/35ffa04ad561efface9c3207a5898ee51889f425c4ad7f37c51c2a251729b59b?s=80&d=identicon",
-          "url": "https://gitlab.com/gitlab-dependency-update-bot",
+          "login": "arpitgogia",
+          "id": "12347103",
+          "name": "Arpit Gogia",
+          "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/12347103/avatar.png?v=1797854170",
+          "url": "https://gitlab.com/arpitgogia",
           "isBotHint": false
         }
       ],
@@ -218,93 +223,81 @@
           "actor": {
             "forge": "gitlab",
             "instance": "gitlab.com",
-            "login": "jay_mccure",
-            "id": "11809982",
-            "name": "Jay McCure",
-            "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1797236859",
-            "url": "https://gitlab.com/jay_mccure",
+            "login": "GitLabDuo",
+            "id": "21826781",
+            "name": "GitLab Duo",
+            "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/21826781/duo-bot.png?v=1795174401",
+            "url": "https://gitlab.com/GitLabDuo",
             "isBotHint": false
           },
           "state": "unknown"
         }
       ],
-      "lastActivityAt": "2026-12-14T12:09:57.785Z",
+      "lastActivityAt": "2026-12-21T09:09:54.290Z",
       "branches": {
         "head": {
-          "ref": "renovate/github.com-coder-websocket-1.x",
-          "sha": "0f9ebd760e50e98aea5e4d68278c61779c925b7b"
+          "ref": "df-pnpm-global-config",
+          "sha": "3331b7cb5000f051fa788d2c809c13e021e1deba",
+          "repo": {
+            "forge": "gitlab",
+            "instance": "gitlab.com",
+            "owner": "gitlab-org",
+            "name": "cli"
+          }
         },
         "base": {
-          "ref": "main"
+          "ref": "df-pnpm-npmrc"
         }
       },
       "author": {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "login": "gitlab-dependency-update-bot",
-        "id": "8420142",
-        "name": "GitLab Dependency Bot",
-        "avatarUrl": "https://secure.gravatar.com/avatar/35ffa04ad561efface9c3207a5898ee51889f425c4ad7f37c51c2a251729b59b?s=80&d=identicon",
-        "url": "https://gitlab.com/gitlab-dependency-update-bot",
+        "login": "arpitgogia",
+        "id": "12347103",
+        "name": "Arpit Gogia",
+        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/12347103/avatar.png?v=1797854170",
+        "url": "https://gitlab.com/arpitgogia",
         "typeRaw": "user",
         "isBotHint": false
       },
-      "url": "https://gitlab.com/gitlab-org/cli/-/merge_requests/4749",
-      "createdAt": "2026-12-14T12:09:32.000Z",
-      "updatedAt": "2026-12-14T12:09:57.785Z",
+      "url": "https://gitlab.com/gitlab-org/cli/-/merge_requests/4814",
+      "createdAt": "2026-12-21T09:07:33.603Z",
+      "updatedAt": "2026-12-21T09:09:54.290Z",
       "labels": [
         {
-          "name": "automation:bot-authored"
+          "name": "Category:Dependency Firewall"
         },
         {
-          "name": "category:gitlab cli"
+          "name": "devops::security platform"
         },
         {
-          "name": "deps-risk::medium"
+          "name": "group::dependency firewall"
         },
         {
-          "name": "devops::ai clients"
+          "name": "section::sec"
         },
         {
-          "name": "gitlab-bot::category::project-rules"
-        },
-        {
-          "name": "gitlab-bot::manual-approve"
-        },
-        {
-          "name": "gitlab-bot::risk::medium"
-        },
-        {
-          "name": "group::developer clients"
-        },
-        {
-          "name": "maintenance::dependency"
-        },
-        {
-          "name": "section::ai"
-        },
-        {
-          "name": "type::maintenance"
+          "name": "type::feature"
         }
       ],
-      "commentCount": 2,
+      "commentCount": 1,
       "reactions": {
         "total": 0,
         "counts": {}
       }
     }
   ],
-  "total": 95,
+  "total": 92,
   "cursor": {
     "nextUrl": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/merge_requests?id=gitlab-org%2Fcli&order_by=created_at&page=2&per_page=3&sort=desc&state=opened&with_labels_details=false&with_merge_status_recheck=false",
-    "etag": "W/\"1b06629bb0322043bb1e24d1698a8f09\"",
+    "etag": "W/\"a609c6217f4bfca460674cc59ff86517\"",
     "token": "0:"
   },
   "rateLimit": {
     "limit": 100,
-    "remaining": 75,
+    "remaining": 74,
     "resetAt": "<now>",
     "resource": "burst_traffic_per_user_free_plan"
   },
-  "etag": "W/\"1b06629bb0322043bb1e24d1698a8f09\""
+  "etag": "W/\"a609c6217f4bfca460674cc59ff86517\""
 }

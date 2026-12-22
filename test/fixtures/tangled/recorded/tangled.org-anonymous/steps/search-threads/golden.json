@@ -14,12 +14,12 @@
         },
         "kind": "issue",
         "typeRaw": "org.tangled.track.ticket",
-        "number": "56",
-        "externalId": "at://did:plc:t73o44q7fppgagkrevtztyok/org.tangled.track.ticket/56"
+        "number": "112",
+        "externalId": "at://did:plc:t73o44q7fppgagkrevtztyok/org.tangled.track.ticket/112"
       },
       "kind": "issue",
-      "title": "forges fixture 20261120222708 v2",
-      "body": "Edited.",
+      "title": "forges fixture 20261121100622: labelled issue",
+      "body": "Opened by run 20261121100622.",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
@@ -42,65 +42,17 @@
         }
       ],
       "reviewers": [],
-      "createdAt": "2026-11-20T22:27:09.000Z",
-      "updatedAt": "2026-11-20T22:27:09.000Z",
-      "lastActivityAt": "2026-11-20T22:27:09.000Z",
+      "createdAt": "2026-11-21T10:07:12.000Z",
+      "updatedAt": "2026-11-21T10:07:12.000Z",
+      "lastActivityAt": "2026-11-21T10:07:12.000Z",
       "labels": [
         {
-          "name": "forges-seed",
-          "colour": "8B5CF6"
+          "name": "forges-fixture-20261121100622",
+          "colour": "0E8A16"
         }
       ],
       "commentCount": 0,
-      "url": "https://tangled.org/roebot.tngl.sh/forges-fixtures/issues/56"
-    },
-    {
-      "ref": {
-        "forge": "tangled",
-        "instance": "tangled.org",
-        "repo": {
-          "forge": "tangled",
-          "instance": "tangled.org",
-          "owner": "did:plc:7qksav5io2s4qfg67pe7iqqk",
-          "name": "forges-fixtures",
-          "externalId": "did:plc:t73o44q7fppgagkrevtztyok",
-          "ownerHandle": "roebot.tngl.sh"
-        },
-        "kind": "pull_request",
-        "typeRaw": "org.tangled.track.ticket",
-        "number": "57",
-        "externalId": "at://did:plc:t73o44q7fppgagkrevtztyok/org.tangled.track.ticket/57"
-      },
-      "kind": "pull_request",
-      "title": "forges fixture 20261120222708 pr",
-      "body": "A pull.",
-      "state": "open",
-      "stateRaw": "open",
-      "isDraft": false,
-      "author": {
-        "forge": "tangled",
-        "instance": "tangled.org",
-        "login": "roebot.tngl.sh",
-        "id": "did:plc:7qksav5io2s4qfg67pe7iqqk",
-        "url": "https://tangled.org/roebot.tngl.sh",
-        "isBotHint": false
-      },
-      "assignees": [],
-      "reviewers": [],
-      "createdAt": "2026-11-20T22:27:13.000Z",
-      "updatedAt": "2026-11-20T22:27:13.000Z",
-      "lastActivityAt": "2026-11-20T22:27:13.000Z",
-      "labels": [],
-      "commentCount": 0,
-      "url": "https://tangled.org/roebot.tngl.sh/forges-fixtures/pulls/57",
-      "branches": {
-        "head": {
-          "ref": ""
-        },
-        "base": {
-          "ref": "main"
-        }
-      }
+      "url": "https://tangled.org/roebot.tngl.sh/forges-fixtures/issues/112"
     },
     {
       "ref": {
@@ -116,12 +68,12 @@
         },
         "kind": "issue",
         "typeRaw": "org.tangled.track.ticket",
-        "number": "58",
-        "externalId": "at://did:plc:t73o44q7fppgagkrevtztyok/org.tangled.track.ticket/58"
+        "number": "113",
+        "externalId": "at://did:plc:t73o44q7fppgagkrevtztyok/org.tangled.track.ticket/113"
       },
       "kind": "issue",
-      "title": "forges fixture 20261120222746 v2",
-      "body": "Edited.",
+      "title": "forges fixture 20261121100622: duplicate",
+      "body": "Opened by run 20261121100622.",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
@@ -133,28 +85,54 @@
         "url": "https://tangled.org/roebot.tngl.sh",
         "isBotHint": false
       },
-      "assignees": [
-        {
+      "assignees": [],
+      "reviewers": [],
+      "createdAt": "2026-11-21T10:07:14.000Z",
+      "updatedAt": "2026-11-21T10:07:14.000Z",
+      "lastActivityAt": "2026-11-21T10:07:14.000Z",
+      "labels": [],
+      "commentCount": 0,
+      "url": "https://tangled.org/roebot.tngl.sh/forges-fixtures/issues/113"
+    },
+    {
+      "ref": {
+        "forge": "tangled",
+        "instance": "tangled.org",
+        "repo": {
           "forge": "tangled",
           "instance": "tangled.org",
-          "login": "roebot.tngl.sh",
-          "id": "did:plc:7qksav5io2s4qfg67pe7iqqk",
-          "url": "https://tangled.org/roebot.tngl.sh",
-          "isBotHint": false
-        }
-      ],
+          "owner": "did:plc:7qksav5io2s4qfg67pe7iqqk",
+          "name": "forges-fixtures",
+          "externalId": "did:plc:t73o44q7fppgagkrevtztyok",
+          "ownerHandle": "roebot.tngl.sh"
+        },
+        "kind": "issue",
+        "typeRaw": "org.tangled.track.ticket",
+        "number": "111",
+        "externalId": "at://did:plc:t73o44q7fppgagkrevtztyok/org.tangled.track.ticket/111"
+      },
+      "kind": "issue",
+      "title": "forges fixture 20261121100622: issue, edited",
+      "body": "Edited by run 20261121100622.",
+      "state": "open",
+      "stateRaw": "open",
+      "isDraft": false,
+      "author": {
+        "forge": "tangled",
+        "instance": "tangled.org",
+        "login": "roebot.tngl.sh",
+        "id": "did:plc:7qksav5io2s4qfg67pe7iqqk",
+        "url": "https://tangled.org/roebot.tngl.sh",
+        "isBotHint": false
+      },
+      "assignees": [],
       "reviewers": [],
-      "createdAt": "2026-11-20T22:27:47.000Z",
-      "updatedAt": "2026-11-20T22:27:47.000Z",
-      "lastActivityAt": "2026-11-20T22:27:47.000Z",
-      "labels": [
-        {
-          "name": "forges-seed",
-          "colour": "8B5CF6"
-        }
-      ],
+      "createdAt": "2026-11-21T10:06:44.000Z",
+      "updatedAt": "2026-11-21T10:06:44.000Z",
+      "lastActivityAt": "2026-11-21T10:06:44.000Z",
+      "labels": [],
       "commentCount": 0,
-      "url": "https://tangled.org/roebot.tngl.sh/forges-fixtures/issues/58"
+      "url": "https://tangled.org/roebot.tngl.sh/forges-fixtures/issues/111"
     }
   ],
   "total": 91,

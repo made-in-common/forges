@@ -3,19 +3,19 @@
     {
       "forge": "github",
       "instance": "github.com",
-      "id": "23405682975",
-      "kind": "star",
+      "id": "24239575331",
+      "kind": "fork",
       "action": "created",
-      "kindRaw": "WatchEvent.started",
-      "actionRaw": "started",
-      "summary": "victor-ort-docs starred the repository",
-      "occurredAt": "2026-12-14T14:49:19.000Z",
+      "kindRaw": "ForkEvent.forked",
+      "actionRaw": "forked",
+      "summary": "mtrx28 forked the repository to mtrx28/h3",
+      "occurredAt": "2026-12-21T10:45:01.000Z",
       "actor": {
         "forge": "github",
         "instance": "github.com",
-        "login": "victor-ort-docs",
-        "id": "368539800",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/368539800?",
+        "login": "mtrx28",
+        "id": "115732383",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/115732383?",
         "isBotHint": false
       },
       "repo": {
@@ -25,76 +25,39 @@
         "name": "h3",
         "externalId": "313641207"
       },
-      "source": "poll",
-      "isPublic": true
-    },
-    {
-      "forge": "github",
-      "instance": "github.com",
-      "id": "23396532756",
-      "kind": "star",
-      "action": "created",
-      "kindRaw": "WatchEvent.started",
-      "actionRaw": "started",
-      "summary": "shane-kil-dal starred the repository",
-      "occurredAt": "2026-12-14T13:24:34.000Z",
-      "actor": {
-        "forge": "github",
-        "instance": "github.com",
-        "login": "shane-kil-dal",
-        "id": "368504566",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/368504566?",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "github",
-        "instance": "github.com",
-        "owner": "h3js",
-        "name": "h3",
-        "externalId": "313641207"
-      },
-      "source": "poll",
-      "isPublic": true
-    },
-    {
-      "forge": "github",
-      "instance": "github.com",
-      "id": "23393898897",
-      "kind": "comment",
-      "kindRaw": "IssueCommentEvent.created",
-      "action": "created",
-      "actionRaw": "created",
       "detail": {
-        "type": "comment",
-        "comment": {
+        "type": "fork",
+        "fork": {
           "forge": "github",
           "instance": "github.com",
-          "thread": {
-            "forge": "github",
-            "instance": "github.com",
-            "repo": {
-              "forge": "github",
-              "instance": "github.com",
-              "owner": "h3js",
-              "name": "h3",
-              "externalId": "313641207"
-            },
-            "kind": "issue",
-            "number": "1610",
-            "externalId": "I_kwDOErHI988AAAABY6w9Hg"
-          },
-          "id": "7699720201"
-        },
-        "body": "Also hitting this with Nuxt 4.6.2 / Nitro 2.13.5 on Node 24.21.0 (Linux).\n\nIn our case the synchronous `next()` comes from `serve-static`: in development Nitro mounts one instance per public assets directory, and for anything but GET and HEAD it calls `next()` right away. With several Nuxt layers, every PUT, POST or DELETE request triggers the warning."
+          "owner": "mtrx28",
+          "name": "h3",
+          "externalId": "1505499127"
+        }
       },
-      "summary": "Ayax0 created a comment",
-      "occurredAt": "2026-12-14T13:00:29.000Z",
+      "source": "poll",
+      "isPublic": true
+    },
+    {
+      "forge": "github",
+      "instance": "github.com",
+      "id": "24228259589",
+      "kind": "label",
+      "kindRaw": "PullRequestEvent.labeled",
+      "action": "labelled",
+      "actionRaw": "labeled",
+      "detail": {
+        "type": "label",
+        "label": "bug"
+      },
+      "summary": "pi0x labeled pull_request",
+      "occurredAt": "2026-12-21T08:49:09.000Z",
       "actor": {
         "forge": "github",
         "instance": "github.com",
-        "login": "Ayax0",
-        "id": "14259147",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/14259147?",
+        "login": "pi0x",
+        "id": "286783767",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?",
         "isBotHint": false
       },
       "repo": {
@@ -114,22 +77,106 @@
           "name": "h3",
           "externalId": "313641207"
         },
-        "kind": "issue",
-        "number": "1610",
-        "externalId": "I_kwDOErHI988AAAABY6w9Hg"
+        "kind": "pull_request",
+        "number": "1744"
       },
       "threadSnapshot": {
-        "title": "[v1] Synchronous next() calls leak response listeners in callNodeListener, causing MaxListenersExceededWarning",
-        "body": "### Environment\n\n- h3: 1.15.11\n- Nuxt: 4.6.2\n- Nitro: 2.13.5\n- Node.js: 24.19.0\n- OS: Windows\n\nThe reproduction below only requires h3 and Node.js.\n\n### Reproduction\n\nInstall h3:\n\n```sh\nnpm install h3@1.15.11\n```\n\nSave this as `repro.mjs`:\n\n```js\nimport { createServer } from 'node:http'\nimport { createApp, fromNodeMiddleware, toNodeListener } from 'h3'\n\nconst app = createApp()\n\nfor (let i = 0; i < 15; i++) {\n  app.use(\n    fromNodeMiddleware((req, res, next) => {\n      next()\n    })\n  )\n}\n\napp.use(\n  fromNodeMiddleware((req, res) => {\n    console.log('close listeners:', res.listenerCount('close'))\n    console.log('error listeners:', res.listenerCount('error'))\n    res.end('ok')\n  })\n)\n\nconst server = createServer(toNodeListener(app))\n\nawait new Promise((resolve) => {\n  server.listen(0, '127.0.0.1', resolve)\n})\n\ntry {\n  const { port } = server.address()\n  const response = await fetch(`http://127.0.0.1:${port}/`, {\n    method: 'POST'\n  })\n\n  console.log(response.status, await response.text())\n} finally {\n  server.closeAllConnections()\n  await new Promise((resolve) => server.close(resolve))\n}\n```\n\nRun:\n\n```sh\nnode --trace-warnings repro.mjs\n```\n\n### Describe the bug\n\nThe final handler sees 15 `close` listeners and 15 `error` listeners left behind by middleware that has already called `next()`.\n\nNode emits warnings for both events:\n\n```text\nMaxListenersExceededWarning: Possible EventEmitter memory leak detected.\n11 close listeners added to [ServerResponse].\n```\n\nThe warning stack points to listener registration inside `callNodeListener`.\n\nThe response still completes with `200 ok`.\n\n### Expected behavior\n\nOnce middleware calls `next()`, its response lifecycle listeners should be removed and should not be attached again.\n\nCompleted middleware layers should not accumulate listeners on the same response. Increasing the listener limit would only hide the problem.\n\n### Suspected cause\n\nIn `callNodeListener`, the handler runs before its lifecycle listeners are registered:\n\n```js\nconst returned = handler(req, res, next)\n\nif (isMiddleware && returned === undefined) {\n  res.once('close', next)\n  res.once('error', next)\n}\n```\n\nWhen the handler calls `next()` synchronously:\n\n1. `next()` attempts to remove its listeners, but they have not been registered yet.\n2. The handler returns `undefined`.\n3. `callNodeListener` then registers those listeners, even though this middleware has already completed.\n\nThis accumulates listeners across middleware layers on a single response, rather than requiring response objects to be reused across requests.\n\nWe encountered repeated warnings on POST requests to a Magento integration mounted inside Nuxt/Nitro. The standalone reproduction above demonstrates the adapter problem independently of Magento.\n\n### Related upstream report\n\nPR #1028 identified the same late listener-registration ordering, but focused on hanging responses:\n\nhttps://github.com/h3js/h3/pull/1028\n\nThat PR was closed without merging. This report provides a Node.js reproduction of a different consequence: listener accumulation after synchronous `next()` calls.\n\n### Locally tested fix\n\nRegister the lifecycle listeners before invoking three-argument middleware, allowing synchronous `next()` calls to remove them.\n\nAlso clean up those listeners when middleware returns a non-`undefined` value or a promise, preserving the existing return-value behavior.\n\nA local patch covering both ESM and CommonJS passes regression tests for:\n\n- Repeated synchronous `next()` calls on the same response.\n- Asynchronous `next()` calls.\n- Synchronous and asynchronous error propagation.\n- Thrown errors and rejected promises.\n- Promise-returning middleware.\n- Synchronous response closure.\n- Response errors.\n- Preservation of unrelated listeners and the default listener limit.\n\nWith the patch, HTTP requests passing through 25 synchronous middleware layers complete without accumulated adapter listeners or `MaxListenersExceededWarning`.",
+        "branches": {
+          "head": {
+            "ref": "fix/timing-validate-before-callback",
+            "sha": "0109cd6d4c9bb507577d7bd336c8c261b48c1382",
+            "repo": {
+              "forge": "github",
+              "instance": "github.com",
+              "owner": "obaseyi2",
+              "name": "h3",
+              "externalId": "1455007668"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "238aa8ae9ec53ed0a70d37df9f0e525daaf62b1e"
+          }
+        }
+      },
+      "source": "poll",
+      "isPublic": true
+    },
+    {
+      "forge": "github",
+      "instance": "github.com",
+      "id": "24227280199",
+      "kind": "comment",
+      "kindRaw": "IssueCommentEvent.created",
+      "action": "created",
+      "actionRaw": "created",
+      "detail": {
+        "type": "comment",
+        "comment": {
+          "forge": "github",
+          "instance": "github.com",
+          "thread": {
+            "forge": "github",
+            "instance": "github.com",
+            "repo": {
+              "forge": "github",
+              "instance": "github.com",
+              "owner": "h3js",
+              "name": "h3",
+              "externalId": "313641207"
+            },
+            "kind": "pull_request",
+            "number": "1744",
+            "externalId": "PR_kwDOErHI988AAAABYoyRhg"
+          },
+          "id": "7906651605"
+        },
+        "body": "## [Codecov](https://app.codecov.io/gh/h3js/h3/pull/1744?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=h3js) Report\n:white_check_mark: All modified and coverable lines are covered by tests.\n\n:loudspeaker: Thoughts on this report? [Let us know!](https://github.com/codecov/feedback/issues/255)"
+      },
+      "summary": "codecov[bot] created a comment",
+      "occurredAt": "2026-12-21T08:47:13.000Z",
+      "actor": {
+        "forge": "github",
+        "instance": "github.com",
+        "login": "codecov[bot]",
+        "id": "22429695",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/22429695?",
+        "isBotHint": true
+      },
+      "repo": {
+        "forge": "github",
+        "instance": "github.com",
+        "owner": "h3js",
+        "name": "h3",
+        "externalId": "313641207"
+      },
+      "thread": {
+        "forge": "github",
+        "instance": "github.com",
+        "repo": {
+          "forge": "github",
+          "instance": "github.com",
+          "owner": "h3js",
+          "name": "h3",
+          "externalId": "313641207"
+        },
+        "kind": "pull_request",
+        "number": "1744",
+        "externalId": "PR_kwDOErHI988AAAABYoyRhg"
+      },
+      "threadSnapshot": {
+        "title": "fix(timing): validate metric names before running callbacks",
+        "body": "An invalid metric name caused `withServerTiming()` to execute the measured callback and then reject. Validate the name before starting the measurement so invalid configuration cannot trigger the callback's side effects.\n\nAll 76 timing tests passed, along with TypeScript and changed-file lint and formatting.\r\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Invalid server timing metric names now consistently raise a `TypeError`. When using the timing wrapper, the measured function is not called if the metric name is invalid.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
         "state": "open",
         "stateRaw": "open",
+        "isDraft": false,
         "author": {
           "forge": "github",
           "instance": "github.com",
-          "login": "simonmaass",
-          "id": "32599710",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/32599710?v=4",
-          "url": "https://github.com/simonmaass",
+          "login": "obaseyi2",
+          "id": "190392151",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/190392151?v=4",
+          "url": "https://github.com/obaseyi2",
           "typeRaw": "User",
           "isBotHint": false
         },
@@ -140,14 +187,97 @@
             "description": "Something isn't working"
           }
         ],
-        "issueType": {
-          "id": "IT_kwDODGx6VM4BlHjr",
-          "name": "Bug",
-          "description": "An unexpected problem or behavior",
-          "colour": "red",
-          "enabled": true
+        "url": "https://github.com/h3js/h3/pull/1744"
+      },
+      "source": "poll",
+      "isPublic": true
+    },
+    {
+      "forge": "github",
+      "instance": "github.com",
+      "id": "24227252817",
+      "kind": "comment",
+      "kindRaw": "IssueCommentEvent.created",
+      "action": "created",
+      "actionRaw": "created",
+      "detail": {
+        "type": "comment",
+        "comment": {
+          "forge": "github",
+          "instance": "github.com",
+          "thread": {
+            "forge": "github",
+            "instance": "github.com",
+            "repo": {
+              "forge": "github",
+              "instance": "github.com",
+              "owner": "h3js",
+              "name": "h3",
+              "externalId": "313641207"
+            },
+            "kind": "pull_request",
+            "number": "1744",
+            "externalId": "PR_kwDOErHI988AAAABYoyRhg"
+          },
+          "id": "7906645557"
         },
-        "url": "https://github.com/h3js/h3/issues/1610"
+        "body": "\n[Open in StackBlitz](https://pkg.pr.new/template/27d4906e-5d3e-4985-b46c-16ec0abc6e95)\n\n\n  ```\n  npm i https://pkg.pr.new/h3@1744\n  ```\n  \n\n_commit: <a href=\"https://github.com/h3js/h3/runs/156647592929\"><code>0109cd6</code></a>_\n"
+      },
+      "summary": "pkg-pr-new[bot] created a comment",
+      "occurredAt": "2026-12-21T08:46:57.000Z",
+      "actor": {
+        "forge": "github",
+        "instance": "github.com",
+        "login": "pkg-pr-new[bot]",
+        "id": "167837488",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/167837488?",
+        "isBotHint": true
+      },
+      "repo": {
+        "forge": "github",
+        "instance": "github.com",
+        "owner": "h3js",
+        "name": "h3",
+        "externalId": "313641207"
+      },
+      "thread": {
+        "forge": "github",
+        "instance": "github.com",
+        "repo": {
+          "forge": "github",
+          "instance": "github.com",
+          "owner": "h3js",
+          "name": "h3",
+          "externalId": "313641207"
+        },
+        "kind": "pull_request",
+        "number": "1744",
+        "externalId": "PR_kwDOErHI988AAAABYoyRhg"
+      },
+      "threadSnapshot": {
+        "title": "fix(timing): validate metric names before running callbacks",
+        "body": "An invalid metric name caused `withServerTiming()` to execute the measured callback and then reject. Validate the name before starting the measurement so invalid configuration cannot trigger the callback's side effects.\n\nAll 76 timing tests passed, along with TypeScript and changed-file lint and formatting.\r\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Invalid server timing metric names now consistently raise a `TypeError`. When using the timing wrapper, the measured function is not called if the metric name is invalid.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+        "state": "open",
+        "stateRaw": "open",
+        "isDraft": false,
+        "author": {
+          "forge": "github",
+          "instance": "github.com",
+          "login": "obaseyi2",
+          "id": "190392151",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/190392151?v=4",
+          "url": "https://github.com/obaseyi2",
+          "typeRaw": "User",
+          "isBotHint": false
+        },
+        "labels": [
+          {
+            "name": "bug",
+            "colour": "d73a4a",
+            "description": "Something isn't working"
+          }
+        ],
+        "url": "https://github.com/h3js/h3/pull/1744"
       },
       "source": "poll",
       "isPublic": true
@@ -155,19 +285,173 @@
     {
       "forge": "github",
       "instance": "github.com",
-      "id": "23383830597",
+      "id": "24227157683",
+      "kind": "comment",
+      "kindRaw": "IssueCommentEvent.created",
+      "action": "created",
+      "actionRaw": "created",
+      "detail": {
+        "type": "comment",
+        "comment": {
+          "forge": "github",
+          "instance": "github.com",
+          "thread": {
+            "forge": "github",
+            "instance": "github.com",
+            "repo": {
+              "forge": "github",
+              "instance": "github.com",
+              "owner": "h3js",
+              "name": "h3",
+              "externalId": "313641207"
+            },
+            "kind": "pull_request",
+            "number": "1744",
+            "externalId": "PR_kwDOErHI988AAAABYoyRhg"
+          },
+          "id": "7906623161"
+        },
+        "body": "<!-- coderabbit-ai-generated:v1 -->\n\n<!-- This is an auto-generated comment: summarize by coderabbit.ai -->\n<!-- review_stack_entry_start -->\n\n<a href=\"https://app.coderabbit.ai/change-stack/h3js/h3/pull/1744?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg\" alt=\"Explain Change →\" height=\"32\"></picture></a>\n\n<!-- review_stack_entry_end -->\n<!-- recent_review_status_start -->\n\nNo actionable comments were generated in the recent review.\n\n<!-- recent_review_status_end -->\n<a href=\"https://app.coderabbit.ai/change-stack/h3js/h3/pull/1744/commits/0109cd6d4c9bb507577d7bd336c8c261b48c1382/runs/45730502-1e08-4fab-a9f7-38a8a11fabec/overview?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_focus=merge-risk\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/risk-link-v1/1-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-finding-badges-v1/risk-link-v1/1.svg\" width=\"300\" alt=\"Minimal merge risk · Level 1 of 5 · Why this level? Open details in Change Stack\"></picture></a>\n\n<!-- final_review_risk_start -->\n<!-- final_review_risk_label\n**Merge Risk:** **⚪ Minimal** · up to `0109c`\n-->\n<!-- final_review_risk_coverage:{\"sourceCommitId\":\"0109cd6d4c9bb507577d7bd336c8c261b48c1382\",\"coveredCommitId\":\"0109cd6d4c9bb507577d7bd336c8c261b48c1382\",\"kind\":\"reviewed\"} -->\n\nInvalid timing metric names now fail before the measured callback can produce side effects. The change matches the intended behavior, includes a focused regression test, and has no identified merge-blocking risk.\n\n<!-- final_review_risk_target https://app.coderabbit.ai/change-stack/h3js/h3/pull/1744/commits/0109cd6d4c9bb507577d7bd336c8c261b48c1382/runs/45730502-1e08-4fab-a9f7-38a8a11fabec/overview?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&cs_focus=merge-risk -->\n<!-- final_review_risk_end -->\n<!-- walkthrough_start -->\n\n<details>\n<summary><strong>Walkthrough</strong></summary>\n<dl>\n<dd>\n<br>\n\n### Changes\n\nThe timing utilities now validate metric names with a shared assertion. `withServerTiming` rejects invalid names before starting measurement or invoking its callback. A unit test verifies that the callback is not called.\n\n**Timing Metric Validation**\n\n|Layer / File(s)|Summary|\n|:---|:---|\n|**Validate timing metric names** <br> `src/utils/timing.ts`, `test/unit/timing.test.ts`|Both timing APIs use a throwing metric-name validator. `withServerTiming` validates before starting the timer or calling the callback. A test checks that an invalid name throws `TypeError` and leaves the callback uncalled.|\n\n<!-- change_assessment_start -->\n**Estimated code review effort:** 2 (Simple) | ~10 minutes\n\n<!-- change_assessment_commit:\"0109cd6d4c9bb507577d7bd336c8c261b48c1382\" -->\n<!-- change_assessment_priority:{\"version\":1,\"urgency\":\"p3\",\"manual\":false} -->\n**Change:** Bug fix · **Severity of issue fixed:** Low\n<!-- change_assessment_end -->\n\n**Suggested labels:** `bug`\n\n**Suggested reviewers:** `productdevbook`\n\n</dd>\n</dl>\n</details>\n\n<!-- walkthrough_end -->\n<!-- pre_merge_checks_walkthrough_start -->\n\n<details>\n<summary><strong>Pre-merge checks: <sup><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-counter-passed-14-v2.svg\" width=\"14\" height=\"14\" align=\"middle\" alt=\"Passed\" title=\"Passed\"></picture></sup> 4</strong></summary>\n<dl>\n<dd>\n<br>\n\n| Check | Explanation |\n| :- | :- |\n| ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg)&nbsp;Description Check | Check skipped - CodeRabbit’s high-level summary is enabled. |\n| ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg)&nbsp;Title check | The title \"fix(timing): validate metric names before running callbacks\" matches the main change. The summary shows that setServerTiming and withServerTiming now validate metric names through _assertMe… |\n| ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg)&nbsp;Linked Issues check | Check skipped because no linked issues were found for this pull request. |\n| ![Passed](https://storage.googleapis.com/coderabbit_public_assets/pre-merge-checks-passed.svg)&nbsp;Out of Scope Changes check | Check skipped because no linked issues were found for this pull request. |\n\n<details>\n<summary><strong>Full details: Title check</strong></summary>\n<dl>\n<dd>\n<br>\n\n**Explanation**\n\nThe title \"fix(timing): validate metric names before running callbacks\" matches the main change. The summary shows that setServerTiming and withServerTiming now validate metric names through _assertMetricName, which throws a TypeError for invalid names. The PR objectives state that the validation runs before withServerTiming() starts a measurement, so the measured callback does not run for an invalid name. The added test checks this rejection. The title is specific, concise, and follows a conventional commit style.\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- pre_merge_checks_walkthrough_end -->\n<!-- finishing_touch_checkbox_start -->\n\n<details>\n<summary><strong>Finishing Touches</strong></summary>\n<dl>\n<dd>\n<br>\n\n<details open>\n<summary><strong>Generate unit tests</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [ ] <!-- {\"checkboxId\": \"f47ac10b-58cc-4372-a567-0e02b2c3d479\", \"radioGroupId\": \"utg-output-choice-group-unknown_comment_id\"} --> Create a new PR\n\n</dd>\n</dl>\n</details>\n\n</dd>\n</dl>\n</details>\n\n<!-- finishing_touch_checkbox_end -->\n\n<!-- autopilot:start -->\n- [ ] <!-- {\"checkboxId\":\"2708ad07-9f24-4260-9c11-7dc76a49f2e3\"} --> <strong title=\"Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\">Autofix</strong> · Keep fixing CodeRabbit findings and required CI, and resolving merge conflicts\n<!-- autopilot:end -->\n<!-- tips_start -->\n\n\n\nThanks for using [CodeRabbit](https://coderabbit.ai?utm_source=oss&utm_medium=github&utm_campaign=h3js/h3&utm_content=1744)! It's free for OSS, and your support helps us grow. If you like it, consider giving us a shout-out.\n\n<details>\n<summary><strong>Share</strong></summary>\n<dl>\n<dd>\n<br>\n\n- [X](https://twitter.com/intent/tweet?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A&url=https%3A//coderabbit.ai)\n- [Mastodon](https://mastodon.social/share?text=I%20just%20used%20%40coderabbitai%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20the%20proprietary%20code.%20Check%20it%20out%3A%20https%3A%2F%2Fcoderabbit.ai)\n- [Reddit](https://www.reddit.com/submit?title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&text=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code.%20Check%20it%20out%3A%20https%3A//coderabbit.ai)\n- [LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcoderabbit.ai&mini=true&title=Great%20tool%20for%20code%20review%20-%20CodeRabbit&summary=I%20just%20used%20CodeRabbit%20for%20my%20code%20review%2C%20and%20it%27s%20fantastic%21%20It%27s%20free%20for%20OSS%20and%20offers%20a%20free%20trial%20for%20proprietary%20code)\n\n</dd>\n</dl>\n</details>\n\n\n<!-- poem_footer_start -->\n<sub>A rabbit checks each name with care,<br>Before the timer starts its run.<br>A faulty name stops at the gate,<br>The waiting callback stays undone.<br>The timing tests now prove the rule,<br>And guard the code from side effects too.</sub>\n<!-- poem_footer_end -->\n\n<!-- tips_end -->\n\n<!-- verify_invitation_start -->\n<details>\n<summary><strong>CodeRabbit Verify</strong></summary>\n<dl>\n<dd>\n<br>\n\n<!-- verify-organization-approval -->\n<!-- verify-funding-notice:start -->\nVerify needs a billing update. Ask a billing admin to review Agent access. [Open billing](<https://app.coderabbit.ai/settings/billing?orgId=2639812f-18e7-43b6-9968-1071dafea160&orgProvider=github>)\n<!-- verify-funding-notice:end -->\n\n</dd>\n</dl>\n</details>\n<!-- verify_invitation_end -->\n\n<!-- recent_review_start -->\n\n<h6>\n<details>\n<summary><strong><picture><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/info.svg\" width=\"12\" height=\"12\" align=\"absmiddle\" alt=\"\"></picture> Recent review info</strong></summary>\n<dl>\n<dd>\n<br>\n\n<!-- review_info_content -->\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Run configuration</strong></summary>\n<dl>\n<dd>\n<br>\n\n- **Source mode**: Auto\n- **Repository**: Unavailable\n- **Branch**: Unavailable\n- **File**: No configuration file from this repository applied\n- **Commit**: Unavailable\n- **Layers**: Organization UI\n- **Review profile**: CHILL\n- **Plan**: Advanced\n- **Run ID**: `45730502-1e08-4fab-a9f7-38a8a11fabec`\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/git-commit-horizontal-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/git-commit-horizontal.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Commits</strong></summary>\n<dl>\n<dd>\n<br>\n\nReviewing files that changed from the base of the PR and between 238aa8ae9ec53ed0a70d37df9f0e525daaf62b1e and 0109cd6d4c9bb507577d7bd336c8c261b48c1382.\n\n</dd>\n</dl>\n</details>\n\n<details>\n<summary><strong><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/file-plus-corner-dark.svg\"><img src=\"https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/file-plus-corner.svg\" width=\"16\" height=\"16\" align=\"absmiddle\" alt=\"\"></picture> Files selected for processing: 2</strong></summary>\n<dl>\n<dd>\n<br>\n\n* `src/utils/timing.ts`\n* `test/unit/timing.test.ts`\n\n</dd>\n</dl>\n</details>\n\n**Included review availability:** This review used your included allowance. Your plan provides up to 8 included reviews per hour; 7 remain after this review.\n\n</dd>\n</dl>\n</details>\n</h6>\n\n<!-- recent_review_end -->"
+      },
+      "summary": "coderabbitai[bot] created a comment",
+      "occurredAt": "2026-12-21T08:45:57.000Z",
+      "actor": {
+        "forge": "github",
+        "instance": "github.com",
+        "login": "coderabbitai[bot]",
+        "id": "136622811",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/136622811?",
+        "isBotHint": true
+      },
+      "repo": {
+        "forge": "github",
+        "instance": "github.com",
+        "owner": "h3js",
+        "name": "h3",
+        "externalId": "313641207"
+      },
+      "thread": {
+        "forge": "github",
+        "instance": "github.com",
+        "repo": {
+          "forge": "github",
+          "instance": "github.com",
+          "owner": "h3js",
+          "name": "h3",
+          "externalId": "313641207"
+        },
+        "kind": "pull_request",
+        "number": "1744",
+        "externalId": "PR_kwDOErHI988AAAABYoyRhg"
+      },
+      "threadSnapshot": {
+        "title": "fix(timing): validate metric names before running callbacks",
+        "body": "An invalid metric name caused `withServerTiming()` to execute the measured callback and then reject. Validate the name before starting the measurement so invalid configuration cannot trigger the callback's side effects.\n\nAll 76 timing tests passed, along with TypeScript and changed-file lint and formatting.\r\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Invalid server timing metric names now consistently raise a `TypeError`. When using the timing wrapper, the measured function is not called if the metric name is invalid.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+        "state": "open",
+        "stateRaw": "open",
+        "isDraft": false,
+        "author": {
+          "forge": "github",
+          "instance": "github.com",
+          "login": "obaseyi2",
+          "id": "190392151",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/190392151?v=4",
+          "url": "https://github.com/obaseyi2",
+          "typeRaw": "User",
+          "isBotHint": false
+        },
+        "labels": [
+          {
+            "name": "bug",
+            "colour": "d73a4a",
+            "description": "Something isn't working"
+          }
+        ],
+        "url": "https://github.com/h3js/h3/pull/1744"
+      },
+      "source": "poll",
+      "isPublic": true
+    },
+    {
+      "forge": "github",
+      "instance": "github.com",
+      "id": "24227134003",
+      "kind": "state_change",
+      "kindRaw": "PullRequestEvent.opened",
+      "action": "opened",
+      "actionRaw": "opened",
+      "detail": {
+        "type": "state_change",
+        "state": "open"
+      },
+      "summary": "obaseyi2 opened pull_request",
+      "occurredAt": "2026-12-21T08:45:44.000Z",
+      "actor": {
+        "forge": "github",
+        "instance": "github.com",
+        "login": "obaseyi2",
+        "id": "190392151",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/190392151?",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "github",
+        "instance": "github.com",
+        "owner": "h3js",
+        "name": "h3",
+        "externalId": "313641207"
+      },
+      "thread": {
+        "forge": "github",
+        "instance": "github.com",
+        "repo": {
+          "forge": "github",
+          "instance": "github.com",
+          "owner": "h3js",
+          "name": "h3",
+          "externalId": "313641207"
+        },
+        "kind": "pull_request",
+        "number": "1744"
+      },
+      "threadSnapshot": {
+        "branches": {
+          "head": {
+            "ref": "fix/timing-validate-before-callback",
+            "sha": "0109cd6d4c9bb507577d7bd336c8c261b48c1382",
+            "repo": {
+              "forge": "github",
+              "instance": "github.com",
+              "owner": "obaseyi2",
+              "name": "h3",
+              "externalId": "1455007668"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "238aa8ae9ec53ed0a70d37df9f0e525daaf62b1e"
+          }
+        }
+      },
+      "source": "poll",
+      "isPublic": true
+    },
+    {
+      "forge": "github",
+      "instance": "github.com",
+      "id": "24216288301",
       "kind": "star",
       "action": "created",
       "kindRaw": "WatchEvent.started",
       "actionRaw": "started",
-      "summary": "marcel-neu8 starred the repository",
-      "occurredAt": "2026-12-14T11:21:57.000Z",
+      "summary": "bukitoka starred the repository",
+      "occurredAt": "2026-12-21T06:45:28.000Z",
       "actor": {
         "forge": "github",
         "instance": "github.com",
-        "login": "marcel-neu8",
-        "id": "368257008",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/368257008?",
+        "login": "bukitoka",
+        "id": "47457477",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/47457477?",
         "isBotHint": false
       },
       "repo": {
@@ -183,19 +467,19 @@
     {
       "forge": "github",
       "instance": "github.com",
-      "id": "23381068325",
-      "kind": "star",
+      "id": "24166213578",
+      "kind": "fork",
       "action": "created",
-      "kindRaw": "WatchEvent.started",
-      "actionRaw": "started",
-      "summary": "IamShobe starred the repository",
-      "occurredAt": "2026-12-14T10:55:22.000Z",
+      "kindRaw": "ForkEvent.forked",
+      "actionRaw": "forked",
+      "summary": "Aman4563 forked the repository to Aman4563/h3",
+      "occurredAt": "2026-12-20T17:33:35.000Z",
       "actor": {
         "forge": "github",
         "instance": "github.com",
-        "login": "IamShobe",
-        "id": "31568840",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/31568840?",
+        "login": "Aman4563",
+        "id": "141989801",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/141989801?",
         "isBotHint": false
       },
       "repo": {
@@ -204,6 +488,16 @@
         "owner": "h3js",
         "name": "h3",
         "externalId": "313641207"
+      },
+      "detail": {
+        "type": "fork",
+        "fork": {
+          "forge": "github",
+          "instance": "github.com",
+          "owner": "Aman4563",
+          "name": "h3",
+          "externalId": "1504647248"
+        }
       },
       "source": "poll",
       "isPublic": true
@@ -211,19 +505,18 @@
     {
       "forge": "github",
       "instance": "github.com",
-      "id": "23370980282",
-      "kind": "star",
-      "action": "created",
-      "kindRaw": "WatchEvent.started",
-      "actionRaw": "started",
-      "summary": "milan-net-bak starred the repository",
-      "occurredAt": "2026-12-14T09:17:20.000Z",
+      "id": "30758293780",
+      "kind": "push",
+      "action": "other",
+      "kindRaw": "PushEvent",
+      "summary": "pi0x pushed to main",
+      "occurredAt": "2026-12-18T23:22:16.000Z",
       "actor": {
         "forge": "github",
         "instance": "github.com",
-        "login": "milan-net-bak",
-        "id": "368158617",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/368158617?",
+        "login": "pi0x",
+        "id": "286783767",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?",
         "isBotHint": false
       },
       "repo": {
@@ -232,6 +525,14 @@
         "owner": "h3js",
         "name": "h3",
         "externalId": "313641207"
+      },
+      "detail": {
+        "type": "push",
+        "ref": "refs/heads/main",
+        "before": "d83064361199242a634055a8f35c84a476e15aed",
+        "after": "238aa8ae9ec53ed0a70d37df9f0e525daaf62b1e",
+        "forced": false,
+        "commits": []
       },
       "source": "poll",
       "isPublic": true
@@ -239,19 +540,18 @@
     {
       "forge": "github",
       "instance": "github.com",
-      "id": "23369590677",
-      "kind": "star",
-      "action": "created",
-      "kindRaw": "WatchEvent.started",
-      "actionRaw": "started",
-      "summary": "vortex-zimm starred the repository",
-      "occurredAt": "2026-12-14T09:03:43.000Z",
+      "id": "30757157319",
+      "kind": "push",
+      "action": "other",
+      "kindRaw": "PushEvent",
+      "summary": "pi0 pushed to main",
+      "occurredAt": "2026-12-18T23:09:52.000Z",
       "actor": {
         "forge": "github",
         "instance": "github.com",
-        "login": "vortex-zimm",
-        "id": "368155288",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/368155288?",
+        "login": "pi0",
+        "id": "5158436",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?",
         "isBotHint": false
       },
       "repo": {
@@ -261,89 +561,13 @@
         "name": "h3",
         "externalId": "313641207"
       },
-      "source": "poll",
-      "isPublic": true
-    },
-    {
-      "forge": "github",
-      "instance": "github.com",
-      "id": "23363117347",
-      "kind": "star",
-      "action": "created",
-      "kindRaw": "WatchEvent.started",
-      "actionRaw": "started",
-      "summary": "mmertens-lab starred the repository",
-      "occurredAt": "2026-12-14T07:55:32.000Z",
-      "actor": {
-        "forge": "github",
-        "instance": "github.com",
-        "login": "mmertens-lab",
-        "id": "368128315",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/368128315?",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "github",
-        "instance": "github.com",
-        "owner": "h3js",
-        "name": "h3",
-        "externalId": "313641207"
-      },
-      "source": "poll",
-      "isPublic": true
-    },
-    {
-      "forge": "github",
-      "instance": "github.com",
-      "id": "23361152910",
-      "kind": "star",
-      "action": "created",
-      "kindRaw": "WatchEvent.started",
-      "actionRaw": "started",
-      "summary": "verge-morg starred the repository",
-      "occurredAt": "2026-12-14T07:33:42.000Z",
-      "actor": {
-        "forge": "github",
-        "instance": "github.com",
-        "login": "verge-morg",
-        "id": "368153276",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/368153276?",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "github",
-        "instance": "github.com",
-        "owner": "h3js",
-        "name": "h3",
-        "externalId": "313641207"
-      },
-      "source": "poll",
-      "isPublic": true
-    },
-    {
-      "forge": "github",
-      "instance": "github.com",
-      "id": "23344013048",
-      "kind": "star",
-      "action": "created",
-      "kindRaw": "WatchEvent.started",
-      "actionRaw": "started",
-      "summary": "ben-pelletier starred the repository",
-      "occurredAt": "2026-12-14T03:48:36.000Z",
-      "actor": {
-        "forge": "github",
-        "instance": "github.com",
-        "login": "ben-pelletier",
-        "id": "12487885",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/12487885?",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "github",
-        "instance": "github.com",
-        "owner": "h3js",
-        "name": "h3",
-        "externalId": "313641207"
+      "detail": {
+        "type": "push",
+        "ref": "refs/heads/main",
+        "before": "bb281043873c6e4ab345c6dc9d19f8e18c6ffd24",
+        "after": "3d0a43c09327ae8bd3f289b8e23d642c411efefc",
+        "forced": false,
+        "commits": []
       },
       "source": "poll",
       "isPublic": true
@@ -352,12 +576,12 @@
   "total": 300,
   "cursor": {
     "nextUrl": "https://api.github.com/repositories/313641207/events?per_page=10&page=2",
-    "etag": "W/\"580e695cd52bb24e8a301ce6bb9017c3499cd0be2a7ebb6096c65d1d61bebf2b\""
+    "etag": "W/\"9046eeb8a37dc8109908af484355faf8e3cd25562c7f87261e47770c070e5678\""
   },
-  "etag": "W/\"580e695cd52bb24e8a301ce6bb9017c3499cd0be2a7ebb6096c65d1d61bebf2b\"",
+  "etag": "W/\"9046eeb8a37dc8109908af484355faf8e3cd25562c7f87261e47770c070e5678\"",
   "rateLimit": {
     "limit": 5000,
-    "remaining": 4970,
+    "remaining": 4968,
     "resetAt": "<now>",
     "resource": "core"
   },

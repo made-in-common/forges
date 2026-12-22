@@ -11,36 +11,49 @@
           "name": "h3"
         },
         "kind": "issue",
-        "number": "1694",
-        "externalId": "I_kwDOErHI988AAAABk6Gptg"
+        "number": "1736",
+        "externalId": "I_kwDOErHI988AAAABpFmEDg"
       },
       "kind": "issue",
-      "title": "404 responses cost ~7x a route hit: an `HTTPError` is allocated per miss",
-      "body": "\n## Summary\n\nA missing route is one of the most common outcomes for an HTTP server — probes, bot traffic, stale clients, typos. In h3 it is also one of the most expensive paths, because `prepareResponse` allocates an `HTTPError` per request just to render it:\n\n```ts\nif (val === kNotFound) {\n  val = new HTTPError({\n    status: 404,\n    message: `Cannot find any route matching [${event.req.method}] ${event.url}`,\n  });\n}\n```\n\n`HTTPError` extends `Error`, so V8 captures a stack trace on every construction. That stack is then discarded: the only thing that renders it is `debug`, and the only consumer of the instance is `onError`.\n\n## Measurement\n\nMachine: i5-8300H (4c/8t), Fedora, `powersave` governor. Node v26.12.1.\nMethod: `perf stat -e instructions:u`, N=100,000, min of 3 repeats, minus a `null`-handler control run so the numbers are framework cost only. Requests are pre-built outside the measured region, and before/after runs are interleaved.\n\n| path | instructions / request |\n| --- | --- |\n| static route hit | 8,822 |\n| **404 (no route)** | **64,218** |\n\nThat is **7.3x** the cost of a hit. Constructor alone:\n\n| operation | instructions |\n| --- | --- |\n| `new Error()` | 15,218 |\n| `new HTTPError({ status: 404 })` | 24,260 |\n| `new HTTPError({ status: 404 })` with `Error.stackTraceLimit = 0` | 10,423 |\n\nSo roughly 13,800 instructions per request go into capturing a stack nothing reads.\n\n## Impact\n\nOn a mixed workload of 3% misses, the mixed GET path measures **14,571 instructions/request**, of which ~1,600 is 404 handling.\n\nWire-level, 404-only workload: **18,103 req/s** at 2.76 ms average latency, versus ~30,000 req/s at 1.66 ms for a static hit.\n\n## Suggested fix\n\nWhen neither `debug` nor `onError` is configured, nothing can observe the instance or its stack:\n\n- `debug` renders `error.stack` into the body\n- `onError(error, event)` receives the instance\n- `unhandled` is `undefined` for this error, so it is never logged\n\nIn that case the body can be built directly (`{\"status\":404,\"message\":\"...\"}`, identical bytes), skipping the allocation. `debug` and `onError` keep the current behaviour.\n\nWorking locally: 404 path **18,090 instructions/request (-71.8%)**, mixed GET **-15.6%**, throughput **24,843 req/s (+37.2%)** on Node and **51,058 req/s (+17.9%)** on Bun. Happy to open a PR if that direction is acceptable.\n\n## Reproduction\n\n```bash\n# any app with no matching route\noha -z 5s -c 50 http://127.0.0.1:3000/missing\nperf stat -e instructions:u node app.mjs\n```\n",
+      "title": "feat: preserve validation failure details for server-side error hooks",
+      "body": "### Describe the feature\n\nWhile working on #1730 and #1731 I realized that there's actually another aspect of validation errors that I haven't properly addressed in either PR.\n\nEssentially, there are two separate decisions here:\n\n1. what information the application needs to understand why a request failed validation\n2. what information the application wants to share with the client (crucial for i18n)\n\nFor example, considering the changes proposed in #1730:\n\n```ts\nvalidate: {\n  onError: ({ source, issues }) => ({\n    status: 422,\n    message: \"Invalid input\",\n  }),\n}\n```\n\nI might intentionally not want to expose either `source` or `issues` to the client, but still want to access both from my error reporting middleware, where I also have access to the event, its context, etc.\n\nAt that point though, I've basically discarded that information myself.\n\nThis is actually pretty similar to the reasoning behind #1731, where attaching HTTP metadata to an exception shouldn't implicitly instruct h3 to forward it to the client.\n\nIMO the same reasoning applies here, but the other way around: choosing not to send certain information to the client shouldn't mean losing it server-side either.\n\nIdeally I'd like to be able to do something along the lines of:\n\n```ts\nonError((error, event) => {\n  error.validation?.source\n  error.validation?.issues\n  error.data\n})\n```\n\nWhere the first two are the original validation failure details, independently of how I've customized the error response.\n\nI don't have a particular preference on the API yet. One thing to consider is how this would interact with returning an existing `HTTPError` from `validate.onError`, which we currently preserve as is.\n\nI'd rather keep this separate from both PRs for now and work on it once those are settled. In the meantime I'm going to experiment whatever my mid comes up with into [h3-route-tools](https://github.com/sandros94/h3-route-tools). But as always I think this belongs to h3, not a downstream.\n\n### Additional information\n\n- [x] Would you be willing to help implement this feature?",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
       "author": {
         "forge": "github",
         "instance": "github.com",
-        "login": "0xTanzim",
-        "id": "60542516",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/60542516?v=4",
-        "url": "https://github.com/0xTanzim",
+        "login": "sandros94",
+        "id": "13056429",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/13056429?v=4",
+        "url": "https://github.com/sandros94",
         "typeRaw": "User",
         "isBotHint": false
       },
-      "authorAssociation": "none",
-      "authorAssociationRaw": "NONE",
+      "authorAssociation": "member",
+      "authorAssociationRaw": "MEMBER",
       "assignees": [],
       "reviewers": [],
-      "labels": [],
-      "url": "https://github.com/h3js/h3/issues/1694",
-      "createdAt": "2026-12-03T15:15:57.000Z",
-      "updatedAt": "2026-12-03T15:15:57.000Z",
-      "lastActivityAt": "2026-12-03T15:15:57.000Z",
+      "labels": [
+        {
+          "name": "enhancement",
+          "colour": "a2eeef",
+          "description": "New feature or request"
+        }
+      ],
+      "url": "https://github.com/h3js/h3/issues/1736",
+      "createdAt": "2026-12-16T12:38:11.000Z",
+      "updatedAt": "2026-12-16T12:40:47.000Z",
+      "lastActivityAt": "2026-12-16T12:40:47.000Z",
       "locked": false,
       "commentCount": 0,
+      "issueType": {
+        "id": "IT_kwDODGx6VM4BlHjs",
+        "name": "Feature",
+        "description": "A request, idea, or new functionality",
+        "colour": "blue",
+        "enabled": true
+      },
       "reactions": {
         "total": 0,
         "counts": {}
@@ -48,12 +61,13 @@
     }
   ],
   "cursor": {
-    "nextUrl": "https://api.github.com/repositories/313641207/issues?state=open&sort=created&direction=desc&per_page=3&after=Y3Vyc29yOnYyOpLPAAABojbEvajPAAAAAZIHj-o%3D&page=4",
-    "etag": "W/\"33be5da13cf63062c8050153ed4dab30e1845a0b088e93bf56ee739b745fc593\""
+    "nextUrl": "https://api.github.com/repositories/313641207/issues?state=open&sort=created&direction=desc&per_page=3&after=Y3Vyc29yOnYyOpLPAAABon7cNzjPAAAAAaRZhA4%3D&page=2",
+    "etag": "W/\"fb9679f3c1a26a2ce34690149bf43ec10a54189bc055317a47524cc6225a799e\""
   },
+  "etag": "W/\"fb9679f3c1a26a2ce34690149bf43ec10a54189bc055317a47524cc6225a799e\"",
   "rateLimit": {
     "limit": 60,
-    "remaining": 7,
+    "remaining": 15,
     "resetAt": "<now>",
     "resource": "core"
   }

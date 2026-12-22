@@ -6,19 +6,30 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/pipelines?id=gitlab-org%2Fcli&order_by=id&page=2&per_page=3&ref=main&sort=desc&status=failed>; rel=\"next\", <https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/pipelines?id=gitlab-org%2Fcli&order_by=id&page=1&per_page=3&ref=main&sort=desc&status=failed>; rel=\"first\", <https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/pipelines?id=gitlab-org%2Fcli&order_by=id&page=49&per_page=3&ref=main&sort=desc&status=failed>; rel=\"last\"",
-      "etag": "W/\"13de7114b177df466646f6404abf2076\"",
+      "link": "<https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/pipelines?id=gitlab-org%2Fcli&order_by=id&page=2&per_page=3&ref=main&sort=desc&status=failed>; rel=\"next\", <https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/pipelines?id=gitlab-org%2Fcli&order_by=id&page=1&per_page=3&ref=main&sort=desc&status=failed>; rel=\"first\"",
+      "etag": "W/\"cbb7584e96ea243f556c7465dd6d135a\"",
       "ratelimit-limit": "500",
       "ratelimit-remaining": "450",
-      "ratelimit-reset": "1797282660",
+      "ratelimit-reset": "1797854408",
       "ratelimit-name": "throttle_unauthenticated_api",
-      "x-total": "145",
-      "x-total-pages": "49",
       "x-next-page": "2",
       "x-page": "1",
       "x-per-page": "3"
     },
     "body": [
+      {
+        "id": 3202899322,
+        "iid": 21597,
+        "project_id": 34675721,
+        "sha": "99aabd2074f19fb56faa451e33d891523cc8e21a",
+        "ref": "main",
+        "status": "failed",
+        "source": "push",
+        "created_at": "2026-12-15T15:22:16.494Z",
+        "updated_at": "2026-12-15T15:35:20.070Z",
+        "web_url": "https://gitlab.com/gitlab-org/cli/-/pipelines/3202899322",
+        "name": null
+      },
       {
         "id": 3183949076,
         "iid": 21090,
@@ -43,19 +54,6 @@
         "created_at": "2026-12-11T02:20:34.694Z",
         "updated_at": "2026-12-11T02:32:28.874Z",
         "web_url": "https://gitlab.com/gitlab-org/cli/-/pipelines/3183722651",
-        "name": null
-      },
-      {
-        "id": 3183589703,
-        "iid": 21071,
-        "project_id": 34675721,
-        "sha": "5024a39b5038c5cbd2d43296d4482d3531cc7a19",
-        "ref": "main",
-        "status": "failed",
-        "source": "push",
-        "created_at": "2026-12-11T01:25:53.675Z",
-        "updated_at": "2026-12-11T01:37:23.486Z",
-        "web_url": "https://gitlab.com/gitlab-org/cli/-/pipelines/3183589703",
         "name": null
       }
     ]

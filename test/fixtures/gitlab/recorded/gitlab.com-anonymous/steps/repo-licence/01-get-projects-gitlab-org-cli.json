@@ -6,10 +6,10 @@
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"145064a3e296b3466c25373a05f7187b\"",
+      "etag": "W/\"cc46bfaad7edbd5c33add4e287df1a7e\"",
       "ratelimit-limit": "500",
       "ratelimit-remaining": "496",
-      "ratelimit-reset": "1797282660",
+      "ratelimit-reset": "1797854408",
       "ratelimit-name": "throttle_unauthenticated_api"
     },
     "body": {
@@ -27,7 +27,7 @@
       "http_url_to_repo": "https://gitlab.com/gitlab-org/cli.git",
       "web_url": "https://gitlab.com/gitlab-org/cli",
       "readme_url": "https://gitlab.com/gitlab-org/cli/-/blob/main/README.md",
-      "forks_count": 636,
+      "forks_count": 614,
       "license_url": "https://gitlab.com/gitlab-org/cli/-/blob/main/LICENSE",
       "license": {
         "key": "mit",
@@ -36,9 +36,9 @@
         "html_url": "https://opensource.org/licenses/MIT",
         "source_url": null
       },
-      "avatar_url": "https://gitlab.com/uploads/-/system/project/avatar/34675721/cli-logo.png?v=1797279253",
-      "star_count": 1172,
-      "last_activity_at": "2026-12-14T20:11:18.239Z",
+      "avatar_url": "https://gitlab.com/uploads/-/system/project/avatar/34675721/cli-logo.png?v=1797853880",
+      "star_count": 1179,
+      "last_activity_at": "2026-12-21T11:51:20.474Z",
       "visibility": "public",
       "namespace": {
         "id": 9970,

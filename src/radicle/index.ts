@@ -7,7 +7,7 @@ import type { RadicleBlob, RadicleCommit, RadicleCommitDetail, RadicleComparison
 import { isSha, toFileContent } from '../contents.ts'
 import { defineForgeProvider, perKind, verb } from '../define.ts'
 import { NotFoundError, UnsupportedOperationError } from '../errors.ts'
-import { getManyConcurrently, phased, requireIssueOrPull } from '../utils.ts'
+import { getManyConcurrently, isFirstPage, phased, requireIssueOrPull } from '../utils.ts'
 import { currentRevision, FORGE, toChangedFile, toComment, toCommit, toIssue, toPatch, toRepo, toReviews, toTreeEntry } from './normalise.ts'
 import { RADICLE_EXPLORER, RADICLE_WEB, ridOf } from './web.ts'
 
@@ -84,6 +84,27 @@ function reachable(sha: string, commits: Map<string, RadicleCommit>): Set<string
   return found
 }
 
+/** `page`, with a warning on the first one for each of `filters` and any order but `native` that `query` asks for. */
+function withIgnored<T>(page: Page<T>, query: PageOptions & { sort?: string, direction?: string }, filters: string[], native?: string): Page<T> {
+  const ignored = filters.filter(filter => (query as Record<string, unknown>)[filter] !== undefined)
+  const sorted = (query.sort ?? native) !== native || (query.direction ?? 'desc') !== 'desc'
+  if (!isFirstPage(query.cursor) || (!ignored.length && !sorted)) {
+    return page
+  }
+  return {
+    ...page,
+    warnings: [
+      ...ignored.map(filter => ({ code: 'filter_unsupported' as const, message: `Radicle has no ${filter} filter here; it was ignored` })),
+      ...sorted
+        ? [
+            { code: 'sort_unsupported' as const, message: 'Radicle lists these in its own order' },
+          ]
+        : [],
+      ...page.warnings ?? [],
+    ],
+  }
+}
+
 const ISSUE_STATUS = { open: 'open', closed: 'closed', all: 'all' } as const
 const PATCH_STATUS = {
   open: 'open',
@@ -146,29 +167,25 @@ function setupRadicle({ origin, fetcher, baseUrl }: ProviderContext<RadicleOptio
     }
   }
 
-  async function listRepos(path: string, query: PageOptions, signal?: AbortSignal): Promise<Page<Repo>> {
-    const index = pageIndex(query.cursor)
-    const size = pageSize(query.perPage)
-    const items = await json<RadicleRepository[]>(path, { show: 'all', page: index, perPage: size }, signal)
-    return numbered(items.map(raw => toRepo(origin, raw, webUrl)), index, size)
-  }
-
-  function byOwnerPage(owner: RepoRef, query: OwnerRepoQuery = {}): Promise<Page<Repo>> {
+  async function byOwnerPage(owner: RepoRef, query: OwnerRepoQuery = {}): Promise<Page<Repo>> {
     if (query.visibility === 'private' || query.visibility === 'internal') {
-      return Promise.resolve({ items: [] })
+      return { items: [] }
     }
     if (!owner.owner.startsWith('did:')) {
       throw new UnsupportedOperationError('Radicle lists the repositories of a delegate by its DID, such as did:key:z6Mk…', origin)
     }
-    return listRepos(`/delegates/${owner.owner}/repos`, query, query.signal)
+    const index = pageIndex(query.cursor)
+    const size = pageSize(query.perPage)
+    const items = await json<RadicleRepository[]>(`/delegates/${owner.owner}/repos`, { show: 'all', page: index, perPage: size }, query.signal)
+    return withIgnored(numbered(items.map(raw => toRepo(origin, raw, webUrl)), index, size), query, [])
   }
 
   async function searchReposPage(query: RepoSearchQuery = {}): Promise<Page<Repo>> {
     const index = pageIndex(query.cursor)
     const size = pageSize(query.perPage)
-    const found = await json<Array<{ rid: string }>>('/repos/search', { q: query.queryRaw ?? query.text ?? '', page: index, perPage: size }, query.signal)
+    const found = await json<Array<{ rid: string }>>('/repos/search', { q: query.text ?? '', page: index, perPage: size }, query.signal)
     const items = await Promise.all(found.map(async item => toRepo(origin, await json<RadicleRepository>(`/repos/${item.rid}`, undefined, query.signal), webUrl)))
-    return numbered(items, index, size)
+    return withIgnored(numbered(items, index, size), query, ['owner', 'language'])
   }
 
   /** The id of an issue or patch, a full sha, checked before it goes in a path. */
@@ -237,14 +254,14 @@ function setupRadicle({ origin, fetcher, baseUrl }: ProviderContext<RadicleOptio
   }
 
   /** Issues, then patches, with drafts after the open ones, as httpd lists them apart. */
-  function listPage(repoRef: RepoRef, query: ThreadQuery = {}): Promise<Page<Thread>> {
+  async function listPage(repoRef: RepoRef, query: ThreadQuery = {}): Promise<Page<Thread>> {
     if (query.kind === 'discussion') {
-      return Promise.resolve({
+      return {
         items: [],
         warnings: [
           { code: 'kind_unsupported', message: 'Radicle has no discussions' },
         ],
-      })
+      }
     }
     const state = query.state ?? 'open'
     const phases: Array<(cursor?: { token?: string }) => Promise<Page<Thread>>> = []
@@ -259,7 +276,13 @@ function setupRadicle({ origin, fetcher, baseUrl }: ProviderContext<RadicleOptio
           : [PATCH_STATUS[state]]
       phases.push(...statuses.map(status => (cursor?: { token?: string }) => patchesPage(repoRef, query, status, cursor)))
     }
-    return phased(phases, query.cursor)
+    return withIgnored(await phased(phases, query.cursor), query, [
+      'labels',
+      'author',
+      'assignee',
+      'since',
+      'createdAfter',
+    ], 'created')
   }
 
   /** The comments after the description, which is an issue's first comment. */
@@ -331,16 +354,7 @@ function setupRadicle({ origin, fetcher, baseUrl }: ProviderContext<RadicleOptio
       page: index,
       perPage: size,
     }, query.signal)
-    const page = numbered(items.map(raw => toCommit(origin, repoRef, raw, webUrl)), index, size)
-    const ignored = (['path', 'author'] as const).filter(key => query[key] !== undefined)
-    return ignored.length && !index
-      ? {
-          ...page,
-          warnings: [
-            { code: 'filter_unsupported', message: `Radicle does not filter commits by ${ignored.join(', ')}; those filters were ignored` },
-          ],
-        }
-      : page
+    return withIgnored(numbered(items.map(raw => toCommit(origin, repoRef, raw, webUrl)), index, size), query, ['path', 'author'])
   }
 
   /**

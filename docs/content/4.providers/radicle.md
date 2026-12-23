@@ -63,7 +63,7 @@ httpd only accepts full commit SHAs. The provider resolves branches, tags and `H
 
 httpd reports no merge base. `contents.compare()` finds it by paging through the history of both revisions, 100 commits per request, until the two meet. `threads.commits()` does the same for a patch.
 
-httpd reports no totals. The cursor is a page number, and a listing ends at the first short page. Each page holds at most 100 items.
+httpd reports no totals. The cursor is a page number, and a listing ends at the first short page. Each page holds at most 100 items. httpd can't filter or sort these listings beyond a thread's state and a commit's dates, so any other filter or order is ignored with a warning.
 
 ## Web URLs
 

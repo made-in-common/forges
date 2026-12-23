@@ -1,4 +1,5 @@
 import type { FetchLike } from '../../src/fetch.ts'
+import type { ThreadQuery } from '../../src/model.ts'
 import { describe, expect, it } from 'vitest'
 import { UnsupportedOperationError } from '../../src/errors.ts'
 import { radicle } from '../../src/radicle/index.ts'
@@ -621,5 +622,45 @@ describe('radicle', () => {
     })
 
     expect(thread.lastActivityAt).toEqual(new Date(900_000))
+  })
+
+  it('warns once about the filters and orders httpd has no parameter for', async () => {
+    const issue = {
+      id: 'f'.repeat(40),
+      author,
+      title: 'An issue',
+      state: { status: 'open' },
+      assignees: [],
+      discussion: [],
+      labels: [],
+    }
+    const { forge } = node({
+      [`/api/v1/repos/rad:${repo.name}`]: project,
+      [`/api/v1/repos/rad:${repo.name}/issues`]: [issue],
+      [`/api/v1/repos/rad:${repo.name}/commits`]: [],
+      [`/api/v1/delegates/${did}/repos`]: [],
+      '/api/v1/repos/search': [],
+    })
+    const codes = ({ warnings }: { warnings?: Array<{ code: string }> }) => warnings?.map(({ code }) => code)
+    const threads: ThreadQuery = {
+      kind: 'issue',
+      perPage: 1,
+      labels: ['bug'],
+      since: new Date(0),
+      sort: 'updated',
+    }
+    const first = await forge.threads.list(repo, threads).page()
+
+    expect(codes(first)).toEqual(['filter_unsupported', 'filter_unsupported', 'sort_unsupported'])
+    expect(codes(await forge.threads.list(repo, { ...threads, cursor: first.cursor }).page())).toBeUndefined()
+    expect(codes(await forge.threads.list(repo, { kind: 'issue', sort: 'created', direction: 'desc' }).page())).toBeUndefined()
+    expect(codes(await forge.commits.list(repo, { path: 'src', author: did }).page())).toEqual(['filter_unsupported', 'filter_unsupported'])
+    expect(codes(await forge.search.repos({ text: 'x', owner: did, language: 'Rust' }).page())).toEqual(['filter_unsupported', 'filter_unsupported'])
+    expect(codes(await forge.repos.byOwner({
+      ...origin,
+      owner: did,
+      name: '',
+      kind: 'namespace',
+    }, { sort: 'name' }).page())).toEqual(['sort_unsupported'])
   })
 })

@@ -1000,4 +1000,35 @@ describe('radicle', () => {
       ['z', 'copied', true, undefined],
     ])
   })
+
+  it('keeps a commit message as it was written', async () => {
+    const messages = [
+      ['one two', 'one\ntwo\n\nbody', 'one\ntwo\n\nbody'],
+      ['fix', 'fix the thing', 'fix\n\nfix the thing'],
+      ['fix', '', 'fix'],
+    ]
+    const { forge } = node({
+      [`/api/v1/repos/rad:${repo.name}/commits`]: messages.map(([summary, description]) => ({
+        id: head,
+        author: { name: 'a', email: 'a@example.invalid' },
+        summary,
+        description,
+        parents: [],
+        committer: { name: 'a', email: 'a@example.invalid', time: 1 },
+      })),
+    })
+
+    const { items } = await forge.commits.list(repo, { ref: head }).page()
+
+    expect(items.map(({ message }) => message)).toEqual(messages.map(([, , message]) => message))
+  })
+
+  it('clones over the protocol the node is on', async () => {
+    const forge = radicle({
+      baseUrl: 'http://localhost:8080',
+      fetch: async () => Response.json(project),
+    })
+
+    expect((await forge.repos.get({ ...repo, instance: forge.instance })).cloneUrls?.https).toBe(`http://localhost:8080/${repo.name}.git`)
+  })
 })

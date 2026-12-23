@@ -180,7 +180,7 @@ function setupRadicle({ origin, fetcher, baseUrl }: ProviderContext<RadicleOptio
     const index = pageIndex(query.cursor)
     const size = pageSize(query.perPage)
     const items = await json<RadicleRepository[]>(`/delegates/${owner.owner}/repos`, { show: 'all', page: index, perPage: size }, query.signal)
-    return withIgnored(numbered(items.map(raw => toRepo(origin, raw, webUrl)), index, size), query, [])
+    return withIgnored(numbered(items.map(raw => toRepo(origin, raw, webUrl, nodeUrl)), index, size), query, [])
   }
 
   async function searchReposPage(query: RepoSearchQuery = {}): Promise<Page<Repo>> {
@@ -191,7 +191,7 @@ function setupRadicle({ origin, fetcher, baseUrl }: ProviderContext<RadicleOptio
     const items = await mapConcurrent(found, 4, async ({ rid }) => {
       try {
         return [
-          toRepo(origin, await repo(radicleRepoRef(origin, rid), query.signal), webUrl),
+          toRepo(origin, await repo(radicleRepoRef(origin, rid), query.signal), webUrl, nodeUrl),
         ]
       }
       catch (error) {
@@ -476,7 +476,7 @@ function setupRadicle({ origin, fetcher, baseUrl }: ProviderContext<RadicleOptio
       'webhooks.ingest',
     ],
     repos: {
-      get: verb(true, async (ref, options) => toRepo(origin, await repo(ref, options?.signal), webUrl)),
+      get: verb(true, async (ref, options) => toRepo(origin, await repo(ref, options?.signal), webUrl, nodeUrl)),
       listPage: verb(false, async () => ({ items: [] })),
       byOwnerPage: verb(true, byOwnerPage),
     },

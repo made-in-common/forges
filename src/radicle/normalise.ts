@@ -60,7 +60,7 @@ function toReactions(raw: RadicleReaction[]): ReactionSummary | undefined {
 
 const branchName = (ref: string) => ref.replace(/^refs\/heads\//, '')
 
-export function toRepo(origin: ForgeOrigin, raw: RadicleRepository, webUrl: string): Repo {
+export function toRepo(origin: ForgeOrigin, raw: RadicleRepository, webUrl: string, nodeUrl: string): Repo {
   const project = raw.payloads['xyz.radicle.project']
   const issues = raw.cobs?.issues ?? project?.meta?.issues
   const patches = raw.cobs?.patches ?? project?.meta?.patches
@@ -80,7 +80,7 @@ export function toRepo(origin: ForgeOrigin, raw: RadicleRepository, webUrl: stri
     isArchived: false,
     topics: [],
     url: `${webUrl}/${ridOf(ref)}`,
-    cloneUrls: { https: `https://${origin.instance}/${ref.name}.git` },
+    cloneUrls: { https: `${nodeUrl}/${ref.name}.git` },
     ...issues
       ? { openIssueCount: issues.open }
       : {},
@@ -326,13 +326,19 @@ function signature(person: { name: string, email: string }, seconds?: number): C
   }
 }
 
+function toMessage({ summary, description }: RadicleCommit): string {
+  // httpd joins a wrapped subject into `summary`, and then `description` is the whole message.
+  const [subject = ''] = description.split(/\n\s*\n/)
+  return subject.includes('\n') && subject.trim().replace(/\s+/g, ' ') === summary
+    ? description
+    : [summary, description].filter(Boolean).join('\n\n')
+}
+
 export function toCommit(origin: ForgeOrigin, repo: RepoRef, raw: RadicleCommit, webUrl: string, diff?: RadicleDiff): Commit {
   return {
     ref: { ...origin, repo, sha: raw.id },
     sha: raw.id,
-    message: raw.description
-      ? `${raw.summary}\n\n${raw.description}`
-      : raw.summary,
+    message: toMessage(raw),
     author: signature(raw.author),
     committer: signature(raw.committer, raw.committer.time),
     parents: raw.parents,

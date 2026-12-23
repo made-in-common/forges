@@ -179,8 +179,9 @@ export function toPatch(origin: ForgeOrigin, repo: RepoRef, raw: RadiclePatch, w
   const merge = raw.state.status === 'merged'
     ? raw.merges.find(entry => entry.commit === (raw.state as { commit: string }).commit) ?? raw.merges[0]
     : undefined
+  const reviews = raw.revisions.flatMap(entry => entry.reviews)
   const comments = raw.revisions.flatMap(entry => entry.discussions)
-  const reviewers = participants(origin, raw.revisions.flatMap(entry => entry.reviews.map(review => review.author)))
+  const reviewers = participants(origin, reviews.map(review => review.author))
   return {
     ref,
     kind: 'pull_request',
@@ -217,6 +218,10 @@ export function toPatch(origin: ForgeOrigin, repo: RepoRef, raw: RadiclePatch, w
     participants: participants(origin, [
       raw.author,
       ...comments.map(comment => comment.author),
+      ...reviews.flatMap(review => [
+        review.author,
+        ...review.comments.map(comment => comment.author),
+      ]),
     ]),
     reactions: toReactions(first?.reactions ?? []),
     ...revision
@@ -241,7 +246,8 @@ export function toPatch(origin: ForgeOrigin, repo: RepoRef, raw: RadiclePatch, w
 
 /** What the reviewer's latest review said. */
 function latestVerdict(raw: RadiclePatch, did: string): { state: ReviewState, stateRaw?: string } {
-  const review = raw.revisions.flatMap(revision => revision.reviews).filter(entry => entry.author.id === did).at(-1)
+  // Revisions are in order, but an older one can still get the later review.
+  const [review] = raw.revisions.flatMap(revision => revision.reviews).filter(entry => entry.author.id === did).sort((a, b) => b.timestamp - a.timestamp)
   return review?.verdict
     ? { state: VERDICTS[review.verdict]!, stateRaw: review.verdict }
     : { state: 'commented' }
@@ -266,8 +272,9 @@ export function toComment(origin: ForgeOrigin, thread: ResolvedThreadRef, raw: R
 
 function toReviewComment(origin: ForgeOrigin, thread: ResolvedThreadRef, raw: RadicleComment): ReviewComment {
   const range = raw.location?.new ?? raw.location?.old
+  // `end` is exclusive.
   const line = range && (range.type === 'lines'
-    ? range.range.end
+    ? range.range.end - 1
     : range.line)
   return {
     ref: { ...origin, thread, id: raw.id },

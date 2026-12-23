@@ -750,4 +750,80 @@ describe('radicle', () => {
       base: { ref: 'releases/1.9' },
     })
   })
+
+  it('reads the line, side, latest verdict and participants of reviews', async () => {
+    const id = '7'.repeat(40)
+    const [reviewer, bystander] = [
+      { id: 'did:key:z6MkReviewer' },
+      { id: 'did:key:z6MkBystander' },
+    ]
+    const [revision] = patch(id, 'open').revisions
+    const inline = (digit: string, location: object) => ({
+      ...comment(digit.repeat(40), 20),
+      author: bystander,
+      location: { commit: head, path: 'a.rs', ...location },
+    })
+    const review = (digit: string, verdict: string, timestamp: number, comments: unknown[] = []) => ({
+      id: digit.repeat(40),
+      author: reviewer,
+      verdict,
+      summary: null,
+      comments,
+      timestamp,
+    })
+    const { forge } = node({
+      [`/api/v1/repos/rad:${repo.name}`]: project,
+      [`/api/v1/repos/rad:${repo.name}/patches/${id}`]: {
+        ...patch(id, 'open'),
+        revisions: [
+          {
+            ...revision,
+            reviews: [
+              review('1', 'accept', 90, [
+                inline('3', {
+                  new: {
+                    type: 'lines',
+                    range: { start: 79, end: 80 },
+                  },
+                }),
+                inline('4', {
+                  old: {
+                    type: 'chars',
+                    line: 5,
+                    range: { start: 0, end: 9 },
+                  },
+                }),
+              ]),
+            ],
+          },
+          {
+            ...revision,
+            id: '8'.repeat(40),
+            reviews: [
+              review('2', 'reject', 30),
+            ],
+          },
+        ],
+      },
+    })
+    const ref = {
+      ...origin,
+      repo,
+      kind: 'pull_request',
+      number: id,
+    } as const
+
+    const thread = await forge.threads.get(ref)
+    const reviews = await forge.threads.reviews(ref).page()
+
+    expect(thread.reviewers.map(({ state }) => state)).toEqual(['approved'])
+    expect(thread.participants?.map(({ login }) => login)).toEqual([did, reviewer!.id, bystander!.id])
+    expect(reviews.items.map(({ state }) => state)).toEqual(['approved', 'changes_requested'])
+    expect(reviews.items[0]).toMatchObject({
+      comments: [
+        { line: 79, side: 'right' },
+        { line: 5, side: 'left' },
+      ],
+    })
+  })
 })

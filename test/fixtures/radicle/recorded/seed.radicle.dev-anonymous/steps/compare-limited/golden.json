@@ -1,0 +1,68 @@
+{
+  "base": "3490f3ff11854b170fad38882e69feaf9213dc9b",
+  "head": "0c0d4877593198faa22336a623adfe2b32d84ed1",
+  "aheadBy": 4,
+  "behindBy": 0,
+  "commits": [
+    {
+      "ref": {
+        "forge": "radicle",
+        "instance": "seed.radicle.dev",
+        "repo": {
+          "forge": "radicle",
+          "instance": "seed.radicle.dev",
+          "owner": "rad",
+          "name": "z2UcCU1LgMshWvXj6hXSDDrwB8q8M",
+          "externalId": "rad:z2UcCU1LgMshWvXj6hXSDDrwB8q8M"
+        },
+        "sha": "0c0d4877593198faa22336a623adfe2b32d84ed1"
+      },
+      "sha": "0c0d4877593198faa22336a623adfe2b32d84ed1",
+      "message": "chore: update CHANGELOG for release",
+      "author": {
+        "name": "Lars Wirzenius",
+        "email": "redacted@example.invalid"
+      },
+      "committer": {
+        "name": "Lars Wirzenius",
+        "email": "redacted@example.invalid",
+        "date": "2026-12-18T08:37:13.000Z"
+      },
+      "parents": [
+        "3c3a46c42b92adb51703850f1c56e519b7e66c03"
+      ],
+      "url": "https://radicle.network/nodes/seed.radicle.dev/rad:z2UcCU1LgMshWvXj6hXSDDrwB8q8M/commits/0c0d4877593198faa22336a623adfe2b32d84ed1"
+    },
+    {
+      "ref": {
+        "forge": "radicle",
+        "instance": "seed.radicle.dev",
+        "repo": {
+          "forge": "radicle",
+          "instance": "seed.radicle.dev",
+          "owner": "rad",
+          "name": "z2UcCU1LgMshWvXj6hXSDDrwB8q8M",
+          "externalId": "rad:z2UcCU1LgMshWvXj6hXSDDrwB8q8M"
+        },
+        "sha": "3c3a46c42b92adb51703850f1c56e519b7e66c03"
+      },
+      "sha": "3c3a46c42b92adb51703850f1c56e519b7e66c03",
+      "message": "chore: add Lars and Richard as crate owners on crates.io",
+      "author": {
+        "name": "Lars Wirzenius",
+        "email": "redacted@example.invalid"
+      },
+      "committer": {
+        "name": "Lars Wirzenius",
+        "email": "redacted@example.invalid",
+        "date": "2026-12-16T10:16:19.000Z"
+      },
+      "parents": [
+        "2e6c3150b7c5e22663285ee81f0ee1d66726bc2a"
+      ],
+      "url": "https://radicle.network/nodes/seed.radicle.dev/rad:z2UcCU1LgMshWvXj6hXSDDrwB8q8M/commits/3c3a46c42b92adb51703850f1c56e519b7e66c03"
+    }
+  ],
+  "files": [],
+  "mergeBaseSha": "3490f3ff11854b170fad38882e69feaf9213dc9b"
+}

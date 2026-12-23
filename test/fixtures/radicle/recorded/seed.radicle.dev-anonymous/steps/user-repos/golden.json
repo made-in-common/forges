@@ -1,0 +1,79 @@
+{
+  "items": [
+    {
+      "ref": {
+        "forge": "radicle",
+        "instance": "seed.radicle.dev",
+        "owner": "rad",
+        "name": "z6cFWeWpnZNHh9rUW8phgA3b5yGt",
+        "externalId": "rad:z6cFWeWpnZNHh9rUW8phgA3b5yGt"
+      },
+      "displayName": "radicle-git",
+      "description": "Git libraries for Radicle",
+      "defaultBranch": "main",
+      "visibility": "public",
+      "visibilityRaw": "public",
+      "isFork": false,
+      "isArchived": false,
+      "topics": [],
+      "url": "https://radicle.network/nodes/seed.radicle.dev/rad:z6cFWeWpnZNHh9rUW8phgA3b5yGt",
+      "cloneUrls": {
+        "https": "https://seed.radicle.dev/z6cFWeWpnZNHh9rUW8phgA3b5yGt.git"
+      },
+      "openIssueCount": 1,
+      "openPullCount": 2,
+      "watchers": 20
+    },
+    {
+      "ref": {
+        "forge": "radicle",
+        "instance": "seed.radicle.dev",
+        "owner": "rad",
+        "name": "z254T5p17bdFPmzfDojsdjo4HjpoZ",
+        "externalId": "rad:z254T5p17bdFPmzfDojsdjo4HjpoZ"
+      },
+      "displayName": "radicle-infra",
+      "description": "Radicle Infrastructure as Code (NixOS, OpenTofu, …)",
+      "defaultBranch": "main",
+      "visibility": "public",
+      "visibilityRaw": "public",
+      "isFork": false,
+      "isArchived": false,
+      "topics": [],
+      "url": "https://radicle.network/nodes/seed.radicle.dev/rad:z254T5p17bdFPmzfDojsdjo4HjpoZ",
+      "cloneUrls": {
+        "https": "https://seed.radicle.dev/z254T5p17bdFPmzfDojsdjo4HjpoZ.git"
+      },
+      "openIssueCount": 0,
+      "openPullCount": 2,
+      "watchers": 44
+    },
+    {
+      "ref": {
+        "forge": "radicle",
+        "instance": "seed.radicle.dev",
+        "owner": "rad",
+        "name": "z34pjG7yEuR1m3MGkmQCFQa3mqD1u",
+        "externalId": "rad:z34pjG7yEuR1m3MGkmQCFQa3mqD1u"
+      },
+      "displayName": "radicle-gsoc",
+      "description": "Information and coordination regarding Radicle's participation in Google Summer of Code",
+      "defaultBranch": "main",
+      "visibility": "public",
+      "visibilityRaw": "public",
+      "isFork": false,
+      "isArchived": false,
+      "topics": [],
+      "url": "https://radicle.network/nodes/seed.radicle.dev/rad:z34pjG7yEuR1m3MGkmQCFQa3mqD1u",
+      "cloneUrls": {
+        "https": "https://seed.radicle.dev/z34pjG7yEuR1m3MGkmQCFQa3mqD1u.git"
+      },
+      "openIssueCount": 0,
+      "openPullCount": 1,
+      "watchers": 18
+    }
+  ],
+  "cursor": {
+    "token": "1"
+  }
+}

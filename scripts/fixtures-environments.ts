@@ -37,6 +37,7 @@ const PREFIXES: Record<string, string[]> = {
   'cursor-origin': ['CURSOR_', 'FIXTURE_CURSOR_ORIGIN_'],
   'gitcafe': ['GITCAFE_', 'FIXTURE_GITCAFE_'],
   'upstream': ['UPSTREAM_', 'FIXTURE_UPSTREAM_'],
+  'radicle': ['RADICLE_', 'FIXTURE_RADICLE_'],
 }
 
 /** Variables only write recordings and seeding use: the bot accounts, apart from Tangled's, and the Tangled reviewer. */
@@ -44,13 +45,14 @@ const WRITE_ONLY = /^(?!TANGLED_BOT_)\w*_BOT_|^TANGLED_REVIEWER_/
 /** Variables only read recordings use: the GitHub App. */
 const READ_ONLY = /^GITHUB_APP_/
 
+/** The variables as an env file, or a comment when there are none, as `gh` and the `fixtures` workflow refuse an empty secret. */
 function serialise(env: Record<string, string>): string {
   return Object.entries(env).map(([name, value]) => {
     if (value.includes('"')) {
       throw new Error(`${name} holds a double quote, which .env values here cannot`)
     }
     return `${name}="${value.replaceAll('\n', '\\n')}"`
-  }).join('\n')
+  }).join('\n') || '# No variables'
 }
 
 function gh(args: string[], input?: string): string {

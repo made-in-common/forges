@@ -107,6 +107,7 @@ export interface RadicleRevision {
   description: string
   base: string
   oid: string
+  /** The branches of the revision's author that point at `oid` now, not the one it came from. */
   refs: string[]
   discussions: RadicleComment[]
   reactions: RadicleReaction[]
@@ -124,7 +125,7 @@ export interface RadiclePatch {
     | { status: 'archived' }
     | { status: 'merged', revision: string, commit: string }
   /** `delegates`: the patch asks to merge into the canonical default branch. */
-  target: string
+  target: 'delegates' | { branch: string }
   labels: string[]
   merges: Array<{ author: RadicleAuthor, commit: string, timestamp: number, revision: string }>
   assignees: RadicleAuthor[]

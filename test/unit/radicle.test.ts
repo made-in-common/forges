@@ -708,4 +708,46 @@ describe('radicle', () => {
       ['11', '21'],
     ])
   })
+
+  it('reads the branches of a patch from its author\'s latest revision and its target', async () => {
+    const id = '7'.repeat(40)
+    const [revision] = patch(id, 'open').revisions
+    const { forge } = node({
+      [`/api/v1/repos/rad:${repo.name}`]: project,
+      [`/api/v1/repos/rad:${repo.name}/patches/${id}`]: {
+        ...patch(id, 'open'),
+        target: { branch: 'refs/heads/releases/1.9' },
+        revisions: [
+          revision,
+          {
+            ...revision,
+            id: '8'.repeat(40),
+            oid: 'a'.repeat(40),
+            refs: ['refs/heads/main'],
+          },
+          {
+            ...revision,
+            id: '9'.repeat(40),
+            oid: 'b'.repeat(40),
+            author: { id: 'did:key:z6MkOther' },
+          },
+        ],
+      },
+    })
+
+    const thread = await forge.threads.get({
+      ...origin,
+      repo,
+      kind: 'pull_request',
+      number: id,
+    })
+
+    expect(thread.branches).toMatchObject({
+      head: {
+        ref: `patches/${id}`,
+        sha: 'a'.repeat(40),
+      },
+      base: { ref: 'releases/1.9' },
+    })
+  })
 })

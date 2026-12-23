@@ -55,7 +55,7 @@ Issue and patch ids are Git object ids, with 40 hex characters. Put the id in a 
 
 Open and draft patches both have state `'open'`. Drafts also set `isDraft`. Archived patches are `'closed'`, and merged patches are `'merged'`. With state `'open'`, `threads.list()` returns open patches first, then drafts. httpd keeps drafts apart. State `'closed'` lists archived patches.
 
-Patches have revisions. `threads.files()` and `threads.commits()` read the latest revision against its original base. `threads.reviews()` lists reviews across every revision. Accept maps to `'approved'`, and reject maps to `'changes_requested'`.
+Patches have revisions. `threads.files()` and `threads.commits()` read the merged revision, or else the author's latest, against its original base. Anyone can add a revision to a patch, but only its author's count as the patch's head. `threads.reviews()` lists reviews across every revision. Accept maps to `'approved'`, and reject maps to `'changes_requested'`.
 
 ## Revisions and refs
 

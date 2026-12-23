@@ -163,11 +163,13 @@ const PATCH_STATES: Record<RadiclePatch['state']['status'], ThreadState> = {
   merged: 'merged',
 }
 
-/** The revision a patch is judged by: the merged one, or else the latest. */
+/** The revision a patch is judged by: the merged one, or else its author's latest, as anyone can add a revision. */
 export function currentRevision(raw: RadiclePatch): RadicleRevision | undefined {
-  return raw.state.status === 'merged'
-    ? raw.revisions.find(revision => revision.id === (raw.state as { revision: string }).revision) ?? raw.revisions.at(-1)
-    : raw.revisions.at(-1)
+  const { state } = raw
+  return (state.status === 'merged'
+    ? raw.revisions.find(revision => revision.id === state.revision)
+    : undefined)
+  ?? raw.revisions.findLast(revision => revision.author.id === raw.author.id)
 }
 
 export function toPatch(origin: ForgeOrigin, repo: RepoRef, raw: RadiclePatch, webUrl: string, defaultBranch?: string): Thread {
@@ -220,13 +222,13 @@ export function toPatch(origin: ForgeOrigin, repo: RepoRef, raw: RadiclePatch, w
     ...revision
       ? {
           branches: {
-            head: {
-              ref: revision.refs[0]
-                ? branchName(revision.refs[0])
-                : `patches/${raw.id}`,
-              sha: revision.oid,
+            head: { ref: `patches/${raw.id}`, sha: revision.oid },
+            base: {
+              ref: typeof raw.target === 'string'
+                ? defaultBranch ?? raw.target
+                : branchName(raw.target.branch),
+              sha: revision.base,
             },
-            base: { ref: defaultBranch ?? raw.target, sha: revision.base },
             ...merge
               ? { mergeCommitSha: merge.commit }
               : {},

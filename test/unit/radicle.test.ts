@@ -682,4 +682,30 @@ describe('radicle', () => {
       { code: 'record_unreachable', subject: 'rad:z3gqcJUoA1n9HaHKufZs5FCSGazv5' },
     ])
   })
+
+  it('includes commits made at `since` and `until`', async () => {
+    const { forge, calls } = node({ [`/api/v1/repos/rad:${repo.name}/commits`]: [] })
+
+    await forge.commits.list(repo, {
+      ref: head,
+      since: new Date(10_000),
+      until: new Date(20_000),
+    }).page()
+    await forge.commits.list(repo, {
+      ref: head,
+      since: new Date(10_500),
+      until: new Date(20_500),
+    }).page()
+
+    expect(calls.map((url) => {
+      const { searchParams } = new URL(url)
+      return [
+        searchParams.get('since'),
+        searchParams.get('until'),
+      ]
+    })).toEqual([
+      ['10', '21'],
+      ['11', '21'],
+    ])
+  })
 })

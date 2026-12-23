@@ -369,8 +369,9 @@ function setupRadicle({ origin, fetcher, baseUrl }: ProviderContext<RadicleOptio
     const size = pageSize(query.perPage)
     const items = await json<RadicleCommit[]>(`${repoPath(repoRef)}/commits`, {
       parent,
-      since: query.since && Math.floor(query.since.getTime() / 1000),
-      until: query.until && Math.ceil(query.until.getTime() / 1000),
+      since: query.since && Math.ceil(query.since.getTime() / 1000),
+      // httpd's `until` is exclusive.
+      until: query.until && Math.floor(query.until.getTime() / 1000) + 1,
       page: index,
       perPage: size,
     }, query.signal)

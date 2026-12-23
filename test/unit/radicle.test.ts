@@ -663,4 +663,23 @@ describe('radicle', () => {
       kind: 'namespace',
     }, { sort: 'name' }).page())).toEqual(['sort_unsupported'])
   })
+
+  it('leaves a repository it can\'t read out of a search, with a warning', async () => {
+    const { forge, calls } = node({
+      '/api/v1/repos/search': [
+        { rid: project.rid },
+        { rid: 'rad:z3gqcJUoA1n9HaHKufZs5FCSGazv5' },
+      ],
+      [`/api/v1/repos/rad:${repo.name}`]: project,
+    })
+
+    const page = await forge.search.repos({ text: 'job', perPage: 2 }).page()
+
+    expect(new URL(calls[0]!).searchParams.get('q')).toBe('job')
+    expect(page.items.map(item => item.displayName)).toEqual(['radicle-job'])
+    expect(page.cursor).toBeDefined()
+    expect(page.warnings).toMatchObject([
+      { code: 'record_unreachable', subject: 'rad:z3gqcJUoA1n9HaHKufZs5FCSGazv5' },
+    ])
+  })
 })

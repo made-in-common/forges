@@ -1,5 +1,5 @@
 import type { ProviderContext, ProviderDefinition, ProviderFactoryFunction, ProviderSpec } from '../define.ts'
-import type { BaseOptions, Branch, Comment, Commit, CommitQuery, CompareOptions, Comparison, FileContent, FileOptions, ListOptions, OwnerRepoQuery, Page, PageOptions, Repo, RepoRef, RepoSearchQuery, ResolvedThreadRef, Review, Tag, Thread, ThreadQuery, ThreadRef, TreeEntry, TreeOptions } from '../model.ts'
+import type { BaseOptions, Branch, Comment, Commit, CommitQuery, CompareOptions, Comparison, FileContent, FileOptions, ForgeWarning, ListOptions, OwnerRepoQuery, Page, PageOptions, Repo, RepoRef, RepoSearchQuery, ResolvedThreadRef, Review, Tag, Thread, ThreadQuery, ThreadRef, TreeEntry, TreeOptions } from '../model.ts'
 import type { AnonymousAuth, ForgeOptionsBase, VerbScopes } from '../provider.ts'
 import type { ForgeVerb } from '../supports.ts'
 import type { WebLinks } from '../web.ts'
@@ -7,9 +7,9 @@ import type { RadicleBlob, RadicleCommit, RadicleCommitDetail, RadicleComparison
 import { isSha, toFileContent } from '../contents.ts'
 import { defineForgeProvider, perKind, verb } from '../define.ts'
 import { NotFoundError, UnsupportedOperationError } from '../errors.ts'
-import { getManyConcurrently, isFirstPage, phased, requireIssueOrPull } from '../utils.ts'
+import { degradesToWarning, getManyConcurrently, isFirstPage, mapConcurrent, phased, requireIssueOrPull, toWarning } from '../utils.ts'
 import { currentRevision, FORGE, toChangedFile, toComment, toCommit, toIssue, toPatch, toRepo, toReviews, toTreeEntry } from './normalise.ts'
-import { RADICLE_EXPLORER, RADICLE_WEB, ridOf } from './web.ts'
+import { RADICLE_EXPLORER, RADICLE_WEB, radicleRepoRef, ridOf } from './web.ts'
 
 /** A seed node serves its API to anyone, so there's nothing to sign in with. */
 export type RadicleAuth = AnonymousAuth
@@ -184,8 +184,28 @@ function setupRadicle({ origin, fetcher, baseUrl }: ProviderContext<RadicleOptio
     const index = pageIndex(query.cursor)
     const size = pageSize(query.perPage)
     const found = await json<Array<{ rid: string }>>('/repos/search', { q: query.text ?? '', page: index, perPage: size }, query.signal)
-    const items = await Promise.all(found.map(async item => toRepo(origin, await json<RadicleRepository>(`/repos/${item.rid}`, undefined, query.signal), webUrl)))
-    return withIgnored(numbered(items, index, size), query, ['owner', 'language'])
+    const warnings: ForgeWarning[] = []
+    const items = await mapConcurrent(found, 4, async ({ rid }) => {
+      try {
+        return [
+          toRepo(origin, await repo(radicleRepoRef(origin, rid), query.signal), webUrl),
+        ]
+      }
+      catch (error) {
+        if (query.signal?.aborted || !degradesToWarning(error)) {
+          throw error
+        }
+        warnings.push(toWarning('record_unreachable', error, rid))
+        return []
+      }
+    })
+    const page = {
+      ...numbered(found, index, size),
+      items: items.flat(),
+    }
+    return withIgnored(warnings.length
+      ? { ...page, warnings }
+      : page, query, ['owner', 'language'])
   }
 
   /** The id of an issue or patch, a full sha, checked before it goes in a path. */

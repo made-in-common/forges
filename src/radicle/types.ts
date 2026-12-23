@@ -158,7 +158,7 @@ export interface RadicleTree {
 export interface RadicleBlob {
   binary: boolean
   name: string
-  /** UTF-8 text, or base64 when the bytes are not UTF-8. */
+  /** UTF-8 text, or base64 when the bytes are not UTF-8, whatever `binary` is. */
   content: string
   path: string
   lastCommit: RadicleCommit

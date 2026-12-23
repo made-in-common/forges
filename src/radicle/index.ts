@@ -4,7 +4,7 @@ import type { AnonymousAuth, ForgeOptionsBase, VerbScopes } from '../provider.ts
 import type { ForgeVerb } from '../supports.ts'
 import type { WebLinks } from '../web.ts'
 import type { RadicleBlob, RadicleCommit, RadicleCommitDetail, RadicleComparison, RadicleIssue, RadiclePatch, RadicleRepository, RadicleTree } from './types.ts'
-import { decodeText, isSha } from '../contents.ts'
+import { isSha, toFileContent } from '../contents.ts'
 import { defineForgeProvider, perKind, verb } from '../define.ts'
 import { NotFoundError, UnsupportedOperationError } from '../errors.ts'
 import { getManyConcurrently, phased, requireIssueOrPull } from '../utils.ts'
@@ -94,6 +94,7 @@ const PATCH_STATUS = {
 
 function setupRadicle({ origin, fetcher, baseUrl }: ProviderContext<RadicleOptions, undefined>): ProviderSpec & { web: WebLinks } {
   const webUrl = `${RADICLE_EXPLORER}/nodes/${new URL(baseUrl).host}`
+  const nodeUrl = baseUrl.replace(/\/api\/v1$/, '')
   const web = RADICLE_WEB.links({ baseUrl, instance: origin.instance })
   const repoPath = (repo: RepoRef) => `/repos/${ridOf(repo)}`
 
@@ -295,21 +296,13 @@ function setupRadicle({ origin, fetcher, baseUrl }: ProviderContext<RadicleOptio
 
   async function blob(repoRef: RepoRef, path: string, fileOptions: FileOptions = {}): Promise<FileContent> {
     const sha = await shaOf(repoRef, fileOptions.ref, fileOptions.signal)
-    const encoded = path.replace(/^\//, '').split('/').map(encodeURIComponent).join('/')
-    const raw = await json<RadicleBlob>(`${repoPath(repoRef)}/blob/${sha}/${encoded}`, undefined, fileOptions.signal)
-    const bytes = raw.binary
-      ? Uint8Array.from(atob(raw.content), char => char.charCodeAt(0))
+    const file = `${sha}/${path.replace(/^\//, '').split('/').map(encodeURIComponent).join('/')}`
+    const raw = await json<RadicleBlob>(`${repoPath(repoRef)}/blob/${file}`, undefined, fileOptions.signal)
+    // Bytes that aren't UTF-8 come as base64, and `binary` doesn't say so. Only `/raw` is unambiguous, but it has no 404s.
+    const bytes = raw.binary || /^[\w+/]+={0,2}$/.test(raw.content)
+      ? new Uint8Array(await (await fetcher.raw(`${nodeUrl}/raw/${ridOf(repoRef)}/${file}`, { signal: fileOptions.signal })).arrayBuffer())
       : new TextEncoder().encode(raw.content)
-    const file = { path: raw.path, size: bytes.length, url: `${webUrl}${web.file!(repoRef, raw.path, sha)}` }
-    return fileOptions.as === 'text'
-      ? {
-          ...file,
-          content: raw.binary
-            ? decodeText(bytes, raw.path, origin)
-            : raw.content,
-          encoding: 'utf-8',
-        }
-      : { ...file, content: bytes, encoding: 'binary' }
+    return toFileContent(bytes, { path: raw.path, size: bytes.length, url: `${webUrl}${web.file!(repoRef, raw.path, sha)}` }, fileOptions, origin)
   }
 
   async function treePage(repoRef: RepoRef, treeOptions: TreeOptions = {}): Promise<Page<TreeEntry>> {

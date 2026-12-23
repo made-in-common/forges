@@ -209,22 +209,66 @@ describe('radicle', () => {
     await expect(forge.contents.resolveRef(repo, 'nope')).rejects.toThrow('No canonical ref nope')
   })
 
-  it('decodes a binary blob from base64', async () => {
-    const { forge } = node({
-      [`/api/v1/repos/rad:${repo.name}`]: project,
-      [`/api/v1/repos/rad:${repo.name}/blob/${head}/logo.png`]: {
-        binary: true,
-        name: 'logo.png',
-        path: 'logo.png',
-        content: btoa('\u0089PNG'),
-        lastCommit: {},
+  it.each([
+    [
+      'UTF-8 text',
+      false,
+      'caf\u00E9\n',
+      [0x63, 0x61, 0x66, 0xC3, 0xA9, 0x0A],
+      false,
+    ],
+    [
+      'text that could be base64',
+      false,
+      'abcd',
+      [0x61, 0x62, 0x63, 0x64],
+      true,
+    ],
+    [
+      'Latin-1 text, sent as base64',
+      false,
+      'Y2Fm6Qo=',
+      [0x63, 0x61, 0x66, 0xE9, 0x0A],
+      true,
+    ],
+    [
+      'UTF-8 with a NUL, sent as it is',
+      true,
+      'a\0',
+      [0x61, 0x00],
+      true,
+    ],
+    [
+      'an image, sent as base64',
+      true,
+      'iVBORw==',
+      [0x89, 0x50, 0x4E, 0x47],
+      true,
+    ],
+  ])('reads the bytes of %s', async (_kind, binary, content, bytes, reread) => {
+    const calls: string[] = []
+    const forge = radicle({
+      fetch: async (url) => {
+        const { pathname } = new URL(url)
+        calls.push(pathname)
+        return pathname.startsWith('/raw/')
+          ? new Response(new Uint8Array(bytes))
+          : Response.json({
+              binary,
+              content,
+              name: 'a b',
+              path: 'a b',
+              lastCommit: {},
+            })
       },
     })
 
-    const file = await forge.contents.getFile(repo, 'logo.png')
+    const file = await forge.contents.getFile(repo, 'a b', { ref: head })
 
-    expect(file.encoding).toBe('binary')
-    expect([...file.content as Uint8Array]).toEqual([0x89, 0x50, 0x4E, 0x47])
+    expect([...file.content as Uint8Array]).toEqual(bytes)
+    expect(calls.slice(1)).toEqual(reread
+      ? [`/raw/rad:${repo.name}/${head}/a%20b`]
+      : [])
   })
 
   it('lists the repositories of a delegate by its DID only', async () => {

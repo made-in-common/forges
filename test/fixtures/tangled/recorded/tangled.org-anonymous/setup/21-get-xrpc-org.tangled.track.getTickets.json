@@ -1,0 +1,42 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.tangled.org/xrpc/org.tangled.track.getTickets?uris=at%3A%2F%2Fdid%3Aplc%3Amnfsgqhjrebz5jdw5obnkzt4%2Forg.tangled.track.ticket%2F152"
+  },
+  "response": {
+    "status": 200,
+    "headers": {},
+    "body": {
+      "items": [
+        {
+          "cid": "bafyreiba2kyuqpqk46o3hwqqgqjrpbiatv3rvvep5hifugdxymooraenqa",
+          "uri": "at://did:plc:mnfsgqhjrebz5jdw5obnkzt4/org.tangled.track.ticket/152",
+          "value": {
+            "$type": "org.tangled.track.ticket",
+            "body": {
+              "$type": "org.tangled.markup.markdown",
+              "text": "VS Code's agent host drops the coordinator's self-started turns: replies after background tasks, and scheduled wake-ups (microsoft/vscode#332073, fix in review as #336753). So those updates never reached the maintainer.\n\nUntil that's fixed, the coordinator posts a short comment here whenever a wake-up has news: what merged, what's ready for review, and your next action. Quiet wake-ups post nothing.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)"
+            },
+            "createdAt": "2026-11-10T15:48:49Z",
+            "state": "open",
+            "tangledLabels": [
+              {
+                "$type": "org.tangled.label.defs#labelToken",
+                "key": "epic-devlog"
+              },
+              {
+                "$type": "org.tangled.label.defs#labelToken",
+                "key": "milestone-unknown"
+              }
+            ],
+            "title": {
+              "$type": "org.tangled.markup.markdown#inline",
+              "text": "Coordinator updates"
+            },
+            "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
+          }
+        }
+      ]
+    }
+  }
+}

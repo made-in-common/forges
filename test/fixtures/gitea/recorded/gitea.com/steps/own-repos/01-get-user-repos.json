@@ -37,7 +37,7 @@
         "fork": false,
         "template": false,
         "mirror": false,
-        "size": 58,
+        "size": 143,
         "language": "Markdown",
         "languages_url": "https://gitea.com/api/v1/repos/forges-fixtures/forges-fixtures/languages",
         "html_url": "https://gitea.com/forges-fixtures/forges-fixtures",
@@ -57,7 +57,7 @@
         "default_branch": "main",
         "archived": false,
         "created_at": "2026-10-09T11:48:32Z",
-        "updated_at": "2026-10-11T14:52:08Z",
+        "updated_at": "2026-10-22T20:30:25Z",
         "archived_at": "1970-01-01T00:00:00Z",
         "permissions": {
           "admin": true,
@@ -69,7 +69,8 @@
         "internal_tracker": {
           "enable_time_tracker": true,
           "allow_only_contributors_to_track_time": true,
-          "enable_issue_dependencies": true
+          "enable_issue_dependencies": true,
+          "creation_restriction": "reader"
         },
         "has_wiki": false,
         "has_pull_requests": true,
@@ -91,7 +92,10 @@
         "default_delete_branch_after_merge": false,
         "default_merge_style": "merge",
         "default_update_style": "merge",
+        "squash_merge_commit_message": "PR_BODY",
         "default_allow_maintainer_edit": true,
+        "pull_requests_creation_restriction": "reader",
+        "issues_creation_restriction": "reader",
         "avatar_url": "",
         "internal": false,
         "mirror_interval": "",

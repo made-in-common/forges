@@ -1,27 +1,38 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://api.tangled.org/xrpc/org.tangled.repo.getRepoByRepoDid?repoDid=did%3Aplc%3Axg3dbdjtnxc6thalphhgpmul"
+    "url": "https://api.tangled.org/xrpc/org.tangled.repo.getRepoByRepoDid?repoDid=did%3Aplc%3Amnfsgqhjrebz5jdw5obnkzt4"
   },
   "response": {
     "status": 200,
     "headers": {},
     "body": {
-      "cid": "bafyreicwgzi3cwj5lk55kzwrc2djbijjhoc64rfn4mzswimooin7ayr4da",
+      "cid": "bafyreia6khyfjrszt7igm6kklxud7qwpojb4cyh6lixee6emuvlyrbx57i",
       "defaultBranch": "main",
       "knot": "knot1.tangled.sh",
-      "uri": "at://did:plc:xg3dbdjtnxc6thalphhgpmul/org.tangled.repo.manifest/self",
+      "uri": "at://did:plc:mnfsgqhjrebz5jdw5obnkzt4/org.tangled.repo.manifest/self",
       "value": {
         "$type": "org.tangled.repo.manifest",
         "contributionPolicy": "anyone",
-        "createdAt": "2026-03-08T21:54:13.000000Z",
+        "createdAt": "2026-10-28T16:35:18Z",
         "declaration": {
-          "name": "git-remote-pds",
-          "owner": "did:plc:3nogfd4smhmbrv4wo6kl7zg2"
+          "name": "protokill",
+          "owner": "did:plc:6p6flnao3djlzqjhup2rh5vl"
         },
-        "description": "⚘ use your pds as a git remote if you want to ⚘",
-        "spindle": "did:web:spindle.tangled.network",
-        "x-tngl-editor": "did:plc:3nogfd4smhmbrv4wo6kl7zg2"
+        "description": "cyberpunk mmo roguelike built on atproto",
+        "topics": [
+          "gamedev",
+          "game",
+          "indie",
+          "agentic",
+          "roguelike",
+          "cyberpunk",
+          "atproto",
+          "mmo",
+          "7drl"
+        ],
+        "website": "https://protokill.sh/",
+        "x-tngl-editor": "did:plc:6p6flnao3djlzqjhup2rh5vl"
       }
     }
   }

@@ -103,7 +103,7 @@
         "fast_forward_only"
       ],
       "defaultMergeMethod": "merge",
-      "deleteBranchOnMerge": false,
+      "deleteBranchOnMerge": true,
       "features": {
         "issues": true,
         "pullRequests": true,
@@ -121,7 +121,7 @@
       }
     }
   ],
-  "total": 74,
+  "total": 76,
   "cursor": {
     "nextUrl": "https://gitea.com/api/v1/users/gitea/repos?limit=3&page=2"
   },

@@ -1,918 +1,583 @@
 {
-  "cursor": "1795281128198000",
+  "cursor": "1797271750505000",
   "messages": [
     {
-      "did": "did:plc:lz7756qov72tqdl7otplpfwo",
-      "time_us": 1795281132054241,
-      "cursor": 27435216427,
+      "did": "did:plc:l2lmgv67ikvwsoruxh6vfzdk",
+      "time_us": 1797271750604886,
+      "cursor": 28738079915,
       "kind": "identity",
       "identity": {
-        "did": "did:plc:lz7756qov72tqdl7otplpfwo",
-        "seq": 35759075590,
-        "time": "2026-11-21T17:12:11.866Z"
+        "did": "did:plc:l2lmgv67ikvwsoruxh6vfzdk",
+        "seq": 36490278317,
+        "time": "2026-12-14T18:09:10.414Z"
       }
     },
     {
-      "did": "did:plc:lz7756qov72tqdl7otplpfwo",
-      "time_us": 1795281132075290,
-      "cursor": 27435216433,
-      "kind": "account",
-      "account": {
-        "active": true,
-        "did": "did:plc:lz7756qov72tqdl7otplpfwo",
-        "seq": 35759075591,
-        "time": "2026-11-21T17:12:11.866Z"
+      "did": "did:plc:l2lmngfgs7yqt4mc7tbjkeyu",
+      "time_us": 1797271750605005,
+      "cursor": 28738079931,
+      "kind": "identity",
+      "identity": {
+        "did": "did:plc:l2lmngfgs7yqt4mc7tbjkeyu",
+        "seq": 36490278342,
+        "time": "2026-12-14T18:09:10.498Z"
       }
     },
     {
-      "did": "did:plc:sgvn324bp4ymwpqelqik3m42",
-      "time_us": 1795281132143635,
-      "cursor": 27435216469,
-      "kind": "account",
-      "account": {
-        "active": false,
-        "did": "did:plc:sgvn324bp4ymwpqelqik3m42",
-        "seq": 35759075602,
-        "status": "deleted",
-        "time": "2026-11-21T17:12:11.000000Z"
+      "did": "did:plc:l2lmd32biwdvhreskburku5q",
+      "time_us": 1797271750683976,
+      "cursor": 28738079962,
+      "kind": "identity",
+      "identity": {
+        "did": "did:plc:l2lmd32biwdvhreskburku5q",
+        "seq": 36490278371,
+        "time": "2026-12-14T18:09:10.508Z"
       }
     },
     {
-      "did": "did:plc:4gz5bnlcchmi22lwgkvraofj",
-      "time_us": 1795281752372077,
-      "cursor": 27435511187,
+      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
+      "time_us": 1797271777086498,
+      "cursor": 28738212163,
       "kind": "commit",
       "commit": {
-        "rev": "3n2tmhluonj22",
+        "rev": "3n4njsxaejq22",
+        "operation": "create",
+        "collection": "org.tangled.review.patch",
+        "rkey": "bafyreifigoafxazebnhuyyxbhaocsfzm34mbp7mk46ompuxv2p4jkzpoua",
+        "record": {
+          "$type": "org.tangled.review.patch",
+          "base": {
+            "$type": "org.tangled.git.oid",
+            "oid": "db57b99bbf6f51bb00edd74731989c604b079d93"
+          },
+          "createdAt": "2026-12-14T18:09:36Z",
+          "head": {
+            "$type": "org.tangled.git.oid",
+            "oid": "694395e32bdd2522079250947fd1770be3439f5b"
+          },
+          "source": {
+            "$type": "org.tangled.review.patch#source",
+            "branch": "feat/hit-model",
+            "repo": "did:plc:mnfsgqhjrebz5jdw5obnkzt4"
+          },
+          "ticket": "2853",
+          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
+        },
+        "cid": "bafyreifigoafxazebnhuyyxbhaocsfzm34mbp7mk46ompuxv2p4jkzpoua"
+      }
+    },
+    {
+      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
+      "time_us": 1797271777184486,
+      "cursor": 28738212206,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n4njsxdl6e22",
+        "operation": "create",
+        "collection": "org.tangled.review.patch",
+        "rkey": "bafyreicn3jvsgmsizc5ciwprzha4obj2zyxizeugnyaz2n3n5gsfunjlc4",
+        "record": {
+          "$type": "org.tangled.review.patch",
+          "base": {
+            "$type": "org.tangled.git.oid",
+            "oid": "e50e44ec975f2944b323e004331950a8b11c868e"
+          },
+          "createdAt": "2026-12-14T18:09:36Z",
+          "head": {
+            "$type": "org.tangled.git.oid",
+            "oid": "fce1833e8274d591066fc13fac0afd6357dda3ff"
+          },
+          "source": {
+            "$type": "org.tangled.review.patch#source",
+            "branch": "docs/gauges",
+            "repo": "did:plc:mnfsgqhjrebz5jdw5obnkzt4"
+          },
+          "ticket": "2967",
+          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
+        },
+        "cid": "bafyreicn3jvsgmsizc5ciwprzha4obj2zyxizeugnyaz2n3n5gsfunjlc4"
+      }
+    },
+    {
+      "did": "did:plc:jj6ajj6duxnlthwtnob4qyuv",
+      "time_us": 1797271798493863,
+      "cursor": 28738223642,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n4njtlp3yf22",
+        "operation": "create",
+        "collection": "org.tangled.feed.reaction",
+        "rkey": "3n4njtlofshhr",
+        "record": {
+          "$type": "org.tangled.feed.reaction",
+          "createdAt": "2026-12-14T18:09:58Z",
+          "reaction": "❤️",
+          "subject": {
+            "$type": "com.atproto.repo.strongRef",
+            "cid": "bafyreifd5vsrh6gfhedge23citpc2ujsugzce2i5u3456fq4pruljcbd2e",
+            "uri": "at://did:plc:jj6ajj6duxnlthwtnob4qyuv/org.tangled.feed.comment/3n4nj7dwulxhr"
+          },
+          "x-tngl-editor": "did:plc:opkzqnnibclv3nt7rcksgj3p"
+        },
+        "cid": "bafyreib37s4b4ktyssimwtrak57q7o63thwnkadtbaqzy3hsfmrpjvkvsa"
+      }
+    },
+    {
+      "did": "did:plc:cnmfv3pj766lqkqoj2poz6zr",
+      "time_us": 1797271900184008,
+      "cursor": 28738427990,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n4njwm4ogl22",
         "operation": "create",
         "collection": "org.tangled.track.ticket",
-        "rkey": "11",
+        "rkey": "144",
         "record": {
           "$type": "org.tangled.track.ticket",
-          "body": {
-            "$type": "org.tangled.markup.markdown",
-            "text": "Implements iPhone Duo (foldable / dual-panel) support (resolving #9).\n\n### Changes\n- **Orientation support** (`project.yml`, `Resources/Info.plist`): Added `UIInterfaceOrientationLandscapeLeft` and `UIInterfaceOrientationLandscapeRight` alongside `UIInterfaceOrientationPortrait` so the unfolded inner display (`951×669pt`) and landscape orientation are supported.\n- **Hinge pose observation** (`Support/HingeObserver.swift`): Added `HingeObserver` and `HingeReaderView` using `UIHingeInteraction` (`iOS 27.1+`, guarded with `#available(iOS 27.1, *)`) to track `.closed`, `.partiallyOpen`, and `.fullyOpen` hinge states.\n- **Adaptive layouts** (`ListeningView.swift`, `SignInView.swift`):\n  - `ListeningView` switches to a two-column `insetGrouped` layout on wide/unfolded displays (`width >= 600`, `.regular` horizontal size class, or unfolded hinge posture), placing the listening control and `Just heard` on the left and `Heard recently` on the right, while preserving the single-column layout on the closed outer display (`466×678pt`).\n  - `SignInView` constrains the form to `maxWidth: 560` centered on wide/unfolded displays so fields and buttons do not stretch edge-to-edge.\n- **Active-scene OAuth anchor** (`Auth/OAuthBrowser.swift`): `presentationAnchor(for:)` prefers the `.foregroundActive` `UIWindowScene`'s key window.\n\n### Verification\n- `swift test` in `StamperCore/` — all 90 tests pass.\n- Built and verified on the `iPhone Duo` simulator (`iOS 27.2`, `iPhone19,4`) across `closed` (`466×678pt`, `1398×2034 @3x`), `open` (`951×669pt`, `2853×2007 @3x`), and `half-open` (`132.5°`) poses:\n  - Atmosphere OAuth sign-in (`chromextensiontest.bsky.social`) and callback redirect into `ListeningView`.\n  - Microphone permission prompt and active listening state.\n  - `Settings` sheet presentation and dismissal in unfolded mode."
-          },
-          "createdAt": "2026-11-21T17:22:32Z",
+          "createdAt": "2026-12-14T18:11:39Z",
           "state": "open",
           "targetBranch": "main",
           "title": {
             "$type": "org.tangled.markup.markdown#inline",
-            "text": "Add iPhone Duo support (#9)"
+            "text": "feat(sync): add Postgame as a follow sync app"
           },
-          "x-tngl-editor": "did:plc:lmkzmvv6sdxntwtyxpg7fqqq"
+          "x-tngl-editor": "did:plc:uqcea5w4fzgobiuqx5codtvu"
         },
-        "cid": "bafyreihf7m67l6nwntfnqt4q6ejstoh2jvvobqdn63pyjtxesikn6katdi"
+        "cid": "bafyreibxczk22ccp7bhzyu5f3y6xlbzc65is72p326z2q2kcoipir6eyqq"
       }
     },
     {
-      "did": "did:plc:4gz5bnlcchmi22lwgkvraofj",
-      "time_us": 1795281753054895,
-      "cursor": 27435511442,
+      "did": "did:plc:cnmfv3pj766lqkqoj2poz6zr",
+      "time_us": 1797271900684063,
+      "cursor": 28738428204,
       "kind": "commit",
       "commit": {
-        "rev": "3n2tmhmj76z22",
+        "rev": "3n4njwn6axo22",
         "operation": "create",
         "collection": "org.tangled.review.patch",
-        "rkey": "bafyreibcppg4hxycbhariu5hxukw3r47obm767shgz4j6cxrmzdyabx33e",
+        "rkey": "bafyreigjsbsrc4xepot6xmheyupg3brh5ooo54uogovwxantg5lkyxoymm",
         "record": {
           "$type": "org.tangled.review.patch",
           "base": {
-            "oid": "dae1e82d0356ed07b8fe37f56cf4a4c0d1196841"
+            "$type": "org.tangled.git.oid",
+            "oid": "a259e9be5bb2802acd39814aa8fc175ae501d358"
           },
-          "createdAt": "2026-11-21T17:22:32Z",
+          "createdAt": "2026-12-14T18:11:40Z",
           "head": {
-            "oid": "c64fcd1979fc388aa1ad56c1b372f08a59a4e14f"
+            "$type": "org.tangled.git.oid",
+            "oid": "990266c7b26f5727a561cc86b4de8f206af24ec0"
           },
           "source": {
-            "branch": "feat/iphone-duo-support",
-            "repo": "did:plc:5wh2ntr3wkgsadrwtkimmz3w"
+            "$type": "org.tangled.review.patch#source",
+            "branch": "feat/postgame-follow-sync",
+            "repo": "did:plc:cnmfv3pj766lqkqoj2poz6zr"
           },
-          "ticket": "11",
-          "x-tngl-editor": "did:plc:lmkzmvv6sdxntwtyxpg7fqqq"
+          "ticket": "144",
+          "x-tngl-editor": "did:plc:uqcea5w4fzgobiuqx5codtvu"
         },
-        "cid": "bafyreibcppg4hxycbhariu5hxukw3r47obm767shgz4j6cxrmzdyabx33e"
+        "cid": "bafyreigjsbsrc4xepot6xmheyupg3brh5ooo54uogovwxantg5lkyxoymm"
       }
     },
     {
-      "did": "did:plc:4gz5bnlcchmi22lwgkvraofj",
-      "time_us": 1795282204954294,
-      "cursor": 27435726375,
+      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
+      "time_us": 1797271907582935,
+      "cursor": 28738431904,
       "kind": "commit",
       "commit": {
-        "rev": "3n2tmv3inof22",
-        "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreic3ri4dp7oml6maojqvoy6il7k2zqbdyqznyiyivq6i6n7dzz3mg4",
-        "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "oid": "dae1e82d0356ed07b8fe37f56cf4a4c0d1196841"
-          },
-          "createdAt": "2026-11-21T17:30:04Z",
-          "head": {
-            "oid": "a1749f88a64eba72ff9787026c47e7e945ea8939"
-          },
-          "source": {
-            "branch": "feat/iphone-duo-support",
-            "repo": "did:plc:5wh2ntr3wkgsadrwtkimmz3w"
-          },
-          "ticket": "11",
-          "x-tngl-editor": "did:plc:lmkzmvv6sdxntwtyxpg7fqqq"
-        },
-        "cid": "bafyreic3ri4dp7oml6maojqvoy6il7k2zqbdyqznyiyivq6i6n7dzz3mg4"
-      }
-    },
-    {
-      "did": "did:plc:4gz5bnlcchmi22lwgkvraofj",
-      "time_us": 1795282317253404,
-      "cursor": 27435781249,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tmygmssq22",
+        "rev": "3n4njwto2no22",
         "operation": "create",
         "collection": "org.tangled.feed.comment",
-        "rkey": "3n2tmygmhyjrw",
+        "rkey": "3n4njwtn2wmhr",
         "record": {
           "$type": "org.tangled.feed.comment",
           "body": {
             "$type": "org.tangled.markup.markdown",
-            "text": "@mmatt.net What do you think about the unfolded iPhone Duo UI layout (two-column split for Status + Heard recently with spacing across the hinge, inline nav bar, and centered sign-in form)?"
+            "text": "13:11 ET: 88 commits today (ET). Landed 2971; hit model 2853 approved again; tutorial messages 2964 in the queue; 2972 (floor-stack removal) sent back for a microslice test. Gauges design note PR#2967 settled with the maintainer (names, palettes, one-way feeding)."
           },
-          "createdAt": "2026-11-21T17:31:57Z",
+          "createdAt": "2026-12-14T18:11:47Z",
           "subject": {
-            "cid": "bafyreihf7m67l6nwntfnqt4q6ejstoh2jvvobqdn63pyjtxesikn6katdi",
-            "uri": "at://did:plc:4gz5bnlcchmi22lwgkvraofj/org.tangled.track.ticket/11"
+            "$type": "com.atproto.repo.strongRef",
+            "cid": "bafyreiba2kyuqpqk46o3hwqqgqjrpbiatv3rvvep5hifugdxymooraenqa",
+            "uri": "at://did:plc:mnfsgqhjrebz5jdw5obnkzt4/org.tangled.track.ticket/152"
           },
-          "x-tngl-editor": "did:plc:lmkzmvv6sdxntwtyxpg7fqqq"
+          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
         },
-        "cid": "bafyreihjnll7f4z6c7vwkbrtu445xraqukfrius5nsf4fqlfliuzbbmlvm"
+        "cid": "bafyreiajzxiouyryoewpai4d7klkybqwkyf6fxylmo4lbvqpmbojnmfdou"
       }
     },
     {
-      "did": "did:plc:4gz5bnlcchmi22lwgkvraofj",
-      "time_us": 1795282542652955,
-      "cursor": 27435886541,
+      "did": "did:plc:xtz34eivhh2bcj7pgvoipkn5",
+      "time_us": 1797272032584140,
+      "cursor": 28738513364,
       "kind": "commit",
       "commit": {
-        "rev": "3n2tn75iq5o22",
+        "rev": "3n4nk2kwsqc22",
+        "operation": "create",
+        "collection": "org.tangled.feed.comment",
+        "rkey": "3n4nk2kwfuzua",
+        "record": {
+          "$type": "org.tangled.feed.comment",
+          "body": {
+            "$type": "org.tangled.markup.markdown",
+            "text": "CI ✓ `afeb9bc8e57f`: checks and machines built. [run](https://github.com/lassulus/superconfig/actions/runs/49356369256)"
+          },
+          "createdAt": "2026-12-14T18:13:52Z",
+          "subject": {
+            "$type": "com.atproto.repo.strongRef",
+            "cid": "bafyreie3goxza5ckgrubrhqroljgfgewevv4vxcse6qymrzr5dtlxu4kb4",
+            "uri": "at://did:plc:xtz34eivhh2bcj7pgvoipkn5/org.tangled.track.ticket/619"
+          },
+          "x-tngl-editor": "did:plc:vhearieesyugq7ortfgncciv"
+        },
+        "cid": "bafyreicoooprmuieou6sjhzrbxcw4ou6keliasibqzsnttwsd3ivdm4hyy"
+      }
+    },
+    {
+      "did": "did:plc:xtz34eivhh2bcj7pgvoipkn5",
+      "time_us": 1797272048483070,
+      "cursor": 28738521807,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n4nk324th222",
         "operation": "update",
-        "collection": "org.tangled.feed.comment",
-        "rkey": "3n2tmygmhyjrw",
-        "record": {
-          "$type": "org.tangled.feed.comment",
-          "body": {
-            "$type": "org.tangled.markup.markdown",
-            "text": "@mmatt.net What do you think about the unfolded iPhone Duo UI layout (two-column split for Status + Heard recently)?"
-          },
-          "createdAt": "2026-11-21T17:31:57Z",
-          "subject": {
-            "cid": "bafyreihf7m67l6nwntfnqt4q6ejstoh2jvvobqdn63pyjtxesikn6katdi",
-            "uri": "at://did:plc:4gz5bnlcchmi22lwgkvraofj/org.tangled.track.ticket/11"
-          },
-          "x-tngl-editor": "did:plc:lmkzmvv6sdxntwtyxpg7fqqq"
-        },
-        "cid": "bafyreiflsnjlfloaveb5tjr4mhhftjwsblf5juqepvnh65hk7nd66veocq"
-      }
-    },
-    {
-      "did": "did:plc:xg3dbdjtnxc6thalphhgpmul",
-      "time_us": 1795282876889708,
-      "cursor": 27436045401,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tnj47mg322",
-        "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreif74olly2lm6nnpbelqtahku6ucevbopjbgzkkrf47q3hhl3cfsvi",
-        "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "oid": "f1cf329d3f7f898fd0ea9e3c81fb8bb0a72637e2"
-          },
-          "createdAt": "2026-11-21T17:41:16Z",
-          "head": {
-            "oid": "5af3b006a1a95b5bdf928231fad2e195cfae4466"
-          },
-          "source": {
-            "branch": "unit/grp-g4-keyring",
-            "repo": "did:plc:k4sjw2vb7n6ykh5zwzozoiz6"
-          },
-          "ticket": "17",
-          "x-tngl-editor": "did:plc:qfngkejlw4ghji2myc73hbdh"
-        },
-        "cid": "bafyreif74olly2lm6nnpbelqtahku6ucevbopjbgzkkrf47q3hhl3cfsvi"
-      }
-    },
-    {
-      "did": "did:plc:b3nregwt745h6xytpqmmavpi",
-      "time_us": 1795283017852979,
-      "cursor": 27436165989,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tnncq7fo22",
-        "operation": "create",
         "collection": "org.tangled.track.ticket",
-        "rkey": "176",
+        "rkey": "619",
         "record": {
           "$type": "org.tangled.track.ticket",
           "body": {
             "$type": "org.tangled.markup.markdown",
-            "text": "The microvm workflows resolved `github:nixos/nixpkgs/nixos-unstable` during spindle setup, which calls api.github.com anonymously from the shared runner IP and fails with 403 once that quota is gone; deploy-microvm has not published an image since. Floating via `https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz` keeps unstable without touching GitHub. test-postgres.yml runs on this PR on the same engine, so a green run proves the ref."
+            "text": "Proton's winebus finds gamepads through SDL (run.sh sets SDL_JOYSTICK_DISABLE_UDEV=1 for it), but steam-run has no libSDL2, so no pad reached the game on atlas (Sunshine's virtual Xbox pad existed, winedevice never opened it).\n\nBuilt: the FHS now has libSDL2-2.0.so.0 (sdl2-compat). NOT tested yet: a pad actually reaching the game; that needs atlas deployed and the game restarted."
           },
-          "createdAt": "2026-11-21T17:43:37Z",
+          "createdAt": "2026-12-14T18:07:59Z",
+          "state": "completed",
+          "targetBranch": "master",
+          "title": {
+            "$type": "org.tangled.markup.markdown#inline",
+            "text": "pkgs.victory-xmem: SDL2 in the Steam FHS, for gamepads"
+          },
+          "x-tngl-editor": "did:plc:6nk6tk76up7254wawocoekjr"
+        },
+        "cid": "bafyreigjptgop4fgyvegly2nlubnmw7sgfa5xsqqk2ssajzbnyqvmk7gqm"
+      }
+    },
+    {
+      "did": "did:plc:hvpjiwnutiheyy2353helncq",
+      "time_us": 1797272065583506,
+      "cursor": 28738668946,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n4nk3khkdv22",
+        "operation": "create",
+        "collection": "org.tangled.track.ticket",
+        "rkey": "42",
+        "record": {
+          "$type": "org.tangled.track.ticket",
+          "body": {
+            "$type": "org.tangled.markup.markdown",
+            "text": "Addresses all 14 P1/P2 findings from independent review by GPT-6.3 Astra across PRs #32-#41 (`b8f37f5..806d458`).\n\n### P1 fixes\n- **Filter enforcement predicates (`sqlkeeper/assumptions.py`):** Boolean conjunction/disjunction (`AND`/`OR`/`NOT`) analysis, rejecting self-comparisons (`tenant = tenant`, `tenant - tenant = 0`, `tenant IN (tenant, 1)`), nested Boolean wrappers (`(tenant = 1 OR TRUE) = TRUE`), correlated scalar/set subqueries on either side (`tenant IN (SELECT tenant)`, `o.tenant - (SELECT o.tenant) = 0`), and ungrouped/empty-grouping-set `EXISTS` aggregates (`SELECT COUNT(*)`, `GROUP BY ()`).\n- **CTE column lists, UNION ordinals & DuckDB star modifiers (`sqlkeeper/assumptions.py`):** Resolves explicit CTE/derived-table alias column lists by ordinal, aligns positional `UNION` branches against leftmost outputs, handles pure DuckDB `UNION [ALL] BY NAME` by name (conservatively rejecting mixed `BY NAME` + positional chains), and honors DuckDB `SELECT * REPLACE / EXCLUDE / RENAME`.\n- **SEMI / ANTI JOIN handling (`sqlkeeper/assumptions.py`):** Includes right-hand `SEMI`/`ANTI` join tables in scope evaluation and prevents `ANTI JOIN ... ON` from crediting predicates on its preserved left side.\n- **MCP metadata tool conflicts (`sqlkeeper/backends/mcp_proxy.py`, `sqlkeeper/mcp_server.py`):** Rejects `schema_tool` / `list_tables_tool` aliasing `query_tool` statically and post-resolution.\n- **Injected SQLAlchemy engines & SQLite URI detection (`sqlkeeper/backends/direct.py`):** Attaches read-only listeners on injected real `Engine` instances using the engine's actual `url` (rejecting explicit scheme conflicts, ignoring unapplied `connect_args`), and requires both `uri=true` and a `file:` URI scheme (with exact `:memory:` or `mode=memory`) before treating a SQLite DSN as in-memory.\n- **Trino integration fixture isolation (`tests/integration/test_engines.py`):** Uses unique per-run schema/table names, drops only objects actually created by the run, and attaches cleanup failures via `add_note()` when a primary failure exists.\n\n### P2 fixes\n- Unwraps MCP v2 `structured_content == {\"result\": <list|dict|str>}` for typed list/dict tool returns (`sqlkeeper/backends/mcp_proxy.py`).\n- Strictly parses DuckDB `?read_only=` via `_parse_bool` with `keep_blank_values=True`, rejecting blank/whitespace/unknown values (`sqlkeeper/backends/direct.py`).\n- Rejects `--dry-run` without `--from-db` or combined with local source seeders (`sqlkeeper/cli.py`).\n- Preserves unselected previously-seeded table subsections on filtered `--from-db` reseeds (`sqlkeeper/knowledge/seeder.py`).\n- Passes `TANGLED_REF` directly to `scripts/verify_release_tag.py` in `.tangled/workflows/release.yml`.\n- Serializes shared `StaticPool` SQLite executions across multiple `DirectBackend` instances via a pool-keyed `WeakKeyDictionary` lock (`sqlkeeper/backends/direct.py`).\n- Requires `math.isfinite()` for `query_timeout_seconds` in `Config` and `DirectBackend`.\n\nReviewed and approved by GPT-6.3 Astra (`d29e713`)."
+          },
+          "createdAt": "2026-12-14T18:14:25Z",
           "state": "open",
           "targetBranch": "main",
           "title": {
             "$type": "org.tangled.markup.markdown#inline",
-            "text": "ci: float nixpkgs via the channel tarball to dodge github api rate limits"
+            "text": "Address independent review findings across P1 batch (PRs #32-#41)"
           },
-          "x-tngl-editor": "did:plc:r5bee2hexwjtmhkfmfu2tphx"
+          "x-tngl-editor": "did:plc:cparfwjkkdr42ctu4y4umj7k"
         },
-        "cid": "bafyreidvco4exiisabdlz7leiphq4o6rvgmexidbwbg6wtjsuj755ghpde"
+        "cid": "bafyreig6b6pgl4o2pr2scjsu2hghid622wbno6qk7y76lnehoa6oh5ctn4"
       }
     },
     {
-      "did": "did:plc:b3nregwt745h6xytpqmmavpi",
-      "time_us": 1795283018355982,
-      "cursor": 27436166200,
+      "did": "did:plc:hvpjiwnutiheyy2353helncq",
+      "time_us": 1797272065894779,
+      "cursor": 28738669111,
       "kind": "commit",
       "commit": {
-        "rev": "3n2tnndawhq22",
+        "rev": "3n4nk3krmm522",
         "operation": "create",
         "collection": "org.tangled.review.patch",
-        "rkey": "bafyreiaypp3f6meh63kiiucmbetayodjgkgp6zvkjanm3zv4pmmzdgu2we",
+        "rkey": "bafyreie2s5ckovtibbpwufcw2yfkiulkamn3g4zywxdlz6e7h54hc2pnfy",
         "record": {
           "$type": "org.tangled.review.patch",
           "base": {
-            "oid": "7648bcb3b6eaaa789a211b8056cc2750fa21bf4c"
+            "$type": "org.tangled.git.oid",
+            "oid": "9e6ecb523eb2c897c0059f26b16e649a2010aba8"
           },
-          "createdAt": "2026-11-21T17:43:38Z",
+          "createdAt": "2026-12-14T18:14:25Z",
           "head": {
-            "oid": "071003d0a91d6c275ca10f70bda6ec25f3064a66"
+            "$type": "org.tangled.git.oid",
+            "oid": "d29e71333f87550683ac0f806f7a2613b0e48cb2"
           },
           "source": {
-            "branch": "fix/nixpkgs-channel-tarball",
-            "repo": "did:plc:b3nregwt745h6xytpqmmavpi"
+            "$type": "org.tangled.review.patch#source",
+            "branch": "fix/review-p1-batch-findings",
+            "repo": "did:plc:hvpjiwnutiheyy2353helncq"
           },
-          "ticket": "176",
-          "x-tngl-editor": "did:plc:r5bee2hexwjtmhkfmfu2tphx"
+          "ticket": "42",
+          "x-tngl-editor": "did:plc:cparfwjkkdr42ctu4y4umj7k"
         },
-        "cid": "bafyreiaypp3f6meh63kiiucmbetayodjgkgp6zvkjanm3zv4pmmzdgu2we"
+        "cid": "bafyreie2s5ckovtibbpwufcw2yfkiulkamn3g4zywxdlz6e7h54hc2pnfy"
       }
     },
     {
-      "did": "did:plc:hwdjucqfadjzmonr5oafsdok",
-      "time_us": 1795283296594517,
-      "cursor": 27436299752,
+      "did": "did:plc:hvpjiwnutiheyy2353helncq",
+      "time_us": 1797272103784631,
+      "cursor": 28738688817,
       "kind": "commit",
       "commit": {
-        "rev": "3n2tnvmhvhf22",
+        "rev": "3n4nk4ovmte22",
         "operation": "update",
         "collection": "org.tangled.track.ticket",
-        "rkey": "8",
+        "rkey": "42",
         "record": {
           "$type": "org.tangled.track.ticket",
           "body": {
             "$type": "org.tangled.markup.markdown",
-            "text": "Hi! Cool project. Dark themes are difficult for me to read during the day and I would like to request a light theme. I would be happy to implement this myself. It does not look like this should be too difficult with a media query and there aren't very many hardcoded colors outside of the `:root` variables."
+            "text": "Addresses all 14 P1/P2 findings from independent review by GPT-6.3 Astra across PRs #32-#41 (`b8f37f5..806d458`).\n\n### P1 fixes\n- **Filter enforcement predicates (`sqlkeeper/assumptions.py`):** Boolean conjunction/disjunction (`AND`/`OR`/`NOT`) analysis, rejecting self-comparisons (`tenant = tenant`, `tenant - tenant = 0`, `tenant IN (tenant, 1)`), nested Boolean wrappers (`(tenant = 1 OR TRUE) = TRUE`), correlated scalar/set subqueries on either side (`tenant IN (SELECT tenant)`, `o.tenant - (SELECT o.tenant) = 0`), and ungrouped/empty-grouping-set `EXISTS` aggregates (`SELECT COUNT(*)`, `GROUP BY ()`).\n- **CTE column lists, UNION ordinals & DuckDB star modifiers (`sqlkeeper/assumptions.py`):** Resolves explicit CTE/derived-table alias column lists by ordinal, aligns positional `UNION` branches against leftmost outputs, handles pure DuckDB `UNION [ALL] BY NAME` by name (conservatively rejecting mixed `BY NAME` + positional chains), and honors DuckDB `SELECT * REPLACE / EXCLUDE / RENAME`.\n- **SEMI / ANTI JOIN handling (`sqlkeeper/assumptions.py`):** Includes right-hand `SEMI`/`ANTI` join tables in scope evaluation and prevents `ANTI JOIN ... ON` from crediting predicates on its preserved left side.\n- **MCP metadata tool conflicts (`sqlkeeper/backends/mcp_proxy.py`, `sqlkeeper/mcp_server.py`):** Rejects `schema_tool` / `list_tables_tool` aliasing `query_tool` statically and post-resolution.\n- **Injected SQLAlchemy engines & SQLite URI detection (`sqlkeeper/backends/direct.py`):** Attaches read-only listeners on injected real `Engine` instances using the engine's actual `url` (rejecting explicit scheme conflicts, ignoring unapplied `connect_args`), and requires both `uri=true` and a `file:` URI scheme (with exact `:memory:` or `mode=memory`) before treating a SQLite DSN as in-memory.\n- **Trino integration fixture isolation (`tests/integration/test_engines.py`):** Uses unique per-run schema/table names, drops only objects actually created by the run, and attaches cleanup failures via `add_note()` when a primary failure exists.\n\n### P2 fixes\n- Unwraps MCP v2 `structured_content == {\"result\": <list|dict|str>}` for typed list/dict tool returns (`sqlkeeper/backends/mcp_proxy.py`).\n- Strictly parses DuckDB `?read_only=` via `_parse_bool` with `keep_blank_values=True`, rejecting blank/whitespace/unknown values (`sqlkeeper/backends/direct.py`).\n- Rejects `--dry-run` without `--from-db` or combined with local source seeders (`sqlkeeper/cli.py`).\n- Preserves unselected previously-seeded table subsections on filtered `--from-db` reseeds (`sqlkeeper/knowledge/seeder.py`).\n- Passes `TANGLED_REF` directly to `scripts/verify_release_tag.py` in `.tangled/workflows/release.yml`.\n- Serializes shared `StaticPool` SQLite executions across multiple `DirectBackend` instances via a pool-keyed `WeakKeyDictionary` lock (`sqlkeeper/backends/direct.py`).\n- Requires `math.isfinite()` for `query_timeout_seconds` in `Config` and `DirectBackend`.\n\nReviewed and approved by GPT-6.3 Astra (`d29e713`)."
           },
-          "createdAt": "2026-06-21T01:45:08Z",
-          "state": "closed",
-          "title": {
-            "$type": "org.tangled.markup.markdown#inline",
-            "text": "request: light theme"
-          },
-          "x-tngl-editor": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
-        },
-        "cid": "bafyreifyxktvhzwp2rrut6xwolow3qdspeqty73qjuszo5taqgdesg2v7i"
-      }
-    },
-    {
-      "did": "did:plc:hwdjucqfadjzmonr5oafsdok",
-      "time_us": 1795283308856676,
-      "cursor": 27436305109,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tnvybj4k22",
-        "operation": "update",
-        "collection": "org.tangled.track.ticket",
-        "rkey": "2",
-        "record": {
-          "$type": "org.tangled.track.ticket",
-          "body": {
-            "$type": "org.tangled.markup.markdown",
-            "text": "please allow linking to things using DIDs instead of just handles. handles are ephemeral and there is no guaranteed way to redirect. DIDs are more permanent\nin the future it would be nice to have a route to view an individual photo in a gallery (i could only find a way to link to a gallery). but that might be another request"
-          },
-          "createdAt": "2026-08-06T19:28:46Z",
-          "state": "closed",
-          "title": {
-            "$type": "org.tangled.markup.markdown#inline",
-            "text": "url routes"
-          },
-          "x-tngl-editor": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
-        },
-        "cid": "bafyreiflhqy5l53bj6q3ulqrotaus7xwhatuztdiclflnqnh7l5oofwqvm"
-      }
-    },
-    {
-      "did": "did:plc:hwdjucqfadjzmonr5oafsdok",
-      "time_us": 1795283320653575,
-      "cursor": 27436310763,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tnwdjysi22",
-        "operation": "update",
-        "collection": "org.tangled.track.ticket",
-        "rkey": "4",
-        "record": {
-          "$type": "org.tangled.track.ticket",
-          "body": {
-            "$type": "org.tangled.markup.markdown",
-            "text": "I'm able to sign in and I gave all the oauth scopes the app needs. But when I try to edit my profile I get a 400 error. Checking the request, the appview is giving this error: \n\n```json\n{\"error\":\"InvalidRecord\",\"handle\":\"bwc9876.dev\"}\n```"
-          },
-          "createdAt": "2026-04-08T15:11:23Z",
-          "state": "closed",
-          "title": {
-            "$type": "org.tangled.markup.markdown#inline",
-            "text": "XRPC dev.hatk.putRecord failed: 400 white trying to update my profile"
-          },
-          "x-tngl-editor": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
-        },
-        "cid": "bafyreigvyythncz65n4a6yofbcpy57hmlz3hfpcurizsn44e6uilmvqz74"
-      }
-    },
-    {
-      "did": "did:plc:hwdjucqfadjzmonr5oafsdok",
-      "time_us": 1795283325153251,
-      "cursor": 27436312688,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tnwhrmef22",
-        "operation": "update",
-        "collection": "org.tangled.track.ticket",
-        "rkey": "5",
-        "record": {
-          "$type": "org.tangled.track.ticket",
-          "body": {
-            "$type": "org.tangled.markup.markdown",
-            "text": "I'm able to sign in and I gave all the oauth scopes the app needs. But when I try to edit my profile I get a 400 error. Checking the request, the appview is giving this error: \n\n```json\n{\"error\":\"InvalidRecord\",\"handle\":\"bwc9876.dev\"}\n```"
-          },
-          "createdAt": "2026-04-08T15:11:24Z",
-          "state": "closed",
-          "title": {
-            "$type": "org.tangled.markup.markdown#inline",
-            "text": "XRPC dev.hatk.putRecord failed: 400 white trying to update my profile"
-          },
-          "x-tngl-editor": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
-        },
-        "cid": "bafyreihpkxw6ejg4xhmqjj4uhjuied4bhqmifgy6ilauj3p3uxjmu77g3i"
-      }
-    },
-    {
-      "did": "did:plc:hwdjucqfadjzmonr5oafsdok",
-      "time_us": 1795283336454427,
-      "cursor": 27436318126,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tnwsln6f22",
-        "operation": "update",
-        "collection": "org.tangled.track.ticket",
-        "rkey": "6",
-        "record": {
-          "$type": "org.tangled.track.ticket",
-          "body": {
-            "$type": "org.tangled.markup.markdown",
-            "text": "allow people to display their likes tab on their profile. (default off still though)"
-          },
-          "createdAt": "2026-05-22T04:02:29Z",
-          "state": "closed",
-          "title": {
-            "$type": "org.tangled.markup.markdown#inline",
-            "text": "rq: show likes toggle"
-          },
-          "x-tngl-editor": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
-        },
-        "cid": "bafyreieusdvag6nnwdlbai5azmhnc3g3eqrxpzzw334hyzkvdt2paa7uda"
-      }
-    },
-    {
-      "did": "did:plc:hwdjucqfadjzmonr5oafsdok",
-      "time_us": 1795283360853563,
-      "cursor": 27436329524,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tnxjunge22",
-        "operation": "update",
-        "collection": "org.tangled.track.ticket",
-        "rkey": "9",
-        "record": {
-          "$type": "org.tangled.track.ticket",
-          "body": {
-            "$type": "org.tangled.markup.markdown",
-            "text": "I noticed there are a few specced lexicons that are unpublished. From what I've found these are:\n\n- social.grain.comment\n- social.grain.comment.defs\n- social.grain.graph.block\n- social.grain.graph.muteActor\n- social.grain.graph.unmuteActor\n- social.grain.story\n- social.grain.story.defs"
-          },
-          "createdAt": "2026-07-02T14:51:38Z",
-          "state": "closed",
-          "title": {
-            "$type": "org.tangled.markup.markdown#inline",
-            "text": "Publish recent lexicons"
-          },
-          "x-tngl-editor": "did:plc:e7rftrdyz5e2rw4y6ocszew2"
-        },
-        "cid": "bafyreicbueev5x6mb6srs3xyfzwyn2qno4s34llboqbhi2qvx7n6jezmwe"
-      }
-    },
-    {
-      "did": "did:plc:b3nregwt745h6xytpqmmavpi",
-      "time_us": 1795283404654706,
-      "cursor": 27436350072,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tnytnjo622",
-        "operation": "update",
-        "collection": "org.tangled.track.ticket",
-        "rkey": "176",
-        "record": {
-          "$type": "org.tangled.track.ticket",
-          "body": {
-            "$type": "org.tangled.markup.markdown",
-            "text": "The microvm workflows resolved `github:nixos/nixpkgs/nixos-unstable` during spindle setup, which calls api.github.com anonymously from the shared runner IP and fails with 403 once that quota is gone; deploy-microvm has not published an image since. Floating via `https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz` keeps unstable without touching GitHub. test-postgres.yml runs on this PR on the same engine, so a green run proves the ref."
-          },
-          "createdAt": "2026-11-21T17:43:37Z",
+          "createdAt": "2026-12-14T18:14:25Z",
           "state": "completed",
           "targetBranch": "main",
           "title": {
             "$type": "org.tangled.markup.markdown#inline",
-            "text": "ci: float nixpkgs via the channel tarball to dodge github api rate limits"
+            "text": "Address independent review findings across P1 batch (PRs #32-#41)"
           },
-          "x-tngl-editor": "did:plc:r5bee2hexwjtmhkfmfu2tphx"
+          "x-tngl-editor": "did:plc:cparfwjkkdr42ctu4y4umj7k"
         },
-        "cid": "bafyreihqo4cuboq2oiv77ennbi2gcxssmpfyasgpc4q7z5fgocjt44472u"
+        "cid": "bafyreifhsel7ajl6jubcvuf3nydwsiaffc5ubgiov43uchlz6qnbbdaiqy"
       }
     },
     {
-      "did": "did:plc:j5hmlfdrwkvtxm7cjmu7j2is",
-      "time_us": 1795283967870513,
-      "cursor": 27436614950,
+      "did": "did:plc:gfzms5rsz6tldqftqqbsmsel",
+      "time_us": 1797272175684562,
+      "cursor": 28738726202,
       "kind": "commit",
       "commit": {
-        "rev": "3n2tojmnyxm22",
-        "operation": "create",
+        "rev": "3n4nk6tfjgc22",
+        "operation": "update",
         "collection": "org.tangled.track.ticket",
-        "rkey": "4818",
+        "rkey": "73",
         "record": {
           "$type": "org.tangled.track.ticket",
-          "body": {
-            "$type": "org.tangled.markup.markdown",
-            "text": "Fixture paths contain ':' (DIDs), which Go module zips reject, so no\ntagged version since v1.20.0 can be fetched with go get. A go.mod in\nthe directory makes the go command leave it out of the module zip.\n\nSigned-off-by: Evan Jarrett <evan@evanjarrett.com>"
-          },
-          "createdAt": "2026-11-21T17:59:27Z",
-          "state": "open",
-          "targetBranch": "master",
+          "createdAt": "2026-12-14T13:49:47Z",
+          "state": "completed",
+          "targetBranch": "main",
           "title": {
             "$type": "org.tangled.markup.markdown#inline",
-            "text": "localinfra/fixtures: exclude fixtures from the module zip"
+            "text": "Pleins d’améliorations"
           },
-          "x-tngl-editor": "did:plc:pddp4xt5lgnv2qsegbzzs4xg"
+          "x-tngl-editor": "did:plc:k3ez3lftk4llrp5numhgujhf"
         },
-        "cid": "bafyreiavzq4xpb6pbr3ds6idkwrxygpulzxfeuio65gr6zy73bal2zkdby"
+        "cid": "bafyreice6grmpsp7ixzx67tploozflsjywptdqfk5bfaow4dsf5tbbosxm"
       }
     },
     {
-      "did": "did:plc:j5hmlfdrwkvtxm7cjmu7j2is",
-      "time_us": 1795283969553537,
-      "cursor": 27436615709,
+      "did": "did:plc:gfzms5rsz6tldqftqqbsmsel",
+      "time_us": 1797272260484177,
+      "cursor": 28738771348,
       "kind": "commit",
       "commit": {
-        "rev": "3n2tojodyd322",
-        "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreibwntag54n3yk5ybg2g4txov4orvjs6rzi2h6rtbl5rfeubm5xfwy",
-        "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "oid": "785e26c4e9d7faadc33b9b9b0fd23c6741b91733"
-          },
-          "createdAt": "2026-11-21T17:59:28Z",
-          "head": {
-            "oid": "4e9ffe4354f4d5c6baf218a14ffae65ae9d4f1ad"
-          },
-          "source": {
-            "branch": "fixtures-gomod",
-            "repo": "did:plc:nyv6lh3ulj7o75rzhjdi4yr7"
-          },
-          "ticket": "4818",
-          "x-tngl-editor": "did:plc:pddp4xt5lgnv2qsegbzzs4xg"
-        },
-        "cid": "bafyreibwntag54n3yk5ybg2g4txov4orvjs6rzi2h6rtbl5rfeubm5xfwy"
-      }
-    },
-    {
-      "did": "did:plc:ty33p3ngkm6wvna6lgfvcgnj",
-      "time_us": 1795284552353002,
-      "cursor": 27436904678,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tp32426x22",
+        "rev": "3n4nkbeceow22",
         "operation": "create",
         "collection": "org.tangled.track.ticket",
-        "rkey": "17",
+        "rkey": "74",
         "record": {
           "$type": "org.tangled.track.ticket",
-          "body": {
-            "$type": "org.tangled.markup.markdown",
-            "text": "tg and current Tangled clients find a spindle through its did:web DID and talk to it over `org.tangled.*`. Loom's embedded core v1.16 served neither: `/.well-known/did.json`, `org.tangled.spindle.describeSpindle` and `org.tangled.ci.*` all returned 404, so tg couldn't reach CI on loom.jarrett.net. Core v1.20.1 serves all of them.\n\n## Changes\n\n- **Dependency:** core >= v1.20.0 can't be fetched as a Go module, because fixture paths with `:` in them break the module zip. `tangled.org/core` is replaced with `tangled.org/evan.jarrett.net/core v1.20.1-loom.1`, which is upstream v1.20.1 plus a `localinfra/fixtures/go.mod`. Drop the replace once upstream takes that fix (branch `fixtures-gomod` on the core fork).\n- **Code:** the engine, controller and `main.go` are ported to the v1.20 API. `PipelineId` is now a TID minted by the spindle. `main` sets up the quota manager, migrates pre-v1.20 log files, and releases reservations recovered from an interrupted run.\n- **Image:** v1.20 links hydrant (Rust) through cgo. A new Dockerfile stage builds `libhydrant_ffi.a` from the hydrant version `go.mod` pins. Go builder images are bumped to 1.26.\n- **Deployment:** Helm and kustomize gain the signing key Secret mount, `SPINDLE_CONTACT_EMAIL`, the hydrant dir on the spindle PVC, and admission/admins values. The dead tap setting is removed.\n\n## Verification\n\n- `make test` and `make lint` pass, as do `helm lint` and `kubectl kustomize config/default`.\n- The amd64 image ran against envtest: `did.json`, `describeSpindle`, `org.tangled.ci.queryPipelines` and `/_health` answer, and hydrant reached plc.directory.\n- arm64: hydrant and the controller cross-compile to a static aarch64 binary. The full arm64 image is unverified, because the build machine has no qemu.\n- A v1.16 database migrates under v1.20. Only an empty one was tested.\n\n## Before deploying\n\n1. Create the signing key Secret once and keep it, because rotating it changes the spindle's identity:\n   ```bash\n   openssl ecparam -name prime256v1 -genkey -noout -out spindle-key.pem\n   kubectl create secret generic loom-spindle-key -n loom-system --from-file=spindle-key.pem=spindle-key.pem\n   ```\n   With Helm, set `spindle.signingKey.existingSecret=loom-spindle-key`.\n2. Set the contact email: `spindle.contactEmail` in Helm, or the TODO in `config/manager/manager.yaml`. The spindle won't start without it.\n3. Admission is `closed` by default: only the owner, `spindle.admins` and the allow-list get CI. v1.16 members aren't migrated.\n4. Hydrant shares the 1Gi spindle PVC; its growth is unknown.\n5. Back up `spindle.db` first.\n\nThe old `sh.tangled.*` routes are gone in v1.20.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n"
-          },
-          "createdAt": "2026-11-21T18:09:12Z",
+          "createdAt": "2026-12-14T18:17:40Z",
           "state": "open",
           "targetBranch": "main",
           "title": {
             "$type": "org.tangled.markup.markdown#inline",
-            "text": "upgrade embedded spindle to tangled core v1.20.1"
+            "text": "Add support por OpenSheetMusicPlayer"
           },
-          "x-tngl-editor": "did:plc:pddp4xt5lgnv2qsegbzzs4xg"
+          "x-tngl-editor": "did:plc:k3ez3lftk4llrp5numhgujhf"
         },
-        "cid": "bafyreieegfpczvp4kitcgozmkpwg7dk7gcqix5yvlgxqqjjrzirybpv2om"
+        "cid": "bafyreid6mdxdqwnwt3nbmoblpuyv6bjs7fqkvtiuhqtidat4etzfweromq"
       }
     },
     {
-      "did": "did:plc:ty33p3ngkm6wvna6lgfvcgnj",
-      "time_us": 1795284552953292,
-      "cursor": 27436904938,
+      "did": "did:plc:gfzms5rsz6tldqftqqbsmsel",
+      "time_us": 1797272261084139,
+      "cursor": 28738771658,
       "kind": "commit",
       "commit": {
-        "rev": "3n2tp32p3rs22",
+        "rev": "3n4nkbetzs622",
         "operation": "create",
         "collection": "org.tangled.review.patch",
-        "rkey": "bafyreiamjvaex5a3eo6qqf67qjlaicxcqa4fj6fudjovwuclvwazucv3sa",
+        "rkey": "bafyreidchj2q77oag5nad2dy7sufok4qlzcjrjaalvcwh2pzualacasfny",
         "record": {
           "$type": "org.tangled.review.patch",
           "base": {
-            "oid": "416d557d32bae1a783ee728d16ff1f03515de87d"
+            "$type": "org.tangled.git.oid",
+            "oid": "236a48839e369102af4be7400b5a4cce70149123"
           },
-          "createdAt": "2026-11-21T18:09:12Z",
+          "createdAt": "2026-12-14T18:17:40Z",
           "head": {
-            "oid": "662b38fbd315dfb7d7cfd24268bf254f89ef7105"
+            "$type": "org.tangled.git.oid",
+            "oid": "501e28ec3069caf560415fcb20782c32fd86a22c"
           },
           "source": {
-            "branch": "core-v1.20",
-            "repo": "did:plc:ty33p3ngkm6wvna6lgfvcgnj"
+            "$type": "org.tangled.review.patch#source",
+            "branch": "midi_player",
+            "repo": "did:plc:gfzms5rsz6tldqftqqbsmsel"
           },
-          "ticket": "17",
-          "x-tngl-editor": "did:plc:pddp4xt5lgnv2qsegbzzs4xg"
+          "ticket": "74",
+          "x-tngl-editor": "did:plc:k3ez3lftk4llrp5numhgujhf"
         },
-        "cid": "bafyreiamjvaex5a3eo6qqf67qjlaicxcqa4fj6fudjovwuclvwazucv3sa"
+        "cid": "bafyreidchj2q77oag5nad2dy7sufok4qlzcjrjaalvcwh2pzualacasfny"
       }
     },
     {
-      "did": "did:plc:asn3ecgc3kdlyidtvyhqmqey",
-      "time_us": 1795285075553667,
-      "cursor": 27437153119,
+      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
+      "time_us": 1797272295684159,
+      "cursor": 28738790607,
       "kind": "commit",
       "commit": {
-        "rev": "3n2tpkn3hw622",
-        "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreibmk6beqhfwlb35crksdegrcjbton5cvkpaj7u2debd2gd2va6rym",
-        "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "oid": "607d07515a51e63cb97872f0383ecba20e738389"
-          },
-          "createdAt": "2026-11-21T18:17:55Z",
-          "head": {
-            "oid": "868daa374f2d79cb9f47bc1559846b28510a8d36"
-          },
-          "source": {
-            "branch": "feat/search-tickets",
-            "repo": "did:plc:asn3ecgc3kdlyidtvyhqmqey"
-          },
-          "ticket": "2",
-          "x-tngl-editor": "did:plc:hdjmrwzdaehsvehbeocsleif"
-        },
-        "cid": "bafyreibmk6beqhfwlb35crksdegrcjbton5cvkpaj7u2debd2gd2va6rym"
-      }
-    },
-    {
-      "did": "did:plc:asn3ecgc3kdlyidtvyhqmqey",
-      "time_us": 1795285077253642,
-      "cursor": 27437153893,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tpkorpjd22",
-        "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreige44sct7m7vdpfjsjsdckmsl3ywfgkts3fdj7sqk24n4ak7rdrry",
-        "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "oid": "607d07515a51e63cb97872f0383ecba20e738389"
-          },
-          "createdAt": "2026-11-21T18:17:57Z",
-          "head": {
-            "oid": "0d2717a32c1b2be3629c42b3650a7addc5b1546b"
-          },
-          "source": {
-            "branch": "feat/list-consistency",
-            "repo": "did:plc:asn3ecgc3kdlyidtvyhqmqey"
-          },
-          "ticket": "3",
-          "x-tngl-editor": "did:plc:hdjmrwzdaehsvehbeocsleif"
-        },
-        "cid": "bafyreige44sct7m7vdpfjsjsdckmsl3ywfgkts3fdj7sqk24n4ak7rdrry"
-      }
-    },
-    {
-      "did": "did:plc:asn3ecgc3kdlyidtvyhqmqey",
-      "time_us": 1795285078853169,
-      "cursor": 27437154736,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tpkq7zq522",
-        "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreigbjywb3jpvmxzvjzz4ypeh4n5obhruzassldovsdrummpa5wv5ie",
-        "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "oid": "607d07515a51e63cb97872f0383ecba20e738389"
-          },
-          "createdAt": "2026-11-21T18:17:58Z",
-          "head": {
-            "oid": "c012607eda6da4c8130416df5efe2d349b6ce606"
-          },
-          "source": {
-            "branch": "feat/fork-and-spindle-errors",
-            "repo": "did:plc:asn3ecgc3kdlyidtvyhqmqey"
-          },
-          "ticket": "4",
-          "x-tngl-editor": "did:plc:hdjmrwzdaehsvehbeocsleif"
-        },
-        "cid": "bafyreigbjywb3jpvmxzvjzz4ypeh4n5obhruzassldovsdrummpa5wv5ie"
-      }
-    },
-    {
-      "did": "did:plc:asn3ecgc3kdlyidtvyhqmqey",
-      "time_us": 1795285080653588,
-      "cursor": 27437155545,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tpkrxp7y22",
-        "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreiho62v2uamzx3k2qn2qkmnajrzbddtvktiplmh7lgb4tsdncshffq",
-        "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "oid": "607d07515a51e63cb97872f0383ecba20e738389"
-          },
-          "createdAt": "2026-11-21T18:18:00Z",
-          "head": {
-            "oid": "9f42e3c414541603030de6dcf02f0ef8af544ded"
-          },
-          "source": {
-            "branch": "feat/api-command",
-            "repo": "did:plc:asn3ecgc3kdlyidtvyhqmqey"
-          },
-          "ticket": "5",
-          "x-tngl-editor": "did:plc:hdjmrwzdaehsvehbeocsleif"
-        },
-        "cid": "bafyreiho62v2uamzx3k2qn2qkmnajrzbddtvktiplmh7lgb4tsdncshffq"
-      }
-    },
-    {
-      "did": "did:plc:asn3ecgc3kdlyidtvyhqmqey",
-      "time_us": 1795285082352912,
-      "cursor": 27437156560,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tpktlgtd22",
-        "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreifg5pwpauug5z2dk67xlvypq3kdr6fuamzrqvldictt3lp7pj5lwa",
-        "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "oid": "607d07515a51e63cb97872f0383ecba20e738389"
-          },
-          "createdAt": "2026-11-21T18:18:02Z",
-          "head": {
-            "oid": "f206ef2e0dc6cfa1c5fdb7844869c5a2fbe4f438"
-          },
-          "source": {
-            "branch": "feat/code-search",
-            "repo": "did:plc:asn3ecgc3kdlyidtvyhqmqey"
-          },
-          "ticket": "6",
-          "x-tngl-editor": "did:plc:hdjmrwzdaehsvehbeocsleif"
-        },
-        "cid": "bafyreifg5pwpauug5z2dk67xlvypq3kdr6fuamzrqvldictt3lp7pj5lwa"
-      }
-    },
-    {
-      "did": "did:plc:asn3ecgc3kdlyidtvyhqmqey",
-      "time_us": 1795285084053935,
-      "cursor": 27437157352,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tpkv7t4d22",
-        "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreifoyih24iyctbmczpbcf5w6h54oyxhw6feb6tvfl3g4uko2ka7gle",
-        "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "oid": "607d07515a51e63cb97872f0383ecba20e738389"
-          },
-          "createdAt": "2026-11-21T18:18:03Z",
-          "head": {
-            "oid": "df5921d796738621fd17eba6c50a867079f6b938"
-          },
-          "source": {
-            "branch": "feat/ssh-key-generate",
-            "repo": "did:plc:asn3ecgc3kdlyidtvyhqmqey"
-          },
-          "ticket": "7",
-          "x-tngl-editor": "did:plc:hdjmrwzdaehsvehbeocsleif"
-        },
-        "cid": "bafyreifoyih24iyctbmczpbcf5w6h54oyxhw6feb6tvfl3g4uko2ka7gle"
-      }
-    },
-    {
-      "did": "did:plc:asn3ecgc3kdlyidtvyhqmqey",
-      "time_us": 1795285085654630,
-      "cursor": 27437158231,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tpkwrjn722",
-        "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreiddpjxcdy7exxt2ck5njcytqcno74xr7yxidz2n4yjhd2bdffoxme",
-        "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "oid": "607d07515a51e63cb97872f0383ecba20e738389"
-          },
-          "createdAt": "2026-11-21T18:18:05Z",
-          "head": {
-            "oid": "c5f49aaaa4e45a0e0d63f57fa89cac5a5fc9972f"
-          },
-          "source": {
-            "branch": "feat/profile",
-            "repo": "did:plc:asn3ecgc3kdlyidtvyhqmqey"
-          },
-          "ticket": "8",
-          "x-tngl-editor": "did:plc:hdjmrwzdaehsvehbeocsleif"
-        },
-        "cid": "bafyreiddpjxcdy7exxt2ck5njcytqcno74xr7yxidz2n4yjhd2bdffoxme"
-      }
-    },
-    {
-      "did": "did:plc:asn3ecgc3kdlyidtvyhqmqey",
-      "time_us": 1795285087453473,
-      "cursor": 27437159161,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tpkyhbjp22",
-        "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreigxw2cn7lfbipiz5wa6eqe6jpvtonook7dgmpyryzbxuqnrs5cseq",
-        "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "oid": "607d07515a51e63cb97872f0383ecba20e738389"
-          },
-          "createdAt": "2026-11-21T18:18:07Z",
-          "head": {
-            "oid": "c1df359604ec44708153cd2ecc4c02f7bdd7774b"
-          },
-          "source": {
-            "branch": "feat/pr-checks",
-            "repo": "did:plc:asn3ecgc3kdlyidtvyhqmqey"
-          },
-          "ticket": "9",
-          "x-tngl-editor": "did:plc:hdjmrwzdaehsvehbeocsleif"
-        },
-        "cid": "bafyreigxw2cn7lfbipiz5wa6eqe6jpvtonook7dgmpyryzbxuqnrs5cseq"
-      }
-    },
-    {
-      "did": "did:plc:asn3ecgc3kdlyidtvyhqmqey",
-      "time_us": 1795285089153086,
-      "cursor": 27437159938,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tpl23ibx22",
-        "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreihhylmutc52jqjaadifumfiez6c32dssaaqizbjru6bncqm4dsf5q",
-        "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "oid": "607d07515a51e63cb97872f0383ecba20e738389"
-          },
-          "createdAt": "2026-11-21T18:18:09Z",
-          "head": {
-            "oid": "be0b6601f5f073e23c6f49b6b6de5ff61916bef7"
-          },
-          "source": {
-            "branch": "feat/artifacts",
-            "repo": "did:plc:asn3ecgc3kdlyidtvyhqmqey"
-          },
-          "ticket": "10",
-          "x-tngl-editor": "did:plc:hdjmrwzdaehsvehbeocsleif"
-        },
-        "cid": "bafyreihhylmutc52jqjaadifumfiez6c32dssaaqizbjru6bncqm4dsf5q"
-      }
-    },
-    {
-      "did": "did:plc:asn3ecgc3kdlyidtvyhqmqey",
-      "time_us": 1795285097855463,
-      "cursor": 27437164107,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tplceupp22",
-        "operation": "create",
-        "collection": "org.tangled.review.patch",
-        "rkey": "bafyreibbtpsdrmfks7h3f7bdh2gnq4t5quewp5asadter2y37lcfqe632a",
-        "record": {
-          "$type": "org.tangled.review.patch",
-          "base": {
-            "oid": "607d07515a51e63cb97872f0383ecba20e738389"
-          },
-          "createdAt": "2026-11-21T18:18:17Z",
-          "head": {
-            "oid": "868daa374f2d79cb9f47bc1559846b28510a8d36"
-          },
-          "source": {
-            "branch": "feat/search-tickets",
-            "repo": "did:plc:asn3ecgc3kdlyidtvyhqmqey"
-          },
-          "ticket": "2",
-          "x-tngl-editor": "did:plc:hdjmrwzdaehsvehbeocsleif"
-        },
-        "cid": "bafyreibbtpsdrmfks7h3f7bdh2gnq4t5quewp5asadter2y37lcfqe632a"
-      }
-    },
-    {
-      "did": "did:plc:xtz34eivhh2bcj7pgvoipkn5",
-      "time_us": 1795285189991205,
-      "cursor": 27437221731,
-      "kind": "commit",
-      "commit": {
-        "rev": "3n2tpo276z322",
+        "rev": "3n4nkcfuysb22",
         "operation": "create",
         "collection": "org.tangled.track.ticket",
-        "rkey": "359",
+        "rkey": "2975",
         "record": {
           "$type": "org.tangled.track.ticket",
           "body": {
             "$type": "org.tangled.markup.markdown",
-            "text": "OOM on coaxmetal 2026-11-21 19:09:49 (global, no swap): kernel task dump = 9.6 GiB agentd agents (26 omp), 7.3 GiB nix build of patched Sunshine (16 cc1plus), 5.2 GiB rustc (continuum agent cargo test). The OOM killer then killed phonetpm, dbus brokers, land-nginx-stream and agentd processes.\n\n- agentd.service: MemoryHigh 45% / MemoryMax 55% (also applies on neoprism, same module).\n- nix-daemon.service on coaxmetal: MemoryHigh 35% / MemoryMax 45%; nix.settings.cores = 4 (was 0 = all 16 per job, x max-jobs 4).\n- zramSwap (zstd, 50% of RAM): root is ZFS with no free partition; swapfiles are unsupported on ZFS and zvol swap can deadlock under memory pressure.\n\nChecked: nix eval of all four settings on coaxmetal (+ agentd on neoprism). Deploy: coaxmetal (restarts agentd and nix-daemon: running agents are interrupted, Hermes restarts too), neoprism optional."
+            "text": "design/bodynet.md §5: a door exists only while it is open; switching a member's wireless off or pulling a cable closes it at once.\n\nWhat this changes:\n- A carried wireless deck's wireless door is open only while it is switched on, unjammed and (for a deck) the live deck.\n- A cable door is open while a wired link runs and the cable is not pulled.\n- `ToggleItem` now also switches a carried wireless item's wireless and the cable's plug, alongside the existing lamps; the item menu and legal actions offer them. Pulling logs \"You pull the cable.\"; switching the wireless logs the usual switch line.\n- The observation carries the runner's bodynet members and their open doors as `BodynetObservation` on `WireObservation` (derived, excluded from the state digest). The UI drawing of the new view fields is filed as ISS#2962.\n\nTests: switching the deck's wireless off closes and reopens its door; pulling the cable closes its door. No new limits or rules beyond the design's open/closed door state.\n\nGate: pre-review GREEN.\n\nRefs ISS#2817.\n"
           },
-          "createdAt": "2026-11-21T18:19:49Z",
+          "createdAt": "2026-12-14T18:18:15Z",
           "state": "open",
-          "targetBranch": "master",
+          "targetBranch": "main",
           "title": {
             "$type": "org.tangled.markup.markdown#inline",
-            "text": "coaxmetal: memory limits for agentd and nix builds, zram swap"
+            "text": "feat(bodynet): close a member's door when its wireless is off"
           },
-          "x-tngl-editor": "did:plc:vhearieesyugq7ortfgncciv"
+          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
         },
-        "cid": "bafyreig2afltipdtyfnipabnjscfmee7e3tibpdbofk4hueukdgpzg45vy"
+        "cid": "bafyreie5t5qks3b3qpq3wzwtoltwksqge7x55gfvjmlsp2knudfdnkwndm"
       }
     },
     {
-      "did": "did:plc:xtz34eivhh2bcj7pgvoipkn5",
-      "time_us": 1795285190653723,
-      "cursor": 27437222027,
+      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
+      "time_us": 1797272296290557,
+      "cursor": 28738790871,
       "kind": "commit",
       "commit": {
-        "rev": "3n2tpo2v7a422",
+        "rev": "3n4nkcgf5ba22",
         "operation": "create",
         "collection": "org.tangled.review.patch",
-        "rkey": "bafyreidzlf5zz6hpf53mm36vrlfpldcbmfb4u35kgbmhmxzn66miehyuwy",
+        "rkey": "bafyreifpbkutcd3cbkmvwzddfj6sdibcvimzsktym7iaybsjekcaxnz7je",
         "record": {
           "$type": "org.tangled.review.patch",
           "base": {
             "$type": "org.tangled.git.oid",
-            "oid": "7573862e0305fe855879cdf7c30d992162094224"
+            "oid": "1984862d5e3bd9280205ed1b25cdb5895392bcbb"
           },
-          "createdAt": "2026-11-21T18:19:50Z",
+          "createdAt": "2026-12-14T18:18:16Z",
           "head": {
             "$type": "org.tangled.git.oid",
-            "oid": "640577492296a828526d5a7d19a06a8ec5bb8c08"
+            "oid": "502479a319a36d413f0ab0b1d951fca5eac9426f"
           },
           "source": {
             "$type": "org.tangled.review.patch#source",
-            "branch": "coaxmetal-memory",
-            "repo": "did:plc:vmlgpyjtnkkom3eku3lvche4"
+            "branch": "work/bodynet-2817-doors",
+            "repo": "did:plc:mnfsgqhjrebz5jdw5obnkzt4"
           },
-          "ticket": "359",
-          "x-tngl-editor": "did:plc:vhearieesyugq7ortfgncciv"
+          "ticket": "2975",
+          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
         },
-        "cid": "bafyreidzlf5zz6hpf53mm36vrlfpldcbmfb4u35kgbmhmxzn66miehyuwy"
+        "cid": "bafyreifpbkutcd3cbkmvwzddfj6sdibcvimzsktym7iaybsjekcaxnz7je"
+      }
+    },
+    {
+      "did": "did:plc:mnfsgqhjrebz5jdw5obnkzt4",
+      "time_us": 1797272369384566,
+      "cursor": 28738829675,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n4nkem5v2622",
+        "operation": "create",
+        "collection": "org.tangled.review.patch",
+        "rkey": "bafyreigq5e6lexndnu7u2xwl6bldlw7h7e2kqxo5yyztruyc3gvp6fwuiq",
+        "record": {
+          "$type": "org.tangled.review.patch",
+          "base": {
+            "$type": "org.tangled.git.oid",
+            "oid": "1984862d5e3bd9280205ed1b25cdb5895392bcbb"
+          },
+          "createdAt": "2026-12-14T18:19:29Z",
+          "head": {
+            "$type": "org.tangled.git.oid",
+            "oid": "498a264fa662ce24b32d577d1f6c19dfad696bc9"
+          },
+          "source": {
+            "$type": "org.tangled.review.patch#source",
+            "branch": "feat/2593-npc-hearing-gate",
+            "repo": "did:plc:mnfsgqhjrebz5jdw5obnkzt4"
+          },
+          "ticket": "2909",
+          "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
+        },
+        "cid": "bafyreigq5e6lexndnu7u2xwl6bldlw7h7e2kqxo5yyztruyc3gvp6fwuiq"
+      }
+    },
+    {
+      "did": "did:plc:ccstqhks6rhmjgmsbpuw52dp",
+      "time_us": 1797272421106446,
+      "cursor": 28738857107,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n4nkg5f33c22",
+        "operation": "create",
+        "collection": "org.tangled.track.ticket",
+        "rkey": "1",
+        "record": {
+          "$type": "org.tangled.track.ticket",
+          "body": {
+            "$type": "org.tangled.markup.markdown",
+            "text": "When someone logs a board game session in [TableCrew](https://tablecrew.app/), it writes an `app.tablecrew.play` record. Feeding that record to an Atmochi awards 2 Social and 3 Skill before bonuses. The feeding animation, receipt, and How to Feed guide show both rewards, and the session counts as one meal.\n\n## Verification\n\n- `npm test` passed all 3,242 tests. The new integration test verifies both rewards and checks that editing the same play does not award them again.\n- `npm run typecheck` passed.\n- `npm run lint` passed with two existing warnings in the development preview."
+          },
+          "createdAt": "2026-12-14T18:20:20Z",
+          "state": "open",
+          "targetBranch": "main",
+          "title": {
+            "$type": "org.tangled.markup.markdown#inline",
+            "text": "Feed Atmochi with TableCrew plays"
+          },
+          "x-tngl-editor": "did:plc:erq7dkfm5xaq4o66rmtaas53"
+        },
+        "cid": "bafyreibldfmpjgwhd3i2qabtglzu4ujoqwzqc4qnieq5tkt3ydbgeg4w34"
+      }
+    },
+    {
+      "did": "did:plc:ccstqhks6rhmjgmsbpuw52dp",
+      "time_us": 1797272421493561,
+      "cursor": 28738857305,
+      "kind": "commit",
+      "commit": {
+        "rev": "3n4nkg5uebp22",
+        "operation": "create",
+        "collection": "org.tangled.review.patch",
+        "rkey": "bafyreiajyqkuepsi5wle7yvsmfi3bjf55qng2mc6sbrmd4uvpsx7sl6z6u",
+        "record": {
+          "$type": "org.tangled.review.patch",
+          "base": {
+            "$type": "org.tangled.git.oid",
+            "oid": "e28a3cf06f16dde0bcf7cdc57b08dfc9e769a718"
+          },
+          "createdAt": "2026-12-14T18:20:21Z",
+          "head": {
+            "$type": "org.tangled.git.oid",
+            "oid": "c63e219ae444c9186ff26abbf274e3c42076d29c"
+          },
+          "source": {
+            "$type": "org.tangled.review.patch#source",
+            "branch": "codex/tablecrew-snacks",
+            "repo": "did:plc:t7hrggcdoclyug3ee5ktfap5"
+          },
+          "ticket": "1",
+          "x-tngl-editor": "did:plc:erq7dkfm5xaq4o66rmtaas53"
+        },
+        "cid": "bafyreiajyqkuepsi5wle7yvsmfi3bjf55qng2mc6sbrmd4uvpsx7sl6z6u"
       }
     }
   ]

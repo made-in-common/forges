@@ -1,28 +1,28 @@
 {
   "items": [
     {
-      "name": "forgejo",
-      "sha": "9ddd410a13b7dff70f3d9f883375518420b90240",
-      "isProtected": true
-    },
-    {
-      "name": "renovate/forgejo-github.com-sourcegraph-zoekt-digest",
-      "sha": "0cef832ac142eec7bda967e4e0073df224bfe505",
+      "name": "renovate/forgejo-github.com-huandu-xstrings-1.x",
+      "sha": "d852a6d70299d2c2e9c22934357ee69be70f247b",
       "isProtected": false
     },
     {
-      "name": "v17.0/forgejo",
-      "sha": "0f10ccb6b9dd36ed8f0da165c3ba45e7825c36dd",
+      "name": "renovate/forgejo-github.com-ulikunitz-xz-0.x",
+      "sha": "21d6a9c7f7823db6a725313d51b045a8e525e3a0",
+      "isProtected": false
+    },
+    {
+      "name": "forgejo",
+      "sha": "764c11b45e8ea13965507a581094dbd9193449f4",
       "isProtected": true
     }
   ],
-  "total": 33,
+  "total": 30,
   "cursor": {
     "nextUrl": "https://codeberg.org/api/v1/repos/forgejo/forgejo/branches?limit=3&page=2"
   },
   "rateLimit": {
     "limit": 2000,
-    "remaining": 1934,
+    "remaining": 1935,
     "resetAt": "<now>",
     "resource": "baseline"
   }

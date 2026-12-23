@@ -6,61 +6,18 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://codeberg.org/api/v1/repos/forgejo/forgejo/branches?limit=3&page=2>; rel=\"next\",<https://codeberg.org/api/v1/repos/forgejo/forgejo/branches?limit=3&page=11>; rel=\"last\"",
-      "ratelimit": "\"baseline\";r=1866;t=600",
+      "link": "<https://codeberg.org/api/v1/repos/forgejo/forgejo/branches?limit=3&page=2>; rel=\"next\",<https://codeberg.org/api/v1/repos/forgejo/forgejo/branches?limit=3&page=10>; rel=\"last\"",
+      "ratelimit": "\"baseline\";r=1867;t=600",
       "ratelimit-policy": "\"baseline\";q=2000;w=600",
-      "x-total-count": "33"
+      "x-total-count": "30"
     },
     "body": [
       {
-        "name": "forgejo",
+        "name": "renovate/forgejo-github.com-huandu-xstrings-1.x",
         "commit": {
-          "id": "9ddd410a13b7dff70f3d9f883375518420b90240",
-          "message": "fix(ci): actually run the e2e tests affected by a PR as intended (#15319)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15319\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>\n",
-          "url": "https://codeberg.org/forgejo/forgejo/commit/9ddd410a13b7dff70f3d9f883375518420b90240",
-          "author": {
-            "name": "patka",
-            "email": "redacted@example.invalid",
-            "username": "patka"
-          },
-          "committer": {
-            "name": "Mathieu Fenniak",
-            "email": "redacted@example.invalid",
-            "username": "mfenniak"
-          },
-          "verification": {
-            "verified": false,
-            "reason": "gpg.error.not_signed_commit",
-            "signature": "",
-            "signer": null,
-            "payload": ""
-          },
-          "timestamp": "2026-11-21T19:35:16+01:00",
-          "added": null,
-          "removed": null,
-          "modified": null
-        },
-        "protected": true,
-        "required_approvals": 1,
-        "enable_status_check": true,
-        "status_check_contexts": [
-          "testing / frontend-checks (pull_request)",
-          "testing / backend-checks (pull_request)",
-          "testing / test-unit (pull_request)",
-          "testing / test-pgsql (pull_request)",
-          "testing / test-sqlite (pull_request)",
-          "testing / test-mysql (pull_request)"
-        ],
-        "user_can_push": false,
-        "user_can_merge": false,
-        "effective_branch_protection_name": ""
-      },
-      {
-        "name": "renovate/forgejo-github.com-sourcegraph-zoekt-digest",
-        "commit": {
-          "id": "0cef832ac142eec7bda967e4e0073df224bfe505",
-          "message": "Update github.com/sourcegraph/zoekt digest to b55ce72\n",
-          "url": "https://codeberg.org/forgejo/forgejo/commit/0cef832ac142eec7bda967e4e0073df224bfe505",
+          "id": "d852a6d70299d2c2e9c22934357ee69be70f247b",
+          "message": "Update module github.com/huandu/xstrings to v1.6.10\n",
+          "url": "https://codeberg.org/forgejo/forgejo/commit/d852a6d70299d2c2e9c22934357ee69be70f247b",
           "author": {
             "name": "Renovate Bot",
             "email": "redacted@example.invalid",
@@ -74,15 +31,15 @@
           "verification": {
             "verified": true,
             "reason": "viceice-bot / 8AC4BEEB5900F976",
-            "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQT3nQW3uNw+hzJoFlCKxL7rWQD5dgUCawC4JgAKCRCKxL7rWQD5\ndjdrAQCeaDwprGucSwkLYz4nihN69cGMCPXBKSiSQ6GOv/0PSQD/VTwD5GxyyBf0\nRm3u3SSOTiavoJHBf3tvp60AtunnfQw=\n=TlMy\n-----END PGP SIGNATURE-----\n",
+            "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQT3nQW3uNw+hzJoFlCKxL7rWQD5dgUCax+IQwAKCRCKxL7rWQD5\ndmr4AQDB4Ha2WodUZnT9RUCfGLo9oHkFAQXsHE9ozuiItKGqYwEAmWKAfD9P8Gnp\nu6u9m0q5bGelFrsRXpQci4Q45+5x3QM=\n=N9QU\n-----END PGP SIGNATURE-----\n",
             "signer": {
               "name": "viceice-bot",
               "email": "redacted@example.invalid",
               "username": ""
             },
-            "payload": "tree 9a8806b0ec68f745ee78f9593f681c13c1731986\nparent 1a13355998e2e0183e74d0221e0504564ca21e6c\nauthor Renovate Bot <redacted@example.invalid> 1795209254 +0000\ncommitter Renovate Bot <redacted@example.invalid> 1795209254 +0000\n\nUpdate github.com/sourcegraph/zoekt digest to b55ce72\n"
+            "payload": "tree acb2f82f552648d47885e01d10b112fc8964c5e6\nparent 764c11b45e8ea13965507a581094dbd9193449f4\nauthor Renovate Bot <redacted@example.invalid> 1797228611 +0000\ncommitter Renovate Bot <redacted@example.invalid> 1797228611 +0000\n\nUpdate module github.com/huandu/xstrings to v1.6.10\n"
           },
-          "timestamp": "2026-11-20T21:14:14Z",
+          "timestamp": "2026-12-14T06:10:11Z",
           "added": null,
           "removed": null,
           "modified": null
@@ -96,20 +53,60 @@
         "effective_branch_protection_name": ""
       },
       {
-        "name": "v17.0/forgejo",
+        "name": "renovate/forgejo-github.com-ulikunitz-xz-0.x",
         "commit": {
-          "id": "0f10ccb6b9dd36ed8f0da165c3ba45e7825c36dd",
-          "message": "[v17.0/forgejo] perf: don't compute commit status twice on notifications subscription page (#15337)\n\n**Backport:** https://codeberg.org/forgejo/forgejo/pulls/15296\n\nCo-authored-by: patka <redacted@example.invalid>\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15337\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>\n",
-          "url": "https://codeberg.org/forgejo/forgejo/commit/0f10ccb6b9dd36ed8f0da165c3ba45e7825c36dd",
+          "id": "21d6a9c7f7823db6a725313d51b045a8e525e3a0",
+          "message": "Update module github.com/ulikunitz/xz to v0.5.18\n",
+          "url": "https://codeberg.org/forgejo/forgejo/commit/21d6a9c7f7823db6a725313d51b045a8e525e3a0",
           "author": {
-            "name": "forgejo-backport-action",
+            "name": "Renovate Bot",
             "email": "redacted@example.invalid",
-            "username": "forgejo-backport-action"
+            "username": "viceice-bot"
           },
           "committer": {
-            "name": "Mathieu Fenniak",
+            "name": "Renovate Bot",
             "email": "redacted@example.invalid",
-            "username": "mfenniak"
+            "username": "viceice-bot"
+          },
+          "verification": {
+            "verified": true,
+            "reason": "viceice-bot / 8AC4BEEB5900F976",
+            "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQT3nQW3uNw+hzJoFlCKxL7rWQD5dgUCax9BegAKCRCKxL7rWQD5\nduwhAP9REDjttIwzDegHY9yea+X1PXCoeA4OYiXMYGk89zLYpQEA5rU0KbIIC/KZ\nGR+zDemd59ECvcZXaD1C8J0Dw0/UEgY=\n=Zamt\n-----END PGP SIGNATURE-----\n",
+            "signer": {
+              "name": "viceice-bot",
+              "email": "redacted@example.invalid",
+              "username": ""
+            },
+            "payload": "tree 3f93fda172b8e3a4fb1330b43fb0108e62410d08\nparent 764c11b45e8ea13965507a581094dbd9193449f4\nauthor Renovate Bot <redacted@example.invalid> 1797210490 +0000\ncommitter Renovate Bot <redacted@example.invalid> 1797210490 +0000\n\nUpdate module github.com/ulikunitz/xz to v0.5.18\n"
+          },
+          "timestamp": "2026-12-14T01:08:10Z",
+          "added": null,
+          "removed": null,
+          "modified": null
+        },
+        "protected": false,
+        "required_approvals": 0,
+        "enable_status_check": false,
+        "status_check_contexts": [],
+        "user_can_push": false,
+        "user_can_merge": false,
+        "effective_branch_protection_name": ""
+      },
+      {
+        "name": "forgejo",
+        "commit": {
+          "id": "764c11b45e8ea13965507a581094dbd9193449f4",
+          "message": "Update dependency @codemirror/view to v6.44.3 (forgejo) (#15659)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15659\nReviewed-by: Gusted <redacted@example.invalid>\n",
+          "url": "https://codeberg.org/forgejo/forgejo/commit/764c11b45e8ea13965507a581094dbd9193449f4",
+          "author": {
+            "name": "Renovate Bot",
+            "email": "redacted@example.invalid",
+            "username": "viceice-bot"
+          },
+          "committer": {
+            "name": "Gusted",
+            "email": "redacted@example.invalid",
+            "username": "Gusted"
           },
           "verification": {
             "verified": false,
@@ -118,7 +115,7 @@
             "signer": null,
             "payload": ""
           },
-          "timestamp": "2026-11-19T22:31:59+01:00",
+          "timestamp": "2026-12-14T01:42:10+01:00",
           "added": null,
           "removed": null,
           "modified": null

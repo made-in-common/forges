@@ -5,44 +5,18 @@
         "forge": "sourcehut",
         "instance": "sr.ht",
         "owner": "~bitfehler",
-        "name": "bitfehler-ns"
+        "name": "waylend"
       },
-      "description": "Anemos definitions for the bitfehler.net nameservers",
+      "description": "A calm and simple logout menu",
       "defaultBranch": "master",
       "visibility": "public",
       "visibilityRaw": "PUBLIC",
       "isFork": false,
       "isArchived": false,
       "topics": [],
-      "url": "https://git.sr.ht/~bitfehler/bitfehler-ns",
-      "createdAt": "2023-04-17T14:20:51.102Z",
-      "updatedAt": "2026-10-19T18:23:34.182Z",
-      "owner": {
-        "forge": "sourcehut",
-        "instance": "sr.ht",
-        "login": "~bitfehler",
-        "id": "23515",
-        "url": "https://meta.sr.ht/~bitfehler",
-        "isBotHint": false
-      }
-    },
-    {
-      "ref": {
-        "forge": "sourcehut",
-        "instance": "sr.ht",
-        "owner": "~bitfehler",
-        "name": "anemos.io"
-      },
-      "description": "anemos.io website",
-      "defaultBranch": "master",
-      "visibility": "public",
-      "visibilityRaw": "PUBLIC",
-      "isFork": false,
-      "isArchived": false,
-      "topics": [],
-      "url": "https://git.sr.ht/~bitfehler/anemos.io",
-      "createdAt": "2023-03-20T15:28:19.389Z",
-      "updatedAt": "2026-09-07T10:25:36.245Z",
+      "url": "https://git.sr.ht/~bitfehler/waylend",
+      "createdAt": "2025-10-15T16:14:19.841Z",
+      "updatedAt": "2026-11-26T22:02:15.640Z",
       "owner": {
         "forge": "sourcehut",
         "instance": "sr.ht",
@@ -68,7 +42,33 @@
       "topics": [],
       "url": "https://git.sr.ht/~bitfehler/bitfehler-www",
       "createdAt": "2023-10-25T14:28:15.977Z",
-      "updatedAt": "2026-08-20T20:03:33.689Z",
+      "updatedAt": "2026-11-20T19:43:16.513Z",
+      "owner": {
+        "forge": "sourcehut",
+        "instance": "sr.ht",
+        "login": "~bitfehler",
+        "id": "23515",
+        "url": "https://meta.sr.ht/~bitfehler",
+        "isBotHint": false
+      }
+    },
+    {
+      "ref": {
+        "forge": "sourcehut",
+        "instance": "sr.ht",
+        "owner": "~bitfehler",
+        "name": "dmos"
+      },
+      "description": "Djot HTML renderer with advanced features",
+      "defaultBranch": "master",
+      "visibility": "public",
+      "visibilityRaw": "PUBLIC",
+      "isFork": false,
+      "isArchived": false,
+      "topics": [],
+      "url": "https://git.sr.ht/~bitfehler/dmos",
+      "createdAt": "2024-04-04T20:34:13.199Z",
+      "updatedAt": "2026-10-23T12:03:13.875Z",
       "owner": {
         "forge": "sourcehut",
         "instance": "sr.ht",
@@ -80,6 +80,6 @@
     }
   ],
   "cursor": {
-    "token": "gAAAAABq1ztnMmiR9Rw7UEEmW_Suhwula0L-1g3qLjOcEK2jIl1kC_sKH2F6WWbJx_MNXo7qSuT-iu_MHbr462VYWyYyIYQuchxnz-588a41arDqItZFsuNsKRlv_50LnAUb0GRw4UW9anjTclj5szXFzO-ZUpXHjg=="
+    "token": "gAAAAABrFtOOMUJyfgZoQouKDT4qaRix71F7gT6RPEaFmbXzbTQctWDLF55NdQugjKrxB35IJLsukF9pFn_C5FZBaVuLIFmcRkgS54PnYXBC9VvLeVIvosg9ZfFEwBLnidSoyG8oh3dlzShOPDfs97nNCzAAAN8GLA=="
   }
 }

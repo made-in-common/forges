@@ -7,61 +7,52 @@
     "status": 200,
     "headers": {
       "link": "<https://codeberg.org/api/v1/repos/forgejo/forgejo/issues?limit=3&page=2&state=open&type=pulls>; rel=\"next\",<https://codeberg.org/api/v1/repos/forgejo/forgejo/issues?limit=3&page=65&state=open&type=pulls>; rel=\"last\"",
-      "ratelimit": "\"baseline\";r=1979;t=600",
+      "ratelimit": "\"baseline\";r=1980;t=600",
       "ratelimit-policy": "\"baseline\";q=2000;w=600",
       "x-total-count": "193"
     },
     "body": [
       {
-        "id": 8248838,
-        "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/pulls/15358",
-        "html_url": "https://codeberg.org/forgejo/forgejo/pulls/15358",
-        "number": 15358,
+        "id": 8622032,
+        "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/pulls/15669",
+        "html_url": "https://codeberg.org/forgejo/forgejo/pulls/15669",
+        "number": 15669,
         "user": {
-          "id": 169626,
-          "login": "Frankkkkk",
+          "id": 491131,
+          "login": "zoe",
           "source_id": 0,
-          "full_name": "",
+          "full_name": "Zoë Finja Emilia Kron",
           "email": "redacted@example.invalid",
-          "avatar_url": "https://codeberg.org/avatars/6d1f0e300ef044ea69bed5ba7a39274fd84ba3954dc307d2d86533b09a97191e",
-          "html_url": "https://codeberg.org/Frankkkkk",
+          "avatar_url": "https://codeberg.org/avatars/e3298315250201c467e8e74cf7d562c7e0f3a672792ebdcd5671de3bed8a3a71",
+          "html_url": "https://codeberg.org/zoe",
           "active": false,
-          "location": "",
-          "pronouns": "",
-          "website": "https://frank.villaro-dixon.eu",
-          "description": "",
-          "followers_count": 1,
-          "following_count": 0,
-          "starred_repos_count": 0,
-          "username": "Frankkkkk"
+          "location": "Nordrhein-Westfalen",
+          "pronouns": "sie/ihr",
+          "website": "",
+          "description": "Matrix @zoefinja:tchncs.de",
+          "followers_count": 12,
+          "following_count": 1,
+          "starred_repos_count": 1,
+          "username": "zoe"
         },
         "original_author": "",
         "original_author_id": 0,
-        "title": "feat: secrets: show inherited secrets from group",
-        "body": "Hi,\r\nThis MR allows for showing the group secrets in a repo view. A bit like what gitlab does, which is rather useful.\r\n\r\n\r\nThanks and cheers\r\n\r\nScreenshot:\r\n\r\n![screenshot-light](/attachments/ab9c93b0-472f-42cb-84bb-d9f6e51d2a11)\r\n\r\n\r\n## Checklist\r\n\r\nThe [contributor guide](https://forgejo.org/docs/next/contributor/) contains information that will be helpful to first time contributors. All work and communication must conform to Forgejo's [AI Agreement](https://codeberg.org/forgejo/governance/src/branch/main/AIAgreement.md). There also are a few [conditions for merging Pull Requests in Forgejo repositories](https://codeberg.org/forgejo/governance/src/branch/main/PullRequestsAgreement.md). You are also welcome to join the [Forgejo development chatroom](https://matrix.to/#/#forgejo-development:matrix.org).\r\n\r\n### Compliance\r\n\r\n- [x] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\r\n\r\n### Tests for Go changes\r\n\r\n(can be removed for JavaScript changes)\r\n\r\n- I added test coverage for Go changes...\r\n  - [x] in their respective `*_test.go` for unit tests.\r\n  - [ ] in the `tests/integration` directory if it involves interactions with a live Forgejo server.\r\n- I ran...\r\n  - [x] `make pr-go` before pushing\r\n  - [ ] \r\n### Documentation\r\n\r\n- [ ] I created a pull request [to the documentation](https://codeberg.org/forgejo/docs) to explain to Forgejo users how to use this change.\r\n- [x] I did not document these changes and I do not expect someone else to do it.\r\n\r\n### Release notes\r\n\r\n- [x] This change will be noticed by a Forgejo user or admin (feature, bug fix, performance, etc.). I suggest to include a release note for this change.\r\n- [ ] This change is not visible to a Forgejo user or admin (refactor, dependency upgrade, etc.). I think there is no need to add a release note for this change.\r\n\r\n*The decision if the pull request will be shown in the release notes is up to the mergers / release team.*\r\n\r\nThe content of the `release-notes/<pull request number>.md` file will serve as the basis for the release notes. If the file does not exist, the title of the pull request will be used instead.\r\n",
+        "title": "Set Bot-Label during signup",
+        "body": "This PR is a follow-up of #12571 and enables setting the \"Bot\" Label during sign-up.\nThis increases the possibility of people setting this instead of actively searching for it later.\n\nI manually confirmed that it works and believe, that a test is not needed. The feature of the label is well tested.\n\n- [x] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).",
         "ref": "",
         "assets": [
           {
-            "id": 2265410,
-            "name": "screenshot-light.png",
-            "size": 82465,
+            "id": 2410655,
+            "name": "Bildschirmfoto vom 2026-12-14 17-43-12.png",
+            "size": 31446,
             "download_count": 0,
-            "created_at": "2026-11-21T17:31:30+01:00",
-            "uuid": "ab9c93b0-472f-42cb-84bb-d9f6e51d2a11",
-            "browser_download_url": "https://codeberg.org/attachments/ab9c93b0-472f-42cb-84bb-d9f6e51d2a11",
+            "created_at": "2026-12-14T17:57:37+01:00",
+            "uuid": "5b593472-7ef1-4741-972a-d0423c0fa31a",
+            "browser_download_url": "https://codeberg.org/attachments/5b593472-7ef1-4741-972a-d0423c0fa31a",
             "type": "attachment"
           }
         ],
         "labels": [
-          {
-            "id": 96148,
-            "name": "code/actions",
-            "exclusive": false,
-            "is_archived": false,
-            "color": "eb6420",
-            "description": "Forgejo Actions feature",
-            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/labels/96148"
-          },
           {
             "id": 78139,
             "name": "enhancement/feature",
@@ -72,86 +63,13 @@
             "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/labels/78139"
           },
           {
-            "id": 201030,
-            "name": "test/present",
-            "exclusive": true,
-            "is_archived": false,
-            "color": "5319e7",
-            "description": "test has been added",
-            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/labels/201030"
-          }
-        ],
-        "milestone": null,
-        "assignee": null,
-        "assignees": null,
-        "state": "open",
-        "is_locked": false,
-        "comments": 0,
-        "created_at": "2026-11-21T17:54:16+01:00",
-        "updated_at": "2026-11-21T20:29:08+01:00",
-        "closed_at": null,
-        "due_date": null,
-        "pull_request": {
-          "merged": false,
-          "merged_at": null,
-          "draft": false,
-          "html_url": "https://codeberg.org/forgejo/forgejo/pulls/15358"
-        },
-        "repository": {
-          "id": 73144,
-          "name": "forgejo",
-          "owner": "forgejo",
-          "full_name": "forgejo/forgejo"
-        },
-        "pin_order": 0
-      },
-      {
-        "id": 8246885,
-        "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/pulls/15357",
-        "html_url": "https://codeberg.org/forgejo/forgejo/pulls/15357",
-        "number": 15357,
-        "user": {
-          "id": 1641474,
-          "login": "sarumaj",
-          "source_id": 0,
-          "full_name": "Dawid Ciepiela",
-          "email": "redacted@example.invalid",
-          "avatar_url": "https://codeberg.org/avatars/ffb715dd1681fec0db971867232afb2dc7915fc4209d0cb729ee65c2689847d0",
-          "html_url": "https://codeberg.org/sarumaj",
-          "active": false,
-          "location": "",
-          "pronouns": "he/him",
-          "website": "https://social.ciepiela.org/@sarumaj",
-          "description": "DevOps/SRE at DFS, electrical engineer by training (cobots, ADAS, now air traffic infrastructure). Writes Go first, Python second, PowerShell when forced. Builds CLI tools (gh-gr, ldap-cli), web apps. Self-hosts a homelab.",
-          "followers_count": 0,
-          "following_count": 0,
-          "starred_repos_count": 0,
-          "username": "sarumaj"
-        },
-        "original_author": "",
-        "original_author_id": 0,
-        "title": "fix: resolve forgejo-actions users by id",
-        "body": "**Issue**: The activity feed said \"Ghost commented on pull request XYZ\". Nobody was deleted. The comment was actually a test-results comment posted by CI, and the pull request page itself showed the author, `forgejo-actions` user, which is not stored as an account. `forgejo-actions` is only created in memory, when needed, in `models/user/user_system.go`.\n\n**Fix**: Make the feed use the lookups that know the built-in users from `user_system.go`:\n- LoadActUser: GetPossibleUserByID instead of GetUserByID.\n- LoadActUsers: GetPossibleUserByIDs instead of the direct database query.\n\nDeleted accounts still show as Ghost, because their IDs are positive and still aren't found in the table.\n\nI looked up that Gitea fixed the same bug in [go-gitea/gitea#34703](https://github.com/go-gitea/gitea/pull/34703), backported in [#34756](https://github.com/go-gitea/gitea/pull/34756), with the same change to LoadActUser. Forgejo hasn't ported it. My PR brings it to forgejo.\n\n## Checklist\n\nThe [contributor guide](https://forgejo.org/docs/next/contributor/) contains information that will be helpful to first time contributors. All work and communication must conform to Forgejo's [AI Agreement](https://codeberg.org/forgejo/governance/src/branch/main/AIAgreement.md). There also are a few [conditions for merging Pull Requests in Forgejo repositories](https://codeberg.org/forgejo/governance/src/branch/main/PullRequestsAgreement.md). You are also welcome to join the [Forgejo development chatroom](https://matrix.to/#/#forgejo-development:matrix.org).\n\n### Compliance\n\n- [X] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\n\n### Tests for Go changes\n\n(can be removed for JavaScript changes)\n\n- I added test coverage for Go changes...\n  - [X] in their respective `*_test.go` for unit tests.\n  - [ ] in the `tests/integration` directory if it involves interactions with a live Forgejo server.\n- I ran...\n  - [X] `make pr-go` before pushing\n\n### Tests for JavaScript changes\n\n(can be removed for Go changes)\n\n- I added test coverage for JavaScript changes...\n  - [ ] in `web_src/js/*.test.js` if it can be unit tested.\n  - [ ] in `tests/e2e/*.test.e2e.js` if it requires interactions with a live Forgejo server (see also the [developer guide for JavaScript testing](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/tests/e2e/README.md#end-to-end-tests)).\n\n### Documentation\n\n- [ ] I created a pull request [to the documentation](https://codeberg.org/forgejo/docs) to explain to Forgejo users how to use this change.\n- [X] I did not document these changes and I do not expect someone else to do it.\n\n### Release notes\n\n- [ ] This change will be noticed by a Forgejo user or admin (feature, bug fix, performance, etc.). I suggest to include a release note for this change.\n- [X] This change is not visible to a Forgejo user or admin (refactor, dependency upgrade, etc.). I think there is no need to add a release note for this change.\n\n*The decision if the pull request will be shown in the release notes is up to the mergers / release team.*\n\nThe content of the `release-notes/<pull request number>.md` file will serve as the basis for the release notes. If the file does not exist, the title of the pull request will be used instead.\n",
-        "ref": "",
-        "assets": [],
-        "labels": [
-          {
-            "id": 96148,
-            "name": "code/actions",
+            "id": 87703,
+            "name": "forgejo/ui",
             "exclusive": false,
             "is_archived": false,
             "color": "eb6420",
-            "description": "Forgejo Actions feature",
-            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/labels/96148"
-          },
-          {
-            "id": 201030,
-            "name": "test/present",
-            "exclusive": true,
-            "is_archived": false,
-            "color": "5319e7",
-            "description": "test has been added",
-            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/labels/201030"
+            "description": "User interface",
+            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/labels/87703"
           }
         ],
         "milestone": null,
@@ -160,15 +78,15 @@
         "state": "open",
         "is_locked": false,
         "comments": 2,
-        "created_at": "2026-11-21T14:57:08+01:00",
-        "updated_at": "2026-11-21T20:48:10+01:00",
+        "created_at": "2026-12-14T17:57:05+01:00",
+        "updated_at": "2026-12-14T19:09:23+01:00",
         "closed_at": null,
         "due_date": null,
         "pull_request": {
           "merged": false,
           "merged_at": null,
           "draft": false,
-          "html_url": "https://codeberg.org/forgejo/forgejo/pulls/15357"
+          "html_url": "https://codeberg.org/forgejo/forgejo/pulls/15669"
         },
         "repository": {
           "id": 73144,
@@ -179,43 +97,52 @@
         "pin_order": 0
       },
       {
-        "id": 8244818,
-        "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/pulls/15355",
-        "html_url": "https://codeberg.org/forgejo/forgejo/pulls/15355",
-        "number": 15355,
+        "id": 8614736,
+        "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/pulls/15664",
+        "html_url": "https://codeberg.org/forgejo/forgejo/pulls/15664",
+        "number": 15664,
         "user": {
-          "id": 260884,
-          "login": "patka",
+          "id": 141082,
+          "login": "viceice-bot",
           "source_id": 0,
           "full_name": "",
           "email": "redacted@example.invalid",
-          "avatar_url": "https://codeberg.org/avatars/91307d3c0c0620f7e516783d7a0244d02552fb80b54ec466aef4119253bb933f",
-          "html_url": "https://codeberg.org/patka",
+          "avatar_url": "https://codeberg.org/avatars/b25a3a294c6f5514eb9f56b9c808425d05578e5f414b0d36ac88ade50e166d02",
+          "html_url": "https://codeberg.org/viceice-bot",
           "active": false,
           "location": "",
           "pronouns": "",
           "website": "",
-          "description": "",
-          "followers_count": 0,
-          "following_count": 0,
-          "starred_repos_count": 6,
-          "username": "patka"
+          "description": "I'm a bot from @viceice",
+          "followers_count": 6,
+          "following_count": 1,
+          "starred_repos_count": 2,
+          "username": "viceice-bot"
         },
         "original_author": "",
         "original_author_id": 0,
-        "title": "perf: stop loading repo topics twice",
-        "body": "The repo topics (the user definable labels for a repo) were already loaded and put on the context. There's no need to do it a second time.\r\n\r\nThis is tested properly, and now arguably in a better way. The test data had topics for repos 1, 2 and 33 in the topics table, but an empty array in the fixtures. This wasn't a problem before because of the extra topic retrieval. As soon as that was removed the tests failed, so now the topics are correctly in the fixtures.\r\n\r\nHow are they retrieved the first time?\r\n- Every `/{username}/{reponame}/..` goes through [the `context.RepoAssignment` middleware](https://codeberg.org/forgejo/forgejo/src/commit/1a13355998e2e0183e74d0221e0504564ca21e6c/routers/web/web.go#L1418).\r\n- The `RepoAssignment` loads the repository [here](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/services/context/repo.go#L533).\r\n- The `GetRepositoryByName` does a query for the entire `repositorry`, which includes `topics`.\r\n\r\n## Checklist\r\n\r\nThe [contributor guide](https://forgejo.org/docs/next/contributor/) contains information that will be helpful to first time contributors. All work and communication must conform to Forgejo's [AI Agreement](https://codeberg.org/forgejo/governance/src/branch/main/AIAgreement.md). There also are a few [conditions for merging Pull Requests in Forgejo repositories](https://codeberg.org/forgejo/governance/src/branch/main/PullRequestsAgreement.md). You are also welcome to join the [Forgejo development chatroom](https://matrix.to/#/#forgejo-development:matrix.org).\r\n\r\n### Compliance\r\n\r\n- [x] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\r\n\r\n### Tests for Go changes\r\n\r\n(can be removed for JavaScript changes)\r\n\r\n- I added test coverage for Go changes...\r\n  - [ ] in their respective `*_test.go` for unit tests.\r\n  - [ ] in the `tests/integration` directory if it involves interactions with a live Forgejo server.\r\n- I ran...\r\n  - [x] `make pr-go` before pushing\r\n\r\n### Documentation\r\n\r\n- [ ] I created a pull request [to the documentation](https://codeberg.org/forgejo/docs) to explain to Forgejo users how to use this change.\r\n- [x] I did not document these changes and I do not expect someone else to do it.\r\n\r\n### Release notes\r\n\r\n- [x] This change will be noticed by a Forgejo user or admin (feature, bug fix, performance, etc.). I suggest to include a release note for this change.\r\n- [ ] This change is not visible to a Forgejo user or admin (refactor, dependency upgrade, etc.). I think there is no need to add a release note for this change.\r\n\r\n*The decision if the pull request will be shown in the release notes is up to the mergers / release team.*\r\n\r\nThe content of the `release-notes/<pull request number>.md` file will serve as the basis for the release notes. If the file does not exist, the title of the pull request will be used instead.\r\n",
+        "title": "Update module github.com/ulikunitz/xz to v0.5.18 (forgejo)",
+        "body": "This PR contains the following updates:\n\n| Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) |\n|---|---|---|---|\n| [github.com/ulikunitz/xz](https://github.com/ulikunitz/xz) | `v0.5.17` → `v0.5.18` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fulikunitz%2fxz/v0.5.18?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fulikunitz%2fxz/v0.5.17/v0.5.18?slim=true) |\n\n---\n\n### Release Notes\n\n<details>\n<summary>ulikunitz/xz (github.com/ulikunitz/xz)</summary>\n\n### [`v0.5.18`](https://github.com/ulikunitz/xz/compare/v0.5.17...v0.5.18)\n\n[Compare Source](https://github.com/ulikunitz/xz/compare/v0.5.17...v0.5.18)\n\n</details>\n\n---\n\n### Configuration\n\n📅 **Schedule**: (UTC)\n\n- Branch creation\n  - Between 12:00 AM and 03:59 AM (`* 0-3 * * *`)\n- Automerge\n  - Between 12:00 AM and 03:59 AM (`* 0-3 * * *`)\n\n🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.\n\n♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.\n\n🔕 **Ignore**: Close this PR and you won't be reminded about this update again.\n\n---\n\n - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box\n\n---\n\nThis PR has been generated by [Renovate Operator](https://github.com/mogenius/renovate-operator).\n<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4zMi40IiwibGFiZWxzIjpbImRlcGVuZGVuY3ktdXBncmFkZSIsInRlc3Qvbm90LW5lZWRlZCJdLCJ0YXJnZXRCcmFuY2giOiJmb3JnZWpvIiwidXBkYXRlZEluVmVyIjoiNDUuMzIuNCJ9-->\n",
         "ref": "",
         "assets": [],
         "labels": [
           {
-            "id": 201027,
-            "name": "test/needed",
+            "id": 223008,
+            "name": "dependency-upgrade",
+            "exclusive": false,
+            "is_archived": false,
+            "color": "0052cc",
+            "description": "https://codeberg.org/forgejo/forgejo/issues/2779",
+            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/labels/223008"
+          },
+          {
+            "id": 201029,
+            "name": "test/not-needed",
             "exclusive": true,
             "is_archived": false,
             "color": "5319e7",
-            "description": "test should be added",
-            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/labels/201027"
+            "description": "no additional test is needed",
+            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/labels/201029"
           }
         ],
         "milestone": null,
@@ -223,16 +150,89 @@
         "assignees": null,
         "state": "open",
         "is_locked": false,
-        "comments": 6,
-        "created_at": "2026-11-21T09:59:17+01:00",
-        "updated_at": "2026-11-21T20:24:57+01:00",
+        "comments": 0,
+        "created_at": "2026-12-14T02:08:18+01:00",
+        "updated_at": "2026-12-14T02:08:26+01:00",
         "closed_at": null,
         "due_date": null,
         "pull_request": {
           "merged": false,
           "merged_at": null,
           "draft": false,
-          "html_url": "https://codeberg.org/forgejo/forgejo/pulls/15355"
+          "html_url": "https://codeberg.org/forgejo/forgejo/pulls/15664"
+        },
+        "repository": {
+          "id": 73144,
+          "name": "forgejo",
+          "owner": "forgejo",
+          "full_name": "forgejo/forgejo"
+        },
+        "pin_order": 0
+      },
+      {
+        "id": 8614427,
+        "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/pulls/15662",
+        "html_url": "https://codeberg.org/forgejo/forgejo/pulls/15662",
+        "number": 15662,
+        "user": {
+          "id": 141082,
+          "login": "viceice-bot",
+          "source_id": 0,
+          "full_name": "",
+          "email": "redacted@example.invalid",
+          "avatar_url": "https://codeberg.org/avatars/b25a3a294c6f5514eb9f56b9c808425d05578e5f414b0d36ac88ade50e166d02",
+          "html_url": "https://codeberg.org/viceice-bot",
+          "active": false,
+          "location": "",
+          "pronouns": "",
+          "website": "",
+          "description": "I'm a bot from @viceice",
+          "followers_count": 6,
+          "following_count": 1,
+          "starred_repos_count": 2,
+          "username": "viceice-bot"
+        },
+        "original_author": "",
+        "original_author_id": 0,
+        "title": "Update module github.com/sergi/go-diff to v1.4.5 (forgejo)",
+        "body": "This PR contains the following updates:\n\n| Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) |\n|---|---|---|---|\n| [github.com/sergi/go-diff](https://github.com/sergi/go-diff) | `v1.4.0` → `v1.4.5` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fsergi%2fgo-diff/v1.4.5?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fsergi%2fgo-diff/v1.4.0/v1.4.5?slim=true) |\n\n---\n\n### Release Notes\n\n<details>\n<summary>sergi/go-diff (github.com/sergi/go-diff)</summary>\n\n### [`v1.4.5`](https://github.com/sergi/go-diff/releases/tag/v1.4.5)\n\n[Compare Source](https://github.com/sergi/go-diff/compare/v1.4.4...v1.4.5)\n\nBug fixes:\n\n- PatchApply, PatchSplitMax and PatchAddContext now slice text on UTF-8 rune boundaries. Patches built from or applied to text with multi-byte characters no longer panic with \"slice bounds out of range\" and always produce valid UTF-8 ([#&#8203;132](https://github.com/sergi/go-diff/issues/132), [#&#8203;155](https://github.com/sergi/go-diff/issues/155)).\n- Applying a patch to a text that has changed no longer panics when earlier edits leave the text shorter than the later insert and delete positions expect; positions are clamped to the text, as substring does in the reference implementation. This could panic on plain ASCII text.\n- A patch whose context ends inside a multi-byte rune no longer places an insertion one rune early while still reporting success.\n\nBehavior:\n\n- PatchMake → PatchApply round trips are unchanged, including for multi-byte text. Applying a patch to a changed multi-byte text differs in ambiguous fuzzy-match cases, where previous releases produced invalid UTF-8 or panicked. Verified with a randomized differential comparison of half a million patch applications against v1.4.4: no panics, no invalid UTF-8, and identical round-trip and ASCII results.\n\n### [`v1.4.4`](https://github.com/sergi/go-diff/releases/tag/v1.4.4)\n\n[Compare Source](https://github.com/sergi/go-diff/compare/v1.4.3...v1.4.4)\n\nPerformance:\n\n- PatchSplitMax is up to 50x faster on large patches: it now reads only the few bytes of trailing context it needs instead of rebuilding the remaining patch text for every piece.\n- MatchBitap, and so fuzzy matching in MatchMain and PatchApply, is about 2x faster thanks to an array lookup in its inner loop.\n- PatchFromText is about 20% faster: the header regex is compiled once and each header is matched once.\n- Line-mode diffs of large texts allocate about half as much memory and run up to 39% faster, because the line tables are sized up front.\n\nNo API or behavior changes. New benchmarks cover MatchBitap, PatchFromText, PatchApply and PatchSplitMax.\n\n### [`v1.4.3`](https://github.com/sergi/go-diff/releases/tag/v1.4.3)\n\n[Compare Source](https://github.com/sergi/go-diff/compare/v1.4.2...v1.4.3)\n\nHardening:\n\n- PatchFromText rejects patch headers with out-of-range coordinates instead of silently clamping them; clamped coordinates could apply a patch at a wrong location and report success.\n\nDocumentation:\n\n- Runnable examples for diffing, plain text output, line diffing, the full patch cycle, fuzzy matching and semantic cleanup.\n- Documented the checklines flag, the diff operations, and the unique-line limit of DiffLinesToChars and DiffLinesToRunes.\n- README: live CI badge, corrected install command and origins link, and a status statement.\n\nProject:\n\n- CI runs on Linux (Go 1.13 and latest), macOS and Windows, plus govulncheck, on every push and pull request and weekly.\n- The Makefile lint and test targets work again; Travis and its dead config are gone.\n- Branch protection requires the test suite to pass before merging.\n- Fixed a timing-dependent DiffBisect test on coarse clocks, found by the new Windows CI.\n\n### [`v1.4.2`](https://github.com/sergi/go-diff/releases/tag/v1.4.2)\n\n[Compare Source](https://github.com/sergi/go-diff/compare/v1.4.1...v1.4.2)\n\nBug fixes:\n\n- PatchMake no longer panics when the source text contains invalid UTF-8 ([#&#8203;157](https://github.com/sergi/go-diff/issues/157), [#&#8203;158](https://github.com/sergi/go-diff/issues/158)).\n\n### [`v1.4.1`](https://github.com/sergi/go-diff/releases/tag/v1.4.1)\n\n[Compare Source](https://github.com/sergi/go-diff/compare/v1.4.0...v1.4.1)\n\nBug fixes:\n\n- Semantic cleanup now detects blank lines at the start of the following text, matching upstream diff-match-patch.\n- Semantic lossless cleanup no longer miscounts multibyte characters when shifting edits.\n- PatchFromText returns an error on invalid %xx escapes instead of silently emptying the line.\n- Minor: DiffMainRunes no longer writes to the caller's rune slice; fixed DiffFromDelta and intToRune error messages.\n\nDiff output from semantic cleanup may differ slightly for text with blank lines or non-ASCII characters.\n\n</details>\n\n---\n\n### Configuration\n\n📅 **Schedule**: (UTC)\n\n- Branch creation\n  - Between 12:00 AM and 03:59 AM (`* 0-3 * * *`)\n- Automerge\n  - Between 12:00 AM and 03:59 AM (`* 0-3 * * *`)\n\n🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.\n\n♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.\n\n🔕 **Ignore**: Close this PR and you won't be reminded about this update again.\n\n---\n\n - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box\n\n---\n\nThis PR has been generated by [Renovate Operator](https://github.com/mogenius/renovate-operator).\n<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4zMi40IiwibGFiZWxzIjpbImRlcGVuZGVuY3ktdXBncmFkZSIsInRlc3Qvbm90LW5lZWRlZCJdLCJ0YXJnZXRCcmFuY2giOiJmb3JnZWpvIiwidXBkYXRlZEluVmVyIjoiNDUuMzIuNCJ9-->\n",
+        "ref": "",
+        "assets": [],
+        "labels": [
+          {
+            "id": 223008,
+            "name": "dependency-upgrade",
+            "exclusive": false,
+            "is_archived": false,
+            "color": "0052cc",
+            "description": "https://codeberg.org/forgejo/forgejo/issues/2779",
+            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/labels/223008"
+          },
+          {
+            "id": 201029,
+            "name": "test/not-needed",
+            "exclusive": true,
+            "is_archived": false,
+            "color": "5319e7",
+            "description": "no additional test is needed",
+            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/labels/201029"
+          }
+        ],
+        "milestone": null,
+        "assignee": null,
+        "assignees": null,
+        "state": "open",
+        "is_locked": false,
+        "comments": 0,
+        "created_at": "2026-12-14T01:12:52+01:00",
+        "updated_at": "2026-12-14T01:12:59+01:00",
+        "closed_at": null,
+        "due_date": null,
+        "pull_request": {
+          "merged": false,
+          "merged_at": null,
+          "draft": false,
+          "html_url": "https://codeberg.org/forgejo/forgejo/pulls/15662"
         },
         "repository": {
           "id": 73144,

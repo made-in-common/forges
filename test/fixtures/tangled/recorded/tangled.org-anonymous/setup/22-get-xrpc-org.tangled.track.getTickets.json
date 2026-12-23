@@ -1,0 +1,33 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.tangled.org/xrpc/org.tangled.track.getTickets?uris=at%3A%2F%2Fdid%3Aplc%3Amnfsgqhjrebz5jdw5obnkzt4%2Forg.tangled.track.ticket%2F2853"
+  },
+  "response": {
+    "status": 200,
+    "headers": {},
+    "body": {
+      "items": [
+        {
+          "cid": "bafyreiddjfpqun2rlwd5blvnt3te2kvjxjiujqu2hfb6tbxerdzzdkfvsi",
+          "uri": "at://did:plc:mnfsgqhjrebz5jdw5obnkzt4/org.tangled.track.ticket/2853",
+          "value": {
+            "$type": "org.tangled.track.ticket",
+            "body": {
+              "$type": "org.tangled.markup.markdown",
+              "text": "ISS#2666. One penetration model: layer hardness, a flexible flag, energy that only flows, and a level taken from the energy a layer absorbs.\n\n**What changes**\n- Every layer (worn armour, skin, bone, casing, organ) has a hardness and a flexible flag; `rating`, `absorb_permille`, `transfer_permille`, per-layer `cost`, per-damage armour ratings, body-wide `resilience` and per-class `fragility` are gone.\n- Penetrated layers take a share from one global step table and let the rest through. Flexible layers that stop take their share and push the rest on as blunt. Rigid layers take up to the level-5 band and push the excess on. 0-hardness tissue and organs take up to the band; an organ at the drawn part passes the excess out as overpenetration.\n- Every layer that takes energy is wounded, so nothing counts energy twice. `shot.energy + shot.energy_absorbed + shot.energy_out` is the capped input energy.\n- A per-damage wounding factor (data; blunt 1x, slash/pierce higher) scales the level a soft layer reads; it never changes the energy flow.\n- Optional per-damage penetration modifiers live on layers, weapons and rounds; the shipped data keeps only real cases.\n- Pellet groups resolve as one hit with the group's best penetration and its share of the energy.\n\n**Data** is converted with PLACEHOLDER TUNING numbers (step table, bands, factors, hardness). **This also folds the organ minimum-level removal (ISS#2600/PR#2611, closed as superseded).**\n\n**Evidence:** `/data/dev/protokill-notes/sims/hit-model-compare.md` — before/after matrix, 100 seeded runs per weapon and armour tier, plus the reading (kevlar reduces knife and pistol harm again; sharp wounds read worse at equal energy).\n\nThe wound-sim tooling is its own PR so this one stays to the rules and data. Code and data land together because the pack schema changes.\n\nGate: full pre-review green; wounds suite 337 passed, 2 skipped.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n"
+            },
+            "createdAt": "2026-12-14T04:08:33Z",
+            "state": "completed",
+            "targetBranch": "main",
+            "title": {
+              "$type": "org.tangled.markup.markdown#inline",
+              "text": "feat(wounds): one penetration model with hardness and flowing energy"
+            },
+            "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
+          }
+        }
+      ]
+    }
+  }
+}

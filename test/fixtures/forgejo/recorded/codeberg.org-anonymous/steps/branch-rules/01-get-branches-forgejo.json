@@ -6,24 +6,24 @@
   "response": {
     "status": 200,
     "headers": {
-      "ratelimit": "\"baseline\";r=1905;t=600",
+      "ratelimit": "\"baseline\";r=1906;t=600",
       "ratelimit-policy": "\"baseline\";q=2000;w=600"
     },
     "body": {
       "name": "forgejo",
       "commit": {
-        "id": "9ddd410a13b7dff70f3d9f883375518420b90240",
-        "message": "fix(ci): actually run the e2e tests affected by a PR as intended (#15319)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15319\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>\n",
-        "url": "https://codeberg.org/forgejo/forgejo/commit/9ddd410a13b7dff70f3d9f883375518420b90240",
+        "id": "764c11b45e8ea13965507a581094dbd9193449f4",
+        "message": "Update dependency @codemirror/view to v6.44.3 (forgejo) (#15659)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15659\nReviewed-by: Gusted <redacted@example.invalid>\n",
+        "url": "https://codeberg.org/forgejo/forgejo/commit/764c11b45e8ea13965507a581094dbd9193449f4",
         "author": {
-          "name": "patka",
+          "name": "Renovate Bot",
           "email": "redacted@example.invalid",
-          "username": "patka"
+          "username": "viceice-bot"
         },
         "committer": {
-          "name": "Mathieu Fenniak",
+          "name": "Gusted",
           "email": "redacted@example.invalid",
-          "username": "mfenniak"
+          "username": "Gusted"
         },
         "verification": {
           "verified": false,
@@ -32,7 +32,7 @@
           "signer": null,
           "payload": ""
         },
-        "timestamp": "2026-11-21T19:35:16+01:00",
+        "timestamp": "2026-12-14T01:42:10+01:00",
         "added": null,
         "removed": null,
         "modified": null

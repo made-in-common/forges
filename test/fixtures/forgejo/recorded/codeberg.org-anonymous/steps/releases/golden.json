@@ -10,6 +10,1294 @@
           "owner": "forgejo",
           "name": "forgejo"
         },
+        "id": "14418893",
+        "tag": "v17.0.3"
+      },
+      "name": "v17.0.3",
+      "tag": "v17.0.3",
+      "body": "See https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.3.md",
+      "isDraft": false,
+      "isPrerelease": false,
+      "author": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "owner": "forgejo",
+        "name": "Forgejo Release Team",
+        "login": "release-team",
+        "id": "70541",
+        "avatarUrl": "https://codeberg.org/avatars/83623afe083e82955f79b2dfeea58bd9f34897fae0f6fd001bc282d3a40efc8b",
+        "url": "https://codeberg.org/release-team",
+        "isBotHint": false
+      },
+      "publishedAt": "2026-12-10T13:25:52.000Z",
+      "createdAt": "2026-12-10T13:25:52.000Z",
+      "url": "https://codeberg.org/forgejo/forgejo/releases/tag/v17.0.3",
+      "assets": [
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418893",
+              "tag": "v17.0.3"
+            },
+            "id": "2386733"
+          },
+          "name": "forgejo-17.0.3-linux-amd64",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.3/forgejo-17.0.3-linux-amd64",
+          "size": 122854600,
+          "downloadCount": 3730
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418893",
+              "tag": "v17.0.3"
+            },
+            "id": "2386736"
+          },
+          "name": "forgejo-17.0.3-linux-amd64.asc",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.3/forgejo-17.0.3-linux-amd64.asc",
+          "size": 228,
+          "downloadCount": 813
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418893",
+              "tag": "v17.0.3"
+            },
+            "id": "2386739"
+          },
+          "name": "forgejo-17.0.3-linux-amd64.sha256",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.3/forgejo-17.0.3-linux-amd64.sha256",
+          "size": 93,
+          "downloadCount": 2058
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418893",
+              "tag": "v17.0.3"
+            },
+            "id": "2386742"
+          },
+          "name": "forgejo-17.0.3-linux-amd64.xz",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.3/forgejo-17.0.3-linux-amd64.xz",
+          "size": 36430500,
+          "downloadCount": 687
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418893",
+              "tag": "v17.0.3"
+            },
+            "id": "2386745"
+          },
+          "name": "forgejo-17.0.3-linux-amd64.xz.asc",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.3/forgejo-17.0.3-linux-amd64.xz.asc",
+          "size": 228,
+          "downloadCount": 104
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418893",
+              "tag": "v17.0.3"
+            },
+            "id": "2386748"
+          },
+          "name": "forgejo-17.0.3-linux-amd64.xz.sha256",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.3/forgejo-17.0.3-linux-amd64.xz.sha256",
+          "size": 96,
+          "downloadCount": 316
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418893",
+              "tag": "v17.0.3"
+            },
+            "id": "2386751"
+          },
+          "name": "forgejo-17.0.3-linux-arm-6",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.3/forgejo-17.0.3-linux-arm-6",
+          "size": 113828320,
+          "downloadCount": 22
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418893",
+              "tag": "v17.0.3"
+            },
+            "id": "2386754"
+          },
+          "name": "forgejo-17.0.3-linux-arm-6.asc",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.3/forgejo-17.0.3-linux-arm-6.asc",
+          "size": 228,
+          "downloadCount": 16
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418893",
+              "tag": "v17.0.3"
+            },
+            "id": "2386757"
+          },
+          "name": "forgejo-17.0.3-linux-arm-6.sha256",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.3/forgejo-17.0.3-linux-arm-6.sha256",
+          "size": 93,
+          "downloadCount": 16
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418893",
+              "tag": "v17.0.3"
+            },
+            "id": "2386760"
+          },
+          "name": "forgejo-17.0.3-linux-arm-6.xz",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.3/forgejo-17.0.3-linux-arm-6.xz",
+          "size": 33155156,
+          "downloadCount": 22
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418893",
+              "tag": "v17.0.3"
+            },
+            "id": "2386763"
+          },
+          "name": "forgejo-17.0.3-linux-arm-6.xz.asc",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.3/forgejo-17.0.3-linux-arm-6.xz.asc",
+          "size": 228,
+          "downloadCount": 12
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418893",
+              "tag": "v17.0.3"
+            },
+            "id": "2386766"
+          },
+          "name": "forgejo-17.0.3-linux-arm-6.xz.sha256",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.3/forgejo-17.0.3-linux-arm-6.xz.sha256",
+          "size": 96,
+          "downloadCount": 11
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418893",
+              "tag": "v17.0.3"
+            },
+            "id": "2386769"
+          },
+          "name": "forgejo-17.0.3-linux-arm64",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.3/forgejo-17.0.3-linux-arm64",
+          "size": 114436256,
+          "downloadCount": 375
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418893",
+              "tag": "v17.0.3"
+            },
+            "id": "2386772"
+          },
+          "name": "forgejo-17.0.3-linux-arm64.asc",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.3/forgejo-17.0.3-linux-arm64.asc",
+          "size": 228,
+          "downloadCount": 217
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418893",
+              "tag": "v17.0.3"
+            },
+            "id": "2386775"
+          },
+          "name": "forgejo-17.0.3-linux-arm64.sha256",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.3/forgejo-17.0.3-linux-arm64.sha256",
+          "size": 93,
+          "downloadCount": 124
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418893",
+              "tag": "v17.0.3"
+            },
+            "id": "2386778"
+          },
+          "name": "forgejo-17.0.3-linux-arm64.xz",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.3/forgejo-17.0.3-linux-arm64.xz",
+          "size": 32628160,
+          "downloadCount": 88
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418893",
+              "tag": "v17.0.3"
+            },
+            "id": "2386781"
+          },
+          "name": "forgejo-17.0.3-linux-arm64.xz.asc",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.3/forgejo-17.0.3-linux-arm64.xz.asc",
+          "size": 228,
+          "downloadCount": 25
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418893",
+              "tag": "v17.0.3"
+            },
+            "id": "2386784"
+          },
+          "name": "forgejo-17.0.3-linux-arm64.xz.sha256",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.3/forgejo-17.0.3-linux-arm64.xz.sha256",
+          "size": 96,
+          "downloadCount": 45
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418893",
+              "tag": "v17.0.3"
+            },
+            "id": "2386787"
+          },
+          "name": "forgejo-src-17.0.3.tar.gz",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.3/forgejo-src-17.0.3.tar.gz",
+          "size": 53867567,
+          "downloadCount": 518
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418893",
+              "tag": "v17.0.3"
+            },
+            "id": "2386790"
+          },
+          "name": "forgejo-src-17.0.3.tar.gz.asc",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.3/forgejo-src-17.0.3.tar.gz.asc",
+          "size": 228,
+          "downloadCount": 62
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418893",
+              "tag": "v17.0.3"
+            },
+            "id": "2386793"
+          },
+          "name": "forgejo-src-17.0.3.tar.gz.sha256",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.3/forgejo-src-17.0.3.tar.gz.sha256",
+          "size": 92,
+          "downloadCount": 90
+        }
+      ]
+    },
+    {
+      "ref": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "owner": "forgejo",
+          "name": "forgejo"
+        },
+        "id": "14418824",
+        "tag": "v15.0.13"
+      },
+      "name": "v15.0.13",
+      "tag": "v15.0.13",
+      "body": "See https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/15.0.13.md",
+      "isDraft": false,
+      "isPrerelease": false,
+      "author": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "owner": "forgejo",
+        "name": "Forgejo Release Team",
+        "login": "release-team",
+        "id": "70541",
+        "avatarUrl": "https://codeberg.org/avatars/83623afe083e82955f79b2dfeea58bd9f34897fae0f6fd001bc282d3a40efc8b",
+        "url": "https://codeberg.org/release-team",
+        "isBotHint": false
+      },
+      "publishedAt": "2026-12-10T13:17:04.000Z",
+      "createdAt": "2026-12-10T13:17:04.000Z",
+      "url": "https://codeberg.org/forgejo/forgejo/releases/tag/v15.0.13",
+      "assets": [
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418824",
+              "tag": "v15.0.13"
+            },
+            "id": "2386619"
+          },
+          "name": "forgejo-15.0.13-linux-amd64",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.13/forgejo-15.0.13-linux-amd64",
+          "size": 117391816,
+          "downloadCount": 1716
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418824",
+              "tag": "v15.0.13"
+            },
+            "id": "2386622"
+          },
+          "name": "forgejo-15.0.13-linux-amd64.asc",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.13/forgejo-15.0.13-linux-amd64.asc",
+          "size": 228,
+          "downloadCount": 820
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418824",
+              "tag": "v15.0.13"
+            },
+            "id": "2386625"
+          },
+          "name": "forgejo-15.0.13-linux-amd64.sha256",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.13/forgejo-15.0.13-linux-amd64.sha256",
+          "size": 94,
+          "downloadCount": 981
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418824",
+              "tag": "v15.0.13"
+            },
+            "id": "2386628"
+          },
+          "name": "forgejo-15.0.13-linux-amd64.xz",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.13/forgejo-15.0.13-linux-amd64.xz",
+          "size": 35769496,
+          "downloadCount": 271
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418824",
+              "tag": "v15.0.13"
+            },
+            "id": "2386631"
+          },
+          "name": "forgejo-15.0.13-linux-amd64.xz.asc",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.13/forgejo-15.0.13-linux-amd64.xz.asc",
+          "size": 228,
+          "downloadCount": 104
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418824",
+              "tag": "v15.0.13"
+            },
+            "id": "2386634"
+          },
+          "name": "forgejo-15.0.13-linux-amd64.xz.sha256",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.13/forgejo-15.0.13-linux-amd64.xz.sha256",
+          "size": 97,
+          "downloadCount": 99
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418824",
+              "tag": "v15.0.13"
+            },
+            "id": "2386637"
+          },
+          "name": "forgejo-15.0.13-linux-arm-6",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.13/forgejo-15.0.13-linux-arm-6",
+          "size": 108597680,
+          "downloadCount": 20
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418824",
+              "tag": "v15.0.13"
+            },
+            "id": "2386640"
+          },
+          "name": "forgejo-15.0.13-linux-arm-6.asc",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.13/forgejo-15.0.13-linux-arm-6.asc",
+          "size": 228,
+          "downloadCount": 11
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418824",
+              "tag": "v15.0.13"
+            },
+            "id": "2386643"
+          },
+          "name": "forgejo-15.0.13-linux-arm-6.sha256",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.13/forgejo-15.0.13-linux-arm-6.sha256",
+          "size": 94,
+          "downloadCount": 13
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418824",
+              "tag": "v15.0.13"
+            },
+            "id": "2386646"
+          },
+          "name": "forgejo-15.0.13-linux-arm-6.xz",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.13/forgejo-15.0.13-linux-arm-6.xz",
+          "size": 32647232,
+          "downloadCount": 13
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418824",
+              "tag": "v15.0.13"
+            },
+            "id": "2386649"
+          },
+          "name": "forgejo-15.0.13-linux-arm-6.xz.asc",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.13/forgejo-15.0.13-linux-arm-6.xz.asc",
+          "size": 228,
+          "downloadCount": 9
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418824",
+              "tag": "v15.0.13"
+            },
+            "id": "2386652"
+          },
+          "name": "forgejo-15.0.13-linux-arm-6.xz.sha256",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.13/forgejo-15.0.13-linux-arm-6.xz.sha256",
+          "size": 97,
+          "downloadCount": 8
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418824",
+              "tag": "v15.0.13"
+            },
+            "id": "2386655"
+          },
+          "name": "forgejo-15.0.13-linux-arm64",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.13/forgejo-15.0.13-linux-arm64",
+          "size": 109389056,
+          "downloadCount": 124
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418824",
+              "tag": "v15.0.13"
+            },
+            "id": "2386658"
+          },
+          "name": "forgejo-15.0.13-linux-arm64.asc",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.13/forgejo-15.0.13-linux-arm64.asc",
+          "size": 228,
+          "downloadCount": 46
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418824",
+              "tag": "v15.0.13"
+            },
+            "id": "2386661"
+          },
+          "name": "forgejo-15.0.13-linux-arm64.sha256",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.13/forgejo-15.0.13-linux-arm64.sha256",
+          "size": 94,
+          "downloadCount": 82
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418824",
+              "tag": "v15.0.13"
+            },
+            "id": "2386664"
+          },
+          "name": "forgejo-15.0.13-linux-arm64.xz",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.13/forgejo-15.0.13-linux-arm64.xz",
+          "size": 32147428,
+          "downloadCount": 41
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418824",
+              "tag": "v15.0.13"
+            },
+            "id": "2386667"
+          },
+          "name": "forgejo-15.0.13-linux-arm64.xz.asc",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.13/forgejo-15.0.13-linux-arm64.xz.asc",
+          "size": 228,
+          "downloadCount": 23
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418824",
+              "tag": "v15.0.13"
+            },
+            "id": "2386670"
+          },
+          "name": "forgejo-15.0.13-linux-arm64.xz.sha256",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.13/forgejo-15.0.13-linux-arm64.xz.sha256",
+          "size": 97,
+          "downloadCount": 30
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418824",
+              "tag": "v15.0.13"
+            },
+            "id": "2386673"
+          },
+          "name": "forgejo-src-15.0.13.tar.gz",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.13/forgejo-src-15.0.13.tar.gz",
+          "size": 53917888,
+          "downloadCount": 156
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418824",
+              "tag": "v15.0.13"
+            },
+            "id": "2386676"
+          },
+          "name": "forgejo-src-15.0.13.tar.gz.asc",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.13/forgejo-src-15.0.13.tar.gz.asc",
+          "size": 228,
+          "downloadCount": 38
+        },
+        {
+          "ref": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "repo": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "owner": "forgejo",
+              "name": "forgejo"
+            },
+            "release": {
+              "forge": "forgejo",
+              "instance": "codeberg.org",
+              "repo": {
+                "forge": "forgejo",
+                "instance": "codeberg.org",
+                "owner": "forgejo",
+                "name": "forgejo"
+              },
+              "id": "14418824",
+              "tag": "v15.0.13"
+            },
+            "id": "2386679"
+          },
+          "name": "forgejo-src-15.0.13.tar.gz.sha256",
+          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.13/forgejo-src-15.0.13.tar.gz.sha256",
+          "size": 93,
+          "downloadCount": 41
+        }
+      ]
+    },
+    {
+      "ref": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "owner": "forgejo",
+          "name": "forgejo"
+        },
         "id": "13788204",
         "tag": "v17.0.2"
       },
@@ -60,7 +1348,7 @@
           "name": "forgejo-17.0.2-linux-amd64",
           "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.2/forgejo-17.0.2-linux-amd64",
           "size": 122786344,
-          "downloadCount": 2265
+          "downloadCount": 15502
         },
         {
           "ref": {
@@ -89,7 +1377,7 @@
           "name": "forgejo-17.0.2-linux-amd64.asc",
           "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.2/forgejo-17.0.2-linux-amd64.asc",
           "size": 228,
-          "downloadCount": 477
+          "downloadCount": 3145
         },
         {
           "ref": {
@@ -118,7 +1406,7 @@
           "name": "forgejo-17.0.2-linux-amd64.sha256",
           "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.2/forgejo-17.0.2-linux-amd64.sha256",
           "size": 93,
-          "downloadCount": 1829
+          "downloadCount": 10606
         },
         {
           "ref": {
@@ -147,7 +1435,7 @@
           "name": "forgejo-17.0.2-linux-amd64.xz",
           "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.2/forgejo-17.0.2-linux-amd64.xz",
           "size": 36397696,
-          "downloadCount": 467
+          "downloadCount": 3832
         },
         {
           "ref": {
@@ -176,7 +1464,7 @@
           "name": "forgejo-17.0.2-linux-amd64.xz.asc",
           "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.2/forgejo-17.0.2-linux-amd64.xz.asc",
           "size": 228,
-          "downloadCount": 77
+          "downloadCount": 838
         },
         {
           "ref": {
@@ -205,7 +1493,7 @@
           "name": "forgejo-17.0.2-linux-amd64.xz.sha256",
           "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.2/forgejo-17.0.2-linux-amd64.xz.sha256",
           "size": 96,
-          "downloadCount": 188
+          "downloadCount": 999
         },
         {
           "ref": {
@@ -234,7 +1522,7 @@
           "name": "forgejo-17.0.2-linux-arm-6",
           "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.2/forgejo-17.0.2-linux-arm-6",
           "size": 113757984,
-          "downloadCount": 16
+          "downloadCount": 68
         },
         {
           "ref": {
@@ -263,7 +1551,7 @@
           "name": "forgejo-17.0.2-linux-arm-6.asc",
           "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.2/forgejo-17.0.2-linux-arm-6.asc",
           "size": 228,
-          "downloadCount": 10
+          "downloadCount": 39
         },
         {
           "ref": {
@@ -292,7 +1580,7 @@
           "name": "forgejo-17.0.2-linux-arm-6.sha256",
           "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.2/forgejo-17.0.2-linux-arm-6.sha256",
           "size": 93,
-          "downloadCount": 14
+          "downloadCount": 72
         },
         {
           "ref": {
@@ -321,7 +1609,7 @@
           "name": "forgejo-17.0.2-linux-arm-6.xz",
           "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.2/forgejo-17.0.2-linux-arm-6.xz",
           "size": 33125400,
-          "downloadCount": 15
+          "downloadCount": 41
         },
         {
           "ref": {
@@ -350,7 +1638,7 @@
           "name": "forgejo-17.0.2-linux-arm-6.xz.asc",
           "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.2/forgejo-17.0.2-linux-arm-6.xz.asc",
           "size": 228,
-          "downloadCount": 8
+          "downloadCount": 23
         },
         {
           "ref": {
@@ -379,7 +1667,7 @@
           "name": "forgejo-17.0.2-linux-arm-6.xz.sha256",
           "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.2/forgejo-17.0.2-linux-arm-6.xz.sha256",
           "size": 96,
-          "downloadCount": 7
+          "downloadCount": 52
         },
         {
           "ref": {
@@ -408,7 +1696,7 @@
           "name": "forgejo-17.0.2-linux-arm64",
           "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.2/forgejo-17.0.2-linux-arm64",
           "size": 114367488,
-          "downloadCount": 171
+          "downloadCount": 1952
         },
         {
           "ref": {
@@ -437,7 +1725,7 @@
           "name": "forgejo-17.0.2-linux-arm64.asc",
           "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.2/forgejo-17.0.2-linux-arm64.asc",
           "size": 228,
-          "downloadCount": 45
+          "downloadCount": 1060
         },
         {
           "ref": {
@@ -466,7 +1754,7 @@
           "name": "forgejo-17.0.2-linux-arm64.sha256",
           "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.2/forgejo-17.0.2-linux-arm64.sha256",
           "size": 93,
-          "downloadCount": 120
+          "downloadCount": 645
         },
         {
           "ref": {
@@ -495,7 +1783,7 @@
           "name": "forgejo-17.0.2-linux-arm64.xz",
           "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.2/forgejo-17.0.2-linux-arm64.xz",
           "size": 32593652,
-          "downloadCount": 85
+          "downloadCount": 507
         },
         {
           "ref": {
@@ -524,7 +1812,7 @@
           "name": "forgejo-17.0.2-linux-arm64.xz.asc",
           "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.2/forgejo-17.0.2-linux-arm64.xz.asc",
           "size": 228,
-          "downloadCount": 20
+          "downloadCount": 79
         },
         {
           "ref": {
@@ -553,7 +1841,7 @@
           "name": "forgejo-17.0.2-linux-arm64.xz.sha256",
           "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.2/forgejo-17.0.2-linux-arm64.xz.sha256",
           "size": 96,
-          "downloadCount": 30
+          "downloadCount": 200
         },
         {
           "ref": {
@@ -582,7 +1870,7 @@
           "name": "forgejo-src-17.0.2.tar.gz",
           "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.2/forgejo-src-17.0.2.tar.gz",
           "size": 53822061,
-          "downloadCount": 467
+          "downloadCount": 1553
         },
         {
           "ref": {
@@ -611,7 +1899,7 @@
           "name": "forgejo-src-17.0.2.tar.gz.asc",
           "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.2/forgejo-src-17.0.2.tar.gz.asc",
           "size": 228,
-          "downloadCount": 29
+          "downloadCount": 209
         },
         {
           "ref": {
@@ -640,1306 +1928,18 @@
           "name": "forgejo-src-17.0.2.tar.gz.sha256",
           "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.2/forgejo-src-17.0.2.tar.gz.sha256",
           "size": 92,
-          "downloadCount": 28
-        }
-      ]
-    },
-    {
-      "ref": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "repo": {
-          "forge": "forgejo",
-          "instance": "codeberg.org",
-          "owner": "forgejo",
-          "name": "forgejo"
-        },
-        "id": "13788171",
-        "tag": "v15.0.12"
-      },
-      "name": "v15.0.12",
-      "tag": "v15.0.12",
-      "body": "See https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/15.0.12.md",
-      "isDraft": false,
-      "isPrerelease": false,
-      "author": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "owner": "forgejo",
-        "name": "Forgejo Release Team",
-        "login": "release-team",
-        "id": "70541",
-        "avatarUrl": "https://codeberg.org/avatars/83623afe083e82955f79b2dfeea58bd9f34897fae0f6fd001bc282d3a40efc8b",
-        "url": "https://codeberg.org/release-team",
-        "isBotHint": false
-      },
-      "publishedAt": "2026-11-18T18:28:10.000Z",
-      "createdAt": "2026-11-18T18:28:10.000Z",
-      "url": "https://codeberg.org/forgejo/forgejo/releases/tag/v15.0.12",
-      "assets": [
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13788171",
-              "tag": "v15.0.12"
-            },
-            "id": "2251188"
-          },
-          "name": "forgejo-15.0.12-linux-amd64",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.12/forgejo-15.0.12-linux-amd64",
-          "size": 117315752,
-          "downloadCount": 768
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13788171",
-              "tag": "v15.0.12"
-            },
-            "id": "2251191"
-          },
-          "name": "forgejo-15.0.12-linux-amd64.asc",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.12/forgejo-15.0.12-linux-amd64.asc",
-          "size": 228,
-          "downloadCount": 415
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13788171",
-              "tag": "v15.0.12"
-            },
-            "id": "2251194"
-          },
-          "name": "forgejo-15.0.12-linux-amd64.sha256",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.12/forgejo-15.0.12-linux-amd64.sha256",
-          "size": 94,
-          "downloadCount": 469
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13788171",
-              "tag": "v15.0.12"
-            },
-            "id": "2251197"
-          },
-          "name": "forgejo-15.0.12-linux-amd64.xz",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.12/forgejo-15.0.12-linux-amd64.xz",
-          "size": 35738064,
-          "downloadCount": 73
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13788171",
-              "tag": "v15.0.12"
-            },
-            "id": "2251200"
-          },
-          "name": "forgejo-15.0.12-linux-amd64.xz.asc",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.12/forgejo-15.0.12-linux-amd64.xz.asc",
-          "size": 228,
-          "downloadCount": 41
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13788171",
-              "tag": "v15.0.12"
-            },
-            "id": "2251203"
-          },
-          "name": "forgejo-15.0.12-linux-amd64.xz.sha256",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.12/forgejo-15.0.12-linux-amd64.xz.sha256",
-          "size": 97,
-          "downloadCount": 46
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13788171",
-              "tag": "v15.0.12"
-            },
-            "id": "2251206"
-          },
-          "name": "forgejo-15.0.12-linux-arm-6",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.12/forgejo-15.0.12-linux-arm-6",
-          "size": 108523136,
-          "downloadCount": 11
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13788171",
-              "tag": "v15.0.12"
-            },
-            "id": "2251209"
-          },
-          "name": "forgejo-15.0.12-linux-arm-6.asc",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.12/forgejo-15.0.12-linux-arm-6.asc",
-          "size": 228,
-          "downloadCount": 9
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13788171",
-              "tag": "v15.0.12"
-            },
-            "id": "2251212"
-          },
-          "name": "forgejo-15.0.12-linux-arm-6.sha256",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.12/forgejo-15.0.12-linux-arm-6.sha256",
-          "size": 94,
-          "downloadCount": 7
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13788171",
-              "tag": "v15.0.12"
-            },
-            "id": "2251215"
-          },
-          "name": "forgejo-15.0.12-linux-arm-6.xz",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.12/forgejo-15.0.12-linux-arm-6.xz",
-          "size": 32621784,
-          "downloadCount": 8
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13788171",
-              "tag": "v15.0.12"
-            },
-            "id": "2251218"
-          },
-          "name": "forgejo-15.0.12-linux-arm-6.xz.asc",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.12/forgejo-15.0.12-linux-arm-6.xz.asc",
-          "size": 228,
-          "downloadCount": 6
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13788171",
-              "tag": "v15.0.12"
-            },
-            "id": "2251221"
-          },
-          "name": "forgejo-15.0.12-linux-arm-6.xz.sha256",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.12/forgejo-15.0.12-linux-arm-6.xz.sha256",
-          "size": 97,
-          "downloadCount": 5
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13788171",
-              "tag": "v15.0.12"
-            },
-            "id": "2251224"
-          },
-          "name": "forgejo-15.0.12-linux-arm64",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.12/forgejo-15.0.12-linux-arm64",
-          "size": 109315808,
-          "downloadCount": 62
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13788171",
-              "tag": "v15.0.12"
-            },
-            "id": "2251227"
-          },
-          "name": "forgejo-15.0.12-linux-arm64.asc",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.12/forgejo-15.0.12-linux-arm64.asc",
-          "size": 228,
-          "downloadCount": 25
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13788171",
-              "tag": "v15.0.12"
-            },
-            "id": "2251230"
-          },
-          "name": "forgejo-15.0.12-linux-arm64.sha256",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.12/forgejo-15.0.12-linux-arm64.sha256",
-          "size": 94,
-          "downloadCount": 40
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13788171",
-              "tag": "v15.0.12"
-            },
-            "id": "2251233"
-          },
-          "name": "forgejo-15.0.12-linux-arm64.xz",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.12/forgejo-15.0.12-linux-arm64.xz",
-          "size": 32119108,
-          "downloadCount": 15
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13788171",
-              "tag": "v15.0.12"
-            },
-            "id": "2251236"
-          },
-          "name": "forgejo-15.0.12-linux-arm64.xz.asc",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.12/forgejo-15.0.12-linux-arm64.xz.asc",
-          "size": 228,
-          "downloadCount": 13
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13788171",
-              "tag": "v15.0.12"
-            },
-            "id": "2251239"
-          },
-          "name": "forgejo-15.0.12-linux-arm64.xz.sha256",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.12/forgejo-15.0.12-linux-arm64.xz.sha256",
-          "size": 97,
-          "downloadCount": 11
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13788171",
-              "tag": "v15.0.12"
-            },
-            "id": "2251242"
-          },
-          "name": "forgejo-src-15.0.12.tar.gz",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.12/forgejo-src-15.0.12.tar.gz",
-          "size": 53880731,
-          "downloadCount": 595
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13788171",
-              "tag": "v15.0.12"
-            },
-            "id": "2251245"
-          },
-          "name": "forgejo-src-15.0.12.tar.gz.asc",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.12/forgejo-src-15.0.12.tar.gz.asc",
-          "size": 228,
-          "downloadCount": 19
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13788171",
-              "tag": "v15.0.12"
-            },
-            "id": "2251248"
-          },
-          "name": "forgejo-src-15.0.12.tar.gz.sha256",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v15.0.12/forgejo-src-15.0.12.tar.gz.sha256",
-          "size": 93,
-          "downloadCount": 20
-        }
-      ]
-    },
-    {
-      "ref": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "repo": {
-          "forge": "forgejo",
-          "instance": "codeberg.org",
-          "owner": "forgejo",
-          "name": "forgejo"
-        },
-        "id": "13216583",
-        "tag": "v17.0.1"
-      },
-      "name": "v17.0.1",
-      "tag": "v17.0.1",
-      "body": "See https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.1.md",
-      "isDraft": false,
-      "isPrerelease": false,
-      "author": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "owner": "forgejo",
-        "name": "Forgejo Release Team",
-        "login": "release-team",
-        "id": "70541",
-        "avatarUrl": "https://codeberg.org/avatars/83623afe083e82955f79b2dfeea58bd9f34897fae0f6fd001bc282d3a40efc8b",
-        "url": "https://codeberg.org/release-team",
-        "isBotHint": false
-      },
-      "publishedAt": "2026-10-26T18:39:32.000Z",
-      "createdAt": "2026-10-26T18:39:32.000Z",
-      "url": "https://codeberg.org/forgejo/forgejo/releases/tag/v17.0.1",
-      "assets": [
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13216583",
-              "tag": "v17.0.1"
-            },
-            "id": "2117378"
-          },
-          "name": "forgejo-17.0.1-linux-amd64",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.1/forgejo-17.0.1-linux-amd64",
-          "size": 122057320,
-          "downloadCount": 17958
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13216583",
-              "tag": "v17.0.1"
-            },
-            "id": "2117381"
-          },
-          "name": "forgejo-17.0.1-linux-amd64.asc",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.1/forgejo-17.0.1-linux-amd64.asc",
-          "size": 228,
-          "downloadCount": 2696
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13216583",
-              "tag": "v17.0.1"
-            },
-            "id": "2117384"
-          },
-          "name": "forgejo-17.0.1-linux-amd64.sha256",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.1/forgejo-17.0.1-linux-amd64.sha256",
-          "size": 93,
-          "downloadCount": 10298
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13216583",
-              "tag": "v17.0.1"
-            },
-            "id": "2117387"
-          },
-          "name": "forgejo-17.0.1-linux-amd64.xz",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.1/forgejo-17.0.1-linux-amd64.xz",
-          "size": 36252272,
-          "downloadCount": 2027
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13216583",
-              "tag": "v17.0.1"
-            },
-            "id": "2117390"
-          },
-          "name": "forgejo-17.0.1-linux-amd64.xz.asc",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.1/forgejo-17.0.1-linux-amd64.xz.asc",
-          "size": 228,
-          "downloadCount": 259
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13216583",
-              "tag": "v17.0.1"
-            },
-            "id": "2117393"
-          },
-          "name": "forgejo-17.0.1-linux-amd64.xz.sha256",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.1/forgejo-17.0.1-linux-amd64.xz.sha256",
-          "size": 96,
-          "downloadCount": 687
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13216583",
-              "tag": "v17.0.1"
-            },
-            "id": "2117396"
-          },
-          "name": "forgejo-17.0.1-linux-arm-6",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.1/forgejo-17.0.1-linux-arm-6",
-          "size": 113165968,
-          "downloadCount": 131
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13216583",
-              "tag": "v17.0.1"
-            },
-            "id": "2117399"
-          },
-          "name": "forgejo-17.0.1-linux-arm-6.asc",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.1/forgejo-17.0.1-linux-arm-6.asc",
-          "size": 228,
-          "downloadCount": 74
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13216583",
-              "tag": "v17.0.1"
-            },
-            "id": "2117402"
-          },
-          "name": "forgejo-17.0.1-linux-arm-6.sha256",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.1/forgejo-17.0.1-linux-arm-6.sha256",
-          "size": 93,
-          "downloadCount": 45
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13216583",
-              "tag": "v17.0.1"
-            },
-            "id": "2117405"
-          },
-          "name": "forgejo-17.0.1-linux-arm-6.xz",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.1/forgejo-17.0.1-linux-arm-6.xz",
-          "size": 32993432,
-          "downloadCount": 62
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13216583",
-              "tag": "v17.0.1"
-            },
-            "id": "2117408"
-          },
-          "name": "forgejo-17.0.1-linux-arm-6.xz.asc",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.1/forgejo-17.0.1-linux-arm-6.xz.asc",
-          "size": 228,
-          "downloadCount": 34
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13216583",
-              "tag": "v17.0.1"
-            },
-            "id": "2117411"
-          },
-          "name": "forgejo-17.0.1-linux-arm-6.xz.sha256",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.1/forgejo-17.0.1-linux-arm-6.xz.sha256",
-          "size": 96,
-          "downloadCount": 41
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13216583",
-              "tag": "v17.0.1"
-            },
-            "id": "2117414"
-          },
-          "name": "forgejo-17.0.1-linux-arm64",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.1/forgejo-17.0.1-linux-arm64",
-          "size": 113764224,
-          "downloadCount": 1484
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13216583",
-              "tag": "v17.0.1"
-            },
-            "id": "2117417"
-          },
-          "name": "forgejo-17.0.1-linux-arm64.asc",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.1/forgejo-17.0.1-linux-arm64.asc",
-          "size": 228,
-          "downloadCount": 793
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13216583",
-              "tag": "v17.0.1"
-            },
-            "id": "2117420"
-          },
-          "name": "forgejo-17.0.1-linux-arm64.sha256",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.1/forgejo-17.0.1-linux-arm64.sha256",
-          "size": 93,
-          "downloadCount": 522
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13216583",
-              "tag": "v17.0.1"
-            },
-            "id": "2117423"
-          },
-          "name": "forgejo-17.0.1-linux-arm64.xz",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.1/forgejo-17.0.1-linux-arm64.xz",
-          "size": 32456408,
-          "downloadCount": 551
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13216583",
-              "tag": "v17.0.1"
-            },
-            "id": "2117426"
-          },
-          "name": "forgejo-17.0.1-linux-arm64.xz.asc",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.1/forgejo-17.0.1-linux-arm64.xz.asc",
-          "size": 228,
-          "downloadCount": 87
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13216583",
-              "tag": "v17.0.1"
-            },
-            "id": "2117429"
-          },
-          "name": "forgejo-17.0.1-linux-arm64.xz.sha256",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.1/forgejo-17.0.1-linux-arm64.xz.sha256",
-          "size": 96,
-          "downloadCount": 147
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13216583",
-              "tag": "v17.0.1"
-            },
-            "id": "2117432"
-          },
-          "name": "forgejo-src-17.0.1.tar.gz",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.1/forgejo-src-17.0.1.tar.gz",
-          "size": 53357485,
-          "downloadCount": 1517
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13216583",
-              "tag": "v17.0.1"
-            },
-            "id": "2117435"
-          },
-          "name": "forgejo-src-17.0.1.tar.gz.asc",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.1/forgejo-src-17.0.1.tar.gz.asc",
-          "size": 228,
-          "downloadCount": 115
-        },
-        {
-          "ref": {
-            "forge": "forgejo",
-            "instance": "codeberg.org",
-            "repo": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "owner": "forgejo",
-              "name": "forgejo"
-            },
-            "release": {
-              "forge": "forgejo",
-              "instance": "codeberg.org",
-              "repo": {
-                "forge": "forgejo",
-                "instance": "codeberg.org",
-                "owner": "forgejo",
-                "name": "forgejo"
-              },
-              "id": "13216583",
-              "tag": "v17.0.1"
-            },
-            "id": "2117438"
-          },
-          "name": "forgejo-src-17.0.1.tar.gz.sha256",
-          "url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.1/forgejo-src-17.0.1.tar.gz.sha256",
-          "size": 92,
-          "downloadCount": 212
+          "downloadCount": 273
         }
       ]
     }
   ],
-  "total": 127,
+  "total": 129,
   "cursor": {
     "nextUrl": "https://codeberg.org/api/v1/repos/forgejo/forgejo/releases?limit=3&page=2"
   },
   "rateLimit": {
     "limit": 2000,
-    "remaining": 1858,
+    "remaining": 1859,
     "resetAt": "<now>",
     "resource": "baseline"
   }

@@ -1,88 +1,66 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/merge_requests/4139"
+    "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/merge_requests/4738"
   },
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"a044364eebefc787bc6b218ab542d1cf\"",
-      "ratelimit-limit": "1",
-      "ratelimit-remaining": "47",
-      "ratelimit-reset": "1792386000",
-      "ratelimit-name": "unauthenticated_traffic_per_ip"
+      "etag": "W/\"d993a6e08bf65c4dedfbb6bfa7e64476\"",
+      "ratelimit-limit": "500",
+      "ratelimit-remaining": "467",
+      "ratelimit-reset": "1797282660",
+      "ratelimit-name": "throttle_unauthenticated_api"
     },
     "body": {
-      "id": 550529863,
-      "iid": 4139,
+      "id": 587581871,
+      "iid": 4738,
       "project_id": 34675721,
-      "title": "perf(api): reuse connections across API clients",
-      "description": "## Description\n\n* perf(api): keep up to 25 idle connections per host\n\nClients from one factory now share a transport, so concurrent fan-out\n(MRsFromArgs, IssuesFromArgs) draws on a single pool. Go's default of\ntwo idle connections per host closed the rest after each round and made\nthe next round dial again over HTTP/1.1.\n\n* perf(api): reuse connections across API clients\n\nEvery api.NewClient call built its own http.Transport, so each\nFactory.GitLabClient() / Factory.ApiClient() call paid for a new TCP and\nTLS handshake. `glab mr view 1` used three connections for its three\nrequests (MR lookup, approvals, telemetry).\n\nThe factory now owns an api.TransportCache, and clients it builds share\none transport whenever their transport settings (proxy, CA, client\ncertificate, skip_tls_verify, gitlab.com cipher suites) match. A\nper-client wrapper hides CloseIdleConnections, which go-retryablehttp\ncalls after failed requests, so one client cannot drain the shared pool.\nClients built outside the factory keep a private transport.\n\nAt 50ms RTT against a mock GitLab: mr view 399ms -> 275ms,\nmr list 276ms -> 214ms.\n\n## Related Issues\n\n## How has this been tested?",
+      "title": "fix(config): read host and per-host keys only from the global config",
+      "description": "## Description\n\nA repository's `.git/glab-cli/config.yml` no longer supplies `host` or any per-host key, such as `token`, `api_host`, `api_protocol`, `ca_cert`, or `skip_tls_verify`. These keys are read from environment variables and the global configuration only.\n\n- New `IsHostKey` (every `ScopePerHost` key, plus `host` through a new `ChoosesHost` flag) and `IsPerHostKey`. Both are built from the schema, so new per-host keys are covered automatically.\n- `GetWithSource` skips the local file for host keys, so `IsTrustedHost` and the factory's default host no longer read `host` from it. An ignored local value is logged once with `GLAB_DEBUG`.\n- `glab config set` refuses host keys without `--host` or `--global`, and explains which command to use. It doesn't route them to the global file, because a top-level per-host key applies to every host without its own value.\n- `config get` and `config set` help, and `docs/source/configuration.md`, describe the restriction.\n\n**Behavior change:** a value for these keys in a repository's local config is now ignored. Setting a token per repository was never documented and is likely rare: a local token was only used when the host had no token in the global config, which `glab auth login` always writes. Anyone who did should set `GITLAB_TOKEN` or `GLAB_CONFIG_DIR` for that directory instead.\n\n## How has this been tested?\n\n- New tests: local host keys (and the `gitlab_host` alias) are ignored with and without a hostname, `IsTrustedHost` ignores a local `host`, the debug line is logged once per key, and `config set` refuses host keys without `--host` or `--global` but accepts them with either.\n- `Test_parseConfigHostLocal`, which asserted a local `host` wins, now asserts it is ignored.\n- `lefthook run pre-push` passed: build, lint, unit tests, and the generated-docs check.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
       "state": "merged",
-      "created_at": "2026-10-17T01:02:53.292Z",
-      "updated_at": "2026-10-19T01:56:02.486Z",
+      "created_at": "2026-12-14T00:26:27.550Z",
+      "updated_at": "2026-12-14T02:35:49.657Z",
       "merged_by": {
-        "id": 11809982,
-        "username": "jay_mccure",
+        "id": 12294975,
+        "username": "ranehebden",
         "public_email": "",
-        "name": "Jay McCure",
+        "name": "Rane Hebden",
         "state": "active",
         "locked": false,
-        "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1792376207",
-        "web_url": "https://gitlab.com/jay_mccure"
+        "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/12294975/avatar.png?v=1797222391",
+        "web_url": "https://gitlab.com/ranehebden"
       },
       "merge_user": {
-        "id": 11809982,
-        "username": "jay_mccure",
+        "id": 12294975,
+        "username": "ranehebden",
         "public_email": "",
-        "name": "Jay McCure",
+        "name": "Rane Hebden",
         "state": "active",
         "locked": false,
-        "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1792376207",
-        "web_url": "https://gitlab.com/jay_mccure"
+        "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/12294975/avatar.png?v=1797222391",
+        "web_url": "https://gitlab.com/ranehebden"
       },
-      "merged_at": "2026-10-19T01:56:02.696Z",
+      "merged_at": "2026-12-14T02:20:57.293Z",
       "closed_by": null,
       "closed_at": null,
       "target_branch": "main",
-      "source_branch": "ash2k/perf-share-http-transport",
-      "user_notes_count": 4,
+      "source_branch": "jmc-sync-local-config-host-keys",
+      "user_notes_count": 5,
       "upvotes": 0,
       "downvotes": 0,
       "author": {
-        "id": 4855585,
-        "username": "ash2k",
+        "id": 11809982,
+        "username": "jay_mccure",
         "public_email": "",
-        "name": "Mikhail Mazurskiy",
+        "name": "Jay McCure",
         "state": "active",
         "locked": false,
-        "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/4855585/avatar.png?v=1792382936",
-        "web_url": "https://gitlab.com/ash2k",
+        "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1797236859",
+        "web_url": "https://gitlab.com/jay_mccure",
         "bot": false
       },
       "assignees": [
-        {
-          "id": 4855585,
-          "username": "ash2k",
-          "public_email": "",
-          "name": "Mikhail Mazurskiy",
-          "state": "active",
-          "locked": false,
-          "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/4855585/avatar.png?v=1792382936",
-          "web_url": "https://gitlab.com/ash2k"
-        }
-      ],
-      "assignee": {
-        "id": 4855585,
-        "username": "ash2k",
-        "public_email": "",
-        "name": "Mikhail Mazurskiy",
-        "state": "active",
-        "locked": false,
-        "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/4855585/avatar.png?v=1792382936",
-        "web_url": "https://gitlab.com/ash2k"
-      },
-      "reviewers": [
         {
           "id": 11809982,
           "username": "jay_mccure",
@@ -90,8 +68,30 @@
           "name": "Jay McCure",
           "state": "active",
           "locked": false,
-          "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1792376207",
+          "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1797236859",
           "web_url": "https://gitlab.com/jay_mccure"
+        }
+      ],
+      "assignee": {
+        "id": 11809982,
+        "username": "jay_mccure",
+        "public_email": "",
+        "name": "Jay McCure",
+        "state": "active",
+        "locked": false,
+        "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1797236859",
+        "web_url": "https://gitlab.com/jay_mccure"
+      },
+      "reviewers": [
+        {
+          "id": 12294975,
+          "username": "ranehebden",
+          "public_email": "",
+          "name": "Rane Hebden",
+          "state": "active",
+          "locked": false,
+          "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/12294975/avatar.png?v=1797222391",
+          "web_url": "https://gitlab.com/ranehebden"
         },
         {
           "id": 21826781,
@@ -100,63 +100,66 @@
           "name": "GitLab Duo",
           "state": "active",
           "locked": false,
-          "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/21826781/duo-bot.png?v=1792265836",
+          "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/21826781/duo-bot.png?v=1795174401",
           "web_url": "https://gitlab.com/GitLabDuo"
         }
       ],
-      "source_project_id": 34675721,
+      "source_project_id": 38355982,
       "target_project_id": 34675721,
       "labels": [
+        "bug::functional",
         "category:gitlab cli",
-        "group::workflow engine",
-        "maintenance::performance",
-        "section::primitives",
-        "type::maintenance"
+        "devops::ai clients",
+        "group::developer clients",
+        "section::ai",
+        "type::bug"
       ],
       "draft": false,
       "imported": false,
       "imported_from": "none",
       "work_in_progress": false,
       "milestone": {
-        "id": 7324669,
-        "iid": 144,
+        "id": 7324674,
+        "iid": 145,
         "group_id": 9970,
-        "title": "19.6",
+        "title": "19.7",
         "description": "",
         "state": "active",
-        "created_at": "2026-03-03T22:58:31.265Z",
-        "updated_at": "2026-03-03T22:58:31.265Z",
-        "due_date": "2026-11-13",
-        "start_date": "2026-10-10",
-        "expired": false,
-        "web_url": "https://gitlab.com/groups/gitlab-org/-/milestones/144"
+        "created_at": "2026-03-03T22:59:11.413Z",
+        "updated_at": "2026-03-03T22:59:11.413Z",
+        "due_date": "2026-12-11",
+        "start_date": "2026-11-14",
+        "expired": true,
+        "web_url": "https://gitlab.com/groups/gitlab-org/-/milestones/145"
       },
       "merge_when_pipeline_succeeds": true,
       "merge_status": "can_be_merged",
       "detailed_merge_status": "not_open",
       "merge_after": null,
-      "sha": "74931758500a9c66e56ca2c443a0c2a987c5923f",
-      "merge_commit_sha": "5573de7d6e2fcca141eacf6052ec746bf245bf0a",
-      "squash_commit_sha": null,
+      "sha": "acc7e011c28e267638cdcfb572ad49c60863f11d",
+      "merge_commit_sha": "98e158fceb0268f14ba088c85194a0d1db9c856e",
+      "squash_commit_sha": "ca0e05101fc8b2084e8f18532a7360c85ff86bfa",
       "discussion_locked": null,
       "should_remove_source_branch": null,
       "force_remove_source_branch": true,
-      "prepared_at": "2026-10-17T01:02:55.149Z",
-      "reference": "!4139",
+      "prepared_at": "2026-12-14T00:26:31.915Z",
+      "allow_collaboration": false,
+      "allow_maintainer_to_push": false,
+      "reference": "!4738",
       "references": {
-        "short": "!4139",
-        "relative": "!4139",
-        "full": "gitlab-org/cli!4139"
+        "short": "!4738",
+        "relative": "!4738",
+        "full": "gitlab-org/cli!4738"
       },
-      "web_url": "https://gitlab.com/gitlab-org/cli/-/merge_requests/4139",
+      "web_url": "https://gitlab.com/gitlab-org/cli/-/merge_requests/4738",
       "time_stats": {
         "time_estimate": 0,
         "total_time_spent": 0,
         "human_time_estimate": null,
         "human_total_time_spent": null
       },
-      "squash": false,
-      "squash_on_merge": false,
+      "squash": true,
+      "squash_on_merge": true,
       "task_completion_status": {
         "count": 0,
         "completed_count": 0
@@ -165,52 +168,52 @@
       "blocking_discussions_resolved": true,
       "approvals_before_merge": null,
       "subscribed": false,
-      "changes_count": "7",
-      "latest_build_started_at": "2026-10-19T01:36:32.994Z",
-      "latest_build_finished_at": "2026-10-19T01:56:00.822Z",
+      "changes_count": "12",
+      "latest_build_started_at": "2026-12-14T01:59:42.767Z",
+      "latest_build_finished_at": "2026-12-14T02:20:52.740Z",
       "first_deployed_to_production_at": null,
       "pipeline": {
-        "id": 2961271512,
-        "iid": 15535,
+        "id": 3193542462,
+        "iid": 21336,
         "project_id": 34675721,
-        "sha": "d93a088fb28ad949e0af4a09ebf5f01ef258b072",
-        "ref": "refs/merge-requests/4139/train",
+        "sha": "47e003445e29a7d3faae826d9787e9b004ba85cc",
+        "ref": "refs/merge-requests/4738/train",
         "status": "success",
         "source": "merge_request_event",
-        "created_at": "2026-10-19T01:36:31.024Z",
-        "updated_at": "2026-10-19T01:56:00.833Z",
-        "web_url": "https://gitlab.com/gitlab-org/cli/-/pipelines/2961271512"
+        "created_at": "2026-12-14T01:59:41.013Z",
+        "updated_at": "2026-12-14T02:20:52.756Z",
+        "web_url": "https://gitlab.com/gitlab-org/cli/-/pipelines/3193542462"
       },
       "head_pipeline": {
-        "id": 2961271512,
-        "iid": 15535,
+        "id": 3193542462,
+        "iid": 21336,
         "project_id": 34675721,
-        "sha": "d93a088fb28ad949e0af4a09ebf5f01ef258b072",
-        "ref": "refs/merge-requests/4139/train",
+        "sha": "47e003445e29a7d3faae826d9787e9b004ba85cc",
+        "ref": "refs/merge-requests/4738/train",
         "status": "success",
         "source": "merge_request_event",
-        "created_at": "2026-10-19T01:36:31.024Z",
-        "updated_at": "2026-10-19T01:56:00.833Z",
-        "web_url": "https://gitlab.com/gitlab-org/cli/-/pipelines/2961271512",
-        "before_sha": "d93a088fb28ad949e0af4a09ebf5f01ef258b072",
+        "created_at": "2026-12-14T01:59:41.013Z",
+        "updated_at": "2026-12-14T02:20:52.756Z",
+        "web_url": "https://gitlab.com/gitlab-org/cli/-/pipelines/3193542462",
+        "before_sha": "47e003445e29a7d3faae826d9787e9b004ba85cc",
         "tag": false,
         "yaml_errors": null,
         "user": {
-          "id": 11809982,
-          "username": "jay_mccure",
+          "id": 12294975,
+          "username": "ranehebden",
           "public_email": "",
-          "name": "Jay McCure",
+          "name": "Rane Hebden",
           "state": "active",
           "locked": false,
-          "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1792376207",
-          "web_url": "https://gitlab.com/jay_mccure"
+          "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/12294975/avatar.png?v=1797222391",
+          "web_url": "https://gitlab.com/ranehebden"
         },
-        "started_at": "2026-10-19T01:36:32.994Z",
-        "finished_at": "2026-10-19T01:56:00.822Z",
+        "started_at": "2026-12-14T01:59:42.767Z",
+        "finished_at": "2026-12-14T02:20:52.740Z",
         "committed_at": null,
-        "duration": 1165,
+        "duration": 1268,
         "queued_duration": 1,
-        "coverage": "72.40",
+        "coverage": "79.20",
         "detailed_status": {
           "icon": "status_success",
           "text": "Passed",
@@ -218,19 +221,20 @@
           "group": "success",
           "tooltip": "passed",
           "has_details": true,
-          "details_path": "/gitlab-org/cli/-/pipelines/2961271512",
+          "details_path": "/gitlab-org/cli/-/pipelines/3193542462",
           "illustration": null,
-          "favicon": "/assets/ci_favicons/favicon_status_success-8451333011eee8ce9f2ab25dc487fe24a8758c694827a582f17f42b0a90446a2.png"
+          "favicon": "/assets/ci_favicons/favicon_status_success-debe6e4a1dc9055985744bc48ce75427c2c680024cfe958a5d7153ee7bb92cee.png"
         },
         "archived": false
       },
       "diff_refs": {
-        "base_sha": "a300719a2aac26acb25eee65fe08398188c99a0e",
-        "head_sha": "74931758500a9c66e56ca2c443a0c2a987c5923f",
-        "start_sha": "a300719a2aac26acb25eee65fe08398188c99a0e"
+        "base_sha": "c3143e02e4d114a64116d518e6d6b4597b487f52",
+        "head_sha": "acc7e011c28e267638cdcfb572ad49c60863f11d",
+        "start_sha": "326536d0e36bc03e50b8693d1ecf7e4d4f5eb4b9"
       },
       "merge_error": null,
       "first_contribution": false,
+      "lock_version": 0,
       "user": {
         "can_merge": false
       }

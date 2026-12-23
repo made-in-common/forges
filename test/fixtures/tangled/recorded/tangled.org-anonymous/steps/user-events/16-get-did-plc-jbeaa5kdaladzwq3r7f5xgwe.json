@@ -6,13 +6,14 @@
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"218-OmCI3CebsXOx8vSIqSM6L+YG4h0\""
+      "etag": "\"bafyreiep7jd77yd5dejqufjqdvrbvf3q2hkvnlhqgcuyard27oq5vdzkyq\""
     },
     "body": {
       "@context": [
         "https://www.w3.org/ns/did/v1",
         "https://w3id.org/security/multikey/v1",
-        "https://w3id.org/security/suites/secp256k1-2019/v1"
+        "https://w3id.org/security/suites/secp256k1-2019/v1",
+        "https://w3id.org/security/suites/ecdsa-2019/v1"
       ],
       "id": "did:plc:jbeaa5kdaladzwq3r7f5xgwe",
       "alsoKnownAs": [
@@ -24,6 +25,12 @@
           "type": "Multikey",
           "controller": "did:plc:jbeaa5kdaladzwq3r7f5xgwe",
           "publicKeyMultibase": "zQ3shMkvvftB5h1gQyxzor2DdhA4dGUwQNtkLej2nFL5HQ2uZ"
+        },
+        {
+          "id": "did:plc:jbeaa5kdaladzwq3r7f5xgwe#atproto_kem",
+          "type": "Multikey",
+          "controller": "did:plc:jbeaa5kdaladzwq3r7f5xgwe",
+          "publicKeyMultibase": "zDnaeiuXzSnKanHLqjM8VnfAX1zdadejAZjD3MSX9ycK7aFhQ"
         }
       ],
       "service": [

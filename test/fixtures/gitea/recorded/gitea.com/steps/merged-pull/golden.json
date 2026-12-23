@@ -10,36 +10,36 @@
         "name": "cli"
       },
       "kind": "pull_request",
-      "number": "130",
-      "externalId": "524809"
+      "number": "144",
+      "externalId": "535620"
     },
     "kind": "pull_request",
-    "title": "fix(auth): shut down the OAuth callback server gracefully",
-    "body": "Wait for callback responses before closing connections to avoid\r\nintermittent browser EOF errors. Bound shutdown to one second\r\nand cover active responses, forced closure after cancellation,\r\nand the complete browser response.\r\n\r\nAssisted-by: pi:gpt-6.1-sol",
+    "title": "enhance: add --all to auth setup-git",
+    "body": "`gt auth setup-git` configures one instance per run, so users with several Gitea instances repeat it for each. `--all` configures every stored instance whose active account has a token, and skips the rest with a warning. It cannot be combined with `--host` or `--user`.\n\nAssisted-by: Codet:unknown",
     "state": "merged",
     "stateRaw": "closed",
     "isDraft": false,
     "author": {
       "forge": "gitea",
       "instance": "gitea.com",
-      "login": "mcepl",
-      "id": "71724",
-      "name": "Matěj Cepl",
-      "avatarUrl": "https://gitea.com/avatars/d3a20bec8951854eb1db68a111438a2a",
-      "url": "https://gitea.com/mcepl",
+      "login": "lunny",
+      "id": "1",
+      "name": "Lunny Xiao",
+      "avatarUrl": "https://gitea.com/avatars/5739143ce171af62d1ff0baa027dacfd5e5ffe9c28b7b92fc4ed02d952ab1cc3",
+      "url": "https://gitea.com/lunny",
       "isBotHint": false
     },
     "assignees": [],
     "reviewers": [],
     "labels": [],
-    "url": "https://gitea.com/gitea/cli/pulls/130",
-    "createdAt": "2026-11-19T23:05:42.000Z",
-    "updatedAt": "2026-11-20T17:50:39.000Z",
-    "closedAt": "2026-11-20T17:50:39.000Z",
-    "mergedAt": "2026-11-20T17:50:39.000Z",
-    "lastActivityAt": "2026-11-20T17:50:39.000Z",
+    "url": "https://gitea.com/gitea/cli/pulls/144",
+    "createdAt": "2026-12-10T19:56:45.000Z",
+    "updatedAt": "2026-12-12T04:33:45.000Z",
+    "closedAt": "2026-12-12T04:33:44.000Z",
+    "mergedAt": "2026-12-12T04:33:44.000Z",
+    "lastActivityAt": "2026-12-12T04:33:45.000Z",
     "locked": false,
-    "commentCount": 1
+    "commentCount": 0
   },
   "read": {
     "ref": {
@@ -52,23 +52,23 @@
         "name": "cli"
       },
       "kind": "pull_request",
-      "number": "130",
-      "externalId": "213728"
+      "number": "144",
+      "externalId": "221048"
     },
     "kind": "pull_request",
-    "title": "fix(auth): shut down the OAuth callback server gracefully",
-    "body": "Wait for callback responses before closing connections to avoid\r\nintermittent browser EOF errors. Bound shutdown to one second\r\nand cover active responses, forced closure after cancellation,\r\nand the complete browser response.\r\n\r\nAssisted-by: pi:gpt-6.1-sol",
+    "title": "enhance: add --all to auth setup-git",
+    "body": "`gt auth setup-git` configures one instance per run, so users with several Gitea instances repeat it for each. `--all` configures every stored instance whose active account has a token, and skips the rest with a warning. It cannot be combined with `--host` or `--user`.\n\nAssisted-by: Codet:unknown",
     "state": "merged",
     "stateRaw": "closed",
     "isDraft": false,
     "author": {
       "forge": "gitea",
       "instance": "gitea.com",
-      "login": "mcepl",
-      "id": "71724",
-      "name": "Matěj Cepl",
-      "avatarUrl": "https://gitea.com/avatars/d3a20bec8951854eb1db68a111438a2a",
-      "url": "https://gitea.com/mcepl",
+      "login": "lunny",
+      "id": "1",
+      "name": "Lunny Xiao",
+      "avatarUrl": "https://gitea.com/avatars/5739143ce171af62d1ff0baa027dacfd5e5ffe9c28b7b92fc4ed02d952ab1cc3",
+      "url": "https://gitea.com/lunny",
       "isBotHint": false
     },
     "assignees": [],
@@ -89,46 +89,46 @@
       }
     ],
     "labels": [],
-    "url": "https://gitea.com/gitea/cli/pulls/130",
-    "createdAt": "2026-11-19T23:05:42.000Z",
-    "updatedAt": "2026-11-20T17:50:39.000Z",
-    "closedAt": "2026-11-20T17:50:39.000Z",
-    "mergedAt": "2026-11-20T17:50:39.000Z",
+    "url": "https://gitea.com/gitea/cli/pulls/144",
+    "createdAt": "2026-12-10T19:56:45.000Z",
+    "updatedAt": "2026-12-12T04:33:45.000Z",
+    "closedAt": "2026-12-12T04:33:44.000Z",
+    "mergedAt": "2026-12-12T04:33:44.000Z",
     "mergedBy": {
       "forge": "gitea",
       "instance": "gitea.com",
-      "login": "bircni",
-      "id": "173651",
-      "name": "bircni",
-      "avatarUrl": "https://gitea.com/avatars/9b753b6bef510146768e173e70a1a3904a76262c3a0b95e6579d06976650f3d4",
-      "url": "https://gitea.com/bircni",
+      "login": "lunny",
+      "id": "1",
+      "name": "Lunny Xiao",
+      "avatarUrl": "https://gitea.com/avatars/5739143ce171af62d1ff0baa027dacfd5e5ffe9c28b7b92fc4ed02d952ab1cc3",
+      "url": "https://gitea.com/lunny",
       "isBotHint": false
     },
-    "lastActivityAt": "2026-11-20T17:50:39.000Z",
+    "lastActivityAt": "2026-12-12T04:33:45.000Z",
     "locked": false,
-    "commentCount": 1,
+    "commentCount": 0,
     "branches": {
       "head": {
-        "ref": "oauth_callback-graceful-shutdown",
-        "sha": "ce89dfd3d16616ea48e76f41131c36f772e7b4800b7be7480a44b422a0d76c1e",
+        "ref": "refs/pull/144/head",
+        "sha": "11376c58674489915ed6a4b925bcbfee57518208426ca30ab8ae2f81419b66d6",
         "repo": {
           "forge": "gitea",
           "instance": "gitea.com",
-          "owner": "mcepl",
+          "owner": "gitea",
           "name": "cli",
-          "externalId": "152663"
+          "externalId": "148011"
         }
       },
       "base": {
         "ref": "main",
-        "sha": "fb49fb39e4fdc353af5147ded9ae8e21736d28d9944b116d9402c30b85cdb7b0"
+        "sha": "f52696a5930f6469d50f4078ec0253394857c4290e3c6c41c5d572d92ff6db71"
       },
-      "mergeCommitSha": "fb49fb39e4fdc353af5147ded9ae8e21736d28d9944b116d9402c30b85cdb7b0"
+      "mergeCommitSha": "f52696a5930f6469d50f4078ec0253394857c4290e3c6c41c5d572d92ff6db71"
     },
     "stats": {
-      "additions": 40,
+      "additions": 71,
       "deletions": 2,
-      "changedFileCount": 3
+      "changedFileCount": 2
     },
     "checks": {
       "state": "success",

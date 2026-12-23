@@ -11,22 +11,22 @@
           "name": "h3"
         },
         "kind": "pull_request",
-        "number": "1585",
-        "externalId": "PR_kwDOErHI988AAAABH0aNdg"
+        "number": "1727",
+        "externalId": "PR_kwDOErHI988AAAABWhE_jw"
       },
       "kind": "pull_request",
-      "title": "fix(static): normalize indexNames joining to prevent double slash at root",
-      "body": "Resolves #1584\n\n### Description\n\nIn `src/utils/static.ts`, `idSearchPaths` currently builds candidate asset IDs with `${id}${suffix}`.\n\nBecause `originalId` for root `GET /` is `\"/\"`:\n- Default `indexNames: [\"/index.html\"]`: Requesting root `GET /` produces candidate ID `\"//index.html\"` (an invalid double-slash path that fails lookups against canonical asset maps or storage systems).\n- Relative `indexNames: [\"index.html\"]`: Requesting a subfolder like `GET /docs` produces `\"/docsindex.html\"` (missing the path separator).\n\nThis patch normalizes the join boundary in `idSearchPaths` so that:\n- Any leading slashes on index names are stripped before joining.\n- If `id` is `\"/\"`, the root index becomes `\"/index.html\"`.\n- If `id` is a subpath like `\"/docs\"`, the directory index becomes `\"/docs/index.html\"`.\n\n### Checklist\n- [x] Code passes `pnpm lint`\n- [x] Code passes `pnpm test`\n- [x] Automated tests added covering root `/`, subpaths, and both leading/non-leading slash `indexNames`\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Fixed static index-file resolution when the configured index path begins with `/`, including requests to the site root and subdirectories with or without a trailing slash.\n  * Static file requests can resolve `/about` to `/about.html` when `.html` is configured as an extension fallback.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+      "title": "perf(cookie): cache parsed cookies per event",
+      "body": "Closes #1723\n\n## Summary\n\n- Cache parsed request cookies per `HTTPEvent` under a module-private symbol (`kParsedCookies`), storing `[rawCookieHeader, parsedCookies]`.\n- Revalidate against `event.req.headers.get(\"cookie\") || \"\"` on each lookup so mid-request header updates (`headers.set` / `headers.delete` / `req` swaps) immediately invalidate and re-parse.\n- Keep `parseCookies(event)` returning a fresh `Object.create(null)` copy so caller mutations (and validators calling `parseCookies`) cannot corrupt the cached object.\n- Read the cached object directly in `getCookie(event, name)` and `getChunkedCookie(event, name)`.\n- Check `Object.hasOwn(event, kParsedCookies)` and write non-enumerably (`enumerable: false` when extensible), skipping cache storage on frozen/sealed/non-extensible events and restrictive `Proxy` traps without throwing, and isolating derived objects (`Object.create(event)` / `{ ...event }`).\n\n## Verification\n\n- `oxfmt --check src/utils/cookie.ts test/cookies.test.ts test/unit/cookie-perf.test.ts`: passed\n- `oxlint .`: 0 warnings, 0 errors across 208 files\n- `tsc --noEmit`: passed\n- `obuild`: built 38 files cleanly\n- Targeted Vitest suite (`test/unit/cookie-perf.test.ts`, `test/cookies.test.ts`, `test/unit/cookie-validation.test.ts`, `test/session.test.ts`, `test/bench/bundle.test.ts`): 5 files, 247/247 tests passed\n- Bundle size (`test/bench/bundle.test.ts`): `H3` 27,442 B (`11,031` B gzip), `H3Core` 8,110 B (`3,256` B gzip), `defineHandler` 7,270 B (`2,964` B gzip) — unchanged when cookies are unused; standalone cookie utilities (`getCookie`, `parseCookies`, `getChunkedCookie`) measure `1,675 B` minified / `883 B` gzip (`+307 B` / `+156 B` gzip vs `main`).\n- Local Node v26.13.1 microbenchmark (200k iterations on a 5-cookie header):\n  - `getCookie` x5 per event: `438,696` -> `984,322` ops/s (**2.24x faster**)\n  - Repeated `getCookie` cache hit: `2,651,097` -> `19,797,276` ops/s (**7.47x faster**)\n  - Single uncached `getCookie` x1 per new event: `1,613,667` -> `1,298,625` ops/s (~150 ns difference for own-symbol definition)\n\n---\n*AI-assisted contribution (reviewed, audited, and locally verified).*\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Cookie reads now reflect changes to a request’s cookie header, including cookies added during the request.\n  * Changes made to a parsed cookie result no longer affect later cookie reads or results.\n  * Cookie names such as `__proto__` and `constructor` are handled safely.\n* **Performance**\n  * Repeated cookie lookups within a request reuse parsed data when the cookie header is unchanged.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
       "author": {
         "forge": "github",
         "instance": "github.com",
-        "login": "TalhaHunter101",
-        "id": "51529912",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/51529912?v=4",
-        "url": "https://github.com/TalhaHunter101",
+        "login": "jaimecab",
+        "id": "72805181",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/72805181?v=4",
+        "url": "https://github.com/jaimecab",
         "typeRaw": "User",
         "isBotHint": false
       },
@@ -50,36 +50,128 @@
         }
       ],
       "labels": [],
-      "url": "https://github.com/h3js/h3/pull/1585",
-      "createdAt": "2026-10-11T14:13:38.000Z",
-      "updatedAt": "2026-10-17T12:36:56.000Z",
-      "lastActivityAt": "2026-10-17T12:36:56.000Z",
+      "url": "https://github.com/h3js/h3/pull/1727",
+      "createdAt": "2026-12-13T14:55:25.000Z",
+      "updatedAt": "2026-12-13T16:07:31.000Z",
+      "lastActivityAt": "2026-12-13T16:07:31.000Z",
+      "locked": false,
+      "commentCount": 1,
+      "branches": {
+        "head": {
+          "ref": "perf/cache-parsed-cookies",
+          "sha": "44edd285509466a34fcb32c05e59dbae7c4c6ede",
+          "repo": {
+            "forge": "github",
+            "instance": "github.com",
+            "owner": "jaimecab",
+            "name": "h3",
+            "externalId": "1495146880"
+          }
+        },
+        "base": {
+          "ref": "main",
+          "sha": "13f2211349a16ba0cf04531691acf70ed177489b"
+        },
+        "mergeCommitSha": "7a29a4d3abe66233f06fa932e7d0c6d2540e988a"
+      },
+      "checks": {
+        "state": "success",
+        "stateRaw": "success",
+        "total": 3,
+        "failed": 0,
+        "url": "https://github.com/h3js/h3/pull/1727/checks"
+      }
+    },
+    {
+      "ref": {
+        "forge": "github",
+        "instance": "github.com",
+        "repo": {
+          "forge": "github",
+          "instance": "github.com",
+          "owner": "h3js",
+          "name": "h3"
+        },
+        "kind": "pull_request",
+        "number": "1726",
+        "externalId": "PR_kwDOErHI988AAAABWSQOUg"
+      },
+      "kind": "pull_request",
+      "title": "fix(cache): ignore `If-Modified-Since` that is not a valid HTTP-date",
+      "body": "`handleCacheHeaders` and `serveStatic` answer `304 Not Modified` to requests like `If-Modified-Since: 2099-01-01` or `If-Modified-Since: 2099`, because `isCacheMatch` parses the header with `new Date()`, which accepts far more than an HTTP-date. RFC 9110 §13.1.3 says a recipient MUST ignore the header if the value is not a valid HTTP-date, so these requests should get the full response.\n\n`isCacheMatch` now uses the `parseHTTPDate` helper that `If-Unmodified-Since` already goes through (#1703), so both date validators accept the same three formats and reject everything else, including impossible dates such as `31 Feb`.\n\nTests added for `handleCacheHeaders` and `serveStatic`. They fail on `main` (expected 200, got 304) and pass with this change.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01A5wBavctE6JnJQ6Ma7E6zv\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Cache validation now recognizes only valid HTTP-date values in `If-Modified-Since` requests. Invalid or impossible dates no longer incorrectly trigger a “not modified” response.\n  * Valid HTTP-date formats, including older standard formats, continue to be supported.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+      "state": "open",
+      "stateRaw": "open",
+      "isDraft": false,
+      "author": {
+        "forge": "github",
+        "instance": "github.com",
+        "login": "santoshtanugula",
+        "id": "13051436",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/13051436?v=4",
+        "url": "https://github.com/santoshtanugula",
+        "typeRaw": "User",
+        "isBotHint": false
+      },
+      "authorAssociation": "none",
+      "authorAssociationRaw": "NONE",
+      "assignees": [],
+      "reviewers": [
+        {
+          "actor": {
+            "forge": "github",
+            "instance": "github.com",
+            "login": "pi0",
+            "id": "5158436",
+            "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?v=4",
+            "url": "https://github.com/pi0",
+            "typeRaw": "User",
+            "isBotHint": false
+          },
+          "state": "pending",
+          "stateRaw": "requested"
+        }
+      ],
+      "labels": [
+        {
+          "name": "bug",
+          "colour": "d73a4a",
+          "description": "Something isn't working"
+        },
+        {
+          "name": "auto-closed",
+          "colour": "ededed"
+        }
+      ],
+      "url": "https://github.com/h3js/h3/pull/1726",
+      "createdAt": "2026-12-12T09:53:24.000Z",
+      "updatedAt": "2026-12-13T16:21:24.000Z",
+      "lastActivityAt": "2026-12-13T16:21:24.000Z",
       "locked": false,
       "commentCount": 3,
       "branches": {
         "head": {
-          "ref": "fix/serve-static-index-paths",
-          "sha": "1f015e42ba1d94d728192f09b6358bcb3bfb4149",
+          "ref": "fix/if-modified-since-http-date",
+          "sha": "b72fc70d49b3e9a74dc8be6e38ff2a26519a19ff",
           "repo": {
             "forge": "github",
             "instance": "github.com",
-            "owner": "TalhaHunter101",
+            "owner": "santoshtanugula",
             "name": "h3",
-            "externalId": "1414411073"
+            "externalId": "1493738754"
           }
         },
         "base": {
           "ref": "main",
-          "sha": "d8d726f065b60b6d9fbb5c2799c9251c647ffda9"
+          "sha": "13f2211349a16ba0cf04531691acf70ed177489b"
         },
-        "mergeCommitSha": "6e3c41dde57bcd6585a3ae6b8bf2b0fb640d31f0"
+        "mergeCommitSha": "38b3868c3273562bfd0cec14ff7188d5fc026ec3"
       },
       "checks": {
         "state": "success",
         "stateRaw": "success",
         "total": 3,
         "failed": 0,
-        "url": "https://github.com/h3js/h3/pull/1585/checks"
+        "url": "https://github.com/h3js/h3/pull/1726/checks"
       }
     },
     {
@@ -93,27 +185,27 @@
           "name": "h3"
         },
         "kind": "pull_request",
-        "number": "1583",
-        "externalId": "PR_kwDOErHI988AAAABHzAV3Q"
+        "number": "1725",
+        "externalId": "PR_kwDOErHI988AAAABWGMKmQ"
       },
       "kind": "pull_request",
-      "title": "docs: fix file paths in static assets example",
-      "body": "Resolves #1578\n\nThe \"Read files\" example mounts the handler at `/public/**`, but `serveStatic` passes the full request path as `id` (e.g. `/public/index.html`). So `join(\"public\", id)` looks for `public/public/index.html` and every request returns 404. The text also says to open `http://localhost:3000`, which isn't matched by `/public/**`.\n\nChanges:\n- Strip the `/public` prefix from `id` before joining it with the directory.\n- Point readers to `http://localhost:3000/public/`, after the full example.\n\nI checked both versions against h3 2.0.2 with a `public/index.html` file:\n\n| Path | Before | After |\n| --- | --- | --- |\n| `/` | 404 | 404 (outside the mount, expected) |\n| `/public/` | 404 | 200 |\n| `/public/index.html` | 404 | 200 |\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n## Summary by CodeRabbit\n\n* **Documentation**\n  * Updated the static assets example to show creating `public/index.html` before opening `/public/` in a browser.\n  * Clarified that `/public` is removed from request paths before they’re used to read files or look up file metadata.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+      "title": "fix: share one staged-header merge",
+      "body": "Staged headers were merged into a handler's response in three places, each with slightly different rules. This puts them in one `mergeStagedHeaders`, which fixes `withCacheIsolation` dropping `Server-Timing` entries (it replaced them instead of appending).\n\nIt also reads `Cache-Control` directives outside quoted arguments, in `handleCacheHeaders` and in the `cache` rule. A `private` inside `x=\"a, private\"` is no longer read as a directive.\n\n### Precedence stays as on main\nThe merge doesn't depend on which header it is. A staged header replaces the returned `Response`'s (or `HTTPError`'s) own header of the same name, and `Set-Cookie`, `Server-Timing` and `Vary` are appended. Tests now pin this, and the docs show how to stage a header only as a default: after `next()`, when the returned value doesn't already have it.\n\nAn earlier version of this PR kept a handler's `private`/`no-store` over a staged `Cache-Control`. It was dropped because:\n- It blocked deliberate overrides. For example, a `headers` route rule could no longer make a `no-store` upstream cacheable.\n- Every other single-valued header raises the same question (`CDN-Cache-Control`, `Surrogate-Control`, CSP, `X-Frame-Options`, …).\n\nThe merge can't tell a default from an override; only the code staging the header can.\n\n🤖 Generated with AI assistant\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Prepared response headers now replace matching headers, while `Set-Cookie`, `Server-Timing`, and `Vary` values are combined.\n  * Cache visibility directives are interpreted correctly even when they appear inside quoted values.\n  * CORS responses retain other `Vary` values without preventing cache hits across origins.\n* **Documentation**\n  * Clarified how prepared headers and error headers combine with response headers, and how prepared status values are handled.\n  * Added guidance for setting `Cache-Control` in middleware without overwriting an existing value.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
       "author": {
         "forge": "github",
         "instance": "github.com",
-        "login": "aaronanish-t",
-        "id": "217176403",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/217176403?v=4",
-        "url": "https://github.com/aaronanish-t",
+        "login": "sandros94",
+        "id": "13056429",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/13056429?v=4",
+        "url": "https://github.com/sandros94",
         "typeRaw": "User",
         "isBotHint": false
       },
-      "authorAssociation": "none",
-      "authorAssociationRaw": "NONE",
+      "authorAssociation": "member",
+      "authorAssociationRaw": "MEMBER",
       "assignees": [],
       "reviewers": [
         {
@@ -131,131 +223,55 @@
           "stateRaw": "requested"
         }
       ],
-      "labels": [],
-      "url": "https://github.com/h3js/h3/pull/1583",
-      "createdAt": "2026-10-11T09:57:49.000Z",
-      "updatedAt": "2026-10-16T19:22:11.000Z",
-      "lastActivityAt": "2026-10-16T19:22:11.000Z",
-      "locked": false,
-      "commentCount": 2,
-      "branches": {
-        "head": {
-          "ref": "docs/fix-static-assets-example",
-          "sha": "36270b8a285744ad4dc5af707112523676ebb9f6",
-          "repo": {
-            "forge": "github",
-            "instance": "github.com",
-            "owner": "aaronanish-t",
-            "name": "h3",
-            "externalId": "1414188488"
-          }
-        },
-        "base": {
-          "ref": "main",
-          "sha": "66cfb8a357b6285451bad498c2c40002601fae98"
-        },
-        "mergeCommitSha": "f7117cc0b35ce750123a8ea888f259cca90489a4"
-      },
-      "checks": {
-        "state": "success",
-        "stateRaw": "success",
-        "total": 3,
-        "failed": 0,
-        "url": "https://github.com/h3js/h3/pull/1583/checks"
-      }
-    },
-    {
-      "ref": {
-        "forge": "github",
-        "instance": "github.com",
-        "repo": {
-          "forge": "github",
-          "instance": "github.com",
-          "owner": "h3js",
-          "name": "h3"
-        },
-        "kind": "pull_request",
-        "number": "1579",
-        "externalId": "PR_kwDOErHI988AAAABHvErmg"
-      },
-      "kind": "pull_request",
-      "title": "docs(static): mount serveStatic example at the root",
-      "body": "Fixes #1578\n\n`serveStatic` passes the full request path as `id`, so with `app.use(\"/public/**\")` a request to `/public/index.html` reads `public/public/index.html`, and `/` never matches the route at all. the example 404s on every path, while the text says to open http://localhost:3000.\n\nmounted it at `/**` so it serves `public/` at the root like the text says, and added a tip with `withBase` for serving under a prefix.\n\nran the example against main:\n\n```\napp.use(\"/public/**\")   / -> 404 | /index.html -> 404 | /public/index.html -> 404\napp.use(\"/**\")          / -> 200 | /index.html -> 200\nwithBase(\"/public\")     /public/ -> 200 | /public/index.html -> 200 | /public/nope.txt -> 404\n```\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n## Summary by CodeRabbit\n\n* **Documentation**\n  * Updated static asset examples to match all request paths.\n  * Added guidance on using the full request path and removing the `/public` prefix when serving files from that directory.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
-      "state": "open",
-      "stateRaw": "open",
-      "isDraft": false,
-      "author": {
-        "forge": "github",
-        "instance": "github.com",
-        "login": "harshit-d3v",
-        "id": "106448130",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/106448130?v=4",
-        "url": "https://github.com/harshit-d3v",
-        "typeRaw": "User",
-        "isBotHint": false
-      },
-      "authorAssociation": "contributor",
-      "authorAssociationRaw": "CONTRIBUTOR",
-      "assignees": [],
-      "reviewers": [
+      "labels": [
         {
-          "actor": {
-            "forge": "github",
-            "instance": "github.com",
-            "login": "pi0",
-            "id": "5158436",
-            "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?v=4",
-            "url": "https://github.com/pi0",
-            "typeRaw": "User",
-            "isBotHint": false
-          },
-          "state": "pending",
-          "stateRaw": "requested"
+          "name": "bug",
+          "colour": "d73a4a",
+          "description": "Something isn't working"
         }
       ],
-      "labels": [],
-      "url": "https://github.com/h3js/h3/pull/1579",
-      "createdAt": "2026-10-10T20:06:27.000Z",
-      "updatedAt": "2026-10-17T12:00:47.000Z",
-      "lastActivityAt": "2026-10-17T12:00:47.000Z",
+      "url": "https://github.com/h3js/h3/pull/1725",
+      "createdAt": "2026-12-11T15:28:46.000Z",
+      "updatedAt": "2026-12-13T16:58:27.000Z",
+      "lastActivityAt": "2026-12-13T16:58:27.000Z",
       "locked": false,
-      "commentCount": 4,
+      "commentCount": 5,
       "branches": {
         "head": {
-          "ref": "docs/serve-static-root",
-          "sha": "09b5e0d12fe54e085febe2d634627bf2ed4395e4",
+          "ref": "fix/keep-handler-cache-control",
+          "sha": "c3a13fdc83046a1b79e61ab1cef7fb289e585495",
           "repo": {
             "forge": "github",
             "instance": "github.com",
-            "owner": "harshit-d3v",
+            "owner": "sandros94",
             "name": "h3",
-            "externalId": "1413617363"
+            "externalId": "923619984"
           }
         },
         "base": {
           "ref": "main",
-          "sha": "927fe98fc477720e91cdb7f96b239956d55b10c6"
+          "sha": "13f2211349a16ba0cf04531691acf70ed177489b"
         },
-        "mergeCommitSha": "1029012d24c7e2762354fe903ca3f76503e0176f"
+        "mergeCommitSha": "64cf734c892c0548db9424b12a7edd280ad92293"
       },
       "checks": {
         "state": "success",
         "stateRaw": "success",
         "total": 8,
         "failed": 0,
-        "url": "https://github.com/h3js/h3/pull/1579/checks"
+        "url": "https://github.com/h3js/h3/pull/1725/checks"
       }
     }
   ],
-  "total": 21,
+  "total": 30,
   "cursor": {
     "nextUrl": "https://api.github.com/repositories/313641207/pulls?state=open&sort=created&direction=desc&per_page=3&page=2",
-    "etag": "W/\"bee4d67d2dfb7b9542d370dfa30eda00825054e76baba64e5ff72bb2b969a598\""
+    "etag": "W/\"5890f3ae99eb6730bd40b4be0ea3b710a6149663b2b69ea9b9ce89528cfd2129\""
   },
-  "etag": "W/\"bee4d67d2dfb7b9542d370dfa30eda00825054e76baba64e5ff72bb2b969a598\"",
+  "etag": "W/\"5890f3ae99eb6730bd40b4be0ea3b710a6149663b2b69ea9b9ce89528cfd2129\"",
   "rateLimit": {
     "limit": 5000,
-    "remaining": 4997,
+    "remaining": 4990,
     "resetAt": "<now>",
     "resource": "core"
   }

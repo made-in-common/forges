@@ -1,7 +1,7 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://gitea.com/api/v1/repos/gitea/cli/commits/ce89dfd3d16616ea48e76f41131c36f772e7b4800b7be7480a44b422a0d76c1e/status"
+    "url": "https://gitea.com/api/v1/repos/gitea/cli/commits/11376c58674489915ed6a4b925bcbfee57518208426ca30ab8ae2f81419b66d6/status"
   },
   "response": {
     "status": 200,
@@ -10,52 +10,52 @@
     },
     "body": {
       "state": "success",
-      "sha": "ce89dfd3d16616ea48e76f41131c36f772e7b4800b7be7480a44b422a0d76c1e",
+      "sha": "11376c58674489915ed6a4b925bcbfee57518208426ca30ab8ae2f81419b66d6",
       "total_count": 4,
       "statuses": [
         {
-          "id": 14,
+          "id": 6,
           "status": "success",
-          "target_url": "/gitea/cli/actions/runs/1287462/jobs/1847294",
+          "target_url": "/gitea/cli/actions/runs/1424382/jobs/2155339",
           "description": "Successful in 11s",
-          "url": "https://gitea.com/api/v1/repos/gitea/cli/statuses/ce89dfd3d16616ea48e76f41131c36f772e7b4800b7be7480a44b422a0d76c1e",
+          "url": "https://gitea.com/api/v1/repos/gitea/cli/statuses/11376c58674489915ed6a4b925bcbfee57518208426ca30ab8ae2f81419b66d6",
           "context": "pr-title / lint-pr-title (pull_request)",
           "creator": null,
-          "created_at": "2026-11-20T17:15:30Z",
-          "updated_at": "2026-11-20T17:15:30Z"
+          "created_at": "2026-12-10T20:34:44Z",
+          "updated_at": "2026-12-10T20:34:44Z"
         },
         {
-          "id": 15,
+          "id": 13,
           "status": "success",
-          "target_url": "/gitea/cli/actions/runs/1287463/jobs/1847297",
-          "description": "Successful in 4m7s",
-          "url": "https://gitea.com/api/v1/repos/gitea/cli/statuses/ce89dfd3d16616ea48e76f41131c36f772e7b4800b7be7480a44b422a0d76c1e",
-          "context": "Test / Integration Test (pull_request)",
-          "creator": null,
-          "created_at": "2026-11-20T17:19:27Z",
-          "updated_at": "2026-11-20T17:19:27Z"
-        },
-        {
-          "id": 16,
-          "status": "success",
-          "target_url": "/gitea/cli/actions/runs/1287463/jobs/1847295",
-          "description": "Successful in 5m46s",
-          "url": "https://gitea.com/api/v1/repos/gitea/cli/statuses/ce89dfd3d16616ea48e76f41131c36f772e7b4800b7be7480a44b422a0d76c1e",
+          "target_url": "/gitea/cli/actions/runs/1424383/jobs/2155497",
+          "description": "Successful in 6m41s",
+          "url": "https://gitea.com/api/v1/repos/gitea/cli/statuses/11376c58674489915ed6a4b925bcbfee57518208426ca30ab8ae2f81419b66d6",
           "context": "Test / Lint Build And Unit Coverage (pull_request)",
           "creator": null,
-          "created_at": "2026-11-20T17:21:06Z",
-          "updated_at": "2026-11-20T17:21:06Z"
+          "created_at": "2026-12-10T20:56:51Z",
+          "updated_at": "2026-12-10T20:56:51Z"
+        },
+        {
+          "id": 14,
+          "status": "success",
+          "target_url": "/gitea/cli/actions/runs/1424383/jobs/2155498",
+          "description": "Successful in 8m22s",
+          "url": "https://gitea.com/api/v1/repos/gitea/cli/statuses/11376c58674489915ed6a4b925bcbfee57518208426ca30ab8ae2f81419b66d6",
+          "context": "Test / Unit Test On Windows (pull_request)",
+          "creator": null,
+          "created_at": "2026-12-10T20:56:51Z",
+          "updated_at": "2026-12-10T20:56:51Z"
         },
         {
           "id": 17,
           "status": "success",
-          "target_url": "/gitea/cli/actions/runs/1287463/jobs/1847296",
-          "description": "Successful in 7m53s",
-          "url": "https://gitea.com/api/v1/repos/gitea/cli/statuses/ce89dfd3d16616ea48e76f41131c36f772e7b4800b7be7480a44b422a0d76c1e",
-          "context": "Test / Unit Test On Windows (pull_request)",
+          "target_url": "/gitea/cli/actions/runs/1424383/jobs/2155499",
+          "description": "Successful in 3m43s",
+          "url": "https://gitea.com/api/v1/repos/gitea/cli/statuses/11376c58674489915ed6a4b925bcbfee57518208426ca30ab8ae2f81419b66d6",
+          "context": "Test / Integration Test (pull_request)",
           "creator": null,
-          "created_at": "2026-11-20T17:23:06Z",
-          "updated_at": "2026-11-20T17:23:06Z"
+          "created_at": "2026-12-10T21:01:26Z",
+          "updated_at": "2026-12-10T21:01:26Z"
         }
       ],
       "repository": {
@@ -73,7 +73,7 @@
           "location": "Git Universe",
           "website": "https://gitea.com",
           "description": "Git with a cup of tea",
-          "followers_count": 143,
+          "followers_count": 148,
           "following_count": 0,
           "starred_repos_count": 0,
           "username": "gitea"
@@ -86,7 +86,7 @@
         "fork": false,
         "template": false,
         "mirror": false,
-        "size": 82012,
+        "size": 39823,
         "language": "",
         "languages_url": "https://gitea.com/api/v1/repos/gitea/cli/languages",
         "html_url": "https://gitea.com/gitea/cli",
@@ -96,17 +96,17 @@
         "clone_url": "https://gitea.com/gitea/cli.git",
         "original_url": "",
         "website": "",
-        "stars_count": 25,
-        "forks_count": 9,
-        "watchers_count": 61,
-        "branch_count": 5,
-        "open_issues_count": 6,
-        "open_pr_counter": 1,
-        "release_counter": 6,
+        "stars_count": 34,
+        "forks_count": 10,
+        "watchers_count": 63,
+        "branch_count": 7,
+        "open_issues_count": 7,
+        "open_pr_counter": 3,
+        "release_counter": 7,
         "default_branch": "main",
         "archived": false,
         "created_at": "2026-10-18T18:45:00Z",
-        "updated_at": "2026-11-20T17:50:40Z",
+        "updated_at": "2026-12-14T18:02:40Z",
         "archived_at": "1970-01-01T00:00:00Z",
         "permissions": {
           "admin": false,
@@ -118,7 +118,8 @@
         "internal_tracker": {
           "enable_time_tracker": true,
           "allow_only_contributors_to_track_time": true,
-          "enable_issue_dependencies": true
+          "enable_issue_dependencies": true,
+          "creation_restriction": "reader"
         },
         "has_wiki": false,
         "has_pull_requests": true,
@@ -140,7 +141,10 @@
         "default_delete_branch_after_merge": true,
         "default_merge_style": "squash",
         "default_update_style": "merge",
+        "squash_merge_commit_message": "PR_BODY",
         "default_allow_maintainer_edit": true,
+        "pull_requests_creation_restriction": "reader",
+        "issues_creation_restriction": "reader",
         "avatar_url": "https://gitea.com/repo-avatars/ff47653c98f0bda9e35b10caeb61a3d5096d246daf9bd3417ae6b3fd0f382605",
         "internal": false,
         "mirror_interval": "",
@@ -156,8 +160,8 @@
           "MIT"
         ]
       },
-      "commit_url": "https://gitea.com/api/v1/repos/gitea/cli/commits/ce89dfd3d16616ea48e76f41131c36f772e7b4800b7be7480a44b422a0d76c1e",
-      "url": "https://gitea.com/api/v1/repos/gitea/cli/commits/ce89dfd3d16616ea48e76f41131c36f772e7b4800b7be7480a44b422a0d76c1e/status"
+      "commit_url": "https://gitea.com/api/v1/repos/gitea/cli/commits/11376c58674489915ed6a4b925bcbfee57518208426ca30ab8ae2f81419b66d6",
+      "url": "https://gitea.com/api/v1/repos/gitea/cli/commits/11376c58674489915ed6a4b925bcbfee57518208426ca30ab8ae2f81419b66d6/status"
     }
   }
 }

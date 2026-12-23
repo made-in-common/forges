@@ -6,9 +6,21 @@
   "response": {
     "status": 200,
     "headers": {
-      "x-total-count": "7"
+      "x-total-count": "8"
     },
     "body": [
+      {
+        "name": "v2.1.0",
+        "message": "feat: add gt skill to install agent skills from repositories (preview) (#59)\n\nCo-authored-by: Lunny Xiao <redacted@example.invalid>\n",
+        "id": "9cf7d40f729c96489e0257bee815d55c705b76974135ee5db14d6feefb95b773",
+        "commit": {
+          "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/9cf7d40f729c96489e0257bee815d55c705b76974135ee5db14d6feefb95b773",
+          "sha": "9cf7d40f729c96489e0257bee815d55c705b76974135ee5db14d6feefb95b773",
+          "created": "2026-11-30T18:55:16Z"
+        },
+        "zipball_url": "https://gitea.com/gitea/cli/archive/v2.1.0.zip",
+        "tarball_url": "https://gitea.com/gitea/cli/archive/v2.1.0.tar.gz"
+      },
       {
         "name": "v2.0.0",
         "message": "fix: fix issue, pull request, commit and status edge cases (#120)\n\n`gt issue create --blocked-by/--blocking` created the issue and then failed on a missing dependency; missing issues are now refused first. Pin, unpin and unlock acted again on items already in that state; like lock and gh, they now report it and change nothing, and issue and pull request JSON gains `locked` (and `pinned` for pull requests). Merging a pull request blocked by an open dependency surfaced a bare server error; it now names the blocking issues, and `gt pr view` tells a deleted head branch or open blockers apart from conflicts. `gt pr checks --required` named the head branch instead of the base branch. `gt commit pr` printed nothing without `--json` and failed on abbreviated SHAs. `gt status --json` printed `mentions: null`. `gt pr review --pending` named the wrong flag in its body error, `gt pr review reply` checked an empty body only after a request, and `gt time cancel` asked to discard a stopwatch that was not running.\n\nReviewed-on: https://gitea.com/gitea/cli/pulls/120\n",
@@ -32,18 +44,6 @@
         },
         "zipball_url": "https://gitea.com/gitea/cli/archive/v1.2.0.zip",
         "tarball_url": "https://gitea.com/gitea/cli/archive/v1.2.0.tar.gz"
-      },
-      {
-        "name": "v1.1.0",
-        "message": "feat: add pull request dependencies and --add-blocks to issue edit (#90)\n\nCo-authored-by: Lunny Xiao <redacted@example.invalid>\n",
-        "id": "44915d28a19d0504ace8b21b6eb5439c02cea16f9e493971a38c0aa35358f6ca",
-        "commit": {
-          "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/44915d28a19d0504ace8b21b6eb5439c02cea16f9e493971a38c0aa35358f6ca",
-          "sha": "44915d28a19d0504ace8b21b6eb5439c02cea16f9e493971a38c0aa35358f6ca",
-          "created": "2026-11-05T17:05:26Z"
-        },
-        "zipball_url": "https://gitea.com/gitea/cli/archive/v1.1.0.zip",
-        "tarball_url": "https://gitea.com/gitea/cli/archive/v1.1.0.tar.gz"
       }
     ]
   }

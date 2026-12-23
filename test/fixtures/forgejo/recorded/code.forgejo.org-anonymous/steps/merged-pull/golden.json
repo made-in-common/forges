@@ -10,36 +10,47 @@
         "name": "runner"
       },
       "kind": "pull_request",
-      "number": "1800",
-      "externalId": "15532"
+      "number": "1827",
+      "externalId": "15868"
     },
     "kind": "pull_request",
-    "title": "fix: update lxc-helpers to v1.1.4",
-    "body": "see https://code.forgejo.org/forgejo/lxc-helpers/releases/tag/v1.1.4\n\n## Checklist\n\n### Compliance\n\n- [x] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\n\n---\n\n<!--start release-notes-assistant-->\n<!--URL:https://code.forgejo.org/forgejo/runner-->\n- bug fixes\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1800): <!--number 1800 --><!--line 0 --><!--description Zml4OiB1cGRhdGUgbHhjLWhlbHBlcnMgdG8gdjEuMS40-->fix: update lxc-helpers to v1.1.4<!--description-->\n<!--end release-notes-assistant-->\n",
+    "title": "Update go toolchain directive to v1.26.12 [SECURITY]",
+    "body": "This PR contains the following updates:\n\n| Package | Type | Update | Change |\n|---|---|---|---|\n| [go](https://go.dev/) ([source](https://github.com/golang/go)) | toolchain | patch | `1.26.11` → `1.26.12` |\n\n---\n\n### Excessive allocations in media type parsing in net/http, net/http/httputil, and mime/multipart\n[CVE-2026-97048](https://nvd.nist.gov/vuln/detail/CVE-2026-97048) / [GO-2026-7037](https://pkg.go.dev/vuln/GO-2026-7037)\n\n<details>\n<summary>More information</summary>\n\n#### Details\nA maliciously-crafted Content-Type or Content-Disposition header could cause excessive allocations in parsing, by including large numbers of unused RFC 2231 continuation parameters. This affects net/http.Request form parsing, net/http/httputil.ReverseProxy, and mime/multipart.Reader.\n\n#### Severity\nUnknown\n\n#### References\n- [https://go.dev/cl/870223](https://go.dev/cl/870223)\n- [https://go.dev/issue/83243](https://go.dev/issue/83243)\n- [https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI](https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI)\n\nThis data is provided by [OSV](https://osv.dev/vulnerability/GO-2026-7037) and the [Go Vulnerability Database](https://github.com/golang/vulndb) ([CC-BY 4.0](https://github.com/golang/vulndb#license)).\n</details>\n\n---\n\n### Small field names can pin large Content-Disposition headers in memory in mime/multipart\n[CVE-2026-97049](https://nvd.nist.gov/vuln/detail/CVE-2026-97049) / [GO-2026-7039](https://pkg.go.dev/vuln/GO-2026-7039)\n\n<details>\n<summary>More information</summary>\n\n#### Details\nA Content-Disposition header containing a small field and/or file name in a long header value (filled with spaces or other parameters) pinned the entire header in memory while only counting the field and file name against parsing limits.\n\n#### Severity\nUnknown\n\n#### References\n- [https://go.dev/cl/870224](https://go.dev/cl/870224)\n- [https://go.dev/issue/83244](https://go.dev/issue/83244)\n- [https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI](https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI)\n\nThis data is provided by [OSV](https://osv.dev/vulnerability/GO-2026-7039) and the [Go Vulnerability Database](https://github.com/golang/vulndb) ([CC-BY 4.0](https://github.com/golang/vulndb#license)).\n</details>\n\n---\n\n### HTTPS proxy HTTP/2 connection pooled under target authority in net/http\n[CVE-2026-97053](https://nvd.nist.gov/vuln/detail/CVE-2026-97053) / [GO-2026-7049](https://pkg.go.dev/vuln/GO-2026-7049)\n\n<details>\n<summary>More information</summary>\n\n#### Details\nUnder certain circumstances, an HTTPS proxy could observe the content of HTTPS requests sent by a net/http client. If the client is configured to use an https:// proxy, and the client sends an unencrypted HTTP request to some target host via the proxy, the encrypted connection to the proxy was improperly placed in the client connection pool under the address of the target host. A subsequent encrypted HTTPS request to that target would then be sent directly to the proxy.\n\n#### Severity\nUnknown\n\n#### References\n- [https://go.dev/cl/865947](https://go.dev/cl/865947)\n- [https://go.dev/cl/867325](https://go.dev/cl/867325)\n- [https://go.dev/cl/865664](https://go.dev/cl/865664)\n- [https://go.dev/issue/83349](https://go.dev/issue/83349)\n- [https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI](https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI)\n\nThis data is provided by [OSV](https://osv.dev/vulnerability/GO-2026-7049) and the [Go Vulnerability Database](https://github.com/golang/vulndb) ([CC-BY 4.0](https://github.com/golang/vulndb#license)).\n</details>\n\n---\n\n### Excessive CPU consumption in IDNA processing in net/http\n[CVE-2026-97044](https://nvd.nist.gov/vuln/detail/CVE-2026-97044) / [GO-2026-7051](https://pkg.go.dev/vuln/GO-2026-7051)\n\n<details>\n<summary>More information</summary>\n\n#### Details\nConversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.\n\n#### Severity\nUnknown\n\n#### References\n- [https://go.dev/cl/851666](https://go.dev/cl/851666)\n- [https://go.dev/cl/851765](https://go.dev/cl/851765)\n- [https://go.dev/cl/868821](https://go.dev/cl/868821)\n- [https://go.dev/cl/868822](https://go.dev/cl/868822)\n- [https://go.dev/issue/82374](https://go.dev/issue/82374)\n- [https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI](https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI)\n\nThis data is provided by [OSV](https://osv.dev/vulnerability/GO-2026-7051) and the [Go Vulnerability Database](https://github.com/golang/vulndb) ([CC-BY 4.0](https://github.com/golang/vulndb#license)).\n</details>\n\n---\n\n### Excessive CPU usage in ReverseProxy when forwarding many trailers in net/http/httputil\n[CVE-2026-97047](https://nvd.nist.gov/vuln/detail/CVE-2026-97047) / [GO-2026-7052](https://pkg.go.dev/vuln/GO-2026-7052)\n\n<details>\n<summary>More information</summary>\n\n#### Details\nA malicious backend returning a very large number of trailers could cause excessive consumption in ReverseProxy, due to inefficient trailer deduplication in the net/http server. The server now handles deduplication of large numbers of trailers more efficiently.\n\n#### Severity\nUnknown\n\n#### References\n- [https://go.dev/cl/862201](https://go.dev/cl/862201)\n- [https://go.dev/cl/868107](https://go.dev/cl/868107)\n- [https://go.dev/cl/868481](https://go.dev/cl/868481)\n- [https://go.dev/cl/868821](https://go.dev/cl/868821)\n- [https://go.dev/issue/82948](https://go.dev/issue/82948)\n- [https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI](https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI)\n\nThis data is provided by [OSV](https://osv.dev/vulnerability/GO-2026-7052) and the [Go Vulnerability Database](https://github.com/golang/vulndb) ([CC-BY 4.0](https://github.com/golang/vulndb#license)).\n</details>\n\n---\n\n### Configuration\n\n📅 **Schedule**: (UTC)\n\n- Branch creation\n  - At any time (no schedule defined)\n- Automerge\n  - Between 12:00 AM and 03:59 AM (`* 0-3 * * *`)\n\n🚦 **Automerge**: Enabled.\n\n♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.\n\n🔕 **Ignore**: Close this PR and you won't be reminded about this update again.\n\n---\n\n - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box\n\n---\n\nThis PR has been generated by [Renovate Operator](https://github.com/mogenius/renovate-operator).\n<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4xNy4xIiwibGFiZWxzIjpbIktpbmQvRGVwZW5kZW5jeVVwZGF0ZSIsInJ1bi1lbmQtdG8tZW5kLXRlc3RzIl0sInRhcmdldEJyYW5jaCI6Im1haW4iLCJ1cGRhdGVkSW5WZXIiOiI0NS4xNy4xIn0=-->\n",
     "state": "merged",
     "stateRaw": "closed",
     "isDraft": false,
     "author": {
       "forge": "forgejo",
       "instance": "code.forgejo.org",
-      "login": "viceice",
-      "id": "8",
-      "name": "Michael Kriese",
-      "avatarUrl": "https://code.forgejo.org/avatars/3da6c3c7dde0a4bb3db897f012f99e64684eaebeefbe49621b0ac43c18702c9b",
-      "url": "https://code.forgejo.org/viceice",
+      "login": "viceice-bot",
+      "id": "163",
+      "avatarUrl": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
+      "url": "https://code.forgejo.org/viceice-bot",
+      "typeRaw": "user",
       "isBotHint": false
     },
     "assignees": [],
     "reviewers": [],
-    "labels": [],
-    "url": "https://code.forgejo.org/forgejo/runner/pulls/1800",
-    "createdAt": "2026-11-18T15:31:14.000Z",
-    "updatedAt": "2026-11-20T00:01:07.000Z",
-    "closedAt": "2026-11-19T13:18:07.000Z",
-    "mergedAt": "2026-11-19T13:18:07.000Z",
-    "lastActivityAt": "2026-11-20T00:01:07.000Z",
+    "labels": [
+      {
+        "name": "Kind/DependencyUpdate",
+        "colour": "fbca04",
+        "description": "for pull requests that are created by renovate when updating a dependency"
+      },
+      {
+        "name": "run-end-to-end-tests",
+        "colour": "70c24a",
+        "description": "Run https://code.forgejo.org/forgejo/end-to-end with a runner compiled from this pull request"
+      }
+    ],
+    "url": "https://code.forgejo.org/forgejo/runner/pulls/1827",
+    "createdAt": "2026-12-11T01:02:57.000Z",
+    "updatedAt": "2026-12-12T01:52:36.000Z",
+    "closedAt": "2026-12-12T01:52:34.000Z",
+    "mergedAt": "2026-12-12T01:52:34.000Z",
+    "lastActivityAt": "2026-12-12T01:52:36.000Z",
     "locked": false,
-    "commentCount": 8
+    "commentCount": 3
   },
   "read": {
     "ref": {
@@ -52,41 +63,27 @@
         "name": "runner"
       },
       "kind": "pull_request",
-      "number": "1800",
-      "externalId": "12927"
+      "number": "1827",
+      "externalId": "13245"
     },
     "kind": "pull_request",
-    "title": "fix: update lxc-helpers to v1.1.4",
-    "body": "see https://code.forgejo.org/forgejo/lxc-helpers/releases/tag/v1.1.4\n\n## Checklist\n\n### Compliance\n\n- [x] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\n\n---\n\n<!--start release-notes-assistant-->\n<!--URL:https://code.forgejo.org/forgejo/runner-->\n- bug fixes\n  - [PR](https://code.forgejo.org/forgejo/runner/pulls/1800): <!--number 1800 --><!--line 0 --><!--description Zml4OiB1cGRhdGUgbHhjLWhlbHBlcnMgdG8gdjEuMS40-->fix: update lxc-helpers to v1.1.4<!--description-->\n<!--end release-notes-assistant-->\n",
+    "title": "Update go toolchain directive to v1.26.12 [SECURITY]",
+    "body": "This PR contains the following updates:\n\n| Package | Type | Update | Change |\n|---|---|---|---|\n| [go](https://go.dev/) ([source](https://github.com/golang/go)) | toolchain | patch | `1.26.11` → `1.26.12` |\n\n---\n\n### Excessive allocations in media type parsing in net/http, net/http/httputil, and mime/multipart\n[CVE-2026-97048](https://nvd.nist.gov/vuln/detail/CVE-2026-97048) / [GO-2026-7037](https://pkg.go.dev/vuln/GO-2026-7037)\n\n<details>\n<summary>More information</summary>\n\n#### Details\nA maliciously-crafted Content-Type or Content-Disposition header could cause excessive allocations in parsing, by including large numbers of unused RFC 2231 continuation parameters. This affects net/http.Request form parsing, net/http/httputil.ReverseProxy, and mime/multipart.Reader.\n\n#### Severity\nUnknown\n\n#### References\n- [https://go.dev/cl/870223](https://go.dev/cl/870223)\n- [https://go.dev/issue/83243](https://go.dev/issue/83243)\n- [https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI](https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI)\n\nThis data is provided by [OSV](https://osv.dev/vulnerability/GO-2026-7037) and the [Go Vulnerability Database](https://github.com/golang/vulndb) ([CC-BY 4.0](https://github.com/golang/vulndb#license)).\n</details>\n\n---\n\n### Small field names can pin large Content-Disposition headers in memory in mime/multipart\n[CVE-2026-97049](https://nvd.nist.gov/vuln/detail/CVE-2026-97049) / [GO-2026-7039](https://pkg.go.dev/vuln/GO-2026-7039)\n\n<details>\n<summary>More information</summary>\n\n#### Details\nA Content-Disposition header containing a small field and/or file name in a long header value (filled with spaces or other parameters) pinned the entire header in memory while only counting the field and file name against parsing limits.\n\n#### Severity\nUnknown\n\n#### References\n- [https://go.dev/cl/870224](https://go.dev/cl/870224)\n- [https://go.dev/issue/83244](https://go.dev/issue/83244)\n- [https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI](https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI)\n\nThis data is provided by [OSV](https://osv.dev/vulnerability/GO-2026-7039) and the [Go Vulnerability Database](https://github.com/golang/vulndb) ([CC-BY 4.0](https://github.com/golang/vulndb#license)).\n</details>\n\n---\n\n### HTTPS proxy HTTP/2 connection pooled under target authority in net/http\n[CVE-2026-97053](https://nvd.nist.gov/vuln/detail/CVE-2026-97053) / [GO-2026-7049](https://pkg.go.dev/vuln/GO-2026-7049)\n\n<details>\n<summary>More information</summary>\n\n#### Details\nUnder certain circumstances, an HTTPS proxy could observe the content of HTTPS requests sent by a net/http client. If the client is configured to use an https:// proxy, and the client sends an unencrypted HTTP request to some target host via the proxy, the encrypted connection to the proxy was improperly placed in the client connection pool under the address of the target host. A subsequent encrypted HTTPS request to that target would then be sent directly to the proxy.\n\n#### Severity\nUnknown\n\n#### References\n- [https://go.dev/cl/865947](https://go.dev/cl/865947)\n- [https://go.dev/cl/867325](https://go.dev/cl/867325)\n- [https://go.dev/cl/865664](https://go.dev/cl/865664)\n- [https://go.dev/issue/83349](https://go.dev/issue/83349)\n- [https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI](https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI)\n\nThis data is provided by [OSV](https://osv.dev/vulnerability/GO-2026-7049) and the [Go Vulnerability Database](https://github.com/golang/vulndb) ([CC-BY 4.0](https://github.com/golang/vulndb#license)).\n</details>\n\n---\n\n### Excessive CPU consumption in IDNA processing in net/http\n[CVE-2026-97044](https://nvd.nist.gov/vuln/detail/CVE-2026-97044) / [GO-2026-7051](https://pkg.go.dev/vuln/GO-2026-7051)\n\n<details>\n<summary>More information</summary>\n\n#### Details\nConversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.\n\n#### Severity\nUnknown\n\n#### References\n- [https://go.dev/cl/851666](https://go.dev/cl/851666)\n- [https://go.dev/cl/851765](https://go.dev/cl/851765)\n- [https://go.dev/cl/868821](https://go.dev/cl/868821)\n- [https://go.dev/cl/868822](https://go.dev/cl/868822)\n- [https://go.dev/issue/82374](https://go.dev/issue/82374)\n- [https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI](https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI)\n\nThis data is provided by [OSV](https://osv.dev/vulnerability/GO-2026-7051) and the [Go Vulnerability Database](https://github.com/golang/vulndb) ([CC-BY 4.0](https://github.com/golang/vulndb#license)).\n</details>\n\n---\n\n### Excessive CPU usage in ReverseProxy when forwarding many trailers in net/http/httputil\n[CVE-2026-97047](https://nvd.nist.gov/vuln/detail/CVE-2026-97047) / [GO-2026-7052](https://pkg.go.dev/vuln/GO-2026-7052)\n\n<details>\n<summary>More information</summary>\n\n#### Details\nA malicious backend returning a very large number of trailers could cause excessive consumption in ReverseProxy, due to inefficient trailer deduplication in the net/http server. The server now handles deduplication of large numbers of trailers more efficiently.\n\n#### Severity\nUnknown\n\n#### References\n- [https://go.dev/cl/862201](https://go.dev/cl/862201)\n- [https://go.dev/cl/868107](https://go.dev/cl/868107)\n- [https://go.dev/cl/868481](https://go.dev/cl/868481)\n- [https://go.dev/cl/868821](https://go.dev/cl/868821)\n- [https://go.dev/issue/82948](https://go.dev/issue/82948)\n- [https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI](https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI)\n\nThis data is provided by [OSV](https://osv.dev/vulnerability/GO-2026-7052) and the [Go Vulnerability Database](https://github.com/golang/vulndb) ([CC-BY 4.0](https://github.com/golang/vulndb#license)).\n</details>\n\n---\n\n### Configuration\n\n📅 **Schedule**: (UTC)\n\n- Branch creation\n  - At any time (no schedule defined)\n- Automerge\n  - Between 12:00 AM and 03:59 AM (`* 0-3 * * *`)\n\n🚦 **Automerge**: Enabled.\n\n♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.\n\n🔕 **Ignore**: Close this PR and you won't be reminded about this update again.\n\n---\n\n - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box\n\n---\n\nThis PR has been generated by [Renovate Operator](https://github.com/mogenius/renovate-operator).\n<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4xNy4xIiwibGFiZWxzIjpbIktpbmQvRGVwZW5kZW5jeVVwZGF0ZSIsInJ1bi1lbmQtdG8tZW5kLXRlc3RzIl0sInRhcmdldEJyYW5jaCI6Im1haW4iLCJ1cGRhdGVkSW5WZXIiOiI0NS4xNy4xIn0=-->\n",
     "state": "merged",
     "stateRaw": "closed",
     "isDraft": false,
     "author": {
       "forge": "forgejo",
       "instance": "code.forgejo.org",
-      "login": "viceice",
-      "id": "8",
-      "name": "Michael Kriese",
-      "avatarUrl": "https://code.forgejo.org/avatars/3da6c3c7dde0a4bb3db897f012f99e64684eaebeefbe49621b0ac43c18702c9b",
-      "url": "https://code.forgejo.org/viceice",
+      "login": "viceice-bot",
+      "id": "163",
+      "avatarUrl": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
+      "url": "https://code.forgejo.org/viceice-bot",
+      "typeRaw": "user",
       "isBotHint": false
     },
     "assignees": [],
     "reviewers": [
-      {
-        "actor": {
-          "forge": "forgejo",
-          "instance": "code.forgejo.org",
-          "login": "aahlenst",
-          "id": "1580",
-          "name": "Andreas Ahlenstorf",
-          "avatarUrl": "https://code.forgejo.org/avatars/5d71ade99e3af4a5a8754763e636be96c46044cd6bad6d1a16762e3116ec1542",
-          "url": "https://code.forgejo.org/aahlenst",
-          "isBotHint": false
-        },
-        "state": "pending",
-        "stateRaw": "requested"
-      },
       {
         "actor": {
           "forge": "forgejo",
@@ -96,35 +93,48 @@
           "name": "Mathieu Fenniak",
           "avatarUrl": "https://code.forgejo.org/avatars/02690dbc4a237b1617d46226d6132729cd0a2534d161edd6f7788708b68654c8",
           "url": "https://code.forgejo.org/mfenniak",
+          "typeRaw": "user",
           "isBotHint": false
         },
         "state": "pending",
         "stateRaw": "requested"
       }
     ],
-    "labels": [],
-    "url": "https://code.forgejo.org/forgejo/runner/pulls/1800",
-    "createdAt": "2026-11-18T15:31:14.000Z",
-    "updatedAt": "2026-11-20T00:01:07.000Z",
-    "closedAt": "2026-11-19T13:18:07.000Z",
-    "mergedAt": "2026-11-19T13:18:07.000Z",
+    "labels": [
+      {
+        "name": "Kind/DependencyUpdate",
+        "colour": "fbca04",
+        "description": "for pull requests that are created by renovate when updating a dependency"
+      },
+      {
+        "name": "run-end-to-end-tests",
+        "colour": "70c24a",
+        "description": "Run https://code.forgejo.org/forgejo/end-to-end with a runner compiled from this pull request"
+      }
+    ],
+    "url": "https://code.forgejo.org/forgejo/runner/pulls/1827",
+    "createdAt": "2026-12-11T01:02:57.000Z",
+    "updatedAt": "2026-12-12T01:52:36.000Z",
+    "closedAt": "2026-12-12T01:52:34.000Z",
+    "mergedAt": "2026-12-12T01:52:34.000Z",
     "mergedBy": {
       "forge": "forgejo",
       "instance": "code.forgejo.org",
-      "login": "viceice",
-      "id": "8",
-      "name": "Michael Kriese",
-      "avatarUrl": "https://code.forgejo.org/avatars/3da6c3c7dde0a4bb3db897f012f99e64684eaebeefbe49621b0ac43c18702c9b",
-      "url": "https://code.forgejo.org/viceice",
+      "login": "mfenniak",
+      "id": "1324",
+      "name": "Mathieu Fenniak",
+      "avatarUrl": "https://code.forgejo.org/avatars/02690dbc4a237b1617d46226d6132729cd0a2534d161edd6f7788708b68654c8",
+      "url": "https://code.forgejo.org/mfenniak",
+      "typeRaw": "user",
       "isBotHint": false
     },
-    "lastActivityAt": "2026-11-20T00:01:07.000Z",
+    "lastActivityAt": "2026-12-12T01:52:36.000Z",
     "locked": false,
-    "commentCount": 8,
+    "commentCount": 3,
     "branches": {
       "head": {
-        "ref": "refs/pull/1800/head",
-        "sha": "b9c761e2dc808e6e3a46ba46b3a796d3b1c7474b",
+        "ref": "refs/pull/1827/head",
+        "sha": "edfdaeeba33caaace5c93c389dd2593d9a4fb0cd",
         "repo": {
           "forge": "forgejo",
           "instance": "code.forgejo.org",
@@ -135,14 +145,14 @@
       },
       "base": {
         "ref": "main",
-        "sha": "dcd6b485a7ac9b96cbfbd1ef1e1d133afc31e2eb"
+        "sha": "e5c5a19665648550c01eec099e030e2dba4c3a69"
       },
-      "mergeCommitSha": "0e61343d1cb98d2a381d0d18f34aea408e66e4d2"
+      "mergeCommitSha": "e5c5a19665648550c01eec099e030e2dba4c3a69"
     },
     "stats": {
-      "additions": 0,
-      "deletions": 0,
-      "changedFileCount": 0
+      "additions": 1,
+      "deletions": 1,
+      "changedFileCount": 1
     },
     "checks": {
       "state": "unknown",

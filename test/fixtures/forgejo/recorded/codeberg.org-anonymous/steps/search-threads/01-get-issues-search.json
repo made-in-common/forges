@@ -6,53 +6,51 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://codeberg.org/api/v1/repos/issues/search?limit=3&owner=forgejo&page=2&q=fix&state=all>; rel=\"next\",<https://codeberg.org/api/v1/repos/issues/search?limit=3&owner=forgejo&page=2312&q=fix&state=all>; rel=\"last\"",
-      "ratelimit": "\"baseline\";r=1852;t=600",
+      "link": "<https://codeberg.org/api/v1/repos/issues/search?limit=3&owner=forgejo&page=2&q=fix&state=all>; rel=\"next\",<https://codeberg.org/api/v1/repos/issues/search?limit=3&owner=forgejo&page=2379&q=fix&state=all>; rel=\"last\"",
+      "ratelimit": "\"baseline\";r=1853;t=600",
       "ratelimit-policy": "\"baseline\";q=2000;w=600",
-      "x-total-count": "6935"
+      "x-total-count": "7137"
     },
     "body": [
       {
-        "id": 8248838,
-        "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/pulls/15358",
-        "html_url": "https://codeberg.org/forgejo/forgejo/pulls/15358",
-        "number": 15358,
+        "id": 8622896,
+        "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/issues/15671",
+        "html_url": "https://codeberg.org/forgejo/forgejo/issues/15671",
+        "number": 15671,
         "user": {
-          "id": 169626,
-          "login": "Frankkkkk",
+          "id": 1088939,
+          "login": "thomass",
           "source_id": 0,
           "full_name": "",
           "email": "redacted@example.invalid",
-          "avatar_url": "https://codeberg.org/avatars/6d1f0e300ef044ea69bed5ba7a39274fd84ba3954dc307d2d86533b09a97191e",
-          "html_url": "https://codeberg.org/Frankkkkk",
+          "avatar_url": "https://codeberg.org/avatars/2ce4402eeccee2e97ac8a2b928aad1e8",
+          "html_url": "https://codeberg.org/thomass",
           "active": false,
           "location": "",
           "pronouns": "",
-          "website": "https://frank.villaro-dixon.eu",
+          "website": "",
           "description": "",
-          "followers_count": 1,
-          "following_count": 0,
-          "starred_repos_count": 0,
-          "username": "Frankkkkk"
+          "followers_count": 0,
+          "following_count": 1,
+          "starred_repos_count": 2,
+          "username": "thomass"
         },
         "original_author": "",
         "original_author_id": 0,
-        "title": "feat: secrets: show inherited secrets from group",
-        "body": "Hi,\r\nThis MR allows for showing the group secrets in a repo view. A bit like what gitlab does, which is rather useful.\r\n\r\n\r\nThanks and cheers\r\n\r\nScreenshot:\r\n\r\n![screenshot-light](/attachments/ab9c93b0-472f-42cb-84bb-d9f6e51d2a11)\r\n\r\n\r\n## Checklist\r\n\r\nThe [contributor guide](https://forgejo.org/docs/next/contributor/) contains information that will be helpful to first time contributors. All work and communication must conform to Forgejo's [AI Agreement](https://codeberg.org/forgejo/governance/src/branch/main/AIAgreement.md). There also are a few [conditions for merging Pull Requests in Forgejo repositories](https://codeberg.org/forgejo/governance/src/branch/main/PullRequestsAgreement.md). You are also welcome to join the [Forgejo development chatroom](https://matrix.to/#/#forgejo-development:matrix.org).\r\n\r\n### Compliance\r\n\r\n- [x] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\r\n\r\n### Tests for Go changes\r\n\r\n(can be removed for JavaScript changes)\r\n\r\n- I added test coverage for Go changes...\r\n  - [x] in their respective `*_test.go` for unit tests.\r\n  - [ ] in the `tests/integration` directory if it involves interactions with a live Forgejo server.\r\n- I ran...\r\n  - [x] `make pr-go` before pushing\r\n  - [ ] \r\n### Documentation\r\n\r\n- [ ] I created a pull request [to the documentation](https://codeberg.org/forgejo/docs) to explain to Forgejo users how to use this change.\r\n- [x] I did not document these changes and I do not expect someone else to do it.\r\n\r\n### Release notes\r\n\r\n- [x] This change will be noticed by a Forgejo user or admin (feature, bug fix, performance, etc.). I suggest to include a release note for this change.\r\n- [ ] This change is not visible to a Forgejo user or admin (refactor, dependency upgrade, etc.). I think there is no need to add a release note for this change.\r\n\r\n*The decision if the pull request will be shown in the release notes is up to the mergers / release team.*\r\n\r\nThe content of the `release-notes/<pull request number>.md` file will serve as the basis for the release notes. If the file does not exist, the title of the pull request will be used instead.\r\n",
+        "title": "bug: job whose runner died keeps its dependent jobs blocked, run never finishes",
+        "body": "### Can you reproduce the bug on the Forgejo test instance?\n\nNo, I can't try it on the test instance for some reason\n\n### Description\n\nIf a runner dies while running a job, Forgejo marks that job as failed after the zombie timeout, but the jobs that depend on it never move on. The run stays open until the abandoned job cleanup cancels it 24h later. With a concurrency group that also blocks every later run of the repo; we had one repo stuck for 28h after a node reboot.\r\n\r\nReproduced on our instance:\r\n\r\n1. Push this workflow:\r\n\r\n   ```yaml\r\n   on: [push]\r\n   jobs:\r\n     a:\r\n       runs-on: docker\r\n       steps:\r\n         - run: sleep 600\r\n     b:\r\n       needs: a\r\n       if: always()\r\n       runs-on: docker\r\n       steps:\r\n         - run: echo done\r\n   ```\r\n\r\n2. While job `a` runs, kill the runner (I used `kill -9` on the runner process, it restarted right away).\r\n3. Wait for the zombie timeout (10 min by default).\r\n\r\n**Expected:** `a` is failed, `b` runs (it has `if: always()`), the run finishes.\r\n\r\n**Actual:** `a` is failed, `b` stays blocked, the run stays \"blocked\". Nothing changed after that; I watched it for 35 minutes, then cancelled it.\r\n\r\nWith reusable workflows (`jobs.x.uses: ...`) it's the same, only there the calling job stays open and the run shows \"running\". That's how we hit it.\r\n\r\nCancelling the run by API ends it right away, so a small cron job doing that is my workaround for now. #15405 reported this before but was closed without a fix.\n\n### Forgejo Version\n\n17.0.3\n\n### How are you running Forgejo?\n\nKubernetes, official helm chart, rootless image. Runner 13.3.0 in a pod with docker-in-docker.\n\n### Logs\n\nRunner, after it lost the connection during a node reboot (the case where we first saw it):\r\n\r\n```\r\nlevel=error msg=\"unable to send final job logs and status: All attempts fail: ... connection refused\"\r\n```\n\n### Database\n\nSQLite\n\n",
         "ref": "",
-        "assets": [
-          {
-            "id": 2265410,
-            "name": "screenshot-light.png",
-            "size": 82465,
-            "download_count": 0,
-            "created_at": "2026-11-21T17:31:30+01:00",
-            "uuid": "ab9c93b0-472f-42cb-84bb-d9f6e51d2a11",
-            "browser_download_url": "https://codeberg.org/attachments/ab9c93b0-472f-42cb-84bb-d9f6e51d2a11",
-            "type": "attachment"
-          }
-        ],
+        "assets": [],
         "labels": [
+          {
+            "id": 201022,
+            "name": "bug/new-report",
+            "exclusive": true,
+            "is_archived": false,
+            "color": "e11d21",
+            "description": "bug has just been reported and need triage (default label on issue creation)",
+            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/labels/201022"
+          },
           {
             "id": 96148,
             "name": "code/actions",
@@ -61,24 +59,6 @@
             "color": "eb6420",
             "description": "Forgejo Actions feature",
             "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/labels/96148"
-          },
-          {
-            "id": 78139,
-            "name": "enhancement/feature",
-            "exclusive": false,
-            "is_archived": false,
-            "color": "207de5",
-            "description": "New feature",
-            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/labels/78139"
-          },
-          {
-            "id": 201030,
-            "name": "test/present",
-            "exclusive": true,
-            "is_archived": false,
-            "color": "5319e7",
-            "description": "test has been added",
-            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/labels/201030"
           }
         ],
         "milestone": null,
@@ -87,16 +67,11 @@
         "state": "open",
         "is_locked": false,
         "comments": 0,
-        "created_at": "2026-11-21T17:54:16+01:00",
-        "updated_at": "2026-11-21T20:29:08+01:00",
+        "created_at": "2026-12-14T19:46:52+01:00",
+        "updated_at": "2026-12-14T21:44:19+01:00",
         "closed_at": null,
         "due_date": null,
-        "pull_request": {
-          "merged": false,
-          "merged_at": null,
-          "draft": false,
-          "html_url": "https://codeberg.org/forgejo/forgejo/pulls/15358"
-        },
+        "pull_request": null,
         "repository": {
           "id": 73144,
           "name": "forgejo",
@@ -106,91 +81,18 @@
         "pin_order": 0
       },
       {
-        "id": 8246885,
-        "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/pulls/15357",
-        "html_url": "https://codeberg.org/forgejo/forgejo/pulls/15357",
-        "number": 15357,
+        "id": 8616659,
+        "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/issues/15667",
+        "html_url": "https://codeberg.org/forgejo/forgejo/issues/15667",
+        "number": 15667,
         "user": {
-          "id": 1641474,
-          "login": "sarumaj",
+          "id": 561073,
+          "login": "BoBeR182",
           "source_id": 0,
-          "full_name": "Dawid Ciepiela",
+          "full_name": "",
           "email": "redacted@example.invalid",
-          "avatar_url": "https://codeberg.org/avatars/ffb715dd1681fec0db971867232afb2dc7915fc4209d0cb729ee65c2689847d0",
-          "html_url": "https://codeberg.org/sarumaj",
-          "active": false,
-          "location": "",
-          "pronouns": "he/him",
-          "website": "https://social.ciepiela.org/@sarumaj",
-          "description": "DevOps/SRE at DFS, electrical engineer by training (cobots, ADAS, now air traffic infrastructure). Writes Go first, Python second, PowerShell when forced. Builds CLI tools (gh-gr, ldap-cli), web apps. Self-hosts a homelab.",
-          "followers_count": 0,
-          "following_count": 0,
-          "starred_repos_count": 0,
-          "username": "sarumaj"
-        },
-        "original_author": "",
-        "original_author_id": 0,
-        "title": "fix: resolve forgejo-actions users by id",
-        "body": "**Issue**: The activity feed said \"Ghost commented on pull request XYZ\". Nobody was deleted. The comment was actually a test-results comment posted by CI, and the pull request page itself showed the author, `forgejo-actions` user, which is not stored as an account. `forgejo-actions` is only created in memory, when needed, in `models/user/user_system.go`.\n\n**Fix**: Make the feed use the lookups that know the built-in users from `user_system.go`:\n- LoadActUser: GetPossibleUserByID instead of GetUserByID.\n- LoadActUsers: GetPossibleUserByIDs instead of the direct database query.\n\nDeleted accounts still show as Ghost, because their IDs are positive and still aren't found in the table.\n\nI looked up that Gitea fixed the same bug in [go-gitea/gitea#34703](https://github.com/go-gitea/gitea/pull/34703), backported in [#34756](https://github.com/go-gitea/gitea/pull/34756), with the same change to LoadActUser. Forgejo hasn't ported it. My PR brings it to forgejo.\n\n## Checklist\n\nThe [contributor guide](https://forgejo.org/docs/next/contributor/) contains information that will be helpful to first time contributors. All work and communication must conform to Forgejo's [AI Agreement](https://codeberg.org/forgejo/governance/src/branch/main/AIAgreement.md). There also are a few [conditions for merging Pull Requests in Forgejo repositories](https://codeberg.org/forgejo/governance/src/branch/main/PullRequestsAgreement.md). You are also welcome to join the [Forgejo development chatroom](https://matrix.to/#/#forgejo-development:matrix.org).\n\n### Compliance\n\n- [X] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\n\n### Tests for Go changes\n\n(can be removed for JavaScript changes)\n\n- I added test coverage for Go changes...\n  - [X] in their respective `*_test.go` for unit tests.\n  - [ ] in the `tests/integration` directory if it involves interactions with a live Forgejo server.\n- I ran...\n  - [X] `make pr-go` before pushing\n\n### Tests for JavaScript changes\n\n(can be removed for Go changes)\n\n- I added test coverage for JavaScript changes...\n  - [ ] in `web_src/js/*.test.js` if it can be unit tested.\n  - [ ] in `tests/e2e/*.test.e2e.js` if it requires interactions with a live Forgejo server (see also the [developer guide for JavaScript testing](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/tests/e2e/README.md#end-to-end-tests)).\n\n### Documentation\n\n- [ ] I created a pull request [to the documentation](https://codeberg.org/forgejo/docs) to explain to Forgejo users how to use this change.\n- [X] I did not document these changes and I do not expect someone else to do it.\n\n### Release notes\n\n- [ ] This change will be noticed by a Forgejo user or admin (feature, bug fix, performance, etc.). I suggest to include a release note for this change.\n- [X] This change is not visible to a Forgejo user or admin (refactor, dependency upgrade, etc.). I think there is no need to add a release note for this change.\n\n*The decision if the pull request will be shown in the release notes is up to the mergers / release team.*\n\nThe content of the `release-notes/<pull request number>.md` file will serve as the basis for the release notes. If the file does not exist, the title of the pull request will be used instead.\n",
-        "ref": "",
-        "assets": [],
-        "labels": [
-          {
-            "id": 96148,
-            "name": "code/actions",
-            "exclusive": false,
-            "is_archived": false,
-            "color": "eb6420",
-            "description": "Forgejo Actions feature",
-            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/labels/96148"
-          },
-          {
-            "id": 201030,
-            "name": "test/present",
-            "exclusive": true,
-            "is_archived": false,
-            "color": "5319e7",
-            "description": "test has been added",
-            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/labels/201030"
-          }
-        ],
-        "milestone": null,
-        "assignee": null,
-        "assignees": null,
-        "state": "open",
-        "is_locked": false,
-        "comments": 2,
-        "created_at": "2026-11-21T14:57:08+01:00",
-        "updated_at": "2026-11-21T20:48:10+01:00",
-        "closed_at": null,
-        "due_date": null,
-        "pull_request": {
-          "merged": false,
-          "merged_at": null,
-          "draft": false,
-          "html_url": "https://codeberg.org/forgejo/forgejo/pulls/15357"
-        },
-        "repository": {
-          "id": 73144,
-          "name": "forgejo",
-          "owner": "forgejo",
-          "full_name": "forgejo/forgejo"
-        },
-        "pin_order": 0
-      },
-      {
-        "id": 8245169,
-        "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/issues/15356",
-        "html_url": "https://codeberg.org/forgejo/forgejo/issues/15356",
-        "number": 15356,
-        "user": {
-          "id": 1669298,
-          "login": "lukastesar",
-          "source_id": 0,
-          "full_name": "Lukáš Tesař",
-          "email": "redacted@example.invalid",
-          "avatar_url": "https://codeberg.org/avatars/fe56430ef9f0a29e664511da7e6d6947ce871415e14167ed66a0f3e46254f89b",
-          "html_url": "https://codeberg.org/lukastesar",
+          "avatar_url": "https://codeberg.org/avatars/16856b6f6387cfd3a880305d8565d615",
+          "html_url": "https://codeberg.org/BoBeR182",
           "active": false,
           "location": "",
           "pronouns": "",
@@ -199,32 +101,23 @@
           "followers_count": 0,
           "following_count": 0,
           "starred_repos_count": 0,
-          "username": "lukastesar"
+          "username": "BoBeR182"
         },
         "original_author": "",
         "original_author_id": 0,
-        "title": "problem: add old-to-new URL redirects to Git-over-SSH",
-        "body": "### Does your problem still exist on the latest Forgejo version?\n\nYes, the problem still exists (tested on a next instance)\n\n### About your usage of Forgejo\n\nI often change naming conventions and just need to rename stuff. Git repos and orgs are no difference. Forgejo is a perfect replacement for most of the things, with just one thing missing for me: **SSH repo redirects** on repo/org name changes.\n\n### Problem description\n\nGitHub allows me to rename a repo and sets up redirect to old repo. Now, Forgejo actually supports that too, but **only for HTTPS**, not for SSH. I would like it to also work for Git-over-SSH clones, which take up a majority of my deployment scenarios. The scenario is simple:\r\n- User creates a new organisation and/or new repo.\r\n- User clones this new repo using SSH URL (Git-over-SSH).\r\n- User renames the organization or repo or both at the same time.\r\n- Fetch/push now fails until I change the URL. This can be really hard to trace down as there can be many deployments of the same repo in our company. \r\n\r\nNow, Forgejo could just redirect as it does in Git-over-HTTPS, inform the user about the repo/org name change and potentially log the redirect so admin can trace this occurence and fix it without it breaking in the meantime. \r\n\r\nOf course, if the repo/org name has been shadowed by a new one, the redirect shouldn't happen at all, as GitHub or similar services do the same.\n\n### Potential workarounds\n\nI believe the fix is fairly simple, just add a few checks to `routers/private/serv.go` and a hook to `cmd/serv.go` which fires **only when the redirect happened** (`strings.EqualFold(results.OwnerName, username` and simillar `if` for the repo itself) and:\r\n- Informs the client by sending a message like: `this repository has moved to %s/%s.\\nplease update your remote: git remote set-url origin %s\\n`\r\n- Logs the redirect so an admin can trace it or SIEM can evaluate that it happened.\n\n### Forgejo Version\n\nv17.0.2, but tested also on `1a13355` (Next, commit from `2026-11-20`) and it still behaves the same.\n\n### Other details about your environment (software names and versions)\n\nI don't think this is relevant, but:\r\nForgejo v17.0.2\r\nGit: several clients: 2.56.1 on Fedora 44, 2.47.3 on Debian 13\n\n### Solutions\n\n*Accepted solutions to address this problem will go here*\n\n\n",
+        "title": "bug: [API] POST /repos/{owner}/{repo}/releases leaves created_unix = 0",
+        "body": "### Can you reproduce the bug on the Forgejo test instance?\n\nNo, I can't try it on the test instance for some reason\n\n### Description\n\n### Summary\r\n\r\n   Creating a release through the REST API stores `created_unix = 0` for the new\r\n   row. `GET /releases` then reports `created_at`/`published_at` as the Unix epoch\r\n   (rendered in the server timezone), and the Releases page — ordered by\r\n   `created_unix DESC` — sorts it last. A repo whose older release was created via\r\n   the web form and has a real timestamp therefore shows the oldest version first\r\n   and the newest last. Deleting and re-creating via the API does not repair the\r\n   row; web-form creation does set a real timestamp.\r\n\r\n   ### Environment\r\n\r\n   - Forgejo `17.0.3+gitea-1.22.0` (`GET /api/v1/version`)\r\n   - MariaDB (MySQL protocol)\r\n   - Tag pushed with git, release created with the API\r\n\r\n   ### Repro\r\n\r\n   ```bash\r\n   # tag already pushed (git push origin v1.2.3)\r\n   curl -s -X POST -H \"Authorization: token $TOKEN\" \\\r\n     -H \"Content-Type: application/json\" \\\r\n     -d '{\"tag_name\":\"v1.2.3\",\"name\":\"v1.2.3\",\"body\":\"notes\",\"draft\":false,\"prerelease\":false}' \\\r\n     https://forgejo.example/api/v1/repos/OWNER/REPO/releases\r\n\r\n   curl -s -H \"Authorization: token $TOKEN\" \\\r\n     https://forgejo.example/api/v1/repos/OWNER/REPO/releases\r\n ```\r\n\r\n ### Expected\r\n\r\n created_at is the creation time (or the tag date), created_unix > 0, and\r\n the release sorts first.\r\n\r\n ### Actual\r\n\r\n ```json\r\n   {\"tag_name\":\"v1.2.3\",\"created_at\":\"1969-12-31T19:00:00-05:00\",\r\n    \"published_at\":\"1969-12-31T19:00:00-05:00\"}\r\n ```\r\n\r\n ```sql\r\n   SELECT tag_name, created_unix FROM `release` ORDER BY created_unix DESC;\r\n   -- v1.2.3 | 0            <- API-created: epoch, sorts last\r\n   -- v1.1.0 | 1797130281   <- real timestamp\r\n   -- v1.0.0 | 1797065446   <- web-form creation\r\n ```\r\n\r\n ### Impact\r\n\r\n Wrong Releases ordering for automated repos, 1970 dates for API consumers and\r\n changelogs, and no re-create workaround.\r\n\r\n ### Workaround\r\n\r\n Create through the web form, or patch release.created_unix after the API\r\n create.\r\n\r\n ### Proposed fix\r\n\r\n Set CreatedUnix explicitly in the API CreateRelease handler as the web path\r\n does (or default 0 to time.Now().Unix() in the model), plus a test that the\r\n created release has created_at > 0 and lists first. A backfill for existing\r\n created_unix = 0 rows would repair affected instances.\n\n### Forgejo Version\n\n17.0.3\n\n### How are you running Forgejo?\n\nAUR package\n\n### Logs\n\n_No response_\n\n### Database\n\nMySQL\n\n",
         "ref": "",
         "assets": [],
         "labels": [
           {
-            "id": 841833,
-            "name": "impact/unknown",
+            "id": 201022,
+            "name": "bug/new-report",
             "exclusive": true,
             "is_archived": false,
-            "color": "545454",
-            "description": "Report was not yet triaged to assess impact.",
-            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/labels/841833"
-          },
-          {
-            "id": 841206,
-            "name": "problem",
-            "exclusive": false,
-            "is_archived": false,
-            "color": "fbca04",
-            "description": "A user report about a problem. Needs to be triaged to find potential solutions.",
-            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/labels/841206"
+            "color": "e11d21",
+            "description": "bug has just been reported and need triage (default label on issue creation)",
+            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/labels/201022"
           }
         ],
         "milestone": null,
@@ -233,11 +126,84 @@
         "state": "open",
         "is_locked": false,
         "comments": 0,
-        "created_at": "2026-11-21T10:48:37+01:00",
-        "updated_at": "2026-11-21T10:48:37+01:00",
+        "created_at": "2026-12-14T07:19:51+01:00",
+        "updated_at": "2026-12-14T07:19:51+01:00",
         "closed_at": null,
         "due_date": null,
         "pull_request": null,
+        "repository": {
+          "id": 73144,
+          "name": "forgejo",
+          "owner": "forgejo",
+          "full_name": "forgejo/forgejo"
+        },
+        "pin_order": 0
+      },
+      {
+        "id": 8614424,
+        "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/pulls/15661",
+        "html_url": "https://codeberg.org/forgejo/forgejo/pulls/15661",
+        "number": 15661,
+        "user": {
+          "id": 141082,
+          "login": "viceice-bot",
+          "source_id": 0,
+          "full_name": "",
+          "email": "redacted@example.invalid",
+          "avatar_url": "https://codeberg.org/avatars/b25a3a294c6f5514eb9f56b9c808425d05578e5f414b0d36ac88ade50e166d02",
+          "html_url": "https://codeberg.org/viceice-bot",
+          "active": false,
+          "location": "",
+          "pronouns": "",
+          "website": "",
+          "description": "I'm a bot from @viceice",
+          "followers_count": 6,
+          "following_count": 1,
+          "starred_repos_count": 2,
+          "username": "viceice-bot"
+        },
+        "original_author": "",
+        "original_author_id": 0,
+        "title": "Update module github.com/mattn/go-sqlite3 to v1.14.55 (forgejo)",
+        "body": "This PR contains the following updates:\n\n| Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) |\n|---|---|---|---|\n| [github.com/mattn/go-sqlite3](https://github.com/mattn/go-sqlite3) | `v1.14.53` → `v1.14.55` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fmattn%2fgo-sqlite3/v1.14.55?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fmattn%2fgo-sqlite3/v1.14.53/v1.14.55?slim=true) |\n\n---\n\n### Release Notes\n\n<details>\n<summary>mattn/go-sqlite3 (github.com/mattn/go-sqlite3)</summary>\n\n### [`v1.14.55`](https://github.com/mattn/go-sqlite3/releases/tag/v1.14.55): 1.14.55\n\n[Compare Source](https://github.com/mattn/go-sqlite3/compare/v1.14.54...v1.14.55)\n\n#### What's Changed\n\n- Add a vec1 example by [@&#8203;mattn](https://github.com/mattn) in [#&#8203;1504](https://github.com/mattn/go-sqlite3/pull/1504)\n- Update vec1 to SQLite trunk for streaming and K=0 query fixes by [@&#8203;mattn](https://github.com/mattn) in [#&#8203;1507](https://github.com/mattn/go-sqlite3/pull/1507)\n\n**Full Changelog**: <https://github.com/mattn/go-sqlite3/compare/v1.14.54...v1.14.55>\n\n### [`v1.14.54`](https://github.com/mattn/go-sqlite3/releases/tag/v1.14.54): 1.14.54\n\n[Compare Source](https://github.com/mattn/go-sqlite3/compare/v1.14.53...v1.14.54)\n\n#### What's Changed\n\n- Keep Exec result when SQL ends with a comment or extra semicolon by [@&#8203;ump45nose](https://github.com/ump45nose) in [#&#8203;1481](https://github.com/mattn/go-sqlite3/pull/1481)\n- Check LastInsertId against the inserted row in trailing comment test by [@&#8203;mattn](https://github.com/mattn) in [#&#8203;1482](https://github.com/mattn/go-sqlite3/pull/1482)\n- Fix build on Windows toolchains targeting pre-Vista by [@&#8203;mattn](https://github.com/mattn) in [#&#8203;1484](https://github.com/mattn/go-sqlite3/pull/1484)\n- Register the driver from a single site shared by cgo and non-cgo builds by [@&#8203;ngicks](https://github.com/ngicks) in [#&#8203;1465](https://github.com/mattn/go-sqlite3/pull/1465)\n- Do not deadlock Close when a callback calls AutoCommit or a method with a closed-connection check by [@&#8203;laodouya](https://github.com/laodouya) in [#&#8203;1475](https://github.com/mattn/go-sqlite3/pull/1475)\n- Implement Error.Is and Error.As ([#&#8203;949](https://github.com/mattn/go-sqlite3/issues/949)) by [@&#8203;SaveliiYam](https://github.com/SaveliiYam) in [#&#8203;1468](https://github.com/mattn/go-sqlite3/pull/1468)\n- Scan TIMESTAMP WITH TIME ZONE columns as time.Time by [@&#8203;Sinkleberg](https://github.com/Sinkleberg) in [#&#8203;1473](https://github.com/mattn/go-sqlite3/pull/1473)\n- Reset statement after successful execSync ([#&#8203;912](https://github.com/mattn/go-sqlite3/issues/912)) by [@&#8203;SaveliiYam](https://github.com/SaveliiYam) in [#&#8203;1469](https://github.com/mattn/go-sqlite3/pull/1469)\n- fix: recover RegisterFunc panics so Close does not deadlock by [@&#8203;ump45nose](https://github.com/ump45nose) in [#&#8203;1477](https://github.com/mattn/go-sqlite3/pull/1477)\n- fix: preserve connections after transaction cancellation by [@&#8203;Grivn](https://github.com/Grivn) in [#&#8203;1464](https://github.com/mattn/go-sqlite3/pull/1464)\n- Cache only read-only statements so foreign keys stay enforced by [@&#8203;tonycoder-hub](https://github.com/tonycoder-hub) in [#&#8203;1494](https://github.com/mattn/go-sqlite3/pull/1494)\n- Expose SQL token offsets on prepare errors by [@&#8203;xcosmosbox](https://github.com/xcosmosbox) in [#&#8203;1495](https://github.com/mattn/go-sqlite3/pull/1495)\n- Clarify the scope of the \\_loc time zone option by [@&#8203;ChinesePrince07](https://github.com/ChinesePrince07) in [#&#8203;1498](https://github.com/mattn/go-sqlite3/pull/1498)\n- CI: Add Windows ARM64 build job for go-sqlite3 by [@&#8203;MugundanMCW](https://github.com/MugundanMCW) in [#&#8203;1499](https://github.com/mattn/go-sqlite3/pull/1499)\n- Cache write statements while foreign keys are off by [@&#8203;mattn](https://github.com/mattn) in [#&#8203;1500](https://github.com/mattn/go-sqlite3/pull/1500)\n- Reset a cached statement without holding the connection lock by [@&#8203;mattn](https://github.com/mattn) in [#&#8203;1501](https://github.com/mattn/go-sqlite3/pull/1501)\n- Upgrade SQLite to version [`3550000`](https://github.com/mattn/go-sqlite3/commit/3550000) by [@&#8203;mattn](https://github.com/mattn) in [#&#8203;1502](https://github.com/mattn/go-sqlite3/pull/1502)\n- Add the vec1 vector search extension behind the sqlite_vec1 tag by [@&#8203;mattn](https://github.com/mattn) in [#&#8203;1503](https://github.com/mattn/go-sqlite3/pull/1503)\n\n#### New Contributors\n\n- [@&#8203;ump45nose](https://github.com/ump45nose) made their first contribution in [#&#8203;1481](https://github.com/mattn/go-sqlite3/pull/1481)\n- [@&#8203;ngicks](https://github.com/ngicks) made their first contribution in [#&#8203;1465](https://github.com/mattn/go-sqlite3/pull/1465)\n- [@&#8203;SaveliiYam](https://github.com/SaveliiYam) made their first contribution in [#&#8203;1468](https://github.com/mattn/go-sqlite3/pull/1468)\n- [@&#8203;Sinkleberg](https://github.com/Sinkleberg) made their first contribution in [#&#8203;1473](https://github.com/mattn/go-sqlite3/pull/1473)\n- [@&#8203;Grivn](https://github.com/Grivn) made their first contribution in [#&#8203;1464](https://github.com/mattn/go-sqlite3/pull/1464)\n- [@&#8203;tonycoder-hub](https://github.com/tonycoder-hub) made their first contribution in [#&#8203;1494](https://github.com/mattn/go-sqlite3/pull/1494)\n- [@&#8203;xcosmosbox](https://github.com/xcosmosbox) made their first contribution in [#&#8203;1495](https://github.com/mattn/go-sqlite3/pull/1495)\n- [@&#8203;ChinesePrince07](https://github.com/ChinesePrince07) made their first contribution in [#&#8203;1498](https://github.com/mattn/go-sqlite3/pull/1498)\n- [@&#8203;MugundanMCW](https://github.com/MugundanMCW) made their first contribution in [#&#8203;1499](https://github.com/mattn/go-sqlite3/pull/1499)\n\n**Full Changelog**: <https://github.com/mattn/go-sqlite3/compare/v1.14.53...v1.14.54>\n\n</details>\n\n---\n\n### Configuration\n\n📅 **Schedule**: (UTC)\n\n- Branch creation\n  - Between 12:00 AM and 03:59 AM (`* 0-3 * * *`)\n- Automerge\n  - Between 12:00 AM and 03:59 AM (`* 0-3 * * *`)\n\n🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.\n\n♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.\n\n🔕 **Ignore**: Close this PR and you won't be reminded about this update again.\n\n---\n\n - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box\n\n---\n\nThis PR has been generated by [Renovate Operator](https://github.com/mogenius/renovate-operator).\n<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4zMi40IiwibGFiZWxzIjpbImRlcGVuZGVuY3ktdXBncmFkZSIsInRlc3Qvbm90LW5lZWRlZCJdLCJ0YXJnZXRCcmFuY2giOiJmb3JnZWpvIiwidXBkYXRlZEluVmVyIjoiNDUuMzIuNCJ9-->\n",
+        "ref": "",
+        "assets": [],
+        "labels": [
+          {
+            "id": 223008,
+            "name": "dependency-upgrade",
+            "exclusive": false,
+            "is_archived": false,
+            "color": "0052cc",
+            "description": "https://codeberg.org/forgejo/forgejo/issues/2779",
+            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/labels/223008"
+          },
+          {
+            "id": 201029,
+            "name": "test/not-needed",
+            "exclusive": true,
+            "is_archived": false,
+            "color": "5319e7",
+            "description": "no additional test is needed",
+            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/labels/201029"
+          }
+        ],
+        "milestone": null,
+        "assignee": null,
+        "assignees": null,
+        "state": "open",
+        "is_locked": false,
+        "comments": 0,
+        "created_at": "2026-12-14T01:12:22+01:00",
+        "updated_at": "2026-12-14T01:12:43+01:00",
+        "closed_at": null,
+        "due_date": null,
+        "pull_request": {
+          "merged": false,
+          "merged_at": null,
+          "draft": false,
+          "html_url": "https://codeberg.org/forgejo/forgejo/pulls/15661"
+        },
         "repository": {
           "id": 73144,
           "name": "forgejo",

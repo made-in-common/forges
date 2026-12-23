@@ -1,9 +1,9 @@
 {
-  "base": "1a1f4881def62b3a58e940b3db9d21854996bd06",
+  "base": "5124d0e1f13a2fd1fade7753746292b60329bb38",
   "head": "main",
   "aheadBy": 4,
   "behindBy": 0,
-  "mergeBaseSha": "1a1f4881def62b3a58e940b3db9d21854996bd06",
+  "mergeBaseSha": "5124d0e1f13a2fd1fade7753746292b60329bb38",
   "commits": [
     {
       "ref": {
@@ -15,10 +15,10 @@
           "owner": "h3js",
           "name": "h3"
         },
-        "sha": "48d650be89422cd5d06f4cd7a02fcbf4300d96df"
+        "sha": "13f2211349a16ba0cf04531691acf70ed177489b"
       },
-      "sha": "48d650be89422cd5d06f4cd7a02fcbf4300d96df",
-      "message": "fix(rules): fill target `**` for named catch-all keys (`/**:name`)\n\nResolves #1603",
+      "sha": "13f2211349a16ba0cf04531691acf70ed177489b",
+      "message": "chore(release): v2.1.1",
       "author": {
         "actor": {
           "forge": "github",
@@ -32,7 +32,7 @@
         },
         "name": "Pooya Parsa",
         "email": "redacted@example.invalid",
-        "date": "2026-10-18T13:53:32.000Z"
+        "date": "2026-12-11T12:23:41.000Z"
       },
       "committer": {
         "actor": {
@@ -47,12 +47,12 @@
         },
         "name": "Pooya Parsa",
         "email": "redacted@example.invalid",
-        "date": "2026-10-18T13:59:46.000Z"
+        "date": "2026-12-11T12:23:41.000Z"
       },
       "parents": [
-        "b64166ae78a68dd15c41e5bdf21af4d235804876"
+        "d1dd86e5ed3ccacf4fe79070c8c4ab6df5d3067c"
       ],
-      "url": "https://github.com/h3js/h3/commit/48d650be89422cd5d06f4cd7a02fcbf4300d96df"
+      "url": "https://github.com/h3js/h3/commit/13f2211349a16ba0cf04531691acf70ed177489b"
     },
     {
       "ref": {
@@ -64,44 +64,44 @@
           "owner": "h3js",
           "name": "h3"
         },
-        "sha": "b64166ae78a68dd15c41e5bdf21af4d235804876"
+        "sha": "d1dd86e5ed3ccacf4fe79070c8c4ab6df5d3067c"
       },
-      "sha": "b64166ae78a68dd15c41e5bdf21af4d235804876",
-      "message": "chore(release): v2.0.5",
+      "sha": "d1dd86e5ed3ccacf4fe79070c8c4ab6df5d3067c",
+      "message": "types: drop redundant type assertions and annotations (#1721)\n\n* types: drop redundant type assertions and annotations\n\n* types: drop remaining Blob casts in readMultipartFormData\n\n---------\n\nCo-authored-by: Pooya Parsa <redacted@example.invalid>",
       "author": {
         "actor": {
           "forge": "github",
           "instance": "github.com",
-          "login": "pi0",
-          "id": "5158436",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?v=4",
-          "url": "https://github.com/pi0",
+          "login": "DamianGlowala",
+          "id": "48835293",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/48835293?v=4",
+          "url": "https://github.com/DamianGlowala",
           "typeRaw": "User",
           "isBotHint": false
         },
-        "name": "Pooya Parsa",
+        "name": "Damian Głowala",
         "email": "redacted@example.invalid",
-        "date": "2026-10-18T02:39:39.000Z"
+        "date": "2026-12-11T12:20:34.000Z"
       },
       "committer": {
         "actor": {
           "forge": "github",
           "instance": "github.com",
-          "login": "pi0",
-          "id": "5158436",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?v=4",
-          "url": "https://github.com/pi0",
+          "login": "web-flow",
+          "id": "19864447",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/19864447?v=4",
+          "url": "https://github.com/web-flow",
           "typeRaw": "User",
           "isBotHint": false
         },
-        "name": "Pooya Parsa",
+        "name": "GitHub",
         "email": "redacted@example.invalid",
-        "date": "2026-10-18T02:39:39.000Z"
+        "date": "2026-12-11T12:20:34.000Z"
       },
       "parents": [
-        "7150b0e1476a63daeae2abdff0040a34cc5ff4ae"
+        "7c2c9a2f9af97495b9245e9cfa0540fa67de1a2f"
       ],
-      "url": "https://github.com/h3js/h3/commit/b64166ae78a68dd15c41e5bdf21af4d235804876"
+      "url": "https://github.com/h3js/h3/commit/d1dd86e5ed3ccacf4fe79070c8c4ab6df5d3067c"
     }
   ],
   "files": []

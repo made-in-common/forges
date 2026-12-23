@@ -1,5 +1,5 @@
 {
-  "base": "1a13355998e2e0183e74d0221e0504564ca21e6c",
+  "base": "6b56ea956b7ce429fb0edf79947fe3d8b706761c",
   "head": "forgejo",
   "aheadBy": 4,
   "commits": [
@@ -13,47 +13,46 @@
           "owner": "forgejo",
           "name": "forgejo"
         },
-        "sha": "9ddd410a13b7dff70f3d9f883375518420b90240"
+        "sha": "764c11b45e8ea13965507a581094dbd9193449f4"
       },
-      "sha": "9ddd410a13b7dff70f3d9f883375518420b90240",
-      "message": "fix(ci): actually run the e2e tests affected by a PR as intended (#15319)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15319\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>\n",
+      "sha": "764c11b45e8ea13965507a581094dbd9193449f4",
+      "message": "Update dependency @codemirror/view to v6.44.3 (forgejo) (#15659)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15659\nReviewed-by: Gusted <redacted@example.invalid>\n",
       "author": {
         "actor": {
           "forge": "forgejo",
           "instance": "codeberg.org",
-          "login": "patka",
-          "id": "260884",
-          "avatarUrl": "https://codeberg.org/avatars/91307d3c0c0620f7e516783d7a0244d02552fb80b54ec466aef4119253bb933f",
-          "url": "https://codeberg.org/patka",
+          "login": "viceice-bot",
+          "id": "141082",
+          "avatarUrl": "https://codeberg.org/avatars/b25a3a294c6f5514eb9f56b9c808425d05578e5f414b0d36ac88ade50e166d02",
+          "url": "https://codeberg.org/viceice-bot",
           "isBotHint": false
         },
-        "name": "patka",
+        "name": "Renovate Bot",
         "email": "redacted@example.invalid",
-        "date": "2026-11-21T18:35:16.000Z"
+        "date": "2026-12-14T00:42:10.000Z"
       },
       "committer": {
         "actor": {
           "forge": "forgejo",
           "instance": "codeberg.org",
-          "login": "mfenniak",
-          "id": "222642",
-          "name": "Mathieu Fenniak",
-          "avatarUrl": "https://codeberg.org/avatars/561ee781e72bbbfd2865db7b4ba4fbf50f64da3d3cb0f4e1897b6da25224a2a7",
-          "url": "https://codeberg.org/mfenniak",
+          "login": "Gusted",
+          "id": "26734",
+          "avatarUrl": "https://codeberg.org/avatars/44a59264e976fa585ed9f0a92abad9d7",
+          "url": "https://codeberg.org/Gusted",
           "isBotHint": false
         },
-        "name": "Mathieu Fenniak",
+        "name": "Gusted",
         "email": "redacted@example.invalid",
-        "date": "2026-11-21T18:35:16.000Z"
+        "date": "2026-12-14T00:42:10.000Z"
       },
       "parents": [
-        "71d3fb8767dc89a14b283b6d3e08c91a66d52525"
+        "1cb4c79d401e3c89c6b9807abe32388a776a3933"
       ],
-      "url": "https://codeberg.org/forgejo/forgejo/commit/9ddd410a13b7dff70f3d9f883375518420b90240",
+      "url": "https://codeberg.org/forgejo/forgejo/commit/764c11b45e8ea13965507a581094dbd9193449f4",
       "stats": {
-        "additions": 17,
-        "deletions": 18,
-        "total": 35
+        "additions": 5,
+        "deletions": 5,
+        "total": 10
       }
     },
     {
@@ -66,46 +65,46 @@
           "owner": "forgejo",
           "name": "forgejo"
         },
-        "sha": "71d3fb8767dc89a14b283b6d3e08c91a66d52525"
+        "sha": "1cb4c79d401e3c89c6b9807abe32388a776a3933"
       },
-      "sha": "71d3fb8767dc89a14b283b6d3e08c91a66d52525",
-      "message": "fix(ui): keep trailing parts of list items right-aligned on wrap (#15093)\n\nIn issue lists, the trailing block (assignees, comment count, tracked time) is rendered at the left edge of its own line when the title and labels are long enough to fill the whole row. It should stay right-aligned like in rows where everything fits on one line.\n\n`.flex-item-header` uses `flex-wrap: wrap`. When the title and labels fill the row, `.flex-item-trailing` wraps onto a new line. It has `flex-grow: 0`, so it sits at the start of that line and `justify-content: end` has no effect. The fix adds `margin-inline-start: auto` to `.flex-item .flex-item-trailing`, which pushes it to the right in both cases.\n\nThe rule is in the shared `flex-list.css`, so it also applies to other lists that use `flex-item-trailing`. Rows where the trailing block does not wrap look the same as before.\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15093\nReviewed-by: 0ko <redacted@example.invalid>\n",
+      "sha": "1cb4c79d401e3c89c6b9807abe32388a776a3933",
+      "message": "Update module github.com/go-openapi/spec to v1.0.3 (forgejo) (#15652)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15652\nReviewed-by: Gusted <redacted@example.invalid>\n",
       "author": {
         "actor": {
           "forge": "forgejo",
           "instance": "codeberg.org",
-          "login": "jona-es",
-          "id": "1613132",
-          "avatarUrl": "https://codeberg.org/avatars/3ddb872d36066430231b45fdb6f1009e",
-          "url": "https://codeberg.org/jona-es",
+          "login": "viceice-bot",
+          "id": "141082",
+          "avatarUrl": "https://codeberg.org/avatars/b25a3a294c6f5514eb9f56b9c808425d05578e5f414b0d36ac88ade50e166d02",
+          "url": "https://codeberg.org/viceice-bot",
           "isBotHint": false
         },
-        "name": "jona sander",
+        "name": "Renovate Bot",
         "email": "redacted@example.invalid",
-        "date": "2026-11-21T13:05:07.000Z"
+        "date": "2026-12-13T17:22:40.000Z"
       },
       "committer": {
         "actor": {
           "forge": "forgejo",
           "instance": "codeberg.org",
-          "login": "0ko",
-          "id": "35856",
-          "avatarUrl": "https://codeberg.org/avatars/679e72b1ca263a192b488b84af24e10c4f32e2c3f46eb2baa7928c986ba460ef",
-          "url": "https://codeberg.org/0ko",
+          "login": "Gusted",
+          "id": "26734",
+          "avatarUrl": "https://codeberg.org/avatars/44a59264e976fa585ed9f0a92abad9d7",
+          "url": "https://codeberg.org/Gusted",
           "isBotHint": false
         },
-        "name": "0ko",
+        "name": "Gusted",
         "email": "redacted@example.invalid",
-        "date": "2026-11-21T13:05:07.000Z"
+        "date": "2026-12-13T17:22:40.000Z"
       },
       "parents": [
-        "5c3c081e6566a94028d37a733a282c299c20ff6b"
+        "9e3d54c5a42f6978b78571683a03cc41fdc88cad"
       ],
-      "url": "https://codeberg.org/forgejo/forgejo/commit/71d3fb8767dc89a14b283b6d3e08c91a66d52525",
+      "url": "https://codeberg.org/forgejo/forgejo/commit/1cb4c79d401e3c89c6b9807abe32388a776a3933",
       "stats": {
-        "additions": 1,
-        "deletions": 0,
-        "total": 1
+        "additions": 45,
+        "deletions": 39,
+        "total": 84
       }
     }
   ],

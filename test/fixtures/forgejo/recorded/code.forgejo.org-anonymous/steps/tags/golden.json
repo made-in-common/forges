@@ -1,19 +1,19 @@
 {
   "items": [
     {
+      "name": "v12.13.3",
+      "sha": "44418d5e6c3e8d1796aeafbdee101c0a087f4d16"
+    },
+    {
+      "name": "v13.3.0",
+      "sha": "141cae9de4e13c32c489d99b94bdffa38ca0a431"
+    },
+    {
       "name": "v13.2.2",
       "sha": "0e61343d1cb98d2a381d0d18f34aea408e66e4d2"
-    },
-    {
-      "name": "v13.2.1",
-      "sha": "c4a92ffa5e3a400ae7e9c40a2914e649eb338ad7"
-    },
-    {
-      "name": "v13.2.0",
-      "sha": "df6b843fb929bb04b933b09c6bf208774d42480b"
     }
   ],
-  "total": 111,
+  "total": 113,
   "cursor": {
     "nextUrl": "https://code.forgejo.org/api/v1/repos/forgejo/runner/tags?limit=3&page=2"
   }

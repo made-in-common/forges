@@ -10,10 +10,10 @@
           "owner": "h3js",
           "name": "h3"
         },
-        "sha": "48d650be89422cd5d06f4cd7a02fcbf4300d96df"
+        "sha": "13f2211349a16ba0cf04531691acf70ed177489b"
       },
-      "sha": "48d650be89422cd5d06f4cd7a02fcbf4300d96df",
-      "message": "fix(rules): fill target `**` for named catch-all keys (`/**:name`)\n\nResolves #1603",
+      "sha": "13f2211349a16ba0cf04531691acf70ed177489b",
+      "message": "chore(release): v2.1.1",
       "author": {
         "actor": {
           "forge": "github",
@@ -27,7 +27,7 @@
         },
         "name": "Pooya Parsa",
         "email": "redacted@example.invalid",
-        "date": "2026-10-18T13:53:32.000Z"
+        "date": "2026-12-11T12:23:41.000Z"
       },
       "committer": {
         "actor": {
@@ -42,12 +42,12 @@
         },
         "name": "Pooya Parsa",
         "email": "redacted@example.invalid",
-        "date": "2026-10-18T13:59:46.000Z"
+        "date": "2026-12-11T12:23:41.000Z"
       },
       "parents": [
-        "b64166ae78a68dd15c41e5bdf21af4d235804876"
+        "d1dd86e5ed3ccacf4fe79070c8c4ab6df5d3067c"
       ],
-      "url": "https://github.com/h3js/h3/commit/48d650be89422cd5d06f4cd7a02fcbf4300d96df"
+      "url": "https://github.com/h3js/h3/commit/13f2211349a16ba0cf04531691acf70ed177489b"
     },
     {
       "ref": {
@@ -59,44 +59,44 @@
           "owner": "h3js",
           "name": "h3"
         },
-        "sha": "b64166ae78a68dd15c41e5bdf21af4d235804876"
+        "sha": "d1dd86e5ed3ccacf4fe79070c8c4ab6df5d3067c"
       },
-      "sha": "b64166ae78a68dd15c41e5bdf21af4d235804876",
-      "message": "chore(release): v2.0.5",
+      "sha": "d1dd86e5ed3ccacf4fe79070c8c4ab6df5d3067c",
+      "message": "types: drop redundant type assertions and annotations (#1721)\n\n* types: drop redundant type assertions and annotations\n\n* types: drop remaining Blob casts in readMultipartFormData\n\n---------\n\nCo-authored-by: Pooya Parsa <redacted@example.invalid>",
       "author": {
         "actor": {
           "forge": "github",
           "instance": "github.com",
-          "login": "pi0",
-          "id": "5158436",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?v=4",
-          "url": "https://github.com/pi0",
+          "login": "DamianGlowala",
+          "id": "48835293",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/48835293?v=4",
+          "url": "https://github.com/DamianGlowala",
           "typeRaw": "User",
           "isBotHint": false
         },
-        "name": "Pooya Parsa",
+        "name": "Damian Głowala",
         "email": "redacted@example.invalid",
-        "date": "2026-10-18T02:39:39.000Z"
+        "date": "2026-12-11T12:20:34.000Z"
       },
       "committer": {
         "actor": {
           "forge": "github",
           "instance": "github.com",
-          "login": "pi0",
-          "id": "5158436",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?v=4",
-          "url": "https://github.com/pi0",
+          "login": "web-flow",
+          "id": "19864447",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/19864447?v=4",
+          "url": "https://github.com/web-flow",
           "typeRaw": "User",
           "isBotHint": false
         },
-        "name": "Pooya Parsa",
+        "name": "GitHub",
         "email": "redacted@example.invalid",
-        "date": "2026-10-18T02:39:39.000Z"
+        "date": "2026-12-11T12:20:34.000Z"
       },
       "parents": [
-        "7150b0e1476a63daeae2abdff0040a34cc5ff4ae"
+        "7c2c9a2f9af97495b9245e9cfa0540fa67de1a2f"
       ],
-      "url": "https://github.com/h3js/h3/commit/b64166ae78a68dd15c41e5bdf21af4d235804876"
+      "url": "https://github.com/h3js/h3/commit/d1dd86e5ed3ccacf4fe79070c8c4ab6df5d3067c"
     },
     {
       "ref": {
@@ -108,55 +108,55 @@
           "owner": "h3js",
           "name": "h3"
         },
-        "sha": "7150b0e1476a63daeae2abdff0040a34cc5ff4ae"
+        "sha": "7c2c9a2f9af97495b9245e9cfa0540fa67de1a2f"
       },
-      "sha": "7150b0e1476a63daeae2abdff0040a34cc5ff4ae",
-      "message": "fix(cli): harden `h3 docs` page handling\n\n- Only open URLs whose origin is `https://h3.dev` (rejects absolute URLs,\n  `file:`/`javascript:`, `//host`, `\\\\host`, whitespace-prefixed hosts).\n- On Windows, open via `rundll32 url.dll,FileProtocolHandler` (absolute\n  System32 path) instead of `cmd /c start`, so cmd.exe metacharacters in\n  the page (`&`, `|`, `%VAR%`) can no longer inject commands.\n- Strip userinfo and collapse repeated slashes in the path.",
+      "sha": "7c2c9a2f9af97495b9245e9cfa0540fa67de1a2f",
+      "message": "perf(response): merge prepared headers without materializing `FastResponse` (#1722)\n\nUse srvx's internal `NodeResponse._withHeaders()` (srvx 1.0.10) when merging\n`event.res.headers` into a handler-returned response. Reading `val.body` built\nthe native `Response` on Node: merged responses were sent chunked instead of\nwith `content-length`, and a reused module-level `FastResponse` failed on its\nsecond request with a locked stream. Older srvx and other runtimes keep the\nprevious path.\n\nRefs #1715\n\nCo-authored-by: Pooya Parsa <redacted@example.invalid>",
       "author": {
         "actor": {
           "forge": "github",
           "instance": "github.com",
-          "login": "pi0",
-          "id": "5158436",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?v=4",
-          "url": "https://github.com/pi0",
+          "login": "pi0x",
+          "id": "286783767",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?v=4",
+          "url": "https://github.com/pi0x",
           "typeRaw": "User",
           "isBotHint": false
         },
-        "name": "Pooya Parsa",
+        "name": "pi0x",
         "email": "redacted@example.invalid",
-        "date": "2026-10-18T02:32:22.000Z"
+        "date": "2026-12-11T11:53:15.000Z"
       },
       "committer": {
         "actor": {
           "forge": "github",
           "instance": "github.com",
-          "login": "pi0",
-          "id": "5158436",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?v=4",
-          "url": "https://github.com/pi0",
+          "login": "web-flow",
+          "id": "19864447",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/19864447?v=4",
+          "url": "https://github.com/web-flow",
           "typeRaw": "User",
           "isBotHint": false
         },
-        "name": "Pooya Parsa",
+        "name": "GitHub",
         "email": "redacted@example.invalid",
-        "date": "2026-10-18T02:32:22.000Z"
+        "date": "2026-12-11T11:53:15.000Z"
       },
       "parents": [
-        "2084ecaa855273b2971a10d1a858ecd2188b3df0"
+        "d2c016422577bbfbd10aaedf74245b87720b0ba1"
       ],
-      "url": "https://github.com/h3js/h3/commit/7150b0e1476a63daeae2abdff0040a34cc5ff4ae"
+      "url": "https://github.com/h3js/h3/commit/7c2c9a2f9af97495b9245e9cfa0540fa67de1a2f"
     }
   ],
-  "total": 1638,
+  "total": 1689,
   "cursor": {
     "nextUrl": "https://api.github.com/repositories/313641207/commits?per_page=3&page=2",
-    "etag": "W/\"20750573470fb286953495903f1c7fc58729b8d1a8bf5fe108d849aa40c1072c\""
+    "etag": "W/\"ec6e4bb7b6d54975336c45c51a515c952b6d13196122e05f814df94b6149abd6\""
   },
-  "etag": "W/\"20750573470fb286953495903f1c7fc58729b8d1a8bf5fe108d849aa40c1072c\"",
+  "etag": "W/\"ec6e4bb7b6d54975336c45c51a515c952b6d13196122e05f814df94b6149abd6\"",
   "rateLimit": {
     "limit": 5000,
-    "remaining": 4949,
+    "remaining": 4954,
     "resetAt": "<now>",
     "resource": "core"
   }

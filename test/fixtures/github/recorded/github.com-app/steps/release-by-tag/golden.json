@@ -8,12 +8,12 @@
       "owner": "h3js",
       "name": "h3"
     },
-    "id": "416194782",
-    "tag": "v2.0.5"
+    "id": "478142881",
+    "tag": "v2.1.1"
   },
   "name": "",
-  "tag": "v2.0.5",
-  "body": "[compare changes](https://github.com/h3js/h3/compare/v2.0.4...v2.0.5)\r\n\r\n### 🩹 Fixes\r\n\r\n- **cli:** Harden `h3 docs` page handling ([7150b0e](https://github.com/h3js/h3/commit/7150b0e))",
+  "tag": "v2.1.1",
+  "body": "[compare changes](https://github.com/h3js/h3/compare/v2.1.0...v2.1.1)\r\n\r\n### 🔥 Performance\r\n\r\n- **response:** Merge prepared headers without materializing `FastResponse` ([#1722](https://github.com/h3js/h3/pull/1722))\r\n\r\n### 🌊 Types\r\n\r\n- Drop remaining `as any` casts ([#1720](https://github.com/h3js/h3/pull/1720))\r\n- Drop redundant type assertions and annotations ([#1721](https://github.com/h3js/h3/pull/1721))\r\n\r\n### ❤️ Contributors\r\n\r\n- @DamianGlowala]",
   "isDraft": false,
   "isPrerelease": false,
   "immutable": false,
@@ -27,8 +27,8 @@
     "typeRaw": "User",
     "isBotHint": false
   },
-  "publishedAt": "2026-10-18T02:40:10.000Z",
-  "createdAt": "2026-10-18T02:39:39.000Z",
-  "url": "https://github.com/h3js/h3/releases/tag/v2.0.5",
+  "publishedAt": "2026-12-11T12:24:30.000Z",
+  "createdAt": "2026-12-11T12:23:41.000Z",
+  "url": "https://github.com/h3js/h3/releases/tag/v2.1.1",
   "assets": []
 }

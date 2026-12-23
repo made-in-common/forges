@@ -8,9 +8,11 @@
     "headers": {
       "etag": "W/\"71a00f1d00f937a5210375ba60d7efb8f44f622d\"",
       "x-ratelimit-limit": "1000000",
-      "x-ratelimit-remaining": "999887",
-      "x-ratelimit-reset": "1795288387",
-      "x-ratelimit-resource": "core"
+      "x-ratelimit-remaining": "999988",
+      "x-ratelimit-reset": "1796661658",
+      "x-ratelimit-resource": "core",
+      "ratelimit": "\"core\";r=999988;t=3586",
+      "ratelimit-policy": "\"core\";q=1000000;w=3600"
     },
     "body": {
       "state": "success",

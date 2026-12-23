@@ -6,74 +6,54 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/issues?id=gitlab-org%2Fcli&in=title%2Cdescription&order_by=updated_at&page=2&per_page=3&search=fix&sort=desc&state=all&with_labels_details=false>; rel=\"next\", <https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/issues?id=gitlab-org%2Fcli&in=title%2Cdescription&order_by=updated_at&page=1&per_page=3&search=fix&sort=desc&state=all&with_labels_details=false>; rel=\"first\", <https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/issues?id=gitlab-org%2Fcli&in=title%2Cdescription&order_by=updated_at&page=220&per_page=3&search=fix&sort=desc&state=all&with_labels_details=false>; rel=\"last\"",
-      "etag": "W/\"dd426729a025ea3118b6a47f80d55fcf\"",
-      "ratelimit-limit": "2000",
-      "ratelimit-remaining": "1909",
-      "ratelimit-reset": "1792384800",
-      "ratelimit-name": "throttle_authenticated_api",
-      "x-total": "660",
-      "x-total-pages": "220",
+      "link": "<https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/issues?id=gitlab-org%2Fcli&in=title%2Cdescription&order_by=updated_at&page=2&per_page=3&search=fix&sort=desc&state=all&with_labels_details=false>; rel=\"next\", <https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/issues?id=gitlab-org%2Fcli&in=title%2Cdescription&order_by=updated_at&page=1&per_page=3&search=fix&sort=desc&state=all&with_labels_details=false>; rel=\"first\", <https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/issues?id=gitlab-org%2Fcli&in=title%2Cdescription&order_by=updated_at&page=245&per_page=3&search=fix&sort=desc&state=all&with_labels_details=false>; rel=\"last\"",
+      "etag": "W/\"3e435cf239940fcf8aed908d0e4f1c6b\"",
+      "ratelimit-limit": "100",
+      "ratelimit-remaining": "4",
+      "ratelimit-reset": "1797282540",
+      "ratelimit-name": "burst_traffic_per_user_free_plan",
+      "x-total": "735",
+      "x-total-pages": "245",
       "x-next-page": "2",
       "x-page": "1",
       "x-per-page": "3"
     },
     "body": [
       {
-        "id": 207091602,
-        "iid": 8626,
+        "id": 214847489,
+        "iid": 8874,
         "project_id": 34675721,
-        "title": "Telemetry send blocks every command's exit for up to 2s",
-        "description": "## Summary\n\nglab sends its usage event (`POST /usage_data/track_event`) synchronously at exit on every command (`cmd/glab/telemetry.go`, `cobra.OnFinalize`, capped by `telemetrySendTimeout = 2s`). The user waits for this round trip after the command's own work is done. It is sent even when no token is configured, in which case it falls back to `gitlab.Unauthenticated{}` and gitlab.com returns 401.\n\nCommit 1ce119cae (`fix(telemetry): deliver the usage event reliably and cheaply`) made the send synchronous so events are actually delivered. Any fix must keep delivery reliable.\n\n## Measurements\n\nAt 50ms RTT against a mock GitLab (from the discussion on https://gitlab.com/gitlab-org/cli/-/merge_requests/4139):\n\n| Command     | Telemetry off | Telemetry on |\n|-------------|---------------|--------------|\n| `version`   | 14ms          | 153ms        |\n| `mr list`   | 158ms         | 284ms        |\n| `api user`  | 156ms         | 294ms        |\n| `mr view 1` | 290ms         | 413ms        |\n\nAgainst gitlab.com (about 10ms TCP / 33ms TLS connect), median of 20 runs, built from the https://gitlab.com/gitlab-org/cli/-/merge_requests/4139 branch:\n\n| Command        | Telemetry on | Telemetry off | Cost            |\n|----------------|--------------|---------------|-----------------|\n| `mr view 4139` | 1491ms       | 1146ms        | +346ms (23%)    |\n| `mr list`      | 1035ms       | 731ms         | +304ms (29%)    |\n\nThe on/off runs were not interleaved, so treat these as approximate. On slow networks, every command can wait the full 2s.\n\nhttps://gitlab.com/gitlab-org/cli/-/merge_requests/4139 lets telemetry reuse the command's warm connection. Commands that make no API request of their own (`version`, `config`, and similar) still open a dedicated TLS connection just for telemetry.\n\n## Proposal\n\nIn order of cost:\n\n1. **Skip the event when there is no token.** Unauthenticated events are rejected with 401, so sending them only adds latency.\n2. **Start the POST in a goroutine when the command starts**, and at exit wait only for what remains (still capped). With shared transports, it overlaps the command's own requests on the same connection, so the wait at exit is usually close to zero. Limitation: the event is sent before the command's outcome is known, which the current event doesn't report anyway.\n3. **Optional: spool events to a file.** Network-free commands only append to it (sub-millisecond). Commands that already use the API flush the spool concurrently with their own requests, batch events into one request, and never block at exit (unsent events stay spooled for the next run). Needs: file locking for concurrent glab processes, grouping events by host, timestamps taken from the spool, a cap on file size, and respect for opt-out on events already spooled.\n\nSteps 1 and 2 should recover most of the cost. Consider step 3 only if network-free commands or high-latency users still need it.\n\n## Acceptance criteria\n\n- No usage request when no credentials are configured.\n- Telemetry adds no measurable exit latency to commands that make API requests (compare `GLAB_SEND_TELEMETRY=false` vs `true`).\n- Events are still delivered (no regression of 1ce119cae).",
+        "title": "Show link URL in help text when hyperlinks are disabled",
+        "description": "## Problem\n\nWhen hyperlinks are off, `IOStreams.Hyperlink` returns only the display text and drops the URL (`internal/iostreams/iostreams.go`). `text.ConvertMarkdownLinks` uses it to render `[text](url)` links in `Long` and `Example` help text (`cmd/glab/main.go`).\n\nHyperlinks are off when:\n\n- Output is piped or sent to a pager.\n- `display_hyperlinks` is `never`.\n- `display_hyperlinks` is `auto` and the terminal is not a TTY.\n\nIn these cases, a reader of `glab <command> --help` sees only the link text, with no way to reach the page. This includes agents and scripts that read `--help` output. For example, `glab job artifact --help` shows `see troubleshooting.` with nothing to follow.\n\n## Proposal\n\nWhen hyperlinks are off, render help-text links as `displayText (url)` instead of `displayText`.\n\nScope the fallback to help text. Other commands, such as list commands, also call `IOStreams.Hyperlink`, and adding `(url)` there would clutter their output. For example, apply the fallback where `text.ConvertMarkdownLinks` converts `Long` and `Example` in `cmd/glab/main.go`, rather than changing `Hyperlink` for every caller.\n\nThis fixes every command that uses a Markdown link in its help text. Commands no longer need to write bare URLs, as in `deploy-token create` and https://gitlab.com/gitlab-org/cli/-/merge_requests/4702. Skip the suffix when the display text already equals the URL.\n\n## References\n\n- https://gitlab.com/gitlab-org/cli/-/merge_requests/4702#note_4474289041",
         "state": "opened",
-        "created_at": "2026-10-19T02:23:45.411Z",
-        "updated_at": "2026-10-19T02:57:13.144Z",
+        "created_at": "2026-12-14T18:31:54.690Z",
+        "updated_at": "2026-12-14T20:11:17.063Z",
         "closed_at": null,
         "closed_by": null,
         "labels": [
-          "agent-experience",
-          "category:gitlab cli",
+          "automation:quick-win",
+          "automation:quick-win-judged",
           "devops::ai clients",
           "group::developer clients",
-          "maintenance::performance",
+          "quick win",
           "section::ai",
-          "type::maintenance"
+          "type::feature"
         ],
         "milestone": null,
-        "assignees": [
-          {
-            "id": 11809982,
-            "username": "jay_mccure",
-            "public_email": "",
-            "name": "Jay McCure",
-            "state": "active",
-            "locked": false,
-            "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1792376207",
-            "web_url": "https://gitlab.com/jay_mccure"
-          }
-        ],
+        "assignees": [],
         "author": {
-          "id": 11809982,
-          "username": "jay_mccure",
+          "id": 15455058,
+          "username": "lyspin",
           "public_email": "",
-          "name": "Jay McCure",
+          "name": "Lysanne Pinto",
           "state": "active",
           "locked": false,
-          "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1792376207",
-          "web_url": "https://gitlab.com/jay_mccure"
+          "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/15455058/avatar.png?v=1797270223",
+          "web_url": "https://gitlab.com/lyspin"
         },
         "type": "ISSUE",
-        "assignee": {
-          "id": 11809982,
-          "username": "jay_mccure",
-          "public_email": "",
-          "name": "Jay McCure",
-          "state": "active",
-          "locked": false,
-          "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1792376207",
-          "web_url": "https://gitlab.com/jay_mccure"
-        },
-        "user_notes_count": 1,
+        "assignee": null,
+        "user_notes_count": 3,
         "merge_requests_count": 0,
         "upvotes": 0,
         "downvotes": 0,
@@ -82,7 +62,7 @@
         "confidential": false,
         "discussion_locked": null,
         "issue_type": "issue",
-        "web_url": "https://gitlab.com/gitlab-org/cli/-/work_items/8626",
+        "web_url": "https://gitlab.com/gitlab-org/cli/-/work_items/8874",
         "time_stats": {
           "time_estimate": 0,
           "total_time_spent": 0,
@@ -98,16 +78,16 @@
         "has_tasks": true,
         "task_status": "0 of 0 checklist items completed",
         "_links": {
-          "self": "https://gitlab.com/api/v4/projects/34675721/issues/8626",
-          "notes": "https://gitlab.com/api/v4/projects/34675721/issues/8626/notes",
-          "award_emoji": "https://gitlab.com/api/v4/projects/34675721/issues/8626/award_emoji",
+          "self": "https://gitlab.com/api/v4/projects/34675721/issues/8874",
+          "notes": "https://gitlab.com/api/v4/projects/34675721/issues/8874/notes",
+          "award_emoji": "https://gitlab.com/api/v4/projects/34675721/issues/8874/award_emoji",
           "project": "https://gitlab.com/api/v4/projects/34675721",
           "closed_as_duplicate_of": null
         },
         "references": {
-          "short": "#8626",
-          "relative": "#8626",
-          "full": "gitlab-org/cli#8626"
+          "short": "#8874",
+          "relative": "#8874",
+          "full": "gitlab-org/cli#8874"
         },
         "severity": "UNKNOWN",
         "moved_to_id": null,
@@ -120,41 +100,55 @@
         "health_status": null
       },
       {
-        "id": 203186756,
-        "iid": 8553,
+        "id": 208413700,
+        "iid": 8694,
         "project_id": 34675721,
-        "title": "macOS: OAuth token exchange and API calls time out resolving gitlab.com while curl/browser access succeeds",
-        "description": "### Checklist\n\n- [ ] Tested the latest release. Reproduced on glab 1.117.0 (44790937b), installed via Homebrew. v1.118.0 is now available but has not yet been tested.\n- [x] Operating system: macOS 15.7.7 (24G720), Apple Silicon / arm64.\n- [x] Instance: GitLab.com.\n- [x] Ran `glab auth status`.\n- [x] Collected resolver diagnostics using `GODEBUG=netdns=cgo+2` and `GODEBUG=netdns=go+2` (relevant output below; full GLAB_DEBUG HTTP logging was not collected).\n\n### Summary\n\nI cannot reliably authenticate glab or make API calls from macOS while connected to our required GlobalProtect VPN. Browsers and curl can reach gitlab.com on the same connection.\n\nWith web/OAuth login, the browser opens and authorization succeeds, but the local callback page reports a DNS timeout when the CLI attempts to exchange the authorization code at https://gitlab.com/oauth/token. A colleague independently reports the same callback failure and timeouts with token authentication. They report that it worked a few weeks ago; their current and last-working versions have not yet been established.\n\nThe root cause is unconfirmed. I am reporting this to help determine whether it is a glab/Go resolver issue, an interaction with the VPN, or another network/resolver problem. I have not established a regression between CLI versions.\n\n### Environment\n\n- OS: macOS 15.7.7 (24G720), arm64\n- SHELL: zsh\n- GLAB: 1.117.0 (44790937b), Homebrew installation\n- Go version reported in the installed binary: go1.27.1\n- GlobalProtect network extension: 6.0.12-1256\n- GlobalProtect remains connected because it is required for our GitLab access. No VPN-disconnected comparison was performed.\n\n### Steps to reproduce\n\nOn the affected machine with GlobalProtect connected:\n\n1. Run `glab auth login --hostname gitlab.com --web`.\n2. Authorize the CLI in the browser.\n3. The browser redirects to the local OAuth callback. The page displays the token-exchange error below.\n4. `glab auth status --hostname gitlab.com` and diagnostic API requests also encounter DNS timeouts.\n5. Compare with `curl -I --max-time 10 https://gitlab.com`, which succeeds on the same connection.\n\n### Current behavior\n\n```text\nToken exchange failed: Post \"https://gitlab.com/oauth/token\": dial tcp: lookup gitlab.com: i/o timeout\n```\n\nThe browser reaching the callback does not result in a successful CLI login. API requests can fail with the same hostname-lookup timeout or with a context deadline exceeded error.\n\n### Expected behavior\n\nOAuth token exchange and subsequent API requests complete successfully on a connection where GitLab is reachable, or diagnostics identify the resolver failure more precisely.\n\n### Relevant diagnostics\n\nA credential-free reproduction using an intentionally invalid token (to test connectivity without disclosing credentials):\n\n```sh\nGITLAB_TOKEN=diagnostic-invalid-token GODEBUG=netdns=cgo+2 glab api user --hostname gitlab.com\n```\n\n```text\ngo package net: confVal.netCgo = true  netGo = false\ngo package net: GODEBUG setting forcing use of the cgo resolver\ngo package net: hostLookupOrder(gitlab.com) = cgo\nGet \"https://gitlab.com/api/v4/user\": dial tcp: lookup gitlab.com: i/o timeout.\n```\n\nForcing `GODEBUG=netdns=go+2` also timed out (lookup order: files,dns).\n\nAdditional observations during troubleshooting:\n\n- macOS registers the VPN DNS server through GlobalProtect's DNS configuration.\n- Direct queries to the VPN DNS server returned A records over UDP, but AAAA queries for gitlab.com and example.com timed out with a 2-second timeout and one attempt.\n- Both A and AAAA queries succeeded over TCP, in roughly 30–35 ms.\n- Queries addressed to the local router showed the same UDP AAAA timeout while the VPN was connected. We have not determined whether the VPN intercepted these requests or where they were dropped.\n- Ordinary native Python lookups returned promptly. A lookup with `AI_CANONNAME | AI_V4MAPPED | AI_ALL` eventually returned an IPv4 result after approximately 5 seconds.\n- Adding process-local `RES_OPTIONS=usevc` did not resolve the glab timeout.\n- A temporary per-domain TCP DNS configuration did not reliably help. A temporary hosts-file entry also did not resolve the reported OAuth failure; we did not establish whether the failing OAuth process consumed the new entry or retained prior resolver state. Both workarounds have been removed.\n\nOne API attempt reached GitLab and returned a revoked-token 401 (the old credential had deliberately been revoked). That is a separate credential issue; fresh OAuth attempts and requests using the diagnostic invalid token fail during DNS resolution before authentication completes.\n\n### Possible fixes / investigation\n\nNo confirmed fix. Guidance on capturing useful resolver diagnostics, or comparing resolver behavior across glab/Go versions, would be appreciated. The UDP/TCP AAAA difference is an observation, not a confirmed explanation for all failures. No packet capture or controlled older/newer-version comparison has been performed yet.",
+        "title": "Duo CLI takes multiple failed round trips (including a red-herring auth check) to resolve a group-level work item URL",
+        "description": "## Summary\nWhen asked to look up a **group-level** work item (e.g. an epic/work item under `gitlab-org` as a group, not a project), GitLab Duo CLI took multiple failed API round trips guessing at the wrong endpoint/query shape before landing on the correct one. An unrelated `glab auth status` check was inserted in the middle of this, which added a round trip but didn't contribute to the fix — authentication was never the actual problem.\n\n## Environment\n- Tool: GitLab Duo CLI (`glab duo cli`)\n- Task: \"Can you summarize these issues?\" with three `https://gitlab.com/groups/gitlab-org/-/work_items/...` URLs\n\n## Steps to reproduce / Evidence\nActual transcript for one of the three URLs (`.../groups/gitlab-org/-/work_items/22955`):\n\n1. `glab api \"groups/gitlab-org/work_items/22955\"` → `{\"error\":\"404 Not Found\"}` (this REST path doesn't exist for a group-level work item)\n2. Internal `gitlab_api_get` tool call to the same REST path (`/api/v4/groups/gitlab-org/work_items/22955`) → same failure\n3. GraphQL query using `workItem(id: \"gid://gitlab/WorkItem/22955\")` (a bare global-ID lookup) → `\"resource that you are attempting to access does not exist or you don't have permission...\"` — wrong query shape for a group-scoped work item\n4. `glab auth status` → confirms `✓ Logged in to gitlab.com as odupre (keyring)` — authentication was fine the entire time; this command added a round trip without resolving anything\n5. GraphQL query restructured as `group(fullPath: \"gitlab-org\") { workItem(iid: \"22955\") { ... } }` → this is the correct shape and (implicitly) succeeds\n\n## Expected behavior\nGiven a `gitlab.com/groups/<group>/-/work_items/<iid>` URL, the CLI should recognize this is a group-scoped work item and go straight to the correct GraphQL query shape (`group(fullPath) { workItem(iid) }`), without first trying a nonexistent REST endpoint and an ID-based GraphQL query that only applies to a different resolution path.\n\n## Actual behavior\nThe CLI needed 4 failed/wasted round trips (2 wrong-shape API attempts, 1 misdiagnosis detour into an auth check, then 1 more attempt) before succeeding on the 5th call with the correct query. None of the failures were caused by an actual auth problem, and the `auth status` check didn't contribute to the eventual fix — it was an unproductive diagnostic detour triggered by the earlier errors' ambiguous wording (\"don't have permission\").\n\n```shell\n> Can you summarize these issues?\n  * https://gitlab.com/groups/gitlab-org/-/work_items/22955\n  * https://gitlab.com/groups/gitlab-org/-/work_items/20707\n  * https://gitlab.com/groups/gitlab-org/-/work_items/22590\n\n┃ → Read /Users/odupre/.gitlab/duo/skills/cli-bundled/use-glab/SKILL.md\n\n┃ Run command\n┃ $ glab api \"groups/gitlab-org/work_items/22955\" 2>/dev/null || echo \"FAILED\"\n┃   Exit code: 0\n┃   {\"error\":\"404 Not Found\"}FAILED\n\n┃ gitlab_api_get\n┃   Input:\n┃   {\n┃     \"endpoint\": \"/api/v4/groups/gitlab-org/work_items/22955\"\n┃   }\n┃   Output:\n┃   An error occurred when executing the tool: Making GitLab API request: /api/v4/groups/gitlab-org/work_items/22955\n\n┃ Run command\n┃ $ glab api \"graphql\" -f query=' {   workItem(id: \"gid://gitlab/WorkItem/22955\") {     title     description     state     workItemType { name }     widgets {       ... on WorkItemWidgetDescription { description\n┃  }     }   } } ' 2>&1 | head -100\n┃   Exit code: 0\n┃   {\"errors\":[{\"message\":\"The resource that you are attempting to access does not exist or you don't have permission to ...\n┃   (truncated)\n\n┃ Run command\n┃ $ glab auth status 2>&1\n┃   Exit code: 0\n┃   gitlab.com\n┃     ✓ Logged in to gitlab.com as odupre (keyring)\n┃     ✓ Git operations for gitlab.com configured to use ssh protocol.\n┃     ✓ API calls for gitlab.com are made over https protocol.\n┃   (truncated)\n\n┃ Run command?\n┃ $ glab api \"graphql\" -f query=' {   group(fullPath: \"gitlab-org\") {     workItem(iid: \"22955\") {       title       state       workItemType { name }       description       widgets {         ... on\n┃ WorkItemWidgetDescription { description }       }     }   } } ' 2>&1 | head -200\n```\n\n## Impact\nEach of these round trips is a real API call and a real delay; for a task involving multiple group-level work items (three in this case), the wasted attempts multiply. It also suggests the CLI doesn't have a clear internal mapping from a `groups/.../work_items/<iid>` URL pattern to the correct GraphQL resolution path, and falls back to trial-and-error, including chasing a red herring (auth) based on ambiguous GraphQL error wording rather than the actual cause.\n\n## Suggested improvement\nRecognize the `groups/<path>/-/work_items/<iid>` URL shape upfront and route directly to `group(fullPath: \"<path>\") { workItem(iid: \"<iid>\") { ... } }`, skipping the REST attempt and the ID-based GraphQL lookup that don't apply to this resource type.",
         "state": "opened",
-        "created_at": "2026-09-15T17:59:15.878Z",
-        "updated_at": "2026-10-19T02:37:11.037Z",
+        "created_at": "2026-09-21T16:48:27.875Z",
+        "updated_at": "2026-12-14T11:25:26.033Z",
         "closed_at": null,
         "closed_by": null,
         "labels": [
           "automation:ml",
           "backend",
-          "bug::functional",
           "category:gitlab cli",
           "devops::ai clients",
           "group::developer clients",
           "section::ai",
-          "type::bug"
+          "severity::4",
+          "type::feature",
+          "workflow::scheduling"
         ],
-        "milestone": null,
+        "milestone": {
+          "id": 7324674,
+          "iid": 145,
+          "group_id": 9970,
+          "title": "19.7",
+          "description": "",
+          "state": "active",
+          "created_at": "2026-03-03T22:59:11.413Z",
+          "updated_at": "2026-03-03T22:59:11.413Z",
+          "due_date": "2026-12-11",
+          "start_date": "2026-11-14",
+          "expired": true,
+          "web_url": "https://gitlab.com/groups/gitlab-org/-/milestones/145"
+        },
         "assignees": [],
         "author": {
-          "id": 28251233,
-          "username": "yashb4",
+          "id": 14509426,
+          "username": "odupre",
           "public_email": "",
-          "name": "Yash Baleri",
+          "name": "Olivier Dupré",
           "state": "active",
           "locked": false,
-          "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/28251233/avatar.png?v=1792096462",
-          "web_url": "https://gitlab.com/yashb4"
+          "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/14509426/avatar.png?v=1797276263",
+          "web_url": "https://gitlab.com/odupre"
         },
         "type": "ISSUE",
         "assignee": null,
-        "user_notes_count": 5,
+        "user_notes_count": 3,
         "merge_requests_count": 0,
         "upvotes": 0,
         "downvotes": 0,
@@ -163,7 +157,7 @@
         "confidential": false,
         "discussion_locked": null,
         "issue_type": "issue",
-        "web_url": "https://gitlab.com/gitlab-org/cli/-/work_items/8553",
+        "web_url": "https://gitlab.com/gitlab-org/cli/-/work_items/8694",
         "time_stats": {
           "time_estimate": 0,
           "total_time_spent": 0,
@@ -171,23 +165,24 @@
           "human_total_time_spent": null
         },
         "task_completion_status": {
-          "count": 5,
-          "completed_count": 4
+          "count": 0,
+          "completed_count": 0
         },
         "weight": null,
         "blocking_issues_count": 0,
-        "has_tasks": false,
+        "has_tasks": true,
+        "task_status": "0 of 0 checklist items completed",
         "_links": {
-          "self": "https://gitlab.com/api/v4/projects/34675721/issues/8553",
-          "notes": "https://gitlab.com/api/v4/projects/34675721/issues/8553/notes",
-          "award_emoji": "https://gitlab.com/api/v4/projects/34675721/issues/8553/award_emoji",
+          "self": "https://gitlab.com/api/v4/projects/34675721/issues/8694",
+          "notes": "https://gitlab.com/api/v4/projects/34675721/issues/8694/notes",
+          "award_emoji": "https://gitlab.com/api/v4/projects/34675721/issues/8694/award_emoji",
           "project": "https://gitlab.com/api/v4/projects/34675721",
           "closed_as_duplicate_of": null
         },
         "references": {
-          "short": "#8553",
-          "relative": "#8553",
-          "full": "gitlab-org/cli#8553"
+          "short": "#8694",
+          "relative": "#8694",
+          "full": "gitlab-org/cli#8694"
         },
         "severity": "UNKNOWN",
         "moved_to_id": null,
@@ -200,72 +195,80 @@
         "health_status": null
       },
       {
-        "id": 189982774,
-        "iid": 8304,
+        "id": 208852244,
+        "iid": 8710,
         "project_id": 34675721,
-        "title": "snap version of `cluster agent update-kubeconfig` can't write to kubeconfig",
-        "description": "### Checklist\n\n- [x] I'm using the latest version of the extension (Run `glab --version`)\n  - Extension version: 1.95.0\n- [x] Operating system and version: Ubuntu 24.04.3\n- [x] Gitlab.com or self-managed instance? both\n- [x] GitLab version (if self-managed) 18.8.9-ee\n- [x] I have performed `glab auth status` to check for authentication issues\n- [x] Run the command in debug mode (like `DEBUG=true glab mr list`) and attach any useful output\n\n### Summary\n\nThe snap confinement, lacking the [personal-files write permission](https://snapcraft.io/docs/reference/interfaces/personal-files-interface/), doesn't allow `glab cluster agent update-kubeconfig` to write to the default kubeconfig location (`~/.kube/config`), resulting in silent failure to update anything.\n\n### Environment\n\n- OS: Linux 6.8.0-111-generic x86_64\n- SHELL: /bin/bash\n- TERM: xterm-256color\n- GLAB: glab 1.95.0 (6a2f207)\n\nOther:\n\n### Steps to reproduce\n\ne.g.\n`glab cluster agent update-kubeconfig --agent 6 -u` in a repo with a valid glab agent config.\n\n### What is the current _bug_ behavior?\n\n```\n[git remote -v]\n[git config --get-regexp ^remote\\..*\\.glab-resolved(-base|-head)?$]\nUpdated context gitlab_some_host-my_group_k8s_cluster-dev.\nUsing context gitlab_some_host-my_group_k8s_cluster-dev.\n```\nbut `cat ~/.kube/config` is still blank.\n\n### What is the expected _correct_ behavior?\n\nFill in `~/.kube/config` with the relevant context.\n\n### Possible fixes\n\nCan workaround by setting `$KUBECONFIG` to a non-hidden location e.g. \n```\nexport KUBECONFIG=~/kubeconfig\nglab cluster agent update-kubeconfig --agent 6 -u\n```\nsince this is included in the [home interface](https://snapcraft.io/docs/reference/interfaces/home-interface/) that the snap does have.\n\nActual fix is IMO to add the [personal-files interface](https://snapcraft.io/docs/reference/interfaces/personal-files-interface/) with a write permssions for `~/.kube/config` to the snap.",
-        "state": "closed",
-        "created_at": "2026-05-11T10:35:31.045Z",
-        "updated_at": "2026-10-18T21:15:17.529Z",
-        "closed_at": "2026-10-16T02:02:12.404Z",
-        "closed_by": {
-          "id": 12294975,
-          "username": "jhebden",
-          "public_email": "",
-          "name": "James Hebden",
-          "state": "active",
-          "locked": false,
-          "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/12294975/avatar.png?v=1792368010",
-          "web_url": "https://gitlab.com/jhebden"
-        },
+        "title": "glab telemetry sends properties that GitLab instances older than 19.4 reject, causing an InvalidPropertyError flood",
+        "description": "### Summary\n\nglab sends `additional_properties` with its usage event (`POST /api/v4/usage_data/track_event`) that only GitLab 19.4+ recognises. Older self-managed instances log a `Gitlab::Tracking::EventValidator::InvalidPropertyError` for each unknown property, so every glab command produces several exceptions. Commands still work, but the instance's error tracking gets flooded.\n\n### Customer impact\n\nA large self-managed Ultimate customer on **18.11** started seeing this in October 2026. The exception volume has been climbing steeply since, and they asked how to stop it.\n\n- The instance has no admin setting to reject or silence these events.\n- The only workaround is on the client: turn telemetry off on every developer machine and CI image (`GLAB_SEND_TELEMETRY=false` or `glab config set telemetry false --global`). This is hard to roll out across a large engineering org, and GitLab loses their usage data.\n- Upgrading to 19.5+ fixes it, but customers can't always upgrade quickly. This customer is mid-way through a multi-version upgrade.\n\n### Steps to reproduce\n\nRun any glab v1.117+ command with telemetry on against an instance older than 19.4, then check the instance logs for `InvalidPropertyError` on `POST /api/:version/usage_data/track_event`.\n\n### What is the current _bug_ behavior?\n\nglab sends the same telemetry properties to every instance, whatever its version. Older instances reject the unknown properties and log an exception for each one.\n\n### What is the expected _correct_ behavior?\n\nglab should only send telemetry properties that the target instance supports, so older instances don't log errors.",
+        "state": "opened",
+        "created_at": "2026-11-02T15:00:12.691Z",
+        "updated_at": "2026-12-14T08:02:00.339Z",
+        "closed_at": null,
+        "closed_by": null,
         "labels": [
+          "Deliverable",
           "automation:ml",
+          "automation:quick-win-judged",
+          "backend",
+          "bug",
           "bug::functional",
-          "category:code review workflow",
           "category:gitlab cli",
           "devops::ai clients",
           "group::developer clients",
           "section::ai",
+          "suppress-contributor-links",
           "type::bug",
-          "workflow::complete"
+          "workflow::in dev"
         ],
-        "milestone": null,
+        "milestone": {
+          "id": 7324674,
+          "iid": 145,
+          "group_id": 9970,
+          "title": "19.7",
+          "description": "",
+          "state": "active",
+          "created_at": "2026-03-03T22:59:11.413Z",
+          "updated_at": "2026-03-03T22:59:11.413Z",
+          "due_date": "2026-12-11",
+          "start_date": "2026-11-14",
+          "expired": true,
+          "web_url": "https://gitlab.com/groups/gitlab-org/-/milestones/145"
+        },
         "assignees": [
           {
-            "id": 241647,
-            "username": "rantoniuk",
+            "id": 11809982,
+            "username": "jay_mccure",
             "public_email": "",
-            "name": "Radek Antoniuk",
+            "name": "Jay McCure",
             "state": "active",
             "locked": false,
-            "avatar_url": "https://secure.gravatar.com/avatar/6038a5e5dcb22639c7b07f7fb3515bb99b1a7d699ac2376f16d96b2fdb0094f1?s=80&d=identicon",
-            "web_url": "https://gitlab.com/rantoniuk"
+            "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1797236859",
+            "web_url": "https://gitlab.com/jay_mccure"
           }
         ],
         "author": {
-          "id": 2046022,
-          "username": "PointyShinyBurning",
+          "id": 40861987,
+          "username": "melkhedel",
           "public_email": "",
-          "name": "Daniel Key",
+          "name": "Muhammad ElKhedel",
           "state": "active",
           "locked": false,
-          "avatar_url": "https://secure.gravatar.com/avatar/55b09e638496440f571ce3a83db934420e018af607cf3c3dbc2138e3c8b86811?s=80&d=identicon",
-          "web_url": "https://gitlab.com/PointyShinyBurning"
+          "avatar_url": "https://secure.gravatar.com/avatar/f5bc01a29172437d0bea271aa8cc0a0de742bd4bf7a2e29dd57602bc1fbe2e8f?s=80&d=identicon",
+          "web_url": "https://gitlab.com/melkhedel"
         },
         "type": "ISSUE",
         "assignee": {
-          "id": 241647,
-          "username": "rantoniuk",
+          "id": 11809982,
+          "username": "jay_mccure",
           "public_email": "",
-          "name": "Radek Antoniuk",
+          "name": "Jay McCure",
           "state": "active",
           "locked": false,
-          "avatar_url": "https://secure.gravatar.com/avatar/6038a5e5dcb22639c7b07f7fb3515bb99b1a7d699ac2376f16d96b2fdb0094f1?s=80&d=identicon",
-          "web_url": "https://gitlab.com/rantoniuk"
+          "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1797236859",
+          "web_url": "https://gitlab.com/jay_mccure"
         },
         "user_notes_count": 3,
-        "merge_requests_count": 1,
+        "merge_requests_count": 2,
         "upvotes": 0,
         "downvotes": 0,
         "start_date": null,
@@ -273,7 +276,7 @@
         "confidential": false,
         "discussion_locked": null,
         "issue_type": "issue",
-        "web_url": "https://gitlab.com/gitlab-org/cli/-/work_items/8304",
+        "web_url": "https://gitlab.com/gitlab-org/cli/-/work_items/8710",
         "time_stats": {
           "time_estimate": 0,
           "total_time_spent": 0,
@@ -281,31 +284,40 @@
           "human_total_time_spent": null
         },
         "task_completion_status": {
-          "count": 6,
-          "completed_count": 6
+          "count": 0,
+          "completed_count": 0
         },
-        "weight": null,
+        "weight": 3,
         "blocking_issues_count": 0,
-        "has_tasks": false,
+        "has_tasks": true,
+        "task_status": "0 of 0 checklist items completed",
         "_links": {
-          "self": "https://gitlab.com/api/v4/projects/34675721/issues/8304",
-          "notes": "https://gitlab.com/api/v4/projects/34675721/issues/8304/notes",
-          "award_emoji": "https://gitlab.com/api/v4/projects/34675721/issues/8304/award_emoji",
+          "self": "https://gitlab.com/api/v4/projects/34675721/issues/8710",
+          "notes": "https://gitlab.com/api/v4/projects/34675721/issues/8710/notes",
+          "award_emoji": "https://gitlab.com/api/v4/projects/34675721/issues/8710/award_emoji",
           "project": "https://gitlab.com/api/v4/projects/34675721",
           "closed_as_duplicate_of": null
         },
         "references": {
-          "short": "#8304",
-          "relative": "#8304",
-          "full": "gitlab-org/cli#8304"
+          "short": "#8710",
+          "relative": "#8710",
+          "full": "gitlab-org/cli#8710"
         },
         "severity": "UNKNOWN",
         "moved_to_id": null,
         "imported": false,
         "imported_from": "none",
         "service_desk_reply_to": null,
-        "epic_iid": null,
-        "epic": null,
+        "epic_iid": 24697,
+        "epic": {
+          "id": 5415664,
+          "iid": 24697,
+          "title": "glab telemetry: reliable data that answers product questions",
+          "url": "/groups/gitlab-org/-/epics/24697",
+          "group_id": 9970,
+          "human_readable_end_date": "Jan 15, 2027",
+          "human_readable_timestamp": "<strong>1</strong> month remaining"
+        },
         "iteration": null,
         "health_status": null
       }

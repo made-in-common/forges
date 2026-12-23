@@ -2316,67 +2316,30 @@ describe('github checks and CI', () => {
       .toBeInstanceOf(UnsupportedOperationError)
   })
 
-  function recordedChecks() {
-    const fixtures = loadFixtures('github/recorded/github.com-app/steps/check')
-    const runs = fixtures.find(fixture => fixture.request.url.includes('/check-runs?'))!
-    const statuses = fixtures.find(fixture => fixture.request.url.includes('/status?'))!
-    return {
-      sha: /\/commits\/(\w+)\//.exec(runs.request.url)![1]!,
-      runs: runs.response.body as { total_count: number, check_runs: Array<{ name: string, app: { slug: string }, details_url: string }> },
-      statuses: statuses.response.body as { total_count: number },
-    }
-  }
-
   it('adds the commit statuses to the check-run total', async () => {
-    const { sha, runs, statuses } = recordedChecks()
-    const { fetch } = fixtureFetch('github/recorded/github.com-app/steps/check')
-    const provider = github({
-      auth: { type: 'token', token: 't' },
-      fetch,
-    })
+    const { provider } = tokenProvider()
 
-    const page = await provider.checks.list({
-      forge: 'github',
-      instance: 'github.com',
-      owner: 'h3js',
-      name: 'h3',
-    }, sha)
+    const page = await provider.checks.list(repo, HEAD)
 
-    expect(statuses.total_count).toBeGreaterThan(0)
-    expect(page.items).toHaveLength(runs.total_count + statuses.total_count)
-    expect(page.total).toBe(runs.total_count + statuses.total_count)
+    expect(page.items).toHaveLength(3)
+    expect(page.total).toBe(3)
   })
 
   it('names the app of a check run, and the workflow run of one that GitHub Actions created', async () => {
-    const { sha, runs } = recordedChecks()
-    const expected = runs.check_runs.map(run => [
-      run.name,
-      run.app.slug,
-      run.app.slug === 'github-actions'
-        ? /\/actions\/runs\/(\d+)\//.exec(run.details_url)![1]
-        : undefined,
+    const { provider } = tokenProvider()
+
+    const { items } = await provider.checks.list(repo, HEAD)
+    const runs = items.filter(check => check.ref.type === 'check_run')
+
+    expect(runs.map(check => [check.name, check.ref.app, check.run?.id])).toEqual([
+      ['test (ubuntu-latest)', 'github-actions', '77'],
+      ['lint', 'ci-bot', undefined],
     ])
-    const { fetch } = fixtureFetch('github/recorded/github.com-app/steps/check')
-    const provider = github({
-      auth: { type: 'token', token: 't' },
-      fetch,
-    })
-    const h3 = {
+    expect(runs[0]!.run).toEqual({
       forge: 'github',
       instance: 'github.com',
-      owner: 'h3js',
-      name: 'h3',
-    } as const
-
-    const { items } = await provider.checks.list(h3, sha)
-
-    expect(expected.some(([, app]) => app !== 'github-actions')).toBe(true)
-    expect(items.filter(check => check.ref.type === 'check_run').map(check => [check.name, check.ref.app, check.run?.id])).toEqual(expected)
-    expect(items.find(check => check.run)!.run).toEqual({
-      forge: 'github',
-      instance: 'github.com',
-      repo: h3,
-      id: expected.find(([, , run]) => run)![2],
+      repo,
+      id: '77',
     })
   })
 

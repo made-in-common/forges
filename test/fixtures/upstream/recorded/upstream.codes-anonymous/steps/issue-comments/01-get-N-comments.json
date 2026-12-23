@@ -6,11 +6,13 @@
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"eb44e66f45d3e468dc748128ea74a06e0eb1e015\"",
+      "etag": "W/\"266ba798e1fdd5a6fb6820509c3f6805676d1251\"",
       "x-ratelimit-limit": "1000",
-      "x-ratelimit-remaining": "960",
-      "x-ratelimit-reset": "1795288348",
-      "x-ratelimit-resource": "core"
+      "x-ratelimit-remaining": "968",
+      "x-ratelimit-reset": "1796661656",
+      "x-ratelimit-resource": "core",
+      "ratelimit": "\"core\";r=968;t=3466",
+      "ratelimit-policy": "\"core\";q=1000;w=3600"
     },
     "body": [
       {
@@ -42,7 +44,7 @@
         "url": "https://api.upstream.codes/api/v3/repos/upstream_forges_bot/forges-fixtures/issues/comments/4075076006190697",
         "created_at": "2026-11-21T18:14:00.029Z",
         "updated_at": "2026-11-21T18:14:00.029Z",
-        "author_association": "NONE",
+        "author_association": "OWNER",
         "reactions": {
           "+1": 0,
           "-1": 0,
@@ -85,7 +87,7 @@
         "url": "https://api.upstream.codes/api/v3/repos/upstream_forges_bot/forges-fixtures/issues/comments/263680125169255",
         "created_at": "2026-11-21T18:14:01.643Z",
         "updated_at": "2026-11-21T18:14:01.643Z",
-        "author_association": "NONE",
+        "author_association": "COLLABORATOR",
         "reactions": {
           "+1": 0,
           "-1": 0,

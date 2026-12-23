@@ -10,12 +10,12 @@
         "name": "cli"
       },
       "kind": "pull_request",
-      "number": "4139",
-      "externalId": "550529863"
+      "number": "4738",
+      "externalId": "587581871"
     },
     "kind": "pull_request",
-    "title": "perf(api): reuse connections across API clients",
-    "body": "## Description\n\n* perf(api): keep up to 25 idle connections per host\n\nClients from one factory now share a transport, so concurrent fan-out\n(MRsFromArgs, IssuesFromArgs) draws on a single pool. Go's default of\ntwo idle connections per host closed the rest after each round and made\nthe next round dial again over HTTP/1.1.\n\n* perf(api): reuse connections across API clients\n\nEvery api.NewClient call built its own http.Transport, so each\nFactory.GitLabClient() / Factory.ApiClient() call paid for a new TCP and\nTLS handshake. `glab mr view 1` used three connections for its three\nrequests (MR lookup, approvals, telemetry).\n\nThe factory now owns an api.TransportCache, and clients it builds share\none transport whenever their transport settings (proxy, CA, client\ncertificate, skip_tls_verify, gitlab.com cipher suites) match. A\nper-client wrapper hides CloseIdleConnections, which go-retryablehttp\ncalls after failed requests, so one client cannot drain the shared pool.\nClients built outside the factory keep a private transport.\n\nAt 50ms RTT against a mock GitLab: mr view 399ms -> 275ms,\nmr list 276ms -> 214ms.\n\n## Related Issues\n\n## How has this been tested?",
+    "title": "fix(config): read host and per-host keys only from the global config",
+    "body": "## Description\n\nA repository's `.git/glab-cli/config.yml` no longer supplies `host` or any per-host key, such as `token`, `api_host`, `api_protocol`, `ca_cert`, or `skip_tls_verify`. These keys are read from environment variables and the global configuration only.\n\n- New `IsHostKey` (every `ScopePerHost` key, plus `host` through a new `ChoosesHost` flag) and `IsPerHostKey`. Both are built from the schema, so new per-host keys are covered automatically.\n- `GetWithSource` skips the local file for host keys, so `IsTrustedHost` and the factory's default host no longer read `host` from it. An ignored local value is logged once with `GLAB_DEBUG`.\n- `glab config set` refuses host keys without `--host` or `--global`, and explains which command to use. It doesn't route them to the global file, because a top-level per-host key applies to every host without its own value.\n- `config get` and `config set` help, and `docs/source/configuration.md`, describe the restriction.\n\n**Behavior change:** a value for these keys in a repository's local config is now ignored. Setting a token per repository was never documented and is likely rare: a local token was only used when the host had no token in the global config, which `glab auth login` always writes. Anyone who did should set `GITLAB_TOKEN` or `GLAB_CONFIG_DIR` for that directory instead.\n\n## How has this been tested?\n\n- New tests: local host keys (and the `gitlab_host` alias) are ignored with and without a hostname, `IsTrustedHost` ignores a local `host`, the debug line is logged once per key, and `config set` refuses host keys without `--host` or `--global` but accepts them with either.\n- `Test_parseConfigHostLocal`, which asserted a local `host` wins, now asserts it is ignored.\n- `lefthook run pre-push` passed: build, lint, unit tests, and the generated-docs check.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
     "state": "merged",
     "stateRaw": "merged",
     "isDraft": false,
@@ -23,11 +23,11 @@
       {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "login": "ash2k",
-        "id": "4855585",
-        "name": "Mikhail Mazurskiy",
-        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/4855585/avatar.png?v=1792382936",
-        "url": "https://gitlab.com/ash2k",
+        "login": "jay_mccure",
+        "id": "11809982",
+        "name": "Jay McCure",
+        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1797236859",
+        "url": "https://gitlab.com/jay_mccure",
         "isBotHint": false
       }
     ],
@@ -36,11 +36,11 @@
         "actor": {
           "forge": "gitlab",
           "instance": "gitlab.com",
-          "login": "jay_mccure",
-          "id": "11809982",
-          "name": "Jay McCure",
-          "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1792376207",
-          "url": "https://gitlab.com/jay_mccure",
+          "login": "ranehebden",
+          "id": "12294975",
+          "name": "Rane Hebden",
+          "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/12294975/avatar.png?v=1797222391",
+          "url": "https://gitlab.com/ranehebden",
           "isBotHint": false
         },
         "state": "unknown"
@@ -52,80 +52,77 @@
           "login": "GitLabDuo",
           "id": "21826781",
           "name": "GitLab Duo",
-          "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/21826781/duo-bot.png?v=1792265836",
+          "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/21826781/duo-bot.png?v=1795174401",
           "url": "https://gitlab.com/GitLabDuo",
           "isBotHint": false
         },
         "state": "unknown"
       }
     ],
-    "lastActivityAt": "2026-10-19T01:56:02.486Z",
+    "lastActivityAt": "2026-12-14T02:35:49.657Z",
     "branches": {
       "head": {
-        "ref": "ash2k/perf-share-http-transport",
-        "sha": "74931758500a9c66e56ca2c443a0c2a987c5923f",
-        "repo": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "owner": "gitlab-org",
-          "name": "cli"
-        }
+        "ref": "jmc-sync-local-config-host-keys",
+        "sha": "acc7e011c28e267638cdcfb572ad49c60863f11d"
       },
       "base": {
         "ref": "main"
       },
-      "mergeCommitSha": "5573de7d6e2fcca141eacf6052ec746bf245bf0a"
+      "mergeCommitSha": "98e158fceb0268f14ba088c85194a0d1db9c856e"
     },
     "author": {
-      "forge": "gitlab",
-      "instance": "gitlab.com",
-      "login": "ash2k",
-      "id": "4855585",
-      "name": "Mikhail Mazurskiy",
-      "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/4855585/avatar.png?v=1792382936",
-      "url": "https://gitlab.com/ash2k",
-      "typeRaw": "user",
-      "isBotHint": false
-    },
-    "url": "https://gitlab.com/gitlab-org/cli/-/merge_requests/4139",
-    "createdAt": "2026-10-17T01:02:53.292Z",
-    "updatedAt": "2026-10-19T01:56:02.486Z",
-    "mergedAt": "2026-10-19T01:56:02.696Z",
-    "mergedBy": {
       "forge": "gitlab",
       "instance": "gitlab.com",
       "login": "jay_mccure",
       "id": "11809982",
       "name": "Jay McCure",
-      "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1792376207",
+      "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1797236859",
       "url": "https://gitlab.com/jay_mccure",
+      "typeRaw": "user",
+      "isBotHint": false
+    },
+    "url": "https://gitlab.com/gitlab-org/cli/-/merge_requests/4738",
+    "createdAt": "2026-12-14T00:26:27.550Z",
+    "updatedAt": "2026-12-14T02:35:49.657Z",
+    "mergedAt": "2026-12-14T02:20:57.293Z",
+    "mergedBy": {
+      "forge": "gitlab",
+      "instance": "gitlab.com",
+      "login": "ranehebden",
+      "id": "12294975",
+      "name": "Rane Hebden",
+      "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/12294975/avatar.png?v=1797222391",
+      "url": "https://gitlab.com/ranehebden",
       "isBotHint": false
     },
     "labels": [
       {
+        "name": "bug::functional"
+      },
+      {
         "name": "category:gitlab cli"
       },
       {
-        "name": "group::workflow engine"
+        "name": "devops::ai clients"
       },
       {
-        "name": "maintenance::performance"
+        "name": "group::developer clients"
       },
       {
-        "name": "section::primitives"
+        "name": "section::ai"
       },
       {
-        "name": "type::maintenance"
+        "name": "type::bug"
       }
     ],
-    "commentCount": 4,
+    "commentCount": 5,
     "milestone": {
-      "id": "7324669",
-      "title": "19.6",
+      "id": "7324674",
+      "title": "19.7",
       "state": "open",
       "description": "",
-      "dueOn": "2026-11-13T00:00:00.000Z",
-      "url": "https://gitlab.com/groups/gitlab-org/-/milestones/144"
+      "dueOn": "2026-12-11T00:00:00.000Z",
+      "url": "https://gitlab.com/groups/gitlab-org/-/milestones/145"
     },
     "reactions": {
       "total": 0,
@@ -143,12 +140,12 @@
         "name": "cli"
       },
       "kind": "pull_request",
-      "number": "4139",
-      "externalId": "550529863"
+      "number": "4738",
+      "externalId": "587581871"
     },
     "kind": "pull_request",
-    "title": "perf(api): reuse connections across API clients",
-    "body": "## Description\n\n* perf(api): keep up to 25 idle connections per host\n\nClients from one factory now share a transport, so concurrent fan-out\n(MRsFromArgs, IssuesFromArgs) draws on a single pool. Go's default of\ntwo idle connections per host closed the rest after each round and made\nthe next round dial again over HTTP/1.1.\n\n* perf(api): reuse connections across API clients\n\nEvery api.NewClient call built its own http.Transport, so each\nFactory.GitLabClient() / Factory.ApiClient() call paid for a new TCP and\nTLS handshake. `glab mr view 1` used three connections for its three\nrequests (MR lookup, approvals, telemetry).\n\nThe factory now owns an api.TransportCache, and clients it builds share\none transport whenever their transport settings (proxy, CA, client\ncertificate, skip_tls_verify, gitlab.com cipher suites) match. A\nper-client wrapper hides CloseIdleConnections, which go-retryablehttp\ncalls after failed requests, so one client cannot drain the shared pool.\nClients built outside the factory keep a private transport.\n\nAt 50ms RTT against a mock GitLab: mr view 399ms -> 275ms,\nmr list 276ms -> 214ms.\n\n## Related Issues\n\n## How has this been tested?",
+    "title": "fix(config): read host and per-host keys only from the global config",
+    "body": "## Description\n\nA repository's `.git/glab-cli/config.yml` no longer supplies `host` or any per-host key, such as `token`, `api_host`, `api_protocol`, `ca_cert`, or `skip_tls_verify`. These keys are read from environment variables and the global configuration only.\n\n- New `IsHostKey` (every `ScopePerHost` key, plus `host` through a new `ChoosesHost` flag) and `IsPerHostKey`. Both are built from the schema, so new per-host keys are covered automatically.\n- `GetWithSource` skips the local file for host keys, so `IsTrustedHost` and the factory's default host no longer read `host` from it. An ignored local value is logged once with `GLAB_DEBUG`.\n- `glab config set` refuses host keys without `--host` or `--global`, and explains which command to use. It doesn't route them to the global file, because a top-level per-host key applies to every host without its own value.\n- `config get` and `config set` help, and `docs/source/configuration.md`, describe the restriction.\n\n**Behavior change:** a value for these keys in a repository's local config is now ignored. Setting a token per repository was never documented and is likely rare: a local token was only used when the host had no token in the global config, which `glab auth login` always writes. Anyone who did should set `GITLAB_TOKEN` or `GLAB_CONFIG_DIR` for that directory instead.\n\n## How has this been tested?\n\n- New tests: local host keys (and the `gitlab_host` alias) are ignored with and without a hostname, `IsTrustedHost` ignores a local `host`, the debug line is logged once per key, and `config set` refuses host keys without `--host` or `--global` but accepts them with either.\n- `Test_parseConfigHostLocal`, which asserted a local `host` wins, now asserts it is ignored.\n- `lefthook run pre-push` passed: build, lint, unit tests, and the generated-docs check.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
     "state": "merged",
     "stateRaw": "merged",
     "isDraft": false,
@@ -156,11 +153,11 @@
       {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "login": "ash2k",
-        "id": "4855585",
-        "name": "Mikhail Mazurskiy",
-        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/4855585/avatar.png?v=1792382936",
-        "url": "https://gitlab.com/ash2k",
+        "login": "jay_mccure",
+        "id": "11809982",
+        "name": "Jay McCure",
+        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1797236859",
+        "url": "https://gitlab.com/jay_mccure",
         "isBotHint": false
       }
     ],
@@ -169,11 +166,11 @@
         "actor": {
           "forge": "gitlab",
           "instance": "gitlab.com",
-          "login": "jay_mccure",
-          "id": "11809982",
-          "name": "Jay McCure",
-          "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1792376207",
-          "url": "https://gitlab.com/jay_mccure",
+          "login": "ranehebden",
+          "id": "12294975",
+          "name": "Rane Hebden",
+          "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/12294975/avatar.png?v=1797222391",
+          "url": "https://gitlab.com/ranehebden",
           "isBotHint": false
         },
         "state": "unknown"
@@ -185,84 +182,81 @@
           "login": "GitLabDuo",
           "id": "21826781",
           "name": "GitLab Duo",
-          "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/21826781/duo-bot.png?v=1792265836",
+          "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/21826781/duo-bot.png?v=1795174401",
           "url": "https://gitlab.com/GitLabDuo",
           "isBotHint": false
         },
         "state": "unknown"
       }
     ],
-    "lastActivityAt": "2026-10-19T01:56:02.486Z",
+    "lastActivityAt": "2026-12-14T02:35:49.657Z",
     "branches": {
       "head": {
-        "ref": "ash2k/perf-share-http-transport",
-        "sha": "74931758500a9c66e56ca2c443a0c2a987c5923f",
-        "repo": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "owner": "gitlab-org",
-          "name": "cli"
-        }
+        "ref": "jmc-sync-local-config-host-keys",
+        "sha": "acc7e011c28e267638cdcfb572ad49c60863f11d"
       },
       "base": {
         "ref": "main",
-        "sha": "a300719a2aac26acb25eee65fe08398188c99a0e"
+        "sha": "c3143e02e4d114a64116d518e6d6b4597b487f52"
       },
-      "mergeCommitSha": "5573de7d6e2fcca141eacf6052ec746bf245bf0a"
+      "mergeCommitSha": "98e158fceb0268f14ba088c85194a0d1db9c856e"
     },
     "stats": {
-      "changedFileCount": 7
+      "changedFileCount": 12
     },
     "author": {
-      "forge": "gitlab",
-      "instance": "gitlab.com",
-      "login": "ash2k",
-      "id": "4855585",
-      "name": "Mikhail Mazurskiy",
-      "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/4855585/avatar.png?v=1792382936",
-      "url": "https://gitlab.com/ash2k",
-      "typeRaw": "user",
-      "isBotHint": false
-    },
-    "url": "https://gitlab.com/gitlab-org/cli/-/merge_requests/4139",
-    "createdAt": "2026-10-17T01:02:53.292Z",
-    "updatedAt": "2026-10-19T01:56:02.486Z",
-    "mergedAt": "2026-10-19T01:56:02.696Z",
-    "mergedBy": {
       "forge": "gitlab",
       "instance": "gitlab.com",
       "login": "jay_mccure",
       "id": "11809982",
       "name": "Jay McCure",
-      "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1792376207",
+      "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1797236859",
       "url": "https://gitlab.com/jay_mccure",
+      "typeRaw": "user",
+      "isBotHint": false
+    },
+    "url": "https://gitlab.com/gitlab-org/cli/-/merge_requests/4738",
+    "createdAt": "2026-12-14T00:26:27.550Z",
+    "updatedAt": "2026-12-14T02:35:49.657Z",
+    "mergedAt": "2026-12-14T02:20:57.293Z",
+    "mergedBy": {
+      "forge": "gitlab",
+      "instance": "gitlab.com",
+      "login": "ranehebden",
+      "id": "12294975",
+      "name": "Rane Hebden",
+      "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/12294975/avatar.png?v=1797222391",
+      "url": "https://gitlab.com/ranehebden",
       "isBotHint": false
     },
     "labels": [
       {
+        "name": "bug::functional"
+      },
+      {
         "name": "category:gitlab cli"
       },
       {
-        "name": "group::workflow engine"
+        "name": "devops::ai clients"
       },
       {
-        "name": "maintenance::performance"
+        "name": "group::developer clients"
       },
       {
-        "name": "section::primitives"
+        "name": "section::ai"
       },
       {
-        "name": "type::maintenance"
+        "name": "type::bug"
       }
     ],
-    "commentCount": 4,
+    "commentCount": 5,
     "milestone": {
-      "id": "7324669",
-      "title": "19.6",
+      "id": "7324674",
+      "title": "19.7",
       "state": "open",
       "description": "",
-      "dueOn": "2026-11-13T00:00:00.000Z",
-      "url": "https://gitlab.com/groups/gitlab-org/-/milestones/144"
+      "dueOn": "2026-12-11T00:00:00.000Z",
+      "url": "https://gitlab.com/groups/gitlab-org/-/milestones/145"
     },
     "reactions": {
       "total": 0,
@@ -271,7 +265,7 @@
     "checks": {
       "state": "success",
       "stateRaw": "success",
-      "url": "https://gitlab.com/gitlab-org/cli/-/pipelines/2961271512"
+      "url": "https://gitlab.com/gitlab-org/cli/-/pipelines/3193542462"
     }
   }
 }

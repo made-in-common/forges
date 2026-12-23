@@ -1,7 +1,7 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://api.tangled.org/xrpc/org.tangled.track.getTickets?uris=at%3A%2F%2Fdid%3Aplc%3Ab3nregwt745h6xytpqmmavpi%2Forg.tangled.track.ticket%2F176"
+    "url": "https://api.tangled.org/xrpc/org.tangled.track.getTickets?uris=at%3A%2F%2Fdid%3Aplc%3Ahvpjiwnutiheyy2353helncq%2Forg.tangled.track.ticket%2F42"
   },
   "response": {
     "status": 200,
@@ -9,22 +9,22 @@
     "body": {
       "items": [
         {
-          "cid": "bafyreihqo4cuboq2oiv77ennbi2gcxssmpfyasgpc4q7z5fgocjt44472u",
-          "uri": "at://did:plc:b3nregwt745h6xytpqmmavpi/org.tangled.track.ticket/176",
+          "cid": "bafyreifhsel7ajl6jubcvuf3nydwsiaffc5ubgiov43uchlz6qnbbdaiqy",
+          "uri": "at://did:plc:hvpjiwnutiheyy2353helncq/org.tangled.track.ticket/42",
           "value": {
             "$type": "org.tangled.track.ticket",
             "body": {
               "$type": "org.tangled.markup.markdown",
-              "text": "The microvm workflows resolved `github:nixos/nixpkgs/nixos-unstable` during spindle setup, which calls api.github.com anonymously from the shared runner IP and fails with 403 once that quota is gone; deploy-microvm has not published an image since. Floating via `https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz` keeps unstable without touching GitHub. test-postgres.yml runs on this PR on the same engine, so a green run proves the ref."
+              "text": "Addresses all 14 P1/P2 findings from independent review by GPT-6.3 Astra across PRs #32-#41 (`b8f37f5..806d458`).\n\n### P1 fixes\n- **Filter enforcement predicates (`sqlkeeper/assumptions.py`):** Boolean conjunction/disjunction (`AND`/`OR`/`NOT`) analysis, rejecting self-comparisons (`tenant = tenant`, `tenant - tenant = 0`, `tenant IN (tenant, 1)`), nested Boolean wrappers (`(tenant = 1 OR TRUE) = TRUE`), correlated scalar/set subqueries on either side (`tenant IN (SELECT tenant)`, `o.tenant - (SELECT o.tenant) = 0`), and ungrouped/empty-grouping-set `EXISTS` aggregates (`SELECT COUNT(*)`, `GROUP BY ()`).\n- **CTE column lists, UNION ordinals & DuckDB star modifiers (`sqlkeeper/assumptions.py`):** Resolves explicit CTE/derived-table alias column lists by ordinal, aligns positional `UNION` branches against leftmost outputs, handles pure DuckDB `UNION [ALL] BY NAME` by name (conservatively rejecting mixed `BY NAME` + positional chains), and honors DuckDB `SELECT * REPLACE / EXCLUDE / RENAME`.\n- **SEMI / ANTI JOIN handling (`sqlkeeper/assumptions.py`):** Includes right-hand `SEMI`/`ANTI` join tables in scope evaluation and prevents `ANTI JOIN ... ON` from crediting predicates on its preserved left side.\n- **MCP metadata tool conflicts (`sqlkeeper/backends/mcp_proxy.py`, `sqlkeeper/mcp_server.py`):** Rejects `schema_tool` / `list_tables_tool` aliasing `query_tool` statically and post-resolution.\n- **Injected SQLAlchemy engines & SQLite URI detection (`sqlkeeper/backends/direct.py`):** Attaches read-only listeners on injected real `Engine` instances using the engine's actual `url` (rejecting explicit scheme conflicts, ignoring unapplied `connect_args`), and requires both `uri=true` and a `file:` URI scheme (with exact `:memory:` or `mode=memory`) before treating a SQLite DSN as in-memory.\n- **Trino integration fixture isolation (`tests/integration/test_engines.py`):** Uses unique per-run schema/table names, drops only objects actually created by the run, and attaches cleanup failures via `add_note()` when a primary failure exists.\n\n### P2 fixes\n- Unwraps MCP v2 `structured_content == {\"result\": <list|dict|str>}` for typed list/dict tool returns (`sqlkeeper/backends/mcp_proxy.py`).\n- Strictly parses DuckDB `?read_only=` via `_parse_bool` with `keep_blank_values=True`, rejecting blank/whitespace/unknown values (`sqlkeeper/backends/direct.py`).\n- Rejects `--dry-run` without `--from-db` or combined with local source seeders (`sqlkeeper/cli.py`).\n- Preserves unselected previously-seeded table subsections on filtered `--from-db` reseeds (`sqlkeeper/knowledge/seeder.py`).\n- Passes `TANGLED_REF` directly to `scripts/verify_release_tag.py` in `.tangled/workflows/release.yml`.\n- Serializes shared `StaticPool` SQLite executions across multiple `DirectBackend` instances via a pool-keyed `WeakKeyDictionary` lock (`sqlkeeper/backends/direct.py`).\n- Requires `math.isfinite()` for `query_timeout_seconds` in `Config` and `DirectBackend`.\n\nReviewed and approved by GPT-6.3 Astra (`d29e713`)."
             },
-            "createdAt": "2026-11-21T17:43:37Z",
+            "createdAt": "2026-12-14T18:14:25Z",
             "state": "completed",
             "targetBranch": "main",
             "title": {
               "$type": "org.tangled.markup.markdown#inline",
-              "text": "ci: float nixpkgs via the channel tarball to dodge github api rate limits"
+              "text": "Address independent review findings across P1 batch (PRs #32-#41)"
             },
-            "x-tngl-editor": "did:plc:r5bee2hexwjtmhkfmfu2tphx"
+            "x-tngl-editor": "did:plc:cparfwjkkdr42ctu4y4umj7k"
           }
         }
       ]

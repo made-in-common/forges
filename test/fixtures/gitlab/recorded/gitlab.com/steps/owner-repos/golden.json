@@ -4,27 +4,38 @@
       "ref": {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "owner": "gitlab-org/technical-writing",
-        "name": "docs-gitlab-com",
-        "externalId": "51970333"
+        "owner": "gitlab-org",
+        "name": "omnibus-gitlab",
+        "externalId": "20699"
       },
-      "description": "The GitLab Docs website, built on Hugo.\r\n\r\nhttps://docs.gitlab.com",
-      "defaultBranch": "main",
+      "description": "This project creates full-stack platform-specific downloadable packages for GitLab. ",
+      "defaultBranch": "master",
       "visibility": "public",
       "visibilityRaw": "public",
       "isFork": false,
       "isArchived": false,
-      "topics": [],
-      "url": "https://gitlab.com/gitlab-org/technical-writing/docs-gitlab-com",
+      "topics": [
+        "bug",
+        "confirmed",
+        "critical",
+        "discussion",
+        "documentation",
+        "enhancement",
+        "feature",
+        "hacktoberfest",
+        "suggestion",
+        "support"
+      ],
+      "url": "https://gitlab.com/gitlab-org/omnibus-gitlab",
       "cloneUrls": {
-        "https": "https://gitlab.com/gitlab-org/technical-writing/docs-gitlab-com.git",
-        "ssh": "git@gitlab.com:gitlab-org/technical-writing/docs-gitlab-com.git"
+        "https": "https://gitlab.com/gitlab-org/omnibus-gitlab.git",
+        "ssh": "git@gitlab.com:gitlab-org/omnibus-gitlab.git"
       },
-      "createdAt": "2023-11-07T18:07:49.139Z",
+      "createdAt": "2013-12-02T12:36:52.000Z",
       "updatedAt": "<now>",
-      "openIssueCount": 91,
-      "stars": 56,
-      "forks": 128,
+      "openIssueCount": 1163,
+      "stars": 694,
+      "forks": 1477,
       "mergeMethods": [
         "merge",
         "squash"
@@ -43,46 +54,7 @@
         "issues": true,
         "pullRequests": true,
         "discussions": false,
-        "wiki": true,
-        "projects": false,
-        "releases": true
-      }
-    },
-    {
-      "ref": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "owner": "gitlab-org/analytics-section/platform-insights",
-        "name": "general",
-        "externalId": "64468833"
-      },
-      "defaultBranch": "main",
-      "visibility": "public",
-      "visibilityRaw": "public",
-      "isFork": false,
-      "isArchived": false,
-      "topics": [],
-      "url": "https://gitlab.com/gitlab-org/analytics-section/platform-insights/general",
-      "cloneUrls": {
-        "https": "https://gitlab.com/gitlab-org/analytics-section/platform-insights/general.git",
-        "ssh": "git@gitlab.com:gitlab-org/analytics-section/platform-insights/general.git"
-      },
-      "createdAt": "2024-11-12T21:16:03.594Z",
-      "updatedAt": "<now>",
-      "openIssueCount": 6,
-      "stars": 0,
-      "forks": 0,
-      "mergeMethods": [
-        "merge",
-        "squash"
-      ],
-      "defaultMergeMethod": "merge",
-      "deleteBranchOnMerge": true,
-      "features": {
-        "issues": true,
-        "pullRequests": true,
-        "discussions": false,
-        "wiki": true,
+        "wiki": false,
         "projects": false,
         "releases": true
       }
@@ -92,61 +64,90 @@
         "forge": "gitlab",
         "instance": "gitlab.com",
         "owner": "gitlab-org",
-        "name": "gitlab-foss",
-        "externalId": "13083"
+        "name": "gitlab-rebased",
+        "externalId": "85606680"
       },
-      "description": "GitLab FOSS is a read-only mirror of GitLab, with all proprietary code removed.\n\nThis project was previously used to host GitLab Community Edition, but all development has now moved to https://gitlab.com/gitlab-org/gitlab.\n",
-      "defaultBranch": "master",
+      "defaultBranch": "main",
       "visibility": "public",
       "visibilityRaw": "public",
       "isFork": false,
       "isArchived": false,
-      "topics": [
-        "Canonical",
-        "hacktoberfest",
-        "infra-mgmt Managed"
-      ],
-      "url": "https://gitlab.com/gitlab-org/gitlab-foss",
+      "topics": [],
+      "url": "https://gitlab.com/gitlab-org/gitlab-rebased",
       "cloneUrls": {
-        "https": "https://gitlab.com/gitlab-org/gitlab-foss.git",
-        "ssh": "git@gitlab.com:gitlab-org/gitlab-foss.git"
+        "https": "https://gitlab.com/gitlab-org/gitlab-rebased.git",
+        "ssh": "git@gitlab.com:gitlab-org/gitlab-rebased.git"
       },
-      "createdAt": "2013-09-26T06:02:36.000Z",
+      "createdAt": "2026-08-20T21:08:27.169Z",
       "updatedAt": "<now>",
-      "openIssueCount": 0,
-      "stars": 7173,
-      "forks": 8274,
+      "openIssueCount": 13,
+      "stars": 13,
+      "forks": 133,
       "mergeMethods": [
         "merge",
         "squash"
       ],
       "defaultMergeMethod": "merge",
       "deleteBranchOnMerge": true,
-      "mergeCommit": {
-        "merge": {
-          "template": "Merge branch '%{source_branch}' into '%{target_branch}'\n\n%{title}\n\n%{issues}\n\nSee merge request %{url}\n\nMerged-by: %{merged_by}\n%{approved_by}\n%{reviewed_by}\n%{co_authored_by}\n"
-        }
-      },
       "features": {
         "issues": true,
         "pullRequests": true,
         "discussions": false,
-        "wiki": false,
+        "wiki": true,
         "projects": false,
-        "releases": false
+        "releases": true
+      }
+    },
+    {
+      "ref": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "owner": "gitlab-org/ci-cd/runner-tools",
+        "name": "releaser",
+        "externalId": "43259188"
+      },
+      "defaultBranch": "main",
+      "visibility": "public",
+      "visibilityRaw": "public",
+      "isFork": false,
+      "isArchived": false,
+      "topics": [],
+      "url": "https://gitlab.com/gitlab-org/ci-cd/runner-tools/releaser",
+      "cloneUrls": {
+        "https": "https://gitlab.com/gitlab-org/ci-cd/runner-tools/releaser.git",
+        "ssh": "git@gitlab.com:gitlab-org/ci-cd/runner-tools/releaser.git"
+      },
+      "createdAt": "2023-02-06T15:57:49.235Z",
+      "updatedAt": "<now>",
+      "openIssueCount": 12,
+      "stars": 2,
+      "forks": 2,
+      "mergeMethods": [
+        "merge",
+        "squash"
+      ],
+      "defaultMergeMethod": "squash",
+      "deleteBranchOnMerge": true,
+      "features": {
+        "issues": true,
+        "pullRequests": true,
+        "discussions": false,
+        "wiki": true,
+        "projects": false,
+        "releases": true
       }
     }
   ],
-  "total": 3762,
+  "total": 4058,
   "cursor": {
     "nextUrl": "https://gitlab.com/api/v4/groups/gitlab-org/projects?id=gitlab-org&include_ancestor_groups=false&include_subgroups=true&order_by=updated_at&owned=false&page=2&per_page=3&simple=false&sort=desc&starred=false&visibility=public&with_custom_attributes=false&with_issues_enabled=false&with_merge_requests_enabled=false&with_security_reports=false&with_shared=false",
-    "etag": "W/\"c4e80ed851872c101365ad7a3c3d4d5a\""
+    "etag": "W/\"417f1835eb46c279fefd718099addffc\""
   },
-  "etag": "W/\"c4e80ed851872c101365ad7a3c3d4d5a\"",
+  "etag": "W/\"417f1835eb46c279fefd718099addffc\"",
   "rateLimit": {
-    "limit": 2000,
-    "remaining": 1942,
+    "limit": 100,
+    "remaining": 34,
     "resetAt": "<now>",
-    "resource": "throttle_authenticated_api"
+    "resource": "burst_traffic_per_user_free_plan"
   }
 }

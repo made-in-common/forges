@@ -10,7 +10,7 @@
           "owner": "gitea",
           "name": "cli"
         },
-        "id": "1847474",
+        "id": "2212605",
         "run": {
           "forge": "gitea",
           "instance": "gitea.com",
@@ -20,46 +20,16 @@
             "owner": "gitea",
             "name": "cli"
           },
-          "id": "1287616"
+          "id": "1450527"
         }
       },
-      "name": "goreleaser",
+      "name": "lint-pr-title",
       "state": "success",
       "stateRaw": "completed",
-      "url": "https://gitea.com/gitea/cli/actions/runs/1287616/jobs/1847474",
-      "startedAt": "2026-11-20T17:51:45.000Z",
-      "completedAt": "2026-11-20T17:53:53.000Z"
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "id": "1847475",
-        "run": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "repo": {
-            "forge": "gitea",
-            "instance": "gitea.com",
-            "owner": "gitea",
-            "name": "cli"
-          },
-          "id": "1287616"
-        }
-      },
-      "name": "release-image",
-      "state": "success",
-      "stateRaw": "completed",
-      "url": "https://gitea.com/gitea/cli/actions/runs/1287616/jobs/1847475",
-      "startedAt": "2026-11-20T17:51:46.000Z",
-      "completedAt": "2026-11-20T17:56:40.000Z"
+      "url": "https://gitea.com/gitea/cli/actions/runs/1450527/jobs/2212605",
+      "startedAt": "2026-12-14T18:03:09.000Z",
+      "completedAt": "2026-12-14T18:03:19.000Z"
     }
   ],
-  "total": 2
+  "total": 1
 }

@@ -6,111 +6,111 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/repository/tags?id=gitlab-org%2Fcli&order_by=updated&page=2&per_page=3&sort=desc>; rel=\"next\", <https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/repository/tags?id=gitlab-org%2Fcli&order_by=updated&page=1&per_page=3&sort=desc>; rel=\"first\", <https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/repository/tags?id=gitlab-org%2Fcli&order_by=updated&page=56&per_page=3&sort=desc>; rel=\"last\"",
-      "etag": "W/\"60dc712b4e700bf3b12baf2988b8a25a\"",
-      "ratelimit-limit": "2000",
-      "ratelimit-remaining": "1921",
-      "ratelimit-reset": "1792384800",
-      "ratelimit-name": "throttle_authenticated_api",
-      "x-total": "167",
-      "x-total-pages": "56",
+      "link": "<https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/repository/tags?id=gitlab-org%2Fcli&order_by=updated&page=2&per_page=3&sort=desc>; rel=\"next\", <https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/repository/tags?id=gitlab-org%2Fcli&order_by=updated&page=1&per_page=3&sort=desc>; rel=\"first\", <https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/repository/tags?id=gitlab-org%2Fcli&order_by=updated&page=61&per_page=3&sort=desc>; rel=\"last\"",
+      "etag": "W/\"12de88cc214f166233213324869c1198\"",
+      "ratelimit-limit": "100",
+      "ratelimit-remaining": "16",
+      "ratelimit-reset": "1797282540",
+      "ratelimit-name": "burst_traffic_per_user_free_plan",
+      "x-total": "183",
+      "x-total-pages": "61",
       "x-next-page": "2",
       "x-page": "1",
       "x-per-page": "3"
     },
     "body": [
       {
-        "name": "v1.123.0",
-        "message": "Release v1.123.0",
-        "target": "68419deecb449e6192f1a7756087728317413ed7",
+        "name": "v1.139.0",
+        "message": "Release v1.139.0",
+        "target": "54608d8a964ba191a009926b9037b25bbf412b4c",
         "commit": {
-          "id": "5686d7484e65cb08b6e3b92f86d2ccffb415bdc0",
-          "short_id": "5686d748",
-          "created_at": "2026-10-13T20:10:24.000+09:00",
+          "id": "98e158fceb0268f14ba088c85194a0d1db9c856e",
+          "short_id": "98e158fc",
+          "created_at": "2026-12-14T13:20:55.000+11:00",
           "parent_ids": [
-            "527524bbbad9d97dfd60119ec971e4cfafb89c28",
-            "8358d316068165835bc09c4a2f000b67c7a9a274"
+            "085f0f6bea47c6ff68e86e5f4dde10051872f6cc",
+            "ca0e05101fc8b2084e8f18532a7360c85ff86bfa"
           ],
-          "title": "Merge branch 'docs-contributing-squash-link' into 'main'",
-          "message": "Merge branch 'docs-contributing-squash-link' into 'main'\n\ndocs(contributing): update squash and merge link to canonical documentation URL\n\nSee merge request https://gitlab.com/gitlab-org/cli/-/merge_requests/4059\n\nMerged-by: Marcel Amirault <redacted@example.invalid>\nApproved-by: Vitali Tatarintev <redacted@example.invalid>\nApproved-by: Marcel Amirault <redacted@example.invalid>\nReviewed-by: Marcel Amirault <redacted@example.invalid>\nCo-authored-by: sai krishna chowdary <redacted@example.invalid>",
-          "author_name": "Marcel Amirault",
+          "title": "Merge branch 'jmc-sync-local-config-host-keys' into 'main'",
+          "message": "Merge branch 'jmc-sync-local-config-host-keys' into 'main'\n\nfix(config): read host and per-host keys only from the global config\n\nSee merge request https://gitlab.com/gitlab-org/cli/-/merge_requests/4738\n\nMerged-by: Rane Hebden <redacted@example.invalid>\nApproved-by: Rane Hebden <redacted@example.invalid>\nReviewed-by: GitLab Duo <redacted@example.invalid>\nCo-authored-by: Jay McCure <redacted@example.invalid>",
+          "author_name": "Rane Hebden",
           "author_email": "redacted@example.invalid",
-          "authored_date": "2026-10-13T20:10:24.000+09:00",
+          "authored_date": "2026-12-14T13:20:55.000+11:00",
           "committer_name": "GitLab",
           "committer_email": "redacted@example.invalid",
-          "committed_date": "2026-10-13T20:10:24.000+09:00",
+          "committed_date": "2026-12-14T13:20:55.000+11:00",
           "trailers": {},
           "extended_trailers": {},
-          "web_url": "https://gitlab.com/gitlab-org/cli/-/commit/5686d7484e65cb08b6e3b92f86d2ccffb415bdc0"
+          "web_url": "https://gitlab.com/gitlab-org/cli/-/commit/98e158fceb0268f14ba088c85194a0d1db9c856e"
         },
         "release": {
-          "tag_name": "v1.123.0",
-          "description": "## Changelog   \n### ✨ Features   \n* 13ee9952: feat(df): fail closed on unparseable in-scope proxy traffic (Michael Eddington <redacted@example.invalid>)   \n* 2d427c3f: feat(repo): add --exclude-subgroup to group clone (Radek Antoniuk <redacted@example.invalid>)   \n* dcd1c99c: feat(skills): install remote orbit skill from the self-updating wrapper (Dmitry Gruzd <redacted@example.invalid>)   \n* c3151df7: feat(ssh-key): add --replace flag to ssh-key add (Radek Antoniuk <redacted@example.invalid>)   \n* 75a80123: feat: time tracking support on issue update (Giannis Kepas <redacted@example.invalid>)   \n### 🐛 Bug Fixes   \n* 1925cb6c: fix(api): send --input bodies as JSON unless a Content-Type is given (ANBUCHELVAN GANESAN CSE <redacted@example.invalid>)   \n* ba969f53: fix(auth): persist registry domains for token logins (Himanshu Jha <redacted@example.invalid>)   \n* 5d6ca7d5: fix(duo): keep missing binary versions empty (Himanshu Jha <redacted@example.invalid>)   \n* b06b06a9: fix(glrepo): skip fork candidates without local remotes (Himanshu Jha <redacted@example.invalid>)   \n* c80f417f: fix(issue): show the real total in the list header (unstable-code <redacted@example.invalid>)   \n* bb4e8108: fix(repo): correct default visibility in repo create help (Anish Kumar <redacted@example.invalid>)   \n### 📝 Documentation   \n* 8358d316: docs(contributing): update squash and merge link (sai krishna chowdary <redacted@example.invalid>)   \n* 6f1ec84c: docs: fix dead handbook and docs links in contributor docs (Anish Kumar <redacted@example.invalid>)   \n### 📦 Dependencies   \n* 372ed845: chore(deps): replace mgutz/ansi with local SGR codes (Radek Antoniuk <redacted@example.invalid>)   \n* dd610822: chore(deps): update module charm.land/bubbletea/v2 to v2.0.10 (GitLab Renovate Bot <redacted@example.invalid>)   \n* f758eb8e: chore(deps): update module gitlab.com/gitlab-org/api/client-go/v3 to v3.18.0 (GitLab Dependency Bot <redacted@example.invalid>)   \n* 65f7619a: chore(deps): update module golang.org/x/sync to v0.24.0 (GitLab Dependency Bot <redacted@example.invalid>)   \n* f2a00e54: chore(deps): update module k8s.io/client-go to v0.37.1 (GitLab Renovate Bot <redacted@example.invalid>)   \n### 🔧 Maintenance   \n* 392ad277: chore: remove redundant \"make fix\" tools (Ville Skyttä <redacted@example.invalid>)\n\n"
+          "tag_name": "v1.139.0",
+          "description": "## Changelog   \n### ✨ Features   \n* **feat(api):** add --jq to filter JSON responses ([a0a62216](https://gitlab.com/gitlab-org/cli/-/commit/a0a62216)) by Buket Coban<!--community-->   \n* **feat(artifact-central):** add publish --go for Go modules ([bb638d89](https://gitlab.com/gitlab-org/cli/-/commit/bb638d89)) by Daniel Prause<!--team-->   \n* **feat(artifact-central):** rename glab artifact-registry command ([bc0649d5](https://gitlab.com/gitlab-org/cli/-/commit/bc0649d5)) by Tim Rizzi<!--team-->   \n* **feat(artifact-registry):** cache the token minted by login --docker in a job (part 7/8) ([cf153ee7](https://gitlab.com/gitlab-org/cli/-/commit/cf153ee7)) by David Fernandez<!--team-->   \n* **feat(df):** route Maven through its own proxy in the job proxy ([0f86e896](https://gitlab.com/gitlab-org/cli/-/commit/0f86e896)) by Arpit Gogia<!--community-->   \n* **feat(iostreams):** respect COLUMNS environment variable for terminal width ([b38dfdb0](https://gitlab.com/gitlab-org/cli/-/commit/b38dfdb0)) by Anudeep sanapala<!--community-->   \n* **feat(minder):** send the approval source of Claude Code tool calls ([8650da3f](https://gitlab.com/gitlab-org/cli/-/commit/8650da3f)) by Jean van der Walt<!--team-->   \n* **feat(minder):** spool policy decisions for upload ([377d2415](https://gitlab.com/gitlab-org/cli/-/commit/377d2415)) by Jean van der Walt<!--team-->   \n* **feat(runner):** add runner create command ([5a271581](https://gitlab.com/gitlab-org/cli/-/commit/5a271581)) by Parth Sharma<!--community-->   \n### 🐛 Bug Fixes   \n* **fix(artifact-central):** clean up rename leftovers ([da100939](https://gitlab.com/gitlab-org/cli/-/commit/da100939)) by Tim Rizzi<!--team-->   \n* **fix(config):** read host and per-host keys only from the global config ([ca0e0510](https://gitlab.com/gitlab-org/cli/-/commit/ca0e0510)) by Jay McCure<!--team-->   \n* **fix(dependency-firewall):** limit the job proxy's effect on non-package traffic ([d96b820d](https://gitlab.com/gitlab-org/cli/-/commit/d96b820d)) by Ryan Wells<!--team-->   \n* **fix(dependency-firewall):** match \"downloads\" only at the root ([bf6ed1be](https://gitlab.com/gitlab-org/cli/-/commit/bf6ed1be)) by fouadbehtaher<!--community-->   \n* **fix(dependency-firewall):** pause policy checks while GitLab rate limits them ([3d280873](https://gitlab.com/gitlab-org/cli/-/commit/3d280873)) by Ryan Wells<!--team-->   \n* **fix(dependency-firewall):** recognize downloads/ as a gem download directory ([3069f609](https://gitlab.com/gitlab-org/cli/-/commit/3069f609)) by fouadbehtaher<!--community-->   \n* **fix(dependency-firewall):** retry a policy check whose connection drops ([6f70f839](https://gitlab.com/gitlab-org/cli/-/commit/6f70f839)) by Ryan Wells<!--team-->   \n* **fix(deps):** bump Go to 1.27.5 and x/net to v0.64.0 for govulncheck ([14457eaa](https://gitlab.com/gitlab-org/cli/-/commit/14457eaa)) by Jay McCure<!--team-->   \n* **fix(minder):** sanitize policy messages before the agent reads them ([bc687f1a](https://gitlab.com/gitlab-org/cli/-/commit/bc687f1a)) by Jean van der Walt<!--team-->   \n* **fix(minder):** show only visible characters in policy names and messages ([14e519c9](https://gitlab.com/gitlab-org/cli/-/commit/14e519c9)) by Jean van der Walt<!--team-->   \n* **fix(mr):** handle quick-action-only notes in mr note create ([4c9142aa](https://gitlab.com/gitlab-org/cli/-/commit/4c9142aa)) by Jay McCure<!--team-->   \n* **fix:** exit 1 when glab cannot read its configuration ([cc3dd3c6](https://gitlab.com/gitlab-org/cli/-/commit/cc3dd3c6)) by Jean van der Walt<!--team-->   \n### 📝 Documentation   \n* **docs(artifact-central):** apply the publish --go help-text wording ([a48016d6](https://gitlab.com/gitlab-org/cli/-/commit/a48016d6)) by Daniel Prause<!--team-->   \n* **docs(dependency-firewall):** describe both gem download directories ([65ce3894](https://gitlab.com/gitlab-org/cli/-/commit/65ce3894)) by fouadbehtaher<!--community-->   \n* **docs(mr):** explain related issue source branches ([78fc6857](https://gitlab.com/gitlab-org/cli/-/commit/78fc6857)) by Himanshu Jha<!--community-->   \n* **docs(skills):** advise --repo when working across projects ([7aae7b3b](https://gitlab.com/gitlab-org/cli/-/commit/7aae7b3b)) by Jeremy Elder<!--team-->   \n### 🔧 Maintenance   \n* **chore(localization):** add lint and CI checks for docs-locale ([796e0ae9](https://gitlab.com/gitlab-org/cli/-/commit/796e0ae9)) by Iryna Rogova<!--team-->   \n* **chore:** remove unused nolint:unparam directives ([bb4edb2f](https://gitlab.com/gitlab-org/cli/-/commit/bb4edb2f)) by Duo Developer<!--community-->   \n* **ci:** sign GoReleaser builds with the code-signer component ([beaca990](https://gitlab.com/gitlab-org/cli/-/commit/beaca990)) by Stan Hu<!--community-->   \n* **ci:** sign Windows binaries with the common-ci-tasks code-signer component ([9403469d](https://gitlab.com/gitlab-org/cli/-/commit/9403469d)) by Stan Hu<!--community-->   \n### 📦 Dependencies   \n* **chore(deps):** bump golangci-lint to v2.16.0 ([ba250f9a](https://gitlab.com/gitlab-org/cli/-/commit/ba250f9a)) by GitLab Dependency Bot<!--team-->   \n* **chore(deps):** sync golangci-lint in .tool-versions to v2.16.0 ([7103f144](https://gitlab.com/gitlab-org/cli/-/commit/7103f144)) by Duo Developer<!--community-->   \n* **chore(deps):** update module charm.land/bubbletea/v2 to v2.2.0 ([4760bfc6](https://gitlab.com/gitlab-org/cli/-/commit/4760bfc6)) by GitLab Dependency Bot<!--team-->   \n* **chore(deps):** update module github.com/docker/cli to v29.10.1+incompatible ([391f0a86](https://gitlab.com/gitlab-org/cli/-/commit/391f0a86)) by GitLab Dependency Bot<!--team-->   \n* **chore(deps):** update module mvdan.cc/xurls/v2 to v2.7.0 ([8f88905d](https://gitlab.com/gitlab-org/cli/-/commit/8f88905d)) by GitLab Dependency Bot<!--team-->   \n### 🔀 Others   \n* **test:** cover every gem download directory with the same four cases ([d95f1825](https://gitlab.com/gitlab-org/cli/-/commit/d95f1825)) by fouadbehtaher<!--community-->\n\n"
         },
         "protected": true,
-        "created_at": "2026-10-13T12:09:05.000Z"
+        "created_at": "2026-12-14T02:44:13.000Z"
       },
       {
-        "name": "v1.122.0",
-        "message": "Release v1.122.0",
-        "target": "c902a41588affa42e7506f8e02c55bf0478f28e5",
+        "name": "v1.138.0",
+        "message": "Release v1.138.0",
+        "target": "5b10d2e043ac5ff91544b706b375314358ad6d78",
         "commit": {
-          "id": "89d0008af1df78a62f5b446fb9b1bfc479771279",
-          "short_id": "89d0008a",
-          "created_at": "2026-10-09T16:06:30.000+10:00",
+          "id": "5babdc6deb03fa7233f6ca7a59f3f1219d969de7",
+          "short_id": "5babdc6d",
+          "created_at": "2026-12-10T07:07:00.000+11:00",
           "parent_ids": [
-            "8dc3967821c8e6d52e7146b5ee13dbf1b83caec1",
-            "172280be29d9ca0ccaa797fb30bdf9e8da66496e"
+            "a1bce42b2b9db76e862d6180b37da69d992e8479",
+            "0c733fce0da8c65b2bb60fc9222bd85487362bc6"
           ],
-          "title": "Merge branch 'govern-codex-cursor-sync' into 'main'",
-          "message": "Merge branch 'govern-codex-cursor-sync' into 'main'\n\nfeat(govern): sync Codex and Cursor sessions through the fallback job\n\nSee merge request https://gitlab.com/gitlab-org/cli/-/merge_requests/4051\n\nMerged-by: Jay McCure <redacted@example.invalid>\nApproved-by: GitLab Duo <redacted@example.invalid>\nApproved-by: Jay McCure <redacted@example.invalid>\nReviewed-by: GitLab Duo <redacted@example.invalid>\nCo-authored-by: Jean van der Walt <redacted@example.invalid>",
-          "author_name": "Jay McCure",
+          "title": "Merge branch 'renovate/gitlab.com-gitlab-org-api-client-go-v3-3.x' into 'main'",
+          "message": "Merge branch 'renovate/gitlab.com-gitlab-org-api-client-go-v3-3.x' into 'main'\n\nchore(deps): update module gitlab.com/gitlab-org/api/client-go/v3 to v3.63.0\n\nSee merge request https://gitlab.com/gitlab-org/cli/-/merge_requests/4689\n\nMerged-by: Rane Hebden <redacted@example.invalid>\nApproved-by: Rane Hebden <redacted@example.invalid>\nCo-authored-by: Mario Celi <redacted@example.invalid>\nCo-authored-by: GitLab Dependency Bot <redacted@example.invalid>",
+          "author_name": "Rane Hebden",
           "author_email": "redacted@example.invalid",
-          "authored_date": "2026-10-09T16:06:30.000+10:00",
+          "authored_date": "2026-12-10T07:07:00.000+11:00",
           "committer_name": "GitLab",
           "committer_email": "redacted@example.invalid",
-          "committed_date": "2026-10-09T16:06:30.000+10:00",
+          "committed_date": "2026-12-10T07:07:00.000+11:00",
           "trailers": {},
           "extended_trailers": {},
-          "web_url": "https://gitlab.com/gitlab-org/cli/-/commit/89d0008af1df78a62f5b446fb9b1bfc479771279"
+          "web_url": "https://gitlab.com/gitlab-org/cli/-/commit/5babdc6deb03fa7233f6ca7a59f3f1219d969de7"
         },
         "release": {
-          "tag_name": "v1.122.0",
-          "description": "## Changelog   \n### ✨ Features   \n* 107b35dc: feat(api): detect Kiro terminal sessions (Himanshu Jha <redacted@example.invalid>)   \n* daecf6fc: feat(api): support custom placeholder values (Radek Antoniuk <redacted@example.invalid>)   \n* b479524a: feat(auth): add JSON output to auth status (Radek Antoniuk <redacted@example.invalid>)   \n* 172280be: feat(govern): sync Codex and Cursor sessions through the fallback job (Jean van der Walt <redacted@example.invalid>)   \n* 2568d1e5: feat(mr): move mr note create --draft and mr note publish to mr note draft (Andrei Zubov <redacted@example.invalid>)   \n* ea2f2cfb: feat: add fallback periodic sync via launchd/systemd (Jean van der Walt <redacted@example.invalid>)   \n### 🐛 Bug Fixes   \n* 16e2204b: fix(deps): bump Go to 1.27.2 and golang.org/x/net to v0.60.0 (Jay McCure <redacted@example.invalid>)   \n* bb929857: fix(git): validate API-supplied repository URLs before running git (Kai Armstrong <redacted@example.invalid>)   \n* 3d82843c: fix(govern): address review and testing follow-ups for fallback sync (Jean van der Walt <redacted@example.invalid>)   \n* 6acd6ea9: fix(iteration): show the real total in list header (unstable-code <redacted@example.invalid>)   \n* bf5757bd: fix(snippet): keep create usage on a single line (Kai Armstrong <redacted@example.invalid>)   \n### 📝 Documentation   \n* c96c824f: docs: update Code of Conduct link in README (Ahmed Anwar <redacted@example.invalid>)   \n* 36694fb3: docs: update `glab stack` docs to clarify concepts and unify terminology (Uma Chandran <redacted@example.invalid>)   \n### 📦 Dependencies   \n* 2b7b1b5c: chore(deps): bump golangci-lint to v2.14.0 and fix new findings (Ahmed Hemdan <redacted@example.invalid>)   \n* 3b299de3: chore(deps): update module gitlab.com/gitlab-org/api/client-go/v3 to v3.16.0 (GitLab Renovate Bot <redacted@example.invalid>)   \n* 12d0ec13: chore(deps): update module gitlab.com/gitlab-org/api/client-go/v3 to v3.16.1 (GitLab Dependency Bot <redacted@example.invalid>)   \n* 9e934cea: chore(deps): update module gitlab.com/gitlab-org/api/client-go/v3 to v3.17.0 (GitLab Dependency Bot <redacted@example.invalid>)   \n### 🔧 Maintenance   \n* 688befec: ci: show the docs review environment only when docs change (Jay McCure <redacted@example.invalid>)\n\n"
+          "tag_name": "v1.138.0",
+          "description": "## Changelog   \n### ✨ Features   \n* **feat(note):** open the editor with the existing body on update ([389f1586](https://gitlab.com/gitlab-org/cli/-/commit/389f1586)) by Giannis Kepas<!--community-->   \n* **feat(update):** report stale installed skills to coding agents daily ([a7d2a504](https://gitlab.com/gitlab-org/cli/-/commit/a7d2a504)) by Jay McCure<!--team-->   \n### 🐛 Bug Fixes   \n* **fix(dependency-firewall):** keep the Docker daemon out of the job proxy ([5f49b393](https://gitlab.com/gitlab-org/cli/-/commit/5f49b393)) by Ryan Wells<!--team-->   \n### 📦 Dependencies   \n* **chore(deps):** update module gitlab.com/gitlab-org/api/client-go/v3 to v3.63.0 ([c211f004](https://gitlab.com/gitlab-org/cli/-/commit/c211f004)) by GitLab Dependency Bot<!--team-->   \n### 🔀 Others   \n* **test(issue):** expect lock_version in issue list JSON output ([0c733fce](https://gitlab.com/gitlab-org/cli/-/commit/0c733fce)) by Mario Celi<!--team-->\n\n"
         },
         "protected": true,
-        "created_at": "2026-10-09T06:30:55.000Z"
+        "created_at": "2026-12-09T20:21:45.000Z"
       },
       {
-        "name": "v1.121.0",
-        "message": "Release v1.121.0",
-        "target": "e3abc8e79c419e580779d26c1f72ab463095ac70",
+        "name": "v1.137.0",
+        "message": "Release v1.137.0",
+        "target": "15f1d903f462666316cd887fa0a79f378b9180b4",
         "commit": {
-          "id": "4d447cc6c19858928884626d802c8f7b7c5f799e",
-          "short_id": "4d447cc6",
-          "created_at": "2026-10-06T11:37:36.000+02:00",
+          "id": "fe8788b4cf117b6ca6737bdd9dc09c4086f61985",
+          "short_id": "fe8788b4",
+          "created_at": "2026-12-09T10:31:10.000+01:00",
           "parent_ids": [
-            "44e9f48f1565e27bc1500310e8c6c28b8f39dc59",
-            "048eec04a2cca8410ac7b56b5a9d17c9b8057e6b"
+            "05615c389a471bd1eb3ca6693e6ca2cfc741fdd0",
+            "68838ba8d9e2d86d112317a36d87d78d87fb2db4"
           ],
-          "title": "Merge branch 'renovate/github.com-tidwall-pretty-1.x' into 'main'",
-          "message": "Merge branch 'renovate/github.com-tidwall-pretty-1.x' into 'main'\n\nchore(deps): update module github.com/tidwall/pretty to v1.2.2\n\nSee merge request https://gitlab.com/gitlab-org/cli/-/merge_requests/3994\n\nMerged-by: Ahmed Hemdan <redacted@example.invalid>\nApproved-by: Ahmed Hemdan <redacted@example.invalid>\nCo-authored-by: GitLab Renovate Bot <redacted@example.invalid>",
-          "author_name": "Ahmed Hemdan",
+          "title": "Merge branch 'renovate/charm.land-glamour-v2-2.x' into 'main'",
+          "message": "Merge branch 'renovate/charm.land-glamour-v2-2.x' into 'main'\n\nchore(deps): update module charm.land/glamour/v2 to v2.1.0\n\nSee merge request https://gitlab.com/gitlab-org/cli/-/merge_requests/4681\n\nMerged-by: Tomas Vik <redacted@example.invalid>\nApproved-by: Tomas Vik <redacted@example.invalid>\nCo-authored-by: GitLab Dependency Bot <redacted@example.invalid>",
+          "author_name": "Tomas Vik",
           "author_email": "redacted@example.invalid",
-          "authored_date": "2026-10-06T11:37:36.000+02:00",
+          "authored_date": "2026-12-09T10:31:10.000+01:00",
           "committer_name": "GitLab",
           "committer_email": "redacted@example.invalid",
-          "committed_date": "2026-10-06T11:37:36.000+02:00",
+          "committed_date": "2026-12-09T10:31:10.000+01:00",
           "trailers": {},
           "extended_trailers": {},
-          "web_url": "https://gitlab.com/gitlab-org/cli/-/commit/4d447cc6c19858928884626d802c8f7b7c5f799e"
+          "web_url": "https://gitlab.com/gitlab-org/cli/-/commit/fe8788b4cf117b6ca6737bdd9dc09c4086f61985"
         },
         "release": {
-          "tag_name": "v1.121.0",
-          "description": "## Changelog   \n### ✨ Features   \n* c5fece4b: feat(stack): add --skip-push for local stack synchronization (Ahmed Anwar <redacted@example.invalid>)   \n* e924cf16: feat: add update subcommand for managed binaries (Kai Armstrong <redacted@example.invalid>)   \n### 🐛 Bug Fixes   \n* a70f5c8c: fix(ci): scroll and reveal truncated job names (Aleksandr Sheikin <redacted@example.invalid>)   \n* dc4a00ea: fix(commands): do not offer filename completions if no args taken (Ville Skyttä <redacted@example.invalid>)   \n* 68b06896: fix(df): stream large binary downloads safely (Michael Eddington <redacted@example.invalid>)   \n* 6c11bf31: fix(label): show the real total in the list header (unstable-code <redacted@example.invalid>)   \n* 6853ff19: fix(mr): warn when publishing --reviewer-state on your own merge request (Andrei Zubov <redacted@example.invalid>)   \n### 📦 Dependencies   \n* 37ea25e1: chore(deps): bump golangci-lint to v2.14.0 (GitLab Renovate Bot <redacted@example.invalid>)   \n* ba3f9187: chore(deps): update module github.com/docker/cli to v29.8.2+incompatible (GitLab Renovate Bot <redacted@example.invalid>)   \n* 048eec04: chore(deps): update module github.com/tidwall/pretty to v1.2.2 (GitLab Renovate Bot <redacted@example.invalid>)   \n### 🔧 Maintenance   \n* a722b341: chore: combine the integration test coverage with the unit test coverage (Swapnaneel Patra <redacted@example.invalid>)   \n### 🔀 Others   \n* ab082413: perf(mr-note): improving note lookup using early exit searching (Parth Sharma <redacted@example.invalid>)   \n* e1c33d76: test: mock the OS keyring in every test binary (Kai Armstrong <redacted@example.invalid>)\n\n"
+          "tag_name": "v1.137.0",
+          "description": "## Changelog   \n### ✨ Features   \n* **feat(minder):** add a Claude Code PreToolUse policy hook ([13abb213](https://gitlab.com/gitlab-org/cli/-/commit/13abb213)) by Jean van der Walt<!--team-->   \n* **feat(minder):** fetch the policy snapshot when a Claude Code session starts ([3bc3e7a9](https://gitlab.com/gitlab-org/cli/-/commit/3bc3e7a9)) by Jean van der Walt<!--team-->   \n* **feat(minder):** send tool output and model responses in audit events ([947134d9](https://gitlab.com/gitlab-org/cli/-/commit/947134d9)) by Jean van der Walt<!--team-->   \n### 🐛 Bug Fixes   \n* **fix(auth):** treat login as non-interactive when stdin is not a terminal ([db765f01](https://gitlab.com/gitlab-org/cli/-/commit/db765f01)) by Jay McCure<!--team-->   \n* **fix(dependency-firewall):** use managers' own proxies in the job proxy ([377a2478](https://gitlab.com/gitlab-org/cli/-/commit/377a2478)) by Ryan Wells<!--team-->   \n### 🔧 Maintenance   \n* **ci:** replace commitlint with a dependency-free commit lint script ([421ed41b](https://gitlab.com/gitlab-org/cli/-/commit/421ed41b)) by Tomas Vik<!--team-->   \n* **refactor(api):** inject the HTTP debug writer ([413f74bd](https://gitlab.com/gitlab-org/cli/-/commit/413f74bd)) by Himanshu Jha<!--community-->   \n* **refactor(config):** fold RunsProgram into GlobalOnly ([1768c777](https://gitlab.com/gitlab-org/cli/-/commit/1768c777)) by Duo Developer<!--community-->   \n### 📦 Dependencies   \n* **chore(deps):** update module charm.land/glamour/v2 to v2.1.0 ([68838ba8](https://gitlab.com/gitlab-org/cli/-/commit/68838ba8)) by GitLab Dependency Bot<!--team-->\n\n"
         },
         "protected": true,
-        "created_at": "2026-10-06T12:08:58.000Z"
+        "created_at": "2026-12-09T09:32:29.000Z"
       }
     ]
   }

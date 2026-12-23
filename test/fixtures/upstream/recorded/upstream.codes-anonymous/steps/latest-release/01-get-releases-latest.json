@@ -6,11 +6,13 @@
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"9211b5737ee62fab35e0491bd3680ca6350acd41\"",
+      "etag": "W/\"3c8dd1a645a1f1d7d165d698eac2c7d0fa94fa47\"",
       "x-ratelimit-limit": "1000",
-      "x-ratelimit-remaining": "803",
-      "x-ratelimit-reset": "1794698428",
-      "x-ratelimit-resource": "core"
+      "x-ratelimit-remaining": "943",
+      "x-ratelimit-reset": "1796661656",
+      "x-ratelimit-resource": "core",
+      "ratelimit": "\"core\";r=943;t=3440",
+      "ratelimit-policy": "\"core\";q=1000;w=3600"
     },
     "body": {
       "id": 2624562683860212,
@@ -43,7 +45,7 @@
         "type": "User",
         "site_admin": false
       },
-      "html_url": "https://upstream.codes/upstream_forges_bot/forges-fixtures/releases",
+      "html_url": "https://upstream.codes/upstream_forges_bot/forges-fixtures/releases/53f88431-2f80-406b-9d7d-42de3aba06c1",
       "url": "https://api.upstream.codes/api/v3/repos/upstream_forges_bot/forges-fixtures/releases/2624562683860212",
       "assets_url": "https://api.upstream.codes/api/v3/repos/upstream_forges_bot/forges-fixtures/releases/2624562683860212/assets",
       "upload_url": "https://api.upstream.codes/api/v3/repos/upstream_forges_bot/forges-fixtures/releases/2624562683860212/assets{?name,label}",

@@ -30,8 +30,8 @@
       "typeRaw": "User",
       "isBotHint": false
     },
-    "authorAssociation": "none",
-    "authorAssociationRaw": "NONE",
+    "authorAssociation": "owner",
+    "authorAssociationRaw": "OWNER",
     "assignees": [
       {
         "forge": "upstream",
@@ -47,10 +47,10 @@
     "reviewers": [],
     "labels": [],
     "url": "https://upstream.codes/upstream_forges_bot/forges-fixtures/changes/25",
-    "createdAt": "<now>",
-    "updatedAt": "<now>",
-    "closedAt": "<now>",
-    "mergedAt": "<now>",
+    "createdAt": "2026-11-21T18:16:19.587Z",
+    "updatedAt": "2026-11-21T18:18:01.785Z",
+    "closedAt": "2026-11-21T18:17:12.514Z",
+    "mergedAt": "2026-11-21T18:17:12.514Z",
     "mergedBy": {
       "forge": "upstream",
       "instance": "upstream.codes",
@@ -61,7 +61,7 @@
       "typeRaw": "User",
       "isBotHint": false
     },
-    "lastActivityAt": "<now>",
+    "lastActivityAt": "2026-11-21T18:18:01.785Z",
     "locked": false,
     "commentCount": 1,
     "reactions": {
@@ -105,8 +105,8 @@
       "typeRaw": "User",
       "isBotHint": false
     },
-    "authorAssociation": "none",
-    "authorAssociationRaw": "NONE",
+    "authorAssociation": "owner",
+    "authorAssociationRaw": "OWNER",
     "assignees": [
       {
         "forge": "upstream",
@@ -122,9 +122,9 @@
     "reviewers": [],
     "labels": [],
     "url": "https://upstream.codes/upstream_forges_bot/forges-fixtures/changes/25",
-    "createdAt": "<now>",
-    "updatedAt": "<now>",
-    "mergedAt": "<now>",
+    "createdAt": "2026-11-21T18:16:19.587Z",
+    "updatedAt": "2026-11-21T18:18:01.785Z",
+    "mergedAt": "2026-11-21T18:17:12.514Z",
     "mergedBy": {
       "forge": "upstream",
       "instance": "upstream.codes",
@@ -135,7 +135,7 @@
       "typeRaw": "User",
       "isBotHint": false
     },
-    "lastActivityAt": "<now>",
+    "lastActivityAt": "2026-11-21T18:18:01.785Z",
     "locked": false,
     "commentCount": 1,
     "branches": {
@@ -159,7 +159,8 @@
     "stats": {
       "additions": 1,
       "deletions": 0,
-      "changedFileCount": 1
+      "changedFileCount": 1,
+      "commitCount": 1
     },
     "checks": {
       "state": "success",

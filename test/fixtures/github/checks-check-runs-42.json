@@ -15,20 +15,30 @@
           "name": "test (ubuntu-latest)",
           "status": "completed",
           "conclusion": "success",
-          "html_url": "https://github.com/acme/widgets/runs/4001",
+          "html_url": "https://github.com/acme/widgets/actions/runs/77/job/4001",
           "details_url": "https://github.com/acme/widgets/actions/runs/77/job/4001",
           "started_at": "2025-09-18T09:00:00Z",
-          "completed_at": "2025-09-18T09:04:30Z"
+          "completed_at": "2025-09-18T09:04:30Z",
+          "app": {
+            "id": 15368,
+            "slug": "github-actions",
+            "name": "GitHub Actions"
+          }
         },
         {
           "id": 4002,
           "name": "lint",
           "status": "completed",
           "conclusion": "failure",
-          "html_url": "https://github.com/acme/widgets/runs/4002",
-          "details_url": "https://github.com/acme/widgets/actions/runs/77/job/4002",
+          "html_url": "https://ci.example/lint/4002",
+          "details_url": "https://ci.example/lint/4002",
           "started_at": "2025-09-18T09:00:00Z",
-          "completed_at": "2025-09-18T09:01:10Z"
+          "completed_at": "2025-09-18T09:01:10Z",
+          "app": {
+            "id": 9001,
+            "slug": "ci-bot",
+            "name": "CI Bot"
+          }
         }
       ]
     }

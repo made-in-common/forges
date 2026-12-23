@@ -19,11 +19,11 @@
           "content_type": "json"
         },
         "events": [
-          "issue_label",
-          "issue_milestone",
           "issue_comment",
+          "issues",
+          "issue_milestone",
           "issue_assign",
-          "issues"
+          "issue_label"
         ],
         "authorization_header": "",
         "active": true,

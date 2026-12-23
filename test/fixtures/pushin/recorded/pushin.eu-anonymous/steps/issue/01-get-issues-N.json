@@ -7,8 +7,9 @@
     "status": 200,
     "headers": {
       "x-ratelimit-limit": "90",
-      "x-ratelimit-remaining": "80",
-      "x-ratelimit-reset": "1791723600"
+      "x-ratelimit-remaining": "74",
+      "x-ratelimit-reset": "1797285600",
+      "x-ratelimit-resource": "core"
     },
     "body": {
       "id": 5153,
@@ -16,9 +17,9 @@
       "user": {
         "id": 28,
         "type": "User",
-        "avatar_url": "https://cdn.pushin.eu/-/avatars/u_034HkSDylEuQn7QC6cObik/29407ab1",
-        "html_url": "https://pushin.eu/runlevel0",
         "login": "runlevel0",
+        "html_url": "https://pushin.eu/runlevel0",
+        "avatar_url": "https://cdn.pushin.eu/-/avatars/u_034HkSDylEuQn7QC6cObik/29407ab1",
         "node_id": "REDACTED"
       },
       "number": 2,
@@ -29,9 +30,9 @@
       "updated_at": "2026-09-04T06:33:18.934437Z",
       "created_at": "2026-09-03T05:56:31.345069Z",
       "closed_at": "2026-09-04T06:33:18.924427Z",
+      "repository_url": "https://pushin.eu/api/v1/repos/pjullrich/pushin-cli",
       "html_url": "https://pushin.eu/pjullrich/pushin-cli/issues/2",
-      "node_id": "iss_034IFPiDrdcetiyRXm30FR",
-      "repository_url": "https://pushin.eu/api/v1/repos/pjullrich/pushin-cli"
+      "node_id": "iss_034IFPiDrdcetiyRXm30FR"
     }
   }
 }

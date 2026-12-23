@@ -93,7 +93,8 @@
           "internal_tracker": {
             "enable_time_tracker": true,
             "allow_only_contributors_to_track_time": true,
-            "enable_issue_dependencies": true
+            "enable_issue_dependencies": true,
+            "creation_restriction": "reader"
           },
           "has_wiki": false,
           "has_pull_requests": true,
@@ -115,7 +116,10 @@
           "default_delete_branch_after_merge": false,
           "default_merge_style": "merge",
           "default_update_style": "merge",
+          "squash_merge_commit_message": "PR_BODY",
           "default_allow_maintainer_edit": true,
+          "pull_requests_creation_restriction": "reader",
+          "issues_creation_restriction": "reader",
           "avatar_url": "",
           "internal": false,
           "mirror_interval": "",
@@ -134,8 +138,6 @@
           "pull_request_url": "https://gitea.com/forges-fixtures/forges-fixtures/pulls/88",
           "issue_url": "",
           "user": null,
-          "original_author": "",
-          "original_author_id": 0,
           "body": "A line comment from run 20261022202912.",
           "assets": [],
           "created_at": "2026-10-22T20:30:15Z",
@@ -230,7 +232,8 @@
           "internal_tracker": {
             "enable_time_tracker": true,
             "allow_only_contributors_to_track_time": true,
-            "enable_issue_dependencies": true
+            "enable_issue_dependencies": true,
+            "creation_restriction": "reader"
           },
           "has_wiki": false,
           "has_pull_requests": true,
@@ -252,7 +255,10 @@
           "default_delete_branch_after_merge": false,
           "default_merge_style": "merge",
           "default_update_style": "merge",
+          "squash_merge_commit_message": "PR_BODY",
           "default_allow_maintainer_edit": true,
+          "pull_requests_creation_restriction": "reader",
+          "issues_creation_restriction": "reader",
           "avatar_url": "",
           "internal": false,
           "mirror_interval": "",
@@ -271,8 +277,6 @@
           "pull_request_url": "https://gitea.com/forges-fixtures/forges-fixtures/pulls/88",
           "issue_url": "",
           "user": null,
-          "original_author": "",
-          "original_author_id": 0,
           "body": "A submitted review from run 20261022202912.",
           "assets": [],
           "created_at": "2026-10-22T20:30:16Z",
@@ -367,7 +371,8 @@
           "internal_tracker": {
             "enable_time_tracker": true,
             "allow_only_contributors_to_track_time": true,
-            "enable_issue_dependencies": true
+            "enable_issue_dependencies": true,
+            "creation_restriction": "reader"
           },
           "has_wiki": false,
           "has_pull_requests": true,
@@ -389,7 +394,10 @@
           "default_delete_branch_after_merge": false,
           "default_merge_style": "merge",
           "default_update_style": "merge",
+          "squash_merge_commit_message": "PR_BODY",
           "default_allow_maintainer_edit": true,
+          "pull_requests_creation_restriction": "reader",
+          "issues_creation_restriction": "reader",
           "avatar_url": "",
           "internal": false,
           "mirror_interval": "",
@@ -408,8 +416,6 @@
           "pull_request_url": "https://gitea.com/forges-fixtures/forges-fixtures/pulls/88",
           "issue_url": "",
           "user": null,
-          "original_author": "",
-          "original_author_id": 0,
           "body": "A line comment from run 20261022202912.",
           "assets": [],
           "created_at": "2026-10-22T20:30:15Z",
@@ -504,7 +510,8 @@
           "internal_tracker": {
             "enable_time_tracker": true,
             "allow_only_contributors_to_track_time": true,
-            "enable_issue_dependencies": true
+            "enable_issue_dependencies": true,
+            "creation_restriction": "reader"
           },
           "has_wiki": false,
           "has_pull_requests": true,
@@ -526,7 +533,10 @@
           "default_delete_branch_after_merge": false,
           "default_merge_style": "merge",
           "default_update_style": "merge",
+          "squash_merge_commit_message": "PR_BODY",
           "default_allow_maintainer_edit": true,
+          "pull_requests_creation_restriction": "reader",
+          "issues_creation_restriction": "reader",
           "avatar_url": "",
           "internal": false,
           "mirror_interval": "",
@@ -545,8 +555,6 @@
           "pull_request_url": "https://gitea.com/forges-fixtures/forges-fixtures/pulls/88",
           "issue_url": "",
           "user": null,
-          "original_author": "",
-          "original_author_id": 0,
           "body": "A review from run 20261022202912.",
           "assets": [],
           "created_at": "2026-10-22T20:30:15Z",
@@ -641,7 +649,8 @@
           "internal_tracker": {
             "enable_time_tracker": true,
             "allow_only_contributors_to_track_time": true,
-            "enable_issue_dependencies": true
+            "enable_issue_dependencies": true,
+            "creation_restriction": "reader"
           },
           "has_wiki": false,
           "has_pull_requests": true,
@@ -663,7 +672,10 @@
           "default_delete_branch_after_merge": false,
           "default_merge_style": "merge",
           "default_update_style": "merge",
+          "squash_merge_commit_message": "PR_BODY",
           "default_allow_maintainer_edit": true,
+          "pull_requests_creation_restriction": "reader",
+          "issues_creation_restriction": "reader",
           "avatar_url": "",
           "internal": false,
           "mirror_interval": "",
@@ -682,8 +694,6 @@
           "pull_request_url": "",
           "issue_url": "https://gitea.com/forges-fixtures/forges-fixtures/issues/79",
           "user": null,
-          "original_author": "",
-          "original_author_id": 0,
           "body": "@roebot a mention from run 20261020100833.",
           "assets": [],
           "created_at": "2026-10-20T10:09:49Z",
@@ -778,7 +788,8 @@
           "internal_tracker": {
             "enable_time_tracker": true,
             "allow_only_contributors_to_track_time": true,
-            "enable_issue_dependencies": true
+            "enable_issue_dependencies": true,
+            "creation_restriction": "reader"
           },
           "has_wiki": false,
           "has_pull_requests": true,
@@ -800,7 +811,10 @@
           "default_delete_branch_after_merge": false,
           "default_merge_style": "merge",
           "default_update_style": "merge",
+          "squash_merge_commit_message": "PR_BODY",
           "default_allow_maintainer_edit": true,
+          "pull_requests_creation_restriction": "reader",
+          "issues_creation_restriction": "reader",
           "avatar_url": "",
           "internal": false,
           "mirror_interval": "",
@@ -819,8 +833,6 @@
           "pull_request_url": "https://gitea.com/forges-fixtures/forges-fixtures/pulls/82",
           "issue_url": "",
           "user": null,
-          "original_author": "",
-          "original_author_id": 0,
           "body": "",
           "assets": [],
           "created_at": "2026-10-20T10:09:35Z",
@@ -915,7 +927,8 @@
           "internal_tracker": {
             "enable_time_tracker": true,
             "allow_only_contributors_to_track_time": true,
-            "enable_issue_dependencies": true
+            "enable_issue_dependencies": true,
+            "creation_restriction": "reader"
           },
           "has_wiki": false,
           "has_pull_requests": true,
@@ -937,7 +950,10 @@
           "default_delete_branch_after_merge": false,
           "default_merge_style": "merge",
           "default_update_style": "merge",
+          "squash_merge_commit_message": "PR_BODY",
           "default_allow_maintainer_edit": true,
+          "pull_requests_creation_restriction": "reader",
+          "issues_creation_restriction": "reader",
           "avatar_url": "",
           "internal": false,
           "mirror_interval": "",
@@ -956,8 +972,6 @@
           "pull_request_url": "https://gitea.com/forges-fixtures/forges-fixtures/pulls/82",
           "issue_url": "",
           "user": null,
-          "original_author": "",
-          "original_author_id": 0,
           "body": "A line comment from run 20261020100833.",
           "assets": [],
           "created_at": "2026-10-20T10:09:31Z",
@@ -1052,7 +1066,8 @@
           "internal_tracker": {
             "enable_time_tracker": true,
             "allow_only_contributors_to_track_time": true,
-            "enable_issue_dependencies": true
+            "enable_issue_dependencies": true,
+            "creation_restriction": "reader"
           },
           "has_wiki": false,
           "has_pull_requests": true,
@@ -1074,7 +1089,10 @@
           "default_delete_branch_after_merge": false,
           "default_merge_style": "merge",
           "default_update_style": "merge",
+          "squash_merge_commit_message": "PR_BODY",
           "default_allow_maintainer_edit": true,
+          "pull_requests_creation_restriction": "reader",
+          "issues_creation_restriction": "reader",
           "avatar_url": "",
           "internal": false,
           "mirror_interval": "",
@@ -1093,8 +1111,6 @@
           "pull_request_url": "https://gitea.com/forges-fixtures/forges-fixtures/pulls/82",
           "issue_url": "",
           "user": null,
-          "original_author": "",
-          "original_author_id": 0,
           "body": "A submitted review from run 20261020100833.",
           "assets": [],
           "created_at": "2026-10-20T10:09:32Z",
@@ -1189,7 +1205,8 @@
           "internal_tracker": {
             "enable_time_tracker": true,
             "allow_only_contributors_to_track_time": true,
-            "enable_issue_dependencies": true
+            "enable_issue_dependencies": true,
+            "creation_restriction": "reader"
           },
           "has_wiki": false,
           "has_pull_requests": true,
@@ -1211,7 +1228,10 @@
           "default_delete_branch_after_merge": false,
           "default_merge_style": "merge",
           "default_update_style": "merge",
+          "squash_merge_commit_message": "PR_BODY",
           "default_allow_maintainer_edit": true,
+          "pull_requests_creation_restriction": "reader",
+          "issues_creation_restriction": "reader",
           "avatar_url": "",
           "internal": false,
           "mirror_interval": "",
@@ -1230,8 +1250,6 @@
           "pull_request_url": "https://gitea.com/forges-fixtures/forges-fixtures/pulls/82",
           "issue_url": "",
           "user": null,
-          "original_author": "",
-          "original_author_id": 0,
           "body": "A line comment from run 20261020100833.",
           "assets": [],
           "created_at": "2026-10-20T10:09:31Z",
@@ -1326,7 +1344,8 @@
           "internal_tracker": {
             "enable_time_tracker": true,
             "allow_only_contributors_to_track_time": true,
-            "enable_issue_dependencies": true
+            "enable_issue_dependencies": true,
+            "creation_restriction": "reader"
           },
           "has_wiki": false,
           "has_pull_requests": true,
@@ -1348,7 +1367,10 @@
           "default_delete_branch_after_merge": false,
           "default_merge_style": "merge",
           "default_update_style": "merge",
+          "squash_merge_commit_message": "PR_BODY",
           "default_allow_maintainer_edit": true,
+          "pull_requests_creation_restriction": "reader",
+          "issues_creation_restriction": "reader",
           "avatar_url": "",
           "internal": false,
           "mirror_interval": "",
@@ -1367,8 +1389,6 @@
           "pull_request_url": "https://gitea.com/forges-fixtures/forges-fixtures/pulls/82",
           "issue_url": "",
           "user": null,
-          "original_author": "",
-          "original_author_id": 0,
           "body": "A review from run 20261020100833.",
           "assets": [],
           "created_at": "2026-10-20T10:09:31Z",

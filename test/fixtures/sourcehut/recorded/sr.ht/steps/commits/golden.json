@@ -10,6 +10,34 @@
           "owner": "~sircmpwn",
           "name": "scdoc"
         },
+        "sha": "3187b438ca5432bf7c97f68a53875409e374c5bd"
+      },
+      "sha": "3187b438ca5432bf7c97f68a53875409e374c5bd",
+      "message": "Fix failure when a paragraph line starts with ;#[`\n\nI've encountered this recently while re-wrapping paragraphs. An\nopening bracket has been positioned at the beginning of a line,\nwhich breaks scdoc. Some structure must start with blank lines.\n\nSigned-off-by: Willow Barraco <redacted@example.invalid>\n",
+      "author": {
+        "name": "Willow Barraco",
+        "email": "redacted@example.invalid",
+        "date": "2026-12-10T12:46:25.000Z"
+      },
+      "committer": {
+        "name": "Drew DeVault",
+        "email": "redacted@example.invalid",
+        "date": "2026-12-11T07:30:25.000Z"
+      },
+      "parents": [
+        "24be30ef17d5ca0162f11b35258c8fa2413d556a"
+      ]
+    },
+    {
+      "ref": {
+        "forge": "sourcehut",
+        "instance": "sr.ht",
+        "repo": {
+          "forge": "sourcehut",
+          "instance": "sr.ht",
+          "owner": "~sircmpwn",
+          "name": "scdoc"
+        },
         "sha": "24be30ef17d5ca0162f11b35258c8fa2413d556a"
       },
       "sha": "24be30ef17d5ca0162f11b35258c8fa2413d556a",
@@ -671,37 +699,9 @@
       "parents": [
         "5061ecc8b3831ad38f8000a6c0c6edad190bf904"
       ]
-    },
-    {
-      "ref": {
-        "forge": "sourcehut",
-        "instance": "sr.ht",
-        "repo": {
-          "forge": "sourcehut",
-          "instance": "sr.ht",
-          "owner": "~sircmpwn",
-          "name": "scdoc"
-        },
-        "sha": "5061ecc8b3831ad38f8000a6c0c6edad190bf904"
-      },
-      "sha": "5061ecc8b3831ad38f8000a6c0c6edad190bf904",
-      "message": "use .PP for paragraph breaks\n\n.P is an extension not in v7 -man.  This makes the man pages work with\nv7 -man.\n",
-      "author": {
-        "name": "Humm",
-        "email": "redacted@example.invalid",
-        "date": "2022-01-01T08:08:04.000Z"
-      },
-      "committer": {
-        "name": "Drew DeVault",
-        "email": "redacted@example.invalid",
-        "date": "2022-01-01T09:38:03.000Z"
-      },
-      "parents": [
-        "74b8daa6e0e5152e9c49a64972dd26fd145b0698"
-      ]
     }
   ],
   "cursor": {
-    "token": "gAAAAABq0EL6JMYb4Sv8MdusuaRbK6kZpvnCXae6rFDWV4xNPFHmnbHBEkK73vDlQ42IekAG6cd3cYJASa_II0qoXE-q0OpznK4EZPJSVokyC29nzETma4FsVsZPZscqgBkMaiymD0lYTb2iQLXZ34Ah6D9kmwOMFKj7ztQmp8Ps6x1fvMMiYKQ="
+    "token": "gAAAAABrIFrWxJaUKge5Thz0OMHHKxsXc3KRnECRKu8smEB3_Tyha03yZqyV0cLSYsQNtndzg06pzv2DBMDFp72UfkD8NYwDWbTEkW-YdzexdDqgD95MuMYOmFwemJ6KN3TBv2mtTlkux_8GJ5geLQ-t2HDY0zJYsCpVR-RWhF5qDY3udbo7dzQ="
   }
 }

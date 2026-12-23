@@ -6,34 +6,34 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://gitea.com/api/v1/repos/gitea/cli/commits?limit=1&page=2&sha=main&stat=false>; rel=\"next\",<https://gitea.com/api/v1/repos/gitea/cli/commits?limit=1&page=841&sha=main&stat=false>; rel=\"last\"",
-      "x-total": "841",
-      "x-total-count": "841",
+      "link": "<https://gitea.com/api/v1/repos/gitea/cli/commits?limit=1&page=2&sha=main&stat=false>; rel=\"next\",<https://gitea.com/api/v1/repos/gitea/cli/commits?limit=1&page=853&sha=main&stat=false>; rel=\"last\"",
+      "x-total": "853",
+      "x-total-count": "853",
       "x-page": "1"
     },
     "body": [
       {
-        "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/fb49fb39e4fdc353af5147ded9ae8e21736d28d9944b116d9402c30b85cdb7b0",
-        "sha": "fb49fb39e4fdc353af5147ded9ae8e21736d28d9944b116d9402c30b85cdb7b0",
-        "created": "2026-11-20T17:50:38Z",
-        "html_url": "https://gitea.com/gitea/cli/commit/fb49fb39e4fdc353af5147ded9ae8e21736d28d9944b116d9402c30b85cdb7b0",
+        "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/f52696a5930f6469d50f4078ec0253394857c4290e3c6c41c5d572d92ff6db71",
+        "sha": "f52696a5930f6469d50f4078ec0253394857c4290e3c6c41c5d572d92ff6db71",
+        "created": "2026-12-12T04:33:44Z",
+        "html_url": "https://gitea.com/gitea/cli/commit/f52696a5930f6469d50f4078ec0253394857c4290e3c6c41c5d572d92ff6db71",
         "commit": {
-          "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/fb49fb39e4fdc353af5147ded9ae8e21736d28d9944b116d9402c30b85cdb7b0",
+          "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/f52696a5930f6469d50f4078ec0253394857c4290e3c6c41c5d572d92ff6db71",
           "author": {
-            "name": "Matěj Cepl",
+            "name": "Lunny Xiao",
             "email": "redacted@example.invalid",
-            "date": "2026-11-20T17:50:38Z"
+            "date": "2026-12-12T04:33:44Z"
           },
           "committer": {
-            "name": "bircni",
+            "name": "Lunny Xiao",
             "email": "redacted@example.invalid",
-            "date": "2026-11-20T17:50:38Z"
+            "date": "2026-12-12T04:33:44Z"
           },
-          "message": "fix(auth): shut down the OAuth callback server gracefully (#130)\n\nWait for callback responses before closing connections to avoid\nintermittent browser EOF errors. Bound shutdown to one second\nand cover active responses, forced closure after cancellation,\nand the complete browser response.\n\nAssisted-by: pi:gpt-6.1-sol\nCo-authored-by: bircni <redacted@example.invalid>\nReviewed-on: https://gitea.com/gitea/cli/pulls/130\nReviewed-by: bircni <redacted@example.invalid>\nCo-authored-by: Matěj Cepl <redacted@example.invalid>\n",
+          "message": "enhance: add --all to auth setup-git (#144)\n\n`gt auth setup-git` configures one instance per run, so users with several Gitea instances repeat it for each. `--all` configures every stored instance whose active account has a token, and skips the rest with a warning. It cannot be combined with `--host` or `--user`.\n\nAssisted-by: Codet:unknown\nReviewed-on: https://gitea.com/gitea/cli/pulls/144\nReviewed-by: bircni <redacted@example.invalid>\n",
           "tree": {
-            "url": "https://gitea.com/api/v1/repos/gitea/cli/git/trees/98bd6e5c27c2b8e5bca8ea3f2f6b18b0c6772870513f6bcedc77ac66c38ad3b0",
-            "sha": "98bd6e5c27c2b8e5bca8ea3f2f6b18b0c6772870513f6bcedc77ac66c38ad3b0",
-            "created": "2026-11-20T17:50:38Z"
+            "url": "https://gitea.com/api/v1/repos/gitea/cli/git/trees/2904350e8f85b593d6fe2315aaa2562cd79244ab5063c75bea96bc05f9baf9d6",
+            "sha": "2904350e8f85b593d6fe2315aaa2562cd79244ab5063c75bea96bc05f9baf9d6",
+            "created": "2026-12-12T04:33:44Z"
           },
           "verification": {
             "verified": false,
@@ -44,59 +44,55 @@
           }
         },
         "author": {
-          "id": 71724,
-          "login": "mcepl",
+          "id": 1,
+          "login": "lunny",
           "type": "User",
           "source_id": 0,
-          "full_name": "Matěj Cepl",
+          "full_name": "Lunny Xiao",
           "email": "redacted@example.invalid",
-          "avatar_url": "https://gitea.com/avatars/d3a20bec8951854eb1db68a111438a2a",
-          "html_url": "https://gitea.com/mcepl",
+          "avatar_url": "https://gitea.com/avatars/5739143ce171af62d1ff0baa027dacfd5e5ffe9c28b7b92fc4ed02d952ab1cc3",
+          "html_url": "https://gitea.com/lunny",
           "active": false,
-          "location": "",
-          "website": "",
+          "location": "Silicon Valley",
+          "website": "https://gitea.com",
           "description": "",
-          "followers_count": 1,
-          "following_count": 0,
-          "starred_repos_count": 0,
-          "username": "mcepl"
+          "followers_count": 117,
+          "following_count": 96,
+          "starred_repos_count": 365,
+          "username": "lunny"
         },
         "committer": {
-          "id": 173651,
-          "login": "bircni",
+          "id": 1,
+          "login": "lunny",
           "type": "User",
           "source_id": 0,
-          "full_name": "bircni",
+          "full_name": "Lunny Xiao",
           "email": "redacted@example.invalid",
-          "avatar_url": "https://gitea.com/avatars/9b753b6bef510146768e173e70a1a3904a76262c3a0b95e6579d06976650f3d4",
-          "html_url": "https://gitea.com/bircni",
+          "avatar_url": "https://gitea.com/avatars/5739143ce171af62d1ff0baa027dacfd5e5ffe9c28b7b92fc4ed02d952ab1cc3",
+          "html_url": "https://gitea.com/lunny",
           "active": false,
-          "location": "",
-          "website": "",
+          "location": "Silicon Valley",
+          "website": "https://gitea.com",
           "description": "",
-          "followers_count": 0,
-          "following_count": 2,
-          "starred_repos_count": 2,
-          "username": "bircni"
+          "followers_count": 117,
+          "following_count": 96,
+          "starred_repos_count": 365,
+          "username": "lunny"
         },
         "parents": [
           {
-            "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/2c36ce96a1efd1bcd06264b2f62160c49feb6fe32705c78264c45c8bd3442d25",
-            "sha": "2c36ce96a1efd1bcd06264b2f62160c49feb6fe32705c78264c45c8bd3442d25",
+            "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/f74831827f474273d465a66da62a8393f8c7c9961007ed22cf8d51d71813d0aa",
+            "sha": "f74831827f474273d465a66da62a8393f8c7c9961007ed22cf8d51d71813d0aa",
             "created": "0001-01-01T00:00:00Z"
           }
         ],
         "files": [
           {
-            "filename": "internal/app/auth_test.go",
+            "filename": "internal/app/git_credentials.go",
             "status": "modified"
           },
           {
-            "filename": "internal/auth/oauth.go",
-            "status": "modified"
-          },
-          {
-            "filename": "internal/auth/oauth_test.go",
+            "filename": "internal/app/git_credentials_test.go",
             "status": "modified"
           }
         ],

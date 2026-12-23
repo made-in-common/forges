@@ -5,18 +5,18 @@ import { radicleRepoRef, ridOf } from './web.ts'
 export const FORGE = 'radicle'
 
 /** The emoji that each shared reaction name stands for. */
-const REACTION_NAMES: Record<string, ReactionContent> = {
-  '👍': '+1',
-  '👎': '-1',
-  '😄': 'laugh',
-  '😆': 'laugh',
-  '🎉': 'hooray',
-  '😕': 'confused',
-  '❤️': 'heart',
-  '❤': 'heart',
-  '🚀': 'rocket',
-  '👀': 'eyes',
-}
+const REACTION_NAMES = new Map<string, ReactionContent>([
+  ['👍', '+1'],
+  ['👎', '-1'],
+  ['😄', 'laugh'],
+  ['😆', 'laugh'],
+  ['🎉', 'hooray'],
+  ['😕', 'confused'],
+  ['❤️', 'heart'],
+  ['❤', 'heart'],
+  ['🚀', 'rocket'],
+  ['👀', 'eyes'],
+])
 
 const VERDICTS: Record<string, ReviewState> = {
   accept: 'approved',
@@ -50,7 +50,7 @@ function toReactions(raw: RadicleReaction[]): ReactionSummary | undefined {
   let total = 0
   for (const reaction of raw) {
     total += reaction.authors.length
-    const name = REACTION_NAMES[reaction.emoji]
+    const name = REACTION_NAMES.get(reaction.emoji)
     if (name) {
       counts[name] = (counts[name] ?? 0) + reaction.authors.length
     }

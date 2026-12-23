@@ -861,4 +861,48 @@ describe('radicle', () => {
       },
     })).toBe(`${base}/users/${did}`)
   })
+
+  it('doesn\'t mistake names every object has for refs, reactions or sections', async () => {
+    const { forge, calls } = node({
+      [`/api/v1/repos/rad:${repo.name}`]: project,
+      [`/api/v1/repos/rad:${repo.name}/issues/${'f'.repeat(40)}`]: {
+        id: 'f'.repeat(40),
+        author,
+        title: 'An issue',
+        state: { status: 'open' },
+        assignees: [],
+        discussion: [
+          {
+            ...comment('f'.repeat(40), 1),
+            reactions: ['👍', '👎', 'constructor'].map(emoji => ({
+              emoji,
+              authors: [author],
+            })),
+          },
+        ],
+        labels: [],
+      },
+    })
+
+    await expect(forge.contents.resolveRef(repo, 'constructor')).rejects.toThrow('No canonical ref constructor')
+    expect((await forge.threads.get({
+      ...origin,
+      repo,
+      kind: 'issue',
+      number: 'f'.repeat(40),
+    })).reactions).toEqual({
+      total: 3,
+      counts: { '+1': 1, '-1': 1 },
+    })
+    expect(radicleWeb().parseUrl(`https://radicle.network/nodes/seed.radicle.dev/rad:${repo.name}/constructor/1`)?.thread).toBeUndefined()
+
+    calls.length = 0
+    await expect(forge.repos.byOwner({
+      ...origin,
+      owner: 'did:key:z6Mk?q=1',
+      name: '',
+      kind: 'namespace',
+    }).page()).rejects.toThrow(UnsupportedOperationError)
+    expect(calls).toEqual([])
+  })
 })

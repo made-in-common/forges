@@ -28,6 +28,9 @@ export interface RadicleOptions extends ForgeOptionsBase {
   baseUrl?: string
 }
 
+/** A delegate's DID, checked before it goes in a path. */
+const DID = /^did:key:z[1-9A-HJ-NP-Za-km-z]+$/
+
 /** The most items httpd returns in a page. */
 const MAX_PAGE = 100
 const DEFAULT_PAGE = 30
@@ -133,12 +136,12 @@ function setupRadicle({ origin, fetcher, baseUrl }: ProviderContext<RadicleOptio
       return name
     }
     const raw = await repo(ref, signal)
-    const refs = raw.refs?.refs ?? {}
-    const tags = raw.refs?.tags ?? {}
+    const refs = new Map(Object.entries(raw.refs?.refs ?? {}))
+    const tags = new Map(Object.entries(raw.refs?.tags ?? {}))
     const target = !name || name === 'HEAD'
       ? raw.defaultBranch ?? `refs/heads/${raw.payloads['xyz.radicle.project']?.data.defaultBranch ?? 'main'}`
       : name
-    const sha = refs[target] ?? refs[`refs/heads/${target}`] ?? tags[target]?.commit ?? tags[`refs/tags/${target}`]?.commit
+    const sha = refs.get(target) ?? refs.get(`refs/heads/${target}`) ?? (tags.get(target) ?? tags.get(`refs/tags/${target}`))?.commit
       ?? (!name || name === 'HEAD'
         ? raw.payloads['xyz.radicle.project']?.meta?.head
         : undefined)
@@ -171,7 +174,7 @@ function setupRadicle({ origin, fetcher, baseUrl }: ProviderContext<RadicleOptio
     if (query.visibility === 'private' || query.visibility === 'internal') {
       return { items: [] }
     }
-    if (!owner.owner.startsWith('did:')) {
+    if (!DID.test(owner.owner)) {
       throw new UnsupportedOperationError('Radicle lists the repositories of a delegate by its DID, such as did:key:z6Mk…', origin)
     }
     const index = pageIndex(query.cursor)

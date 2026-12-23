@@ -6,7 +6,10 @@ import { isSha } from '../contents.ts'
 export const RADICLE_EXPLORER = 'https://radicle.network'
 
 const SECTIONS: Partial<Record<ThreadKind, string>> = { issue: 'issues', pull_request: 'patches' }
-const KINDS: Record<string, ThreadKind> = { issues: 'issue', patches: 'pull_request' }
+const KINDS = new Map<string | undefined, ThreadKind>([
+  ['issues', 'issue'],
+  ['patches', 'pull_request'],
+])
 
 /** A repository id, `z` and then base58, with or without `rad:`. */
 const RID = /^(?:rad:)?z[1-9A-HJ-NP-Za-km-z]+$/
@@ -92,7 +95,7 @@ function radicleWeb(baseUrl: string): WebLinks {
           commit: { ...origin, repo, sha: id },
         }
       }
-      const kind = section && KINDS[section]
+      const kind = KINDS.get(section)
       return kind && id
         ? {
             repo,

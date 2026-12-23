@@ -53,7 +53,7 @@ An account is a DID, such as `did:key:z6Mk...`. The actor's `login` and `id` are
 
 Issue and patch ids are Git object ids, with 40 hex characters. Put the id in a thread ref's `number`. Patches are pull requests in the data model. An issue's description is its first comment, so `threads.comments()` starts with the first reply. An issue closed as solved has `stateReason` `'completed'`.
 
-Open and draft patches both have state `'open'`. Drafts also set `isDraft`. Archived patches are `'closed'`, and merged patches are `'merged'`. With state `'open'`, `threads.list()` returns open patches first, then drafts. httpd keeps drafts apart. State `'closed'` lists archived patches.
+Open and draft patches both have state `'open'`. Drafts also set `isDraft`. Archived patches are `'closed'`, and merged patches are `'merged'`. With state `'open'`, `threads.list()` returns open patches first, then drafts. httpd keeps drafts apart. State `'closed'` lists archived patches, then merged ones.
 
 Patches have revisions. `threads.files()` and `threads.commits()` read the merged revision, or else the author's latest, against its original base. Anyone can add a revision to a patch, but only its author's count as the patch's head. `threads.reviews()` lists reviews across every revision. Accept maps to `'approved'`, and reject maps to `'changes_requested'`.
 

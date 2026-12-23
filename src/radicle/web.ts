@@ -1,5 +1,6 @@
 import type { RepoRef, ThreadKind, ThreadRef } from '../model.ts'
 import type { WebDefinition, WebLinks } from '../web.ts'
+import { isSha } from '../contents.ts'
 
 /** The explorer that browses any public node by its host. */
 export const RADICLE_EXPLORER = 'https://radicle.network'
@@ -39,7 +40,9 @@ export const RADICLE_WEB: WebDefinition<'radicle'> = {
 }
 
 function radicleWeb(baseUrl: string): WebLinks {
-  const repoPath = (repo: RepoRef) => `/${ridOf(repo)}`
+  const repoPath = (repo: RepoRef) => repo.kind === 'namespace'
+    ? `/users/${repo.owner.split(':').map(encodeURIComponent).join(':')}`
+    : `/${ridOf(repo)}`
   const threadPath = (ref: ThreadRef) => SECTIONS[ref.kind] && ref.number
     ? `${repoPath(ref.repo)}/${SECTIONS[ref.kind]}/${encodeURIComponent(ref.number)}`
     : undefined
@@ -55,14 +58,26 @@ function radicleWeb(baseUrl: string): WebLinks {
           : undefined,
     thread: threadPath,
     commit: (repo, sha) => `${repoPath(repo)}/commits/${encodeURIComponent(sha)}`,
-    file: (repo, path, at) => `${repoPath(repo)}/tree/${encodeURIComponent(at)}/${path.split('/').map(encodeURIComponent).join('/')}`,
+    // The explorer knows branches and tags by their short names only, and the default branch by no name at all.
+    file: (repo, path, at) => [
+      `${repoPath(repo)}/tree`,
+      ...at === 'HEAD'
+        ? []
+        : [
+            at.replace(/^refs\/(?:heads|tags)\//, ''),
+          ],
+      ...path.split('/'),
+    ].map((segment, index) => index
+      ? encodeURIComponent(segment)
+      : segment).join('/'),
     parse: (segments, _url, origin) => {
       const [rid, section, id] = segments
-      if (!rid?.startsWith('rad:')) {
+      if (!rid?.startsWith('rad:') || !RID.test(rid)) {
         return undefined
       }
       const repo = radicleRepoRef(origin, rid)
-      if (section === 'tree' && id && segments[3]) {
+      // `tree/a/b` is either `b` on branch `a`, or `a/b` on the default branch. Only a sha is unambiguous.
+      if (section === 'tree' && id && isSha(id) && segments[3]) {
         return {
           repo,
           file: {

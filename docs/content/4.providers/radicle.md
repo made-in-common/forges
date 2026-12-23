@@ -67,7 +67,7 @@ httpd reports no totals. The cursor is a page number, and a listing ends at the 
 
 ## Web URLs
 
-Links point to the Radicle explorer at `https://radicle.network/nodes/<host>/<rid>`. `parseUrl()` reads them back, including links to issues, patches, commits and files. An explorer link for another node is a different instance. It doesn't parse.
+Links point to the Radicle explorer at `https://radicle.network/nodes/<host>/<rid>`. `parseUrl()` reads them back, including links to issues, patches, commits and files at a commit. A file link without a commit SHA only gives the repository, as the URL doesn't say where a branch name ends and the path starts. An explorer link for another node is a different instance. It doesn't parse.
 
 <!-- capabilities:start -->
 ## Capabilities

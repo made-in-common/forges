@@ -826,4 +826,39 @@ describe('radicle', () => {
       ],
     })
   })
+
+  it('links files the way the explorer addresses them, and reads back only what is unambiguous', () => {
+    const web = radicleWeb()
+    const base = 'https://radicle.network/nodes/seed.radicle.dev'
+    const file = (at?: string) => web.urlFor({
+      file: { repo, path: 'src/a b.rs', at },
+    })?.replace(`${base}/rad:${repo.name}/tree/`, '')
+    const parsed = (path: string) => web.parseUrl(`${base}/${path}`)
+
+    expect([
+      undefined,
+      'refs/heads/feat/x',
+      'refs/tags/v1',
+      head,
+    ].map(file)).toEqual([
+      'src/a%20b.rs',
+      'feat%2Fx/src/a%20b.rs',
+      'v1/src/a%20b.rs',
+      `${head}/src/a%20b.rs`,
+    ])
+    expect(parsed(`rad:${repo.name}/tree/${head}/src/a%20b.rs`)?.file).toEqual({ at: head, path: 'src/a b.rs' })
+    expect(parsed(`rad:${repo.name}/tree/src/lib/router.ts`)).toEqual({
+      repo: expect.objectContaining({ name: repo.name }),
+    })
+    expect(parsed(`rad:${repo.name}/commits/${head}`)?.commit?.sha).toBe(head)
+    expect(parsed('rad:nope!')).toBeUndefined()
+    expect(web.urlFor({
+      repo: {
+        ...origin,
+        owner: did,
+        name: '',
+        kind: 'namespace',
+      },
+    })).toBe(`${base}/users/${did}`)
+  })
 })

@@ -74,6 +74,16 @@ function sliced<T>(all: T[], options: PageOptions): Page<T> {
     : { items, total: all.length }
 }
 
+/** `sha` and its ancestors, as far as `commits` holds them. */
+function reachable(sha: string, commits: Map<string, RadicleCommit>): Set<string> {
+  const found = new Set([sha])
+  // A set yields what is added to it while it is read.
+  for (const id of found) {
+    commits.get(id)?.parents.forEach(parent => found.add(parent))
+  }
+  return found
+}
+
 const ISSUE_STATUS = { open: 'open', closed: 'closed', all: 'all' } as const
 const PATCH_STATUS = {
   open: 'open',
@@ -269,15 +279,18 @@ function setupRadicle({ origin, fetcher, baseUrl }: ProviderContext<RadicleOptio
     return sliced(toReviews(origin, ref, await patch(ref, listOptions.signal)), listOptions)
   }
 
-  /** The revision a patch is judged by, against the base it was written on. */
-  async function revisionDiff(thread: ThreadRef, signal?: AbortSignal): Promise<{ ref: ResolvedThreadRef, comparison: RadicleComparison }> {
+  function diff(repoRef: RepoRef, base: string, head: string, signal?: AbortSignal): Promise<RadicleComparison> {
+    return json<RadicleComparison>(`${repoPath(repoRef)}/diff/${base}/${head}`, undefined, signal)
+  }
+
+  /** The revision a patch is judged by. */
+  async function revisionOf(thread: ThreadRef, signal?: AbortSignal): Promise<{ repo: RepoRef, base: string, oid: string }> {
     const ref = requirePatch(thread, 'compared')
-    const raw = await patch(ref, signal)
-    const revision = currentRevision(raw)
+    const revision = currentRevision(await patch(ref, signal))
     if (!revision) {
       throw new NotFoundError(`Patch ${ref.number} has no revision`, 404, '', origin)
     }
-    return { ref, comparison: await json<RadicleComparison>(`${repoPath(ref.repo)}/diff/${revision.base}/${revision.oid}`, undefined, signal) }
+    return { repo: ref.repo, base: revision.base, oid: revision.oid }
   }
 
   async function blob(repoRef: RepoRef, path: string, fileOptions: FileOptions = {}): Promise<FileContent> {
@@ -337,19 +350,58 @@ function setupRadicle({ origin, fetcher, baseUrl }: ProviderContext<RadicleOptio
       : page
   }
 
-  /** The newest commit of `base`'s history that `head`'s has too, and how many `base` commits come before it. */
-  async function mergeBase(repoRef: RepoRef, base: string, headHistory: Set<string>, signal?: AbortSignal): Promise<{ sha?: string, behindBy: number }> {
-    let behindBy = 0
-    for (let index = 0; ; index++) {
-      const items = await json<RadicleCommit[]>(`${repoPath(repoRef)}/commits`, { parent: base, page: index, perPage: MAX_PAGE }, signal)
-      for (const commit of items) {
-        if (headHistory.has(commit.id)) {
-          return { sha: commit.id, behindBy }
+  /**
+   * The commits that only one of two revisions has, newest first, and their merge base. `/diff` can't tell: before
+   * httpd 0.29 it misses commits when `head` has merges, and since then it leaves out the ones both sides share.
+   */
+  async function diverge(repoRef: RepoRef, base: string, head: string, signal?: AbortSignal): Promise<{ ahead: RadicleCommit[], behind: RadicleCommit[], mergeBaseSha?: string }> {
+    const side = (sha: string) => ({
+      sha,
+      history: new Map<string, RadicleCommit>(),
+      pages: 0,
+      done: false,
+    })
+    const sides = [
+      side(base),
+      side(head),
+    ] as const
+    for (;;) {
+      await Promise.all(sides.filter(({ done }) => !done).map(async (from) => {
+        const items = await json<RadicleCommit[]>(`${repoPath(repoRef)}/commits`, { parent: from.sha, page: from.pages++, perPage: MAX_PAGE }, signal)
+        const known = from.history.size
+        for (const commit of items) {
+          from.history.set(commit.id, commit)
         }
-        behindBy++
-      }
-      if (items.length < MAX_PAGE) {
-        return { behindBy }
+        from.done = items.length < MAX_PAGE || from.history.size === known
+      }))
+      const [{ history: baseHistory }, { history: headHistory }] = sides
+      const read = new Map([
+        ...baseHistory,
+        ...headHistory,
+      ])
+      const inBase = reachable(base, read)
+      const inHead = reachable(head, read)
+      const shared = [
+        ...headHistory.values(),
+      ].filter(commit => inBase.has(commit.id))
+      // Commits come by time, so clock skew can list a parent before its child.
+      const older = new Set(shared.flatMap(commit => commit.parents))
+      const mergeBaseSha = shared.find(commit => !older.has(commit.id))?.id
+      // What's left to read no longer matters once both sides have it.
+      const settled = mergeBaseSha && [
+        ...inBase,
+        ...inHead,
+      ].every(sha => read.has(sha) || (inBase.has(sha) && inHead.has(sha)))
+      if (settled || sides.every(({ done }) => done)) {
+        return {
+          ahead: [
+            ...headHistory.values(),
+          ].filter(commit => !inBase.has(commit.id)),
+          behind: [
+            ...baseHistory.values(),
+          ].filter(commit => !inHead.has(commit.id)),
+          mergeBaseSha,
+        }
       }
     }
   }
@@ -359,38 +411,17 @@ function setupRadicle({ origin, fetcher, baseUrl }: ProviderContext<RadicleOptio
       shaOf(repoRef, base, options.signal),
       shaOf(repoRef, head, options.signal),
     ])).map(sha => sha.toLowerCase()) as [string, string]
-    const diff = (from: string) => json<RadicleComparison>(`${repoPath(repoRef)}/diff/${from}/${headSha}`, undefined, options.signal)
-    let raw = await diff(baseSha)
-    let behindBy = 0
-    let mergeBaseSha: string | undefined = baseSha
-    // httpd walks head's history until it meets base, and returns all of it when base is not in it.
-    if (baseSha !== headSha && !raw.commits.some(commit => commit.parents.includes(baseSha))) {
-      ({ sha: mergeBaseSha, behindBy } = await mergeBase(repoRef, baseSha, new Set(raw.commits.map(commit => commit.id)), options.signal))
-      if (mergeBaseSha === headSha) {
-        raw = {
-          diff: {
-            files: [],
-            stats: { filesChanged: 0, insertions: 0, deletions: 0 },
-          },
-          commits: [],
-        }
-      }
-      else if (mergeBaseSha) {
-        raw = await diff(mergeBaseSha)
-      }
-    }
-    const commits = raw.commits.map(commit => toCommit(origin, repoRef, commit, webUrl))
+    const { ahead, behind, mergeBaseSha } = await diverge(repoRef, baseSha, headSha, options.signal)
+    const raw = options.files === false || mergeBaseSha === headSha
+      ? undefined
+      : await diff(repoRef, mergeBaseSha ?? baseSha, headSha, options.signal)
     return {
       base: baseSha,
       head: headSha,
-      aheadBy: commits.length,
-      behindBy,
-      commits: options.commitLimit === undefined
-        ? commits
-        : commits.slice(0, options.commitLimit),
-      files: options.files === false
-        ? []
-        : raw.diff.files.map(toChangedFile),
+      aheadBy: ahead.length,
+      behindBy: behind.length,
+      commits: ahead.slice(0, options.commitLimit).map(commit => toCommit(origin, repoRef, commit, webUrl)),
+      files: raw?.diff.files.map(toChangedFile) ?? [],
       ...mergeBaseSha
         ? { mergeBaseSha }
         : {},
@@ -426,12 +457,14 @@ function setupRadicle({ origin, fetcher, baseUrl }: ProviderContext<RadicleOptio
       commentsPage: perKind({ issue: true, pull_request: true }, commentsPage),
       reviewsPage: verb(true, reviewsPage),
       filesPage: verb(true, async (thread, listOptions: PageOptions = {}) => {
-        const { comparison } = await revisionDiff(thread, listOptions.signal)
+        const revision = await revisionOf(thread, listOptions.signal)
+        const comparison = await diff(revision.repo, revision.base, revision.oid, listOptions.signal)
         return sliced(comparison.diff.files.map(toChangedFile), listOptions)
       }),
       commitsPage: verb(true, async (thread, listOptions: PageOptions = {}) => {
-        const { ref, comparison } = await revisionDiff(thread, listOptions.signal)
-        return sliced(comparison.commits.map(commit => toCommit(origin, ref.repo, commit, webUrl)), listOptions)
+        const revision = await revisionOf(thread, listOptions.signal)
+        const { ahead } = await diverge(revision.repo, revision.base, revision.oid, listOptions.signal)
+        return sliced(ahead.map(commit => toCommit(origin, revision.repo, commit, webUrl)), listOptions)
       }),
     },
     contents: {

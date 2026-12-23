@@ -27,16 +27,16 @@
             "name": "radicle-job"
           },
           "meta": {
-            "head": "c6d10d40f5aadaa1898f65b8d77ca524336cb1f9",
+            "head": "0c0d4877593198faa22336a623adfe2b32d84ed1",
             "issues": {
-              "open": 12,
+              "open": 13,
               "closed": 1
             },
             "patches": {
-              "open": 4,
+              "open": 3,
               "draft": 0,
               "archived": 4,
-              "merged": 18
+              "merged": 23
             },
             "releases": 0
           }
@@ -44,16 +44,16 @@
       },
       "delegates": [
         {
-          "id": "did:key:z6MkireRatUThvd3qzfKht1S44wpm4FEWSSa4PRMTSQZ3voM",
-          "alias": "fintohaps"
-        },
-        {
           "id": "did:key:z6MkgEMYod7Hxfy9qCvDv5hYHkZ4ciWmLFgfvm3Wn1b2w2FV",
           "alias": "liw"
         },
         {
           "id": "did:key:z6Mku8hpprWTmCv3BqkssCYDfr2feUdyLSUnycVajFo9XVAx",
           "alias": "levitte"
+        },
+        {
+          "id": "did:key:z6MktwkohCx8aHZ1QCjVZUiLmX92oPZFxRiFZkbq32Tk5Tkm",
+          "alias": "2color"
         }
       ],
       "threshold": 1,
@@ -61,7 +61,7 @@
         "type": "public"
       },
       "rid": "rad:z2UcCU1LgMshWvXj6hXSDDrwB8q8M",
-      "seeding": 30,
+      "seeding": 51,
       "refs": {
         "tags": {
           "refs/tags/releases/v0.1.0": {
@@ -138,7 +138,7 @@
           }
         },
         "refs": {
-          "refs/heads/main": "c6d10d40f5aadaa1898f65b8d77ca524336cb1f9"
+          "refs/heads/main": "0c0d4877593198faa22336a623adfe2b32d84ed1"
         }
       }
     }

@@ -1,6 +1,6 @@
 {
-  "base": "9d951a17a5a18907e1db9ef6d32a8439f3ff5f32",
-  "head": "c6d10d40f5aadaa1898f65b8d77ca524336cb1f9",
+  "base": "3490f3ff11854b170fad38882e69feaf9213dc9b",
+  "head": "0c0d4877593198faa22336a623adfe2b32d84ed1",
   "aheadBy": 4,
   "behindBy": 0,
   "commits": [
@@ -15,23 +15,23 @@
           "name": "z2UcCU1LgMshWvXj6hXSDDrwB8q8M",
           "externalId": "rad:z2UcCU1LgMshWvXj6hXSDDrwB8q8M"
         },
-        "sha": "c6d10d40f5aadaa1898f65b8d77ca524336cb1f9"
+        "sha": "0c0d4877593198faa22336a623adfe2b32d84ed1"
       },
-      "sha": "c6d10d40f5aadaa1898f65b8d77ca524336cb1f9",
-      "message": "feat: add --latest flag to get the latest job run",
+      "sha": "0c0d4877593198faa22336a623adfe2b32d84ed1",
+      "message": "chore: update CHANGELOG for release",
       "author": {
-        "name": "Daniel Norman",
+        "name": "Lars Wirzenius",
         "email": "redacted@example.invalid"
       },
       "committer": {
-        "name": "Fintan Halpenny",
+        "name": "Lars Wirzenius",
         "email": "redacted@example.invalid",
-        "date": "2026-06-09T13:47:25.000Z"
+        "date": "2026-12-18T08:37:13.000Z"
       },
       "parents": [
-        "d462bc66d02e984671b45dac387d45c760c562d5"
+        "3c3a46c42b92adb51703850f1c56e519b7e66c03"
       ],
-      "url": "https://radicle.network/nodes/seed.radicle.dev/rad:z2UcCU1LgMshWvXj6hXSDDrwB8q8M/commits/c6d10d40f5aadaa1898f65b8d77ca524336cb1f9"
+      "url": "https://radicle.network/nodes/seed.radicle.dev/rad:z2UcCU1LgMshWvXj6hXSDDrwB8q8M/commits/0c0d4877593198faa22336a623adfe2b32d84ed1"
     },
     {
       "ref": {
@@ -44,25 +44,25 @@
           "name": "z2UcCU1LgMshWvXj6hXSDDrwB8q8M",
           "externalId": "rad:z2UcCU1LgMshWvXj6hXSDDrwB8q8M"
         },
-        "sha": "d462bc66d02e984671b45dac387d45c760c562d5"
+        "sha": "3c3a46c42b92adb51703850f1c56e519b7e66c03"
       },
-      "sha": "d462bc66d02e984671b45dac387d45c760c562d5",
-      "message": "feat: add support for shorthand oids in show",
+      "sha": "3c3a46c42b92adb51703850f1c56e519b7e66c03",
+      "message": "chore: add Lars and Richard as crate owners on crates.io",
       "author": {
-        "name": "Daniel Norman",
+        "name": "Lars Wirzenius",
         "email": "redacted@example.invalid"
       },
       "committer": {
-        "name": "Daniel Norman",
+        "name": "Lars Wirzenius",
         "email": "redacted@example.invalid",
-        "date": "2026-06-01T11:59:31.000Z"
+        "date": "2026-12-16T10:16:19.000Z"
       },
       "parents": [
-        "ea565f777c3fadc9b96e191874e05957475be310"
+        "2e6c3150b7c5e22663285ee81f0ee1d66726bc2a"
       ],
-      "url": "https://radicle.network/nodes/seed.radicle.dev/rad:z2UcCU1LgMshWvXj6hXSDDrwB8q8M/commits/d462bc66d02e984671b45dac387d45c760c562d5"
+      "url": "https://radicle.network/nodes/seed.radicle.dev/rad:z2UcCU1LgMshWvXj6hXSDDrwB8q8M/commits/3c3a46c42b92adb51703850f1c56e519b7e66c03"
     }
   ],
   "files": [],
-  "mergeBaseSha": "9d951a17a5a18907e1db9ef6d32a8439f3ff5f32"
+  "mergeBaseSha": "3490f3ff11854b170fad38882e69feaf9213dc9b"
 }

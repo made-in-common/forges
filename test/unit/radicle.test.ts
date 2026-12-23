@@ -421,12 +421,19 @@ describe('radicle', () => {
     expect(thread.lastActivityAt).toEqual(new Date(500_000))
   })
 
-  it('compares from the merge base when head does not descend from the base', async () => {
-    const [root, old, side] = [
-      '1'.repeat(40),
-      '2'.repeat(40),
-      '3'.repeat(40),
-    ]
+  it.each([
+    [
+      '0.28, which stops at the base',
+      (walk: string[], base: string) => walk.slice(0, walk.includes(base)
+        ? walk.indexOf(base)
+        : undefined),
+    ],
+    [
+      '0.29, which hides what the base has',
+      (walk: string[], _base: string, baseWalk: string[]) => walk.filter(sha => !baseWalk.includes(sha)),
+    ],
+  ])('compares from the merge base on httpd %s', async (_version, listed) => {
+    const [root, old, side, merge, other] = ['1', '2', '3', '4', '5'].map(digit => digit.repeat(40)) as [string, string, string, string, string]
     const commit = (id: string, parents: string[]) => ({
       id,
       author: { name: 'a', email: 'a@example.invalid' },
@@ -435,40 +442,43 @@ describe('radicle', () => {
       parents,
       committer: { name: 'a', email: 'a@example.invalid', time: 1 },
     })
-    const diff = (files: unknown[], commits: unknown[]) => ({
-      diff: { files, stats: {} },
-      commits,
-    })
-    const changed = {
-      status: 'added',
-      path: 'a',
-      new: { oid: head, mode: 'blob' },
-      diff: { type: 'empty' },
+    // root ← old ← head (main), old ← side, merge joins side and main, and other is unrelated.
+    const graph: Record<string, string[]> = {
+      [merge]: [side, head],
+      [head]: [old],
+      [side]: [old],
+      [old]: [root],
+      [root]: [],
+      [other]: [],
     }
-    // root ← old ← head (main), and old ← side.
-    const { forge } = node({
-      [`/api/v1/repos/rad:${repo.name}`]: project,
-      [`/api/v1/repos/rad:${repo.name}/commits`]: [
-        commit(head, [old]),
-        commit(old, [root]),
-        commit(root, []),
-      ],
-      [`/api/v1/repos/rad:${repo.name}/diff/${old}/${head}`]: diff([changed], [
-        commit(head, [old]),
-      ]),
-      // Head's whole history, as httpd answers when it never meets the base.
-      [`/api/v1/repos/rad:${repo.name}/diff/${head}/${old}`]: diff([changed], [
-        commit(old, [root]),
-        commit(root, []),
-      ]),
-      [`/api/v1/repos/rad:${repo.name}/diff/${head}/${side}`]: diff([changed, changed], [
-        commit(side, [old]),
-        commit(old, [root]),
-        commit(root, []),
-      ]),
-      [`/api/v1/repos/rad:${repo.name}/diff/${old}/${side}`]: diff([changed], [
-        commit(side, [old]),
-      ]),
+    const walk = (sha: string): string[] => {
+      const seen = new Set([sha])
+      seen.forEach(id => graph[id]!.forEach(parent => seen.add(parent)))
+      return Object.keys(graph).filter(id => seen.has(id))
+    }
+    const forge = radicle({
+      fetch: async (url) => {
+        const { pathname, searchParams } = new URL(url)
+        const [, base, to] = /\/diff\/(\w+)\/(\w+)$/.exec(pathname) ?? []
+        return Response.json(pathname.endsWith('/commits')
+          ? walk(searchParams.get('parent')!).map(sha => commit(sha, graph[sha]!))
+          : base && to
+            ? {
+                diff: {
+                  files: [
+                    {
+                      status: 'added',
+                      path: `${base[0]}..${to[0]}`,
+                      new: { oid: to, mode: 'blob' },
+                      diff: { type: 'empty' },
+                    },
+                  ],
+                  stats: {},
+                },
+                commits: listed(walk(to), base, walk(base)).map(sha => commit(sha, graph[sha]!)),
+              }
+            : project)
+      },
     })
     const summary = async (base: string, to: string) => {
       const { aheadBy, behindBy, mergeBaseSha, commits, files } = await forge.contents.compare(repo, base, to)
@@ -476,14 +486,54 @@ describe('radicle', () => {
         aheadBy,
         behindBy,
         mergeBaseSha,
-        commits.length,
-        files.length,
+        commits.map(({ sha }) => sha[0]).join(''),
+        files.map(file => file.path).join(''),
       ]
     }
 
-    expect(await summary(old, 'main')).toEqual([1, 0, old, 1, 1])
-    expect(await summary('main', old)).toEqual([0, 1, old, 0, 0])
-    expect(await summary('main', side)).toEqual([1, 1, old, 1, 1])
+    expect(await summary(old, 'main')).toEqual([1, 0, old, 'c', '2..c'])
+    expect(await summary('main', old)).toEqual([0, 1, old, '', ''])
+    expect(await summary('main', side)).toEqual([1, 1, old, '3', '2..3'])
+    expect(await summary('main', merge)).toEqual([2, 0, head, '43', 'c..4'])
+    expect(await summary(merge, side)).toEqual([0, 2, side, '', ''])
+    expect(await summary('main', other)).toEqual([1, 3, undefined, '5', 'c..5'])
+  })
+
+  it('pages both histories until they meet, and stops when a node repeats itself', async () => {
+    const sha = (index: number) => index.toString(16).padStart(40, '0')
+    // A line of 251 commits, newest first, each on the one after it.
+    const line = Array.from({ length: 251 }, (_, index) => ({
+      id: sha(index),
+      author: { name: 'a', email: 'a@example.invalid' },
+      summary: 's',
+      description: '',
+      parents: index < 250
+        ? [
+            sha(index + 1),
+          ]
+        : [],
+      committer: { name: 'a', email: 'a@example.invalid', time: 1 },
+    }))
+    let requests = 0
+    const serve = (stuck: boolean) => radicle({
+      fetch: async (url) => {
+        requests++
+        const { searchParams } = new URL(url)
+        const start = Number.parseInt(searchParams.get('parent')!, 16) + (stuck
+          ? 0
+          : Number(searchParams.get('page')) * 100)
+        return Response.json(line.slice(start, start + 100))
+      },
+    })
+
+    expect(await serve(false).contents.compare(repo, sha(0), sha(150), { files: false })).toMatchObject({
+      aheadBy: 0,
+      behindBy: 150,
+      mergeBaseSha: sha(150),
+    })
+    expect(requests).toBeLessThan(6)
+    await serve(true).contents.compare(repo, sha(0), sha(150), { files: false })
+    expect(requests).toBeLessThan(12)
   })
 
   it('counts an inline review comment edited late as activity', async () => {

@@ -179,7 +179,15 @@ export interface RadicleDiffFile {
 export type RadicleDiffContent
   = | { type: 'binary' }
     | { type: 'empty' }
-    | { type: 'plain', stats: { additions: number, deletions: number } }
+    | {
+      type: 'plain'
+      stats: { additions: number, deletions: number }
+      hunks: Array<{
+        header: string
+        /** `line` keeps its line break, and is `null` when it isn't UTF-8. */
+        lines: Array<{ type: 'addition' | 'deletion' | 'context', line: string | null }>
+      }>
+    }
 
 export interface RadicleDiff {
   files: RadicleFileDiff[]

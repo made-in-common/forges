@@ -510,7 +510,7 @@ function setupRadicle({ origin, fetcher, baseUrl }: ProviderContext<RadicleOptio
       listPage: verb(true, commitsPage),
       get: verb(true, async ({ repo: repoRef, sha }, options) => {
         const raw = await json<RadicleCommitDetail>(`${repoPath(repoRef)}/commits/${await shaOf(repoRef, sha, options?.signal)}`, undefined, options?.signal)
-        return toCommit(origin, repoRef, raw.commit, webUrl, raw.diff.files.map(toChangedFile))
+        return toCommit(origin, repoRef, raw.commit, webUrl, raw.diff)
       }),
     },
     search: {

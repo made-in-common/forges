@@ -1,5 +1,5 @@
 import type { Actor, ChangedFile, Comment, Commit, CommitSignature, ForgeOrigin, Label, ReactionContent, ReactionSummary, Repo, RepoRef, ResolvedThreadRef, Review, ReviewComment, ReviewState, Thread, ThreadState, TreeEntry } from '../model.ts'
-import type { RadicleAuthor, RadicleComment, RadicleCommit, RadicleFileDiff, RadicleIssue, RadiclePatch, RadicleReaction, RadicleRepository, RadicleRevision, RadicleTreeEntry } from './types.ts'
+import type { RadicleAuthor, RadicleComment, RadicleCommit, RadicleDiff, RadicleDiffContent, RadicleFileDiff, RadicleIssue, RadiclePatch, RadicleReaction, RadicleRepository, RadicleRevision, RadicleTreeEntry } from './types.ts'
 import { radicleRepoRef, ridOf } from './web.ts'
 
 export const FORGE = 'radicle'
@@ -326,7 +326,7 @@ function signature(person: { name: string, email: string }, seconds?: number): C
   }
 }
 
-export function toCommit(origin: ForgeOrigin, repo: RepoRef, raw: RadicleCommit, webUrl: string, files?: ChangedFile[]): Commit {
+export function toCommit(origin: ForgeOrigin, repo: RepoRef, raw: RadicleCommit, webUrl: string, diff?: RadicleDiff): Commit {
   return {
     ref: { ...origin, repo, sha: raw.id },
     sha: raw.id,
@@ -337,48 +337,66 @@ export function toCommit(origin: ForgeOrigin, repo: RepoRef, raw: RadicleCommit,
     committer: signature(raw.committer, raw.committer.time),
     parents: raw.parents,
     url: `${webUrl}/${ridOf(repo)}/commits/${raw.id}`,
-    ...files
-      ? { files }
+    ...diff
+      ? {
+          stats: {
+            additions: diff.stats.insertions,
+            deletions: diff.stats.deletions,
+            total: diff.stats.insertions + diff.stats.deletions,
+          },
+          files: diff.files.map(toChangedFile),
+        }
       : {},
     raw,
   }
 }
 
+const LINE_PREFIXES = { addition: '+', deletion: '-', context: ' ' }
+
+/** The hunks as a unified diff, unless a line isn't text. */
+function toUnifiedDiff({ hunks }: Extract<RadicleDiffContent, { type: 'plain' }>): string | undefined {
+  if (!hunks.length || hunks.some(hunk => hunk.lines.some(({ line }) => line === null))) {
+    return undefined
+  }
+  return hunks.map(({ header, lines }) => header + lines.map(({ type, line }) => `${LINE_PREFIXES[type]}${line!.endsWith('\n')
+    ? line
+    : `${line}\n\\ No newline at end of file\n`}`).join('')).join('').replace(/\n$/, '')
+}
+
+function toDiffFields(diff: RadicleDiffContent | undefined): Pick<ChangedFile, 'isBinary' | 'additions' | 'deletions' | 'patch'> {
+  return {
+    ...diff && { isBinary: diff.type === 'binary' },
+    ...diff?.type === 'plain' && {
+      additions: diff.stats.additions,
+      deletions: diff.stats.deletions,
+      patch: toUnifiedDiff(diff),
+    },
+  }
+}
+
 export function toChangedFile(raw: RadicleFileDiff): ChangedFile {
-  const stats = raw.diff?.type === 'plain'
-    ? raw.diff.stats
-    : undefined
-  const counts = stats
-    ? { additions: stats.additions, deletions: stats.deletions }
-    : {}
+  const fields = {
+    statusRaw: raw.status,
+    ...toDiffFields(raw.diff),
+  }
   switch (raw.status) {
     case 'added':
       return {
         path: raw.path,
         status: 'added',
-        statusRaw: raw.status,
         sha: raw.new.oid,
-        isBinary: raw.diff.type === 'binary',
-        ...counts,
+        ...fields,
       }
     case 'deleted':
-      return {
-        path: raw.path,
-        status: 'removed',
-        statusRaw: raw.status,
-        isBinary: raw.diff.type === 'binary',
-        ...counts,
-      }
+      return { path: raw.path, status: 'removed', ...fields }
     case 'modified':
       return {
         path: raw.path,
         status: raw.old.oid === raw.new.oid
           ? 'changed'
           : 'modified',
-        statusRaw: raw.status,
         sha: raw.new.oid,
-        isBinary: raw.diff.type === 'binary',
-        ...counts,
+        ...fields,
       }
     default:
       return {
@@ -387,9 +405,8 @@ export function toChangedFile(raw: RadicleFileDiff): ChangedFile {
         status: raw.status === 'moved'
           ? 'renamed'
           : 'copied',
-        statusRaw: raw.status,
         sha: (raw.new ?? raw.current)?.oid,
-        ...counts,
+        ...fields,
       }
   }
 }

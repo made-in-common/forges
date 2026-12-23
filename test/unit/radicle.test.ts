@@ -905,4 +905,99 @@ describe('radicle', () => {
     }).page()).rejects.toThrow(UnsupportedOperationError)
     expect(calls).toEqual([])
   })
+
+  it('reads the status, counts and diff of each changed file of a commit', async () => {
+    const file = { oid: head, mode: 'blob' }
+    const plain = (...lines: Array<[type: string, line: string | null]>) => ({
+      type: 'plain',
+      stats: { additions: 1, deletions: 1 },
+      hunks: [
+        {
+          header: '@@ -1,2 +1,2 @@\n',
+          lines: lines.map(([type, line]) => ({ type, line })),
+        },
+      ],
+    })
+    const { forge } = node({
+      [`/api/v1/repos/rad:${repo.name}/commits/${head}`]: {
+        commit: {
+          id: head,
+          author: { name: 'a', email: 'a@example.invalid' },
+          summary: 's',
+          description: '',
+          parents: [],
+          committer: { name: 'a', email: 'a@example.invalid', time: 1 },
+        },
+        diff: {
+          files: [
+            {
+              status: 'modified',
+              path: 'm',
+              old: { ...file, oid: did },
+              new: file,
+              diff: plain(['context', 'a\n'], ['deletion', 'b'], ['addition', 'c\n']),
+            },
+            {
+              status: 'modified',
+              path: 'latin-1',
+              old: { ...file, oid: did },
+              new: file,
+              diff: plain(['addition', null]),
+            },
+            {
+              status: 'modified',
+              path: 'mode',
+              old: file,
+              new: { ...file, mode: 'blobExecutable' },
+              diff: { type: 'empty' },
+            },
+            {
+              status: 'deleted',
+              path: 'd',
+              old: file,
+              diff: { type: 'binary' },
+            },
+            {
+              status: 'moved',
+              oldPath: 'x',
+              newPath: 'y',
+              current: file,
+            },
+            {
+              status: 'copied',
+              oldPath: 'x',
+              newPath: 'z',
+              old: file,
+              new: file,
+              diff: { type: 'binary' },
+            },
+          ],
+          stats: { filesChanged: 6, insertions: 5, deletions: 2 },
+        },
+        branches: [],
+      },
+    })
+
+    const commit = await forge.commits.get({ ...origin, repo, sha: head })
+
+    expect(commit.stats).toEqual({ additions: 5, deletions: 2, total: 7 })
+    expect(commit.files?.map(({ path, status, isBinary, patch }) => [path, status, isBinary, patch])).toEqual([
+      [
+        'm',
+        'modified',
+        false,
+        '@@ -1,2 +1,2 @@\n a\n-b\n\\ No newline at end of file\n+c',
+      ],
+      [
+        'latin-1',
+        'modified',
+        false,
+        undefined,
+      ],
+      ['mode', 'changed', false, undefined],
+      ['d', 'removed', true, undefined],
+      ['y', 'renamed', undefined, undefined],
+      ['z', 'copied', true, undefined],
+    ])
+  })
 })

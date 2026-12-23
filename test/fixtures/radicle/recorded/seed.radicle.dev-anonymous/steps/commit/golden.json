@@ -26,33 +26,41 @@
     "c2697d78543ec59a072b0561edbe88e62f6c90a3"
   ],
   "url": "https://radicle.network/nodes/seed.radicle.dev/rad:z2UcCU1LgMshWvXj6hXSDDrwB8q8M/commits/e37ff3447ec38823361c71910455bec5ad74035c",
+  "stats": {
+    "additions": 22,
+    "deletions": 2,
+    "total": 24
+  },
   "files": [
     {
       "path": "Cargo.lock",
       "status": "modified",
-      "statusRaw": "modified",
       "sha": "ec13c01716c30972ce1423d2c05eb288c995e556",
+      "statusRaw": "modified",
       "isBinary": false,
       "additions": 10,
-      "deletions": 0
+      "deletions": 0,
+      "patch": "@@ -277,6 +277,15 @@ dependencies = [\n ]\n \n [[package]]\n+name = \"chrono\"\n+version = \"0.4.42\"\n+source = \"registry+https://github.com/rust-lang/crates.io-index\"\n+checksum = \"145052bdd345b87320e369255277e3fb5152762ad123a901ef5c262dd38fe8d2\"\n+dependencies = [\n+ \"num-traits\",\n+]\n+\n+[[package]]\n name = \"cipher\"\n version = \"0.4.4\"\n source = \"registry+https://github.com/rust-lang/crates.io-index\"\n@@ -1364,6 +1373,7 @@ dependencies = [\n name = \"radicle-job\"\n version = \"0.4.0\"\n dependencies = [\n+ \"chrono\",\n  \"clap\",\n  \"indexmap\",\n  \"nonempty 0.11.0\","
     },
     {
       "path": "Cargo.toml",
       "status": "modified",
-      "statusRaw": "modified",
       "sha": "6d635a7f3dd9034adb24b4f7081ae11bfce21d6d",
+      "statusRaw": "modified",
       "isBinary": false,
       "additions": 1,
-      "deletions": 0
+      "deletions": 0,
+      "patch": "@@ -12,6 +12,7 @@ edition = \"2021\"\n rust-version = \"1.84.0\"\n \n [dependencies]\n+chrono = { version = \"0.4\", default-features = false }\n clap = { version = \"4.5.41\", features = [\"derive\", \"wrap_help\"] }\n indexmap = { version = \"2.7.1\", features = [\"serde\"] }\n nonempty = \"0.11.0\""
     },
     {
       "path": "src/display.rs",
       "status": "modified",
-      "statusRaw": "modified",
       "sha": "67f512e7340fab9593e9c1f33f493235bdeca4ad",
+      "statusRaw": "modified",
       "isBinary": false,
       "additions": 11,
-      "deletions": 2
+      "deletions": 2,
+      "patch": "@@ -3,7 +3,8 @@\n //! These can be used in tools that wish to display data, such as the `rad-job`\n //! CLI tool.\n \n-use radicle::{git::Oid, node::NodeId};\n+use chrono::Utc;\n+use radicle::{cob, git::Oid, node::NodeId};\n use serde::Serialize;\n use url::Url;\n use uuid::Uuid;\n@@ -78,6 +79,7 @@ impl Job {\n                         run_id: *run_id,\n                         status: *run.status(),\n                         log: run.log().clone(),\n+                        timestamp: *run.timestamp(),\n                     })\n                     .collect();\n                 runs.sort_by_cached_key(|run| run.run_id);\n@@ -109,7 +111,13 @@ impl Job {\n         for run in self.runs.iter() {\n             line(&mut s, format!(\"  node {}\", run.node_id));\n             for run2 in run.runs.iter() {\n-                line(&mut s, format!(\"    run {} {:?}\", run2.run_id, run2.status));\n+                let date =\n+                    chrono::DateTime::<Utc>::from_timestamp_secs(run2.timestamp.as_secs() as i64)\n+                        .expect(\"run timestamp is out of range\");\n+                line(\n+                    &mut s,\n+                    format!(\"    run {} {:?} [{}]\", run2.run_id, run2.status, date),\n+                );\n                 line(&mut s, format!(\"      log  {}\", run2.log));\n             }\n         }\n@@ -129,4 +137,5 @@ struct Run {\n     run_id: Uuid,\n     status: Status,\n     log: Url,\n+    timestamp: cob::Timestamp,\n }"
     }
   ]
 }

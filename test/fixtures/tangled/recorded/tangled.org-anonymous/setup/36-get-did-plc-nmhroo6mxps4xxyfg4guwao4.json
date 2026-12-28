@@ -1,12 +1,12 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://plc.directory/did:plc:6nk6tk76up7254wawocoekjr"
+    "url": "https://plc.directory/did:plc:nmhroo6mxps4xxyfg4guwao4"
   },
   "response": {
     "status": 200,
     "headers": {
-      "etag": "\"bafyreihtkxu2x7vd76xpfqftqtrcsmnqp3npagqtuobvwjz5yfj47yev74\""
+      "etag": "\"bafyreidlb4ltxtf34xf56bjxbvfqdxb5pbyqmv3qs4mbtx7hkumuq2qmfu\""
     },
     "body": {
       "@context": [
@@ -14,23 +14,23 @@
         "https://w3id.org/security/multikey/v1",
         "https://w3id.org/security/suites/secp256k1-2019/v1"
       ],
-      "id": "did:plc:6nk6tk76up7254wawocoekjr",
+      "id": "did:plc:nmhroo6mxps4xxyfg4guwao4",
       "alsoKnownAs": [
-        "at://lass.pds.lassul.us"
+        "at://r4stered-agent.tngl.sh"
       ],
       "verificationMethod": [
         {
-          "id": "did:plc:6nk6tk76up7254wawocoekjr#atproto",
+          "id": "did:plc:nmhroo6mxps4xxyfg4guwao4#atproto",
           "type": "Multikey",
-          "controller": "did:plc:6nk6tk76up7254wawocoekjr",
-          "publicKeyMultibase": "zQ3shdbxWZjvkqbVvASUtQGtUPBwUFyXq8RzLsDoGrjo8pD5u"
+          "controller": "did:plc:nmhroo6mxps4xxyfg4guwao4",
+          "publicKeyMultibase": "zQ3shi9dGyAKdNMp3RohoFY5x8MP5wUm9qkGkMBW8u5m3MKtg"
         }
       ],
       "service": [
         {
           "id": "#atproto_pds",
           "type": "AtprotoPersonalDataServer",
-          "serviceEndpoint": "https://pds.lassul.us"
+          "serviceEndpoint": "https://tngl.sh"
         }
       ]
     }

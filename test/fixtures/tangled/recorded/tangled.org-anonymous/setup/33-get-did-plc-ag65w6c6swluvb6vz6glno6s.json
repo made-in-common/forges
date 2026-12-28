@@ -1,0 +1,45 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://plc.directory/did:plc:ag65w6c6swluvb6vz6glno6s"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "etag": "\"bafyreiauhv75vlop6ywjcgsdrlvhukbctlsqdhlq5e5f6ufrgqjhn6nmhi\""
+    },
+    "body": {
+      "@context": [
+        "https://www.w3.org/ns/did/v1",
+        "https://w3id.org/security/multikey/v1",
+        "https://w3id.org/security/suites/secp256k1-2019/v1",
+        "https://w3id.org/security/suites/ecdsa-2019/v1"
+      ],
+      "id": "did:plc:ag65w6c6swluvb6vz6glno6s",
+      "alsoKnownAs": [
+        "at://schnau.dev"
+      ],
+      "verificationMethod": [
+        {
+          "id": "did:plc:ag65w6c6swluvb6vz6glno6s#atproto",
+          "type": "Multikey",
+          "controller": "did:plc:ag65w6c6swluvb6vz6glno6s",
+          "publicKeyMultibase": "zQ3shcJ4SrpvhF1w2tsFFN9ZwySnKxczmZFHJjyBSFLx1ZmzJ"
+        },
+        {
+          "id": "did:plc:ag65w6c6swluvb6vz6glno6s#atproto_kem",
+          "type": "Multikey",
+          "controller": "did:plc:ag65w6c6swluvb6vz6glno6s",
+          "publicKeyMultibase": "zDnaeWbWHKxgwEo9VThgNBDjfhheQ5mg6TdUn1q6L9TvQL3QD"
+        }
+      ],
+      "service": [
+        {
+          "id": "#atproto_pds",
+          "type": "AtprotoPersonalDataServer",
+          "serviceEndpoint": "https://pds.schnau.dev"
+        }
+      ]
+    }
+  }
+}

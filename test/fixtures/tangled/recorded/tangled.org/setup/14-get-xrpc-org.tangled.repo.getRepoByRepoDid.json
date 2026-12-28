@@ -1,0 +1,28 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.tangled.org/xrpc/org.tangled.repo.getRepoByRepoDid?repoDid=did%3Aplc%3Azgbvnv6udbh6ba5pmp2qe2zz"
+  },
+  "response": {
+    "status": 200,
+    "headers": {},
+    "body": {
+      "cid": "bafyreifaud2ohpj33xp435gjvhic7ux53pzq3ot2s4iiyknixzcm6x4gci",
+      "defaultBranch": "main",
+      "knot": "knot.schnau.dev",
+      "uri": "at://did:plc:zgbvnv6udbh6ba5pmp2qe2zz/org.tangled.repo.manifest/self",
+      "value": {
+        "$type": "org.tangled.repo.manifest",
+        "contributionPolicy": "anyone",
+        "createdAt": "2026-12-27T08:25:59Z",
+        "declaration": {
+          "$type": "org.tangled.repo.manifest#declaration",
+          "name": "dickmaus",
+          "owner": "did:plc:ag65w6c6swluvb6vz6glno6s"
+        },
+        "spindle": "did:web:calder.schnau.dev",
+        "x-tngl-editor": "did:plc:ag65w6c6swluvb6vz6glno6s"
+      }
+    }
+  }
+}

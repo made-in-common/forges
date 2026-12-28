@@ -1,12 +1,12 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://plc.directory/did:plc:tztfs5zp6b4feo4u64adfvmq"
+    "url": "https://plc.directory/did:plc:lq6f2eprvq54ncty4oxjhqod"
   },
   "response": {
     "status": 200,
     "headers": {
-      "etag": "\"bafyreichltell5hhq2l5w3kc5qhj3jo6njuqoiawba4l7dhgk7wpaddv7u\""
+      "etag": "\"bafyreic4hrord4nmhpdiu6hdv2j4dq3z5e55u3nk7hitc7i4khdt6q4bgu\""
     },
     "body": {
       "@context": [
@@ -14,23 +14,23 @@
         "https://w3id.org/security/multikey/v1",
         "https://w3id.org/security/suites/secp256k1-2019/v1"
       ],
-      "id": "did:plc:tztfs5zp6b4feo4u64adfvmq",
+      "id": "did:plc:lq6f2eprvq54ncty4oxjhqod",
       "alsoKnownAs": [
-        "at://exosphere.site"
+        "at://r4stered.tngl.sh"
       ],
       "verificationMethod": [
         {
-          "id": "did:plc:tztfs5zp6b4feo4u64adfvmq#atproto",
+          "id": "did:plc:lq6f2eprvq54ncty4oxjhqod#atproto",
           "type": "Multikey",
-          "controller": "did:plc:tztfs5zp6b4feo4u64adfvmq",
-          "publicKeyMultibase": "zQ3shhbLJH9trSDjZciLw2SKUPTh3nytXTMPQ5Uja2DCk7ws7"
+          "controller": "did:plc:lq6f2eprvq54ncty4oxjhqod",
+          "publicKeyMultibase": "zQ3shZnXKo4Dqt8BxTAa9SxqUz5zT7ozUUxinRSVShvNVuuqJ"
         }
       ],
       "service": [
         {
           "id": "#atproto_pds",
           "type": "AtprotoPersonalDataServer",
-          "serviceEndpoint": "https://jellybaby.us-east.host.bsky.network"
+          "serviceEndpoint": "https://tngl.sh"
         }
       ]
     }

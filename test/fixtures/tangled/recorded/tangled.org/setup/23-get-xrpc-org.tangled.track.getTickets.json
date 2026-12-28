@@ -1,7 +1,7 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://api.tangled.org/xrpc/org.tangled.track.getTickets?uris=at%3A%2F%2Fdid%3Aplc%3Amnfsgqhjrebz5jdw5obnkzt4%2Forg.tangled.track.ticket%2F2967"
+    "url": "https://api.tangled.org/xrpc/org.tangled.track.getTickets?uris=at%3A%2F%2Fdid%3Aplc%3Axd7njr4qp5dycogp5zjg6rgs%2Forg.tangled.track.ticket%2F675"
   },
   "response": {
     "status": 200,
@@ -9,22 +9,22 @@
     "body": {
       "items": [
         {
-          "cid": "bafyreihir3penb4qvrjtc3gqbuux27l3bwhn3qvrsfaqhmknnoniicp6w4",
-          "uri": "at://did:plc:mnfsgqhjrebz5jdw5obnkzt4/org.tangled.track.ticket/2967",
+          "cid": "bafyreibsmfpj7w56zt3abczqcgw7r4j6wnovfikesxkrrknixnljochs6q",
+          "uri": "at://did:plc:xd7njr4qp5dycogp5zjg6rgs/org.tangled.track.ticket/675",
           "value": {
             "$type": "org.tangled.track.ticket",
             "body": {
               "$type": "org.tangled.markup.markdown",
-              "text": "Adds `design/gauges.md`. Pain, blood loss, fatigue and heat each have level 0 plus five bad levels, drawn as a hexagon or a five-pip bar. Each level has its own organic and machine name, its organic and machine effects, and a colour from that gauge's own five-colour palette, with shaders allowed at the top levels. Heat follows ISS#2951: level-N internal heat wounds, and level 5 can be terminal or fatal. Fatigue never breaks a body, and robots have none.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n"
+              "text": "## Summary\n\n```text\nRebase or CI fix → pending Question → wait for the answer\n                 → Owner answer or message → short Owner review before push\n                 → neither → existing approval and retry rules\nOwner fix or Comment fix → short Owner review as before\n```\n\nEach fix check reads its own rule, the Version’s Assigned intent and earlier Task decisions. Keep the Owner’s words and chosen option from the first applicable Version without changing Mission intent. Keep the rules in both default and Flow prompts.\n\n## Evidence\n\n- **Before:** A CI answer could leave the Task Building. A joined fix with identical commits bypassed review. A parallel submission could precede the answer.\n- **After:** Both Findings reach the short Owner review. Identical commits and a move onto passing main wait for approval when joined. The pending Question blocks submission. The old no-change test now checks the automatic path only without an Owner message; separate cases assert the new joined path. The Hand push test checks the last non-system message because the updated architecture context can follow the tool error.\n- **Before each Version:** `just check` passed. `daemon/src/` and `daemon/test/`: 207 of 208 targeted tests passed together; the remaining Usage assertion passed on a serial rerun of all nine tests in its file. `just lint`, both rendered prompts and the deslop comparison passed (zero findings).\n- A separate run found two pre-existing failures at `daemon/test/work/building/fixes/tasks-ci-fix-hand-push.test.ts:78` expecting unchanged facts in trimmed App replies. Task #35 covers those tests.\n- **Hand check:** Optional scratch Comment fix on `acme/api` #36. Pick a design, then check the short Owner review before approving. No App or native host changes.\n\n## Merge Danger\n\n**Door:** two-way\n\nNo schema change. The Daemon still reads earlier string requests.\n\n**Blast Radius:** fixes\n\nJoined Rebases and CI fixes wait for approval even when the Task’s own code did not change."
             },
-            "createdAt": "2026-12-14T16:12:43Z",
+            "createdAt": "2026-12-28T10:22:53Z",
             "state": "completed",
             "targetBranch": "main",
             "title": {
               "$type": "org.tangled.markup.markdown#inline",
-              "text": "docs(design): add the gauges note"
+              "text": "Check architecture approval in fixes and send joined fixes to short Owner review"
             },
-            "x-tngl-editor": "did:plc:nlzmjyfv6loqtxyzvdcznwgf"
+            "x-tngl-editor": "did:plc:pa6hwniwfxtdh6ryrrq26kkl"
           }
         }
       ]

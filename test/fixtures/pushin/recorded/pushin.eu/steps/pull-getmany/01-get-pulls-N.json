@@ -8,7 +8,7 @@
     "headers": {
       "x-ratelimit-limit": "5000",
       "x-ratelimit-remaining": "4990",
-      "x-ratelimit-reset": "1797285600",
+      "x-ratelimit-reset": "1798466400",
       "x-ratelimit-resource": "core"
     },
     "body": {
@@ -25,7 +25,7 @@
       "number": 1,
       "title": "test pr",
       "head": {
-        "sha": null,
+        "sha": "e8b817265b1b9d09b39dc569dd48a51102ead0d7",
         "ref": "test/pr"
       },
       "body": "here we go",

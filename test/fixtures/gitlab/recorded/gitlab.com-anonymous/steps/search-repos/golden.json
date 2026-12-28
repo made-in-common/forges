@@ -4,20 +4,21 @@
       "ref": {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "owner": "marcelopm240",
-        "name": "Ciclistas_Hopper",
-        "externalId": "90316496"
+        "owner": "redacharf",
+        "name": "trello-cli",
+        "externalId": "90827981"
       },
+      "description": "Cross-platform .NET 10 CLI for Trello operations",
       "defaultBranch": "main",
       "visibility": "public",
       "visibilityRaw": "public",
       "isFork": false,
       "isArchived": false,
       "topics": [],
-      "url": "https://gitlab.com/marcelopm240/Ciclistas_Hopper",
+      "url": "https://gitlab.com/redacharf/trello-cli",
       "cloneUrls": {
-        "https": "https://gitlab.com/marcelopm240/Ciclistas_Hopper.git",
-        "ssh": "git@gitlab.com:marcelopm240/Ciclistas_Hopper.git"
+        "https": "https://gitlab.com/redacharf/trello-cli.git",
+        "ssh": "git@gitlab.com:redacharf/trello-cli.git"
       },
       "createdAt": "<now>",
       "updatedAt": "<now>",
@@ -28,23 +29,23 @@
       "ref": {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "owner": "tehnate",
-        "name": "npu-king",
-        "externalId": "90316101"
+        "owner": "vvsw/vv-ansible-roles",
+        "name": "vv-role-x-stream-client",
+        "externalId": "90826767"
       },
-      "description": "Android NPU compute client — standalone device probe or worker for a BatchDaddy tracker.",
-      "defaultBranch": "master",
+      "description": "Ansible role + molecule for the piedpiper1 yt_stream daemon (env config: RTMP_URL/STREAM_KEY). Part of the fleet-wide IaC mandate: every device/host managed via ansible/molecule.",
+      "defaultBranch": "main",
       "visibility": "public",
       "visibilityRaw": "public",
       "isFork": false,
       "isArchived": false,
       "topics": [],
-      "url": "https://gitlab.com/tehnate/npu-king",
+      "url": "https://gitlab.com/vvsw/vv-ansible-roles/vv-role-x-stream-client",
       "cloneUrls": {
-        "https": "https://gitlab.com/tehnate/npu-king.git",
-        "ssh": "git@gitlab.com:tehnate/npu-king.git"
+        "https": "https://gitlab.com/vvsw/vv-ansible-roles/vv-role-x-stream-client.git",
+        "ssh": "git@gitlab.com:vvsw/vv-ansible-roles/vv-role-x-stream-client.git"
       },
-      "createdAt": "<now>",
+      "createdAt": "2026-12-28T12:21:13.007Z",
       "updatedAt": "<now>",
       "stars": 0,
       "forks": 0
@@ -53,33 +54,33 @@
       "ref": {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "owner": "tehnate",
-        "name": "EmailTheCode",
-        "externalId": "90316097"
+        "owner": "eaglercraft-sub-system",
+        "name": "clientsscanning",
+        "externalId": "90826497"
       },
-      "description": "Self-hosted, Resend-shaped transactional email API and Node.js client",
+      "description": "",
       "defaultBranch": "main",
       "visibility": "public",
       "visibilityRaw": "public",
       "isFork": false,
       "isArchived": false,
       "topics": [],
-      "url": "https://gitlab.com/tehnate/EmailTheCode",
+      "url": "https://gitlab.com/eaglercraft-sub-system/clientsscanning",
       "cloneUrls": {
-        "https": "https://gitlab.com/tehnate/EmailTheCode.git",
-        "ssh": "git@gitlab.com:tehnate/EmailTheCode.git"
+        "https": "https://gitlab.com/eaglercraft-sub-system/clientsscanning.git",
+        "ssh": "git@gitlab.com:eaglercraft-sub-system/clientsscanning.git"
       },
-      "createdAt": "<now>",
-      "updatedAt": "<now>",
+      "createdAt": "2026-12-28T12:12:34.210Z",
+      "updatedAt": "2026-12-28T12:12:51.508Z",
       "stars": 0,
       "forks": 0
     }
   ],
   "cursor": {
     "nextUrl": "https://gitlab.com/api/v4/projects?imported=false&include_hidden=false&membership=false&order_by=created_at&owned=false&page=2&per_page=3&repository_checksum_failed=false&search=cli&simple=false&sort=desc&starred=false&statistics=false&wiki_checksum_failed=false&with_custom_attributes=false&with_issues_enabled=false&with_merge_requests_enabled=false",
-    "etag": "W/\"8cce650b969a89f769487cbdb113e7b1\""
+    "etag": "W/\"a3c0816a48890ce46fd7337f4b1f3cad\""
   },
-  "etag": "W/\"8cce650b969a89f769487cbdb113e7b1\"",
+  "etag": "W/\"a3c0816a48890ce46fd7337f4b1f3cad\"",
   "rateLimit": {
     "limit": 500,
     "remaining": 428,

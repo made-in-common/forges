@@ -8,7 +8,7 @@
       "owner": "gitlab-org",
       "name": "cli"
     },
-    "id": "18968537871",
+    "id": "19354425721",
     "run": {
       "forge": "gitlab",
       "instance": "gitlab.com",
@@ -18,12 +18,14 @@
         "owner": "gitlab-org",
         "name": "cli"
       },
-      "id": "3198538964"
+      "id": "3255110537"
     }
   },
-  "name": "review-docs-cleanup",
-  "state": "neutral",
-  "stateRaw": "manual",
-  "stage": "review",
-  "url": "https://gitlab.com/gitlab-org/cli/-/jobs/18968537871"
+  "name": "workload",
+  "state": "success",
+  "stateRaw": "success",
+  "stage": "build",
+  "url": "https://gitlab.com/gitlab-org/cli/-/jobs/19354425721",
+  "startedAt": "2026-12-28T10:08:31.739Z",
+  "completedAt": "2026-12-28T10:09:41.560Z"
 }

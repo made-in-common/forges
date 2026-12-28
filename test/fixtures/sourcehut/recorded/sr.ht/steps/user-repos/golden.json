@@ -5,6 +5,32 @@
         "forge": "sourcehut",
         "instance": "sr.ht",
         "owner": "~bitfehler",
+        "name": "anemos-initramfs"
+      },
+      "description": "Anemos deployment initramfs",
+      "defaultBranch": "master",
+      "visibility": "public",
+      "visibilityRaw": "PUBLIC",
+      "isFork": false,
+      "isArchived": false,
+      "topics": [],
+      "url": "https://git.sr.ht/~bitfehler/anemos-initramfs",
+      "createdAt": "2023-03-07T09:31:27.374Z",
+      "updatedAt": "2026-12-27T20:35:14.090Z",
+      "owner": {
+        "forge": "sourcehut",
+        "instance": "sr.ht",
+        "login": "~bitfehler",
+        "id": "23515",
+        "url": "https://meta.sr.ht/~bitfehler",
+        "isBotHint": false
+      }
+    },
+    {
+      "ref": {
+        "forge": "sourcehut",
+        "instance": "sr.ht",
+        "owner": "~bitfehler",
         "name": "waylend"
       },
       "description": "A calm and simple logout menu",
@@ -51,35 +77,9 @@
         "url": "https://meta.sr.ht/~bitfehler",
         "isBotHint": false
       }
-    },
-    {
-      "ref": {
-        "forge": "sourcehut",
-        "instance": "sr.ht",
-        "owner": "~bitfehler",
-        "name": "dmos"
-      },
-      "description": "Djot HTML renderer with advanced features",
-      "defaultBranch": "master",
-      "visibility": "public",
-      "visibilityRaw": "PUBLIC",
-      "isFork": false,
-      "isArchived": false,
-      "topics": [],
-      "url": "https://git.sr.ht/~bitfehler/dmos",
-      "createdAt": "2024-04-04T20:34:13.199Z",
-      "updatedAt": "2026-10-23T12:03:13.875Z",
-      "owner": {
-        "forge": "sourcehut",
-        "instance": "sr.ht",
-        "login": "~bitfehler",
-        "id": "23515",
-        "url": "https://meta.sr.ht/~bitfehler",
-        "isBotHint": false
-      }
     }
   ],
   "cursor": {
-    "token": "gAAAAABrFtOOMUJyfgZoQouKDT4qaRix71F7gT6RPEaFmbXzbTQctWDLF55NdQugjKrxB35IJLsukF9pFn_C5FZBaVuLIFmcRkgS54PnYXBC9VvLeVIvosg9ZfFEwBLnidSoyG8oh3dlzShOPDfs97nNCzAAAN8GLA=="
+    "token": "gAAAAABrMmKUUR-KtkQ9B7anXpjIZ61sJWpdnrYldGSPoQuAXaMRRdaebnbw3dC1LPbTV2HSBB11Qvs6OPsErJg5Bc9Vq-XL2XoYUqPG3B-gTar4wYAPyKpcfCkNxGIxkj2TVx4suVngA2FQLF0FJu5EB1Ghljvmxw=="
   }
 }

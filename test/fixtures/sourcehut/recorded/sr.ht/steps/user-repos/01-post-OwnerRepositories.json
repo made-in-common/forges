@@ -17,8 +17,32 @@
       "data": {
         "user": {
           "repositories": {
-            "cursor": "gAAAAABrFtOOMUJyfgZoQouKDT4qaRix71F7gT6RPEaFmbXzbTQctWDLF55NdQugjKrxB35IJLsukF9pFn_C5FZBaVuLIFmcRkgS54PnYXBC9VvLeVIvosg9ZfFEwBLnidSoyG8oh3dlzShOPDfs97nNCzAAAN8GLA==",
+            "cursor": "gAAAAABrMmKUUR-KtkQ9B7anXpjIZ61sJWpdnrYldGSPoQuAXaMRRdaebnbw3dC1LPbTV2HSBB11Qvs6OPsErJg5Bc9Vq-XL2XoYUqPG3B-gTar4wYAPyKpcfCkNxGIxkj2TVx4suVngA2FQLF0FJu5EB1Ghljvmxw==",
             "results": [
+              {
+                "id": 282407,
+                "rid": "06dy9xv7txwhk3g754dyp4058r",
+                "created": "2023-03-07T09:31:27.37496Z",
+                "updated": "2026-12-27T20:35:14.090394Z",
+                "owner": {
+                  "canonicalName": "~bitfehler",
+                  "id": 23515,
+                  "updated": "2026-03-16T09:23:49.545673Z",
+                  "username": "bitfehler",
+                  "email": "redacted@example.invalid",
+                  "url": "https://bitfehler.net",
+                  "location": "Orion arm.",
+                  "bio": "I turn computers on and off. Sometimes also this one."
+                },
+                "name": "anemos-initramfs",
+                "description": "Anemos deployment initramfs",
+                "visibility": "PUBLIC",
+                "HEAD": {
+                  "name": "refs/heads/master",
+                  "target": "2cc49ec72d0c09671f3eba19917c3c431a099804"
+                },
+                "access": "RO"
+              },
               {
                 "id": 510475,
                 "rid": "06dy9xv8r5y413jdf55384h85w",
@@ -64,30 +88,6 @@
                 "HEAD": {
                   "name": "refs/heads/master",
                   "target": "5b9222b1a9e8ee4bbd1d30a930c1ac28297187f4"
-                },
-                "access": "RO"
-              },
-              {
-                "id": 445054,
-                "rid": "06dy9xvcrnzdd0d85g2abj5m8r",
-                "created": "2024-04-04T20:34:13.199648Z",
-                "updated": "2026-10-23T12:03:13.87575Z",
-                "owner": {
-                  "canonicalName": "~bitfehler",
-                  "id": 23515,
-                  "updated": "2026-03-16T09:23:49.545673Z",
-                  "username": "bitfehler",
-                  "email": "redacted@example.invalid",
-                  "url": "https://bitfehler.net",
-                  "location": "Orion arm.",
-                  "bio": "I turn computers on and off. Sometimes also this one."
-                },
-                "name": "dmos",
-                "description": "Djot HTML renderer with advanced features",
-                "visibility": "PUBLIC",
-                "HEAD": {
-                  "name": "refs/heads/master",
-                  "target": "79a1cc834f775cbd77aed7b49273e006b833a9a1"
                 },
                 "access": "RO"
               }

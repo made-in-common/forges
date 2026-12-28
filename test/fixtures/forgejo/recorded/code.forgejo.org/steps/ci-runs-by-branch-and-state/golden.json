@@ -10,30 +10,65 @@
           "owner": "forgejo",
           "name": "runner"
         },
-        "id": "204846"
+        "id": "206607"
       },
-      "name": "example-lxc-systemd.yml",
+      "name": "test-multi-platform.yml",
       "state": "failure",
       "stateRaw": "failure",
-      "number": "24772",
-      "eventRaw": "push",
+      "number": "25051",
+      "eventRaw": "schedule",
       "branch": "main",
-      "sha": "e5c5a19665648550c01eec099e030e2dba4c3a69",
-      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24772",
+      "sha": "4f3b42cb48380209b271ac65cdc8377925d4d690",
+      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/25051",
       "actor": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
-        "login": "mfenniak",
-        "id": "1324",
-        "name": "Mathieu Fenniak",
-        "avatarUrl": "https://code.forgejo.org/avatars/02690dbc4a237b1617d46226d6132729cd0a2534d161edd6f7788708b68654c8",
-        "url": "https://code.forgejo.org/mfenniak",
+        "login": "forgejo-actions",
+        "id": "-2",
+        "name": "Forgejo Actions",
+        "avatarUrl": "https://code.forgejo.org/assets/img/avatar_default.png",
+        "url": "https://code.forgejo.org/forgejo-actions",
+        "typeRaw": "user",
+        "isBotHint": true
+      },
+      "createdAt": "2026-12-25T12:00:21.000Z",
+      "startedAt": "2026-12-25T12:00:36.000Z",
+      "completedAt": "2026-12-25T13:02:28.000Z"
+    },
+    {
+      "ref": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "code.forgejo.org",
+          "owner": "forgejo",
+          "name": "runner"
+        },
+        "id": "206464"
+      },
+      "name": "cascade-forgejo.yml",
+      "state": "failure",
+      "stateRaw": "failure",
+      "number": "25032",
+      "eventRaw": "push",
+      "branch": "main",
+      "sha": "4f3b42cb48380209b271ac65cdc8377925d4d690",
+      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/25032",
+      "actor": {
+        "forge": "forgejo",
+        "instance": "code.forgejo.org",
+        "login": "aahlenst",
+        "id": "1580",
+        "name": "Andreas Ahlenstorf",
+        "avatarUrl": "https://code.forgejo.org/avatars/5d71ade99e3af4a5a8754763e636be96c46044cd6bad6d1a16762e3116ec1542",
+        "url": "https://code.forgejo.org/aahlenst",
         "typeRaw": "user",
         "isBotHint": false
       },
-      "createdAt": "2026-12-12T01:52:36.000Z",
-      "startedAt": "2026-12-12T01:52:37.000Z",
-      "completedAt": "2026-12-12T02:04:25.000Z"
+      "createdAt": "2026-12-24T14:17:06.000Z",
+      "startedAt": "2026-12-24T14:17:07.000Z",
+      "completedAt": "2026-12-24T14:20:58.000Z"
     },
     {
       "ref": {
@@ -45,68 +80,33 @@
           "owner": "forgejo",
           "name": "runner"
         },
-        "id": "204770"
+        "id": "206073"
       },
-      "name": "test-multi-platform.yml",
+      "name": "cascade-forgejo.yml",
       "state": "failure",
       "stateRaw": "failure",
-      "number": "24756",
-      "eventRaw": "schedule",
+      "number": "24962",
+      "eventRaw": "push",
       "branch": "main",
-      "sha": "9de539783766c849062fbe31e62f578ef8e63333",
-      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24756",
+      "sha": "b4ddf3b7a0dd4f5b645be252406f97f1cc5843a1",
+      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24962",
       "actor": {
         "forge": "forgejo",
         "instance": "code.forgejo.org",
-        "login": "forgejo-actions",
-        "id": "-2",
-        "name": "Forgejo Actions",
-        "avatarUrl": "https://code.forgejo.org/assets/img/avatar_default.png",
-        "url": "https://code.forgejo.org/forgejo-actions",
+        "login": "aahlenst",
+        "id": "1580",
+        "name": "Andreas Ahlenstorf",
+        "avatarUrl": "https://code.forgejo.org/avatars/5d71ade99e3af4a5a8754763e636be96c46044cd6bad6d1a16762e3116ec1542",
+        "url": "https://code.forgejo.org/aahlenst",
         "typeRaw": "user",
-        "isBotHint": true
+        "isBotHint": false
       },
-      "createdAt": "2026-12-11T12:00:24.000Z",
-      "startedAt": "2026-12-11T12:00:34.000Z",
-      "completedAt": "2026-12-11T12:58:47.000Z"
-    },
-    {
-      "ref": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "repo": {
-          "forge": "forgejo",
-          "instance": "code.forgejo.org",
-          "owner": "forgejo",
-          "name": "runner"
-        },
-        "id": "203835"
-      },
-      "name": "test-multi-platform.yml",
-      "state": "failure",
-      "stateRaw": "failure",
-      "number": "24711",
-      "eventRaw": "schedule",
-      "branch": "main",
-      "sha": "9de539783766c849062fbe31e62f578ef8e63333",
-      "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24711",
-      "actor": {
-        "forge": "forgejo",
-        "instance": "code.forgejo.org",
-        "login": "forgejo-actions",
-        "id": "-2",
-        "name": "Forgejo Actions",
-        "avatarUrl": "https://code.forgejo.org/assets/img/avatar_default.png",
-        "url": "https://code.forgejo.org/forgejo-actions",
-        "typeRaw": "user",
-        "isBotHint": true
-      },
-      "createdAt": "2026-12-04T12:00:34.000Z",
-      "startedAt": "2026-12-04T12:00:45.000Z",
-      "completedAt": "2026-12-04T13:00:03.000Z"
+      "createdAt": "2026-12-21T14:34:20.000Z",
+      "startedAt": "2026-12-21T14:34:21.000Z",
+      "completedAt": "2026-12-21T15:31:32.000Z"
     }
   ],
-  "total": 1012,
+  "total": 1024,
   "cursor": {
     "nextUrl": "https://code.forgejo.org/api/v1/repos/forgejo/runner/actions/runs?status=failure&status=cancelled&ref=refs%2Fheads%2Fmain&page=2&limit=3"
   }

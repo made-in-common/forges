@@ -1,22 +1,22 @@
 {
   "items": [
     {
-      "name": "renovate/forgejo-github.com-huandu-xstrings-1.x",
-      "sha": "d852a6d70299d2c2e9c22934357ee69be70f247b",
+      "name": "renovate/forgejo-webpack-cli-8.x",
+      "sha": "b29206a2229c4711a1a478077c3ac2f7800804a1",
       "isProtected": false
     },
     {
-      "name": "renovate/forgejo-github.com-ulikunitz-xz-0.x",
-      "sha": "21d6a9c7f7823db6a725313d51b045a8e525e3a0",
+      "name": "renovate/forgejo-webpack-5.x",
+      "sha": "5f596e9c00adc998d7a35ea532e83767cae0591c",
       "isProtected": false
     },
     {
-      "name": "forgejo",
-      "sha": "764c11b45e8ea13965507a581094dbd9193449f4",
-      "isProtected": true
+      "name": "renovate/forgejo-github.com-go-co-op-gocron-v2-2.x",
+      "sha": "b6521f98fce6a69f9f93845a0c00593e01b2b6a6",
+      "isProtected": false
     }
   ],
-  "total": 30,
+  "total": 32,
   "cursor": {
     "nextUrl": "https://codeberg.org/api/v1/repos/forgejo/forgejo/branches?limit=3&page=2"
   },

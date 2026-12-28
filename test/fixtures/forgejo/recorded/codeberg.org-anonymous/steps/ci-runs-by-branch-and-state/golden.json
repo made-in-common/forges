@@ -10,49 +10,16 @@
           "owner": "forgejo",
           "name": "forgejo"
         },
-        "id": "9661073"
+        "id": "10136207"
       },
-      "name": "testing.yml",
+      "name": "release-notes-assistant-milestones.yml",
       "state": "failure",
       "stateRaw": "failure",
-      "number": "227300",
-      "eventRaw": "push",
-      "branch": "forgejo",
-      "sha": "764c11b45e8ea13965507a581094dbd9193449f4",
-      "url": "https://codeberg.org/forgejo/forgejo/actions/runs/227300",
-      "actor": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "login": "Gusted",
-        "id": "26734",
-        "avatarUrl": "https://codeberg.org/avatars/44a59264e976fa585ed9f0a92abad9d7",
-        "url": "https://codeberg.org/Gusted",
-        "isBotHint": false
-      },
-      "createdAt": "2026-12-14T00:42:19.000Z",
-      "startedAt": "2026-12-14T00:49:03.000Z",
-      "completedAt": "2026-12-14T03:00:42.000Z"
-    },
-    {
-      "ref": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "repo": {
-          "forge": "forgejo",
-          "instance": "codeberg.org",
-          "owner": "forgejo",
-          "name": "forgejo"
-        },
-        "id": "9659030"
-      },
-      "name": "mirror.yml",
-      "state": "failure",
-      "stateRaw": "failure",
-      "number": "227262",
+      "number": "232055",
       "eventRaw": "schedule",
       "branch": "forgejo",
-      "sha": "1cb4c79d401e3c89c6b9807abe32388a776a3933",
-      "url": "https://codeberg.org/forgejo/forgejo/actions/runs/227262",
+      "sha": "3371d3432446bdf543d64787ef8f235f0d966f35",
+      "url": "https://codeberg.org/forgejo/forgejo/actions/runs/232055",
       "actor": {
         "forge": "forgejo",
         "instance": "codeberg.org",
@@ -63,9 +30,9 @@
         "url": "https://codeberg.org/forgejo-actions",
         "isBotHint": true
       },
-      "createdAt": "2026-12-14T00:00:19.000Z",
-      "startedAt": "2026-12-14T00:00:33.000Z",
-      "completedAt": "2026-12-14T00:02:41.000Z"
+      "createdAt": "2026-12-28T00:01:01.000Z",
+      "startedAt": "2026-12-28T00:01:27.000Z",
+      "completedAt": "2026-12-28T00:02:44.000Z"
     },
     {
       "ref": {
@@ -77,16 +44,16 @@
           "owner": "forgejo",
           "name": "forgejo"
         },
-        "id": "9638780"
+        "id": "10125872"
       },
       "name": "testing.yml",
       "state": "failure",
-      "stateRaw": "failure",
-      "number": "227117",
+      "stateRaw": "cancelled",
+      "number": "231950",
       "eventRaw": "push",
       "branch": "forgejo",
-      "sha": "9e3d54c5a42f6978b78571683a03cc41fdc88cad",
-      "url": "https://codeberg.org/forgejo/forgejo/actions/runs/227117",
+      "sha": "ec30922ac5e13f801b3f93767462d830669bd220",
+      "url": "https://codeberg.org/forgejo/forgejo/actions/runs/231950",
       "actor": {
         "forge": "forgejo",
         "instance": "codeberg.org",
@@ -96,12 +63,46 @@
         "url": "https://codeberg.org/Gusted",
         "isBotHint": false
       },
-      "createdAt": "2026-12-13T08:49:24.000Z",
-      "startedAt": "2026-12-13T08:51:02.000Z",
-      "completedAt": "2026-12-13T10:15:25.000Z"
+      "createdAt": "2026-12-27T16:34:39.000Z",
+      "startedAt": "2026-12-27T16:34:58.000Z",
+      "completedAt": "2026-12-27T17:36:50.000Z"
+    },
+    {
+      "ref": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "owner": "forgejo",
+          "name": "forgejo"
+        },
+        "id": "10109978"
+      },
+      "name": "testing.yml",
+      "state": "failure",
+      "stateRaw": "cancelled",
+      "number": "231785",
+      "eventRaw": "push",
+      "branch": "forgejo",
+      "sha": "14c8894c8b03a6ba9cca2dbc4747b21840d7dbdb",
+      "url": "https://codeberg.org/forgejo/forgejo/actions/runs/231785",
+      "actor": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "login": "mfenniak",
+        "id": "222642",
+        "name": "Mathieu Fenniak",
+        "avatarUrl": "https://codeberg.org/avatars/561ee781e72bbbfd2865db7b4ba4fbf50f64da3d3cb0f4e1897b6da25224a2a7",
+        "url": "https://codeberg.org/mfenniak",
+        "isBotHint": false
+      },
+      "createdAt": "2026-12-27T04:53:23.000Z",
+      "startedAt": "2026-12-27T04:57:28.000Z",
+      "completedAt": "2026-12-27T05:12:51.000Z"
     }
   ],
-  "total": 2867,
+  "total": 2934,
   "cursor": {
     "nextUrl": "https://codeberg.org/api/v1/repos/forgejo/forgejo/actions/runs?status=failure&status=cancelled&ref=refs%2Fheads%2Fforgejo&page=2&limit=3"
   },

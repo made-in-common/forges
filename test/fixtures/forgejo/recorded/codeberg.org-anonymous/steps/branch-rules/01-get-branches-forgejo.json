@@ -12,9 +12,9 @@
     "body": {
       "name": "forgejo",
       "commit": {
-        "id": "764c11b45e8ea13965507a581094dbd9193449f4",
-        "message": "Update dependency @codemirror/view to v6.44.3 (forgejo) (#15659)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15659\nReviewed-by: Gusted <redacted@example.invalid>\n",
-        "url": "https://codeberg.org/forgejo/forgejo/commit/764c11b45e8ea13965507a581094dbd9193449f4",
+        "id": "3371d3432446bdf543d64787ef8f235f0d966f35",
+        "message": "Update dependency webpack-cli to v7.3.3 (forgejo) (#15843)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15843\nReviewed-by: Gusted <redacted@example.invalid>\n",
+        "url": "https://codeberg.org/forgejo/forgejo/commit/3371d3432446bdf543d64787ef8f235f0d966f35",
         "author": {
           "name": "Renovate Bot",
           "email": "redacted@example.invalid",
@@ -32,7 +32,7 @@
           "signer": null,
           "payload": ""
         },
-        "timestamp": "2026-12-14T01:42:10+01:00",
+        "timestamp": "2026-12-27T18:36:42+01:00",
         "added": null,
         "removed": null,
         "modified": null

@@ -1,5 +1,5 @@
 {
-  "base": "6b56ea956b7ce429fb0edf79947fe3d8b706761c",
+  "base": "70c462c39ea3c987b411078d3b56e59cc9632213",
   "head": "forgejo",
   "aheadBy": 4,
   "commits": [
@@ -13,10 +13,10 @@
           "owner": "forgejo",
           "name": "forgejo"
         },
-        "sha": "764c11b45e8ea13965507a581094dbd9193449f4"
+        "sha": "3371d3432446bdf543d64787ef8f235f0d966f35"
       },
-      "sha": "764c11b45e8ea13965507a581094dbd9193449f4",
-      "message": "Update dependency @codemirror/view to v6.44.3 (forgejo) (#15659)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15659\nReviewed-by: Gusted <redacted@example.invalid>\n",
+      "sha": "3371d3432446bdf543d64787ef8f235f0d966f35",
+      "message": "Update dependency webpack-cli to v7.3.3 (forgejo) (#15843)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15843\nReviewed-by: Gusted <redacted@example.invalid>\n",
       "author": {
         "actor": {
           "forge": "forgejo",
@@ -29,7 +29,7 @@
         },
         "name": "Renovate Bot",
         "email": "redacted@example.invalid",
-        "date": "2026-12-14T00:42:10.000Z"
+        "date": "2026-12-27T17:36:42.000Z"
       },
       "committer": {
         "actor": {
@@ -43,16 +43,16 @@
         },
         "name": "Gusted",
         "email": "redacted@example.invalid",
-        "date": "2026-12-14T00:42:10.000Z"
+        "date": "2026-12-27T17:36:42.000Z"
       },
       "parents": [
-        "1cb4c79d401e3c89c6b9807abe32388a776a3933"
+        "ec30922ac5e13f801b3f93767462d830669bd220"
       ],
-      "url": "https://codeberg.org/forgejo/forgejo/commit/764c11b45e8ea13965507a581094dbd9193449f4",
+      "url": "https://codeberg.org/forgejo/forgejo/commit/3371d3432446bdf543d64787ef8f235f0d966f35",
       "stats": {
-        "additions": 5,
-        "deletions": 5,
-        "total": 10
+        "additions": 24,
+        "deletions": 128,
+        "total": 152
       }
     },
     {
@@ -65,23 +65,23 @@
           "owner": "forgejo",
           "name": "forgejo"
         },
-        "sha": "1cb4c79d401e3c89c6b9807abe32388a776a3933"
+        "sha": "ec30922ac5e13f801b3f93767462d830669bd220"
       },
-      "sha": "1cb4c79d401e3c89c6b9807abe32388a776a3933",
-      "message": "Update module github.com/go-openapi/spec to v1.0.3 (forgejo) (#15652)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15652\nReviewed-by: Gusted <redacted@example.invalid>\n",
+      "sha": "ec30922ac5e13f801b3f93767462d830669bd220",
+      "message": "fix: get panic free commit summary and message for cherry-pick (#15830)\n\nThere's not a guarantee that the commit message will contain a newline.\nResolves forgejo/forgejo#10412\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15830\nReviewed-by: Andreas Ahlenstorf <redacted@example.invalid>\n",
       "author": {
         "actor": {
           "forge": "forgejo",
           "instance": "codeberg.org",
-          "login": "viceice-bot",
-          "id": "141082",
-          "avatarUrl": "https://codeberg.org/avatars/b25a3a294c6f5514eb9f56b9c808425d05578e5f414b0d36ac88ade50e166d02",
-          "url": "https://codeberg.org/viceice-bot",
+          "login": "Gusted",
+          "id": "26734",
+          "avatarUrl": "https://codeberg.org/avatars/44a59264e976fa585ed9f0a92abad9d7",
+          "url": "https://codeberg.org/Gusted",
           "isBotHint": false
         },
-        "name": "Renovate Bot",
+        "name": "Gusted",
         "email": "redacted@example.invalid",
-        "date": "2026-12-13T17:22:40.000Z"
+        "date": "2026-12-27T16:34:30.000Z"
       },
       "committer": {
         "actor": {
@@ -95,16 +95,16 @@
         },
         "name": "Gusted",
         "email": "redacted@example.invalid",
-        "date": "2026-12-13T17:22:40.000Z"
+        "date": "2026-12-27T16:34:30.000Z"
       },
       "parents": [
-        "9e3d54c5a42f6978b78571683a03cc41fdc88cad"
+        "4fa5a3f940ba8234c370360c2888e870099bdde2"
       ],
-      "url": "https://codeberg.org/forgejo/forgejo/commit/1cb4c79d401e3c89c6b9807abe32388a776a3933",
+      "url": "https://codeberg.org/forgejo/forgejo/commit/ec30922ac5e13f801b3f93767462d830669bd220",
       "stats": {
-        "additions": 45,
-        "deletions": 39,
-        "total": 84
+        "additions": 31,
+        "deletions": 3,
+        "total": 34
       }
     }
   ],

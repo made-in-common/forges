@@ -10,7 +10,7 @@
           "owner": "forgejo",
           "name": "forgejo"
         },
-        "id": "17800880",
+        "id": "18619922",
         "run": {
           "forge": "forgejo",
           "instance": "codeberg.org",
@@ -20,13 +20,321 @@
             "owner": "forgejo",
             "name": "forgejo"
           },
-          "id": "9696536"
+          "id": "10147934"
         }
       },
-      "name": "merge-conditions",
-      "state": "success",
-      "stateRaw": "success",
-      "url": "https://codeberg.org/forgejo/forgejo/actions/runs/227595/jobs/0/attempt/1"
+      "name": "backend-checks",
+      "state": "pending",
+      "stateRaw": "blocked",
+      "url": "https://codeberg.org/forgejo/forgejo/actions/runs/232162/jobs/0/attempt/1"
+    },
+    {
+      "ref": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "owner": "forgejo",
+          "name": "forgejo"
+        },
+        "id": "18619925",
+        "run": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "repo": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "owner": "forgejo",
+            "name": "forgejo"
+          },
+          "id": "10147934"
+        }
+      },
+      "name": "frontend-checks",
+      "state": "pending",
+      "stateRaw": "blocked",
+      "url": "https://codeberg.org/forgejo/forgejo/actions/runs/232162/jobs/1/attempt/1"
+    },
+    {
+      "ref": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "owner": "forgejo",
+          "name": "forgejo"
+        },
+        "id": "18619928",
+        "run": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "repo": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "owner": "forgejo",
+            "name": "forgejo"
+          },
+          "id": "10147934"
+        }
+      },
+      "name": "test-unit",
+      "state": "pending",
+      "stateRaw": "blocked",
+      "url": "https://codeberg.org/forgejo/forgejo/actions/runs/232162/jobs/2/attempt/1"
+    },
+    {
+      "ref": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "owner": "forgejo",
+          "name": "forgejo"
+        },
+        "id": "18619931",
+        "run": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "repo": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "owner": "forgejo",
+            "name": "forgejo"
+          },
+          "id": "10147934"
+        }
+      },
+      "name": "test-e2e",
+      "state": "pending",
+      "stateRaw": "blocked",
+      "url": "https://codeberg.org/forgejo/forgejo/actions/runs/232162/jobs/3/attempt/1"
+    },
+    {
+      "ref": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "owner": "forgejo",
+          "name": "forgejo"
+        },
+        "id": "18619934",
+        "run": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "repo": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "owner": "forgejo",
+            "name": "forgejo"
+          },
+          "id": "10147934"
+        }
+      },
+      "name": "test-remote-cacher (redis)",
+      "state": "pending",
+      "stateRaw": "blocked",
+      "url": "https://codeberg.org/forgejo/forgejo/actions/runs/232162/jobs/4/attempt/1"
+    },
+    {
+      "ref": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "owner": "forgejo",
+          "name": "forgejo"
+        },
+        "id": "18619937",
+        "run": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "repo": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "owner": "forgejo",
+            "name": "forgejo"
+          },
+          "id": "10147934"
+        }
+      },
+      "name": "test-remote-cacher (valkey)",
+      "state": "pending",
+      "stateRaw": "blocked",
+      "url": "https://codeberg.org/forgejo/forgejo/actions/runs/232162/jobs/5/attempt/1"
+    },
+    {
+      "ref": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "owner": "forgejo",
+          "name": "forgejo"
+        },
+        "id": "18619940",
+        "run": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "repo": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "owner": "forgejo",
+            "name": "forgejo"
+          },
+          "id": "10147934"
+        }
+      },
+      "name": "test-remote-cacher (garnet)",
+      "state": "pending",
+      "stateRaw": "blocked",
+      "url": "https://codeberg.org/forgejo/forgejo/actions/runs/232162/jobs/6/attempt/1"
+    },
+    {
+      "ref": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "owner": "forgejo",
+          "name": "forgejo"
+        },
+        "id": "18619943",
+        "run": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "repo": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "owner": "forgejo",
+            "name": "forgejo"
+          },
+          "id": "10147934"
+        }
+      },
+      "name": "test-mysql",
+      "state": "pending",
+      "stateRaw": "blocked",
+      "url": "https://codeberg.org/forgejo/forgejo/actions/runs/232162/jobs/7/attempt/1"
+    },
+    {
+      "ref": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "owner": "forgejo",
+          "name": "forgejo"
+        },
+        "id": "18619946",
+        "run": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "repo": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "owner": "forgejo",
+            "name": "forgejo"
+          },
+          "id": "10147934"
+        }
+      },
+      "name": "test-pgsql",
+      "state": "pending",
+      "stateRaw": "blocked",
+      "url": "https://codeberg.org/forgejo/forgejo/actions/runs/232162/jobs/8/attempt/1"
+    },
+    {
+      "ref": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "owner": "forgejo",
+          "name": "forgejo"
+        },
+        "id": "18619949",
+        "run": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "repo": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "owner": "forgejo",
+            "name": "forgejo"
+          },
+          "id": "10147934"
+        }
+      },
+      "name": "test-sqlite",
+      "state": "pending",
+      "stateRaw": "blocked",
+      "url": "https://codeberg.org/forgejo/forgejo/actions/runs/232162/jobs/9/attempt/1"
+    },
+    {
+      "ref": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "owner": "forgejo",
+          "name": "forgejo"
+        },
+        "id": "18619952",
+        "run": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "repo": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "owner": "forgejo",
+            "name": "forgejo"
+          },
+          "id": "10147934"
+        }
+      },
+      "name": "coverage",
+      "state": "pending",
+      "stateRaw": "blocked",
+      "url": "https://codeberg.org/forgejo/forgejo/actions/runs/232162/jobs/10/attempt/1"
+    },
+    {
+      "ref": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "owner": "forgejo",
+          "name": "forgejo"
+        },
+        "id": "18619955",
+        "run": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "repo": {
+            "forge": "forgejo",
+            "instance": "codeberg.org",
+            "owner": "forgejo",
+            "name": "forgejo"
+          },
+          "id": "10147934"
+        }
+      },
+      "name": "semgrep/ci",
+      "state": "pending",
+      "stateRaw": "blocked",
+      "url": "https://codeberg.org/forgejo/forgejo/actions/runs/232162/jobs/11/attempt/1"
     }
   ]
 }

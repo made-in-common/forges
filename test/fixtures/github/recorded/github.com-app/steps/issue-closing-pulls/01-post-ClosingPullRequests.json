@@ -15,8 +15,8 @@
     "status": 200,
     "headers": {
       "x-ratelimit-limit": "5000",
-      "x-ratelimit-remaining": "4998",
-      "x-ratelimit-reset": "1797286144",
+      "x-ratelimit-remaining": "4992",
+      "x-ratelimit-reset": "1798467780",
       "x-ratelimit-resource": "graphql"
     },
     "body": {
@@ -123,7 +123,7 @@
                           "statusCheckRollup": {
                             "state": "SUCCESS",
                             "contexts": {
-                              "totalCount": 8,
+                              "totalCount": 7,
                               "checkRunCountsByState": [
                                 {
                                   "state": "ACTION_REQUIRED",
@@ -201,7 +201,7 @@
                                 },
                                 {
                                   "state": "SUCCESS",
-                                  "count": 1
+                                  "count": 0
                                 }
                               ]
                             }

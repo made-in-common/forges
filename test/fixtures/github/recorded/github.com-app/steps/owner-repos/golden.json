@@ -21,8 +21,8 @@
         "ssh": "git@github.com:h3js/h3.git"
       },
       "createdAt": "2020-11-17T14:15:44.000Z",
-      "updatedAt": "<now>",
-      "pushedAt": "2026-12-11T12:23:54.000Z",
+      "updatedAt": "2026-12-25T20:22:37.000Z",
+      "pushedAt": "2026-12-18T23:22:15.000Z",
       "owner": {
         "forge": "github",
         "instance": "github.com",
@@ -37,7 +37,7 @@
       "homepage": "https://h3.dev",
       "licence": "MIT",
       "stars": 5629,
-      "forks": 439,
+      "forks": 468,
       "features": {
         "issues": true,
         "pullRequests": true,
@@ -75,8 +75,8 @@
         "ssh": "git@github.com:h3js/srvx.git"
       },
       "createdAt": "2024-09-16T20:20:41.000Z",
-      "updatedAt": "2026-12-13T15:16:19.000Z",
-      "pushedAt": "2026-12-11T14:01:24.000Z",
+      "updatedAt": "2026-12-23T23:56:21.000Z",
+      "pushedAt": "2026-12-22T18:57:45.000Z",
       "owner": {
         "forge": "github",
         "instance": "github.com",
@@ -90,8 +90,8 @@
       "language": "TypeScript",
       "homepage": "https://srvx.h3.dev",
       "licence": "MIT",
-      "stars": 895,
-      "forks": 81,
+      "stars": 894,
+      "forks": 90,
       "features": {
         "issues": true,
         "pullRequests": true,
@@ -113,24 +113,24 @@
         "forge": "github",
         "instance": "github.com",
         "owner": "h3js",
-        "name": "rou3",
-        "externalId": "431651080"
+        "name": "crossws",
+        "externalId": "728445691"
       },
-      "description": "🌳 Lightweight and fast rou(ter) for JavaScript",
+      "description": "🔌   Cross-platform WebSocket Servers for Node.js, Deno, Bun and Cloudflare Workers.",
       "defaultBranch": "main",
       "visibility": "public",
       "visibilityRaw": "public",
       "isFork": false,
       "isArchived": false,
       "topics": [],
-      "url": "https://github.com/h3js/rou3",
+      "url": "https://github.com/h3js/crossws",
       "cloneUrls": {
-        "https": "https://github.com/h3js/rou3.git",
-        "ssh": "git@github.com:h3js/rou3.git"
+        "https": "https://github.com/h3js/crossws.git",
+        "ssh": "git@github.com:h3js/crossws.git"
       },
-      "createdAt": "2021-11-24T23:02:09.000Z",
-      "updatedAt": "2026-12-12T09:10:17.000Z",
-      "pushedAt": "2026-10-03T10:07:23.000Z",
+      "createdAt": "2023-12-07T00:41:31.000Z",
+      "updatedAt": "2026-12-23T16:54:10.000Z",
+      "pushedAt": "2026-12-16T23:09:08.000Z",
       "owner": {
         "forge": "github",
         "instance": "github.com",
@@ -142,14 +142,14 @@
         "isBotHint": false
       },
       "language": "TypeScript",
-      "licence": "MIT",
-      "stars": 764,
-      "forks": 50,
+      "homepage": "https://crossws.h3.dev",
+      "stars": 746,
+      "forks": 53,
       "features": {
         "issues": true,
         "pullRequests": true,
         "discussions": false,
-        "wiki": true,
+        "wiki": false,
         "projects": true,
         "releases": true
       },
@@ -165,9 +165,9 @@
   "total": 9,
   "cursor": {
     "nextUrl": "https://api.github.com/user/208435796/repos?type=owner&sort=updated&per_page=3&page=2",
-    "etag": "W/\"06baf24f141689a2ca5b8c5f0f40fa1d0abc69783135fe6cb030c0901dff1c5a\""
+    "etag": "W/\"7d62781bb011167ec7405ae27e581a5194f2d6b51596ebc88bf230a41ae83122\""
   },
-  "etag": "W/\"06baf24f141689a2ca5b8c5f0f40fa1d0abc69783135fe6cb030c0901dff1c5a\"",
+  "etag": "W/\"7d62781bb011167ec7405ae27e581a5194f2d6b51596ebc88bf230a41ae83122\"",
   "rateLimit": {
     "limit": 5000,
     "remaining": 4969,

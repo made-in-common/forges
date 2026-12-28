@@ -11,74 +11,22 @@
           "name": "h3"
         },
         "kind": "pull_request",
-        "number": "1725",
-        "externalId": "PR_kwDOErHI988AAAABWGMKmQ"
+        "number": "1776",
+        "externalId": "PR_kwDOErHI988AAAABaMzPxw"
       },
       "kind": "pull_request",
-      "title": "fix: share one staged-header merge",
-      "body": "Staged headers were merged into a handler's response in three places, each with slightly different rules. This puts them in one `mergeStagedHeaders`, which fixes `withCacheIsolation` dropping `Server-Timing` entries (it replaced them instead of appending).\n\nIt also reads `Cache-Control` directives outside quoted arguments, in `handleCacheHeaders` and in the `cache` rule. A `private` inside `x=\"a, private\"` is no longer read as a directive.\n\n### Precedence stays as on main\nThe merge doesn't depend on which header it is. A staged header replaces the returned `Response`'s (or `HTTPError`'s) own header of the same name, and `Set-Cookie`, `Server-Timing` and `Vary` are appended. Tests now pin this, and the docs show how to stage a header only as a default: after `next()`, when the returned value doesn't already have it.\n\nAn earlier version of this PR kept a handler's `private`/`no-store` over a staged `Cache-Control`. It was dropped because:\n- It blocked deliberate overrides. For example, a `headers` route rule could no longer make a `no-store` upstream cacheable.\n- Every other single-valued header raises the same question (`CDN-Cache-Control`, `Surrogate-Control`, CSP, `X-Frame-Options`, …).\n\nThe merge can't tell a default from an override; only the code staging the header can.\n\n🤖 Generated with AI assistant\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Prepared response headers now replace matching headers, while `Set-Cookie`, `Server-Timing`, and `Vary` values are combined.\n  * Cache visibility directives are interpreted correctly even when they appear inside quoted values.\n  * CORS responses retain other `Vary` values without preventing cache hits across origins.\n* **Documentation**\n  * Clarified how prepared headers and error headers combine with response headers, and how prepared status values are handled.\n  * Added guidance for setting `Cache-Control` in middleware without overwriting an existing value.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+      "title": "docs: fix examples that fail at runtime",
+      "body": "Some examples in the guide and in `examples/` do not work with v2. I ran each one with h3 2.1.2 through `app.request()`, before and after this change:\n\n| Example | Before | After |\n| --- | --- | --- |\n| `examples/auth.mjs` | `200` without credentials: middleware passed as an array is ignored | `401` |\n| `examples/redirect.mjs`, `examples/nested-app.mjs`, `H3.handler` docs | `500`: `redirect()` still gets `event` as first argument | `302` / `301` |\n| `H3Event.waitUntil` docs | `500`: `request` is not defined | `200` |\n| Route `meta` docs | syntax error: missing `)` | `200` |\n\nThe `meta` block is also reformatted by `oxfmt`, since it can now be parsed.\n\nThe `basicAuth` JSDoc and the generated security page have the same `[auth]` problem. I left them out because #1693 already changes those lines.\n\nI only ran the changed examples, not the full test suite, as no source file changes.\n\nThis change was prepared with AI assistance (Claude Code).\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Documentation**\n  * Updated examples to show redirects using destination URLs, including a permanent redirect with status 301.\n  * Revised examples for nested apps, request logging, and authentication middleware configuration.\n  * Reformatted a route example for readability; its behavior is unchanged.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
       "author": {
         "forge": "github",
         "instance": "github.com",
-        "login": "sandros94",
-        "id": "13056429",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/13056429?v=4",
-        "url": "https://github.com/sandros94",
-        "typeRaw": "User",
-        "isBotHint": false
-      },
-      "authorAssociation": "member",
-      "authorAssociationRaw": "MEMBER",
-      "assignees": [],
-      "reviewers": [],
-      "labels": [
-        {
-          "name": "bug",
-          "colour": "d73a4a",
-          "description": "Something isn't working"
-        }
-      ],
-      "url": "https://github.com/h3js/h3/pull/1725",
-      "createdAt": "2026-12-11T15:28:46.000Z",
-      "updatedAt": "2026-12-13T16:58:27.000Z",
-      "lastActivityAt": "2026-12-13T16:58:27.000Z",
-      "locked": false,
-      "commentCount": 5,
-      "reactions": {
-        "total": 0,
-        "counts": {}
-      }
-    },
-    {
-      "ref": {
-        "forge": "github",
-        "instance": "github.com",
-        "repo": {
-          "forge": "github",
-          "instance": "github.com",
-          "owner": "h3js",
-          "name": "h3"
-        },
-        "kind": "pull_request",
-        "number": "1627",
-        "externalId": "PR_kwDOErHI988AAAABMiypiw"
-      },
-      "kind": "pull_request",
-      "title": "fix(body): clean up cancelled request streams",
-      "body": "`getRequestWebStream()`'s Node fallback adds `data`/`end`/`error` listeners to `event.node.req` when the stream is created and never removes them. If the stream is cancelled while the client is still sending, the next chunk calls `controller.enqueue()` on a closed stream and throws `TypeError [ERR_INVALID_STATE]: Invalid state: Controller is already closed` outside any handler. It also enqueues every chunk regardless of demand, so a fast upload is buffered in memory while the handler is busy.\n\nThis makes the bridge lazy and pull-based. The stream uses `highWaterMark: 0`; a Web stream that is never read doesn't touch the request, so Node's own drain and `readRawBody()` behave as before. No new imports.\n\n- The first `pull()` checks the request first: an errored request rejects with its error; if the response already finished while the upload was incomplete, it rejects with `Response already finished`; an ended request closes; a destroyed one rejects with an `aborted` error (`ECONNRESET`). Otherwise it attaches the listeners and resumes the request. A request that closes later without `end` or `error` rejects a pending read with the same `aborted` error.\n- Each chunk is enqueued and the request is paused again unless another read is already waiting (`enqueue()` can call `pull()` synchronously for it).\n- `cancel()` removes the listeners and resumes the request, so the rest of the upload drains and the handler can still respond (e.g. 413).\n- When the response finishes, the listeners are removed and the request is resumed, so a handler that read part of the body and returned without cancelling doesn't leave the upload paused on a keep-alive socket. A read still pending at that point, or any later one, rejects with `Response already finished` rather than hanging or ending as if the upload were complete.\n\nTests (`test/body.test.ts`): cancel then keep sending, then respond (no uncaught error, listeners released, response delivered), also with the upload still open; an unread 8 MiB body stays bounded after one read; two concurrent reads; a request that ended or was aborted before the first read; a first read after the response finished; a request closed without an error while a read is pending; a pending read when the response finishes; keep-alive reuse after an unused Web body, after `toWebRequest()` + `readRawBody()`, and after a partial Web body read. `pnpm test` (369) and `pnpm build` pass.\n",
-      "state": "open",
-      "stateRaw": "open",
-      "isDraft": true,
-      "author": {
-        "forge": "github",
-        "instance": "github.com",
-        "login": "realies",
-        "id": "5107843",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/5107843?v=4",
-        "url": "https://github.com/realies",
+        "login": "didou34000",
+        "id": "190954257",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/190954257?v=4",
+        "url": "https://github.com/didou34000",
         "typeRaw": "User",
         "isBotHint": false
       },
@@ -88,20 +36,15 @@
       "reviewers": [],
       "labels": [
         {
-          "name": "bug",
-          "colour": "d73a4a",
-          "description": "Something isn't working"
-        },
-        {
-          "name": "v1",
-          "colour": "B42F7D",
-          "description": ""
+          "name": "documentation",
+          "colour": "0075ca",
+          "description": "Improvements or additions to documentation"
         }
       ],
-      "url": "https://github.com/h3js/h3/pull/1627",
-      "createdAt": "2026-11-03T11:52:51.000Z",
-      "updatedAt": "2026-12-10T21:20:41.000Z",
-      "lastActivityAt": "2026-12-10T21:20:41.000Z",
+      "url": "https://github.com/h3js/h3/pull/1776",
+      "createdAt": "2026-12-25T20:13:50.000Z",
+      "updatedAt": "2026-12-25T20:19:11.000Z",
+      "lastActivityAt": "2026-12-25T20:19:11.000Z",
       "locked": false,
       "commentCount": 1,
       "reactions": {
@@ -120,22 +63,22 @@
           "name": "h3"
         },
         "kind": "pull_request",
-        "number": "1047",
-        "externalId": "PR_kwDOErHI986U1Xa3"
+        "number": "1775",
+        "externalId": "PR_kwDOErHI988AAAABaKQhFA"
       },
       "kind": "pull_request",
-      "title": "fix(sendStream): handle stream abortion",
-      "body": "resolves #1045\r\n\r\nImplements the fix proposed in #1045. Enables handling of aborted (endless) streams e.g. proxied SSE streams.\r\n\r\n\r\n**Note:**\r\nThis is my first contribution, feel free to suggest improvements of any kind 😊\r\n",
+      "title": "fix(middleware): run onResponse hook on thrown errors",
+      "body": "### Summary\n\nCloses #1762\n\n**What was wrong:** `onResponse()` middleware awaited `next()` without handling thrown errors, so downstream `HTTPError` or plain `Error` rejections skipped the middleware completely even though error responses are generated and observed by `new H3({ onResponse })`.\n\n**What changed:**\n- Catch downstream errors in `_onResponseMiddleware` (rethrowing `kHandled` unchanged) and normalize them with `toError()`.\n- Forward the app config with `onResponse: undefined` into `toResponse()` so `silent`, `debug`, and app-level `onError` hooks apply without invoking the app `onResponse` hook twice.\n- Add regression tests in `test/middleware.test.ts` covering thrown `HTTPError`, thrown `Error`, 404 misses, app `onError` customization, and replacing the error response (new tests fail on unmodified `main` and pass with the fix).\n\n**Verification:**\n- `pnpm vitest run test/middleware.test.ts` (67 passed, 1 skipped)\n- `pnpm vitest run test/rules/match.test.ts` (28 passed)\n- `pnpm typecheck` (`tsc --noEmit`) and `oxlint` passed with 0 errors\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Response handling now consistently processes errors from requests, including HTTP errors, general errors, and unmatched routes.\n  * The response hook can observe and replace responses returned by custom error handlers.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
       "author": {
         "forge": "github",
         "instance": "github.com",
-        "login": "JHolcman-T",
-        "id": "79207679",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/79207679?v=4",
-        "url": "https://github.com/JHolcman-T",
+        "login": "rasmis1235",
+        "id": "158201819",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/158201819?v=4",
+        "url": "https://github.com/rasmis1235",
         "typeRaw": "User",
         "isBotHint": false
       },
@@ -148,28 +91,73 @@
           "name": "bug",
           "colour": "d73a4a",
           "description": "Something isn't working"
-        },
-        {
-          "name": "v1",
-          "colour": "B42F7D",
-          "description": ""
         }
       ],
-      "url": "https://github.com/h3js/h3/pull/1047",
-      "createdAt": "2025-05-03T21:05:35.000Z",
-      "updatedAt": "2026-12-10T21:20:48.000Z",
-      "lastActivityAt": "2026-12-10T21:20:48.000Z",
+      "url": "https://github.com/h3js/h3/pull/1775",
+      "createdAt": "2026-12-25T16:25:42.000Z",
+      "updatedAt": "2026-12-25T16:47:50.000Z",
+      "lastActivityAt": "2026-12-25T16:47:50.000Z",
       "locked": false,
-      "commentCount": 5,
+      "commentCount": 1,
       "reactions": {
-        "total": 2,
-        "counts": {
-          "heart": 2
+        "total": 0,
+        "counts": {}
+      }
+    },
+    {
+      "ref": {
+        "forge": "github",
+        "instance": "github.com",
+        "repo": {
+          "forge": "github",
+          "instance": "github.com",
+          "owner": "h3js",
+          "name": "h3"
+        },
+        "kind": "pull_request",
+        "number": "1774",
+        "externalId": "PR_kwDOErHI988AAAABaIVbWg"
+      },
+      "kind": "pull_request",
+      "title": "fix(request): match x-forwarded-proto case-insensitively",
+      "body": "<!-- claude-projects-attribution: {\"github_login\":\"ZhenyangZent\"} -->\n_Requested by **Zent** · [project thread](https://claude.ai/code/project/chan_01W1EXRfUj8Zj6EFFNRmfGqP?thread=cmsg_01W1EXRfUj8Zj6EFFNRmfGqP2xkRwVueV8A7uiZQrCdAn9)_\n\nWhen `xForwardedProto` is enabled, `getRequestProtocol` matches the first `x-forwarded-proto` entry against lowercase `http` / `https` only, so `HTTPS` or `Http` is ignored and the request URL's protocol is used instead. URI schemes are case-insensitive (RFC 3986 §3.1), so this lowercases the entry before comparing.\n\nTests cover `HTTPS`, `Http` and `HTTPS, HTTP`. They fail without the change and pass with it (`test/unit/request.test.ts`: 42 passed, `tsc --noEmit` clean).\n\nPrepared with Antigravity (Gemini) and reviewed with Claude. The tests were run by the AI tools.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Forwarded HTTP and HTTPS protocol values are now recognized regardless of capitalization, including when multiple values are provided.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+      "state": "open",
+      "stateRaw": "open",
+      "isDraft": false,
+      "author": {
+        "forge": "github",
+        "instance": "github.com",
+        "login": "ZhenyangZent",
+        "id": "163997336",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/163997336?v=4",
+        "url": "https://github.com/ZhenyangZent",
+        "typeRaw": "User",
+        "isBotHint": false
+      },
+      "authorAssociation": "none",
+      "authorAssociationRaw": "NONE",
+      "assignees": [],
+      "reviewers": [],
+      "labels": [
+        {
+          "name": "bug",
+          "colour": "d73a4a",
+          "description": "Something isn't working"
         }
+      ],
+      "url": "https://github.com/h3js/h3/pull/1774",
+      "createdAt": "2026-12-25T13:44:00.000Z",
+      "updatedAt": "2026-12-25T13:46:34.000Z",
+      "lastActivityAt": "2026-12-25T13:46:34.000Z",
+      "locked": false,
+      "commentCount": 1,
+      "reactions": {
+        "total": 0,
+        "counts": {}
       }
     }
   ],
-  "total": 940,
+  "total": 987,
   "cursor": {
     "nextUrl": "https://api.github.com/search/issues?q=%28fix%29+repo%3Ah3js%2Fh3+%28is%3Aissue+OR+is%3Apr%29&advanced_search=true&per_page=3&page=2"
   },

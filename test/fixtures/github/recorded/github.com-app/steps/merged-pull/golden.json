@@ -10,35 +10,41 @@
         "name": "h3"
       },
       "kind": "pull_request",
-      "number": "1722",
-      "externalId": "PR_kwDOErHI988AAAABWCkgtw"
+      "number": "1740",
+      "externalId": "PR_kwDOErHI988AAAABYE0MeA"
     },
     "kind": "pull_request",
-    "title": "perf(node): avoid `FastResponse` materialization when merging staged headers",
-    "body": "Closes #1715 (header merge). The per-event cookie cache, the second part of #1715, moves to #1723.\n\nWhen `prepareResponse` merges staged `event.res.headers` into a `Response` returned by a handler, it read `val.body`. On Node, srvx's `NodeResponse` then builds the native `Response`, which caused two problems:\n\n- Merged responses were sent with chunked encoding instead of `content-length`, and this path was much slower (see below).\n- A module-level `FastResponse` returned together with staged headers failed on its 2nd request (`ERR_INVALID_STATE: ReadableStream is locked`), and the connection was dropped.\n\n### Changes\n\n- Bump `srvx` from `^1.0.9` to `^1.0.10`. 1.0.10 adds the internal `NodeResponse._withHeaders(headers, nullBody?)` (h3js/srvx#387).\n- The merge branch of `prepareResponse` calls `val._withHeaders?.(mergedHeaders, stripBody)` when the method exists. Otherwise it uses the existing `new FastResponse(...)` code, which still covers native `Response`, older srvx and non-Node runtimes.\n- h3 keeps its merge rules: `set-cookie`, `server-timing` and `vary` are still appended (#1622, #1685).\n- The HEAD-strip branch is unchanged.\n- Bundle budgets go up by the measured +48 B: H3Core 8062 → 8110 B, defineHandler 7222 → 7270 B.\n- The lockfile also moves `h3-nightly`, a dev dependency pinned to `latest` that pnpm re-resolves whenever the lockfile is updated.\n\n### Performance\n\nSetup: Node 24.22, `node:http` + `toNodeHandler`, server pinned to one core, oha with 32 connections for 6 s per run, 3 alternating rounds of `main` (d2c01642) vs this branch. A middleware stages `x-staged: 1`, and handlers return a `FastResponse`. Throughput in req/s, median of the 3 rounds (range in parentheses):\n\n| route | main | this PR | change |\n|---|---:|---:|---:|\n| `FastResponse` 2 KB + staged header | 18.5k (17.2–19.2k) | 29.7k (25.7–29.8k) | **+60%** |\n| `FastResponse` 50 KB + staged header | 10.0k (8.3–10.5k) | 16.7k (14.9–17.7k) | **+68%** |\n| same 2 KB, + `setCookie()` | 17.6k (16.0–18.8k) | 27.6k (23.1–27.7k) | **+57%** |\n| control: string return, no staged headers | 32.5k (30.6–33.1k) | 34.4k (29.4–34.5k) | noise |\n\nThe gain applies on Node to routes that return a `Response` and also have staged headers (CORS, `setCookie`, route-rule headers, cached/ISR pages in Nitro). Handlers that return strings or JSON, and Bun, Deno and Workers, are unaffected.\n\nWire output for `GET /res2k` with a staged header:\n\n```\nmain:     transfer-encoding: chunked\nthis PR:  content-length: 2048\n```\n\n### Tests (`test/app.test.ts`)\n\nAll four failed before this change:\n\n- A reused `FastResponse` with staged headers is served on repeated requests (web and node).\n- Node: a merged GET response sends `content-length` and the implicit `content-type`, not chunked.\n- Node: on HEAD, the stream body of a merged response is released (cancelled).\n- Staged `server-timing` and `set-cookie` are appended to a returned `FastResponse`'s own values.\n\n`pnpm test` passes: lint, typecheck, and 3516 tests with coverage.\n\n🤖 Generated with AI assistant\n",
+    "title": "fix(validate): preserve null returned by a custom validator",
+    "body": "A custom validator can return a transformed value. When that value was explicitly `null`, the validation helper returned the original input instead. Keep `null` as the validated result and retain the existing pass-through behavior for `true` and `undefined`.\r\n\r\nVerified with the validation, handler, and router suites (87 tests), TypeScript, and lint and formatting on the changed files.\r\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n- **Bug Fixes**\n  - Custom validators can return values such as `null` without those results being replaced by the original input. Synchronous and asynchronous body validation preserve `null` in the response as `{ value: null }`.\n- **Documentation**\n  - Clarified how validation results are handled: `true` or `undefined` returns the parsed input, `false` triggers validation failure, and other results are returned directly.\n- **Tests**\n  - Added coverage for preserving `null` from synchronous and asynchronous validators.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
     "state": "merged",
     "stateRaw": "closed",
     "isDraft": false,
     "author": {
       "forge": "github",
       "instance": "github.com",
-      "login": "pi0x",
-      "id": "286783767",
-      "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?v=4",
-      "url": "https://github.com/pi0x",
+      "login": "obaseyi2",
+      "id": "190392151",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/190392151?v=4",
+      "url": "https://github.com/obaseyi2",
       "typeRaw": "User",
       "isBotHint": false
     },
-    "authorAssociation": "collaborator",
-    "authorAssociationRaw": "COLLABORATOR",
+    "authorAssociation": "contributor",
+    "authorAssociationRaw": "CONTRIBUTOR",
     "assignees": [],
     "reviewers": [],
-    "labels": [],
-    "url": "https://github.com/h3js/h3/pull/1722",
-    "createdAt": "2026-12-11T11:32:14.000Z",
-    "updatedAt": "2026-12-11T11:53:18.000Z",
-    "closedAt": "2026-12-11T11:53:16.000Z",
-    "mergedAt": "2026-12-11T11:53:16.000Z",
+    "labels": [
+      {
+        "name": "bug",
+        "colour": "d73a4a",
+        "description": "Something isn't working"
+      }
+    ],
+    "url": "https://github.com/h3js/h3/pull/1740",
+    "createdAt": "2026-12-18T16:13:51.000Z",
+    "updatedAt": "2026-12-18T23:09:51.000Z",
+    "closedAt": "2026-12-18T23:09:51.000Z",
+    "mergedAt": "2026-12-18T23:09:50.000Z",
     "mergedBy": {
       "forge": "github",
       "instance": "github.com",
@@ -50,9 +56,9 @@
       "typeRaw": "User",
       "isBotHint": false
     },
-    "lastActivityAt": "2026-12-11T11:53:18.000Z",
+    "lastActivityAt": "2026-12-18T23:09:51.000Z",
     "locked": false,
-    "commentCount": 4,
+    "commentCount": 1,
     "reactions": {
       "total": 0,
       "counts": {}
@@ -60,9 +66,9 @@
     "checks": {
       "state": "success",
       "stateRaw": "success",
-      "total": 8,
+      "total": 3,
       "failed": 0,
-      "url": "https://github.com/h3js/h3/pull/1722/checks"
+      "url": "https://github.com/h3js/h3/pull/1740/checks"
     }
   },
   "read": {
@@ -76,35 +82,41 @@
         "name": "h3"
       },
       "kind": "pull_request",
-      "number": "1722",
-      "externalId": "PR_kwDOErHI988AAAABWCkgtw"
+      "number": "1740",
+      "externalId": "PR_kwDOErHI988AAAABYE0MeA"
     },
     "kind": "pull_request",
-    "title": "perf(node): avoid `FastResponse` materialization when merging staged headers",
-    "body": "Closes #1715 (header merge). The per-event cookie cache, the second part of #1715, moves to #1723.\n\nWhen `prepareResponse` merges staged `event.res.headers` into a `Response` returned by a handler, it read `val.body`. On Node, srvx's `NodeResponse` then builds the native `Response`, which caused two problems:\n\n- Merged responses were sent with chunked encoding instead of `content-length`, and this path was much slower (see below).\n- A module-level `FastResponse` returned together with staged headers failed on its 2nd request (`ERR_INVALID_STATE: ReadableStream is locked`), and the connection was dropped.\n\n### Changes\n\n- Bump `srvx` from `^1.0.9` to `^1.0.10`. 1.0.10 adds the internal `NodeResponse._withHeaders(headers, nullBody?)` (h3js/srvx#387).\n- The merge branch of `prepareResponse` calls `val._withHeaders?.(mergedHeaders, stripBody)` when the method exists. Otherwise it uses the existing `new FastResponse(...)` code, which still covers native `Response`, older srvx and non-Node runtimes.\n- h3 keeps its merge rules: `set-cookie`, `server-timing` and `vary` are still appended (#1622, #1685).\n- The HEAD-strip branch is unchanged.\n- Bundle budgets go up by the measured +48 B: H3Core 8062 → 8110 B, defineHandler 7222 → 7270 B.\n- The lockfile also moves `h3-nightly`, a dev dependency pinned to `latest` that pnpm re-resolves whenever the lockfile is updated.\n\n### Performance\n\nSetup: Node 24.22, `node:http` + `toNodeHandler`, server pinned to one core, oha with 32 connections for 6 s per run, 3 alternating rounds of `main` (d2c01642) vs this branch. A middleware stages `x-staged: 1`, and handlers return a `FastResponse`. Throughput in req/s, median of the 3 rounds (range in parentheses):\n\n| route | main | this PR | change |\n|---|---:|---:|---:|\n| `FastResponse` 2 KB + staged header | 18.5k (17.2–19.2k) | 29.7k (25.7–29.8k) | **+60%** |\n| `FastResponse` 50 KB + staged header | 10.0k (8.3–10.5k) | 16.7k (14.9–17.7k) | **+68%** |\n| same 2 KB, + `setCookie()` | 17.6k (16.0–18.8k) | 27.6k (23.1–27.7k) | **+57%** |\n| control: string return, no staged headers | 32.5k (30.6–33.1k) | 34.4k (29.4–34.5k) | noise |\n\nThe gain applies on Node to routes that return a `Response` and also have staged headers (CORS, `setCookie`, route-rule headers, cached/ISR pages in Nitro). Handlers that return strings or JSON, and Bun, Deno and Workers, are unaffected.\n\nWire output for `GET /res2k` with a staged header:\n\n```\nmain:     transfer-encoding: chunked\nthis PR:  content-length: 2048\n```\n\n### Tests (`test/app.test.ts`)\n\nAll four failed before this change:\n\n- A reused `FastResponse` with staged headers is served on repeated requests (web and node).\n- Node: a merged GET response sends `content-length` and the implicit `content-type`, not chunked.\n- Node: on HEAD, the stream body of a merged response is released (cancelled).\n- Staged `server-timing` and `set-cookie` are appended to a returned `FastResponse`'s own values.\n\n`pnpm test` passes: lint, typecheck, and 3516 tests with coverage.\n\n🤖 Generated with AI assistant\n",
+    "title": "fix(validate): preserve null returned by a custom validator",
+    "body": "A custom validator can return a transformed value. When that value was explicitly `null`, the validation helper returned the original input instead. Keep `null` as the validated result and retain the existing pass-through behavior for `true` and `undefined`.\r\n\r\nVerified with the validation, handler, and router suites (87 tests), TypeScript, and lint and formatting on the changed files.\r\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n- **Bug Fixes**\n  - Custom validators can return values such as `null` without those results being replaced by the original input. Synchronous and asynchronous body validation preserve `null` in the response as `{ value: null }`.\n- **Documentation**\n  - Clarified how validation results are handled: `true` or `undefined` returns the parsed input, `false` triggers validation failure, and other results are returned directly.\n- **Tests**\n  - Added coverage for preserving `null` from synchronous and asynchronous validators.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
     "state": "merged",
     "stateRaw": "closed",
     "isDraft": false,
     "author": {
       "forge": "github",
       "instance": "github.com",
-      "login": "pi0x",
-      "id": "286783767",
-      "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?v=4",
-      "url": "https://github.com/pi0x",
+      "login": "obaseyi2",
+      "id": "190392151",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/190392151?v=4",
+      "url": "https://github.com/obaseyi2",
       "typeRaw": "User",
       "isBotHint": false
     },
-    "authorAssociation": "collaborator",
-    "authorAssociationRaw": "COLLABORATOR",
+    "authorAssociation": "contributor",
+    "authorAssociationRaw": "CONTRIBUTOR",
     "assignees": [],
     "reviewers": [],
-    "labels": [],
-    "url": "https://github.com/h3js/h3/pull/1722",
-    "createdAt": "2026-12-11T11:32:14.000Z",
-    "updatedAt": "2026-12-11T11:53:18.000Z",
-    "closedAt": "2026-12-11T11:53:16.000Z",
-    "mergedAt": "2026-12-11T11:53:16.000Z",
+    "labels": [
+      {
+        "name": "bug",
+        "colour": "d73a4a",
+        "description": "Something isn't working"
+      }
+    ],
+    "url": "https://github.com/h3js/h3/pull/1740",
+    "createdAt": "2026-12-18T16:13:51.000Z",
+    "updatedAt": "2026-12-18T23:09:51.000Z",
+    "closedAt": "2026-12-18T23:09:51.000Z",
+    "mergedAt": "2026-12-18T23:09:50.000Z",
     "mergedBy": {
       "forge": "github",
       "instance": "github.com",
@@ -115,38 +127,38 @@
       "typeRaw": "User",
       "isBotHint": false
     },
-    "lastActivityAt": "2026-12-11T11:53:18.000Z",
+    "lastActivityAt": "2026-12-18T23:09:51.000Z",
     "locked": false,
-    "commentCount": 4,
+    "commentCount": 1,
     "branches": {
       "head": {
-        "ref": "perf/fast-response-with-headers",
-        "sha": "2e073e40a70ee2d2946ca9eead7e555abb8d4a4a",
+        "ref": "fix/validator-null-result",
+        "sha": "9e93af186d9702c94a3235da52f98b352a68934d",
         "repo": {
           "forge": "github",
           "instance": "github.com",
-          "owner": "h3js",
+          "owner": "obaseyi2",
           "name": "h3",
-          "externalId": "313641207"
+          "externalId": "1455007668"
         }
       },
       "base": {
         "ref": "main",
-        "sha": "d2c016422577bbfbd10aaedf74245b87720b0ba1"
+        "sha": "ce221eac342d83b63cc7e731f4aac569b9154751"
       },
-      "mergeCommitSha": "7c2c9a2f9af97495b9245e9cfa0540fa67de1a2f"
+      "mergeCommitSha": "3d0a43c09327ae8bd3f289b8e23d642c411efefc"
     },
     "stats": {
-      "additions": 124,
-      "deletions": 29,
-      "changedFileCount": 5,
-      "commitCount": 1
+      "additions": 24,
+      "deletions": 5,
+      "changedFileCount": 4,
+      "commitCount": 2
     },
     "checks": {
       "state": "success",
-      "total": 8,
+      "total": 3,
       "failed": 0,
-      "url": "https://github.com/h3js/h3/pull/1722/checks"
+      "url": "https://github.com/h3js/h3/pull/1740/checks"
     }
   }
 }

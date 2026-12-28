@@ -6,10 +6,10 @@
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"aae5aac207d295895853928f23bf95823867e27ea5855a27730328c7ddd62419\"",
+      "etag": "W/\"8a6f2a04c2030c585607e8a712410345ca05f3bbd3626e236647453aae6e3a77\"",
       "x-ratelimit-limit": "5000",
       "x-ratelimit-remaining": "4999",
-      "x-ratelimit-reset": "1797286129",
+      "x-ratelimit-reset": "1798467773",
       "x-ratelimit-resource": "core"
     },
     "body": {
@@ -80,14 +80,14 @@
       "releases_url": "https://api.github.com/repos/h3js/h3/releases{/id}",
       "deployments_url": "https://api.github.com/repos/h3js/h3/deployments",
       "created_at": "2020-11-17T14:15:44Z",
-      "updated_at": "2026-12-14T21:06:23Z",
-      "pushed_at": "2026-12-11T12:23:54Z",
+      "updated_at": "2026-12-25T20:22:37Z",
+      "pushed_at": "2026-12-18T23:22:15Z",
       "git_url": "git://github.com/h3js/h3.git",
       "ssh_url": "git@github.com:h3js/h3.git",
       "clone_url": "https://github.com/h3js/h3.git",
       "svn_url": "https://github.com/h3js/h3",
       "homepage": "https://h3.dev",
-      "size": 8431,
+      "size": 8594,
       "stargazers_count": 5629,
       "watchers_count": 5629,
       "language": "TypeScript",
@@ -97,11 +97,11 @@
       "has_wiki": false,
       "has_pages": false,
       "has_discussions": true,
-      "forks_count": 439,
+      "forks_count": 468,
       "mirror_url": null,
       "archived": false,
       "disabled": false,
-      "open_issues_count": 67,
+      "open_issues_count": 85,
       "license": {
         "key": "mit",
         "name": "MIT License",
@@ -116,8 +116,8 @@
       "pull_request_creation_policy": "all",
       "topics": [],
       "visibility": "public",
-      "forks": 439,
-      "open_issues": 67,
+      "forks": 468,
+      "open_issues": 85,
       "watchers": 5629,
       "default_branch": "main",
       "permissions": {
@@ -150,7 +150,7 @@
         "user_view_type": "public",
         "site_admin": false
       },
-      "network_count": 439,
+      "network_count": 468,
       "subscribers_count": 17
     }
   }

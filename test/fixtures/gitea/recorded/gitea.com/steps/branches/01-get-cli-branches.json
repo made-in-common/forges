@@ -11,92 +11,21 @@
     },
     "body": [
       {
-        "name": "renovate/dependencies",
-        "commit": {
-          "id": "b943078ef0fcfbb678880b156b7d24ae7b462c79a291d1ecef4d693fc2c8cbfd",
-          "message": "fix(deps): update dependencies\n",
-          "url": "https://gitea.com/gitea/cli/commit/b943078ef0fcfbb678880b156b7d24ae7b462c79a291d1ecef4d693fc2c8cbfd",
-          "author": {
-            "name": "Renovate Bot",
-            "email": "redacted@example.invalid",
-            "username": "renovate-bot"
-          },
-          "committer": {
-            "name": "Renovate Bot",
-            "email": "redacted@example.invalid",
-            "username": "renovate-bot"
-          },
-          "verification": {
-            "verified": false,
-            "reason": "gpg.error.not_signed_commit",
-            "signature": "",
-            "signer": null,
-            "payload": ""
-          },
-          "timestamp": "2026-12-14T18:02:38Z",
-          "added": null,
-          "removed": null,
-          "modified": null
-        },
-        "protected": false,
-        "required_approvals": 0,
-        "enable_status_check": false,
-        "status_check_contexts": [],
-        "user_can_push": false,
-        "user_can_merge": false,
-        "effective_branch_protection_name": ""
-      },
-      {
-        "name": "gitea-29-fixes",
-        "commit": {
-          "id": "82a36d316407e8cbeba6f3a26eda6c1b6b09411d13815c1ba498162156ff0a72",
-          "message": "Merge branch 'main' into gitea-29-fixes\n",
-          "url": "https://gitea.com/gitea/cli/commit/82a36d316407e8cbeba6f3a26eda6c1b6b09411d13815c1ba498162156ff0a72",
-          "author": {
-            "name": "Lunny Xiao",
-            "email": "redacted@example.invalid",
-            "username": "lunny"
-          },
-          "committer": {
-            "name": "Lunny Xiao",
-            "email": "redacted@example.invalid",
-            "username": "lunny"
-          },
-          "verification": {
-            "verified": false,
-            "reason": "gpg.error.not_signed_commit",
-            "signature": "",
-            "signer": null,
-            "payload": ""
-          },
-          "timestamp": "2026-12-12T04:33:57Z",
-          "added": null,
-          "removed": null,
-          "modified": null
-        },
-        "protected": false,
-        "required_approvals": 0,
-        "enable_status_check": false,
-        "status_check_contexts": [],
-        "user_can_push": false,
-        "user_can_merge": false,
-        "effective_branch_protection_name": ""
-      },
-      {
         "name": "main",
         "commit": {
-          "id": "f52696a5930f6469d50f4078ec0253394857c4290e3c6c41c5d572d92ff6db71",
-          "message": "enhance: add --all to auth setup-git (#144)\n\n`gt auth setup-git` configures one instance per run, so users with several Gitea instances repeat it for each. `--all` configures every stored instance whose active account has a token, and skips the rest with a warning. It cannot be combined with `--host` or `--user`.\n\nAssisted-by: Codet:unknown\nReviewed-on: https://gitea.com/gitea/cli/pulls/144\nReviewed-by: bircni <redacted@example.invalid>\n",
-          "url": "https://gitea.com/gitea/cli/commit/f52696a5930f6469d50f4078ec0253394857c4290e3c6c41c5d572d92ff6db71",
+          "id": "0d408a7dd75377fb041c2a46b86a6e9e68b6cef080fe67b2e3f4303152662059",
+          "tree_id": "5216cc4a811257e055a177a89dedd535d21ed5fa34b2d1ef9ff9222f2c30c2cc",
+          "message": "chore(deps): update dependencies (#155)\n\nThis PR contains the following updates:\n\n| Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) |\n|---|---|---|---|\n| [github.com/charmbracelet/x/ansi](https://github.com/charmbracelet/x) | `v0.12.1` → `v0.12.2` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fcharmbracelet%2fx%2fansi/v0.12.2?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fcharmbracelet%2fx%2fansi/v0.12.1/v0.12.2?slim=true) |\n| [github.com/mattn/go-runewidth](https://github.com/mattn/go-runewidth) | `v0.0.33` → `v0.0.34` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fmattn%2fgo-runewidth/v0.0.34?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fmattn%2fgo-runewidth/v0.0.33/v0.0.34?slim=true) |\n\n---\n\n### Release Notes\n\n<details>\n<summary>mattn/go-runewidth (github.com/mattn/go-runewidth)</summary>\n\n### [`v0.0.34`](https://github.com/mattn/go-runewidth/compare/v0.0.33...v0.0.34)\n\n[Compare Source](https://github.com/mattn/go-runewidth/compare/v0.0.33...v0.0.34)\n\n</details>\n\n---\n\n### Configuration\n\n📅 **Schedule**: (UTC)\n\n- Branch creation\n  - Between 12:00 AM and 03:59 AM, only on Monday (`* 0-3 * * 1`)\n- Automerge\n  - At any time (no schedule defined)\n\n🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.\n\n♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.\n\n👻 **Immortal**: This PR will be recreated if closed unmerged. Get [config help](https://github.com/renovatebot/renovate/discussions) if that's undesired.\n\n---\n\n - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box\n\n---\n\nThis PR has been generated by [Mend Renovate CLI](https://github.com/renovatebot/renovate).\n<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS40NC41IiwibGFiZWxzIjpbXSwidGFyZ2V0QnJhbmNoIjoibWFpbiIsInVwZGF0ZWRJblZlciI6IjQ1LjQ0LjUifQ==-->\n\nReviewed-on: https://gitea.com/gitea/cli/pulls/155\nCo-authored-by: Renovate Bot <redacted@example.invalid>\n",
+          "url": "https://gitea.com/gitea/cli/commit/0d408a7dd75377fb041c2a46b86a6e9e68b6cef080fe67b2e3f4303152662059",
           "author": {
-            "name": "Lunny Xiao",
+            "name": "Renovate Bot",
             "email": "redacted@example.invalid",
-            "username": "lunny"
+            "username": "renovate-bot"
           },
           "committer": {
-            "name": "Lunny Xiao",
+            "name": "bircni",
             "email": "redacted@example.invalid",
-            "username": "lunny"
+            "username": "bircni"
           },
           "verification": {
             "verified": false,
@@ -105,7 +34,7 @@
             "signer": null,
             "payload": ""
           },
-          "timestamp": "2026-12-12T04:33:44Z",
+          "timestamp": "2026-12-28T08:20:14Z",
           "added": null,
           "removed": null,
           "modified": null
@@ -116,9 +45,82 @@
         "status_check_contexts": [
           "Test / Lint Build And Unit Coverage (pull_request)",
           "Test / Integration Test (pull_request)",
-          "Test / Unit Test On Windows (pull_request)",
-          "pr-title / lint-pr-title (pull_request)"
+          "Test / Unit Test On Windows (pull_request)"
         ],
+        "user_can_push": false,
+        "user_can_merge": false,
+        "effective_branch_protection_name": ""
+      },
+      {
+        "name": "feat/list-exclude-label",
+        "commit": {
+          "id": "69570bb6e30980e412bc9834c1bba36f520bbbfde5ab5f3ac505bb4436def209",
+          "tree_id": "033fa810dca76f10754c0133067d4d7934669d6be76f0230dc94adc890654a14",
+          "message": "Merge branch 'main' into feat/list-exclude-label\n",
+          "url": "https://gitea.com/gitea/cli/commit/69570bb6e30980e412bc9834c1bba36f520bbbfde5ab5f3ac505bb4436def209",
+          "author": {
+            "name": "silverwind",
+            "email": "redacted@example.invalid",
+            "username": "silverwind"
+          },
+          "committer": {
+            "name": "silverwind",
+            "email": "redacted@example.invalid",
+            "username": "silverwind"
+          },
+          "verification": {
+            "verified": false,
+            "reason": "gpg.error.not_signed_commit",
+            "signature": "",
+            "signer": null,
+            "payload": ""
+          },
+          "timestamp": "2026-12-22T18:54:05Z",
+          "added": null,
+          "removed": null,
+          "modified": null
+        },
+        "protected": false,
+        "required_approvals": 0,
+        "enable_status_check": false,
+        "status_check_contexts": [],
+        "user_can_push": false,
+        "user_can_merge": false,
+        "effective_branch_protection_name": ""
+      },
+      {
+        "name": "fix/oauth-authorize-error",
+        "commit": {
+          "id": "ce191d51879d03b7cebc91e748900c4b7c891d7fce4dfbbafb583a7989e1a1dd",
+          "tree_id": "16c078593c7193018b5c083bd6a0e4031176b663f2e84578e7dcbb2ce15f85ff",
+          "message": "fix(auth): report the OAuth authorize error from the callback\n\nGitea reports every authorize failure through the loopback callback as error and\nerror_description, but gt showed all of them as \"OAuth authorization declined\".\nSurface both, and name the fix for an existing grant with a different scope,\nwhich tea users hit because tea and gt share the built-in application.\n\nCo-authored-by: Codet <redacted@example.invalid>\n",
+          "url": "https://gitea.com/gitea/cli/commit/ce191d51879d03b7cebc91e748900c4b7c891d7fce4dfbbafb583a7989e1a1dd",
+          "author": {
+            "name": "Lunny Xiao",
+            "email": "redacted@example.invalid",
+            "username": "lunny"
+          },
+          "committer": {
+            "name": "Lunny Xiao",
+            "email": "redacted@example.invalid",
+            "username": "lunny"
+          },
+          "verification": {
+            "verified": false,
+            "reason": "gpg.error.not_signed_commit",
+            "signature": "",
+            "signer": null,
+            "payload": ""
+          },
+          "timestamp": "2026-12-16T10:59:50-08:00",
+          "added": null,
+          "removed": null,
+          "modified": null
+        },
+        "protected": false,
+        "required_approvals": 0,
+        "enable_status_check": false,
+        "status_check_contexts": [],
         "user_can_push": false,
         "user_can_merge": false,
         "effective_branch_protection_name": ""

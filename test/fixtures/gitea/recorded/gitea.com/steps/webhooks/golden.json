@@ -20,11 +20,11 @@
         "assignment"
       ],
       "nativeEvents": [
-        "issue_comment",
-        "issues",
-        "issue_milestone",
         "issue_assign",
-        "issue_label"
+        "issue_label",
+        "issue_comment",
+        "issue_milestone",
+        "issues"
       ],
       "active": true,
       "contentType": "json",

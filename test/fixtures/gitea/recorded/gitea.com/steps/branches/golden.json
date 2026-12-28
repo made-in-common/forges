@@ -1,19 +1,19 @@
 {
   "items": [
     {
-      "name": "renovate/dependencies",
-      "sha": "b943078ef0fcfbb678880b156b7d24ae7b462c79a291d1ecef4d693fc2c8cbfd",
-      "isProtected": false
-    },
-    {
-      "name": "gitea-29-fixes",
-      "sha": "82a36d316407e8cbeba6f3a26eda6c1b6b09411d13815c1ba498162156ff0a72",
-      "isProtected": false
-    },
-    {
       "name": "main",
-      "sha": "f52696a5930f6469d50f4078ec0253394857c4290e3c6c41c5d572d92ff6db71",
+      "sha": "0d408a7dd75377fb041c2a46b86a6e9e68b6cef080fe67b2e3f4303152662059",
       "isProtected": true
+    },
+    {
+      "name": "feat/list-exclude-label",
+      "sha": "69570bb6e30980e412bc9834c1bba36f520bbbfde5ab5f3ac505bb4436def209",
+      "isProtected": false
+    },
+    {
+      "name": "fix/oauth-authorize-error",
+      "sha": "ce191d51879d03b7cebc91e748900c4b7c891d7fce4dfbbafb583a7989e1a1dd",
+      "isProtected": false
     }
   ],
   "total": 7,

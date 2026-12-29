@@ -255,7 +255,7 @@ const Stars = graphql(`
   }
 `)
 
-const { repository } = await forge.graphql(Stars, { owner: 'danielroe', name: 'forges' })
+const { repository } = await forge.graphql(Stars, { owner: 'made-in-common', name: 'forges' })
 ```
 
 A read-only provider runs queries and rejects mutations with `ReadOnlyError`. GitHub's GraphQL API needs a credential, so an anonymous provider can't use it. Accounts in the data model carry the numeric ID, which GraphQL calls `databaseId`, so select that field to compare them with your results.

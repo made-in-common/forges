@@ -70,7 +70,7 @@ function gh(args: string[], input?: string): string {
 const { values } = parseArgs({
   options: {
     'env-file': { type: 'string', default: '.env' },
-    'repo': { type: 'string', default: 'danielroe/forges' },
+    'repo': { type: 'string', default: 'made-in-common/forges' },
     'reviewer': { type: 'string' },
     'forge': { type: 'string', multiple: true },
     'dry-run': { type: 'boolean', default: false },

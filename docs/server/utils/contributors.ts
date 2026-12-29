@@ -9,7 +9,7 @@ interface GitHubContributor {
 }
 
 export async function getContributors(forge: Pick<ForgeProvider, 'request'>) {
-  const { data } = await forge.request<GitHubContributor[]>('GET', '/repos/danielroe/forges/contributors', {
+  const { data } = await forge.request<GitHubContributor[]>('GET', '/repos/made-in-common/forges/contributors', {
     query: { per_page: 100 },
   })
   return data

@@ -1,27 +1,139 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://gitea.com/api/v1/repos/gitea/cli/actions/runs/1450527/jobs?page=1&limit=3"
+    "url": "https://gitea.com/api/v1/repos/gitea/cli/actions/runs/1551018/jobs?page=1&limit=3"
   },
   "response": {
     "status": 200,
     "headers": {
-      "x-total-count": "1"
+      "x-total-count": "2"
     },
     "body": {
       "jobs": [
         {
-          "id": 2212605,
-          "url": "https://gitea.com/api/v1/repos/gitea/cli/actions/jobs/2212605",
-          "html_url": "https://gitea.com/gitea/cli/actions/runs/1450527/jobs/2212605",
-          "run_id": 1450527,
-          "run_url": "https://gitea.com/api/v1/repos/gitea/cli/actions/runs/1450527",
-          "name": "lint-pr-title",
+          "id": 2436197,
+          "url": "https://gitea.com/api/v1/repos/gitea/cli/actions/jobs/2436197",
+          "html_url": "https://gitea.com/gitea/cli/actions/runs/1551018/jobs/2436197",
+          "run_id": 1551018,
+          "run_url": "https://gitea.com/api/v1/repos/gitea/cli/actions/runs/1551018",
+          "name": "goreleaser",
           "labels": [
             "ubuntu-latest"
           ],
           "run_attempt": 1,
-          "head_sha": "b943078ef0fcfbb678880b156b7d24ae7b462c79a291d1ecef4d693fc2c8cbfd",
+          "head_sha": "0d408a7dd75377fb041c2a46b86a6e9e68b6cef080fe67b2e3f4303152662059",
+          "head_branch": "main",
+          "status": "completed",
+          "conclusion": "success",
+          "runner_id": 4771,
+          "runner_name": "d-gitea-com-gitea-org-0004",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 0,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-28T08:38:51Z",
+              "completed_at": "2026-12-28T08:38:51Z"
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-28T08:38:51Z",
+              "completed_at": "2026-12-28T08:38:53Z"
+            },
+            {
+              "name": "Run git fetch --force --tags",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-28T08:38:53Z",
+              "completed_at": "2026-12-28T08:38:53Z"
+            },
+            {
+              "name": "check R2 configuration",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-28T08:38:53Z",
+              "completed_at": "2026-12-28T08:38:53Z"
+            },
+            {
+              "name": "Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-28T08:38:53Z",
+              "completed_at": "2026-12-28T08:39:06Z"
+            },
+            {
+              "name": "import gpg",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-28T08:39:06Z",
+              "completed_at": "2026-12-28T08:39:07Z"
+            },
+            {
+              "name": "goreleaser",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-28T08:39:07Z",
+              "completed_at": "2026-12-28T08:42:50Z"
+            },
+            {
+              "name": "Post import gpg",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-28T08:42:50Z",
+              "completed_at": "2026-12-28T08:42:50Z"
+            },
+            {
+              "name": "Post Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-28T08:42:50Z",
+              "completed_at": "2026-12-28T08:42:58Z"
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "number": 9,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-28T08:42:58Z",
+              "completed_at": "2026-12-28T08:42:58Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 10,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-28T08:42:58Z",
+              "completed_at": "2026-12-28T08:43:03Z"
+            }
+          ],
+          "created_at": "2026-12-28T08:38:49Z",
+          "started_at": "2026-12-28T08:38:50Z",
+          "completed_at": "2026-12-28T08:43:03Z"
+        },
+        {
+          "id": 2436198,
+          "url": "https://gitea.com/api/v1/repos/gitea/cli/actions/jobs/2436198",
+          "html_url": "https://gitea.com/gitea/cli/actions/runs/1551018/jobs/2436198",
+          "run_id": 1551018,
+          "run_url": "https://gitea.com/api/v1/repos/gitea/cli/actions/runs/1551018",
+          "name": "release-image",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "run_attempt": 1,
+          "head_sha": "0d408a7dd75377fb041c2a46b86a6e9e68b6cef080fe67b2e3f4303152662059",
+          "head_branch": "main",
           "status": "completed",
           "conclusion": "success",
           "runner_id": 4770,
@@ -32,64 +144,104 @@
               "number": 0,
               "status": "completed",
               "conclusion": "success",
-              "started_at": "2026-12-14T18:03:10Z",
-              "completed_at": "2026-12-14T18:03:10Z"
+              "started_at": "2026-12-28T08:38:53Z",
+              "completed_at": "2026-12-28T08:38:53Z"
             },
             {
-              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "name": "Checkout",
               "number": 1,
               "status": "completed",
               "conclusion": "success",
-              "started_at": "2026-12-14T18:03:10Z",
-              "completed_at": "2026-12-14T18:03:10Z"
+              "started_at": "2026-12-28T08:38:53Z",
+              "completed_at": "2026-12-28T08:38:54Z"
             },
             {
-              "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+              "name": "Set up QEMU",
               "number": 2,
               "status": "completed",
               "conclusion": "success",
-              "started_at": "2026-12-14T18:03:10Z",
-              "completed_at": "2026-12-14T18:03:14Z"
+              "started_at": "2026-12-28T08:38:54Z",
+              "completed_at": "2026-12-28T08:38:57Z"
             },
             {
-              "name": "Run make lint-pr-title",
+              "name": "Set up Docker BuildX",
               "number": 3,
               "status": "completed",
               "conclusion": "success",
-              "started_at": "2026-12-14T18:03:14Z",
-              "completed_at": "2026-12-14T18:03:14Z"
+              "started_at": "2026-12-28T08:38:57Z",
+              "completed_at": "2026-12-28T08:39:00Z"
             },
             {
-              "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+              "name": "Login to DockerHub",
               "number": 4,
               "status": "completed",
               "conclusion": "success",
-              "started_at": "2026-12-14T18:03:14Z",
-              "completed_at": "2026-12-14T18:03:15Z"
+              "started_at": "2026-12-28T08:39:00Z",
+              "completed_at": "2026-12-28T08:39:01Z"
             },
             {
-              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "name": "Build and push",
               "number": 5,
               "status": "completed",
               "conclusion": "success",
-              "started_at": "2026-12-14T18:03:15Z",
-              "completed_at": "2026-12-14T18:03:15Z"
+              "started_at": "2026-12-28T08:39:01Z",
+              "completed_at": "2026-12-28T08:45:11Z"
             },
             {
-              "name": "Complete job",
+              "name": "Post Build and push",
               "number": 6,
               "status": "completed",
               "conclusion": "success",
-              "started_at": "2026-12-14T18:03:15Z",
-              "completed_at": "2026-12-14T18:03:18Z"
+              "started_at": "2026-12-28T08:45:11Z",
+              "completed_at": "2026-12-28T08:45:12Z"
+            },
+            {
+              "name": "Post Login to DockerHub",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-28T08:45:12Z",
+              "completed_at": "2026-12-28T08:45:12Z"
+            },
+            {
+              "name": "Post Set up Docker BuildX",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-28T08:45:12Z",
+              "completed_at": "2026-12-28T08:45:15Z"
+            },
+            {
+              "name": "Post Set up QEMU",
+              "number": 9,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-28T08:45:15Z",
+              "completed_at": "2026-12-28T08:45:15Z"
+            },
+            {
+              "name": "Post Checkout",
+              "number": 10,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-28T08:45:15Z",
+              "completed_at": "2026-12-28T08:45:16Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 11,
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-28T08:45:16Z",
+              "completed_at": "2026-12-28T08:45:17Z"
             }
           ],
-          "created_at": "2026-12-14T18:02:44Z",
-          "started_at": "2026-12-14T18:03:09Z",
-          "completed_at": "2026-12-14T18:03:19Z"
+          "created_at": "2026-12-28T08:38:49Z",
+          "started_at": "2026-12-28T08:38:52Z",
+          "completed_at": "2026-12-28T08:45:17Z"
         }
       ],
-      "total_count": 1
+      "total_count": 2
     }
   }
 }

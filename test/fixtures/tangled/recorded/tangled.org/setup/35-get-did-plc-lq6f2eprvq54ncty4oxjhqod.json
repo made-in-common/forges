@@ -1,0 +1,38 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://plc.directory/did:plc:lq6f2eprvq54ncty4oxjhqod"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "etag": "\"bafyreic4hrord4nmhpdiu6hdv2j4dq3z5e55u3nk7hitc7i4khdt6q4bgu\""
+    },
+    "body": {
+      "@context": [
+        "https://www.w3.org/ns/did/v1",
+        "https://w3id.org/security/multikey/v1",
+        "https://w3id.org/security/suites/secp256k1-2019/v1"
+      ],
+      "id": "did:plc:lq6f2eprvq54ncty4oxjhqod",
+      "alsoKnownAs": [
+        "at://r4stered.tngl.sh"
+      ],
+      "verificationMethod": [
+        {
+          "id": "did:plc:lq6f2eprvq54ncty4oxjhqod#atproto",
+          "type": "Multikey",
+          "controller": "did:plc:lq6f2eprvq54ncty4oxjhqod",
+          "publicKeyMultibase": "zQ3shZnXKo4Dqt8BxTAa9SxqUz5zT7ozUUxinRSVShvNVuuqJ"
+        }
+      ],
+      "service": [
+        {
+          "id": "#atproto_pds",
+          "type": "AtprotoPersonalDataServer",
+          "serviceEndpoint": "https://tngl.sh"
+        }
+      ]
+    }
+  }
+}

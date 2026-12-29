@@ -1,9 +1,9 @@
 {
-  "base": "5124d0e1f13a2fd1fade7753746292b60329bb38",
+  "base": "3d0a43c09327ae8bd3f289b8e23d642c411efefc",
   "head": "main",
   "aheadBy": 4,
   "behindBy": 0,
-  "mergeBaseSha": "5124d0e1f13a2fd1fade7753746292b60329bb38",
+  "mergeBaseSha": "3d0a43c09327ae8bd3f289b8e23d642c411efefc",
   "commits": [
     {
       "ref": {
@@ -15,10 +15,10 @@
           "owner": "h3js",
           "name": "h3"
         },
-        "sha": "13f2211349a16ba0cf04531691acf70ed177489b"
+        "sha": "238aa8ae9ec53ed0a70d37df9f0e525daaf62b1e"
       },
-      "sha": "13f2211349a16ba0cf04531691acf70ed177489b",
-      "message": "chore(release): v2.1.1",
+      "sha": "238aa8ae9ec53ed0a70d37df9f0e525daaf62b1e",
+      "message": "chore(release): v2.1.2",
       "author": {
         "actor": {
           "forge": "github",
@@ -32,7 +32,7 @@
         },
         "name": "Pooya Parsa",
         "email": "redacted@example.invalid",
-        "date": "2026-12-11T12:23:41.000Z"
+        "date": "2026-12-18T23:22:00.000Z"
       },
       "committer": {
         "actor": {
@@ -47,12 +47,12 @@
         },
         "name": "Pooya Parsa",
         "email": "redacted@example.invalid",
-        "date": "2026-12-11T12:23:41.000Z"
+        "date": "2026-12-18T23:22:00.000Z"
       },
       "parents": [
-        "d1dd86e5ed3ccacf4fe79070c8c4ab6df5d3067c"
+        "d83064361199242a634055a8f35c84a476e15aed"
       ],
-      "url": "https://github.com/h3js/h3/commit/13f2211349a16ba0cf04531691acf70ed177489b"
+      "url": "https://github.com/h3js/h3/commit/238aa8ae9ec53ed0a70d37df9f0e525daaf62b1e"
     },
     {
       "ref": {
@@ -64,44 +64,44 @@
           "owner": "h3js",
           "name": "h3"
         },
-        "sha": "d1dd86e5ed3ccacf4fe79070c8c4ab6df5d3067c"
+        "sha": "d83064361199242a634055a8f35c84a476e15aed"
       },
-      "sha": "d1dd86e5ed3ccacf4fe79070c8c4ab6df5d3067c",
-      "message": "types: drop redundant type assertions and annotations (#1721)\n\n* types: drop redundant type assertions and annotations\n\n* types: drop remaining Blob casts in readMultipartFormData\n\n---------\n\nCo-authored-by: Pooya Parsa <redacted@example.invalid>",
+      "sha": "d83064361199242a634055a8f35c84a476e15aed",
+      "message": "chore: update deps",
       "author": {
         "actor": {
           "forge": "github",
           "instance": "github.com",
-          "login": "DamianGlowala",
-          "id": "48835293",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/48835293?v=4",
-          "url": "https://github.com/DamianGlowala",
+          "login": "pi0",
+          "id": "5158436",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?v=4",
+          "url": "https://github.com/pi0",
           "typeRaw": "User",
           "isBotHint": false
         },
-        "name": "Damian Głowala",
+        "name": "Pooya Parsa",
         "email": "redacted@example.invalid",
-        "date": "2026-12-11T12:20:34.000Z"
+        "date": "2026-12-18T23:20:45.000Z"
       },
       "committer": {
         "actor": {
           "forge": "github",
           "instance": "github.com",
-          "login": "web-flow",
-          "id": "19864447",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/19864447?v=4",
-          "url": "https://github.com/web-flow",
+          "login": "pi0",
+          "id": "5158436",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?v=4",
+          "url": "https://github.com/pi0",
           "typeRaw": "User",
           "isBotHint": false
         },
-        "name": "GitHub",
+        "name": "Pooya Parsa",
         "email": "redacted@example.invalid",
-        "date": "2026-12-11T12:20:34.000Z"
+        "date": "2026-12-18T23:20:45.000Z"
       },
       "parents": [
-        "7c2c9a2f9af97495b9245e9cfa0540fa67de1a2f"
+        "96b90d57496a9bdf7562701101280905ea257e1a"
       ],
-      "url": "https://github.com/h3js/h3/commit/d1dd86e5ed3ccacf4fe79070c8c4ab6df5d3067c"
+      "url": "https://github.com/h3js/h3/commit/d83064361199242a634055a8f35c84a476e15aed"
     }
   ],
   "files": []

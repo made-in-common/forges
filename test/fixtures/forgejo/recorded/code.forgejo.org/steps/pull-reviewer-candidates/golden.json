@@ -282,8 +282,8 @@
       "id": "192",
       "avatarUrl": "https://code.forgejo.org/avatars/b523f7fc6a5f1fe9db48a7586537d09a3f67b25af9d11e762672df0af5cb1b6f",
       "url": "https://code.forgejo.org/forgejo-mirror",
-      "typeRaw": "user",
-      "isBotHint": false
+      "typeRaw": "bot",
+      "isBotHint": true
     },
     {
       "forge": "forgejo",
@@ -303,8 +303,8 @@
       "id": "665",
       "avatarUrl": "https://code.forgejo.org/avatars/c8a7efd99bbe2d57e04c456d00638e93c141ea23fe5b6270d136a85e1c79682c",
       "url": "https://code.forgejo.org/forgejo-read-only-issues",
-      "typeRaw": "user",
-      "isBotHint": false
+      "typeRaw": "bot",
+      "isBotHint": true
     },
     {
       "forge": "forgejo",
@@ -467,8 +467,8 @@
       "id": "579",
       "avatarUrl": "https://code.forgejo.org/avatars/03e4ea9fc3e9ed8d5927b44c75f3ae5e",
       "url": "https://code.forgejo.org/release-notes-assistant-bot",
-      "typeRaw": "user",
-      "isBotHint": false
+      "typeRaw": "bot",
+      "isBotHint": true
     },
     {
       "forge": "forgejo",
@@ -477,8 +477,8 @@
       "id": "16",
       "avatarUrl": "https://code.forgejo.org/avatars/f4ccbf2f05de8f5149dbe7150912d223829857dfa10339184a49c176fe0d2f9f",
       "url": "https://code.forgejo.org/release-team",
-      "typeRaw": "user",
-      "isBotHint": false
+      "typeRaw": "bot",
+      "isBotHint": true
     },
     {
       "forge": "forgejo",
@@ -561,8 +561,8 @@
       "id": "163",
       "avatarUrl": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
       "url": "https://code.forgejo.org/viceice-bot",
-      "typeRaw": "user",
-      "isBotHint": false
+      "typeRaw": "bot",
+      "isBotHint": true
     },
     {
       "forge": "forgejo",
@@ -571,6 +571,16 @@
       "id": "95",
       "avatarUrl": "https://code.forgejo.org/avatars/b7d6292df53d36f821f8e10778ee54a3764c25a4ecd88facc97aeb654e8df328",
       "url": "https://code.forgejo.org/wetneb",
+      "typeRaw": "user",
+      "isBotHint": false
+    },
+    {
+      "forge": "forgejo",
+      "instance": "code.forgejo.org",
+      "login": "whitequark",
+      "id": "1646",
+      "avatarUrl": "https://code.forgejo.org/avatars/302eef254cd8b5e1618898bded6ba6d25a338369ea60e9961beaa0a794452282",
+      "url": "https://code.forgejo.org/whitequark",
       "typeRaw": "user",
       "isBotHint": false
     },

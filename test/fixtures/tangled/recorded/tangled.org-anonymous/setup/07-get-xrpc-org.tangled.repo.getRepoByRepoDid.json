@@ -1,34 +1,37 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://api.tangled.org/xrpc/org.tangled.repo.getRepoByRepoDid?repoDid=did%3Aplc%3Acnmfv3pj766lqkqoj2poz6zr"
+    "url": "https://api.tangled.org/xrpc/org.tangled.repo.getRepoByRepoDid?repoDid=did%3Aplc%3A57nrhuejz5uszd2t6g4rgh35"
   },
   "response": {
     "status": 200,
     "headers": {},
     "body": {
-      "cid": "bafyreien5a462ttf5zq2skphut4h4mv6roeo4bcfcy7xdfarzucno2t4eq",
+      "cid": "bafyreieu4n3ibajw2uf5ngdg6cf3c3q36diyv6ie424q3rnvnlfys6ie34",
       "defaultBranch": "main",
       "knot": "knot1.tangled.sh",
-      "uri": "at://did:plc:cnmfv3pj766lqkqoj2poz6zr/org.tangled.repo.manifest/self",
+      "uri": "at://did:plc:57nrhuejz5uszd2t6g4rgh35/org.tangled.repo.manifest/self",
       "value": {
         "$type": "org.tangled.repo.manifest",
         "contributionPolicy": "anyone",
-        "createdAt": "2026-04-03T15:15:17.000000Z",
+        "createdAt": "2026-12-04T20:47:40Z",
         "declaration": {
-          "name": "airglow",
-          "owner": "did:plc:tztfs5zp6b4feo4u64adfvmq"
+          "$type": "org.tangled.repo.manifest#declaration",
+          "name": "compose",
+          "owner": "did:plc:lefpdwkxmxlmdgkn4p23wzjf"
         },
-        "description": "Automations and webhooks for the AT Protocol",
+        "description": "the design system of method computer",
         "spindle": "did:web:spindle.tangled.network",
         "topics": [
-          "automation",
-          "webhook",
-          "atproto",
-          "atprotocol"
+          "design",
+          "typeface",
+          "font",
+          "ui",
+          "base-ui",
+          "design-system"
         ],
-        "website": "https://airglow.run",
-        "x-tngl-editor": "did:plc:tztfs5zp6b4feo4u64adfvmq"
+        "website": "https://compose.method.computer/",
+        "x-tngl-editor": "did:plc:lefpdwkxmxlmdgkn4p23wzjf"
       }
     }
   }

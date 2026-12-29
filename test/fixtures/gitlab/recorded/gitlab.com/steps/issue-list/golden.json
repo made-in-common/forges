@@ -11,52 +11,34 @@
           "name": "cli"
         },
         "kind": "issue",
-        "number": "8874",
-        "externalId": "214847489"
+        "number": "8912",
+        "externalId": "216731712"
       },
       "kind": "issue",
-      "title": "Show link URL in help text when hyperlinks are disabled",
-      "body": "## Problem\n\nWhen hyperlinks are off, `IOStreams.Hyperlink` returns only the display text and drops the URL (`internal/iostreams/iostreams.go`). `text.ConvertMarkdownLinks` uses it to render `[text](url)` links in `Long` and `Example` help text (`cmd/glab/main.go`).\n\nHyperlinks are off when:\n\n- Output is piped or sent to a pager.\n- `display_hyperlinks` is `never`.\n- `display_hyperlinks` is `auto` and the terminal is not a TTY.\n\nIn these cases, a reader of `glab <command> --help` sees only the link text, with no way to reach the page. This includes agents and scripts that read `--help` output. For example, `glab job artifact --help` shows `see troubleshooting.` with nothing to follow.\n\n## Proposal\n\nWhen hyperlinks are off, render help-text links as `displayText (url)` instead of `displayText`.\n\nScope the fallback to help text. Other commands, such as list commands, also call `IOStreams.Hyperlink`, and adding `(url)` there would clutter their output. For example, apply the fallback where `text.ConvertMarkdownLinks` converts `Long` and `Example` in `cmd/glab/main.go`, rather than changing `Hyperlink` for every caller.\n\nThis fixes every command that uses a Markdown link in its help text. Commands no longer need to write bare URLs, as in `deploy-token create` and https://gitlab.com/gitlab-org/cli/-/merge_requests/4702. Skip the suffix when the display text already equals the URL.\n\n## References\n\n- https://gitlab.com/gitlab-org/cli/-/merge_requests/4702#note_4474289041",
+      "title": "Inquiry about the 10 oz tumbler and chess set availability",
+      "body": "Hello,\n\nI hope this message finds you well.\n\nI wanted to kindly ask about the availability of the 10 oz tumbler and the chess set. Both were something I really liked.\n\nCould you let me know when they will be back in stock?\n\nThank you for your time.",
       "state": "open",
       "stateRaw": "opened",
       "isDraft": false,
       "assignees": [],
       "reviewers": [],
-      "lastActivityAt": "<now>",
+      "lastActivityAt": "2026-12-28T09:11:37.747Z",
       "author": {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "login": "lyspin",
-        "id": "15455058",
-        "name": "Lysanne Pinto",
-        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/15455058/avatar.png?v=1797270223",
-        "url": "https://gitlab.com/lyspin",
+        "login": "Ankitavasudev",
+        "id": "45648772",
+        "name": "Ankita Salaria",
+        "avatarUrl": "https://secure.gravatar.com/avatar/0e4cd616d94e5a2edc656203a8c9bd674e92e8e85e620c1b89dac5da5507de96?s=80&d=identicon",
+        "url": "https://gitlab.com/Ankitavasudev",
         "isBotHint": false
       },
-      "url": "https://gitlab.com/gitlab-org/cli/-/work_items/8874",
-      "createdAt": "2026-12-14T18:31:54.690Z",
-      "updatedAt": "<now>",
+      "url": "https://gitlab.com/gitlab-org/cli/-/work_items/8912",
+      "createdAt": "2026-12-27T19:11:47.211Z",
+      "updatedAt": "2026-12-28T09:11:37.747Z",
       "labels": [
         {
-          "name": "automation:quick-win"
-        },
-        {
-          "name": "automation:quick-win-judged"
-        },
-        {
-          "name": "devops::ai clients"
-        },
-        {
-          "name": "group::developer clients"
-        },
-        {
-          "name": "quick win"
-        },
-        {
-          "name": "section::ai"
-        },
-        {
-          "name": "type::feature"
+          "name": "automation:ml"
         }
       ],
       "commentCount": 3,
@@ -76,52 +58,43 @@
           "name": "cli"
         },
         "kind": "issue",
-        "number": "8873",
-        "externalId": "214843662"
+        "number": "8907",
+        "externalId": "216712379"
       },
       "kind": "issue",
-      "title": "Use the client-go Artifact Central client in glab artifact-central",
-      "body": "## Proposal\n\nMove the `glab artifact-central` GraphQL calls onto the shared Artifact Central client in `client-go` (https://gitlab.com/gitlab-org/api/client-go/-/merge_requests/3226), once it merges.\n\n## Why\n\n- **One place for the organization logic:** the Terraform provider will use the same client (https://gitlab.com/gitlab-org/terraform-provider-gitlab/-/merge_requests/3428). `glab` and Terraform then send the organization header and handle a refused organization (`ErrNotFound`) the same way.\n- **Less code in glab:** glab keeps its own GraphQL queries for Artifact Central today.\n\n## Depends on\n\n- client-go!3226 merged and released.\n- Pairs with https://gitlab.com/gitlab-org/cli/-/work_items/8863 (an explicit `--organization-id`).\n\nIssue opened with Claude Code.",
+      "title": "Add a bullet under Common tasks about regenerating docs after command changes",
+      "body": "Note that docs/source must be regenerated via make gen-docs in the same commit when a command changes.",
       "state": "open",
       "stateRaw": "opened",
       "isDraft": false,
       "assignees": [],
       "reviewers": [],
-      "lastActivityAt": "2026-12-14T18:11:30.945Z",
+      "lastActivityAt": "2026-12-27T16:08:58.736Z",
       "author": {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "login": "trizzi",
-        "id": "3799560",
-        "name": "Tim Rizzi",
-        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/3799560/avatar.png?v=1797274721",
-        "url": "https://gitlab.com/trizzi",
+        "login": "Ankitavasudev",
+        "id": "45648772",
+        "name": "Ankita Salaria",
+        "avatarUrl": "https://secure.gravatar.com/avatar/0e4cd616d94e5a2edc656203a8c9bd674e92e8e85e620c1b89dac5da5507de96?s=80&d=identicon",
+        "url": "https://gitlab.com/Ankitavasudev",
         "isBotHint": false
       },
-      "url": "https://gitlab.com/gitlab-org/cli/-/work_items/8873",
-      "createdAt": "2026-12-14T18:06:23.133Z",
-      "updatedAt": "2026-12-14T18:11:30.945Z",
+      "url": "https://gitlab.com/gitlab-org/cli/-/work_items/8907",
+      "createdAt": "2026-12-27T15:16:43.329Z",
+      "updatedAt": "2026-12-27T16:08:58.736Z",
       "labels": [
         {
-          "name": "automation:quick-win-judged"
+          "name": "automation:ml"
         },
         {
-          "name": "category:gitlab cli"
-        },
-        {
-          "name": "devops::ai clients"
-        },
-        {
-          "name": "group::developer clients"
-        },
-        {
-          "name": "section::ai"
+          "name": "documentation"
         },
         {
           "name": "type::maintenance"
         }
       ],
-      "commentCount": 0,
+      "commentCount": 1,
       "reactions": {
         "total": 0,
         "counts": {}
@@ -138,75 +111,60 @@
           "name": "cli"
         },
         "kind": "issue",
-        "number": "8872",
-        "externalId": "214786343"
+        "number": "8906",
+        "externalId": "216712377"
       },
       "kind": "issue",
-      "title": "glab artifact-central login --docker: follow-ups from the Docker helper token reuse MR",
-      "body": "Follow-ups from https://gitlab.com/gitlab-org/cli/-/merge_requests/4562 (part of https://gitlab.com/gitlab-org/cli/-/work_items/8803), deferred to keep that MR's scope.\n\n- [ ] **Help text: describe the helper's token order from `pick`.** The Token lifetime bullet and item 1 of the CI/CD job list in `internal/commands/artifactcentral/login/login.go` say the Docker credential helper uses `ARTIFACT_CENTRAL_TOKEN` directly when it carries build attribution or build attribution isn't required. An attributed cached token wins over an unattributed environment token, for example after `login --docker --require-build-attribution` without the variable set for the job. Item 1 also says the helper \"prefers a fresh token\" near expiry, when a valid cached token is used first. Regenerate `docs/source/artifact-central/login.md`. Raised in https://gitlab.com/gitlab-org/cli/-/merge_requests/4562#note_4476594018.\n- [ ] **Test isolation in `internal/commands/auth/docker`.** Tests in `artifact_central_test.go` (`TestHelper_getArtifactRegistryToken*`), `helper_test.go` (`TestHelper_Get_Precedence`) and `docker_test.go` (`TestCredentialHelper_DefaultHostMissingKeyringToken`) fail when `ARTIFACT_CENTRAL_REQUIRE_BUILD_ATTRIBUTION` is exported in the shell, because they don't call `tokenexchangetest.ClearJobEnv`. `make test` and CI clear the variable, so only a direct `go test` run is affected.",
+      "title": "Add a bullet under Common tasks for keeping AGENTS.md in sync",
+      "body": "Add guidance for updating AGENTS.md when commands, flags, or helper paths change.",
       "state": "open",
       "stateRaw": "opened",
       "isDraft": false,
       "assignees": [],
       "reviewers": [],
-      "lastActivityAt": "2026-12-14T13:16:42.958Z",
+      "lastActivityAt": "2026-12-27T16:09:01.704Z",
       "author": {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "login": "10io",
-        "id": "3983112",
-        "name": "David Fernandez",
-        "avatarUrl": "https://secure.gravatar.com/avatar/cb0a8af6da9c60fae5c07d46f671736058d54d0136be74edd924e4b9a30a9fe0?s=80&d=identicon",
-        "url": "https://gitlab.com/10io",
+        "login": "Ankitavasudev",
+        "id": "45648772",
+        "name": "Ankita Salaria",
+        "avatarUrl": "https://secure.gravatar.com/avatar/0e4cd616d94e5a2edc656203a8c9bd674e92e8e85e620c1b89dac5da5507de96?s=80&d=identicon",
+        "url": "https://gitlab.com/Ankitavasudev",
         "isBotHint": false
       },
-      "url": "https://gitlab.com/gitlab-org/cli/-/work_items/8872",
-      "createdAt": "2026-12-14T12:09:29.030Z",
-      "updatedAt": "2026-12-14T13:16:42.958Z",
+      "url": "https://gitlab.com/gitlab-org/cli/-/work_items/8906",
+      "createdAt": "2026-12-27T15:16:42.329Z",
+      "updatedAt": "2026-12-27T16:09:01.704Z",
       "labels": [
         {
-          "name": "Category:Artifact Registry"
+          "name": "automation:ml"
         },
         {
-          "name": "artifact-registry::authn"
-        },
-        {
-          "name": "backend"
-        },
-        {
-          "name": "category:gitlab cli"
-        },
-        {
-          "name": "devops::ai clients"
-        },
-        {
-          "name": "group::developer clients"
-        },
-        {
-          "name": "section::ai"
+          "name": "documentation"
         },
         {
           "name": "type::maintenance"
         }
       ],
-      "commentCount": 0,
+      "commentCount": 1,
       "reactions": {
         "total": 0,
         "counts": {}
       }
     }
   ],
-  "total": 266,
+  "total": 264,
   "cursor": {
     "nextUrl": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/issues?id=gitlab-org%2Fcli&order_by=created_at&page=2&per_page=3&sort=desc&state=opened&with_labels_details=false",
-    "etag": "W/\"b55b031d788d4534a53371ea80b7b575\"",
+    "etag": "W/\"9af40f168663a3fa9fa8344bc160014d\"",
     "token": "0:"
   },
   "rateLimit": {
     "limit": 100,
-    "remaining": 53,
+    "remaining": 52,
     "resetAt": "<now>",
     "resource": "burst_traffic_per_user_free_plan"
   },
-  "etag": "W/\"b55b031d788d4534a53371ea80b7b575\""
+  "etag": "W/\"9af40f168663a3fa9fa8344bc160014d\""
 }

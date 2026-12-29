@@ -1,28 +1,28 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://api.tangled.org/xrpc/org.tangled.repo.getRepoByRepoDid?repoDid=did%3Aplc%3Ahvpjiwnutiheyy2353helncq"
+    "url": "https://api.tangled.org/xrpc/org.tangled.repo.getRepoByRepoDid?repoDid=did%3Aplc%3Alk54ifbmmdfkz6tyr7khjwqe"
   },
   "response": {
     "status": 200,
     "headers": {},
     "body": {
-      "cid": "bafyreihkzmcr4fsgne47cojjhbdkcfwyrqdywezg7c4qn7w3x6zq2t2w4e",
+      "cid": "bafyreidyttbcraxs4i7ifsxvcmixxlsrfqb6gmaugna326gbsri6nzc7uy",
       "defaultBranch": "main",
-      "knot": "knot1.tangled.sh",
-      "uri": "at://did:plc:hvpjiwnutiheyy2353helncq/org.tangled.repo.manifest/self",
+      "knot": "knot.keyruu.de",
+      "uri": "at://did:plc:lk54ifbmmdfkz6tyr7khjwqe/org.tangled.repo.manifest/self",
       "value": {
         "$type": "org.tangled.repo.manifest",
         "contributionPolicy": "anyone",
-        "createdAt": "2026-12-11T23:46:49Z",
+        "createdAt": "2026-11-22T12:15:45Z",
         "declaration": {
           "$type": "org.tangled.repo.manifest#declaration",
-          "name": "sqlkeeper",
-          "owner": "did:plc:cparfwjkkdr42ctu4y4umj7k"
+          "name": "shinyflakes",
+          "owner": "did:plc:tslldt2xzl33vemmc7ikjtz7"
         },
-        "description": "a lorekeeper and gatekeeper for your agentic sql queries",
-        "spindle": "did:web:spindle.tangled.network",
-        "x-tngl-editor": "did:plc:cparfwjkkdr42ctu4y4umj7k"
+        "description": "✨❄️ my nix* configurations (nixos, dms, niri, nas)",
+        "spindle": "did:web:tack.keyruu.de",
+        "x-tngl-editor": "did:plc:tslldt2xzl33vemmc7ikjtz7"
       }
     }
   }

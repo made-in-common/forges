@@ -10,29 +10,29 @@
           "owner": "h3js",
           "name": "h3"
         },
-        "id": "49151507968"
+        "id": "52138450083"
       },
       "name": "ci",
       "state": "failure",
       "stateRaw": "completed",
-      "number": "5014",
+      "number": "5096",
       "eventRaw": "pull_request",
-      "branch": "docs/validated-query-ambiguity-1567",
-      "sha": "6abae291c3887709d0eadb75277397d0118515e2",
-      "url": "https://github.com/h3js/h3/actions/runs/49151507968",
+      "branch": "fix/with-base-fetch-handler",
+      "sha": "f8974348cd43372405a7ee665fa0614fbea1b87c",
+      "url": "https://github.com/h3js/h3/actions/runs/52138450083",
       "actor": {
         "forge": "github",
         "instance": "github.com",
-        "login": "pi0x",
-        "id": "286783767",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?v=4",
-        "url": "https://github.com/pi0x",
+        "login": "praffulomg",
+        "id": "259022864",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/259022864?v=4",
+        "url": "https://github.com/praffulomg",
         "typeRaw": "User",
         "isBotHint": false
       },
-      "createdAt": "2026-12-13T19:10:42.000Z",
-      "startedAt": "2026-12-13T19:10:42.000Z",
-      "completedAt": "2026-12-13T19:10:42.000Z"
+      "createdAt": "2026-12-27T16:34:25.000Z",
+      "startedAt": "2026-12-27T16:34:25.000Z",
+      "completedAt": "2026-12-27T16:36:56.000Z"
     },
     {
       "ref": {
@@ -44,29 +44,29 @@
           "owner": "h3js",
           "name": "h3"
         },
-        "id": "49151507945"
+        "id": "52138450044"
       },
       "name": "autofix.ci",
       "state": "failure",
       "stateRaw": "completed",
-      "number": "4521",
+      "number": "4603",
       "eventRaw": "pull_request",
-      "branch": "docs/validated-query-ambiguity-1567",
-      "sha": "6abae291c3887709d0eadb75277397d0118515e2",
-      "url": "https://github.com/h3js/h3/actions/runs/49151507945",
+      "branch": "fix/with-base-fetch-handler",
+      "sha": "f8974348cd43372405a7ee665fa0614fbea1b87c",
+      "url": "https://github.com/h3js/h3/actions/runs/52138450044",
       "actor": {
         "forge": "github",
         "instance": "github.com",
-        "login": "pi0x",
-        "id": "286783767",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?v=4",
-        "url": "https://github.com/pi0x",
+        "login": "praffulomg",
+        "id": "259022864",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/259022864?v=4",
+        "url": "https://github.com/praffulomg",
         "typeRaw": "User",
         "isBotHint": false
       },
-      "createdAt": "2026-12-13T19:10:42.000Z",
-      "startedAt": "2026-12-13T19:10:42.000Z",
-      "completedAt": "2026-12-13T19:10:42.000Z"
+      "createdAt": "2026-12-27T16:34:24.000Z",
+      "startedAt": "2026-12-27T16:34:24.000Z",
+      "completedAt": "2026-12-27T16:36:56.000Z"
     },
     {
       "ref": {
@@ -78,37 +78,37 @@
           "owner": "h3js",
           "name": "h3"
         },
-        "id": "49136276417"
+        "id": "52136740626"
       },
-      "name": "autofix.ci",
-      "state": "success",
+      "name": "ci",
+      "state": "failure",
       "stateRaw": "completed",
-      "number": "4520",
+      "number": "5095",
       "eventRaw": "pull_request",
-      "branch": "fix/keep-handler-cache-control",
-      "sha": "c3a13fdc83046a1b79e61ab1cef7fb289e585495",
-      "url": "https://github.com/h3js/h3/actions/runs/49136276417",
+      "branch": "fix/session-restore-after-clear",
+      "sha": "22d32adf0ca0589baf6a8460479c0e365d0b4811",
+      "url": "https://github.com/h3js/h3/actions/runs/52136740626",
       "actor": {
         "forge": "github",
         "instance": "github.com",
-        "login": "pi0x",
-        "id": "286783767",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?v=4",
-        "url": "https://github.com/pi0x",
+        "login": "praffulomg",
+        "id": "259022864",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/259022864?v=4",
+        "url": "https://github.com/praffulomg",
         "typeRaw": "User",
         "isBotHint": false
       },
-      "createdAt": "2026-12-13T16:47:24.000Z",
-      "startedAt": "2026-12-13T16:47:24.000Z",
-      "completedAt": "2026-12-13T16:47:46.000Z"
+      "createdAt": "2026-12-27T16:20:35.000Z",
+      "startedAt": "2026-12-27T16:20:35.000Z",
+      "completedAt": "2026-12-27T16:36:49.000Z"
     }
   ],
-  "total": 2588,
+  "total": 2262,
   "cursor": {
     "nextUrl": "https://api.github.com/repositories/313641207/actions/runs?per_page=3&page=2",
-    "etag": "W/\"46d757e796b21858456d9239faad569737d8c3bf7f39102cee5ac3c7c3d3b7aa\""
+    "etag": "W/\"5f1fd4acef1de07ff17dc6339ce66af6c080f0708be769c6b3d7ae6e3a834a7f\""
   },
-  "etag": "W/\"46d757e796b21858456d9239faad569737d8c3bf7f39102cee5ac3c7c3d3b7aa\"",
+  "etag": "W/\"5f1fd4acef1de07ff17dc6339ce66af6c080f0708be769c6b3d7ae6e3a834a7f\"",
   "rateLimit": {
     "limit": 5000,
     "remaining": 4965,

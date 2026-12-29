@@ -1,7 +1,7 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://api.tangled.org/xrpc/org.tangled.track.getTickets?uris=at%3A%2F%2Fdid%3Aplc%3Agfzms5rsz6tldqftqqbsmsel%2Forg.tangled.track.ticket%2F74"
+    "url": "https://api.tangled.org/xrpc/org.tangled.track.getTickets?uris=at%3A%2F%2Fdid%3Aplc%3A57nrhuejz5uszd2t6g4rgh35%2Forg.tangled.track.ticket%2F5"
   },
   "response": {
     "status": 200,
@@ -9,18 +9,22 @@
     "body": {
       "items": [
         {
-          "cid": "bafyreid6mdxdqwnwt3nbmoblpuyv6bjs7fqkvtiuhqtidat4etzfweromq",
-          "uri": "at://did:plc:gfzms5rsz6tldqftqqbsmsel/org.tangled.track.ticket/74",
+          "cid": "bafyreifaegturxhrts4dnl4slz6cft3ax2pxjbdudaxg2fuf5xg4ntuuyq",
+          "uri": "at://did:plc:57nrhuejz5uszd2t6g4rgh35/org.tangled.track.ticket/5",
           "value": {
             "$type": "org.tangled.track.ticket",
-            "createdAt": "2026-12-14T18:17:40Z",
-            "state": "open",
+            "body": {
+              "$type": "org.tangled.markup.markdown",
+              "text": "As you scrolled in Safari on iPhone, page text showed behind the clock, above the sticky header.\n\n- **Paper grain.** Safari colours that strip from whatever is fixed or sticky at the top edge, even if it is transparent. The invisible grain layer won over the header. `base.css` now drops the layer while `--grain` is 0, which is the default.\n- **Docs in dark mode.** When the phone turned dark with a page open, Safari showed its \"Try Adaptive Dark Mode\" banner and left the strip light, because Compose names only the current theme. The docs always follow the system, so they now declare `color-scheme: light dark`.\n\nWith the grain turned on, the strip still stays uncoloured. Nothing in this repo turns it on.\n\n## Checks\n\n- Safari in the iPhone 18 Pro simulator: the header's colour carries on behind the clock in light, in dark, and after switching either way. Not checked on a real iPhone.\n- 304 unit tests pass. 206 browser tests pass in each of Chromium, WebKit and Firefox, including a new one for the grain.\n- Formatting, lint, types and the docs build pass.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)"
+            },
+            "createdAt": "2026-12-28T10:27:52Z",
+            "state": "completed",
             "targetBranch": "main",
             "title": {
               "$type": "org.tangled.markup.markdown#inline",
-              "text": "Add support por OpenSheetMusicPlayer"
+              "text": "fix(ui): stop the page showing behind the clock in iPhone Safari"
             },
-            "x-tngl-editor": "did:plc:k3ez3lftk4llrp5numhgujhf"
+            "x-tngl-editor": "did:plc:5wqpcelhlzo4ltzc44fhwrl2"
           }
         }
       ]

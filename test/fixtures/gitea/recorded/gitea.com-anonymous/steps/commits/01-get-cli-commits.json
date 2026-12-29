@@ -6,124 +6,34 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://gitea.com/api/v1/repos/gitea/cli/commits?limit=3&page=2>; rel=\"next\",<https://gitea.com/api/v1/repos/gitea/cli/commits?limit=3&page=285>; rel=\"last\"",
-      "x-total": "853",
-      "x-total-count": "853",
+      "link": "<https://gitea.com/api/v1/repos/gitea/cli/commits?limit=3&page=2>; rel=\"next\",<https://gitea.com/api/v1/repos/gitea/cli/commits?limit=3&page=294>; rel=\"last\"",
+      "x-total": "881",
+      "x-total-count": "881",
       "x-page": "1"
     },
     "body": [
       {
-        "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/f52696a5930f6469d50f4078ec0253394857c4290e3c6c41c5d572d92ff6db71",
-        "sha": "f52696a5930f6469d50f4078ec0253394857c4290e3c6c41c5d572d92ff6db71",
-        "created": "2026-12-12T04:33:44Z",
-        "html_url": "https://gitea.com/gitea/cli/commit/f52696a5930f6469d50f4078ec0253394857c4290e3c6c41c5d572d92ff6db71",
+        "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/0d408a7dd75377fb041c2a46b86a6e9e68b6cef080fe67b2e3f4303152662059",
+        "sha": "0d408a7dd75377fb041c2a46b86a6e9e68b6cef080fe67b2e3f4303152662059",
+        "created": "2026-12-28T08:20:14Z",
+        "html_url": "https://gitea.com/gitea/cli/commit/0d408a7dd75377fb041c2a46b86a6e9e68b6cef080fe67b2e3f4303152662059",
         "commit": {
-          "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/f52696a5930f6469d50f4078ec0253394857c4290e3c6c41c5d572d92ff6db71",
-          "author": {
-            "name": "Lunny Xiao",
-            "email": "redacted@example.invalid",
-            "date": "2026-12-12T04:33:44Z"
-          },
-          "committer": {
-            "name": "Lunny Xiao",
-            "email": "redacted@example.invalid",
-            "date": "2026-12-12T04:33:44Z"
-          },
-          "message": "enhance: add --all to auth setup-git (#144)\n\n`gt auth setup-git` configures one instance per run, so users with several Gitea instances repeat it for each. `--all` configures every stored instance whose active account has a token, and skips the rest with a warning. It cannot be combined with `--host` or `--user`.\n\nAssisted-by: Codet:unknown\nReviewed-on: https://gitea.com/gitea/cli/pulls/144\nReviewed-by: bircni <redacted@example.invalid>\n",
-          "tree": {
-            "url": "https://gitea.com/api/v1/repos/gitea/cli/git/trees/2904350e8f85b593d6fe2315aaa2562cd79244ab5063c75bea96bc05f9baf9d6",
-            "sha": "2904350e8f85b593d6fe2315aaa2562cd79244ab5063c75bea96bc05f9baf9d6",
-            "created": "2026-12-12T04:33:44Z"
-          },
-          "verification": {
-            "verified": false,
-            "reason": "gpg.error.not_signed_commit",
-            "signature": "",
-            "signer": null,
-            "payload": ""
-          }
-        },
-        "author": {
-          "id": 1,
-          "login": "lunny",
-          "type": "User",
-          "source_id": 0,
-          "full_name": "Lunny Xiao",
-          "email": "redacted@example.invalid",
-          "avatar_url": "https://gitea.com/avatars/5739143ce171af62d1ff0baa027dacfd5e5ffe9c28b7b92fc4ed02d952ab1cc3",
-          "html_url": "https://gitea.com/lunny",
-          "active": false,
-          "location": "Silicon Valley",
-          "website": "https://gitea.com",
-          "description": "",
-          "followers_count": 117,
-          "following_count": 96,
-          "starred_repos_count": 365,
-          "username": "lunny"
-        },
-        "committer": {
-          "id": 1,
-          "login": "lunny",
-          "type": "User",
-          "source_id": 0,
-          "full_name": "Lunny Xiao",
-          "email": "redacted@example.invalid",
-          "avatar_url": "https://gitea.com/avatars/5739143ce171af62d1ff0baa027dacfd5e5ffe9c28b7b92fc4ed02d952ab1cc3",
-          "html_url": "https://gitea.com/lunny",
-          "active": false,
-          "location": "Silicon Valley",
-          "website": "https://gitea.com",
-          "description": "",
-          "followers_count": 117,
-          "following_count": 96,
-          "starred_repos_count": 365,
-          "username": "lunny"
-        },
-        "parents": [
-          {
-            "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/f74831827f474273d465a66da62a8393f8c7c9961007ed22cf8d51d71813d0aa",
-            "sha": "f74831827f474273d465a66da62a8393f8c7c9961007ed22cf8d51d71813d0aa",
-            "created": "0001-01-01T00:00:00Z"
-          }
-        ],
-        "files": [
-          {
-            "filename": "internal/app/git_credentials.go",
-            "status": "modified"
-          },
-          {
-            "filename": "internal/app/git_credentials_test.go",
-            "status": "modified"
-          }
-        ],
-        "stats": {
-          "total": 73,
-          "additions": 71,
-          "deletions": 2
-        }
-      },
-      {
-        "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/f74831827f474273d465a66da62a8393f8c7c9961007ed22cf8d51d71813d0aa",
-        "sha": "f74831827f474273d465a66da62a8393f8c7c9961007ed22cf8d51d71813d0aa",
-        "created": "2026-12-10T16:37:28Z",
-        "html_url": "https://gitea.com/gitea/cli/commit/f74831827f474273d465a66da62a8393f8c7c9961007ed22cf8d51d71813d0aa",
-        "commit": {
-          "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/f74831827f474273d465a66da62a8393f8c7c9961007ed22cf8d51d71813d0aa",
+          "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/0d408a7dd75377fb041c2a46b86a6e9e68b6cef080fe67b2e3f4303152662059",
           "author": {
             "name": "Renovate Bot",
             "email": "redacted@example.invalid",
-            "date": "2026-12-10T16:37:28Z"
+            "date": "2026-12-28T08:20:14Z"
           },
           "committer": {
             "name": "bircni",
             "email": "redacted@example.invalid",
-            "date": "2026-12-10T16:37:28Z"
+            "date": "2026-12-28T08:20:14Z"
           },
-          "message": "chore(deps): update dependencies (#142)\n\nThis PR contains the following updates:\n\n| Package | Type | Update | Change | Pending | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) |\n|---|---|---|---|---|---|---|\n| [actions/setup-node](https://github.com/actions/setup-node) ([changelog](https://github.com/actions/setup-node/compare/949feb2413d6458794dcd2491c4babbbce0c15c1..8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)) | action | digest | `949feb2` → `8fccf15` |  |  |  |\n| [charm.land/bubbletea/v2](https://github.com/charmbracelet/bubbletea) | require | minor | `v2.1.3` → `v2.2.0` | `v2.3.0` | ![age](https://developer.mend.io/api/mc/badges/age/go/charm.land%2fbubbletea%2fv2/v2.2.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/charm.land%2fbubbletea%2fv2/v2.1.3/v2.2.0?slim=true) |\n| [charm.land/glamour/v2](https://github.com/charmbracelet/glamour) | require | minor | `v2.0.1` → `v2.1.0` |  | ![age](https://developer.mend.io/api/mc/badges/age/go/charm.land%2fglamour%2fv2/v2.1.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/charm.land%2fglamour%2fv2/v2.0.1/v2.1.0?slim=true) |\n| [github.com/charmbracelet/x/ansi](https://github.com/charmbracelet/x) | require | minor | `v0.11.10` → `v0.12.0` |  | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fcharmbracelet%2fx%2fansi/v0.12.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fcharmbracelet%2fx%2fansi/v0.11.10/v0.12.0?slim=true) |\n| [golang.org/x/crypto](https://pkg.go.dev/golang.org/x/crypto) | require | minor | [`v0.59.0` → `v0.60.0`](https://cs.opensource.google/go/x/crypto/+/refs/tags/v0.59.0...refs/tags/v0.60.0) | `v0.61.0` | ![age](https://developer.mend.io/api/mc/badges/age/go/golang.org%2fx%2fcrypto/v0.60.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/golang.org%2fx%2fcrypto/v0.59.0/v0.60.0?slim=true) |\n| [golang.org/x/sys](https://pkg.go.dev/golang.org/x/sys) | require | minor | [`v0.50.0` → `v0.51.0`](https://cs.opensource.google/go/x/sys/+/refs/tags/v0.50.0...refs/tags/v0.51.0) |  | ![age](https://developer.mend.io/api/mc/badges/age/go/golang.org%2fx%2fsys/v0.51.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/golang.org%2fx%2fsys/v0.50.0/v0.51.0?slim=true) |\n\n---\n\n### Release Notes\n\n<details>\n<summary>charmbracelet/bubbletea (charm.land/bubbletea/v2)</summary>\n\n### [`v2.2.0`](https://github.com/charmbracelet/bubbletea/releases/tag/v2.2.0)\n\n[Compare Source](https://github.com/charmbracelet/bubbletea/compare/v2.1.3...v2.2.0)\n\n### Resume your programs\n\nThis new protocol for Rex came out 12 hours ago and…Bubble Tea supports it! ✌️\n\n#### OSC 7577: Program Resume Protocol\n\n<p><img width=\"800\" alt=\"Demo\" src=\"https://github.com/user-attachments/assets/6e6facd0-f88b-4e72-a087-89ce04454e1f\" /></p>\n\nBubble Tea programs can now tell the terminal how to bring them back after it restarts. Set `ProgramResume` on your view with the command that restarts your program, and optionally the folder to run it in:\n\n```go\nfunc (m model) View() tea.View {\n\tv := tea.NewView(m.render())\n\tif !m.quitting {\n\t\tv.ProgramResume = &tea.ProgramResume{\n\t\t\tArgs: []string{m.exe, \"--session\", m.sessionID},\n\t\t\tDir:  m.dir,\n\t\t}\n\t}\n\treturn v\n}\n```\n\nPut everything the program needs to pick up where it left off in the command, like a session ID or the path to a state file.\n\n##### Detecting support\n\nTerminals that support the protocol set `OSC7577_TOKEN`. Bubble Tea sends you a `tea.EnvMsg` at startup, so check for it there:\n\n```go\nfunc (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {\n\tswitch msg := msg.(type) {\n\tcase tea.EnvMsg:\n\t\tm.canResume = msg.Getenv(\"OSC7577_TOKEN\") != \"\"\n\t}\n\treturn m, nil\n}\n```\n\nYou only need the `tea.EnvMsg` check if your app should act differently depending on support, for example to show \"this session will survive a restart\" or to skip saving resume state.\n\nRead the [spec](https://www.superlogical.com/rex/docs/build/program-resume) for all the details.\n\nHave a nice week,\nCharm ⭐\n\n#### Changelog\n\n##### New!\n\n- [`bb45cb6`](https://github.com/charmbracelet/bubbletea/commit/bb45cb61b7642babc469c8e21950d2a0ec1e11a2): feat: program resume protocol (OSC 7577) ([#&#8203;1908](https://github.com/charmbracelet/bubbletea/issues/1908)) ([@&#8203;andrinoff](https://github.com/andrinoff))\n\n##### Other stuff\n\n- [`f510168`](https://github.com/charmbracelet/bubbletea/commit/f510168f189558d57c36ea990c4509c7ba9778f1): v2.2.0 ([@&#8203;andrinoff](https://github.com/andrinoff))\n\n***\n\n<a href=\"https://charm.land/\"><img alt=\"The Charm logo\" src=\"https://stuff.charm.sh/charm-banner-next.jpg\" width=\"400\"></a>\n\nThoughts? Questions? We love hearing from you. Feel free to reach out on [X](https://x.com/charmcli), [Discord](https://charm.land/discord), [Slack](https://charm.land/slack), [The Fediverse](https://mastodon.social/@charmcli), [Bluesky](https://bsky.app/profile/charm.land).\n\n</details>\n\n<details>\n<summary>charmbracelet/glamour (charm.land/glamour/v2)</summary>\n\n### [`v2.1.0`](https://github.com/charmbracelet/glamour/releases/tag/v2.1.0)\n\n[Compare Source](https://github.com/charmbracelet/glamour/compare/v2.0.1...v2.1.0)\n\n### Pictures, please!\n\nGlamour can now show images! Right in the terminal, right where they sit in your Markdown. Links got a cleaner look, too, and rendering got faster along the way.\n\n#### Images\n\nImages now render inline using the Kitty graphics protocol or Sixel. PNG, JPEG, GIF and SVG are all supported, and SVG even handles `rgba()` colors (thank [@&#8203;CLHatch](https://github.com/CLHatch)).\n\n```go\nr, _ := glamour.NewTermRenderer(\n\tglamour.WithAutoStyle(),\n\tglamour.WithImageProtocol(ansi.ImageProtocolKitty),\n\tglamour.WithMaxImageSize(80, 20),\n)\n```\n\nImages are off by default, so nothing changes until you ask for them. Without a protocol, images keep rendering as styled text and links, just like before.\n\n##### Images in TUIs\n\nBuilding a full-screen app with Bubble Tea? Use `ansi.ImageProtocolKittyPlaceholders`. Images are placed with Unicode placeholders, so they survive cell-based renderers and scroll along with the text without being sent again. Write the commands from `GraphicsCommands()` to the terminal before showing the document.\n\n##### Safe by default\n\nRemote images stay off until you turn them on with `WithRemoteImages()`. Fetching them shares your reader's IP with the image's host, much like a tracking pixel. When they're off, Glamour adds a short note after the image URL. Change it, or remove it, with `WithRemoteImageNotLoadedNote()`.\n\nHuge images are skipped before they're decoded, so a giant file can't eat all your memory. Set your own limit with `WithMaxImagePixels()`.\n\n#### Prettier links 🔗\n\nShow only the link text, underlined and clickable, with the URL tucked away:\n\n```go\nglamour.WithHyperlinkMode(ansi.HyperlinkModeInline)\n```\n\nThe default stays link text followed by the URL.\n\nBig thanks to everyone who contributed to this release! 💘\n\nHave a great, picture-worth week,\nCharm XX ☄️\n\n***\n\n#### Changelog\n\n##### New!\n\n- [`a91c74f`](https://github.com/charmbracelet/glamour/commit/a91c74f925372a0732a29a09f4aaa7f8a63c1d52): feat: hyperlink mode ([#&#8203;603](https://github.com/charmbracelet/glamour/issues/603)) ([@&#8203;andrinoff](https://github.com/andrinoff))\n- [`e8e818d`](https://github.com/charmbracelet/glamour/commit/e8e818de371bc713c5fe31626ee3d07a90842199): feat: image display ([#&#8203;598](https://github.com/charmbracelet/glamour/issues/598)) ([@&#8203;andrinoff](https://github.com/andrinoff))\n\n##### Fixed\n\n- [`010543c`](https://github.com/charmbracelet/glamour/commit/010543cac1a07c9bfd9969e58d683f2ddef4c8f7): fix(ansi): always resolve relative URL ([#&#8203;639](https://github.com/charmbracelet/glamour/issues/639)) ([@&#8203;heaths](https://github.com/heaths))\n- [`796d313`](https://github.com/charmbracelet/glamour/commit/796d313ae2fa5066d6c7bb36615137833e7b561e): fix(ansi): build the chroma style per render instead of registering it once ([#&#8203;634](https://github.com/charmbracelet/glamour/issues/634)) ([@&#8203;janearc](https://github.com/janearc))\n- [`d51d81f`](https://github.com/charmbracelet/glamour/commit/d51d81f9097828c932dd781eeb9d33d92f857020): fix(ansi): support rgba() colors in SVG images ([#&#8203;663](https://github.com/charmbracelet/glamour/issues/663)) ([@&#8203;CLHatch](https://github.com/CLHatch))\n- [`f71347d`](https://github.com/charmbracelet/glamour/commit/f71347d1b2f386d31f36392fc2c905ae338c968c): fix: decode HTML entities inside links ([#&#8203;635](https://github.com/charmbracelet/glamour/issues/635)) ([@&#8203;andrinoff](https://github.com/andrinoff))\n\n##### Docs\n\n- [`9fd8fa0`](https://github.com/charmbracelet/glamour/commit/9fd8fa033bd657805946af629341893944f27142): docs(readme): update godoc link to /v2 ([@&#8203;andreynering](https://github.com/andreynering))\n- [`0edb652`](https://github.com/charmbracelet/glamour/commit/0edb652e0044570fa5b7cdeb189e45585aa5d710): docs: add install and v2 upgrade info ([#&#8203;665](https://github.com/charmbracelet/glamour/issues/665)) ([@&#8203;andrinoff](https://github.com/andrinoff))\n\n##### Other stuff\n\n- [`c81971c`](https://github.com/charmbracelet/glamour/commit/c81971cec6cdffc4a1c866842518f83cf0815bff): ci: bump up and down the deps ([#&#8203;661](https://github.com/charmbracelet/glamour/issues/661)) ([@&#8203;andrinoff](https://github.com/andrinoff))\n- [`d0a7199`](https://github.com/charmbracelet/glamour/commit/d0a719943b7b399fc17f0a98454c7b70443ce29b): ci: sync dependabot config ([#&#8203;600](https://github.com/charmbracelet/glamour/issues/600)) ([@&#8203;charmcli](https://github.com/charmcli))\n- [`bec8f2d`](https://github.com/charmbracelet/glamour/commit/bec8f2d9c2773a9e19704f8badd6a22c5e9201a8): perf(ansi): build the padding and indent cells once ([@&#8203;taciturnaxolotl](https://github.com/taciturnaxolotl))\n- [`8c9050c`](https://github.com/charmbracelet/glamour/commit/8c9050c4b7aa055ce2820bc648ee88d41bf4c5bd): perf(ansi): forward whole lines through the indent and padding writers ([@&#8203;taciturnaxolotl](https://github.com/taciturnaxolotl))\n- [`2faf2f4`](https://github.com/charmbracelet/glamour/commit/2faf2f470aa1e41a46e15893f871ae9cbd86726d): perf(ansi): size the render buffer and drop the unused margin wrap writer ([@&#8203;taciturnaxolotl](https://github.com/taciturnaxolotl))\n- [`e673700`](https://github.com/charmbracelet/glamour/commit/e67370051a286e62de7961fc82dbe9f5d90a1e23): v2.1.0 ([@&#8203;andrinoff](https://github.com/andrinoff))\n\n***\n\n<a href=\"https://charm.land/\"><img alt=\"The Charm logo\" src=\"https://stuff.charm.sh/charm-banner-next.jpg\" width=\"400\"></a>\n\nThoughts? Questions? We love hearing from you. Feel free to reach out on [X](https://x.com/charmcli), [Discord](https://charm.land/discord), [Slack](https://charm.land/slack), [The Fediverse](https://mastodon.social/@charmcli), [Bluesky](https://bsky.app/profile/charm.land).\n\n</details>\n\n---\n\n### Configuration\n\n📅 **Schedule**: (UTC)\n\n- Branch creation\n  - Between 12:00 AM and 03:59 AM, only on Monday (`* 0-3 * * 1`)\n- Automerge\n  - At any time (no schedule defined)\n\n🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.\n\n♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.\n\n👻 **Immortal**: This PR will be recreated if closed unmerged. Get [config help](https://github.com/renovatebot/renovate/discussions) if that's undesired.\n\n---\n\n - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box\n\n---\n\nThis PR has been generated by [Mend Renovate CLI](https://github.com/renovatebot/renovate).\n<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS40LjAiLCJsYWJlbHMiOltdLCJ0YXJnZXRCcmFuY2giOiJtYWluIiwidXBkYXRlZEluVmVyIjoiNDUuMTcuMCJ9-->\n\nReviewed-on: https://gitea.com/gitea/cli/pulls/142\nReviewed-by: bircni <redacted@example.invalid>\nCo-authored-by: Renovate Bot <redacted@example.invalid>\n",
+          "message": "chore(deps): update dependencies (#155)\n\nThis PR contains the following updates:\n\n| Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) |\n|---|---|---|---|\n| [github.com/charmbracelet/x/ansi](https://github.com/charmbracelet/x) | `v0.12.1` → `v0.12.2` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fcharmbracelet%2fx%2fansi/v0.12.2?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fcharmbracelet%2fx%2fansi/v0.12.1/v0.12.2?slim=true) |\n| [github.com/mattn/go-runewidth](https://github.com/mattn/go-runewidth) | `v0.0.33` → `v0.0.34` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fmattn%2fgo-runewidth/v0.0.34?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fmattn%2fgo-runewidth/v0.0.33/v0.0.34?slim=true) |\n\n---\n\n### Release Notes\n\n<details>\n<summary>mattn/go-runewidth (github.com/mattn/go-runewidth)</summary>\n\n### [`v0.0.34`](https://github.com/mattn/go-runewidth/compare/v0.0.33...v0.0.34)\n\n[Compare Source](https://github.com/mattn/go-runewidth/compare/v0.0.33...v0.0.34)\n\n</details>\n\n---\n\n### Configuration\n\n📅 **Schedule**: (UTC)\n\n- Branch creation\n  - Between 12:00 AM and 03:59 AM, only on Monday (`* 0-3 * * 1`)\n- Automerge\n  - At any time (no schedule defined)\n\n🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.\n\n♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.\n\n👻 **Immortal**: This PR will be recreated if closed unmerged. Get [config help](https://github.com/renovatebot/renovate/discussions) if that's undesired.\n\n---\n\n - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box\n\n---\n\nThis PR has been generated by [Mend Renovate CLI](https://github.com/renovatebot/renovate).\n<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS40NC41IiwibGFiZWxzIjpbXSwidGFyZ2V0QnJhbmNoIjoibWFpbiIsInVwZGF0ZWRJblZlciI6IjQ1LjQ0LjUifQ==-->\n\nReviewed-on: https://gitea.com/gitea/cli/pulls/155\nCo-authored-by: Renovate Bot <redacted@example.invalid>\n",
           "tree": {
-            "url": "https://gitea.com/api/v1/repos/gitea/cli/git/trees/6e1f9a71f6a3f237bf3d667c04299c9215478ab93c34071579959cf5ae85a818",
-            "sha": "6e1f9a71f6a3f237bf3d667c04299c9215478ab93c34071579959cf5ae85a818",
-            "created": "2026-12-10T16:37:28Z"
+            "url": "https://gitea.com/api/v1/repos/gitea/cli/git/trees/5216cc4a811257e055a177a89dedd535d21ed5fa34b2d1ef9ff9222f2c30c2cc",
+            "sha": "5216cc4a811257e055a177a89dedd535d21ed5fa34b2d1ef9ff9222f2c30c2cc",
+            "created": "2026-12-28T08:20:14Z"
           },
           "verification": {
             "verified": false,
@@ -165,22 +75,18 @@
           "website": "",
           "description": "",
           "followers_count": 1,
-          "following_count": 2,
+          "following_count": 3,
           "starred_repos_count": 2,
           "username": "bircni"
         },
         "parents": [
           {
-            "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/9cf7d40f729c96489e0257bee815d55c705b76974135ee5db14d6feefb95b773",
-            "sha": "9cf7d40f729c96489e0257bee815d55c705b76974135ee5db14d6feefb95b773",
+            "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/e62748319529bd10001e8bed25fb47356e78567a3e09988d52a6f967e7d2cfa5",
+            "sha": "e62748319529bd10001e8bed25fb47356e78567a3e09988d52a6f967e7d2cfa5",
             "created": "0001-01-01T00:00:00Z"
           }
         ],
         "files": [
-          {
-            "filename": ".gitea/workflows/pull-pr-title.yml",
-            "status": "modified"
-          },
           {
             "filename": "go.mod",
             "status": "modified"
@@ -191,33 +97,33 @@
           }
         ],
         "stats": {
-          "total": 62,
-          "additions": 37,
-          "deletions": 25
+          "total": 24,
+          "additions": 12,
+          "deletions": 12
         }
       },
       {
-        "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/9cf7d40f729c96489e0257bee815d55c705b76974135ee5db14d6feefb95b773",
-        "sha": "9cf7d40f729c96489e0257bee815d55c705b76974135ee5db14d6feefb95b773",
-        "created": "2026-11-30T18:55:16Z",
-        "html_url": "https://gitea.com/gitea/cli/commit/9cf7d40f729c96489e0257bee815d55c705b76974135ee5db14d6feefb95b773",
+        "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/e62748319529bd10001e8bed25fb47356e78567a3e09988d52a6f967e7d2cfa5",
+        "sha": "e62748319529bd10001e8bed25fb47356e78567a3e09988d52a6f967e7d2cfa5",
+        "created": "2026-12-22T18:12:18Z",
+        "html_url": "https://gitea.com/gitea/cli/commit/e62748319529bd10001e8bed25fb47356e78567a3e09988d52a6f967e7d2cfa5",
         "commit": {
-          "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/9cf7d40f729c96489e0257bee815d55c705b76974135ee5db14d6feefb95b773",
+          "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/e62748319529bd10001e8bed25fb47356e78567a3e09988d52a6f967e7d2cfa5",
           "author": {
-            "name": "Lunny Xiao",
+            "name": "silverwind",
             "email": "redacted@example.invalid",
-            "date": "2026-11-30T18:55:16Z"
+            "date": "2026-12-22T18:12:18Z"
           },
           "committer": {
-            "name": "bircni",
+            "name": "Lunny Xiao",
             "email": "redacted@example.invalid",
-            "date": "2026-11-30T18:55:16Z"
+            "date": "2026-12-22T18:12:18Z"
           },
-          "message": "feat: add gt skill to install agent skills from repositories (preview) (#59)\n\nCo-authored-by: Lunny Xiao <redacted@example.invalid>\n",
+          "message": "test: fix flaky tests (#154)\n\nFixes three causes of random test failures and aligns the Windows VM setup with https://gitea.com/gitea/runner:\n\n- The VM took its UTC hardware clock for Pacific time, so its clock stepped back 8 hours during the tests and invalidated their certificates. It now runs in UTC.\n- Every `Execute` leaked its command tree through cobra's global flag completion map, so the app tests grew to 9.5 GB in an 8 GB VM. They now peak at 1.2 GB.\n- In the form tests, a finished form could take the key meant for the next one, which then timed out. This was not specific to Windows.\n- The VM hides AMX, which can corrupt the heap when Go recovers a memory fault (https://github.com/golang/go/issues/81238).\n- The cache key covers the VM setup, so a changed setup is cached again.\n\nReviewed-on: https://gitea.com/gitea/cli/pulls/154\nReviewed-by: Lunny Xiao <redacted@example.invalid>\nCo-authored-by: silverwind <redacted@example.invalid>\n",
           "tree": {
-            "url": "https://gitea.com/api/v1/repos/gitea/cli/git/trees/dbffb48dc5a402143236e14b7a3b89480bf05bc6787de31a6ea9e10939852155",
-            "sha": "dbffb48dc5a402143236e14b7a3b89480bf05bc6787de31a6ea9e10939852155",
-            "created": "2026-11-30T18:55:16Z"
+            "url": "https://gitea.com/api/v1/repos/gitea/cli/git/trees/1bcdc76880a620844139cda4b030993743b2b71be6aa490b2a76e53fc3ac399a",
+            "sha": "1bcdc76880a620844139cda4b030993743b2b71be6aa490b2a76e53fc3ac399a",
+            "created": "2026-12-22T18:12:18Z"
           },
           "verification": {
             "verified": false,
@@ -228,6 +134,24 @@
           }
         },
         "author": {
+          "id": 2021,
+          "login": "silverwind",
+          "type": "User",
+          "source_id": 0,
+          "full_name": "",
+          "email": "redacted@example.invalid",
+          "avatar_url": "https://gitea.com/avatars/a21c1db8b4934f6c674229dc96ad7897",
+          "html_url": "https://gitea.com/silverwind",
+          "active": false,
+          "location": "",
+          "website": "",
+          "description": "",
+          "followers_count": 1,
+          "following_count": 1,
+          "starred_repos_count": 29,
+          "username": "silverwind"
+        },
+        "committer": {
           "id": 1,
           "login": "lunny",
           "type": "User",
@@ -245,117 +169,141 @@
           "starred_repos_count": 365,
           "username": "lunny"
         },
-        "committer": {
-          "id": 173651,
-          "login": "bircni",
-          "type": "User",
-          "source_id": 0,
-          "full_name": "bircni",
-          "email": "redacted@example.invalid",
-          "avatar_url": "https://gitea.com/avatars/9b753b6bef510146768e173e70a1a3904a76262c3a0b95e6579d06976650f3d4",
-          "html_url": "https://gitea.com/bircni",
-          "active": false,
-          "location": "",
-          "website": "",
-          "description": "",
-          "followers_count": 1,
-          "following_count": 2,
-          "starred_repos_count": 2,
-          "username": "bircni"
-        },
         "parents": [
           {
-            "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/44c1b9da7dcc675036377d3be5c76010ed79a9ae2a1ac50aa78cf0f3c35b7f48",
-            "sha": "44c1b9da7dcc675036377d3be5c76010ed79a9ae2a1ac50aa78cf0f3c35b7f48",
+            "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/48864ba3fc12af614089e871f9a640b55dec313bdfaa8937f2527302105d2fac",
+            "sha": "48864ba3fc12af614089e871f9a640b55dec313bdfaa8937f2527302105d2fac",
             "created": "0001-01-01T00:00:00Z"
           }
         ],
         "files": [
           {
-            "filename": "internal/app/skill.go",
-            "status": "added"
-          },
-          {
-            "filename": "internal/app/skill_command_test.go",
-            "status": "added"
-          },
-          {
-            "filename": "internal/app/skill_install.go",
-            "status": "added"
-          },
-          {
-            "filename": "internal/app/skill_integration_test.go",
-            "status": "added"
-          },
-          {
-            "filename": "internal/app/skill_list.go",
-            "status": "added"
-          },
-          {
-            "filename": "internal/app/skill_source.go",
-            "status": "added"
-          },
-          {
-            "filename": "internal/skills/agents.go",
-            "status": "added"
-          },
-          {
-            "filename": "internal/skills/skills.go",
-            "status": "added"
-          },
-          {
-            "filename": "internal/skills/skills_test.go",
-            "status": "added"
+            "filename": ".gitea/workflows/test-pr.yml",
+            "status": "modified"
           },
           {
             "filename": "internal/app/app.go",
             "status": "modified"
           },
           {
-            "filename": "internal/app/dry_run_test.go",
+            "filename": "internal/app/app_test.go",
             "status": "modified"
           },
           {
-            "filename": "internal/app/extension_install.go",
+            "filename": "internal/app/gitea_version.go",
             "status": "modified"
           },
           {
-            "filename": "internal/app/extensions.go",
+            "filename": "internal/terminal/streams_test.go",
             "status": "modified"
           },
           {
-            "filename": "internal/app/help_topics.go",
+            "filename": "scripts/test-windows-setup.ps1",
             "status": "modified"
           },
           {
-            "filename": "internal/app/validation_test.go",
-            "status": "modified"
-          },
-          {
-            "filename": "internal/extensions/github/github.go",
-            "status": "modified"
-          },
-          {
-            "filename": "internal/extensions/github/github_test.go",
-            "status": "modified"
-          },
-          {
-            "filename": "internal/services/extensions.go",
-            "status": "modified"
-          },
-          {
-            "filename": "internal/services/extensions_test.go",
-            "status": "modified"
-          },
-          {
-            "filename": "internal/terminal/choice.go",
+            "filename": "scripts/test-windows.sh",
             "status": "modified"
           }
         ],
         "stats": {
-          "total": 2846,
-          "additions": 2818,
-          "deletions": 28
+          "total": 128,
+          "additions": 79,
+          "deletions": 49
+        }
+      },
+      {
+        "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/48864ba3fc12af614089e871f9a640b55dec313bdfaa8937f2527302105d2fac",
+        "sha": "48864ba3fc12af614089e871f9a640b55dec313bdfaa8937f2527302105d2fac",
+        "created": "2026-12-22T16:32:07Z",
+        "html_url": "https://gitea.com/gitea/cli/commit/48864ba3fc12af614089e871f9a640b55dec313bdfaa8937f2527302105d2fac",
+        "commit": {
+          "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/48864ba3fc12af614089e871f9a640b55dec313bdfaa8937f2527302105d2fac",
+          "author": {
+            "name": "Renovate Bot",
+            "email": "redacted@example.invalid",
+            "date": "2026-12-22T16:32:07Z"
+          },
+          "committer": {
+            "name": "silverwind",
+            "email": "redacted@example.invalid",
+            "date": "2026-12-22T16:32:07Z"
+          },
+          "message": "chore(deps): update dependencies (#153)\n\nThis PR contains the following updates:\n\n| Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | Type | Update | Pending |\n|---|---|---|---|---|---|---|\n| [charm.land/bubbletea/v2](https://github.com/charmbracelet/bubbletea) | `v2.3.0` → `v2.4.1` | ![age](https://developer.mend.io/api/mc/badges/age/go/charm.land%2fbubbletea%2fv2/v2.4.1?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/charm.land%2fbubbletea%2fv2/v2.3.0/v2.4.1?slim=true) | require | minor |  |\n| [docker.gitea.com/gitea](https://github.com/go-gitea/gitea) | `28.4.0` → `28.5.0` | ![age](https://developer.mend.io/api/mc/badges/age/docker/docker.gitea.com%2fgitea/28.5.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/docker/docker.gitea.com%2fgitea/28.4.0/28.5.0?slim=true) | service | minor |  |\n| [github.com/charmbracelet/x/ansi](https://github.com/charmbracelet/x) | `v0.12.0` → `v0.12.1` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fcharmbracelet%2fx%2fansi/v0.12.1?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fcharmbracelet%2fx%2fansi/v0.12.0/v0.12.1?slim=true) | require | patch | `v0.12.2` |\n| [github.com/itchyny/gojq](https://github.com/itchyny/gojq) | `v0.12.20` → `v0.12.21` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fitchyny%2fgojq/v0.12.21?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fitchyny%2fgojq/v0.12.20/v0.12.21?slim=true) | require | patch |  |\n| [github.com/mattn/go-runewidth](https://github.com/mattn/go-runewidth) | `v0.0.32` → `v0.0.33` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fmattn%2fgo-runewidth/v0.0.33?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fmattn%2fgo-runewidth/v0.0.32/v0.0.33?slim=true) | require | patch | `v0.0.34` |\n| [github.com/zalando/go-keyring](https://github.com/zalando/go-keyring) | `v0.2.8` → `v0.2.9` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fzalando%2fgo-keyring/v0.2.9?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fzalando%2fgo-keyring/v0.2.8/v0.2.9?slim=true) | require | patch |  |\n| [golang.org/x/crypto](https://pkg.go.dev/golang.org/x/crypto) | [`v0.61.0` → `v0.62.0`](https://cs.opensource.google/go/x/crypto/+/refs/tags/v0.61.0...refs/tags/v0.62.0) | ![age](https://developer.mend.io/api/mc/badges/age/go/golang.org%2fx%2fcrypto/v0.62.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/golang.org%2fx%2fcrypto/v0.61.0/v0.62.0?slim=true) | require | minor |  |\n\n---\n\n### Release Notes\n\n<details>\n<summary>charmbracelet/bubbletea (charm.land/bubbletea/v2)</summary>\n\n### [`v2.4.1`](https://github.com/charmbracelet/bubbletea/releases/tag/v2.4.1)\n\n[Compare Source](https://github.com/charmbracelet/bubbletea/compare/v2.4.0...v2.4.1)\n\n### Ping! Desktop notifications 🔔\n\nBubble Tea programs can now pop up desktop notifications, so users know a long task finished even when they're in another window. Images also behave better inside tmux and now work in Rex.\n\n#### Desktop notifications\n\nReturn `tea.Notify` from `Update` and Bubble Tea shows a desktop notification:\n\n```go\ncase buildDoneMsg:\n    return m, tea.Notify(\"Build finished\", \"3 tests failed\")\n```\n\nBubble Tea works out which escape sequence the terminal understands: Kitty's OSC 99, the OSC 777 used by Ghostty, WezTerm, foot, urxvt and VTE terminals, or iTerm2's OSC 9 (also Windows Terminal). Where notifications aren't supported, `Notify` quietly does nothing, so you don't need to check first. Programs that never send one never ask the terminal anything.\n\nTitle and body are cleaned of control characters, so it's safe to show text from untrusted input.\n\n##### More options\n\nUse `tea.SendNotification` with a `tea.Notification` when you want more control:\n\n```go\n//go:embed icon.png\nvar icon []byte\n\nreturn m, tea.SendNotification(tea.Notification{\n    Title:             \"Agent needs your input\",\n    Body:              \"Approve the plan?\",\n    ID:                \"approve-plan\",\n    OnlyWhenUnfocused: true,\n    Urgency:           tea.UrgencyHigh,\n    Icon:              icon,\n})\n```\n\n- `OnlyWhenUnfocused` skips the notification while the user is looking at the terminal. Outside Kitty-style terminals this uses focus reports, so set `View.ReportFocus`.\n- Give it an `ID` and you'll get a `tea.NotificationClickedMsg` when the user clicks it (Kitty-style terminals only).\n- `Urgency` can be `tea.UrgencyLow`, `tea.UrgencyNormal` or `tea.UrgencyHigh`.\n- `Icon` puts your own PNG, JPEG or GIF next to the notification, ideally 256x256 (Kitty-style terminals only). It's sent with every notification, so keep it small.\n- `tea.RequestNotificationSupport` tells you, through a `tea.NotificationSupportMsg`, whether notifications and click reports work.\n\nInside tmux, notifications are passed through to the outer terminal. That needs `set -g allow-passthrough on`.\n\nCheck out the [notify example](https://github.com/charmbracelet/bubbletea/tree/main/examples/notify) to try it out.\n\n#### Small bugfixes\n\n- Images now use Kitty graphics in Rex.\n- Kitty and Sixel images are detected correctly inside tmux.\n- Late replies from the terminal no longer confuse the image support check at startup.\n\nStay alert,\nCharm 🔔\n\n#### Changelog\n\n##### New!\n\n- [`8d527cc`](https://github.com/charmbracelet/bubbletea/commit/8d527cceacfb7ade501e3b6a5a81ea5ca25ba5f8): feat: show an icon with desktop notifications ([@&#8203;andrinoff](https://github.com/andrinoff))\n\n##### Other stuff\n\n- [`5fa6015`](https://github.com/charmbracelet/bubbletea/commit/5fa601554ac54b88b389c6a313866229d1f07bac): v2.4.1 ([@&#8203;andrinoff](https://github.com/andrinoff))\n\n***\n\n<a href=\"https://charm.land/\"><img alt=\"The Charm logo\" src=\"https://stuff.charm.sh/charm-banner-next.jpg\" width=\"400\"></a>\n\nThoughts? Questions? We love hearing from you. Feel free to reach out on [X](https://x.com/charmcli), [Discord](https://charm.land/discord), [Slack](https://charm.land/slack), [The Fediverse](https://mastodon.social/@charmcli), [Bluesky](https://bsky.app/profile/charm.land).\n\n### [`v2.4.0`](https://github.com/charmbracelet/bubbletea/releases/tag/v2.4.0)\n\n[Compare Source](https://github.com/charmbracelet/bubbletea/compare/v2.3.0...v2.4.0)\n\n### Ping! Desktop notifications 🔔\n\nBubble Tea programs can now pop up desktop notifications, so users know a long task finished even when they're in another window. Images also behave better inside tmux and now work in Rex.\n\n#### Desktop notifications\n\nReturn `tea.Notify` from `Update` and Bubble Tea shows a desktop notification:\n\n```go\ncase buildDoneMsg:\n    return m, tea.Notify(\"Build finished\", \"3 tests failed\")\n```\n\nBubble Tea works out which escape sequence the terminal understands: Kitty's OSC 99, the OSC 777 used by Ghostty, WezTerm, foot, urxvt and VTE terminals, or iTerm2's OSC 9 (also Windows Terminal). Where notifications aren't supported, `Notify` quietly does nothing, so you don't need to check first. Programs that never send one never ask the terminal anything.\n\nTitle and body are cleaned of control characters, so it's safe to show text from untrusted input.\n\n##### More options\n\nUse `tea.SendNotification` with a `tea.Notification` when you want more control:\n\n```go\nreturn m, tea.SendNotification(tea.Notification{\n    Title:             \"Agent needs your input\",\n    Body:              \"Approve the plan?\",\n    ID:                \"approve-plan\",\n    OnlyWhenUnfocused: true,\n    Urgency:           tea.UrgencyHigh,\n})\n```\n\n- `OnlyWhenUnfocused` skips the notification while the user is looking at the terminal. Outside Kitty-style terminals this uses focus reports, so set `View.ReportFocus`.\n- Give it an `ID` and you'll get a `tea.NotificationClickedMsg` when the user clicks it (Kitty-style terminals only).\n- `Urgency` can be `tea.UrgencyLow`, `tea.UrgencyNormal` or `tea.UrgencyHigh`.\n- `tea.RequestNotificationSupport` tells you, through a `tea.NotificationSupportMsg`, whether notifications and click reports work.\n\nInside tmux, notifications are passed through to the outer terminal. That needs `set -g allow-passthrough on`.\n\nCheck out the [notify example](https://github.com/charmbracelet/bubbletea/tree/main/examples/notify) to try it out.\n\n#### Small fixes with images\n\n- Images now use Kitty graphics in Rex.\n- Kitty and Sixel images are detected correctly inside tmux.\n- Late replies from the terminal no longer confuse the image support check at startup.\n\nStay alert,\nCharm XX 😄\n\n***\n\n#### Changelog\n\n##### New!\n\n- [`7b31d19`](https://github.com/charmbracelet/bubbletea/commit/7b31d1990fbbf2391ec0363714ff845bf7575aa1): feat: add desktop notifications ([@&#8203;andrinoff](https://github.com/andrinoff))\n\n##### Fixed\n\n- [`7d056b1`](https://github.com/charmbracelet/bubbletea/commit/7d056b1d7e31374ea0f841b765be0167fabf6bfc): fix: ask about notifications only when they are used ([@&#8203;andrinoff](https://github.com/andrinoff))\n- [`d308854`](https://github.com/charmbracelet/bubbletea/commit/d3088547ee5f02a3760694fa954d99cc8bf03ecc): fix: detect kitty and sixel images correctly inside tmux ([#&#8203;1933](https://github.com/charmbracelet/bubbletea/issues/1933)) ([@&#8203;andrinoff](https://github.com/andrinoff))\n- [`f6aab3b`](https://github.com/charmbracelet/bubbletea/commit/f6aab3b7f7e11fdc0a4140c3e7bce419142fc9be): fix: draw images with Kitty graphics in Rex ([#&#8203;1932](https://github.com/charmbracelet/bubbletea/issues/1932)) ([@&#8203;MaikuMori](https://github.com/MaikuMori))\n- [`8666730`](https://github.com/charmbracelet/bubbletea/commit/866673045edc729463806a319bb46221262d7f0a): fix: ignore late image answers once all DA1 replies arrive ([#&#8203;1935](https://github.com/charmbracelet/bubbletea/issues/1935)) ([@&#8203;helmipradita](https://github.com/helmipradita))\n- [`a9a8067`](https://github.com/charmbracelet/bubbletea/commit/a9a8067af8f8eed09e8272b2a867dd5124002a1a): fix: keep click reports out of the shell ([@&#8203;andrinoff](https://github.com/andrinoff))\n\n##### Docs\n\n- [`bf97222`](https://github.com/charmbracelet/bubbletea/commit/bf97222f608ec6745f3b42d6e5223a62d1e3d5f1): docs: add notify example ([@&#8203;andrinoff](https://github.com/andrinoff))\n- [`a1df022`](https://github.com/charmbracelet/bubbletea/commit/a1df022dc7f8e867765d02dadded870a8b154e76): docs: explain desktop notifications ([@&#8203;andrinoff](https://github.com/andrinoff))\n\n##### Other stuff\n\n- [`a895ff2`](https://github.com/charmbracelet/bubbletea/commit/a895ff22c6c336097d16c5459e23302716c5b8b5): v2.4.0 ([@&#8203;andrinoff](https://github.com/andrinoff))\n\n***\n\n<a href=\"https://charm.land/\"><img alt=\"The Charm logo\" src=\"https://stuff.charm.sh/charm-banner-next.jpg\" width=\"400\"></a>\n\nThoughts? Questions? We love hearing from you. Feel free to reach out on [X](https://x.com/charmcli), [Discord](https://charm.land/discord), [Slack](https://charm.land/slack), [The Fediverse](https://mastodon.social/@charmcli), [Bluesky](https://bsky.app/profile/charm.land).\n\n</details>\n\n<details>\n<summary>go-gitea/gitea (docker.gitea.com/gitea)</summary>\n\n### [`v28.5.0`](https://github.com/go-gitea/gitea/releases/tag/v28.5.0)\n\n[Compare Source](https://github.com/go-gitea/gitea/compare/v28.4.0...v28.5.0)\n\n#### \\[28.5.0] - 2026-12-17\n\n##### Performance\n\n- Avoid commit status summary full table scan ([#&#8203;40451](https://github.com/go-gitea/gitea/issues/40451)) ([#&#8203;40459](https://github.com/go-gitea/gitea/issues/40459))\n\n##### Bug Fixes\n\n- *(packages)* Replace blakesmith/ar with an in-tree reader ([#&#8203;40401](https://github.com/go-gitea/gitea/issues/40401)) ([#&#8203;40410](https://github.com/go-gitea/gitea/issues/40410))\n- *(migrations)* Wait out GitHub rate limits and tolerate failed patch downloads ([#&#8203;40012](https://github.com/go-gitea/gitea/issues/40012)) ([#&#8203;40397](https://github.com/go-gitea/gitea/issues/40397))\n- *(routing)* Remove unsynchronized write in GetFuncInfo ([#&#8203;40409](https://github.com/go-gitea/gitea/issues/40409)) ([#&#8203;40421](https://github.com/go-gitea/gitea/issues/40421))\n- *(web)* Redirect to the branch after applying a patch ([#&#8203;40450](https://github.com/go-gitea/gitea/issues/40450)) ([#&#8203;40455](https://github.com/go-gitea/gitea/issues/40455))\n- *(glob)* Treat escaped characters as literals ([#&#8203;40516](https://github.com/go-gitea/gitea/issues/40516)) ([#&#8203;40561](https://github.com/go-gitea/gitea/issues/40561))\n- Make FormStrings parse form data correctly ([#&#8203;40558](https://github.com/go-gitea/gitea/issues/40558)) ([#&#8203;40560](https://github.com/go-gitea/gitea/issues/40560))\n- *(gpg)* Verify OpenPGP v6 commit signatures ([#&#8203;40631](https://github.com/go-gitea/gitea/issues/40631)) ([#&#8203;40646](https://github.com/go-gitea/gitea/issues/40646))\n- *(repo)* SSH signatures by non-collaborators incorrectly shown as trusted ([#&#8203;40655](https://github.com/go-gitea/gitea/issues/40655)) ([#&#8203;40695](https://github.com/go-gitea/gitea/issues/40695))\n- Resolve LFS files in the render endpoint ([#&#8203;40676](https://github.com/go-gitea/gitea/issues/40676)) ([#&#8203;40693](https://github.com/go-gitea/gitea/issues/40693))\n- *(glob)* Treat a leading ^ in a character class as a literal ([#&#8203;40686](https://github.com/go-gitea/gitea/issues/40686)) ([#&#8203;40692](https://github.com/go-gitea/gitea/issues/40692))\n- *(util)* Reject time estimates that overflow int64 ([#&#8203;40687](https://github.com/go-gitea/gitea/issues/40687)) ([#&#8203;40691](https://github.com/go-gitea/gitea/issues/40691))\n- *(packages)* Include links and directories in Arch file indexes ([#&#8203;40663](https://github.com/go-gitea/gitea/issues/40663)) ([#&#8203;40694](https://github.com/go-gitea/gitea/issues/40694))\n- *(pull)* Don't re-request code owners needlessly ([#&#8203;40187](https://github.com/go-gitea/gitea/issues/40187), [#&#8203;40609](https://github.com/go-gitea/gitea/issues/40609)) ([#&#8203;40690](https://github.com/go-gitea/gitea/issues/40690))\n- *(repo)* 500 error when pushing unsigned commits to a branch that requires signed commits ([#&#8203;40684](https://github.com/go-gitea/gitea/issues/40684)) ([#&#8203;40698](https://github.com/go-gitea/gitea/issues/40698))\n- *(pull)* Don't mark a pull request mergeable before it is synchronized ([#&#8203;40697](https://github.com/go-gitea/gitea/issues/40697)) ([#&#8203;40742](https://github.com/go-gitea/gitea/issues/40742))\n- *(admin)* Correctly handle \"Skip local 2FA\" when creating and updating auth sources ([#&#8203;40627](https://github.com/go-gitea/gitea/issues/40627)) ([#&#8203;40754](https://github.com/go-gitea/gitea/issues/40754))\n- *(user)* Remove all relations of a blocked user, not every other page ([#&#8203;40781](https://github.com/go-gitea/gitea/issues/40781)) ([#&#8203;40819](https://github.com/go-gitea/gitea/issues/40819))\n- Chunk tag queries on push to respect DB parameter limits ([#&#8203;40747](https://github.com/go-gitea/gitea/issues/40747)) ([#&#8203;40816](https://github.com/go-gitea/gitea/issues/40816))\n- *(auth)* Enforce TOTP single use, change_full_name and disabled accounts in more places ([#&#8203;40786](https://github.com/go-gitea/gitea/issues/40786)) ([#&#8203;40820](https://github.com/go-gitea/gitea/issues/40820))\n- *(markdown)* Make footnote parsing linear ([#&#8203;40787](https://github.com/go-gitea/gitea/issues/40787)) ([#&#8203;40823](https://github.com/go-gitea/gitea/issues/40823))\n- *(repo)* 500 error on the first push to an empty repository with protected file patterns ([#&#8203;40817](https://github.com/go-gitea/gitea/issues/40817)) ([#&#8203;40858](https://github.com/go-gitea/gitea/issues/40858))\n- Don't redirect for fetched URLs ([#&#8203;40757](https://github.com/go-gitea/gitea/issues/40757)) ([#&#8203;40765](https://github.com/go-gitea/gitea/issues/40765))\n- *(issues)* Reject an issue depending on itself ([#&#8203;40866](https://github.com/go-gitea/gitea/issues/40866)) ([#&#8203;40876](https://github.com/go-gitea/gitea/issues/40876))\n- *(mirror)* Sync push mirrors when a ref is deleted ([#&#8203;40863](https://github.com/go-gitea/gitea/issues/40863)) ([#&#8203;40874](https://github.com/go-gitea/gitea/issues/40874))\n- *(packages)* Return 404 for Maven downloads outside the layout ([#&#8203;40769](https://github.com/go-gitea/gitea/issues/40769)) ([#&#8203;40877](https://github.com/go-gitea/gitea/issues/40877))\n- *(markup)* \"View Raw\" link of a large CSV file in a subdirectory returns 404 ([#&#8203;40851](https://github.com/go-gitea/gitea/issues/40851)) ([#&#8203;40894](https://github.com/go-gitea/gitea/issues/40894))\n- *(repo)* Show the correct commit count after a branch or tag is recreated ([#&#8203;40771](https://github.com/go-gitea/gitea/issues/40771)) ([#&#8203;40875](https://github.com/go-gitea/gitea/issues/40875))\n- *(api)* Send label notifications when editing pull request labels ([#&#8203;40760](https://github.com/go-gitea/gitea/issues/40760)) ([#&#8203;40873](https://github.com/go-gitea/gitea/issues/40873))\n- *(feed)* Record dismissed pull request reviews in the activity feed ([#&#8203;40779](https://github.com/go-gitea/gitea/issues/40779)) ([#&#8203;40865](https://github.com/go-gitea/gitea/issues/40865))\n- *(pull)* Let git merge-tree use all merge bases for conflict check ([#&#8203;40859](https://github.com/go-gitea/gitea/issues/40859)) ([#&#8203;40898](https://github.com/go-gitea/gitea/issues/40898))\n- *(packages)* Bound npm dist-tags, README and directory, and NuGet dependency output ([#&#8203;40784](https://github.com/go-gitea/gitea/issues/40784)) ([#&#8203;40920](https://github.com/go-gitea/gitea/issues/40920))\n- *(markup)* Stop panics in markup post-processing from crashing the server ([#&#8203;40792](https://github.com/go-gitea/gitea/issues/40792)) ([#&#8203;40855](https://github.com/go-gitea/gitea/issues/40855))\n- *(markup)* Enforce display size limits for code previews and commit messages ([#&#8203;40795](https://github.com/go-gitea/gitea/issues/40795)) ([#&#8203;40933](https://github.com/go-gitea/gitea/issues/40933))\n- *(actions)* Bound client supplied run ids and log cursors in the run views ([#&#8203;40783](https://github.com/go-gitea/gitea/issues/40783)) ([#&#8203;40934](https://github.com/go-gitea/gitea/issues/40934))\n- *(issue)* Load the old milestone by OldMilestoneID in CommentList ([#&#8203;40704](https://github.com/go-gitea/gitea/issues/40704)) ([#&#8203;40902](https://github.com/go-gitea/gitea/issues/40902))\n- *(api)* Fill merged_by and requested_reviewers_teams in the pull request list ([#&#8203;40778](https://github.com/go-gitea/gitea/issues/40778)) ([#&#8203;40903](https://github.com/go-gitea/gitea/issues/40903))\n- *(packages)* Return 404 when deleting a missing container blob ([#&#8203;40911](https://github.com/go-gitea/gitea/issues/40911)) ([#&#8203;40959](https://github.com/go-gitea/gitea/issues/40959))\n- *(api)* Keep email and team access setting when an admin creates an organization ([#&#8203;40915](https://github.com/go-gitea/gitea/issues/40915)) ([#&#8203;40960](https://github.com/go-gitea/gitea/issues/40960))\n- *(webhook)* Describe deleted issues and pull requests in chat messages ([#&#8203;40869](https://github.com/go-gitea/gitea/issues/40869)) (backport v28) ([#&#8203;40928](https://github.com/go-gitea/gitea/issues/40928))\n- *(webhook)* Show the issue number in MS Teams messages ([#&#8203;40910](https://github.com/go-gitea/gitea/issues/40910)) ([#&#8203;40937](https://github.com/go-gitea/gitea/issues/40937))\n- *(repo)* Check the LFS object size in the render endpoint ([#&#8203;40812](https://github.com/go-gitea/gitea/issues/40812)) ([#&#8203;40935](https://github.com/go-gitea/gitea/issues/40935))\n- *(packages)* Don't grant terraform state access from owner visibility alone ([#&#8203;40810](https://github.com/go-gitea/gitea/issues/40810)) ([#&#8203;40926](https://github.com/go-gitea/gitea/issues/40926))\n\n</details>\n\n<details>\n<summary>itchyny/gojq (github.com/itchyny/gojq)</summary>\n\n### [`v0.12.21`](https://github.com/itchyny/gojq/blob/HEAD/CHANGELOG.md#v01221-2026-12-15)\n\n[Compare Source](https://github.com/itchyny/gojq/compare/v0.12.20...v0.12.21)\n\n- fix `import` and `include` directives to accept an array of search paths,\n  and not to fall back to the library paths when search paths are specified\n- fix circular module imports to report an error instead of stack overflow\n- fix comparison of large integers and floats to compare exactly,\n  including in `contains` and `inside` functions\n- fix update-assignment operator on slice paths to avoid cyclic values\n- fix assignment operators extending a slice not to overwrite following elements\n- fix assignment operators, `del`, `delpaths`, and `map_values` functions\n  not to modify unrelated values on address reuse\n- fix data race in `delpaths` function when running queries concurrently on the same value\n- fix value arguments of function declarations not to be referable as filters\n- fix format strings to be allowed in object keys and indexing\n- fix `transpose` function to treat null elements as empty arrays\n- fix `isfinite` function to return false for NaN\n- fix `fdim` function to return zero for equal infinities\n- fix `implode` function to emit an error on NaN codepoints\n- fix `@base64d` format to reject characters after padding\n- fix `capture`, `sub`, and `gsub` functions with duplicate group names\n- fix date and time functions to round fractional seconds to the nearest nanosecond\n- fix `halt_error` function not to exit successfully with codes like 256 and NaN\n- fix error excerpt to keep a valid U+FFFD at the end of the line\n- fix write errors of output separators to be reported\n- support `--indent -1` option to use tabs for indentation\n- improve performance of `match`, `splits`, `sub`, `gsub`, `index`, `rindex`,\n  `indices`, and `tostring` functions\n\n</details>\n\n<details>\n<summary>mattn/go-runewidth (github.com/mattn/go-runewidth)</summary>\n\n### [`v0.0.33`](https://github.com/mattn/go-runewidth/compare/v0.0.32...v0.0.33)\n\n[Compare Source](https://github.com/mattn/go-runewidth/compare/v0.0.32...v0.0.33)\n\n</details>\n\n<details>\n<summary>zalando/go-keyring (github.com/zalando/go-keyring)</summary>\n\n### [`v0.2.9`](https://github.com/zalando/go-keyring/releases/tag/v0.2.9)\n\n[Compare Source](https://github.com/zalando/go-keyring/compare/v0.2.8...v0.2.9)\n\n#### What's Changed\n\n- Bump actions/setup-go from 6.3.0 to 6.4.0 by [@&#8203;dependabot](https://github.com/dependabot)\\[bot] in [#&#8203;142](https://github.com/zalando/go-keyring/pull/142)\n- Bump actions/checkout from 6.0.2 to 6.0.3 by [@&#8203;dependabot](https://github.com/dependabot)\\[bot] in [#&#8203;145](https://github.com/zalando/go-keyring/pull/145)\n- fix(secret_service): auto-detect `content_type` in `NewSecret()` based on UTF-8 validity by [@&#8203;Danipulok](https://github.com/Danipulok) in [#&#8203;144](https://github.com/zalando/go-keyring/pull/144)\n- feat: Add ListUsers method to retrieve usernames for a service ([#&#8203;133](https://github.com/zalando/go-keyring/issues/133)) by [@&#8203;ayoub3bidi](https://github.com/ayoub3bidi) in [#&#8203;135](https://github.com/zalando/go-keyring/pull/135)\n- build(deps): bump actions/checkout from 6.0.3 to 7.0.0 by [@&#8203;dependabot](https://github.com/dependabot)\\[bot] in [#&#8203;146](https://github.com/zalando/go-keyring/pull/146)\n- build(deps): bump actions/setup-go from 6.4.0 to 7.0.0 by [@&#8203;dependabot](https://github.com/dependabot)\\[bot] in [#&#8203;151](https://github.com/zalando/go-keyring/pull/151)\n- build(deps): bump actions/checkout from 7.0.0 to 7.0.1 by [@&#8203;dependabot](https://github.com/dependabot)\\[bot] in [#&#8203;152](https://github.com/zalando/go-keyring/pull/152)\n- fix(darwin): reject Set commands that security -i would split by [@&#8203;eyoshioka](https://github.com/eyoshioka) in [#&#8203;156](https://github.com/zalando/go-keyring/pull/156)\n- ci: pin vmactions/freebsd-vm to a commit SHA by [@&#8203;wils0ns](https://github.com/wils0ns) in [#&#8203;163](https://github.com/zalando/go-keyring/pull/163)\n- fix(windows): decode UTF-16 secrets written by cmdkey and other tools by [@&#8203;aad1tyaaaaa](https://github.com/aad1tyaaaaa) in [#&#8203;165](https://github.com/zalando/go-keyring/pull/165)\n\n#### New Contributors\n\n- [@&#8203;Danipulok](https://github.com/Danipulok) made their first contribution in [#&#8203;144](https://github.com/zalando/go-keyring/pull/144)\n- [@&#8203;ayoub3bidi](https://github.com/ayoub3bidi) made their first contribution in [#&#8203;135](https://github.com/zalando/go-keyring/pull/135)\n- [@&#8203;eyoshioka](https://github.com/eyoshioka) made their first contribution in [#&#8203;156](https://github.com/zalando/go-keyring/pull/156)\n- [@&#8203;wils0ns](https://github.com/wils0ns) made their first contribution in [#&#8203;163](https://github.com/zalando/go-keyring/pull/163)\n- [@&#8203;aad1tyaaaaa](https://github.com/aad1tyaaaaa) made their first contribution in [#&#8203;165](https://github.com/zalando/go-keyring/pull/165)\n\n**Full Changelog**: <https://github.com/zalando/go-keyring/compare/v0.2.8...v0.2.9>\n\n</details>\n\n---\n\n### Configuration\n\n📅 **Schedule**: (UTC)\n\n- Branch creation\n  - Between 12:00 AM and 03:59 AM, only on Monday (`* 0-3 * * 1`)\n- Automerge\n  - At any time (no schedule defined)\n\n🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.\n\n♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.\n\n👻 **Immortal**: This PR will be recreated if closed unmerged. Get [config help](https://github.com/renovatebot/renovate/discussions) if that's undesired.\n\n---\n\n - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box\n\n---\n\nThis PR has been generated by [Mend Renovate CLI](https://github.com/renovatebot/renovate).\n<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4zMi40IiwibGFiZWxzIjpbXSwidGFyZ2V0QnJhbmNoIjoibWFpbiIsInVwZGF0ZWRJblZlciI6IjQ1LjQ0LjUifQ==-->\n\nReviewed-on: https://gitea.com/gitea/cli/pulls/153\nReviewed-by: silverwind <redacted@example.invalid>\nCo-authored-by: Renovate Bot <redacted@example.invalid>\n",
+          "tree": {
+            "url": "https://gitea.com/api/v1/repos/gitea/cli/git/trees/a90164d1faf5e6fbdde7d864caee1423591a3f29cf06dbed42d7aa8c0ffdae5e",
+            "sha": "a90164d1faf5e6fbdde7d864caee1423591a3f29cf06dbed42d7aa8c0ffdae5e",
+            "created": "2026-12-22T16:32:07Z"
+          },
+          "verification": {
+            "verified": false,
+            "reason": "gpg.error.not_signed_commit",
+            "signature": "",
+            "signer": null,
+            "payload": ""
+          }
+        },
+        "author": {
+          "id": 44044,
+          "login": "renovate-bot",
+          "type": "User",
+          "source_id": 0,
+          "full_name": "Renovate Bot",
+          "email": "redacted@example.invalid",
+          "avatar_url": "https://gitea.com/avatars/a7012524a51bf2c579579dca81161ad6d64bc1cc3ea8e16098d9cbec42a84216",
+          "html_url": "https://gitea.com/renovate-bot",
+          "active": false,
+          "location": "",
+          "website": "https://renovatebot.com/",
+          "description": "",
+          "followers_count": 1,
+          "following_count": 0,
+          "starred_repos_count": 0,
+          "username": "renovate-bot"
+        },
+        "committer": {
+          "id": 2021,
+          "login": "silverwind",
+          "type": "User",
+          "source_id": 0,
+          "full_name": "",
+          "email": "redacted@example.invalid",
+          "avatar_url": "https://gitea.com/avatars/a21c1db8b4934f6c674229dc96ad7897",
+          "html_url": "https://gitea.com/silverwind",
+          "active": false,
+          "location": "",
+          "website": "",
+          "description": "",
+          "followers_count": 1,
+          "following_count": 1,
+          "starred_repos_count": 29,
+          "username": "silverwind"
+        },
+        "parents": [
+          {
+            "url": "https://gitea.com/api/v1/repos/gitea/cli/git/commits/966f83398632c26e6e62cb85d6dcd9e61d16b258ca1858207957dd5061074878",
+            "sha": "966f83398632c26e6e62cb85d6dcd9e61d16b258ca1858207957dd5061074878",
+            "created": "0001-01-01T00:00:00Z"
+          }
+        ],
+        "files": [
+          {
+            "filename": ".gitea/workflows/test-pr.yml",
+            "status": "modified"
+          },
+          {
+            "filename": "go.mod",
+            "status": "modified"
+          },
+          {
+            "filename": "go.sum",
+            "status": "modified"
+          }
+        ],
+        "stats": {
+          "total": 44,
+          "additions": 22,
+          "deletions": 22
         }
       }
     ]

@@ -10,28 +10,29 @@
           "owner": "gitea",
           "name": "cli"
         },
-        "id": "1450527"
+        "id": "1551018"
       },
-      "name": "pull-pr-title.yml",
+      "name": "release-nightly.yml",
       "state": "success",
       "stateRaw": "completed",
-      "number": "731",
-      "eventRaw": "pull_request",
-      "sha": "b943078ef0fcfbb678880b156b7d24ae7b462c79a291d1ecef4d693fc2c8cbfd",
-      "url": "https://gitea.com/gitea/cli/actions/runs/1450527",
+      "number": "796",
+      "eventRaw": "push",
+      "branch": "main",
+      "sha": "0d408a7dd75377fb041c2a46b86a6e9e68b6cef080fe67b2e3f4303152662059",
+      "url": "https://gitea.com/gitea/cli/actions/runs/1551018",
       "actor": {
         "forge": "gitea",
         "instance": "gitea.com",
-        "login": "renovate-bot",
-        "id": "44044",
-        "name": "Renovate Bot",
-        "avatarUrl": "https://gitea.com/avatars/a7012524a51bf2c579579dca81161ad6d64bc1cc3ea8e16098d9cbec42a84216",
-        "url": "https://gitea.com/renovate-bot",
+        "login": "bircni",
+        "id": "173651",
+        "name": "bircni",
+        "avatarUrl": "https://gitea.com/avatars/9b753b6bef510146768e173e70a1a3904a76262c3a0b95e6579d06976650f3d4",
+        "url": "https://gitea.com/bircni",
         "isBotHint": false
       },
-      "createdAt": "2026-12-14T18:02:44.000Z",
-      "startedAt": "2026-12-14T18:03:09.000Z",
-      "completedAt": "2026-12-14T18:03:19.000Z"
+      "createdAt": "2026-12-28T08:38:49.000Z",
+      "startedAt": "2026-12-28T08:38:50.000Z",
+      "completedAt": "2026-12-28T08:45:17.000Z"
     },
     {
       "ref": {
@@ -43,28 +44,29 @@
           "owner": "gitea",
           "name": "cli"
         },
-        "id": "1450526"
+        "id": "1550893"
       },
       "name": "test-pr.yml",
       "state": "success",
       "stateRaw": "completed",
-      "number": "730",
-      "eventRaw": "pull_request",
-      "sha": "b943078ef0fcfbb678880b156b7d24ae7b462c79a291d1ecef4d693fc2c8cbfd",
-      "url": "https://gitea.com/gitea/cli/actions/runs/1450526",
+      "number": "795",
+      "eventRaw": "merge_group",
+      "branch": "gitea-merge-queue/main/pr-155-e62748319529bd10001e8bed25fb47356e78567a3e09988d52a6f967e7d2cfa5",
+      "sha": "0d408a7dd75377fb041c2a46b86a6e9e68b6cef080fe67b2e3f4303152662059",
+      "url": "https://gitea.com/gitea/cli/actions/runs/1550893",
       "actor": {
         "forge": "gitea",
         "instance": "gitea.com",
-        "login": "renovate-bot",
-        "id": "44044",
-        "name": "Renovate Bot",
-        "avatarUrl": "https://gitea.com/avatars/a7012524a51bf2c579579dca81161ad6d64bc1cc3ea8e16098d9cbec42a84216",
-        "url": "https://gitea.com/renovate-bot",
+        "login": "bircni",
+        "id": "173651",
+        "name": "bircni",
+        "avatarUrl": "https://gitea.com/avatars/9b753b6bef510146768e173e70a1a3904a76262c3a0b95e6579d06976650f3d4",
+        "url": "https://gitea.com/bircni",
         "isBotHint": false
       },
-      "createdAt": "2026-12-14T18:02:40.000Z",
-      "startedAt": "2026-12-14T18:02:57.000Z",
-      "completedAt": "2026-12-14T18:11:53.000Z"
+      "createdAt": "2026-12-28T08:20:14.000Z",
+      "startedAt": "2026-12-28T08:20:17.000Z",
+      "completedAt": "2026-12-28T08:38:48.000Z"
     },
     {
       "ref": {
@@ -76,31 +78,31 @@
           "owner": "gitea",
           "name": "cli"
         },
-        "id": "1450525"
+        "id": "1550892"
       },
       "name": "pull-pr-title.yml",
-      "state": "success",
+      "state": "neutral",
       "stateRaw": "completed",
-      "number": "729",
-      "eventRaw": "pull_request",
-      "sha": "b943078ef0fcfbb678880b156b7d24ae7b462c79a291d1ecef4d693fc2c8cbfd",
-      "url": "https://gitea.com/gitea/cli/actions/runs/1450525",
+      "number": "794",
+      "eventRaw": "merge_group",
+      "branch": "gitea-merge-queue/main/pr-155-e62748319529bd10001e8bed25fb47356e78567a3e09988d52a6f967e7d2cfa5",
+      "sha": "0d408a7dd75377fb041c2a46b86a6e9e68b6cef080fe67b2e3f4303152662059",
+      "url": "https://gitea.com/gitea/cli/actions/runs/1550892",
       "actor": {
         "forge": "gitea",
         "instance": "gitea.com",
-        "login": "renovate-bot",
-        "id": "44044",
-        "name": "Renovate Bot",
-        "avatarUrl": "https://gitea.com/avatars/a7012524a51bf2c579579dca81161ad6d64bc1cc3ea8e16098d9cbec42a84216",
-        "url": "https://gitea.com/renovate-bot",
+        "login": "bircni",
+        "id": "173651",
+        "name": "bircni",
+        "avatarUrl": "https://gitea.com/avatars/9b753b6bef510146768e173e70a1a3904a76262c3a0b95e6579d06976650f3d4",
+        "url": "https://gitea.com/bircni",
         "isBotHint": false
       },
-      "createdAt": "2026-12-14T18:02:39.000Z",
-      "startedAt": "2026-12-14T18:02:44.000Z",
-      "completedAt": "2026-12-14T18:02:56.000Z"
+      "createdAt": "2026-12-28T08:20:14.000Z",
+      "completedAt": "2026-12-28T08:20:14.000Z"
     }
   ],
-  "total": 731,
+  "total": 796,
   "cursor": {
     "nextUrl": "https://gitea.com/api/v1/repos/gitea/cli/actions/runs?limit=3&page=2"
   }

@@ -10,90 +10,40 @@
           "owner": "forgejo",
           "name": "forgejo"
         },
-        "kind": "issue",
-        "number": "15671",
-        "externalId": "8622896"
+        "kind": "pull_request",
+        "number": "15866",
+        "externalId": "8805896"
       },
-      "kind": "issue",
-      "title": "bug: job whose runner died keeps its dependent jobs blocked, run never finishes",
-      "body": "### Can you reproduce the bug on the Forgejo test instance?\n\nNo, I can't try it on the test instance for some reason\n\n### Description\n\nIf a runner dies while running a job, Forgejo marks that job as failed after the zombie timeout, but the jobs that depend on it never move on. The run stays open until the abandoned job cleanup cancels it 24h later. With a concurrency group that also blocks every later run of the repo; we had one repo stuck for 28h after a node reboot.\r\n\r\nReproduced on our instance:\r\n\r\n1. Push this workflow:\r\n\r\n   ```yaml\r\n   on: [push]\r\n   jobs:\r\n     a:\r\n       runs-on: docker\r\n       steps:\r\n         - run: sleep 600\r\n     b:\r\n       needs: a\r\n       if: always()\r\n       runs-on: docker\r\n       steps:\r\n         - run: echo done\r\n   ```\r\n\r\n2. While job `a` runs, kill the runner (I used `kill -9` on the runner process, it restarted right away).\r\n3. Wait for the zombie timeout (10 min by default).\r\n\r\n**Expected:** `a` is failed, `b` runs (it has `if: always()`), the run finishes.\r\n\r\n**Actual:** `a` is failed, `b` stays blocked, the run stays \"blocked\". Nothing changed after that; I watched it for 35 minutes, then cancelled it.\r\n\r\nWith reusable workflows (`jobs.x.uses: ...`) it's the same, only there the calling job stays open and the run shows \"running\". That's how we hit it.\r\n\r\nCancelling the run by API ends it right away, so a small cron job doing that is my workaround for now. #15405 reported this before but was closed without a fix.\n\n### Forgejo Version\n\n17.0.3\n\n### How are you running Forgejo?\n\nKubernetes, official helm chart, rootless image. Runner 13.3.0 in a pod with docker-in-docker.\n\n### Logs\n\nRunner, after it lost the connection during a node reboot (the case where we first saw it):\r\n\r\n```\r\nlevel=error msg=\"unable to send final job logs and status: All attempts fail: ... connection refused\"\r\n```\n\n### Database\n\nSQLite\n\n",
+      "kind": "pull_request",
+      "title": "Preserve is_private when restoring a repository from disk",
+      "body": "`RepositoryRestorer.GetRepoInfo()` parses `is_private` from `repo.yml`, but `RestoreRepository()` did not set `MigrateOptions.Private`. As a result, `migrateRepository()` overwrote `repo.IsPrivate` with `false` and `GiteaLocalUploader` created restored private repositories as public unless `ForcePrivate` was enabled.\r\n\r\nThis PR parses `is_private` from `repo.yml` in `RestoreRepository()` and passes it via `MigrateOptions.Private`, and adds an integration test (`TestRestorePrivateRepository`) verifying that private repository visibility is preserved on restore.\r\n\r\nVerified locally with `TestDumpRestore` and `TestRestorePrivateRepository` (`sqlite sqlite_unlock_notify`).\r\n\r\n## Checklist\r\n\r\n### Compliance\r\n\r\n- [ ] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\r\n\r\n### Tests for Go changes\r\n\r\n- I added test coverage for Go changes...\r\n  - [ ] in their respective `*_test.go` for unit tests.\r\n  - [x] in the `tests/integration` directory if it involves interactions with a live Forgejo server.\r\n- I ran...\r\n  - [ ] `make pr-go` before pushing\r\n\r\n### Documentation\r\n\r\n- [ ] I created a pull request [to the documentation](https://codeberg.org/forgejo/docs) to explain to Forgejo users how to use this change.\r\n- [x] I did not document these changes and I do not expect someone else to do it.\r\n\r\n### Release notes\r\n\r\n- [x] This change will be noticed by a Forgejo user or admin (feature, bug fix, performance, etc.). I suggest to include a release note for this change.\r\n- [ ] This change is not visible to a Forgejo user or admin (refactor, dependency upgrade, etc.). I think there is no need to add a release note for this change.",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
       "author": {
         "forge": "forgejo",
         "instance": "codeberg.org",
-        "login": "thomass",
-        "id": "1088939",
-        "avatarUrl": "https://codeberg.org/avatars/2ce4402eeccee2e97ac8a2b928aad1e8",
-        "url": "https://codeberg.org/thomass",
+        "login": "anldrms",
+        "id": "1770276",
+        "avatarUrl": "https://codeberg.org/avatars/7f96c5a2c4cd79a7f26763a35af8cd5c",
+        "url": "https://codeberg.org/anldrms",
         "isBotHint": false
       },
       "assignees": [],
       "reviewers": [],
       "labels": [
         {
-          "name": "bug/new-report",
-          "colour": "e11d21",
-          "description": "bug has just been reported and need triage (default label on issue creation)"
-        },
-        {
-          "name": "code/actions",
-          "colour": "eb6420",
-          "description": "Forgejo Actions feature"
+          "name": "test/needed",
+          "colour": "5319e7",
+          "description": "test should be added"
         }
       ],
-      "url": "https://codeberg.org/forgejo/forgejo/issues/15671",
-      "createdAt": "2026-12-14T18:46:52.000Z",
-      "updatedAt": "<now>",
-      "lastActivityAt": "<now>",
+      "url": "https://codeberg.org/forgejo/forgejo/pulls/15866",
+      "createdAt": "2026-12-28T04:06:23.000Z",
+      "updatedAt": "2026-12-28T04:06:29.000Z",
+      "lastActivityAt": "2026-12-28T04:06:29.000Z",
       "locked": false,
-      "commentCount": 0
-    },
-    {
-      "ref": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "repo": {
-          "forge": "forgejo",
-          "instance": "codeberg.org",
-          "owner": "forgejo",
-          "name": "forgejo"
-        },
-        "kind": "issue",
-        "number": "15667",
-        "externalId": "8616659"
-      },
-      "kind": "issue",
-      "title": "bug: [API] POST /repos/{owner}/{repo}/releases leaves created_unix = 0",
-      "body": "### Can you reproduce the bug on the Forgejo test instance?\n\nNo, I can't try it on the test instance for some reason\n\n### Description\n\n### Summary\r\n\r\n   Creating a release through the REST API stores `created_unix = 0` for the new\r\n   row. `GET /releases` then reports `created_at`/`published_at` as the Unix epoch\r\n   (rendered in the server timezone), and the Releases page — ordered by\r\n   `created_unix DESC` — sorts it last. A repo whose older release was created via\r\n   the web form and has a real timestamp therefore shows the oldest version first\r\n   and the newest last. Deleting and re-creating via the API does not repair the\r\n   row; web-form creation does set a real timestamp.\r\n\r\n   ### Environment\r\n\r\n   - Forgejo `17.0.3+gitea-1.22.0` (`GET /api/v1/version`)\r\n   - MariaDB (MySQL protocol)\r\n   - Tag pushed with git, release created with the API\r\n\r\n   ### Repro\r\n\r\n   ```bash\r\n   # tag already pushed (git push origin v1.2.3)\r\n   curl -s -X POST -H \"Authorization: token $TOKEN\" \\\r\n     -H \"Content-Type: application/json\" \\\r\n     -d '{\"tag_name\":\"v1.2.3\",\"name\":\"v1.2.3\",\"body\":\"notes\",\"draft\":false,\"prerelease\":false}' \\\r\n     https://forgejo.example/api/v1/repos/OWNER/REPO/releases\r\n\r\n   curl -s -H \"Authorization: token $TOKEN\" \\\r\n     https://forgejo.example/api/v1/repos/OWNER/REPO/releases\r\n ```\r\n\r\n ### Expected\r\n\r\n created_at is the creation time (or the tag date), created_unix > 0, and\r\n the release sorts first.\r\n\r\n ### Actual\r\n\r\n ```json\r\n   {\"tag_name\":\"v1.2.3\",\"created_at\":\"1969-12-31T19:00:00-05:00\",\r\n    \"published_at\":\"1969-12-31T19:00:00-05:00\"}\r\n ```\r\n\r\n ```sql\r\n   SELECT tag_name, created_unix FROM `release` ORDER BY created_unix DESC;\r\n   -- v1.2.3 | 0            <- API-created: epoch, sorts last\r\n   -- v1.1.0 | 1797130281   <- real timestamp\r\n   -- v1.0.0 | 1797065446   <- web-form creation\r\n ```\r\n\r\n ### Impact\r\n\r\n Wrong Releases ordering for automated repos, 1970 dates for API consumers and\r\n changelogs, and no re-create workaround.\r\n\r\n ### Workaround\r\n\r\n Create through the web form, or patch release.created_unix after the API\r\n create.\r\n\r\n ### Proposed fix\r\n\r\n Set CreatedUnix explicitly in the API CreateRelease handler as the web path\r\n does (or default 0 to time.Now().Unix() in the model), plus a test that the\r\n created release has created_at > 0 and lists first. A backfill for existing\r\n created_unix = 0 rows would repair affected instances.\n\n### Forgejo Version\n\n17.0.3\n\n### How are you running Forgejo?\n\nAUR package\n\n### Logs\n\n_No response_\n\n### Database\n\nMySQL\n\n",
-      "state": "open",
-      "stateRaw": "open",
-      "isDraft": false,
-      "author": {
-        "forge": "forgejo",
-        "instance": "codeberg.org",
-        "login": "BoBeR182",
-        "id": "561073",
-        "avatarUrl": "https://codeberg.org/avatars/16856b6f6387cfd3a880305d8565d615",
-        "url": "https://codeberg.org/BoBeR182",
-        "isBotHint": false
-      },
-      "assignees": [],
-      "reviewers": [],
-      "labels": [
-        {
-          "name": "bug/new-report",
-          "colour": "e11d21",
-          "description": "bug has just been reported and need triage (default label on issue creation)"
-        }
-      ],
-      "url": "https://codeberg.org/forgejo/forgejo/issues/15667",
-      "createdAt": "2026-12-14T06:19:51.000Z",
-      "updatedAt": "2026-12-14T06:19:51.000Z",
-      "lastActivityAt": "2026-12-14T06:19:51.000Z",
-      "locked": false,
-      "commentCount": 0
+      "commentCount": 1
     },
     {
       "ref": {
@@ -106,12 +56,12 @@
           "name": "forgejo"
         },
         "kind": "pull_request",
-        "number": "15661",
-        "externalId": "8614424"
+        "number": "15864",
+        "externalId": "8805638"
       },
       "kind": "pull_request",
-      "title": "Update module github.com/mattn/go-sqlite3 to v1.14.55 (forgejo)",
-      "body": "This PR contains the following updates:\n\n| Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) |\n|---|---|---|---|\n| [github.com/mattn/go-sqlite3](https://github.com/mattn/go-sqlite3) | `v1.14.53` → `v1.14.55` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fmattn%2fgo-sqlite3/v1.14.55?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fmattn%2fgo-sqlite3/v1.14.53/v1.14.55?slim=true) |\n\n---\n\n### Release Notes\n\n<details>\n<summary>mattn/go-sqlite3 (github.com/mattn/go-sqlite3)</summary>\n\n### [`v1.14.55`](https://github.com/mattn/go-sqlite3/releases/tag/v1.14.55): 1.14.55\n\n[Compare Source](https://github.com/mattn/go-sqlite3/compare/v1.14.54...v1.14.55)\n\n#### What's Changed\n\n- Add a vec1 example by [@&#8203;mattn](https://github.com/mattn) in [#&#8203;1504](https://github.com/mattn/go-sqlite3/pull/1504)\n- Update vec1 to SQLite trunk for streaming and K=0 query fixes by [@&#8203;mattn](https://github.com/mattn) in [#&#8203;1507](https://github.com/mattn/go-sqlite3/pull/1507)\n\n**Full Changelog**: <https://github.com/mattn/go-sqlite3/compare/v1.14.54...v1.14.55>\n\n### [`v1.14.54`](https://github.com/mattn/go-sqlite3/releases/tag/v1.14.54): 1.14.54\n\n[Compare Source](https://github.com/mattn/go-sqlite3/compare/v1.14.53...v1.14.54)\n\n#### What's Changed\n\n- Keep Exec result when SQL ends with a comment or extra semicolon by [@&#8203;ump45nose](https://github.com/ump45nose) in [#&#8203;1481](https://github.com/mattn/go-sqlite3/pull/1481)\n- Check LastInsertId against the inserted row in trailing comment test by [@&#8203;mattn](https://github.com/mattn) in [#&#8203;1482](https://github.com/mattn/go-sqlite3/pull/1482)\n- Fix build on Windows toolchains targeting pre-Vista by [@&#8203;mattn](https://github.com/mattn) in [#&#8203;1484](https://github.com/mattn/go-sqlite3/pull/1484)\n- Register the driver from a single site shared by cgo and non-cgo builds by [@&#8203;ngicks](https://github.com/ngicks) in [#&#8203;1465](https://github.com/mattn/go-sqlite3/pull/1465)\n- Do not deadlock Close when a callback calls AutoCommit or a method with a closed-connection check by [@&#8203;laodouya](https://github.com/laodouya) in [#&#8203;1475](https://github.com/mattn/go-sqlite3/pull/1475)\n- Implement Error.Is and Error.As ([#&#8203;949](https://github.com/mattn/go-sqlite3/issues/949)) by [@&#8203;SaveliiYam](https://github.com/SaveliiYam) in [#&#8203;1468](https://github.com/mattn/go-sqlite3/pull/1468)\n- Scan TIMESTAMP WITH TIME ZONE columns as time.Time by [@&#8203;Sinkleberg](https://github.com/Sinkleberg) in [#&#8203;1473](https://github.com/mattn/go-sqlite3/pull/1473)\n- Reset statement after successful execSync ([#&#8203;912](https://github.com/mattn/go-sqlite3/issues/912)) by [@&#8203;SaveliiYam](https://github.com/SaveliiYam) in [#&#8203;1469](https://github.com/mattn/go-sqlite3/pull/1469)\n- fix: recover RegisterFunc panics so Close does not deadlock by [@&#8203;ump45nose](https://github.com/ump45nose) in [#&#8203;1477](https://github.com/mattn/go-sqlite3/pull/1477)\n- fix: preserve connections after transaction cancellation by [@&#8203;Grivn](https://github.com/Grivn) in [#&#8203;1464](https://github.com/mattn/go-sqlite3/pull/1464)\n- Cache only read-only statements so foreign keys stay enforced by [@&#8203;tonycoder-hub](https://github.com/tonycoder-hub) in [#&#8203;1494](https://github.com/mattn/go-sqlite3/pull/1494)\n- Expose SQL token offsets on prepare errors by [@&#8203;xcosmosbox](https://github.com/xcosmosbox) in [#&#8203;1495](https://github.com/mattn/go-sqlite3/pull/1495)\n- Clarify the scope of the \\_loc time zone option by [@&#8203;ChinesePrince07](https://github.com/ChinesePrince07) in [#&#8203;1498](https://github.com/mattn/go-sqlite3/pull/1498)\n- CI: Add Windows ARM64 build job for go-sqlite3 by [@&#8203;MugundanMCW](https://github.com/MugundanMCW) in [#&#8203;1499](https://github.com/mattn/go-sqlite3/pull/1499)\n- Cache write statements while foreign keys are off by [@&#8203;mattn](https://github.com/mattn) in [#&#8203;1500](https://github.com/mattn/go-sqlite3/pull/1500)\n- Reset a cached statement without holding the connection lock by [@&#8203;mattn](https://github.com/mattn) in [#&#8203;1501](https://github.com/mattn/go-sqlite3/pull/1501)\n- Upgrade SQLite to version [`3550000`](https://github.com/mattn/go-sqlite3/commit/3550000) by [@&#8203;mattn](https://github.com/mattn) in [#&#8203;1502](https://github.com/mattn/go-sqlite3/pull/1502)\n- Add the vec1 vector search extension behind the sqlite_vec1 tag by [@&#8203;mattn](https://github.com/mattn) in [#&#8203;1503](https://github.com/mattn/go-sqlite3/pull/1503)\n\n#### New Contributors\n\n- [@&#8203;ump45nose](https://github.com/ump45nose) made their first contribution in [#&#8203;1481](https://github.com/mattn/go-sqlite3/pull/1481)\n- [@&#8203;ngicks](https://github.com/ngicks) made their first contribution in [#&#8203;1465](https://github.com/mattn/go-sqlite3/pull/1465)\n- [@&#8203;SaveliiYam](https://github.com/SaveliiYam) made their first contribution in [#&#8203;1468](https://github.com/mattn/go-sqlite3/pull/1468)\n- [@&#8203;Sinkleberg](https://github.com/Sinkleberg) made their first contribution in [#&#8203;1473](https://github.com/mattn/go-sqlite3/pull/1473)\n- [@&#8203;Grivn](https://github.com/Grivn) made their first contribution in [#&#8203;1464](https://github.com/mattn/go-sqlite3/pull/1464)\n- [@&#8203;tonycoder-hub](https://github.com/tonycoder-hub) made their first contribution in [#&#8203;1494](https://github.com/mattn/go-sqlite3/pull/1494)\n- [@&#8203;xcosmosbox](https://github.com/xcosmosbox) made their first contribution in [#&#8203;1495](https://github.com/mattn/go-sqlite3/pull/1495)\n- [@&#8203;ChinesePrince07](https://github.com/ChinesePrince07) made their first contribution in [#&#8203;1498](https://github.com/mattn/go-sqlite3/pull/1498)\n- [@&#8203;MugundanMCW](https://github.com/MugundanMCW) made their first contribution in [#&#8203;1499](https://github.com/mattn/go-sqlite3/pull/1499)\n\n**Full Changelog**: <https://github.com/mattn/go-sqlite3/compare/v1.14.53...v1.14.54>\n\n</details>\n\n---\n\n### Configuration\n\n📅 **Schedule**: (UTC)\n\n- Branch creation\n  - Between 12:00 AM and 03:59 AM (`* 0-3 * * *`)\n- Automerge\n  - Between 12:00 AM and 03:59 AM (`* 0-3 * * *`)\n\n🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.\n\n♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.\n\n🔕 **Ignore**: Close this PR and you won't be reminded about this update again.\n\n---\n\n - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box\n\n---\n\nThis PR has been generated by [Renovate Operator](https://github.com/mogenius/renovate-operator).\n<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4zMi40IiwibGFiZWxzIjpbImRlcGVuZGVuY3ktdXBncmFkZSIsInRlc3Qvbm90LW5lZWRlZCJdLCJ0YXJnZXRCcmFuY2giOiJmb3JnZWpvIiwidXBkYXRlZEluVmVyIjoiNDUuMzIuNCJ9-->\n",
+      "title": "Update module github.com/go-co-op/gocron/v2 to v2.23.2 (forgejo)",
+      "body": "This PR contains the following updates:\n\n| Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) |\n|---|---|---|---|\n| [github.com/go-co-op/gocron/v2](https://github.com/go-co-op/gocron) | `v2.22.0` → `v2.23.2` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fgo-co-op%2fgocron%2fv2/v2.23.2?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fgo-co-op%2fgocron%2fv2/v2.22.0/v2.23.2?slim=true) |\n\n---\n\n### Release Notes\n\n<details>\n<summary>go-co-op/gocron (github.com/go-co-op/gocron/v2)</summary>\n\n### [`v2.23.2`](https://github.com/go-co-op/gocron/releases/tag/v2.23.2)\n\n[Compare Source](https://github.com/go-co-op/gocron/compare/v2.23.1...v2.23.2)\n\n#### What's Changed\n\n- fix(scheduler): stop RunNow blocking the scheduler when it is not running by [@&#8203;yxshee](https://github.com/yxshee) in [#&#8203;977](https://github.com/go-co-op/gocron/pull/977)\n- fix(executor): reschedule interval-from-completion jobs after the run in LimitModeWait by [@&#8203;yxshee](https://github.com/yxshee) in [#&#8203;978](https://github.com/go-co-op/gocron/pull/978)\n- fix(executor): release distributed locks with an uncancelled context by [@&#8203;yxshee](https://github.com/yxshee) in [#&#8203;979](https://github.com/go-co-op/gocron/pull/979)\n- fix(job): stop NextRuns listing more runs than WithLimitedRuns allows by [@&#8203;sarankumar1325](https://github.com/sarankumar1325) in [#&#8203;976](https://github.com/go-co-op/gocron/pull/976)\n- docs(job): WithStopDateTime does not run a job at the stop time by [@&#8203;sarankumar1325](https://github.com/sarankumar1325) in [#&#8203;983](https://github.com/go-co-op/gocron/pull/983)\n- fix(executor): execute variadic tasks with valid argument counts by [@&#8203;yxshee](https://github.com/yxshee) in [#&#8203;980](https://github.com/go-co-op/gocron/pull/980)\n- fix(scheduler): enforce run limits after interval-from-completion jobs by [@&#8203;yxshee](https://github.com/yxshee) in [#&#8203;981](https://github.com/go-co-op/gocron/pull/981)\n- fix(scheduler): validate fixed task arguments by assignability by [@&#8203;yxshee](https://github.com/yxshee) in [#&#8203;982](https://github.com/go-co-op/gocron/pull/982)\n- fix: execute task function pointers by [@&#8203;yxshee](https://github.com/yxshee) in [#&#8203;985](https://github.com/go-co-op/gocron/pull/985)\n- perf(job): stop MonthlyJob allocating a day list on each run by [@&#8203;g4lb](https://github.com/g4lb) in [#&#8203;986](https://github.com/go-co-op/gocron/pull/986)\n- fix(job): run after a forward-normalized DST gap on the same day by [@&#8203;Kernel-Hunter](https://github.com/Kernel-Hunter) in [#&#8203;988](https://github.com/go-co-op/gocron/pull/988)\n- fix: validate variadic task arguments by assignability by [@&#8203;pcbeingused333](https://github.com/pcbeingused333) in [#&#8203;990](https://github.com/go-co-op/gocron/pull/990)\n- fix(job): keep MonthlyJob months intact across a midnight DST gap by [@&#8203;bardrop](https://github.com/bardrop) in [#&#8203;992](https://github.com/go-co-op/gocron/pull/992)\n- fix(job): return owned NextRuns results by [@&#8203;anishpentyala](https://github.com/anishpentyala) in [#&#8203;993](https://github.com/go-co-op/gocron/pull/993)\n- fix: reject typed-nil task functions in NewJob and Update by [@&#8203;SuzumiyaHaruhi719](https://github.com/SuzumiyaHaruhi719) in [#&#8203;994](https://github.com/go-co-op/gocron/pull/994)\n- fix: copy tag input when applying WithTags by [@&#8203;Rajatendu1](https://github.com/Rajatendu1) in [#&#8203;996](https://github.com/go-co-op/gocron/pull/996)\n\n#### New Contributors\n\n- [@&#8203;g4lb](https://github.com/g4lb) made their first contribution in [#&#8203;986](https://github.com/go-co-op/gocron/pull/986)\n- [@&#8203;Kernel-Hunter](https://github.com/Kernel-Hunter) made their first contribution in [#&#8203;988](https://github.com/go-co-op/gocron/pull/988)\n- [@&#8203;pcbeingused333](https://github.com/pcbeingused333) made their first contribution in [#&#8203;990](https://github.com/go-co-op/gocron/pull/990)\n- [@&#8203;bardrop](https://github.com/bardrop) made their first contribution in [#&#8203;992](https://github.com/go-co-op/gocron/pull/992)\n- [@&#8203;anishpentyala](https://github.com/anishpentyala) made their first contribution in [#&#8203;993](https://github.com/go-co-op/gocron/pull/993)\n- [@&#8203;SuzumiyaHaruhi719](https://github.com/SuzumiyaHaruhi719) made their first contribution in [#&#8203;994](https://github.com/go-co-op/gocron/pull/994)\n- [@&#8203;Rajatendu1](https://github.com/Rajatendu1) made their first contribution in [#&#8203;996](https://github.com/go-co-op/gocron/pull/996)\n\n**Full Changelog**: <https://github.com/go-co-op/gocron/compare/v2.23.1...v2.23.2>\n\n### [`v2.23.1`](https://github.com/go-co-op/gocron/releases/tag/v2.23.1)\n\n[Compare Source](https://github.com/go-co-op/gocron/compare/v2.23.0...v2.23.1)\n\n#### What's Changed\n\n- fix(job): run calendar jobs on the day of a midnight DST gap by [@&#8203;sarankumar1325](https://github.com/sarankumar1325) in [#&#8203;973](https://github.com/go-co-op/gocron/pull/973)\n- fix(job): calculate daily, weekly and monthly runs in the scheduler's location by [@&#8203;waw666waw666](https://github.com/waw666waw666) in [#&#8203;974](https://github.com/go-co-op/gocron/pull/974)\n- fix(scheduler): keep the last run before the stop time in singleton and limit modes by [@&#8203;yxshee](https://github.com/yxshee) in [#&#8203;975](https://github.com/go-co-op/gocron/pull/975)\n\n#### New Contributors\n\n- [@&#8203;sarankumar1325](https://github.com/sarankumar1325) made their first contribution in [#&#8203;973](https://github.com/go-co-op/gocron/pull/973)\n- [@&#8203;waw666waw666](https://github.com/waw666waw666) made their first contribution in [#&#8203;974](https://github.com/go-co-op/gocron/pull/974)\n- [@&#8203;yxshee](https://github.com/yxshee) made their first contribution in [#&#8203;975](https://github.com/go-co-op/gocron/pull/975)\n\n**Full Changelog**: <https://github.com/go-co-op/gocron/compare/v2.23.0...v2.23.1>\n\n### [`v2.23.0`](https://github.com/go-co-op/gocron/releases/tag/v2.23.0)\n\n[Compare Source](https://github.com/go-co-op/gocron/compare/v2.22.0...v2.23.0)\n\n#### What's Changed\n\n- feat(scheduler): WithStartAtGrace opt-in tolerance for late first-run dispatch by [@&#8203;JohnRoesler](https://github.com/JohnRoesler) in [#&#8203;945](https://github.com/go-co-op/gocron/pull/945)\n- fix(executor,scheduler): use injected clock for job timing and guard reschedule loop by [@&#8203;JohnRoesler](https://github.com/JohnRoesler) in [#&#8203;946](https://github.com/go-co-op/gocron/pull/946)\n- fix(executor): attribute scheduling delay to the tick that actually fired by [@&#8203;JohnRoesler](https://github.com/JohnRoesler) in [#&#8203;948](https://github.com/go-co-op/gocron/pull/948)\n- refactor(scheduler): extract shared first-run logic from selectNewJob/selectStart by [@&#8203;JohnRoesler](https://github.com/JohnRoesler) in [#&#8203;947](https://github.com/go-co-op/gocron/pull/947)\n- build(deps): bump actions/setup-go from 6 to 7 by [@&#8203;dependabot](https://github.com/dependabot)\\[bot] in [#&#8203;949](https://github.com/go-co-op/gocron/pull/949)\n- build(deps): bump actions/setup-python from 6 to 7 by [@&#8203;dependabot](https://github.com/dependabot)\\[bot] in [#&#8203;950](https://github.com/go-co-op/gocron/pull/950)\n- ci: updating golangci-lint to 2.13.1 to support go 1.27 by [@&#8203;manuelarte](https://github.com/manuelarte) in [#&#8203;954](https://github.com/go-co-op/gocron/pull/954)\n- Exclude stable Go version in CI workflow by [@&#8203;JohnRoesler](https://github.com/JohnRoesler) in [#&#8203;968](https://github.com/go-co-op/gocron/pull/968)\n- docs: removing retired go report badge by [@&#8203;manuelarte](https://github.com/manuelarte) in [#&#8203;952](https://github.com/go-co-op/gocron/pull/952)\n- build(deps): bump github.com/stretchr/testify from 1.11.1 to 1.12.1 by [@&#8203;dependabot](https://github.com/dependabot)\\[bot] in [#&#8203;955](https://github.com/go-co-op/gocron/pull/955)\n- fix: validate fixed argument count for variadic tasks by [@&#8203;jakezwang](https://github.com/jakezwang) in [#&#8203;958](https://github.com/go-co-op/gocron/pull/958)\n- fix(executor): complete singleton reschedule cleanup on cancellation by [@&#8203;H-XX-D](https://github.com/H-XX-D) in [#&#8203;959](https://github.com/go-co-op/gocron/pull/959)\n- fix(job): deduplicate equivalent one-time run times by [@&#8203;x0Lazarus](https://github.com/x0Lazarus) in [#&#8203;960](https://github.com/go-co-op/gocron/pull/960)\n- build(deps): bump <https://github.com/golangci/golangci-lint> from v2.12.2 to 2.14.0 by [@&#8203;dependabot](https://github.com/dependabot)\\[bot] in [#&#8203;961](https://github.com/go-co-op/gocron/pull/961)\n- fix(job): respect cron calendar constraints during DST adjustment by [@&#8203;pranavpk404](https://github.com/pranavpk404) in [#&#8203;963](https://github.com/go-co-op/gocron/pull/963)\n- fix(scheduler): preserve jobs when update validation fails by [@&#8203;Grivn](https://github.com/Grivn) in [#&#8203;964](https://github.com/go-co-op/gocron/pull/964)\n- fix(job): return the run start time from LastRunStartedAt by [@&#8203;spicysharkco](https://github.com/spicysharkco) in [#&#8203;967](https://github.com/go-co-op/gocron/pull/967)\n- fix(job): preserve calendar dates across midnight DST by [@&#8203;Aryangupta-05](https://github.com/Aryangupta-05) in [#&#8203;966](https://github.com/go-co-op/gocron/pull/966)\n- fix(scheduler): drop stale next runs when the scheduler restarts by [@&#8203;spicysharkco](https://github.com/spicysharkco) in [#&#8203;969](https://github.com/go-co-op/gocron/pull/969)\n- fix(job): stop MonthlyJob searching forever when no month has the day by [@&#8203;spicysharkco](https://github.com/spicysharkco) in [#&#8203;970](https://github.com/go-co-op/gocron/pull/970)\n- fix(executor): drop stale next runs when the elector skips a run by [@&#8203;spicysharkco](https://github.com/spicysharkco) in [#&#8203;971](https://github.com/go-co-op/gocron/pull/971)\n\n#### New Contributors\n\n- [@&#8203;jakezwang](https://github.com/jakezwang) made their first contribution in [#&#8203;958](https://github.com/go-co-op/gocron/pull/958)\n- [@&#8203;H-XX-D](https://github.com/H-XX-D) made their first contribution in [#&#8203;959](https://github.com/go-co-op/gocron/pull/959)\n- [@&#8203;x0Lazarus](https://github.com/x0Lazarus) made their first contribution in [#&#8203;960](https://github.com/go-co-op/gocron/pull/960)\n- [@&#8203;pranavpk404](https://github.com/pranavpk404) made their first contribution in [#&#8203;963](https://github.com/go-co-op/gocron/pull/963)\n- [@&#8203;Grivn](https://github.com/Grivn) made their first contribution in [#&#8203;964](https://github.com/go-co-op/gocron/pull/964)\n- [@&#8203;spicysharkco](https://github.com/spicysharkco) made their first contribution in [#&#8203;967](https://github.com/go-co-op/gocron/pull/967)\n- [@&#8203;Aryangupta-05](https://github.com/Aryangupta-05) made their first contribution in [#&#8203;966](https://github.com/go-co-op/gocron/pull/966)\n\n**Full Changelog**: <https://github.com/go-co-op/gocron/compare/v2.22.0...v2.23.0>\n\n</details>\n\n---\n\n### Configuration\n\n📅 **Schedule**: (UTC)\n\n- Branch creation\n  - Between 12:00 AM and 03:59 AM (`* 0-3 * * *`)\n- Automerge\n  - Between 12:00 AM and 03:59 AM (`* 0-3 * * *`)\n\n🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.\n\n♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.\n\n🔕 **Ignore**: Close this PR and you won't be reminded about this update again.\n\n---\n\n - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box\n\n---\n\nThis PR has been generated by [Renovate Operator](https://github.com/mogenius/renovate-operator).\n<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS41Ni4yIiwibGFiZWxzIjpbImRlcGVuZGVuY3ktdXBncmFkZSIsInRlc3Qvbm90LW5lZWRlZCJdLCJ0YXJnZXRCcmFuY2giOiJmb3JnZWpvIiwidXBkYXRlZEluVmVyIjoiNDUuNTYuMiJ9-->\n",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
@@ -138,15 +88,65 @@
           "description": "no additional test is needed"
         }
       ],
-      "url": "https://codeberg.org/forgejo/forgejo/pulls/15661",
-      "createdAt": "2026-12-14T00:12:22.000Z",
-      "updatedAt": "2026-12-14T00:12:43.000Z",
-      "lastActivityAt": "2026-12-14T00:12:43.000Z",
+      "url": "https://codeberg.org/forgejo/forgejo/pulls/15864",
+      "createdAt": "2026-12-28T02:09:37.000Z",
+      "updatedAt": "2026-12-28T02:09:45.000Z",
+      "lastActivityAt": "2026-12-28T02:09:45.000Z",
       "locked": false,
       "commentCount": 0
+    },
+    {
+      "ref": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "repo": {
+          "forge": "forgejo",
+          "instance": "codeberg.org",
+          "owner": "forgejo",
+          "name": "forgejo"
+        },
+        "kind": "pull_request",
+        "number": "15861",
+        "externalId": "8804168"
+      },
+      "kind": "pull_request",
+      "title": "Update module github.com/editorconfig/editorconfig-core-go/v2 to v2.7.0 (forgejo)",
+      "body": "This PR contains the following updates:\n\n| Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) |\n|---|---|---|---|\n| [github.com/editorconfig/editorconfig-core-go/v2](https://github.com/editorconfig/editorconfig-core-go) | `v2.6.5` → `v2.7.0` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2feditorconfig%2feditorconfig-core-go%2fv2/v2.7.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2feditorconfig%2feditorconfig-core-go%2fv2/v2.6.5/v2.7.0?slim=true) |\n\n---\n\n### Release Notes\n\n<details>\n<summary>editorconfig/editorconfig-core-go (github.com/editorconfig/editorconfig-core-go/v2)</summary>\n\n### [`v2.7.0`](https://github.com/editorconfig/editorconfig-core-go/blob/HEAD/CHANGELOG.md#v270---2026-12-15)\n\n[Compare Source](https://github.com/editorconfig/editorconfig-core-go/compare/v2.6.5...v2.7.0)\n\n- Target Go 1.26\n- Bump x/mod to 0.44\n- Bump ini.v1 to 1.68.0\n- Pass octhohorpe in value tests ([@&#8203;driftwright](https://github.com/driftwright))\n- Fix panic when encountering unclosed bracket ([@&#8203;amalsaidov](https://github.com/amalsaidov))\n\n</details>\n\n---\n\n### Configuration\n\n📅 **Schedule**: (UTC)\n\n- Branch creation\n  - Between 12:00 AM and 03:59 AM (`* 0-3 * * *`)\n- Automerge\n  - Between 12:00 AM and 03:59 AM (`* 0-3 * * *`)\n\n🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.\n\n♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.\n\n🔕 **Ignore**: Close this PR and you won't be reminded about this update again.\n\n---\n\n - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box\n\n---\n\nThis PR has been generated by [Renovate Operator](https://github.com/mogenius/renovate-operator).\n<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS41Ni4yIiwibGFiZWxzIjpbImRlcGVuZGVuY3ktdXBncmFkZSIsInRlc3Qvbm90LW5lZWRlZCJdLCJ0YXJnZXRCcmFuY2giOiJmb3JnZWpvIiwidXBkYXRlZEluVmVyIjoiNDUuNTYuMiJ9-->\n",
+      "state": "open",
+      "stateRaw": "open",
+      "isDraft": false,
+      "author": {
+        "forge": "forgejo",
+        "instance": "codeberg.org",
+        "login": "viceice-bot",
+        "id": "141082",
+        "avatarUrl": "https://codeberg.org/avatars/b25a3a294c6f5514eb9f56b9c808425d05578e5f414b0d36ac88ade50e166d02",
+        "url": "https://codeberg.org/viceice-bot",
+        "isBotHint": false
+      },
+      "assignees": [],
+      "reviewers": [],
+      "labels": [
+        {
+          "name": "dependency-upgrade",
+          "colour": "0052cc",
+          "description": "https://codeberg.org/forgejo/forgejo/issues/2779"
+        },
+        {
+          "name": "test/not-needed",
+          "colour": "5319e7",
+          "description": "no additional test is needed"
+        }
+      ],
+      "url": "https://codeberg.org/forgejo/forgejo/pulls/15861",
+      "createdAt": "2026-12-28T00:10:54.000Z",
+      "updatedAt": "2026-12-28T00:11:08.000Z",
+      "lastActivityAt": "2026-12-28T00:11:08.000Z",
+      "locked": false,
+      "commentCount": 1
     }
   ],
-  "total": 7137,
+  "total": 7272,
   "cursor": {
     "nextUrl": "https://codeberg.org/api/v1/repos/issues/search?limit=3&owner=forgejo&page=2&q=fix&state=all"
   },

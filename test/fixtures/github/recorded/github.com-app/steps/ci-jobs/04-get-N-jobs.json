@@ -1,0 +1,20 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.github.com/repos/h3js/h3/actions/runs/52138450044/jobs?per_page=3"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "etag": "W/\"dc5364b622684248c00ece5c58fcee268eb52fc47bea0e7afca24581660975de\"",
+      "x-ratelimit-limit": "5000",
+      "x-ratelimit-remaining": "4959",
+      "x-ratelimit-reset": "1798467776",
+      "x-ratelimit-resource": "core"
+    },
+    "body": {
+      "total_count": 0,
+      "jobs": []
+    }
+  }
+}

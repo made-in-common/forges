@@ -4,71 +4,32 @@
       "ref": {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "owner": "gitlab-org/ci-cd/runner-tools",
-        "name": "grit",
-        "externalId": "48756626"
+        "owner": "gitlab-org",
+        "name": "gitlab",
+        "externalId": "278964"
       },
-      "description": "The GitLab Runner Infrastructure Toolkit (GRIT) is to be the primary entry-point for setting up and managing runner deployments.",
-      "defaultBranch": "main",
-      "visibility": "public",
-      "visibilityRaw": "public",
-      "isFork": false,
-      "isArchived": false,
-      "topics": [],
-      "url": "https://gitlab.com/gitlab-org/ci-cd/runner-tools/grit",
-      "cloneUrls": {
-        "https": "https://gitlab.com/gitlab-org/ci-cd/runner-tools/grit.git",
-        "ssh": "git@gitlab.com:gitlab-org/ci-cd/runner-tools/grit.git"
-      },
-      "createdAt": "2023-08-23T22:00:28.375Z",
-      "updatedAt": "<now>",
-      "openIssueCount": 54,
-      "stars": 48,
-      "forks": 170,
-      "mergeMethods": [
-        "merge",
-        "squash"
-      ],
-      "defaultMergeMethod": "squash",
-      "deleteBranchOnMerge": true,
-      "features": {
-        "issues": true,
-        "pullRequests": true,
-        "discussions": false,
-        "wiki": false,
-        "projects": false,
-        "releases": true
-      }
-    },
-    {
-      "ref": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "owner": "gitlab-org/security-products/analyzers",
-        "name": "gemnasium",
-        "externalId": "9450192"
-      },
-      "description": "Dependency Scanning Analyzer based on Gemnasium.",
+      "description": "GitLab is the open-source DevSecOps platform that provides a complete software development lifecycle toolchain including source control, CI/CD, security scanning, and project management in a single application.",
       "defaultBranch": "master",
       "visibility": "public",
       "visibilityRaw": "public",
       "isFork": false,
       "isArchived": false,
       "topics": [
-        "Dependency Scanning",
-        "GL-Secure",
-        "GL-Secure Analyzer",
-        "hacktoberfest"
+        "hacktoberfest",
+        "javascript",
+        "ruby",
+        "vue.js"
       ],
-      "url": "https://gitlab.com/gitlab-org/security-products/analyzers/gemnasium",
+      "url": "https://gitlab.com/gitlab-org/gitlab",
       "cloneUrls": {
-        "https": "https://gitlab.com/gitlab-org/security-products/analyzers/gemnasium.git",
-        "ssh": "git@gitlab.com:gitlab-org/security-products/analyzers/gemnasium.git"
+        "https": "https://gitlab.com/gitlab-org/gitlab.git",
+        "ssh": "git@gitlab.com:gitlab-org/gitlab.git"
       },
-      "createdAt": "2018-11-17T07:37:16.449Z",
+      "createdAt": "2015-05-20T10:47:11.949Z",
       "updatedAt": "<now>",
-      "stars": 30,
-      "forks": 163,
+      "openIssueCount": 49300,
+      "stars": 6248,
+      "forks": 12680,
       "mergeMethods": [
         "merge",
         "squash"
@@ -77,41 +38,93 @@
       "deleteBranchOnMerge": true,
       "mergeCommit": {
         "merge": {
-          "template": "Merge branch '%{source_branch}' into '%{target_branch}'\r\n\r\n%{title}\r\n\r\n%{issues}\r\n\r\nSee merge request %{url}\r\n\r\nMerged-by: %{merged_by}\r\n%{approved_by}\r\n%{reviewed_by}\r\n%{co_authored_by}"
+          "template": "Merge branch '%{source_branch}' into '%{target_branch}' \r\n\r\n%{title}\r\n\r\n%{issues}\r\n\r\nSee merge request %{url}\r\n\r\nMerged-by: %{merged_by}\r\n%{approved_by}\r\n%{reviewed_by}\r\n%{co_authored_by}"
+        },
+        "squash": {
+          "template": "%{first_commit}"
         }
       },
       "features": {
-        "issues": false,
+        "issues": true,
         "pullRequests": true,
         "discussions": false,
         "wiki": false,
         "projects": false,
-        "releases": true
+        "releases": false
       }
     },
     {
       "ref": {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "owner": "gitlab-org/ci-cd/runner-tools",
-        "name": "runner-linters",
-        "externalId": "19533665"
+        "owner": "gitlab-org",
+        "name": "gitlab-foss",
+        "externalId": "13083"
       },
-      "description": "Deployment scripts for a collection of linters used by GitLab Runner projects",
+      "description": "GitLab FOSS is a read-only mirror of GitLab, with all proprietary code removed.\n\nThis project was previously used to host GitLab Community Edition, but all development has now moved to https://gitlab.com/gitlab-org/gitlab.\n",
+      "defaultBranch": "master",
+      "visibility": "public",
+      "visibilityRaw": "public",
+      "isFork": false,
+      "isArchived": false,
+      "topics": [
+        "Canonical",
+        "hacktoberfest",
+        "infra-mgmt Managed"
+      ],
+      "url": "https://gitlab.com/gitlab-org/gitlab-foss",
+      "cloneUrls": {
+        "https": "https://gitlab.com/gitlab-org/gitlab-foss.git",
+        "ssh": "git@gitlab.com:gitlab-org/gitlab-foss.git"
+      },
+      "createdAt": "2013-09-26T06:02:36.000Z",
+      "updatedAt": "<now>",
+      "openIssueCount": 0,
+      "stars": 7176,
+      "forks": 8305,
+      "mergeMethods": [
+        "merge",
+        "squash"
+      ],
+      "defaultMergeMethod": "merge",
+      "deleteBranchOnMerge": true,
+      "mergeCommit": {
+        "merge": {
+          "template": "Merge branch '%{source_branch}' into '%{target_branch}'\n\n%{title}\n\n%{issues}\n\nSee merge request %{url}\n\nMerged-by: %{merged_by}\n%{approved_by}\n%{reviewed_by}\n%{co_authored_by}\n"
+        }
+      },
+      "features": {
+        "issues": true,
+        "pullRequests": true,
+        "discussions": false,
+        "wiki": false,
+        "projects": false,
+        "releases": false
+      }
+    },
+    {
+      "ref": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "owner": "gitlab-org/data-access/git",
+        "name": "public-inbox-git",
+        "externalId": "65479541"
+      },
+      "description": "",
       "defaultBranch": "master",
       "visibility": "public",
       "visibilityRaw": "public",
       "isFork": false,
       "isArchived": false,
       "topics": [],
-      "url": "https://gitlab.com/gitlab-org/ci-cd/runner-tools/runner-linters",
+      "url": "https://gitlab.com/gitlab-org/data-access/git/public-inbox-git",
       "cloneUrls": {
-        "https": "https://gitlab.com/gitlab-org/ci-cd/runner-tools/runner-linters.git",
-        "ssh": "git@gitlab.com:gitlab-org/ci-cd/runner-tools/runner-linters.git"
+        "https": "https://gitlab.com/gitlab-org/data-access/git/public-inbox-git.git",
+        "ssh": "git@gitlab.com:gitlab-org/data-access/git/public-inbox-git.git"
       },
-      "createdAt": "2020-06-22T22:29:06.307Z",
+      "createdAt": "2024-12-17T13:48:14.952Z",
       "updatedAt": "<now>",
-      "openIssueCount": 2,
+      "openIssueCount": 0,
       "stars": 0,
       "forks": 1,
       "mergeMethods": [
@@ -124,18 +137,18 @@
         "issues": true,
         "pullRequests": true,
         "discussions": false,
-        "wiki": false,
+        "wiki": true,
         "projects": false,
         "releases": true
       }
     }
   ],
-  "total": 4058,
+  "total": 4091,
   "cursor": {
     "nextUrl": "https://gitlab.com/api/v4/groups/gitlab-org/projects?id=gitlab-org&include_ancestor_groups=false&include_subgroups=true&order_by=updated_at&owned=false&page=2&per_page=3&simple=false&sort=desc&starred=false&visibility=public&with_custom_attributes=false&with_issues_enabled=false&with_merge_requests_enabled=false&with_security_reports=false&with_shared=false",
-    "etag": "W/\"647cf55ca49ca01ec1772d75a09a9b71\""
+    "etag": "W/\"20b9c3ce047a7d5d96c82619b818dde1\""
   },
-  "etag": "W/\"647cf55ca49ca01ec1772d75a09a9b71\"",
+  "etag": "W/\"20b9c3ce047a7d5d96c82619b818dde1\"",
   "rateLimit": {
     "limit": 500,
     "remaining": 454,

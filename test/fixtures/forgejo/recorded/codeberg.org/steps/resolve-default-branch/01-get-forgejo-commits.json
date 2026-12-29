@@ -6,36 +6,36 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://codeberg.org/api/v1/repos/forgejo/forgejo/commits?limit=1&page=2&sha=forgejo&stat=false>; rel=\"next\",<https://codeberg.org/api/v1/repos/forgejo/forgejo/commits?limit=1&page=26255&sha=forgejo&stat=false>; rel=\"last\"",
+      "link": "<https://codeberg.org/api/v1/repos/forgejo/forgejo/commits?limit=1&page=2&sha=forgejo&stat=false>; rel=\"next\",<https://codeberg.org/api/v1/repos/forgejo/forgejo/commits?limit=1&page=26342&sha=forgejo&stat=false>; rel=\"last\"",
       "ratelimit": "\"baseline\";r=1933;t=600",
       "ratelimit-policy": "\"baseline\";q=2000;w=600",
-      "x-total": "26255",
-      "x-total-count": "26255",
+      "x-total": "26342",
+      "x-total-count": "26342",
       "x-page": "1"
     },
     "body": [
       {
-        "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/764c11b45e8ea13965507a581094dbd9193449f4",
-        "sha": "764c11b45e8ea13965507a581094dbd9193449f4",
-        "created": "2026-12-14T01:42:10+01:00",
-        "html_url": "https://codeberg.org/forgejo/forgejo/commit/764c11b45e8ea13965507a581094dbd9193449f4",
+        "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/3371d3432446bdf543d64787ef8f235f0d966f35",
+        "sha": "3371d3432446bdf543d64787ef8f235f0d966f35",
+        "created": "2026-12-27T18:36:42+01:00",
+        "html_url": "https://codeberg.org/forgejo/forgejo/commit/3371d3432446bdf543d64787ef8f235f0d966f35",
         "commit": {
-          "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/764c11b45e8ea13965507a581094dbd9193449f4",
+          "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/3371d3432446bdf543d64787ef8f235f0d966f35",
           "author": {
             "name": "Renovate Bot",
             "email": "redacted@example.invalid",
-            "date": "2026-12-14T01:42:10+01:00"
+            "date": "2026-12-27T18:36:42+01:00"
           },
           "committer": {
             "name": "Gusted",
             "email": "redacted@example.invalid",
-            "date": "2026-12-14T01:42:10+01:00"
+            "date": "2026-12-27T18:36:42+01:00"
           },
-          "message": "Update dependency @codemirror/view to v6.44.3 (forgejo) (#15659)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15659\nReviewed-by: Gusted <redacted@example.invalid>\n",
+          "message": "Update dependency webpack-cli to v7.3.3 (forgejo) (#15843)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15843\nReviewed-by: Gusted <redacted@example.invalid>\n",
           "tree": {
-            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/trees/764c11b45e8ea13965507a581094dbd9193449f4",
-            "sha": "764c11b45e8ea13965507a581094dbd9193449f4",
-            "created": "2026-12-14T01:42:10+01:00"
+            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/trees/3371d3432446bdf543d64787ef8f235f0d966f35",
+            "sha": "3371d3432446bdf543d64787ef8f235f0d966f35",
+            "created": "2026-12-27T18:36:42+01:00"
           },
           "verification": {
             "verified": false,
@@ -73,18 +73,18 @@
           "html_url": "https://codeberg.org/Gusted",
           "active": false,
           "location": "Error 451",
-          "pronouns": "",
+          "pronouns": "he/him",
           "website": "https://gusted.xyz",
           "description": "I’m aware (and the NSA is), that I’m pretty 🌈.\r\n\r\nForgejo contributor  \r\nCodeberg executive board member 2025-2026  \r\nCodeberg presidium member 2025-2027  \r\n\r\nFor more interesting repositories: https://git.gusted.xyz/Gusted",
-          "followers_count": 169,
+          "followers_count": 170,
           "following_count": 30,
-          "starred_repos_count": 103,
+          "starred_repos_count": 105,
           "username": "Gusted"
         },
         "parents": [
           {
-            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/1cb4c79d401e3c89c6b9807abe32388a776a3933",
-            "sha": "1cb4c79d401e3c89c6b9807abe32388a776a3933",
+            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/ec30922ac5e13f801b3f93767462d830669bd220",
+            "sha": "ec30922ac5e13f801b3f93767462d830669bd220",
             "created": "0001-01-01T00:00:00Z"
           }
         ],

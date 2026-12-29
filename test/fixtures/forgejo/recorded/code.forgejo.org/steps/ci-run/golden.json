@@ -8,15 +8,15 @@
       "owner": "forgejo",
       "name": "runner"
     },
-    "id": "205135"
+    "id": "206805"
   },
   "name": "test-multi-platform.yml",
   "state": "neutral",
   "stateRaw": "skipped",
-  "number": "24815",
+  "number": "25097",
   "eventRaw": "pull_request",
-  "sha": "9aac081b445086e0c66f0a482bc1b922f670d7ad",
-  "url": "https://code.forgejo.org/forgejo/runner/actions/runs/24815",
+  "sha": "ffc0cadd4f679588c8460063c4e63246e15a1bcf",
+  "url": "https://code.forgejo.org/forgejo/runner/actions/runs/25097",
   "actor": {
     "forge": "forgejo",
     "instance": "code.forgejo.org",
@@ -24,9 +24,9 @@
     "id": "163",
     "avatarUrl": "https://code.forgejo.org/avatars/75f41dd71d2dc37a9932ce7c713016d30823076e66b85f6e3a8a8c0a68fc979b",
     "url": "https://code.forgejo.org/viceice-bot",
-    "typeRaw": "user",
-    "isBotHint": false
+    "typeRaw": "bot",
+    "isBotHint": true
   },
-  "createdAt": "2026-12-14T01:01:16.000Z",
-  "completedAt": "2026-12-14T01:01:16.000Z"
+  "createdAt": "2026-12-26T23:02:34.000Z",
+  "completedAt": "2026-12-26T23:02:34.000Z"
 }

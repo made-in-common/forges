@@ -11,6 +11,46 @@
           "name": "cli"
         },
         "kind": "issue",
+        "number": "146",
+        "externalId": "538005"
+      },
+      "kind": "issue",
+      "title": "auth login --oauth reports \"OAuth authorization declined\" for any authorize error",
+      "body": "## What happened\n\n`gt auth login` with OAuth against a self-hosted Gitea fails with:\n\n```\nOpening https://git.example.com/login/oauth/authorize?... in your browser.\nError: OAuth authorization declined\n```\n\nNothing was declined: after the consent page, Gitea redirects to the loopback callback with\n`error=server_error&error_description=a grant exists with different scope&state=...`, because a\ngrant already exists for the built-in `tea` application with a scope different from the one gt\nrequests.\n\n## Why\n\nIn `internal/auth/oauth.go` the callback handler only looks at `code`:\n\n```go\ncode := r.URL.Query().Get(\"code\")\nif code == \"\" {\n\thttp.Error(w, \"Authorization declined\", http.StatusBadRequest)\n\t...\n\tfailures <- errors.New(\"OAuth authorization declined\")\n```\n\nGitea's authorize endpoint reports every failure this way (consent denied, unregistered redirect\nURI, existing grant with a different scope, ...), so all of them are shown as \"declined\".\n\n## Expected\n\nSurface Gitea's `error`/`error_description`, for example:\n\n```\nOAuth authorization failed: server_error: a grant exists with different scope\n```\n\nFor the grant/scope mismatch it would help to name the fix: revoke the application's grant under\nSettings → Applications → Authorized OAuth2 Applications, then log in again. A regression test\nwith a callback carrying `?error=...` would cover it.\n\n## Migration from tea\n\n`docs/migrating-from-tea.md` says to \"log in again with `gt auth login`\" but does not mention the\nshared OAuth authorization. tea and gt use the same built-in application, and Gitea keeps one grant\nper application and user with a single scope string, so an OAuth login that worked in tea fails in\ngt with the error above (tea requests\n`admin,user,issue,misc,notification,organization,package,repository`, gt requests\n`write:issue write:misc ...`). The migration doc should tell OAuth users to revoke the application's\ngrant under Settings → Applications → Authorized OAuth2 Applications before logging in with gt, or\nto use a token.\n\n## Environment\n\ngt 2.1.0, Gitea 1.27.3 (the same grant/scope check is present in 28.0.0)\n\nAssisted-by: opencode:subq-savant-1.4-free\n",
+      "state": "open",
+      "stateRaw": "open",
+      "isDraft": false,
+      "author": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "login": "NateScarlet",
+        "id": "78394",
+        "name": "NateScarlet",
+        "avatarUrl": "https://gitea.com/avatars/e27520495bc336edd17da1951e222366",
+        "url": "https://gitea.com/NateScarlet",
+        "isBotHint": false
+      },
+      "assignees": [],
+      "reviewers": [],
+      "labels": [],
+      "url": "https://gitea.com/gitea/cli/issues/146",
+      "createdAt": "2026-12-16T10:27:11.000Z",
+      "updatedAt": "2026-12-16T18:59:54.000Z",
+      "lastActivityAt": "2026-12-16T18:59:54.000Z",
+      "locked": false,
+      "commentCount": 0
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "kind": "issue",
         "number": "139",
         "externalId": "531655"
       },
@@ -88,58 +128,9 @@
       "lastActivityAt": "2026-11-16T20:42:12.000Z",
       "locked": false,
       "commentCount": 1
-    },
-    {
-      "ref": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "repo": {
-          "forge": "gitea",
-          "instance": "gitea.com",
-          "owner": "gitea",
-          "name": "cli"
-        },
-        "kind": "issue",
-        "number": "114",
-        "externalId": "522186"
-      },
-      "kind": "issue",
-      "title": "Proposal : Exclude labels",
-      "body": "It would be useful to be able to exclude some labels just like in the web interface, maybe with something like\r\n\r\n`--label !name1 !name2 ` or `--xlabel names`\r\n\r\nand the returned issues/pr would have none of these labels.\r\n\r\nAnother option would be to do like github cli for compatibility reasons `gh pr list --search \"-label:<label>\"` (https://github.com/cli/cli/discussions/4142) although I think that it would be a more complicated way to do so.\r\n\r\nCheers",
-      "state": "open",
-      "stateRaw": "open",
-      "isDraft": false,
-      "author": {
-        "forge": "gitea",
-        "instance": "gitea.com",
-        "login": "vdbma",
-        "id": "267646",
-        "name": "Marc van den Bossche",
-        "avatarUrl": "https://gitea.com/avatars/e163212c0dd8226c951bc5d377d3e52d8acc131b50fef3039ec38b16c0aff0c5",
-        "url": "https://gitea.com/vdbma",
-        "isBotHint": false
-      },
-      "assignees": [],
-      "reviewers": [],
-      "labels": [
-        {
-          "name": "proposal",
-          "colour": "5319e7"
-        },
-        {
-          "name": "upstream/gitea",
-          "colour": "fbca04"
-        }
-      ],
-      "url": "https://gitea.com/gitea/cli/issues/114",
-      "createdAt": "2026-11-12T20:24:01.000Z",
-      "updatedAt": "2026-11-13T23:43:56.000Z",
-      "lastActivityAt": "2026-11-13T23:43:56.000Z",
-      "locked": false,
-      "commentCount": 1
     }
   ],
-  "total": 7,
+  "total": 8,
   "cursor": {
     "nextUrl": "https://gitea.com/api/v1/repos/gitea/cli/issues?limit=3&page=2&state=open&type=issues"
   }

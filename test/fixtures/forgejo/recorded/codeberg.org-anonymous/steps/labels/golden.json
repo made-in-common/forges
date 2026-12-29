@@ -60,6 +60,11 @@
       "description": "Automated backport to v17.0"
     },
     {
+      "name": "backport/v18.0/forgejo",
+      "colour": "bfe5bf",
+      "description": "Automated backport to v18.0"
+    },
+    {
       "name": "backport/v7.0/forgejo",
       "colour": "bfe5bf",
       "description": "Scheduled for backport to Forgejo v7.0"
@@ -531,10 +536,10 @@
       "description": "Add this PR to the release notes"
     }
   ],
-  "total": 107,
+  "total": 108,
   "rateLimit": {
     "limit": 2000,
-    "remaining": 1915,
+    "remaining": 1916,
     "resetAt": "<now>",
     "resource": "baseline"
   }

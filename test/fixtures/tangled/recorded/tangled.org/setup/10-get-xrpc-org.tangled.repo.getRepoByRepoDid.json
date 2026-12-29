@@ -1,36 +1,38 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://api.tangled.org/xrpc/org.tangled.repo.getRepoByRepoDid?repoDid=did%3Aplc%3Ajj6ajj6duxnlthwtnob4qyuv"
+    "url": "https://api.tangled.org/xrpc/org.tangled.repo.getRepoByRepoDid?repoDid=did%3Aplc%3Amnfsgqhjrebz5jdw5obnkzt4"
   },
   "response": {
     "status": 200,
     "headers": {},
     "body": {
-      "cid": "bafyreib3kjqyivi2zd5gty5yeufebdys77rr6yisvvps56vszahw4egk7q",
+      "cid": "bafyreia6khyfjrszt7igm6kklxud7qwpojb4cyh6lixee6emuvlyrbx57i",
       "defaultBranch": "main",
       "knot": "knot1.tangled.sh",
-      "uri": "at://did:plc:jj6ajj6duxnlthwtnob4qyuv/org.tangled.repo.manifest/self",
+      "uri": "at://did:plc:mnfsgqhjrebz5jdw5obnkzt4/org.tangled.repo.manifest/self",
       "value": {
         "$type": "org.tangled.repo.manifest",
         "contributionPolicy": "anyone",
-        "createdAt": "2026-10-28T15:08:00Z",
+        "createdAt": "2026-10-28T16:35:18Z",
         "declaration": {
-          "name": "tranquil-pds",
-          "owner": "did:web:tranquil.tranquil.farm"
+          "name": "protokill",
+          "owner": "did:plc:6p6flnao3djlzqjhup2rh5vl"
         },
-        "description": "Our Personal Data Server from scratch!",
-        "spindle": "did:web:spindle.tangled.network",
+        "description": "cyberpunk mmo roguelike built on atproto",
         "topics": [
-          "pds",
-          "rust",
-          "database",
-          "fun",
-          "oauth",
-          "atproto"
+          "gamedev",
+          "game",
+          "indie",
+          "agentic",
+          "roguelike",
+          "cyberpunk",
+          "atproto",
+          "mmo",
+          "7drl"
         ],
-        "website": "https://tranquil.farm/",
-        "x-tngl-editor": "did:web:tranquil.tranquil.farm"
+        "website": "https://protokill.sh/",
+        "x-tngl-editor": "did:plc:6p6flnao3djlzqjhup2rh5vl"
       }
     }
   }

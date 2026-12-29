@@ -9,8 +9,8 @@
     "body": {
       "workflow_runs": [
         {
-          "id": 205135,
-          "title": "Update golang.org/x/net (indirect) to v0.64.0 [SECURITY]",
+          "id": 206805,
+          "title": "Update https://data.forgejo.org/actions/setup-forgejo action to v3.3.0",
           "repository": {
             "id": 2,
             "owner": {
@@ -41,7 +41,7 @@
             "template": false,
             "parent": null,
             "mirror": false,
-            "size": 17742,
+            "size": 17768,
             "language": "Go",
             "languages_url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/languages",
             "html_url": "https://code.forgejo.org/forgejo/runner",
@@ -51,16 +51,16 @@
             "clone_url": "https://code.forgejo.org/forgejo/runner.git",
             "original_url": "",
             "website": "https://forgejo.org/docs/latest/admin/actions/",
-            "stars_count": 123,
-            "forks_count": 132,
-            "watchers_count": 73,
-            "open_issues_count": 62,
-            "open_pr_counter": 23,
+            "stars_count": 124,
+            "forks_count": 134,
+            "watchers_count": 77,
+            "open_issues_count": 63,
+            "open_pr_counter": 15,
             "release_counter": 104,
             "default_branch": "main",
             "archived": false,
             "created_at": "2023-03-16T16:06:37Z",
-            "updated_at": "2026-12-14T01:01:17Z",
+            "updated_at": "2026-12-26T23:02:34Z",
             "archived_at": "1970-01-01T00:00:00Z",
             "permissions": {
               "admin": false,
@@ -106,7 +106,7 @@
             ]
           },
           "workflow_id": "test-multi-platform.yml",
-          "index_in_repo": 24815,
+          "index_in_repo": 25097,
           "trigger_user": {
             "id": 163,
             "login": "viceice-bot",
@@ -118,7 +118,7 @@
             "active": false,
             "location": "",
             "pronouns": "",
-            "is_bot": false,
+            "is_bot": true,
             "website": "",
             "description": "I'm a bot from @viceice",
             "followers_count": 2,
@@ -127,9 +127,9 @@
             "username": "viceice-bot"
           },
           "ScheduleID": 0,
-          "prettyref": "#1830",
+          "prettyref": "#1840",
           "is_ref_deleted": false,
-          "commit_sha": "9aac081b445086e0c66f0a482bc1b922f670d7ad",
+          "commit_sha": "ffc0cadd4f679588c8460063c4e63246e15a1bcf",
           "is_fork_pull_request": false,
           "need_approval": false,
           "approved_by": 0,
@@ -137,14 +137,14 @@
           "trigger_event": "pull_request",
           "status": "skipped",
           "started": null,
-          "stopped": "2026-12-14T01:01:16Z",
-          "created": "2026-12-14T01:01:16Z",
-          "updated": "2026-12-14T01:01:16Z",
-          "html_url": "https://code.forgejo.org/forgejo/runner/actions/runs/24815"
+          "stopped": "2026-12-26T23:02:34Z",
+          "created": "2026-12-26T23:02:34Z",
+          "updated": "2026-12-26T23:02:34Z",
+          "html_url": "https://code.forgejo.org/forgejo/runner/actions/runs/25097"
         },
         {
-          "id": 205134,
-          "title": "Update golang.org/x/net (indirect) to v0.64.0 [SECURITY]",
+          "id": 206804,
+          "title": "Update https://data.forgejo.org/actions/setup-forgejo action to v3.3.0",
           "repository": {
             "id": 2,
             "owner": {
@@ -175,7 +175,7 @@
             "template": false,
             "parent": null,
             "mirror": false,
-            "size": 17742,
+            "size": 17768,
             "language": "Go",
             "languages_url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/languages",
             "html_url": "https://code.forgejo.org/forgejo/runner",
@@ -185,16 +185,16 @@
             "clone_url": "https://code.forgejo.org/forgejo/runner.git",
             "original_url": "",
             "website": "https://forgejo.org/docs/latest/admin/actions/",
-            "stars_count": 123,
-            "forks_count": 132,
-            "watchers_count": 73,
-            "open_issues_count": 62,
-            "open_pr_counter": 23,
+            "stars_count": 124,
+            "forks_count": 134,
+            "watchers_count": 77,
+            "open_issues_count": 63,
+            "open_pr_counter": 15,
             "release_counter": 104,
             "default_branch": "main",
             "archived": false,
             "created_at": "2023-03-16T16:06:37Z",
-            "updated_at": "2026-12-14T01:01:17Z",
+            "updated_at": "2026-12-26T23:02:34Z",
             "archived_at": "1970-01-01T00:00:00Z",
             "permissions": {
               "admin": false,
@@ -240,7 +240,7 @@
             ]
           },
           "workflow_id": "release-notes-assistant.yml",
-          "index_in_repo": 24814,
+          "index_in_repo": 25096,
           "trigger_user": {
             "id": 163,
             "login": "viceice-bot",
@@ -252,7 +252,7 @@
             "active": false,
             "location": "",
             "pronouns": "",
-            "is_bot": false,
+            "is_bot": true,
             "website": "",
             "description": "I'm a bot from @viceice",
             "followers_count": 2,
@@ -261,9 +261,9 @@
             "username": "viceice-bot"
           },
           "ScheduleID": 0,
-          "prettyref": "#1830",
+          "prettyref": "#1840",
           "is_ref_deleted": false,
-          "commit_sha": "9aac081b445086e0c66f0a482bc1b922f670d7ad",
+          "commit_sha": "ffc0cadd4f679588c8460063c4e63246e15a1bcf",
           "is_fork_pull_request": false,
           "need_approval": false,
           "approved_by": 0,
@@ -271,14 +271,14 @@
           "trigger_event": "pull_request_target",
           "status": "skipped",
           "started": null,
-          "stopped": "2026-12-14T01:01:16Z",
-          "created": "2026-12-14T01:01:16Z",
-          "updated": "2026-12-14T01:01:16Z",
-          "html_url": "https://code.forgejo.org/forgejo/runner/actions/runs/24814"
+          "stopped": "2026-12-26T23:02:34Z",
+          "created": "2026-12-26T23:02:34Z",
+          "updated": "2026-12-26T23:02:34Z",
+          "html_url": "https://code.forgejo.org/forgejo/runner/actions/runs/25096"
         },
         {
-          "id": 205133,
-          "title": "Update golang.org/x/net (indirect) to v0.64.0 [SECURITY]",
+          "id": 206803,
+          "title": "Update https://data.forgejo.org/actions/setup-forgejo action to v3.3.0",
           "repository": {
             "id": 2,
             "owner": {
@@ -309,7 +309,7 @@
             "template": false,
             "parent": null,
             "mirror": false,
-            "size": 17742,
+            "size": 17768,
             "language": "Go",
             "languages_url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/languages",
             "html_url": "https://code.forgejo.org/forgejo/runner",
@@ -319,16 +319,16 @@
             "clone_url": "https://code.forgejo.org/forgejo/runner.git",
             "original_url": "",
             "website": "https://forgejo.org/docs/latest/admin/actions/",
-            "stars_count": 123,
-            "forks_count": 132,
-            "watchers_count": 73,
-            "open_issues_count": 62,
-            "open_pr_counter": 23,
+            "stars_count": 124,
+            "forks_count": 134,
+            "watchers_count": 77,
+            "open_issues_count": 63,
+            "open_pr_counter": 15,
             "release_counter": 104,
             "default_branch": "main",
             "archived": false,
             "created_at": "2023-03-16T16:06:37Z",
-            "updated_at": "2026-12-14T01:01:17Z",
+            "updated_at": "2026-12-26T23:02:34Z",
             "archived_at": "1970-01-01T00:00:00Z",
             "permissions": {
               "admin": false,
@@ -374,7 +374,7 @@
             ]
           },
           "workflow_id": "cascade-setup-forgejo.yml",
-          "index_in_repo": 24813,
+          "index_in_repo": 25095,
           "trigger_user": {
             "id": 163,
             "login": "viceice-bot",
@@ -386,7 +386,7 @@
             "active": false,
             "location": "",
             "pronouns": "",
-            "is_bot": false,
+            "is_bot": true,
             "website": "",
             "description": "I'm a bot from @viceice",
             "followers_count": 2,
@@ -395,9 +395,9 @@
             "username": "viceice-bot"
           },
           "ScheduleID": 0,
-          "prettyref": "#1830",
+          "prettyref": "#1840",
           "is_ref_deleted": false,
-          "commit_sha": "9aac081b445086e0c66f0a482bc1b922f670d7ad",
+          "commit_sha": "ffc0cadd4f679588c8460063c4e63246e15a1bcf",
           "is_fork_pull_request": false,
           "need_approval": false,
           "approved_by": 0,
@@ -405,13 +405,13 @@
           "trigger_event": "pull_request_target",
           "status": "skipped",
           "started": null,
-          "stopped": "2026-12-14T01:01:16Z",
-          "created": "2026-12-14T01:01:16Z",
-          "updated": "2026-12-14T01:01:16Z",
-          "html_url": "https://code.forgejo.org/forgejo/runner/actions/runs/24813"
+          "stopped": "2026-12-26T23:02:34Z",
+          "created": "2026-12-26T23:02:34Z",
+          "updated": "2026-12-26T23:02:34Z",
+          "html_url": "https://code.forgejo.org/forgejo/runner/actions/runs/25095"
         }
       ],
-      "total_count": 24815
+      "total_count": 25097
     }
   }
 }

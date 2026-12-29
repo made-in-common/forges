@@ -11,93 +11,47 @@
           "name": "h3"
         },
         "kind": "issue",
-        "number": "1723",
-        "externalId": "I_kwDOErHI988AAAABneLOnA"
+        "number": "1781",
+        "externalId": "I_kwDOErHI988AAAABs-P3kA"
       },
       "kind": "issue",
-      "title": "perf(cookie): cache parsed cookies per event",
-      "body": "Follow-up to #1715, part 2. Part 1, the header merge, is in #1722.\n\n`parseCookies()` (and so `getCookie()`) runs `parseCookie()` on the `cookie` header every time it is called (`src/utils/cookie.ts`). #1472 already made `getChunkedCookie()` parse only once per call, but a request that reads several cookies (session, auth, preferences, ...) still parses the same header again for each one.\n\n### Proposal\n\n- Cache the parsed result on the event under a symbol, together with the raw header string it came from.\n- Reuse the cache only while `event.req.headers.get(\"cookie\")` still equals that raw string, and re-parse when the header changes.\n- Do not use a `WeakMap<HTTPEvent, …>`. In the #1715 investigation it made the most common case, one `getCookie()` per request, slower.\n- `parseCookies()` keeps returning a fresh copy (`Object.create(null)` + assign), so caller mutations never reach the cache. `getCookie()` / `getChunkedCookie()` read the cache directly.\n- `HTTPEvent` can be a plain `{ req }` object. The cache has to work, or be skipped, for those as well.\n\n### Numbers from the #1715 investigation\n\nLoad test with oha, 32 connections, Node 24, server pinned to one core. Throughput in req/s:\n\n| route | main | WeakMap | symbol on event |\n|---|---:|---:|---:|\n| `getCookie` ×1 | 29.6–30.7k | 25.3–28.0k (−6…−15%) | 28.8–29.1k (≈ noise) |\n| `getCookie` ×5 | 23.0–24.3k | 25.5–27.4k | 27.7–28.5k (+17–20%) |\n\n### Tests\n\n- Repeated `getCookie()` calls return the same values as today.\n- The cache is invalidated when the `cookie` header changes mid-request.\n- Mutating the object returned by `parseCookies()` does not affect later calls.\n- Plain `{ req }` events work.\n- Bundle-size budget stays within a few bytes.\n\n🤖 Generated with AI assistant\n",
+      "title": "`withBase` does not strip the base for `{ fetch }` handlers",
+      "body": "### Environment\n\nh3 2.1.2 (`main` at 238aa8a), Node.js v22.23.3\n\n### Reproduction\n\n```ts\nimport { H3, withBase } from \"h3\";\n\n// Any `{ fetch }` app (Hono, for example) routes on `req.url`\nconst api = { fetch: (req) => new Response(new URL(req.url).pathname) };\n\nconst app = new H3()\n  .mount(\"/mount\", api)\n  .all(\"/base/**\", withBase(\"/base\", api));\n\nconsole.log(await (await app.request(\"/mount/users/1\")).text());\nconsole.log(await (await app.request(\"/base/users/1\")).text());\n```\n\n### Describe the bug\n\n`withBase` accepts an object with a `fetch` method, but the request passed to it still has the base in its URL. `mount()` strips it for the same object:\n\n```\n/users/1\n/base/users/1\n```\n\nAs a result, a Hono app wrapped in `withBase(\"/base\", hono)` answers `404 Not Found` for its own routes when called through `app.request()`.\n\n`withBase` only changes `event.url.pathname`, while a `{ fetch }` handler receives `event.req`, whose `url` is unchanged. On a Node.js server the plain case works, because there the request and the event share one URL object. A path with an escape, such as `/base/%61b`, still arrives with the base. On a Bun server `/base/users/1` arrives unstripped too.\n\nI intend to submit a PR for this issue.\n\n### Additional context\n\n_No response_\n\n### Logs\n\n_No response_\n",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
       "author": {
         "forge": "github",
         "instance": "github.com",
-        "login": "pi0x",
-        "id": "286783767",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?v=4",
-        "url": "https://github.com/pi0x",
+        "login": "praffulomg",
+        "id": "259022864",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/259022864?v=4",
+        "url": "https://github.com/praffulomg",
         "typeRaw": "User",
         "isBotHint": false
       },
-      "authorAssociation": "collaborator",
-      "authorAssociationRaw": "COLLABORATOR",
-      "assignees": [],
-      "reviewers": [],
-      "labels": [],
-      "url": "https://github.com/h3js/h3/issues/1723",
-      "createdAt": "2026-12-11T11:51:18.000Z",
-      "updatedAt": "2026-12-11T11:51:18.000Z",
-      "lastActivityAt": "2026-12-11T11:51:18.000Z",
-      "locked": false,
-      "commentCount": 0,
-      "reactions": {
-        "total": 0,
-        "counts": {}
-      }
-    },
-    {
-      "ref": {
-        "forge": "github",
-        "instance": "github.com",
-        "repo": {
-          "forge": "github",
-          "instance": "github.com",
-          "owner": "h3js",
-          "name": "h3"
-        },
-        "kind": "issue",
-        "number": "1718",
-        "externalId": "I_kwDOErHI988AAAABnVStzQ"
-      },
-      "kind": "issue",
-      "title": "perf(router): route matching is ~13% of mixed-workload CPU",
-      "body": "## Summary\n\nRoute matching is paid by every request. Profiling a mixed workload (Zipfian over 200 routes + params + wildcards + 3% misses) on `main` (v2.1.0) shows the rou3 matcher and path handling are a measurable slice of total dispatch cost:\n\n| component | self-time share (mixed GET, `--cpu-prof`) |\n| --- | ---: |\n| `findRoute` (rou3) | 7.9% |\n| `splitPath` (rou3) | 5.3% |\n| URL `parse` | 8.0% |\n| `H3Event` constructor | 3.0% |\n\n`findRoute` + `splitPath` ≈ **13%** of self time. Instruction counts (`perf stat -e instructions:u`, N=100k, min-of-3, harness control subtracted):\n\n| workload | instructions/req |\n| --- | ---: |\n| mixed GET (3% misses) | 12,541 |\n| static hit only | 9,149 |\n\nA build-time compiled rou3 matcher (`compileRouter` from `rou3/compiler`, swapped in as `~findRoute`) measures **11,322 insn/req (−9.7%)** on the same mixed workload in a local harness, and 8,984 (−1.8%) on hit-only traffic. The core does not use it today; the only mention is in `src/utils/path.ts` docs for user-built compiled routers.\n\n## Questions for maintainers\n\n1. Should the core compile the matcher by default (invalidating/recompiling on `addRoute`), or expose it as an opt-in config?\n2. Is there a cheaper `findRoute` input path — e.g. avoiding full `URL` materialization in `H3Event` when only `pathname` is needed for matching?\n3. Would a `splitPath` optimization in rou3 upstream be preferred over h3-side changes?\n\nHappy to prototype and measure whichever direction fits the roadmap.\n\n## Reproduction\n\nMachine: i5-8300H, Fedora, `powersave` governor. Node v26.12.1, Bun 1.4.5.\n\n```bash\n# in-process pooled requests, deterministic instruction count\nperf stat -e instructions:u node app.mjs   # app with ~200 routes, mixed paths\n\n# JS-level profile\nnode --cpu-prof app.mjs  # look at findRoute / splitPath self time\n```\n\nWorkload: pre-built `Request` pool cycled (no per-request `Request` construction in the timed region), 80% static Zipf-skewed over 200 routes, 12% params, 5% wildcard, 3% miss. Deno/Workers: UNMEASURED.\n",
-      "state": "open",
-      "stateRaw": "open",
-      "isDraft": false,
-      "author": {
-        "forge": "github",
-        "instance": "github.com",
-        "login": "0xTanzim",
-        "id": "60542516",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/60542516?v=4",
-        "url": "https://github.com/0xTanzim",
-        "typeRaw": "User",
-        "isBotHint": false
-      },
-      "authorAssociation": "contributor",
-      "authorAssociationRaw": "CONTRIBUTOR",
+      "authorAssociation": "none",
+      "authorAssociationRaw": "NONE",
       "assignees": [],
       "reviewers": [],
       "labels": [
         {
-          "name": "enhancement",
-          "colour": "a2eeef",
-          "description": "New feature or request"
+          "name": "bug",
+          "colour": "d73a4a",
+          "description": "Something isn't working"
         }
       ],
-      "url": "https://github.com/h3js/h3/issues/1718",
-      "createdAt": "2026-12-11T01:30:04.000Z",
-      "updatedAt": "2026-12-11T01:35:13.000Z",
-      "lastActivityAt": "2026-12-11T01:35:13.000Z",
+      "url": "https://github.com/h3js/h3/issues/1781",
+      "createdAt": "2026-12-27T16:19:59.000Z",
+      "updatedAt": "2026-12-27T16:36:43.000Z",
+      "lastActivityAt": "2026-12-27T16:36:43.000Z",
       "locked": false,
-      "commentCount": 1,
+      "commentCount": 0,
       "issueType": {
-        "id": "IT_kwDODGx6VM4BlHjs",
-        "name": "Feature",
-        "description": "A request, idea, or new functionality",
-        "colour": "blue",
+        "id": "IT_kwDODGx6VM4BlHjr",
+        "name": "Bug",
+        "description": "An unexpected problem or behavior",
+        "colour": "red",
         "enabled": true
       },
       "reactions": {
@@ -107,9 +61,10 @@
     }
   ],
   "cursor": {
-    "nextUrl": "https://api.github.com/repositories/313641207/issues?state=open&sort=created&direction=desc&per_page=3&after=Y3Vyc29yOnYyOpLPAAABoliIDSjPAAAAAZppC70%3D&page=3",
-    "etag": "W/\"57836f3c96783f955ed26da031422f6db77ba289bb060cd1e4a9a0b975ca94e7\""
+    "nextUrl": "https://api.github.com/repositories/313641207/issues?state=open&sort=created&direction=desc&per_page=3&after=Y3Vyc29yOnYyOpLPAAABoq4Fv3DPAAAAAbGU7og%3D&page=2",
+    "etag": "W/\"05d3d2e9aad0ace4ebc020b6dee83f8ca1724bcb31b51e37489ac49d01bd2d22\""
   },
+  "etag": "W/\"05d3d2e9aad0ace4ebc020b6dee83f8ca1724bcb31b51e37489ac49d01bd2d22\"",
   "rateLimit": {
     "limit": 5000,
     "remaining": 4976,

@@ -1,0 +1,264 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/releases/tags/v17.0.5"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "ratelimit": "\"baseline\";r=1924;t=600",
+      "ratelimit-policy": "\"baseline\";q=2000;w=600"
+    },
+    "body": {
+      "id": 14756438,
+      "tag_name": "v17.0.5",
+      "target_commitish": "",
+      "name": "v17.0.5",
+      "body": "See https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.5.md",
+      "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/releases/14756438",
+      "html_url": "https://codeberg.org/forgejo/forgejo/releases/tag/v17.0.5",
+      "tarball_url": "https://codeberg.org/forgejo/forgejo/archive/v17.0.5.tar.gz",
+      "zipball_url": "https://codeberg.org/forgejo/forgejo/archive/v17.0.5.zip",
+      "hide_archive_links": false,
+      "upload_url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/releases/14756438/assets",
+      "draft": false,
+      "prerelease": false,
+      "created_at": "2026-12-23T22:22:30+01:00",
+      "published_at": "2026-12-23T22:22:30+01:00",
+      "author": {
+        "id": 70541,
+        "login": "release-team",
+        "source_id": 0,
+        "full_name": "Forgejo Release Team",
+        "email": "redacted@example.invalid",
+        "avatar_url": "https://codeberg.org/avatars/83623afe083e82955f79b2dfeea58bd9f34897fae0f6fd001bc282d3a40efc8b",
+        "html_url": "https://codeberg.org/release-team",
+        "active": false,
+        "location": "",
+        "pronouns": "",
+        "website": "https://codeberg.org/forgejo/forgejo",
+        "description": "Account for publishing Forgejo releases using the Forgejo CI",
+        "followers_count": 17,
+        "following_count": 0,
+        "starred_repos_count": 0,
+        "username": "release-team"
+      },
+      "assets": [
+        {
+          "id": 2464721,
+          "name": "forgejo-17.0.5-linux-amd64",
+          "size": 122862152,
+          "download_count": 5516,
+          "created_at": "2026-12-23T22:22:33+01:00",
+          "uuid": "7bb37099-0901-4109-90cb-804bafcb3aaa",
+          "browser_download_url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.5/forgejo-17.0.5-linux-amd64",
+          "type": "attachment"
+        },
+        {
+          "id": 2464724,
+          "name": "forgejo-17.0.5-linux-amd64.asc",
+          "size": 228,
+          "download_count": 1501,
+          "created_at": "2026-12-23T22:22:34+01:00",
+          "uuid": "ec71ac36-8d19-49b3-84dd-9076a6a2f249",
+          "browser_download_url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.5/forgejo-17.0.5-linux-amd64.asc",
+          "type": "attachment"
+        },
+        {
+          "id": 2464727,
+          "name": "forgejo-17.0.5-linux-amd64.sha256",
+          "size": 93,
+          "download_count": 3768,
+          "created_at": "2026-12-23T22:22:34+01:00",
+          "uuid": "e2e259d1-dfe1-4a79-ad9a-cefe2e95169b",
+          "browser_download_url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.5/forgejo-17.0.5-linux-amd64.sha256",
+          "type": "attachment"
+        },
+        {
+          "id": 2464730,
+          "name": "forgejo-17.0.5-linux-amd64.xz",
+          "size": 36432736,
+          "download_count": 748,
+          "created_at": "2026-12-23T22:22:36+01:00",
+          "uuid": "47f75899-c544-4e54-b0bf-91c95e8f1e17",
+          "browser_download_url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.5/forgejo-17.0.5-linux-amd64.xz",
+          "type": "attachment"
+        },
+        {
+          "id": 2464733,
+          "name": "forgejo-17.0.5-linux-amd64.xz.asc",
+          "size": 228,
+          "download_count": 295,
+          "created_at": "2026-12-23T22:22:36+01:00",
+          "uuid": "5fd78002-a799-4d32-b922-d7a3b3f9e622",
+          "browser_download_url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.5/forgejo-17.0.5-linux-amd64.xz.asc",
+          "type": "attachment"
+        },
+        {
+          "id": 2464736,
+          "name": "forgejo-17.0.5-linux-amd64.xz.sha256",
+          "size": 96,
+          "download_count": 559,
+          "created_at": "2026-12-23T22:22:36+01:00",
+          "uuid": "bc90a25e-b9f3-409a-b63c-e7a9799b1ec4",
+          "browser_download_url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.5/forgejo-17.0.5-linux-amd64.xz.sha256",
+          "type": "attachment"
+        },
+        {
+          "id": 2464739,
+          "name": "forgejo-17.0.5-linux-arm-6",
+          "size": 113836944,
+          "download_count": 21,
+          "created_at": "2026-12-23T22:22:39+01:00",
+          "uuid": "e1e0fa59-3c81-4580-a4b6-1a434cafcce7",
+          "browser_download_url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.5/forgejo-17.0.5-linux-arm-6",
+          "type": "attachment"
+        },
+        {
+          "id": 2464742,
+          "name": "forgejo-17.0.5-linux-arm-6.asc",
+          "size": 228,
+          "download_count": 14,
+          "created_at": "2026-12-23T22:22:40+01:00",
+          "uuid": "d7b10ae7-b32c-49b4-a14b-55a21aac4bb9",
+          "browser_download_url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.5/forgejo-17.0.5-linux-arm-6.asc",
+          "type": "attachment"
+        },
+        {
+          "id": 2464745,
+          "name": "forgejo-17.0.5-linux-arm-6.sha256",
+          "size": 93,
+          "download_count": 32,
+          "created_at": "2026-12-23T22:22:40+01:00",
+          "uuid": "33b84c63-aa3b-4472-bf4c-e2a3bae28463",
+          "browser_download_url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.5/forgejo-17.0.5-linux-arm-6.sha256",
+          "type": "attachment"
+        },
+        {
+          "id": 2464748,
+          "name": "forgejo-17.0.5-linux-arm-6.xz",
+          "size": 33150516,
+          "download_count": 26,
+          "created_at": "2026-12-23T22:22:41+01:00",
+          "uuid": "b428c786-2368-4ce3-a785-2773357ccc46",
+          "browser_download_url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.5/forgejo-17.0.5-linux-arm-6.xz",
+          "type": "attachment"
+        },
+        {
+          "id": 2464751,
+          "name": "forgejo-17.0.5-linux-arm-6.xz.asc",
+          "size": 228,
+          "download_count": 14,
+          "created_at": "2026-12-23T22:22:42+01:00",
+          "uuid": "cbbbb343-9328-4b85-a068-d0842351585e",
+          "browser_download_url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.5/forgejo-17.0.5-linux-arm-6.xz.asc",
+          "type": "attachment"
+        },
+        {
+          "id": 2464754,
+          "name": "forgejo-17.0.5-linux-arm-6.xz.sha256",
+          "size": 96,
+          "download_count": 34,
+          "created_at": "2026-12-23T22:22:42+01:00",
+          "uuid": "9e43cbdf-c9a3-44a0-8d61-1df543f9fd9c",
+          "browser_download_url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.5/forgejo-17.0.5-linux-arm-6.xz.sha256",
+          "type": "attachment"
+        },
+        {
+          "id": 2464757,
+          "name": "forgejo-17.0.5-linux-arm64",
+          "size": 114443040,
+          "download_count": 446,
+          "created_at": "2026-12-23T22:22:45+01:00",
+          "uuid": "23bf2817-a902-4686-9586-7733428fad95",
+          "browser_download_url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.5/forgejo-17.0.5-linux-arm64",
+          "type": "attachment"
+        },
+        {
+          "id": 2464760,
+          "name": "forgejo-17.0.5-linux-arm64.asc",
+          "size": 228,
+          "download_count": 289,
+          "created_at": "2026-12-23T22:22:45+01:00",
+          "uuid": "2f6d6b3e-650e-4823-9499-594c4d82806d",
+          "browser_download_url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.5/forgejo-17.0.5-linux-arm64.asc",
+          "type": "attachment"
+        },
+        {
+          "id": 2464763,
+          "name": "forgejo-17.0.5-linux-arm64.sha256",
+          "size": 93,
+          "download_count": 283,
+          "created_at": "2026-12-23T22:22:46+01:00",
+          "uuid": "645df549-6737-4e83-91d5-b528a1572025",
+          "browser_download_url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.5/forgejo-17.0.5-linux-arm64.sha256",
+          "type": "attachment"
+        },
+        {
+          "id": 2464766,
+          "name": "forgejo-17.0.5-linux-arm64.xz",
+          "size": 32624024,
+          "download_count": 177,
+          "created_at": "2026-12-23T22:22:47+01:00",
+          "uuid": "945c520d-43d8-4424-8e11-a6a91949281b",
+          "browser_download_url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.5/forgejo-17.0.5-linux-arm64.xz",
+          "type": "attachment"
+        },
+        {
+          "id": 2464769,
+          "name": "forgejo-17.0.5-linux-arm64.xz.asc",
+          "size": 228,
+          "download_count": 48,
+          "created_at": "2026-12-23T22:22:47+01:00",
+          "uuid": "4f3fb685-8d90-40d6-9e41-666822e83dfd",
+          "browser_download_url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.5/forgejo-17.0.5-linux-arm64.xz.asc",
+          "type": "attachment"
+        },
+        {
+          "id": 2464772,
+          "name": "forgejo-17.0.5-linux-arm64.xz.sha256",
+          "size": 96,
+          "download_count": 123,
+          "created_at": "2026-12-23T22:22:48+01:00",
+          "uuid": "7ff6ca26-1c73-4bb6-b304-36f2ed579b5a",
+          "browser_download_url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.5/forgejo-17.0.5-linux-arm64.xz.sha256",
+          "type": "attachment"
+        },
+        {
+          "id": 2464775,
+          "name": "forgejo-src-17.0.5.tar.gz",
+          "size": 53911074,
+          "download_count": 833,
+          "created_at": "2026-12-23T22:22:49+01:00",
+          "uuid": "83e455d0-79e3-4d4f-aecc-c41145542881",
+          "browser_download_url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.5/forgejo-src-17.0.5.tar.gz",
+          "type": "attachment"
+        },
+        {
+          "id": 2464778,
+          "name": "forgejo-src-17.0.5.tar.gz.asc",
+          "size": 228,
+          "download_count": 105,
+          "created_at": "2026-12-23T22:22:50+01:00",
+          "uuid": "e12747c2-00ca-421f-a09c-41ab61e23490",
+          "browser_download_url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.5/forgejo-src-17.0.5.tar.gz.asc",
+          "type": "attachment"
+        },
+        {
+          "id": 2464781,
+          "name": "forgejo-src-17.0.5.tar.gz.sha256",
+          "size": 92,
+          "download_count": 196,
+          "created_at": "2026-12-23T22:22:50+01:00",
+          "uuid": "c87b53c6-7da1-430e-977b-fcac457b4347",
+          "browser_download_url": "https://codeberg.org/forgejo/forgejo/releases/download/v17.0.5/forgejo-src-17.0.5.tar.gz.sha256",
+          "type": "attachment"
+        }
+      ],
+      "archive_download_count": {
+        "zip": 8,
+        "tar_gz": 579
+      }
+    }
+  }
+}

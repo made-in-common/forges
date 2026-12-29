@@ -1,7 +1,7 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://api.tangled.org/xrpc/org.tangled.track.getTickets?uris=at%3A%2F%2Fdid%3Aplc%3Amnfsgqhjrebz5jdw5obnkzt4%2Forg.tangled.track.ticket%2F152"
+    "url": "https://api.tangled.org/xrpc/org.tangled.track.getTickets?uris=at%3A%2F%2Fdid%3Aplc%3Amnfsgqhjrebz5jdw5obnkzt4%2Forg.tangled.track.ticket%2F8222"
   },
   "response": {
     "status": 200,
@@ -9,29 +9,20 @@
     "body": {
       "items": [
         {
-          "cid": "bafyreiba2kyuqpqk46o3hwqqgqjrpbiatv3rvvep5hifugdxymooraenqa",
-          "uri": "at://did:plc:mnfsgqhjrebz5jdw5obnkzt4/org.tangled.track.ticket/152",
+          "cid": "bafyreigfjtfgrosu427ddnnsrzeacdiovntnwglcolyafzibhtbzisnree",
+          "uri": "at://did:plc:mnfsgqhjrebz5jdw5obnkzt4/org.tangled.track.ticket/8222",
           "value": {
             "$type": "org.tangled.track.ticket",
             "body": {
               "$type": "org.tangled.markup.markdown",
-              "text": "VS Code's agent host drops the coordinator's self-started turns: replies after background tasks, and scheduled wake-ups (microsoft/vscode#332073, fix in review as #336753). So those updates never reached the maintainer.\n\nUntil that's fixed, the coordinator posts a short comment here whenever a wake-up has news: what merged, what's ready for review, and your next action. Quiet wake-ups post nothing.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)"
+              "text": "A card with a purpose could be placed in a room that only serves that\npurpose even when the site has a room of the purpose itself. On Facility\nthis put Office workers in Mail room, the On-call sysadmin in IT room and\nDock hands in Delivery and prep, against each card's words.\n\nPrefer a direct purpose room whenever one exists; a serving room remains\nthe fallback when no direct room is on the site. The goal card's existing\ndirect-room preference is the same rule, so it now shares it.\n\nTested: planning crate `a_card_sits_in_its_own_purpose_room_over_a_room_that_serves_it` passed.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n"
             },
-            "createdAt": "2026-11-10T15:48:49Z",
+            "createdAt": "2026-12-28T10:01:56Z",
             "state": "open",
-            "tangledLabels": [
-              {
-                "$type": "org.tangled.label.defs#labelToken",
-                "key": "epic-devlog"
-              },
-              {
-                "$type": "org.tangled.label.defs#labelToken",
-                "key": "milestone-unknown"
-              }
-            ],
+            "targetBranch": "main",
             "title": {
               "$type": "org.tangled.markup.markdown#inline",
-              "text": "Coordinator updates"
+              "text": "fix(planning): place a card in a room of its own purpose"
             },
             "x-tngl-editor": "did:web:topos-backsword.test.pds.did.bot"
           }

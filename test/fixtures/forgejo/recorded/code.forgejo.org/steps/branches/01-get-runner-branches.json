@@ -6,16 +6,16 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://code.forgejo.org/api/v1/repos/forgejo/runner/branches?limit=3&page=2>; rel=\"next\",<https://code.forgejo.org/api/v1/repos/forgejo/runner/branches?limit=3&page=6>; rel=\"last\"",
-      "x-total-count": "16"
+      "link": "<https://code.forgejo.org/api/v1/repos/forgejo/runner/branches?limit=3&page=2>; rel=\"next\",<https://code.forgejo.org/api/v1/repos/forgejo/runner/branches?limit=3&page=5>; rel=\"last\"",
+      "x-total-count": "14"
     },
     "body": [
       {
-        "name": "renovate/go-golang.org-x-net-vulnerability",
+        "name": "renovate/actionssetup-forgejo",
         "commit": {
-          "id": "9aac081b445086e0c66f0a482bc1b922f670d7ad",
-          "message": "Update golang.org/x/net (indirect) to v0.64.0 [SECURITY]\n",
-          "url": "https://code.forgejo.org/forgejo/runner/commit/9aac081b445086e0c66f0a482bc1b922f670d7ad",
+          "id": "ffc0cadd4f679588c8460063c4e63246e15a1bcf",
+          "message": "Update https://data.forgejo.org/actions/setup-forgejo action to v3.3.0\n",
+          "url": "https://code.forgejo.org/forgejo/runner/commit/ffc0cadd4f679588c8460063c4e63246e15a1bcf",
           "author": {
             "name": "Renovate Bot",
             "email": "redacted@example.invalid",
@@ -29,15 +29,15 @@
           "verification": {
             "verified": true,
             "reason": "viceice-bot / 8AC4BEEB5900F976",
-            "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQT3nQW3uNw+hzJoFlCKxL7rWQD5dgUCax8/2wAKCRCKxL7rWQD5\ndnaMAQCzD+SB5N13Ck1i8YUaF47RCUPkJfkmM3x+MNwL5lGUqwD/RzKxL4Qnn5h+\nDbuPrzK63mFNOTjn/XEE8MzbrUicbg4=\n=QmcC\n-----END PGP SIGNATURE-----\n",
+            "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQT3nQW3uNw+hzJoFlCKxL7rWQD5dgUCazBHiAAKCRCKxL7rWQD5\ndiC8AP9TnAUd1HrwGM0Idr3soD9hhahjGq5DUhLVkvhnh7kTTAD+JOPyWOpmTdQg\neUwEE66uciWT2AHrVvhi5T/fABoHawM=\n=G/6s\n-----END PGP SIGNATURE-----\n",
             "signer": {
               "name": "viceice-bot",
               "email": "redacted@example.invalid",
               "username": ""
             },
-            "payload": "tree af26aaebe5b7b197629f78837864101529401d13\nparent e5c5a19665648550c01eec099e030e2dba4c3a69\nauthor Renovate Bot <redacted@example.invalid> 1797210075 +0000\ncommitter Renovate Bot <redacted@example.invalid> 1797210075 +0000\n\nUpdate golang.org/x/net (indirect) to v0.64.0 [SECURITY]\n"
+            "payload": "tree e9e7a0d0bca110a8ad89145f78f9a375290cbb6e\nparent 54b3d40a45f143a551d77349bcb57e120facb04e\nauthor Renovate Bot <redacted@example.invalid> 1798326152 +0000\ncommitter Renovate Bot <redacted@example.invalid> 1798326152 +0000\n\nUpdate https://data.forgejo.org/actions/setup-forgejo action to v3.3.0\n"
           },
-          "timestamp": "2026-12-14T01:01:15Z",
+          "timestamp": "2026-12-26T23:02:32Z",
           "added": null,
           "removed": null,
           "modified": null
@@ -51,51 +51,51 @@
         "effective_branch_protection_name": ""
       },
       {
-        "name": "renovate/go-github.com-klauspost-compress-vulnerability",
+        "name": "main",
         "commit": {
-          "id": "3527648729b15629d5b5460aa16a8c788559a721",
-          "message": "Update github.com/klauspost/compress (indirect) to v1.20.2 [SECURITY]\n",
-          "url": "https://code.forgejo.org/forgejo/runner/commit/3527648729b15629d5b5460aa16a8c788559a721",
+          "id": "54b3d40a45f143a551d77349bcb57e120facb04e",
+          "message": "Update dependency buildx to v0.39.1 (#1839)\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1839\nReviewed-by: Andreas Ahlenstorf <redacted@example.invalid>\n",
+          "url": "https://code.forgejo.org/forgejo/runner/commit/54b3d40a45f143a551d77349bcb57e120facb04e",
           "author": {
             "name": "Renovate Bot",
             "email": "redacted@example.invalid",
             "username": "viceice-bot"
           },
           "committer": {
-            "name": "Renovate Bot",
+            "name": "Andreas Ahlenstorf",
             "email": "redacted@example.invalid",
-            "username": "viceice-bot"
+            "username": "aahlenst"
           },
           "verification": {
-            "verified": true,
-            "reason": "viceice-bot / 8AC4BEEB5900F976",
-            "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQT3nQW3uNw+hzJoFlCKxL7rWQD5dgUCax8/ygAKCRCKxL7rWQD5\ndkinAP9wvF4hGvIbEdG6rJ+rHjkr/4ilhX9+bQoHvzuDkf4KeAEA7sG5/MNjSEe/\n3OHChRTD8MJiFvH8iE8zJdnirWpzvQ0=\n=aU/Z\n-----END PGP SIGNATURE-----\n",
-            "signer": {
-              "name": "viceice-bot",
-              "email": "redacted@example.invalid",
-              "username": ""
-            },
-            "payload": "tree a95f4c389281b32bf97a6a99b46b0f5e9e6279be\nparent e5c5a19665648550c01eec099e030e2dba4c3a69\nauthor Renovate Bot <redacted@example.invalid> 1797210058 +0000\ncommitter Renovate Bot <redacted@example.invalid> 1797210058 +0000\n\nUpdate github.com/klauspost/compress (indirect) to v1.20.2 [SECURITY]\n"
+            "verified": false,
+            "reason": "gpg.error.not_signed_commit",
+            "signature": "",
+            "signer": null,
+            "payload": ""
           },
-          "timestamp": "2026-12-14T01:00:58Z",
+          "timestamp": "2026-12-26T10:50:25Z",
           "added": null,
           "removed": null,
           "modified": null
         },
-        "protected": false,
-        "required_approvals": 0,
-        "enable_status_check": false,
-        "status_check_contexts": [],
+        "protected": true,
+        "required_approvals": 1,
+        "enable_status_check": true,
+        "status_check_contexts": [
+          "checks / Build Forgejo Runner *",
+          "checks / Run exec tests *",
+          "checks / Run integration tests with *"
+        ],
         "user_can_push": false,
         "user_can_merge": false,
         "effective_branch_protection_name": ""
       },
       {
-        "name": "renovate/forgejo-runner-service-yq-4.x",
+        "name": "renovate/tags.cncf.io-container-device-interface-1.x",
         "commit": {
-          "id": "936c92ef534ae0c80382225d1fdc48b03ce09191",
-          "message": "Update dependency forgejo-runner-service-yq to v4.55.1\n",
-          "url": "https://code.forgejo.org/forgejo/runner/commit/936c92ef534ae0c80382225d1fdc48b03ce09191",
+          "id": "4ab7b48eb5f0f482888518edf502e876583b5c37",
+          "message": "Update module tags.cncf.io/container-device-interface to v1.1.2\n",
+          "url": "https://code.forgejo.org/forgejo/runner/commit/4ab7b48eb5f0f482888518edf502e876583b5c37",
           "author": {
             "name": "Renovate Bot",
             "email": "redacted@example.invalid",
@@ -109,15 +109,15 @@
           "verification": {
             "verified": true,
             "reason": "viceice-bot / 8AC4BEEB5900F976",
-            "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQT3nQW3uNw+hzJoFlCKxL7rWQD5dgUCax4mlgAKCRCKxL7rWQD5\ndoxaAQDx7wNBQ95Tb5pINL9CwGiWwZZY1sIQxVYCjaWOECLJngD9FDZrppGiMSYm\ndqhmxK8prYDtBz/SdVeQr0sxpmTs7Aw=\n=LZVB\n-----END PGP SIGNATURE-----\n",
+            "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQT3nQW3uNw+hzJoFlCKxL7rWQD5dgUCayxDjgAKCRCKxL7rWQD5\ndjU4AQC66mYMekUEyemoIke79WgA7oWqzPfSX6vtlNIh3zAfFwEAjMikU3M4Cv46\nIO8yyB/7+6528oMY4WEADLzd3j6ryQA=\n=JYmu\n-----END PGP SIGNATURE-----\n",
             "signer": {
               "name": "viceice-bot",
               "email": "redacted@example.invalid",
               "username": ""
             },
-            "payload": "tree c379fa8d7c0f7065a99c1c07d183be28d7240e43\nparent e5c5a19665648550c01eec099e030e2dba4c3a69\nauthor Renovate Bot <redacted@example.invalid> 1797138070 +0000\ncommitter Renovate Bot <redacted@example.invalid> 1797138070 +0000\n\nUpdate dependency forgejo-runner-service-yq to v4.55.1\n"
+            "payload": "tree 826e0cefeec7016051bfd0753fb000486fadae75\nparent 2a73a0914885da0ddaff69fdb4b23f0bcf075f35\nauthor Renovate Bot <redacted@example.invalid> 1798062990 +0000\ncommitter Renovate Bot <redacted@example.invalid> 1798062990 +0000\n\nUpdate module tags.cncf.io/container-device-interface to v1.1.2\n"
           },
-          "timestamp": "2026-12-13T05:01:10Z",
+          "timestamp": "2026-12-23T21:56:30Z",
           "added": null,
           "removed": null,
           "modified": null

@@ -1,28 +1,27 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://api.tangled.org/xrpc/org.tangled.repo.getRepoByRepoDid?repoDid=did%3Aplc%3Agfzms5rsz6tldqftqqbsmsel"
+    "url": "https://api.tangled.org/xrpc/org.tangled.repo.getRepoByRepoDid?repoDid=did%3Aplc%3Aiv54emavkelxol2nadsxt7o3"
   },
   "response": {
     "status": 200,
     "headers": {},
     "body": {
-      "cid": "bafyreieedrgphtvtuvwzbvv2tr7unovsazdthjjt6wnewc5p7itx3uggrm",
+      "cid": "bafyreie4fngh645gryvnz6xz6crgtcny5ein6o5m6jq6kvyrvouownnoom",
       "defaultBranch": "main",
-      "knot": "knot1.tangled.sh",
-      "uri": "at://did:plc:gfzms5rsz6tldqftqqbsmsel/org.tangled.repo.manifest/self",
+      "knot": "knot.schnau.dev",
+      "uri": "at://did:plc:iv54emavkelxol2nadsxt7o3/org.tangled.repo.manifest/self",
       "value": {
         "$type": "org.tangled.repo.manifest",
         "contributionPolicy": "anyone",
-        "createdAt": "2026-10-28T15:39:59Z",
+        "createdAt": "2026-12-27T09:43:35Z",
         "declaration": {
-          "name": "partoches-en-liberte",
-          "owner": "did:plc:k3ez3lftk4llrp5numhgujhf"
+          "$type": "org.tangled.repo.manifest#declaration",
+          "name": "leporello",
+          "owner": "did:plc:ag65w6c6swluvb6vz6glno6s"
         },
-        "description": "Manage the music sheets for your band",
-        "spindle": "did:web:spindle.tangled.network",
-        "website": "https://partoches.enliberte.fr/",
-        "x-tngl-editor": "did:plc:k3ez3lftk4llrp5numhgujhf"
+        "spindle": "did:web:calder.schnau.dev",
+        "x-tngl-editor": "did:plc:ag65w6c6swluvb6vz6glno6s"
       }
     }
   }

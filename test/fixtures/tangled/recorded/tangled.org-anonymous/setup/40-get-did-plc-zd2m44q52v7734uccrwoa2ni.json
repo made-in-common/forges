@@ -1,0 +1,45 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://plc.directory/did:plc:zd2m44q52v7734uccrwoa2ni"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "etag": "\"bafyreigi6thhehovp767faquntqgtkdxihv5wb7giguowqvndwmf4jlqji\""
+    },
+    "body": {
+      "@context": [
+        "https://www.w3.org/ns/did/v1",
+        "https://w3id.org/security/multikey/v1",
+        "https://w3id.org/security/suites/secp256k1-2019/v1",
+        "https://w3id.org/security/suites/ecdsa-2019/v1"
+      ],
+      "id": "did:plc:zd2m44q52v7734uccrwoa2ni",
+      "alsoKnownAs": [
+        "at://ci-bot.keyruu.de"
+      ],
+      "verificationMethod": [
+        {
+          "id": "did:plc:zd2m44q52v7734uccrwoa2ni#atproto",
+          "type": "Multikey",
+          "controller": "did:plc:zd2m44q52v7734uccrwoa2ni",
+          "publicKeyMultibase": "zQ3shnVQWYVPsbpiTnVA4TwDMVpKfCaN2vrKqK4AnLtmnnsTs"
+        },
+        {
+          "id": "did:plc:zd2m44q52v7734uccrwoa2ni#atproto_kem",
+          "type": "Multikey",
+          "controller": "did:plc:zd2m44q52v7734uccrwoa2ni",
+          "publicKeyMultibase": "zDnaeUctqDdvXbfwmFfJYUxQnMxCyTcdmLKQ9jcthiAvEBXHP"
+        }
+      ],
+      "service": [
+        {
+          "id": "#atproto_pds",
+          "type": "AtprotoPersonalDataServer",
+          "serviceEndpoint": "https://pds.keyruu.de"
+        }
+      ]
+    }
+  }
+}

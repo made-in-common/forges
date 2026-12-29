@@ -54,9 +54,9 @@
       {
         "name": ".forgejo",
         "path": ".forgejo",
-        "sha": "ae2d7483ed7dd4d72010660a1349436094d41591",
-        "last_commit_sha": "e2b3cb2221bd75a5eda8a6eb5e49b754d8d1e4dc",
-        "last_commit_when": "2026-11-27T01:48:30Z",
+        "sha": "90616d6de6c68a23c40d570fa8905058c88761c6",
+        "last_commit_sha": "54b3d40a45f143a551d77349bcb57e120facb04e",
+        "last_commit_when": "2026-12-26T10:50:25Z",
         "type": "dir",
         "size": 0,
         "encoding": null,
@@ -64,12 +64,12 @@
         "target": null,
         "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/contents/.forgejo?ref=main",
         "html_url": "https://code.forgejo.org/forgejo/runner/src/branch/main/.forgejo",
-        "git_url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/blobs/ae2d7483ed7dd4d72010660a1349436094d41591",
+        "git_url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/blobs/90616d6de6c68a23c40d570fa8905058c88761c6",
         "download_url": null,
         "submodule_git_url": null,
         "_links": {
           "self": "https://code.forgejo.org/api/v1/repos/forgejo/runner/contents/.forgejo?ref=main",
-          "git": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/blobs/ae2d7483ed7dd4d72010660a1349436094d41591",
+          "git": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/blobs/90616d6de6c68a23c40d570fa8905058c88761c6",
           "html": "https://code.forgejo.org/forgejo/runner/src/branch/main/.forgejo"
         }
       },
@@ -208,9 +208,9 @@
       {
         "name": "Dockerfile",
         "path": "Dockerfile",
-        "sha": "247bffddbed68ecab48a70ffe1756b9586b14a2a",
-        "last_commit_sha": "8cdf2d43153989ea28315f51e45fd81add1ce91a",
-        "last_commit_when": "2026-08-23T19:04:03Z",
+        "sha": "632d9415c4360759b73b2ca1156673539bb34f87",
+        "last_commit_sha": "d72c2d2b21c2355d8b832d9a1d4fc007976d8e70",
+        "last_commit_when": "2026-12-25T20:05:34Z",
         "type": "file",
         "size": 1864,
         "encoding": null,
@@ -218,12 +218,12 @@
         "target": null,
         "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/contents/Dockerfile?ref=main",
         "html_url": "https://code.forgejo.org/forgejo/runner/src/branch/main/Dockerfile",
-        "git_url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/blobs/247bffddbed68ecab48a70ffe1756b9586b14a2a",
+        "git_url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/blobs/632d9415c4360759b73b2ca1156673539bb34f87",
         "download_url": "https://code.forgejo.org/forgejo/runner/raw/branch/main/Dockerfile",
         "submodule_git_url": null,
         "_links": {
           "self": "https://code.forgejo.org/api/v1/repos/forgejo/runner/contents/Dockerfile?ref=main",
-          "git": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/blobs/247bffddbed68ecab48a70ffe1756b9586b14a2a",
+          "git": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/blobs/632d9415c4360759b73b2ca1156673539bb34f87",
           "html": "https://code.forgejo.org/forgejo/runner/src/branch/main/Dockerfile"
         }
       },
@@ -318,9 +318,9 @@
       {
         "name": "act",
         "path": "act",
-        "sha": "2469fa9cc5f8ebbf2faf3abef05923476a424484",
-        "last_commit_sha": "9de539783766c849062fbe31e62f578ef8e63333",
-        "last_commit_when": "2026-12-04T01:58:58Z",
+        "sha": "82d7ce2bee0a3f889ad08d61d0202322429e8357",
+        "last_commit_sha": "37b605a13d856108acbbd123077110b57cba95f8",
+        "last_commit_when": "2026-12-21T12:47:06Z",
         "type": "dir",
         "size": 0,
         "encoding": null,
@@ -328,12 +328,12 @@
         "target": null,
         "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/contents/act?ref=main",
         "html_url": "https://code.forgejo.org/forgejo/runner/src/branch/main/act",
-        "git_url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/blobs/2469fa9cc5f8ebbf2faf3abef05923476a424484",
+        "git_url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/blobs/82d7ce2bee0a3f889ad08d61d0202322429e8357",
         "download_url": null,
         "submodule_git_url": null,
         "_links": {
           "self": "https://code.forgejo.org/api/v1/repos/forgejo/runner/contents/act?ref=main",
-          "git": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/blobs/2469fa9cc5f8ebbf2faf3abef05923476a424484",
+          "git": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/blobs/82d7ce2bee0a3f889ad08d61d0202322429e8357",
           "html": "https://code.forgejo.org/forgejo/runner/src/branch/main/act"
         }
       },
@@ -384,9 +384,9 @@
       {
         "name": "examples",
         "path": "examples",
-        "sha": "602a7a5a7c9157e7756d3479ff2ebd63f7f93fed",
-        "last_commit_sha": "49c8170cea45ed41ee3447ef3d905356bc92fca2",
-        "last_commit_when": "2026-12-01T20:55:47Z",
+        "sha": "42eb1da12961d3b2077427ea1a7ac49eb6cf1a22",
+        "last_commit_sha": "d72c2d2b21c2355d8b832d9a1d4fc007976d8e70",
+        "last_commit_when": "2026-12-25T20:05:34Z",
         "type": "dir",
         "size": 0,
         "encoding": null,
@@ -394,21 +394,21 @@
         "target": null,
         "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/contents/examples?ref=main",
         "html_url": "https://code.forgejo.org/forgejo/runner/src/branch/main/examples",
-        "git_url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/blobs/602a7a5a7c9157e7756d3479ff2ebd63f7f93fed",
+        "git_url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/blobs/42eb1da12961d3b2077427ea1a7ac49eb6cf1a22",
         "download_url": null,
         "submodule_git_url": null,
         "_links": {
           "self": "https://code.forgejo.org/api/v1/repos/forgejo/runner/contents/examples?ref=main",
-          "git": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/blobs/602a7a5a7c9157e7756d3479ff2ebd63f7f93fed",
+          "git": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/blobs/42eb1da12961d3b2077427ea1a7ac49eb6cf1a22",
           "html": "https://code.forgejo.org/forgejo/runner/src/branch/main/examples"
         }
       },
       {
         "name": "go.mod",
         "path": "go.mod",
-        "sha": "2d1b1442107dc71dbed71122933d865d25467af7",
-        "last_commit_sha": "e5c5a19665648550c01eec099e030e2dba4c3a69",
-        "last_commit_when": "2026-12-12T01:52:34Z",
+        "sha": "ce0cc7f5579d539fb2218442b0ec5aba4a59a130",
+        "last_commit_sha": "4f3b42cb48380209b271ac65cdc8377925d4d690",
+        "last_commit_when": "2026-12-24T14:17:05Z",
         "type": "file",
         "size": 3641,
         "encoding": null,
@@ -416,34 +416,34 @@
         "target": null,
         "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/contents/go.mod?ref=main",
         "html_url": "https://code.forgejo.org/forgejo/runner/src/branch/main/go.mod",
-        "git_url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/blobs/2d1b1442107dc71dbed71122933d865d25467af7",
+        "git_url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/blobs/ce0cc7f5579d539fb2218442b0ec5aba4a59a130",
         "download_url": "https://code.forgejo.org/forgejo/runner/raw/branch/main/go.mod",
         "submodule_git_url": null,
         "_links": {
           "self": "https://code.forgejo.org/api/v1/repos/forgejo/runner/contents/go.mod?ref=main",
-          "git": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/blobs/2d1b1442107dc71dbed71122933d865d25467af7",
+          "git": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/blobs/ce0cc7f5579d539fb2218442b0ec5aba4a59a130",
           "html": "https://code.forgejo.org/forgejo/runner/src/branch/main/go.mod"
         }
       },
       {
         "name": "go.sum",
         "path": "go.sum",
-        "sha": "85ad27e07362828b796666a402f1d5d39c89a356",
-        "last_commit_sha": "f41ca906a5223720e7ac15fde11804c0899fb50d",
-        "last_commit_when": "2026-11-27T00:44:59Z",
+        "sha": "160d3cf2577e08cc0e4b6ab88d934374a37fb5ab",
+        "last_commit_sha": "4f3b42cb48380209b271ac65cdc8377925d4d690",
+        "last_commit_when": "2026-12-24T14:17:05Z",
         "type": "file",
-        "size": 17674,
+        "size": 17519,
         "encoding": null,
         "content": null,
         "target": null,
         "url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/contents/go.sum?ref=main",
         "html_url": "https://code.forgejo.org/forgejo/runner/src/branch/main/go.sum",
-        "git_url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/blobs/85ad27e07362828b796666a402f1d5d39c89a356",
+        "git_url": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/blobs/160d3cf2577e08cc0e4b6ab88d934374a37fb5ab",
         "download_url": "https://code.forgejo.org/forgejo/runner/raw/branch/main/go.sum",
         "submodule_git_url": null,
         "_links": {
           "self": "https://code.forgejo.org/api/v1/repos/forgejo/runner/contents/go.sum?ref=main",
-          "git": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/blobs/85ad27e07362828b796666a402f1d5d39c89a356",
+          "git": "https://code.forgejo.org/api/v1/repos/forgejo/runner/git/blobs/160d3cf2577e08cc0e4b6ab88d934374a37fb5ab",
           "html": "https://code.forgejo.org/forgejo/runner/src/branch/main/go.sum"
         }
       },

@@ -11,22 +11,22 @@
           "name": "h3"
         },
         "kind": "issue",
-        "number": "1694",
-        "externalId": "I_kwDOErHI988AAAABk6Gptg"
+        "number": "1781",
+        "externalId": "I_kwDOErHI988AAAABs-P3kA"
       },
       "kind": "issue",
-      "title": "404 responses cost ~7x a route hit: an `HTTPError` is allocated per miss",
-      "body": "\n## Summary\n\nA missing route is one of the most common outcomes for an HTTP server — probes, bot traffic, stale clients, typos. In h3 it is also one of the most expensive paths, because `prepareResponse` allocates an `HTTPError` per request just to render it:\n\n```ts\nif (val === kNotFound) {\n  val = new HTTPError({\n    status: 404,\n    message: `Cannot find any route matching [${event.req.method}] ${event.url}`,\n  });\n}\n```\n\n`HTTPError` extends `Error`, so V8 captures a stack trace on every construction. That stack is then discarded: the only thing that renders it is `debug`, and the only consumer of the instance is `onError`.\n\n## Measurement\n\nMachine: i5-8300H (4c/8t), Fedora, `powersave` governor. Node v26.12.1.\nMethod: `perf stat -e instructions:u`, N=100,000, min of 3 repeats, minus a `null`-handler control run so the numbers are framework cost only. Requests are pre-built outside the measured region, and before/after runs are interleaved.\n\n| path | instructions / request |\n| --- | --- |\n| static route hit | 8,822 |\n| **404 (no route)** | **64,218** |\n\nThat is **7.3x** the cost of a hit. Constructor alone:\n\n| operation | instructions |\n| --- | --- |\n| `new Error()` | 15,218 |\n| `new HTTPError({ status: 404 })` | 24,260 |\n| `new HTTPError({ status: 404 })` with `Error.stackTraceLimit = 0` | 10,423 |\n\nSo roughly 13,800 instructions per request go into capturing a stack nothing reads.\n\n## Impact\n\nOn a mixed workload of 3% misses, the mixed GET path measures **14,571 instructions/request**, of which ~1,600 is 404 handling.\n\nWire-level, 404-only workload: **18,103 req/s** at 2.76 ms average latency, versus ~30,000 req/s at 1.66 ms for a static hit.\n\n## Suggested fix\n\nWhen neither `debug` nor `onError` is configured, nothing can observe the instance or its stack:\n\n- `debug` renders `error.stack` into the body\n- `onError(error, event)` receives the instance\n- `unhandled` is `undefined` for this error, so it is never logged\n\nIn that case the body can be built directly (`{\"status\":404,\"message\":\"...\"}`, identical bytes), skipping the allocation. `debug` and `onError` keep the current behaviour.\n\nWorking locally: 404 path **18,090 instructions/request (-71.8%)**, mixed GET **-15.6%**, throughput **24,843 req/s (+37.2%)** on Node and **51,058 req/s (+17.9%)** on Bun. Happy to open a PR if that direction is acceptable.\n\n## Reproduction\n\n```bash\n# any app with no matching route\noha -z 5s -c 50 http://127.0.0.1:3000/missing\nperf stat -e instructions:u node app.mjs\n```\n",
+      "title": "`withBase` does not strip the base for `{ fetch }` handlers",
+      "body": "### Environment\n\nh3 2.1.2 (`main` at 238aa8a), Node.js v22.23.3\n\n### Reproduction\n\n```ts\nimport { H3, withBase } from \"h3\";\n\n// Any `{ fetch }` app (Hono, for example) routes on `req.url`\nconst api = { fetch: (req) => new Response(new URL(req.url).pathname) };\n\nconst app = new H3()\n  .mount(\"/mount\", api)\n  .all(\"/base/**\", withBase(\"/base\", api));\n\nconsole.log(await (await app.request(\"/mount/users/1\")).text());\nconsole.log(await (await app.request(\"/base/users/1\")).text());\n```\n\n### Describe the bug\n\n`withBase` accepts an object with a `fetch` method, but the request passed to it still has the base in its URL. `mount()` strips it for the same object:\n\n```\n/users/1\n/base/users/1\n```\n\nAs a result, a Hono app wrapped in `withBase(\"/base\", hono)` answers `404 Not Found` for its own routes when called through `app.request()`.\n\n`withBase` only changes `event.url.pathname`, while a `{ fetch }` handler receives `event.req`, whose `url` is unchanged. On a Node.js server the plain case works, because there the request and the event share one URL object. A path with an escape, such as `/base/%61b`, still arrives with the base. On a Bun server `/base/users/1` arrives unstripped too.\n\nI intend to submit a PR for this issue.\n\n### Additional context\n\n_No response_\n\n### Logs\n\n_No response_\n",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
       "author": {
         "forge": "github",
         "instance": "github.com",
-        "login": "0xTanzim",
-        "id": "60542516",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/60542516?v=4",
-        "url": "https://github.com/0xTanzim",
+        "login": "praffulomg",
+        "id": "259022864",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/259022864?v=4",
+        "url": "https://github.com/praffulomg",
         "typeRaw": "User",
         "isBotHint": false
       },
@@ -34,13 +34,26 @@
       "authorAssociationRaw": "NONE",
       "assignees": [],
       "reviewers": [],
-      "labels": [],
-      "url": "https://github.com/h3js/h3/issues/1694",
-      "createdAt": "2026-12-03T15:15:57.000Z",
-      "updatedAt": "2026-12-03T15:15:57.000Z",
-      "lastActivityAt": "2026-12-03T15:15:57.000Z",
+      "labels": [
+        {
+          "name": "bug",
+          "colour": "d73a4a",
+          "description": "Something isn't working"
+        }
+      ],
+      "url": "https://github.com/h3js/h3/issues/1781",
+      "createdAt": "2026-12-27T16:19:59.000Z",
+      "updatedAt": "2026-12-27T16:36:43.000Z",
+      "lastActivityAt": "2026-12-27T16:36:43.000Z",
       "locked": false,
       "commentCount": 0,
+      "issueType": {
+        "id": "IT_kwDODGx6VM4BlHjr",
+        "name": "Bug",
+        "description": "An unexpected problem or behavior",
+        "colour": "red",
+        "enabled": true
+      },
       "reactions": {
         "total": 0,
         "counts": {}
@@ -48,12 +61,13 @@
     }
   ],
   "cursor": {
-    "nextUrl": "https://api.github.com/repositories/313641207/issues?state=open&sort=created&direction=desc&per_page=3&after=Y3Vyc29yOnYyOpLPAAABojbEvajPAAAAAZIHj-o%3D&page=4",
-    "etag": "W/\"33be5da13cf63062c8050153ed4dab30e1845a0b088e93bf56ee739b745fc593\""
+    "nextUrl": "https://api.github.com/repositories/313641207/issues?state=open&sort=created&direction=desc&per_page=3&after=Y3Vyc29yOnYyOpLPAAABoq4Fv3DPAAAAAbGU7og%3D&page=2",
+    "etag": "W/\"51bb837978ad5d56aa75cece2c42235f11adcd3716b52eec4e7dfa1fb2219cc5\""
   },
+  "etag": "W/\"51bb837978ad5d56aa75cece2c42235f11adcd3716b52eec4e7dfa1fb2219cc5\"",
   "rateLimit": {
     "limit": 60,
-    "remaining": 7,
+    "remaining": 11,
     "resetAt": "<now>",
     "resource": "core"
   }

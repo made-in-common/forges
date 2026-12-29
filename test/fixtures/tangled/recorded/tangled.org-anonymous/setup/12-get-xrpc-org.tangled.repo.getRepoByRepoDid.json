@@ -1,26 +1,27 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://api.tangled.org/xrpc/org.tangled.repo.getRepoByRepoDid?repoDid=did%3Aplc%3At73o44q7fppgagkrevtztyok"
+    "url": "https://api.tangled.org/xrpc/org.tangled.repo.getRepoByRepoDid?repoDid=did%3Aplc%3Atnpfdj6sa3oom7zkmem333yr"
   },
   "response": {
     "status": 200,
     "headers": {},
     "body": {
-      "cid": "bafyreidwqp7izr2rl2odhtkx3xnzl7gbd2hnvh727dnkpwlyvbdekitpqq",
+      "cid": "bafyreiff5e2xvombbhuljedvscezh3244chgni2k63dik6k4es7mgzm7oq",
       "defaultBranch": "main",
       "knot": "knot1.tangled.sh",
-      "uri": "at://did:plc:t73o44q7fppgagkrevtztyok/org.tangled.repo.manifest/self",
+      "uri": "at://did:plc:tnpfdj6sa3oom7zkmem333yr/org.tangled.repo.manifest/self",
       "value": {
         "$type": "org.tangled.repo.manifest",
         "contributionPolicy": "anyone",
-        "createdAt": "2026-10-09T17:02:20.000000Z",
+        "createdAt": "2026-12-26T15:33:50Z",
         "declaration": {
-          "name": "forges-fixtures",
-          "owner": "did:plc:7qksav5io2s4qfg67pe7iqqk"
+          "$type": "org.tangled.repo.manifest#declaration",
+          "name": "drewroboticssite",
+          "owner": "did:plc:lq6f2eprvq54ncty4oxjhqod"
         },
         "spindle": "did:web:spindle.tangled.network",
-        "x-tngl-editor": "did:plc:7qksav5io2s4qfg67pe7iqqk"
+        "x-tngl-editor": "did:plc:lq6f2eprvq54ncty4oxjhqod"
       }
     }
   }

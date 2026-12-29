@@ -1616,7 +1616,7 @@ function mergeByTime<Q extends Partial<SearchOrder>, T extends { createdAt?: Dat
  *   gitlab(),
  * ])
  *
- * const ref = { forge: 'github', instance: 'github.com', owner: 'danielroe', name: 'forges' } as const
+ * const ref = { forge: 'github', instance: 'github.com', owner: 'made-in-common', name: 'forges' } as const
  * const provider = forges.for(ref)
  * if (!provider) {
  *   throw new UnknownForgeError(`No provider registered for ${ref.forge} on ${ref.instance}`, ref)

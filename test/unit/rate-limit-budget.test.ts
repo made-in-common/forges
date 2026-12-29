@@ -1,10 +1,14 @@
+import type { FetchLike } from '../../src/fetch.ts'
 import type { RateLimit } from '../../src/model.ts'
 import type { Fixture } from '../../src/testing/index.ts'
-import { describe, expect, it, vi } from 'vitest'
+import { generateKeyPairSync } from 'node:crypto'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { cursorOrigin } from '../../src/cursor-origin/index.ts'
 import { ForbiddenError, RateLimitedError } from '../../src/errors.ts'
 import { createFetcher } from '../../src/fetch.ts'
 import { forgejo } from '../../src/forgejo/index.ts'
 import { github } from '../../src/github/index.ts'
+import { tangled } from '../../src/tangled/index.ts'
 import { fixtureFetch } from '../../src/testing/index.ts'
 
 const reset = Math.floor(Date.now() / 1000) + 3600
@@ -329,6 +333,131 @@ describe('secondary rate limits', () => {
     })
 
     await expect(instance.threads.get({ ...issueRef, kind: 'discussion' })).rejects.toMatchObject({ name: 'RateLimitedError', secondary: true, resetAt: undefined })
+  })
+})
+
+describe('maxRetryWait', () => {
+  beforeEach(() => {
+    vi.useFakeTimers()
+  })
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  const limitedFetch = (retryAfter: string) => vi.fn(async (_input: string, _init?: RequestInit) => new Response('{}', {
+    status: 429,
+    headers: { 'retry-after': retryAfter },
+  }))
+
+  /** Sends one request that is always rate limited, and reports how long it slept in fake time. */
+  async function limited(retryAfter: string, maxRetryWait?: number) {
+    const fetch = limitedFetch(retryAfter)
+    const onRetry = vi.fn()
+    const started = Date.now()
+    const failure = createFetcher({
+      baseUrl: 'https://api.example',
+      fetch,
+      onRetry,
+      maxRetryWait,
+    })
+      .json('/thing')
+      .catch((error: unknown) => error)
+    await vi.runAllTimersAsync()
+    return {
+      error: await failure as RateLimitedError,
+      slept: Date.now() - started,
+      sent: fetch.mock.calls.length,
+      retries: onRetry.mock.calls.length,
+    }
+  }
+
+  it.each(['5', '0'])('never waits or retries with 0 when the forge asks for %s s', async (retryAfter) => {
+    const started = Date.now()
+    const { error, slept, sent, retries } = await limited(retryAfter, 0)
+
+    expect(error).toBeInstanceOf(RateLimitedError)
+    expect(error.resetAt).toEqual(new Date(started + Number(retryAfter) * 1000))
+    expect({ slept, sent, retries }).toEqual({ slept: 0, sent: 1, retries: 0 })
+  })
+
+  it.each([
+    {
+      maxRetryWait: 10_000,
+      retryAfter: '5',
+      slept: 5000,
+      sent: 2,
+    },
+    {
+      maxRetryWait: 10_000,
+      retryAfter: '20',
+      slept: 0,
+      sent: 1,
+    },
+    {
+      maxRetryWait: undefined,
+      retryAfter: '60',
+      slept: 60_000,
+      sent: 2,
+    },
+    {
+      maxRetryWait: undefined,
+      retryAfter: '61',
+      slept: 0,
+      sent: 1,
+    },
+  ])('sleeps $slept ms for a wait of $retryAfter s with $maxRetryWait', async ({ maxRetryWait, retryAfter, slept, sent }) => {
+    expect(await limited(retryAfter, maxRetryWait)).toMatchObject({ slept, sent, retries: sent - 1 })
+  })
+
+  const providers = {
+    'a provider': (fetch: FetchLike) => github({ fetch, maxRetryWait: 0 }).request('GET', '/user'),
+    'the GitHub app token exchange': (fetch: FetchLike) => github({
+      auth: {
+        type: 'app',
+        appId: 1,
+        installationId: 2,
+        privateKey: generateKeyPairSync('rsa', {
+          modulusLength: 2048,
+          privateKeyEncoding: { type: 'pkcs1', format: 'pem' },
+          publicKeyEncoding: { type: 'spki', format: 'pem' },
+        }).privateKey,
+      },
+      fetch,
+      maxRetryWait: 0,
+    }).request('GET', '/user'),
+    'the Cursor Origin app token exchange': (fetch: FetchLike) => cursorOrigin({
+      auth: {
+        type: 'app',
+        appId: 'app_1',
+        installationId: 'i_1',
+        privateKey: generateKeyPairSync('ed25519', {
+          privateKeyEncoding: { type: 'pkcs8', format: 'pem' },
+          publicKeyEncoding: { type: 'spki', format: 'pem' },
+        }).privateKey,
+      },
+      fetch,
+      maxRetryWait: 0,
+    }).request('GET', '/repos'),
+    'a Tangled OAuth session': (fetch: FetchLike) => tangled({
+      auth: {
+        type: 'oauth',
+        did: 'did:plc:ada',
+        pds: 'https://pds.example',
+        fetch,
+      },
+      fetch,
+      maxRetryWait: 0,
+      notificationsUrl: 'https://notifications.example',
+    }).notifications!.list().page(),
+  }
+
+  it.each(Object.entries(providers))('reaches %s', async (_name, send) => {
+    // Real timers: signing the app JWT settles outside the fake clock.
+    vi.useRealTimers()
+    const fetch = limitedFetch('1')
+
+    await expect(send(fetch)).rejects.toBeInstanceOf(RateLimitedError)
+    expect(fetch).toHaveBeenCalledTimes(1)
   })
 })
 

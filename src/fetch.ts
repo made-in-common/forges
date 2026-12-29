@@ -28,8 +28,14 @@ export interface FetcherOptions {
   /** Attached to every error the fetcher throws. */
   context?: ForgeErrorContext
   /**
+   * The longest wait in milliseconds, named by a rate limit's `retry-after`, that a request sleeps through before
+   * its one retry. A longer wait rejects with `RateLimitedError`, and `0` never waits or retries.
+   * @default 60000
+   */
+  maxRetryWait?: number
+  /**
    * Called before a request is retried. A rate limit with a `retry-after`
-   * of at most a minute is retried once, after that wait.
+   * of at most `maxRetryWait` is retried once, after that wait.
    */
   onRetry?: (retry: { url: string, method: string, wait: number }) => void
   /**
@@ -470,6 +476,7 @@ export function abortable<T>(promise: Promise<T>, signal: AbortSignal | undefine
  */
 export function createFetcher(options: FetcherOptions): Fetcher {
   const timeout = options.timeout ?? 30_000
+  const maxRetryWait = options.maxRetryWait ?? 60_000
   const doFetch: FetchLike = options.fetch ?? ((input, init) => globalThis.fetch(input, init))
   assertInput(options.baseUrl)
   const base = assertUrl(new URL(options.baseUrl))
@@ -736,7 +743,7 @@ export function createFetcher(options: FetcherOptions): Fetcher {
     if (isRateLimited(response, budget, text)) {
       const secondary = namesSecondaryRateLimit(text) || (budget?.remaining !== 0 && (response.status !== 429 || response.headers.has('retry-after')))
       const wait = retryAfterMs(response)
-      if (attempt === 0 && wait !== undefined && wait <= 60_000) {
+      if (attempt === 0 && wait !== undefined && maxRetryWait > 0 && wait <= maxRetryWait) {
         options.onRetry?.({ url, method: options_.method ?? 'GET', wait })
         await sleep(wait, options_.signal)
         return send(url, options_, attempt + 1, authenticated, download, redirects, streaming, follow)

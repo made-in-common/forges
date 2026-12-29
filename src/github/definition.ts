@@ -3307,6 +3307,7 @@ export function githubDefinition(profile: GitHubProfile): ProviderDefinition<Git
         baseUrl,
         fetch: options.fetch,
         timeout: options.timeout,
+        maxRetryWait: options.maxRetryWait,
         onRetry: options.onRetry,
         onRateLimit: options.onRateLimit,
         headers,

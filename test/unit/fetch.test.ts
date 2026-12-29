@@ -1065,4 +1065,21 @@ describe('user agent', () => {
     expect(await sentUserAgent()).toBeNull()
     expect(await sentUserAgent('my-app')).toBe('my-app')
   })
+
+  it('leaves the user agent to a browser web worker, unless the caller sets one', async () => {
+    vi.stubGlobal('WorkerGlobalScope', class {})
+    vi.stubGlobal('navigator', { userAgent: 'Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0' })
+
+    expect(await sentUserAgent()).toBeNull()
+    expect(await sentUserAgent('my-app')).toBe('my-app')
+  })
+
+  // `navigator` is missing before compatibility date 2022-03-21 or with `no_global_navigator`.
+  it.each(['Cloudflare-Workers', undefined])('identifies the library on Cloudflare Workers when `navigator.userAgent` is %s', async (userAgent) => {
+    vi.stubGlobal('WorkerGlobalScope', class {})
+    vi.stubGlobal('navigator', userAgent && { userAgent })
+
+    expect(await sentUserAgent()).toBe('forges')
+    expect(await sentUserAgent('my-app')).toBe('my-app')
+  })
 })

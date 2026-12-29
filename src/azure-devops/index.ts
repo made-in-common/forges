@@ -177,7 +177,7 @@ function setupAzure({ options, instance, origin: context, fetcher, baseUrl }: Pr
       }
     }), context)
     const creating = input.createFrom !== undefined
-    const { data } = await fetcher.json<{ commits?: AzureCommit[] }>(`${repoPath(repo)}/pushes`, {
+    const { data } = await fetcher.json<{ commits?: AzureCommit[], repository?: AzureRepository }>(`${repoPath(repo)}/pushes`, {
       method: 'POST',
       json: {
         refUpdates: [
@@ -224,7 +224,13 @@ function setupAzure({ options, instance, origin: context, fetcher, baseUrl }: Pr
     if (!pushed) {
       throw new ForgeError('Azure DevOps did not say which commit it made', context)
     }
-    return toCommit(repo, (await fetcher.json<AzureCommit>(`${repoPath(repo)}/commits/${pushed.commitId}`, { signal })).data)
+    // The commit has landed, so no further request may fail the call. A push's commit has no `remoteUrl` to link to.
+    return {
+      ...toCommit(repo, pushed),
+      url: data.repository?.webUrl
+        ? `${data.repository.webUrl}/commit/${pushed.commitId}`
+        : undefined,
+    }
   }
   const issueRef = (repo: RepoRef, id: string): ResolvedThreadRef => {
     const { org, project } = scope(repo)

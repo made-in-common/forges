@@ -652,7 +652,10 @@ export function toThread(ref: ResolvedThreadRef, raw: GitHubIssue): Thread {
               : undefined,
           },
           base: { ref: raw.base.ref, sha: raw.base.sha },
-          mergeCommitSha: raw.merge_commit_sha ?? undefined,
+          // Until the merge, GitHub reports a temporary test merge here.
+          mergeCommitSha: raw.merged_at
+            ? raw.merge_commit_sha ?? undefined
+            : undefined,
         }
       : undefined,
     stats: toPullStats({

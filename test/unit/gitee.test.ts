@@ -462,6 +462,82 @@ describe('gitee label filters', () => {
   })
 })
 
+describe('gitee repository search without text', () => {
+  it('uses the repository issue listing when there is no search text', async () => {
+    const urls: string[] = []
+    const instance = gitee({
+      auth: { type: 'token', token: 't' },
+      fetch: async (url) => {
+        urls.push(String(url))
+        if (new URL(String(url)).pathname === '/api/v5/search/issues') {
+          return Response.json({
+            messages: ['q is empty'],
+          }, { status: 400 })
+        }
+        return Response.json([
+          {
+            id: 1,
+            number: 'I1',
+            title: 'Crash on save',
+            state: 'open',
+            labels: [
+              { name: 'bug' },
+            ],
+          },
+        ], {
+          headers: { total_count: '1' },
+        })
+      },
+    })
+
+    const page = await instance.search.threads({
+      repo,
+      kind: 'issue',
+      state: 'open',
+      perPage: 1,
+      author: 'ada',
+      assignee: 'grace',
+      labels: ['bug'],
+    }).page()
+
+    expect(page.items.map(thread => thread.title)).toEqual(['Crash on save'])
+    const requested = new URL(urls[0]!)
+    expect(requested.pathname).toBe('/api/v5/repos/acme/widgets/issues')
+    expect(requested.searchParams.get('q')).toBeNull()
+    expect(requested.searchParams.get('state')).toBe('open')
+    expect(requested.searchParams.get('creator')).toBe('ada')
+    expect(requested.searchParams.get('assignee')).toBe('grace')
+    expect(requested.searchParams.get('labels')).toBe('bug')
+  })
+
+  it.each([
+    [
+      'open',
+      ['open', 'progressing'],
+    ],
+    [
+      'closed',
+      ['closed', 'rejected'],
+    ],
+    [
+      undefined,
+      ['all'],
+    ],
+  ] as const)('finds the issues in every Gitee state that counts as %s', async (state, expected) => {
+    const states: Array<string | null> = []
+    const instance = gitee({
+      fetch: async (url) => {
+        states.push(new URL(url).searchParams.get('state'))
+        return Response.json([])
+      },
+    })
+
+    await Array.fromAsync(instance.search.threads({ repo, kind: 'issue', state }))
+
+    expect(states).toEqual(expected)
+  })
+})
+
 describe('gitee thread updates', () => {
   function provider(overrides = {}) {
     const { fetch, calls } = fixtureFetch('gitee', overrides)

@@ -553,3 +553,59 @@ describe('azure devops organisation teams', () => {
     expect(anonymous.can('orgs.teamMembers')).toBe(false)
   })
 })
+
+describe('azure devops commits of files', () => {
+  it('returns the commit from the push, without a request after it', async () => {
+    const parent = 'a'.repeat(40)
+    const sha = 'b'.repeat(40)
+    const api = 'https://dev.azure.com/acme/Widgets/_apis/git/repositories/widgets'
+    const author = { name: 'Mona Lisa', email: 'octocat@example.com', date: '2026-01-02T03:04:05Z' }
+    const { instance, calls } = provider({
+      [`GET ${api}/items?scopePath=%2F&recursionLevel=oneLevel&versionDescriptor.version=${parent}&versionDescriptor.versionType=commit&api-version=7.1`]: {
+        status: 200,
+        body: { value: [] },
+      },
+      [`POST ${api}/pushes?api-version=7.1`]: {
+        status: 201,
+        body: {
+          commits: [
+            {
+              commitId: sha,
+              comment: 'docs: add readme',
+              author,
+              committer: author,
+              parents: [parent],
+            },
+          ],
+          repository: {
+            remoteUrl: 'https://acme@dev.azure.com/acme/Widgets/_git/widgets',
+            webUrl: 'https://dev.azure.com/acme/Widgets/_git/widgets',
+          },
+        },
+      },
+    })
+
+    const commit = await instance.contents.commitFiles(repo, {
+      branch: 'main',
+      expectedHead: parent,
+      message: 'docs: add readme',
+      changes: [
+        { path: 'README.md', content: '# widgets\n' },
+      ],
+    })
+
+    const signature = {
+      ...author,
+      date: new Date(author.date),
+    }
+    expect(commit).toMatchObject({
+      sha,
+      message: 'docs: add readme',
+      author: signature,
+      committer: signature,
+      parents: [parent],
+      url: `https://dev.azure.com/acme/Widgets/_git/widgets/commit/${sha}`,
+    })
+    expect(calls.map(call => call.method)).toEqual(['GET', 'POST'])
+  })
+})

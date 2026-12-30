@@ -478,6 +478,7 @@ describe('bitbucket commits of files', () => {
     const commit = await instance.contents.commitFiles(repo, {
       branch: 'main',
       message: 'docs: update readme',
+      author: { name: 'Mona Lisa', email: 'octocat@example.com' },
       changes: [
         { path: 'README.md', content: '# widgets\n' },
       ],
@@ -487,6 +488,7 @@ describe('bitbucket commits of files', () => {
       ref: { repo, sha },
       sha,
       message: 'docs: update readme',
+      author: { name: 'Mona Lisa', email: 'octocat@example.com' },
       parents: [parent],
     })
     expect(calls.at(-1)!.url).toBe(`${api}/commit/${sha}`)

@@ -348,6 +348,9 @@ const BITBUCKET: ProviderDefinition<BitbucketOptions, undefined, true> = {
         data: {
           hash: sha,
           message: input.message,
+          author: input.author
+            ? { raw: `${input.author.name} <${input.author.email}>` }
+            : undefined,
           parents: [
             { hash: parent },
           ],

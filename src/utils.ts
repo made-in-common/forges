@@ -501,17 +501,20 @@ export function memo<T>(load: () => Promise<T>, ttl?: number): () => Promise<T> 
   }
 }
 
-/** {@link memo} per key. */
-export function memoBy<K, T>(load: (key: K) => Promise<T>): (key: K) => Promise<T> {
+/** {@link memo} per key. `delete` forgets a key, so that the next call loads it again. */
+export function memoBy<K, T>(load: (key: K) => Promise<T>, ttl?: number): ((key: K) => Promise<T>) & Pick<Map<K, T>, 'has' | 'delete'> {
   const cache = new Map<K, () => Promise<T>>()
-  return (key) => {
+  return Object.assign((key: K) => {
     let entry = cache.get(key)
     if (!entry) {
-      entry = memo(() => load(key))
+      entry = memo(() => load(key), ttl)
       cache.set(key, entry)
     }
     return entry()
-  }
+  }, {
+    has: (key: K) => cache.has(key),
+    delete: (key: K) => cache.delete(key),
+  })
 }
 
 /**

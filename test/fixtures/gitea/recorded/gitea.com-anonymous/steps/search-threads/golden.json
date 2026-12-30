@@ -1,7 +1,131 @@
 {
-  "items": [],
-  "total": 3492,
+  "items": [
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "kind": "pull_request",
+        "number": "149",
+        "externalId": "538577"
+      },
+      "kind": "pull_request",
+      "title": "fix: correct PR selection, pagination and assorted command bugs",
+      "body": "Fixes a batch of command bugs and adds a few opt-in options. Existing defaults, output formats and exit codes stay as they are.\n\n- PR selection: follows Git's push destination (`@{push}`, `pushRemote`, `remote.pushDefault`), so fork clones pick their own PR; the default branch no longer matches old merged PRs\n- `pr create`: checks for an existing open PR before pushing, computes `--fill` defaults against the selected base remote, keeps the commit body with `--fill --title`, `--web` opens a prefilled form\n- `pr merge`/`close -d`: only delete the PR's own branch, keep branches when the merged head can't be verified, warn about unpushed local commits, suggest `--auto` or `update-branch` when Gitea refuses\n- `pr checkout`: sets the branch's push remote, adds `--force` (asks before discarding commits); `pr clean` spares branches of other open PRs; `pr backport` handles fast-forward merges and stops on failed picks\n- `pr view`/`list`/`edit`: additions and deletions, no false \"conflicts\" while Gitea is checking, `--draft=false` excludes drafts, edits never write through an issue number, new `pr diff --patch`\n- Reviews and comments: interactive review defaults to Comment, reviews are pinned to the shown commit, approvals on closed PRs are refused early, `--create-if-none`\n- Issues and labels: incremental label and assignee edits so concurrent changes survive, `--mention`, `label clone`, blank milestone deadlines no longer become overdue\n- Repos: `repo create --source` refuses subdirectories, `repo fork --add-remote` reuses an existing fork remote, `repo rename` leaves foreign push URLs alone, `browse --blame`\n- Actions: `--follow` picks up jobs created mid-run, `run view --attempt` and `--exit-status`, `--log-failed` with `--job`, `run download --pattern`, empty selectors no longer widen reruns\n- Releases and search: `--notes-from-tag`, `release delete-asset`, tag names validated early, fewer requests per asset, `--include-prs`, `--merged`, stars/forks sorts\n- Pagination: filtered lists continue past empty server pages; path-filtered commit history and timelines return the requested window\n- `gt api`: `name[]` and `name[key]` fields, correct `{branch}` encoding in query strings, `--slurp` never leaves a partial file, `--dry-run --jq` filters the report\n- Auth and config: `--verify` accepts repository-only tokens, `auth status --active`, `auth switch` checks the stored credential, `alias set NAME -` reads stdin, empty `GITEA_CLI_PAGER` disables paging\n- General: jq is validated before any request, `--select` keeps `--sudo`/`--cwd`/`--remote`, connection timeouts exit 1, blank `--host` is rejected\n- Extensions and skills: skills install with all their files, `--unpin` clears pins, `extension upgrade/remove` accept `OWNER/REPO`, `--compat-gh` sets `GH_PATH`\n- Misc: `status --org/--exclude`, `notification unpin --all` only touches pinned threads, `team edit` validates first, `wiki edit` refuses stale overwrites",
+      "state": "merged",
+      "stateRaw": "closed",
+      "isDraft": false,
+      "author": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "login": "silverwind",
+        "id": "2021",
+        "avatarUrl": "https://gitea.com/avatars/a21c1db8b4934f6c674229dc96ad7897",
+        "url": "https://gitea.com/silverwind",
+        "isBotHint": false
+      },
+      "assignees": [],
+      "reviewers": [],
+      "labels": [],
+      "url": "https://gitea.com/gitea/cli/pulls/149",
+      "createdAt": "2026-12-18T12:49:32.000Z",
+      "updatedAt": "2026-12-18T22:56:47.000Z",
+      "closedAt": "2026-12-18T22:51:01.000Z",
+      "mergedAt": "2026-12-18T22:51:01.000Z",
+      "lastActivityAt": "2026-12-18T22:56:47.000Z",
+      "locked": false,
+      "commentCount": 0
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "kind": "pull_request",
+        "number": "148",
+        "externalId": "538519"
+      },
+      "kind": "pull_request",
+      "title": "feat: support the Gitea 29 APIs of go-sdk v1.6.0",
+      "body": "Updates gitea.dev/sdk to v1.6.0 (https://gitea.com/gitea/go-sdk/releases/tag/v1.6.0) and adds gt commands for its Gitea 29 APIs. Each feature is its own commit, so the PR can be rebase-merged.\n\n- `gt pr queue` for merge queues. `gt pr merge` used to report a pull request as merged when Gitea only queued it; it now reports the queue position.\n- `gt pr review edit`, and the mergeable state and scheduled auto-merge in `gt pr view`\n- Merge queue and deletion rules in `gt branch protect`; creation restrictions and the squash message in `gt repo edit`; Bitbucket in `gt repo migrate`; the merge base in `gt commit compare`\n- `gt webhook delivery list|view`, `--global` for `gt variable`, `gt org list --query`, package file properties\n- `gt runner group` and `gt workflow source`\n- `gt search code`, `--latest` for `gt release create|edit`, and extension installs check the digest Gitea records\n\nEvery new command and flag needs Gitea 29, and gt reports that before sending any request.\n",
+      "state": "merged",
+      "stateRaw": "closed",
+      "isDraft": false,
+      "author": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "login": "bircni",
+        "id": "173651",
+        "name": "bircni",
+        "avatarUrl": "https://gitea.com/avatars/9b753b6bef510146768e173e70a1a3904a76262c3a0b95e6579d06976650f3d4",
+        "url": "https://gitea.com/bircni",
+        "isBotHint": false
+      },
+      "assignees": [],
+      "reviewers": [],
+      "labels": [],
+      "url": "https://gitea.com/gitea/cli/pulls/148",
+      "createdAt": "2026-12-18T08:49:25.000Z",
+      "updatedAt": "2026-12-18T22:09:56.000Z",
+      "closedAt": "2026-12-18T22:09:56.000Z",
+      "mergedAt": "2026-12-18T22:09:56.000Z",
+      "lastActivityAt": "2026-12-18T22:09:56.000Z",
+      "locked": false,
+      "commentCount": 1
+    },
+    {
+      "ref": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "repo": {
+          "forge": "gitea",
+          "instance": "gitea.com",
+          "owner": "gitea",
+          "name": "cli"
+        },
+        "kind": "pull_request",
+        "number": "147",
+        "externalId": "538114"
+      },
+      "kind": "pull_request",
+      "title": "fix(auth): report the OAuth authorize error from the callback",
+      "body": "Gitea reports every authorize failure (denied consent, unregistered redirect URI, an existing grant with a different scope) to the loopback callback as `error` and `error_description`, but `gt auth login` showed all of them as \"OAuth authorization declined\". It now shows `OAuth authorization failed: <error>: <description>`, and for the grant/scope mismatch it names the fix: revoke the application's grant under Settings > Applications > Authorized OAuth2 Applications, then log in again, or use a token.\n\nThe same grant conflict hits tea users because tea and gt share the built-in application, so `docs/migrating-from-tea.md` now says so.\n\nFixes https://gitea.com/gitea/cli/issues/146\n\n---\nGenerated by Codet\n",
+      "state": "open",
+      "stateRaw": "open",
+      "isDraft": false,
+      "author": {
+        "forge": "gitea",
+        "instance": "gitea.com",
+        "login": "lunny",
+        "id": "1",
+        "name": "Lunny Xiao",
+        "avatarUrl": "https://gitea.com/avatars/5739143ce171af62d1ff0baa027dacfd5e5ffe9c28b7b92fc4ed02d952ab1cc3",
+        "url": "https://gitea.com/lunny",
+        "isBotHint": false
+      },
+      "assignees": [],
+      "reviewers": [],
+      "labels": [],
+      "url": "https://gitea.com/gitea/cli/pulls/147",
+      "createdAt": "2026-12-16T18:59:54.000Z",
+      "updatedAt": "2026-12-16T18:59:54.000Z",
+      "lastActivityAt": "2026-12-16T18:59:54.000Z",
+      "locked": false,
+      "commentCount": 0
+    }
+  ],
+  "total": 49,
   "cursor": {
-    "nextUrl": "https://gitea.com/api/v1/repos/issues/search?limit=3&owner=gitea&page=2&q=fix&state=all"
+    "nextUrl": "https://gitea.com/api/v1/repos/gitea/cli/issues?limit=3&page=2&q=fix&state=all"
   }
 }

@@ -1,0 +1,11 @@
+{
+  "handAuthored": true,
+  "request": {
+    "method": "POST",
+    "url": "https://codeberg.org/api/v1/repos/acme/widgets/actions/runs/7/rerun"
+  },
+  "response": {
+    "status": 204,
+    "headers": {}
+  }
+}

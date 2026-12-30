@@ -202,6 +202,7 @@ A project trail's page is `https://entire.com/et/<project>/-/trails/<number>`, a
 | `ci.jobs` | ❌ | ❌ |
 | `ci.getJob` | ❌ | ❌ |
 | `ci.log` | ❌ | ❌ |
+| `ci.rerun` | ❌ | ❌ |
 | `ci.rerunFailed` | ❌ | ❌ |
 | `contents.getFile` | ✅ | ❌ |
 | `contents.tree` | ✅ | ❌ |

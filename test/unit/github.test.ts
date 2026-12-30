@@ -2528,6 +2528,7 @@ describe('github checks and CI', () => {
       'ci.jobs',
       'ci.getJob',
       'ci.log',
+      'ci.rerun',
       'ci.rerunFailed',
     ] as const
 
@@ -2542,6 +2543,7 @@ describe('github checks and CI', () => {
       'ci.jobs': { actions: 'read' },
       'ci.getJob': { actions: 'read' },
       'ci.log': { actions: 'read' },
+      'ci.rerun': { actions: 'write' },
       'ci.rerunFailed': { actions: 'write' },
     })
   })
@@ -2626,6 +2628,20 @@ describe('github checks and CI', () => {
       await expect(provider.ci.runs(repo, { workflow }).page()).rejects.toThrow(TypeError)
     }
     expect(calls).toEqual([])
+  })
+
+  it('re-runs every job of a workflow run', async () => {
+    const { provider, calls } = tokenProvider()
+
+    await provider.ci.rerun({
+      forge: 'github',
+      instance: 'github.com',
+      repo,
+      id: '77',
+    })
+
+    expect(calls.map(call => `${call.method} ${call.url}`)).toEqual(['POST https://api.github.com/repos/acme/widgets/actions/runs/77/rerun'])
+    expect(github({}).can('ci.rerun')).toBe(false)
   })
 
   it('re-runs the failed jobs of a workflow run', async () => {

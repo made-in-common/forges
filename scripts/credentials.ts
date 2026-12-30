@@ -507,7 +507,12 @@ const TASKS: CredentialTask[] = [
     id: 'checks',
     group: 'Write',
     label: 'Report checks',
-    capabilities: ['checks.report', 'checks.rerun', 'ci.rerunFailed'],
+    capabilities: [
+      'checks.report',
+      'checks.rerun',
+      'ci.rerun',
+      'ci.rerunFailed',
+    ],
   },
   {
     id: 'push',

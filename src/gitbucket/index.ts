@@ -51,6 +51,7 @@ const LEVELS: Record<string, RedeclaredSupport> = {
   'ci.jobs': 'not_applicable',
   'ci.getJob': 'not_applicable',
   'ci.log': 'not_applicable',
+  'ci.rerun': 'not_applicable',
   'ci.rerunFailed': 'not_applicable',
   'securityAlerts.list': 'not_applicable',
   'threads.requestReview': 'not_applicable',

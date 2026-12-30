@@ -2567,6 +2567,9 @@ function setupGitHub(ctx: GitHubContext, profile: GitHubProfile): GitHubSpec {
       })),
       getJob: verb(true, getJob),
       log: verb(!anonymous, async (ref, options) => (await fetcher.stream(`${repoPath(ref.repo)}/actions/jobs/${encodeURIComponent(ref.id)}/logs`, { signal: options?.signal })).body),
+      rerun: verb(true, async (ref, options) => {
+        await fetcher.raw(`${repoPath(ref.repo)}/actions/runs/${encodeURIComponent(ref.id)}/rerun`, { method: 'POST', signal: options?.signal })
+      }),
       rerunFailed: verb(true, async (ref, options) => {
         await fetcher.raw(`${repoPath(ref.repo)}/actions/runs/${encodeURIComponent(ref.id)}/rerun-failed-jobs`, { method: 'POST', signal: options?.signal })
       }),

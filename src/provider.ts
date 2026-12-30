@@ -429,6 +429,8 @@ export interface ForgeCapabilities {
     getJob: Support
     /** Support for `ci.log()`. `false` where job logs are not reachable over the API. */
     log: Support
+    /** Support for `ci.rerun()`. */
+    rerun: Support
     /** Support for `ci.rerunFailed()`. */
     rerunFailed: Support
   }
@@ -867,7 +869,7 @@ export interface ChecksApi {
   rerun: (ref: CheckRef, options?: BaseOptions) => Promise<void>
 }
 
-/** Reading CI runs and their jobs, and re-running the jobs that failed. */
+/** Reading CI runs and their jobs, and re-running all or failed jobs. */
 export interface CiApi {
   /** Lists the CI runs of a repository. */
   runs: (repo: RepoRef, query?: CiRunQuery) => ForgeListing<CiRun>
@@ -883,6 +885,8 @@ export interface CiApi {
   getJob: (ref: CiJobRef, options?: BaseOptions) => Promise<CiJob>
   /** The job's log as it arrives. */
   log: (ref: CiJobRef, options?: BaseOptions) => Promise<ReadableStream<Uint8Array>>
+  /** Re-runs every job of a CI run. A repeat can start another attempt. */
+  rerun: (ref: CiRunRef, options?: BaseOptions) => Promise<void>
   /** Re-runs the jobs of a CI run that failed, and the jobs that depend on them. A repeat can start another attempt. */
   rerunFailed: (ref: CiRunRef, options?: BaseOptions) => Promise<void>
 }

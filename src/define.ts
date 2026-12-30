@@ -264,6 +264,8 @@ export interface ProviderSpec<TExtensions extends object = Record<never, never>>
     getJob?: Verb<CiApi['getJob']>
     /** The implementation of `provider.ci.log()`. */
     log?: Verb<CiApi['log']>
+    /** The implementation of `provider.ci.rerun()`. */
+    rerun?: Verb<CiApi['rerun']>
     /** The implementation of `provider.ci.rerunFailed()`. */
     rerunFailed?: Verb<CiApi['rerunFailed']>
   }

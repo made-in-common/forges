@@ -263,6 +263,7 @@ GitLab has no teams, so a subgroup stands in for one. `orgs.teams()` reads `GET 
 | `ci.jobs` | ✅ | ✅ |
 | `ci.getJob` | ✅ | emulated |
 | `ci.log` | ✅ | ❌ |
+| `ci.rerun` | ❌ | ❌ |
 | `ci.rerunFailed` | ✅ | ❌ |
 | `contents.getFile` | ✅ | ✅ |
 | `contents.tree` | ✅ | ✅ |

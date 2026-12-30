@@ -73,6 +73,7 @@ const LEVELS: Record<string, RedeclaredSupport> = {
   'commits.deleteComment': false,
   'commits.hideComment': false,
   'ci.log': false,
+  'ci.rerun': false,
   'ci.rerunFailed': false,
   'search.commits': false,
   // Upstream serves these, but the scratch repository has no CI run to record them with.

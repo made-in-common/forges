@@ -12,7 +12,7 @@
 export type ForgeKind = KnownForgeKind | (string & {})
 
 /** The forges this package ships providers for. */
-export type KnownForgeKind = 'github' | 'gitlab' | 'bitbucket' | 'forgejo' | 'gitea' | 'tangled' | 'gitee' | 'azure-devops' | 'cursor-origin' | 'pushin' | 'cloudflare-artifacts' | 'sourcehut' | 'entire' | 'gitbucket' | 'gitcafe' | 'upstream'
+export type KnownForgeKind = 'github' | 'gitlab' | 'bitbucket' | 'forgejo' | 'gitea' | 'tangled' | 'gitee' | 'azure-devops' | 'cursor-origin' | 'pushin' | 'cloudflare-artifacts' | 'sourcehut' | 'entire' | 'gitbucket' | 'gitcafe' | 'upstream' | 'radicle'
 
 /**
  * Capability flag. Every value other than `false` and `'not_applicable'` means the
@@ -1237,6 +1237,7 @@ export type ForgeWarningCode
     | 'discussion_unresolved'
     | 'feed_throttled'
     | 'files_approximate'
+    | 'files_truncated'
     | 'filter_unsupported'
     | 'index_possibly_stale'
     | 'insufficient_scope'

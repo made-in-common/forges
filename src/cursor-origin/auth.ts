@@ -18,7 +18,6 @@ export interface OriginAppCredentials {
   installationToken: (installationId: string, options?: BaseOptions) => Promise<string>
 }
 
-/** Origin caps installation tokens at the lifetime of the JWT that minted them. */
 const JWT_LIFETIME_SECONDS = 300
 
 export function createOriginAppCredentials(auth: AppAuth, createFetcher: (authHeaders: () => Promise<Record<string, string>>) => Fetcher): OriginAppCredentials {
@@ -29,6 +28,10 @@ export function createOriginAppCredentials(auth: AppAuth, createFetcher: (authHe
     if (jwt && jwt.expiresAt > Date.now() + REFRESH_MARGIN_MS) {
       return jwt.value
     }
+    return mintAppJwt()
+  }
+
+  async function mintAppJwt(): Promise<string> {
     const now = Math.floor(Date.now() / 1000)
     const value = await signEdDsaJwt(auth.privateKey, {
       iss: appId,
@@ -40,7 +43,8 @@ export function createOriginAppCredentials(auth: AppAuth, createFetcher: (authHe
     return value
   }
 
-  const fetcher = createFetcher(async () => ({ authorization: `Bearer ${await appJwt()}` }))
+  // Origin caps the installation token at the expiry of the JWT that minted it.
+  const fetcher = createFetcher(async () => ({ authorization: `Bearer ${await mintAppJwt()}` }))
 
   const installationTokenDetails = installationTokens(async (installationId) => {
     const { data } = await fetcher.json<{ token: string, expiresAt: string }>(`/app/installations/${installationId}/access_tokens`, { method: 'POST', json: {} })

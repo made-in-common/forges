@@ -216,7 +216,7 @@ export function installationTokens(
   return async (installationId, options) => {
     options?.signal?.throwIfAborted()
     const cached = tokens.get(installationId)
-    const margin = Math.max(REFRESH_MARGIN_MS, options?.minLifetime ?? 0)
+    const margin = Math.max(REFRESH_MARGIN_MS, options?.minLifetime || 0)
     if (cached && cached.expiresAt.getTime() > Date.now() + margin) {
       return cached
     }

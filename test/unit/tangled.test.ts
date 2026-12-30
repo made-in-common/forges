@@ -1,6 +1,7 @@
 import type { ResolvedThreadRef } from '../../src/model.ts'
-import { describe, expect, it } from 'vitest'
-import { InsufficientScopeError, UnresolvedThreadError, UnsupportedOperationError } from '../../src/errors.ts'
+import type { TangledOptions } from '../../src/tangled/index.ts'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { InsufficientScopeError, StreamClosedError, UnresolvedThreadError, UnsupportedOperationError } from '../../src/errors.ts'
 import { repoKey, threadKey } from '../../src/model.ts'
 import { parseAtUri } from '../../src/tangled/atproto.ts'
 import { tangled } from '../../src/tangled/index.ts'
@@ -698,5 +699,205 @@ describe('tangled stream', () => {
       ['reaction', '7'],
       ['comment', '7'],
     ])
+  })
+})
+
+describe('tangled stream backlog', () => {
+  const HUNG_DID = 'did:plc:hung22222222222222222222'
+
+  function commit(time: number, record: object, collection = 'org.tangled.track.ticket', did = REPO_DID) {
+    return {
+      did,
+      time_us: time,
+      kind: 'commit',
+      commit: {
+        rev: `rev-${time}`,
+        operation: 'create',
+        collection,
+        rkey: String(time),
+        record,
+      },
+    }
+  }
+  const ticket = (time: number, did?: string) => commit(time, {
+    title: { text: 'Title' },
+    state: 'open',
+  }, undefined, did)
+  const reaction = (time: number, subject: string, editor = ADA) => commit(time, {
+    'reaction': '👍',
+    'subject': { uri: `at://${REPO_DID}/${subject}` },
+    'x-tngl-editor': editor,
+  }, 'org.tangled.feed.reaction')
+  const untranslatable = (time: number) => commit(time, {
+    reaction: { toString: 1 },
+  }, 'org.tangled.feed.reaction')
+  const identity = (time: number) => ({ did: ADA, time_us: time, kind: 'identity' })
+
+  /** Streams `messages` to the end, where a request with `hung` in its URL never answers. */
+  async function drain(messages: unknown[], options: TangledOptions = {}, signal?: AbortSignal) {
+    const { fetch } = fixtureFetch('tangled')
+    const hung: AbortSignal[] = []
+    const instance = tangled({
+      fetch: (input, init) => {
+        if (!String(input).includes('hung')) {
+          return fetch(input, init)
+        }
+        const signal = init!.signal!
+        hung.push(signal)
+        return new Promise((_, reject) => signal.addEventListener('abort', () => reject(signal.reason)))
+      },
+      webSocket: url => new FakeWebSocket(url, messages),
+      ...options,
+    })
+    const items: Array<{ cursor: string, thread?: string, actor?: string }> = []
+    const error = await (async () => {
+      for await (const { event, cursor } of instance.sources.stream({ signal })) {
+        items.push({ cursor, thread: event.thread?.number, actor: event.actor?.login })
+      }
+    })().catch((error: unknown) => error)
+    return { items, error, hung }
+  }
+
+  /** Shortens the lookup limit alone, so that a lookup without it still hangs. */
+  function speedUpTimeouts() {
+    const timeout = AbortSignal.timeout.bind(AbortSignal)
+    vi.spyOn(AbortSignal, 'timeout').mockImplementation(ms => timeout(ms === 3000
+      ? 300
+      : ms))
+  }
+
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
+  it.each([
+    [
+      'repository',
+      ticket(2, HUNG_DID),
+      { thread: undefined, actor: undefined },
+    ],
+    [
+      'ticket',
+      reaction(2, 'org.tangled.track.ticket/hung'),
+      { thread: undefined, actor: 'ada.example.com' },
+    ],
+    [
+      'comment',
+      reaction(2, 'org.tangled.feed.comment/hung'),
+      { thread: undefined, actor: 'ada.example.com' },
+    ],
+    [
+      'actor',
+      reaction(2, 'org.tangled.track.ticket/7', HUNG_DID),
+      { thread: '7', actor: HUNG_DID },
+    ],
+  ])('delivers a record without its %s when that lookup never answers', async (_, record, found) => {
+    speedUpTimeouts()
+    const { items, error, hung } = await drain([
+      ticket(1),
+      record,
+      ticket(3),
+    ])
+
+    expect(hung).toHaveLength(1)
+    expect(items).toEqual([
+      { cursor: '1', thread: '1' },
+      { cursor: '2', ...found },
+      { cursor: '3', thread: '3' },
+    ])
+    expect(error).toMatchObject({ name: 'StreamClosedError', cursor: '3' })
+  })
+
+  it('skips a record it cannot translate, and reports it', async () => {
+    const onSkippedRecord = vi.fn()
+    const bad = untranslatable(2)
+    const { items, error } = await drain([
+      ticket(1),
+      bad,
+      ticket(3),
+    ], { onSkippedRecord })
+
+    expect(items.map(item => item.cursor)).toEqual(['1', '3'])
+    expect(onSkippedRecord).toHaveBeenCalledExactlyOnceWith({
+      cursor: '2',
+      error: expect.any(TypeError),
+      raw: bad,
+    })
+    expect(error).toMatchObject({ name: 'StreamClosedError', cursor: '3' })
+  })
+
+  it('moves the cursor past a skipped record that nothing follows', async () => {
+    const { error } = await drain([
+      ticket(1),
+      untranslatable(2),
+    ])
+    expect(error).toMatchObject({ name: 'StreamClosedError', cursor: '2' })
+  })
+
+  it('ends before the record when the skip callback throws, whatever arrived after it', async () => {
+    const close = vi.spyOn(FakeWebSocket.prototype, 'close')
+    const cause = new Error('stop')
+    // No commit goes first: delivering one would hide a cursor that `identity` wrongly moved.
+    const { items, error } = await drain([
+      untranslatable(1),
+      identity(2),
+      ticket(3),
+    ], {
+      onSkippedRecord: () => {
+        throw cause
+      },
+    })
+
+    expect(items).toEqual([])
+    expect(error).toMatchObject({ name: 'StreamClosedError', cursor: undefined, cause })
+    expect(close).toHaveBeenCalledWith(1000)
+  })
+
+  it('ends before a message it cannot parse', async () => {
+    const close = vi.spyOn(FakeWebSocket.prototype, 'close')
+    const { error } = await drain([
+      ticket(1),
+      null,
+      ticket(3),
+    ])
+
+    expect(error).toMatchObject({ message: 'Failed to parse a stream message', cursor: '1' })
+    expect(close).toHaveBeenCalledWith(1000)
+  })
+
+  it('moves the cursor on messages that are not commits when no commit waits', async () => {
+    const { error } = await drain([
+      identity(1),
+      identity(2),
+    ])
+    expect(error).toMatchObject({ name: 'StreamClosedError', cursor: '2' })
+  })
+
+  it('stops accepting commits behind a hanging lookup, and delivers those it accepted', async () => {
+    speedUpTimeouts()
+    const close = vi.spyOn(FakeWebSocket.prototype, 'close')
+    const { items, error } = await drain([
+      ticket(1, HUNG_DID),
+      ...Array.from({ length: 1999 }, (_, index) => ticket(index + 2)),
+      identity(2001),
+    ])
+
+    expect(items).toHaveLength(1000)
+    expect(error).toBeInstanceOf(StreamClosedError)
+    expect((error as StreamClosedError).message).toContain('1000 messages waiting')
+    expect((error as StreamClosedError).cursor).toBe('1000')
+    expect(close).toHaveBeenCalledWith(1000)
+  })
+
+  it('ends without an error or a reported skip when aborted during a lookup', async () => {
+    const onSkippedRecord = vi.fn()
+    const { items, error, hung } = await drain([
+      reaction(1, 'org.tangled.track.ticket/hung'),
+    ], { onSkippedRecord }, AbortSignal.timeout(100))
+
+    expect(items).toEqual([])
+    expect(error).toBeUndefined()
+    expect(onSkippedRecord).not.toHaveBeenCalled()
+    expect(hung.map(signal => signal.aborted)).toEqual([true])
   })
 })

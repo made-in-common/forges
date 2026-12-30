@@ -19,7 +19,7 @@ import type { TangledContents } from './knot.ts'
 import type { TicketKind } from './normalise.ts'
 import type { RepoHandle, TangledRecords } from './records.ts'
 import type { KnotWrite } from './session.ts'
-import type { WebSocketFactory, WebSocketLike } from './subscribe.ts'
+import type { SkippedRecord, WebSocketFactory, WebSocketLike } from './subscribe.ts'
 import type {
   CommentRecord,
   ReactionRecord,
@@ -58,7 +58,7 @@ import { subscribeJetstream } from './subscribe.ts'
 import { TANGLED_WEB } from './web.ts'
 import { createTangledWebhooks, tangledWebhooks } from './webhooks.ts'
 
-export type { WebSocketFactory, WebSocketLike } from './subscribe.ts'
+export type { SkippedRecord, WebSocketFactory, WebSocketLike } from './subscribe.ts'
 
 /**
  * Credentials for writing records. Reads are public and need none.
@@ -98,6 +98,11 @@ export interface TangledOptions extends ForgeOptionsBase {
   jetstreamUrl?: string
   /** Defaults to the global `WebSocket`. */
   webSocket?: WebSocketFactory
+  /**
+   * Called for each record that `sources.stream()` skips because it can't be translated into an event. Throw from it to
+   * end the stream before the record instead.
+   */
+  onSkippedRecord?: (skipped: SkippedRecord) => void
   /**
    * Base URL of a service implementing the experimental
    * `org.tangled.temp.notification.*` lexicons (Tangled's deliberi). Its
@@ -854,6 +859,7 @@ const TANGLED: ProviderDefinition<TangledOptions, undefined, true> = {
           collections: THREAD_COLLECTIONS,
           createWebSocket,
           toEvent: toStreamEvent,
+          onSkippedRecord: options.onSkippedRecord,
           context,
         })),
       },

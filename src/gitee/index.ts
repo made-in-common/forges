@@ -814,7 +814,13 @@ function setupGitee({ options, instance, origin: context, fetcher, baseUrl }: Pr
           }
           return undefined
         }
-        return (await releasesPage(repo, { perPage: 20, signal: options?.signal })).items.find(release => !release.isPrerelease)
+        // Gitee lists releases oldest first by default.
+        for await (const raw of iteratePages<GiteeRelease, PageOptions>(page => numberedPage<GiteeRelease>(`${repoPath(repo)}/releases`, { direction: 'desc' }, page), { perPage: 100, signal: options?.signal })) {
+          if (!raw.prerelease) {
+            return toRelease(repo, raw)
+          }
+        }
+        return undefined
       }),
     },
     threads: {

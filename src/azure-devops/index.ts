@@ -627,22 +627,23 @@ function setupAzure({ options, instance, origin: context, fetcher, baseUrl }: Pr
   async function setPullLabels(ref: ResolvedThreadRef, labels: string[], signal?: AbortSignal): Promise<Label[]> {
     const { data } = await fetcher.json<{ value: Array<{ id: string, name: string }> }>(`${pullPath(ref)}/labels`, { signal })
     const current = data.value.map(label => label.name)
-    for (const label of data.value.filter(item => !labels.includes(item.name))) {
-      await fetcher.raw(`${pullPath(ref)}/labels/${enc(label.id)}`, { method: 'DELETE', signal })
-    }
-    const kept = data.value.filter(item => labels.includes(item.name)).map(item => ({ name: item.name }))
-    const added: Label[] = []
+    const added: Array<{ id: string, name: string }> = []
     for (const name of labels.filter(item => !current.includes(item))) {
-      added.push({ name: (await fetcher.json<{ name: string }>(`${pullPath(ref)}/labels`, {
+      added.push((await fetcher.json<{ id: string, name: string }>(`${pullPath(ref)}/labels`, {
         method: 'POST',
         json: { name },
         signal,
-      })).data.name })
+      })).data)
+    }
+    // Deletes go last, so a refused add leaves the old labels in place.
+    // An add may resolve to a label already there, such as one in another case, which must stay.
+    for (const label of data.value.filter(item => !labels.includes(item.name) && !added.some(({ id }) => id === item.id))) {
+      await fetcher.raw(`${pullPath(ref)}/labels/${enc(label.id)}`, { method: 'DELETE', signal })
     }
     return [
-      ...kept,
+      ...data.value.filter(item => labels.includes(item.name)),
       ...added,
-    ]
+    ].map(({ name }) => ({ name }))
   }
 
   function splitCommentId(ref: CommentRef): { thread: string, comment: string } {

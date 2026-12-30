@@ -394,6 +394,12 @@ describe('maxRetryWait', () => {
       sent: 1,
     },
     {
+      maxRetryWait: 120_000,
+      retryAfter: '90',
+      slept: 90_000,
+      sent: 2,
+    },
+    {
       maxRetryWait: undefined,
       retryAfter: '60',
       slept: 60_000,

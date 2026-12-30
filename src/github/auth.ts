@@ -42,7 +42,7 @@ export function tokenKindOf(auth: GitHubTokenAuth, token: string | undefined = t
     : TOKEN_PREFIXES.find(([prefix]) => token.startsWith(prefix))?.[1])
 }
 
-export type AuthContext = Pick<FetcherOptions, 'baseUrl' | 'fetch' | 'timeout' | 'headers' | 'maxRetryWait' | 'onRetry' | 'onRateLimit'>
+export type AuthContext = Pick<FetcherOptions, 'baseUrl' | 'fetch' | 'timeout' | 'maxResponseBytes' | 'headers' | 'maxRetryWait' | 'onRetry' | 'onRateLimit'>
 
 /**
  * App-level credential state, shared with the per-installation providers

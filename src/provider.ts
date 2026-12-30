@@ -168,6 +168,11 @@ export interface ForgeOptionsBase {
    * @default 30000
    */
   timeout?: number
+  /**
+   * The largest response body to read into memory, in bytes after decompression. A larger one rejects with
+   * `ResponseTooLargeError`. Bodies returned as a stream have no limit. Without this option, no body has one.
+   */
+  maxResponseBytes?: number
   /** Shared secret used to verify inbound webhook deliveries. */
   webhookSecret?: string
   /**

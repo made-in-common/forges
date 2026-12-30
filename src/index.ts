@@ -25,6 +25,7 @@ export {
   NotFoundError,
   RateLimitedError,
   ReadOnlyError,
+  ResponseTooLargeError,
   StreamClosedError,
   TokenRevokedError,
   UnknownForgeError,

@@ -1,7 +1,7 @@
 import type { ForgeErrorContext } from './errors.ts'
 import type { BaseOptions, Cursor, RateLimit } from './model.ts'
 import { assertPublicHostname } from 'forges/internal/dns'
-import { AuthenticationRequiredError, ForbiddenError, forbiddenReason, ForgeApiError, ForgeNetworkError, ForgeTimeoutError, InsufficientScopeError, isSecondaryRateLimit, NotFoundError, RateLimitedError, TokenRevokedError } from './errors.ts'
+import { AuthenticationRequiredError, ForbiddenError, forbiddenReason, ForgeApiError, ForgeNetworkError, ForgeTimeoutError, InsufficientScopeError, isSecondaryRateLimit, NotFoundError, RateLimitedError, ResponseTooLargeError, TokenRevokedError } from './errors.ts'
 import { publicHttpsUrl } from './public-url.ts'
 
 /** The subset of `fetch` that forges needs, so a test or a runtime without a global `fetch` can supply its own. */
@@ -17,6 +17,12 @@ export interface FetcherOptions {
    * @default 30000
    */
   timeout?: number
+  /**
+   * The largest response body to read, in bytes after decompression. A larger one rejects with
+   * `ResponseTooLargeError`, or with the usual error and an empty `body` when the status is an error. A successful
+   * {@link Fetcher.stream} has no limit. Without this option, no body has one.
+   */
+  maxResponseBytes?: number
   /** Default headers, sent only to the API origin. */
   headers?: Record<string, string>
   /** Credentials resolved before each API-origin request. */
@@ -470,6 +476,23 @@ export function abortable<T>(promise: Promise<T>, signal: AbortSignal | undefine
   })
 }
 
+/** Fails `body` with {@link ResponseTooLargeError} once more than `limit` bytes arrive, which also cancels its source. */
+export function limitBody(body: ReadableStream<Uint8Array>, limit: number | undefined, context?: ForgeErrorContext): ReadableStream<Uint8Array> {
+  if (limit === undefined) {
+    return body
+  }
+  let size = 0
+  return body.pipeThrough(new TransformStream<Uint8Array, Uint8Array>({
+    transform(chunk, controller) {
+      size += chunk.byteLength
+      if (size > limit) {
+        throw new ResponseTooLargeError(`Response body is larger than ${limit} bytes`, limit, context)
+      }
+      controller.enqueue(chunk)
+    },
+  }))
+}
+
 /**
  * Creates a fetcher for one forge API.
  * @param options The base URL and the credentials, timeout and error context of every request.
@@ -717,11 +740,21 @@ export function createFetcher(options: FetcherOptions): Fetcher {
       }
       return send(next.toString(), nextOptions, attempt, authenticated && sameOrigin, download, redirects + 1, streaming)
     }
+    // A successful stream is handed to the caller unread; an error body is always read here.
+    if (response.body && options.maxResponseBytes !== undefined && !(streaming && response.ok)) {
+      response = new Response(limitBody(response.body, options.maxResponseBytes, requestContext) as ReadableStream<Uint8Array<ArrayBuffer>>, response)
+    }
     if (response.ok || response.status === 304 || (options_.redirect === 'manual' && (response.type === 'opaqueredirect' || (response.status >= 300 && response.status < 400)))) {
       return response
     }
 
-    const text = await response.text()
+    // The status says more than the size, and callers and the retry below depend on it.
+    const text = await response.text().catch((error: unknown) => {
+      if (error instanceof ResponseTooLargeError) {
+        return ''
+      }
+      throw error
+    })
     const body = text.slice(0, BODY_EXCERPT_LENGTH)
     const context = requestContext
     const targetName = untrusted ? 'an untrusted upstream' : url

@@ -4004,6 +4004,38 @@ describe('github normalisers', () => {
       ...originsIn(normalised),
     ]).toEqual(['gitbucket git.example.com'])
   })
+
+  it.each([
+    [
+      'closed without merging',
+      { state: 'closed', merged: false, merged_at: null },
+      undefined,
+    ],
+    [
+      'merged',
+      { state: 'closed', merged: true, merged_at: '2026-01-02T00:00:00Z' },
+      'abc',
+    ],
+  ])('report the merge commit of a pull request only once it is merged: %s', (_, state, expected) => {
+    const raw = {
+      ...body('thread-pull-42'),
+      ...state,
+      merge_commit_sha: 'abc',
+    }
+    const [event] = translateGitHubWebhook(origin, {
+      headers: { 'x-github-event': 'pull_request', 'x-github-delivery': 'id' },
+      body: JSON.stringify({
+        action: 'edited',
+        repository: body('repo-acme-widgets'),
+        pull_request: raw,
+      }),
+    })
+
+    for (const branches of [toThread(ref, raw).branches, event!.threadSnapshot!.branches]) {
+      expect(branches!.head.sha).toBe(HEAD)
+      expect(branches!.mergeCommitSha).toBe(expected)
+    }
+  })
 })
 
 describe('github data residency', () => {

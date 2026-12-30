@@ -2906,6 +2906,37 @@ describe('github contents', () => {
     expect(pages.splice(0)).toEqual(['null:null'])
   })
 
+  it('reads the pages of a long comparison a few at a time', async () => {
+    const total = 1000
+    let inFlight = 0
+    let peak = 0
+    const provider = github({
+      auth: { type: 'token', token: 't' },
+      fetch: async (input) => {
+        const page = Number(new URL(String(input)).searchParams.get('page') ?? 1)
+        peak = Math.max(peak, ++inFlight)
+        // Even pages respond first, so the order of the commits can't come from the order of the responses.
+        await new Promise(resolve => setTimeout(resolve, 1 + page % 2 * 4))
+        inFlight--
+        return Response.json({
+          total_commits: total,
+          ahead_by: total,
+          behind_by: 0,
+          commits: Array.from({ length: 100 }, (_, index) => ({
+            sha: String((page - 1) * 100 + index + 1),
+            commit: { message: 'commit' },
+          })),
+          files: [],
+        })
+      },
+    })
+
+    const { commits } = await provider.contents.compare(repo, 'v1.0.0', 'main', { commitLimit: 800 })
+
+    expect(commits.map(commit => commit.sha)).toEqual(Array.from({ length: 800 }, (_, index) => String(total - index)))
+    expect(peak).toBe(4)
+  })
+
   it('resolves a sha without a request and a branch with one', async () => {
     const { provider, calls } = tokenProvider()
 

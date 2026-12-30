@@ -2050,12 +2050,12 @@ function setupGitHub(ctx: GitHubContext, profile: GitHubProfile): GitHubSpec {
     if (limit !== undefined && perPage !== undefined && total !== undefined && total > commits.length) {
       const first = Math.floor(Math.max(0, total - limit) / perPage) + 1
       const pages = Array.from({ length: Math.ceil(total / perPage) - first + 1 }, (_, index) => first + index)
-      commits = (await Promise.all(pages.map(async page => page === 1
+      commits = (await mapConcurrent(pages, 4, async page => page === 1
         ? commits
         : (await fetcher.json<GitHubComparison>(path, {
             query: { per_page: perPage, page },
             signal: options.signal,
-          })).data.commits ?? []))).flat()
+          })).data.commits ?? [])).flat()
     }
     return {
       base,

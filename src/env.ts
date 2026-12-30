@@ -96,6 +96,8 @@ export interface FromEnvOptions {
    * @default 60000
    */
   maxRetryWait?: number
+  /** Passed to every provider: the largest response body to read into memory, in bytes after decompression. */
+  maxResponseBytes?: number
 }
 
 /**
@@ -138,6 +140,7 @@ function fromFields(kind: typeof KINDS[number], suffix: string, fields: Partial<
       ? { fetch: options.fetch }
       : {},
     maxRetryWait: options.maxRetryWait,
+    maxResponseBytes: options.maxResponseBytes,
     ...fields.BASE_URL
       ? { baseUrl: fields.BASE_URL }
       : {},

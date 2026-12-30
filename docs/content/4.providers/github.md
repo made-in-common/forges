@@ -185,7 +185,7 @@ On github.com, `contents.getFile()` with `metadata: false` reads the file from `
 
 ## Comparisons
 
-Without `commitLimit`, `contents.compare()` returns the newest 250 commits of the comparison. GitHub pages a comparison from its oldest commit, so with `commitLimit`, the provider reads the first page, and then the last pages, which hold the newest commits. Each page holds `commitLimit` commits, up to 100. A comparison that fits on the first page takes one request. GitHub always sends the changed files with the first page, up to 300 of them, so `files: false` leaves them out of the result but not out of the response.
+Without `commitLimit`, `contents.compare()` returns the newest 250 commits of the comparison. GitHub pages a comparison from its oldest commit, so with `commitLimit`, the provider reads the first page, and then the last pages, which hold the newest commits. Each page holds `commitLimit` commits, up to 100. A comparison that fits on the first page takes one request. github.com pages through no more than the newest 10,000 commits, so even the largest `commitLimit` takes at most 100 requests. GitHub always sends the changed files with the first page, up to 300 of them, so `files: false` leaves them out of the result but not out of the response.
 
 ## Committing files
 
@@ -255,7 +255,7 @@ const Stars = graphql(`
   }
 `)
 
-const { repository } = await forge.graphql(Stars, { owner: 'danielroe', name: 'forges' })
+const { repository } = await forge.graphql(Stars, { owner: 'made-in-common', name: 'forges' })
 ```
 
 A read-only provider runs queries and rejects mutations with `ReadOnlyError`. GitHub's GraphQL API needs a credential, so an anonymous provider can't use it. Accounts in the data model carry the numeric ID, which GraphQL calls `databaseId`, so select that field to compare them with your results.

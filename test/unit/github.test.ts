@@ -2906,6 +2906,37 @@ describe('github contents', () => {
     expect(pages.splice(0)).toEqual(['null:null'])
   })
 
+  it('reads the pages of a long comparison a few at a time', async () => {
+    const total = 1000
+    let inFlight = 0
+    let peak = 0
+    const provider = github({
+      auth: { type: 'token', token: 't' },
+      fetch: async (input) => {
+        const page = Number(new URL(String(input)).searchParams.get('page') ?? 1)
+        peak = Math.max(peak, ++inFlight)
+        // Even pages respond first, so the order of the commits can't come from the order of the responses.
+        await new Promise(resolve => setTimeout(resolve, 1 + page % 2 * 4))
+        inFlight--
+        return Response.json({
+          total_commits: total,
+          ahead_by: total,
+          behind_by: 0,
+          commits: Array.from({ length: 100 }, (_, index) => ({
+            sha: String((page - 1) * 100 + index + 1),
+            commit: { message: 'commit' },
+          })),
+          files: [],
+        })
+      },
+    })
+
+    const { commits } = await provider.contents.compare(repo, 'v1.0.0', 'main', { commitLimit: 800 })
+
+    expect(commits.map(commit => commit.sha)).toEqual(Array.from({ length: 800 }, (_, index) => String(total - index)))
+    expect(peak).toBe(4)
+  })
+
   it('resolves a sha without a request and a branch with one', async () => {
     const { provider, calls } = tokenProvider()
 
@@ -3431,6 +3462,65 @@ describe('github checks, releases and security alerts', () => {
     expect(result?.ok && result.thread).toMatchObject({ authorAssociation: 'first_time_contributor', authorAssociationRaw: 'FIRST_TIME_CONTRIBUTOR' })
   })
 
+  it('reads batches of threads four at a time and returns them in input order', async () => {
+    const refs = Array.from({ length: 100 }, (_, index): ThreadRef => ({
+      ...pull,
+      number: String(index + 1),
+    }))
+    let requests = 0
+    let inFlight = 0
+    let mostInFlight = 0
+    const provider = github({
+      auth: { type: 'token', token: 't' },
+      fetch: async (_url, init) => {
+        const { variables } = JSON.parse(String(init?.body)) as { variables: Record<string, number> }
+        mostInFlight = Math.max(mostInFlight, ++inFlight)
+        // Earlier batches answer later, so that order cannot come from arrival.
+        await new Promise(resolve => setTimeout(resolve, 50 - 10 * requests++))
+        inFlight--
+        return Response.json({
+          data: Object.fromEntries(Array.from({ length: 20 }, (_, index) => [
+            `t${index}`,
+            {
+              issueOrPullRequest: { __typename: 'PullRequest', title: `Pull ${variables[`k${index}`]}`, state: 'OPEN' },
+            },
+          ])),
+        })
+      },
+    })
+    const results = await provider.threads.getMany(refs)
+
+    expect(results.map(result => result.ok && result.thread.title)).toEqual(refs.map(ref => `Pull ${ref.number}`))
+    expect(requests).toBe(5)
+    expect(mostInFlight).toBe(4)
+  })
+
+  it('rejects when one batch of threads is rate limited, and starts no further batches', async () => {
+    const refs = Array.from({ length: 120 }, (_, index): ThreadRef => ({
+      ...pull,
+      number: String(index + 1),
+    }))
+    let requests = 0
+    const provider = github({
+      auth: { type: 'token', token: 't' },
+      fetch: async () => {
+        const limited = ++requests === 2
+        await new Promise(resolve => setTimeout(resolve, limited ? 0 : 20))
+        return Response.json(limited
+          ? {
+              errors: [
+                { type: 'RATE_LIMITED', message: 'API rate limit exceeded for user ID 1.' },
+              ],
+            }
+          : { data: {} })
+      },
+    })
+
+    await expect(provider.threads.getMany(refs)).rejects.toMatchObject({ name: 'RateLimitedError' })
+    await new Promise(resolve => setTimeout(resolve, 40))
+    expect(requests).toBe(4)
+  })
+
   it('reports a token missing a GraphQL scope on every thread it could not read', async () => {
     const message = 'Your token has not been granted the required scopes to execute this query.'
     const provider = github({
@@ -3913,6 +4003,38 @@ describe('github normalisers', () => {
     expect([
       ...originsIn(normalised),
     ]).toEqual(['gitbucket git.example.com'])
+  })
+
+  it.each([
+    [
+      'closed without merging',
+      { state: 'closed', merged: false, merged_at: null },
+      undefined,
+    ],
+    [
+      'merged',
+      { state: 'closed', merged: true, merged_at: '2026-01-02T00:00:00Z' },
+      'abc',
+    ],
+  ])('report the merge commit of a pull request only once it is merged: %s', (_, state, expected) => {
+    const raw = {
+      ...body('thread-pull-42'),
+      ...state,
+      merge_commit_sha: 'abc',
+    }
+    const [event] = translateGitHubWebhook(origin, {
+      headers: { 'x-github-event': 'pull_request', 'x-github-delivery': 'id' },
+      body: JSON.stringify({
+        action: 'edited',
+        repository: body('repo-acme-widgets'),
+        pull_request: raw,
+      }),
+    })
+
+    for (const branches of [toThread(ref, raw).branches, event!.threadSnapshot!.branches]) {
+      expect(branches!.head.sha).toBe(HEAD)
+      expect(branches!.mergeCommitSha).toBe(expected)
+    }
   })
 })
 

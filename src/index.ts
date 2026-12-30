@@ -25,6 +25,7 @@ export {
   NotFoundError,
   RateLimitedError,
   ReadOnlyError,
+  ResponseTooLargeError,
   StreamClosedError,
   TokenRevokedError,
   UnknownForgeError,
@@ -260,7 +261,7 @@ export type { SourcehutAuth, SourcehutOptions } from './sourcehut/index.ts'
 export { can, support } from './supports.ts'
 export type { ForgeVerb } from './supports.ts'
 export { tangled } from './tangled/index.ts'
-export type { TangledAuth, TangledOptions, WebSocketFactory, WebSocketLike } from './tangled/index.ts'
+export type { SkippedRecord, TangledAuth, TangledOptions, WebSocketFactory, WebSocketLike } from './tangled/index.ts'
 export { upstream } from './upstream/index.ts'
 export type { UpstreamAuth, UpstreamOptions } from './upstream/index.ts'
 export type { ParsedForgeUrl, ParsedReference, ParseReferencesOptions, ReferenceOptions, RepoSection, UrlTarget } from './web.ts'

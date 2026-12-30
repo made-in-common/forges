@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const repository = 'danielroe/forges'
+const repository = 'made-in-common/forges'
 const { data: contributors } = await useFetch('/api/contributors', {
   default: () => [],
 })

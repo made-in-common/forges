@@ -339,8 +339,8 @@ describe('azure devops thread updates', () => {
 
     expect(calls.map(call => `${call.method} ${new URL(call.url).pathname.split('/pullRequests/')[1]}`)).toEqual([
       'GET 42/labels',
-      'DELETE 42/labels/l-1',
       'POST 42/labels',
+      'DELETE 42/labels/l-1',
       'PATCH 42',
     ])
     expect(JSON.parse(calls.at(-1)!.body!)).toEqual({ status: 'abandoned' })
@@ -387,7 +387,47 @@ describe('azure devops thread updates', () => {
       { name: 'ui' },
       { name: 'bug' },
     ])
-    expect(calls.map(call => `${call.method} ${new URL(call.url).pathname.split('/pullRequests/')[1]}`)).toEqual(['GET 42/labels', 'DELETE 42/labels/l-1', 'POST 42/labels'])
+    expect(calls.map(call => `${call.method} ${new URL(call.url).pathname.split('/pullRequests/')[1]}`)).toEqual(['GET 42/labels', 'POST 42/labels', 'DELETE 42/labels/l-1'])
+  })
+
+  it('keeps the old pull request labels when adding a new one is refused', async () => {
+    const { instance, calls } = provider({
+      [`GET ${A}/git/repositories/widgets/pullRequests/42/labels?api-version=7.1`]: {
+        status: 200,
+        body: {
+          value: [
+            { id: 'l-1', name: 'stale' },
+          ],
+        },
+      },
+      [`DELETE ${A}/git/repositories/widgets/pullRequests/42/labels/l-1?api-version=7.1`]: { status: 200, body: {} },
+      [`POST ${A}/git/repositories/widgets/pullRequests/42/labels?api-version=7.1`]: { status: 403, body: {} },
+    })
+
+    await expect(instance.threads.setLabels(pull, ['bug'])).rejects.toMatchObject({ status: 403 })
+    expect(calls.map(call => call.method)).toEqual(['GET', 'POST'])
+  })
+
+  it('keeps a pull request label that an add resolves to', async () => {
+    const { instance, calls } = provider({
+      [`GET ${A}/git/repositories/widgets/pullRequests/42/labels?api-version=7.1`]: {
+        status: 200,
+        body: {
+          value: [
+            { id: 'l-1', name: 'Bug' },
+          ],
+        },
+      },
+      [`POST ${A}/git/repositories/widgets/pullRequests/42/labels?api-version=7.1`]: {
+        status: 200,
+        body: { id: 'l-1', name: 'Bug' },
+      },
+    })
+
+    await expect(instance.threads.setLabels(pull, ['bug'])).resolves.toEqual([
+      { name: 'Bug' },
+    ])
+    expect(calls.map(call => call.method)).toEqual(['GET', 'POST'])
   })
 
   it('resolves a pull request state change with the pull request in the response', async () => {
@@ -551,5 +591,61 @@ describe('azure devops organisation teams', () => {
 
     expect(anonymous.can('orgs.teams')).toBe(false)
     expect(anonymous.can('orgs.teamMembers')).toBe(false)
+  })
+})
+
+describe('azure devops commits of files', () => {
+  it('returns the commit from the push, without a request after it', async () => {
+    const parent = 'a'.repeat(40)
+    const sha = 'b'.repeat(40)
+    const api = 'https://dev.azure.com/acme/Widgets/_apis/git/repositories/widgets'
+    const author = { name: 'Mona Lisa', email: 'octocat@example.com', date: '2026-01-02T03:04:05Z' }
+    const { instance, calls } = provider({
+      [`GET ${api}/items?scopePath=%2F&recursionLevel=oneLevel&versionDescriptor.version=${parent}&versionDescriptor.versionType=commit&api-version=7.1`]: {
+        status: 200,
+        body: { value: [] },
+      },
+      [`POST ${api}/pushes?api-version=7.1`]: {
+        status: 201,
+        body: {
+          commits: [
+            {
+              commitId: sha,
+              comment: 'docs: add readme',
+              author,
+              committer: author,
+              parents: [parent],
+            },
+          ],
+          repository: {
+            remoteUrl: 'https://acme@dev.azure.com/acme/Widgets/_git/widgets',
+            webUrl: 'https://dev.azure.com/acme/Widgets/_git/widgets',
+          },
+        },
+      },
+    })
+
+    const commit = await instance.contents.commitFiles(repo, {
+      branch: 'main',
+      expectedHead: parent,
+      message: 'docs: add readme',
+      changes: [
+        { path: 'README.md', content: '# widgets\n' },
+      ],
+    })
+
+    const signature = {
+      ...author,
+      date: new Date(author.date),
+    }
+    expect(commit).toMatchObject({
+      sha,
+      message: 'docs: add readme',
+      author: signature,
+      committer: signature,
+      parents: [parent],
+      url: `https://dev.azure.com/acme/Widgets/_git/widgets/commit/${sha}`,
+    })
+    expect(calls.map(call => call.method)).toEqual(['GET', 'POST'])
   })
 })

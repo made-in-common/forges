@@ -11,7 +11,7 @@ export default defineAppConfig({
       price: 0,
       priceCurrency: 'USD',
       sameAs: [
-        'https://github.com/danielroe/forges',
+        'https://github.com/made-in-common/forges',
         'https://www.npmjs.com/package/forges',
         'https://npmx.dev/package/forges',
       ],
@@ -21,7 +21,7 @@ export default defineAppConfig({
     title: 'forges',
   },
   github: {
-    url: 'https://github.com/danielroe/forges',
+    url: 'https://github.com/made-in-common/forges',
     branch: 'main',
     rootDir: 'docs',
   },
@@ -31,7 +31,7 @@ export default defineAppConfig({
         {
           icon: 'i-simple-icons-github',
           label: 'GitHub repository',
-          to: 'https://github.com/danielroe/forges',
+          to: 'https://github.com/made-in-common/forges',
           target: '_blank',
         },
         {

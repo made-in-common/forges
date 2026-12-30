@@ -154,7 +154,7 @@ import { perKind, supportOnly, verb } from '../define.ts'
 import { AuthenticationRequiredError, BranchMovedError, ForbiddenError, ForgeApiError, ForgeError, ForgeTimeoutError, InsufficientScopeError, MergeBlockedError, MergeConflictError, NotFoundError, RateLimitedError, ReadOnlyError, soleMergeMethod, toMergeError, UnsupportedOperationError } from '../errors.ts'
 import { anySignal, sleep } from '../fetch.ts'
 import { isNamespaceRef, isResolvedThread, reactionContent } from '../model.ts'
-import { actorLogin, createListing, degradesToWarning, forgeIterable, getManyConcurrently, hostOf, isFirstPage, iteratePages, memo, milestoneId, phased, rateLimitPart, requireIssueOrPull, requireThread, resolveToken, summariseChecks, teamOrg, toDate, toPage, toWarning, versionAtLeast } from '../utils.ts'
+import { actorLogin, createListing, degradesToWarning, forgeIterable, getManyConcurrently, hostOf, isFirstPage, iteratePages, mapConcurrent, memo, milestoneId, phased, rateLimitPart, requireIssueOrPull, requireThread, resolveToken, summariseChecks, teamOrg, toDate, toPage, toWarning, versionAtLeast } from '../utils.ts'
 import { nativeEventsFor } from '../webhooks.ts'
 import { createAppCredentials, createAuthHeaders, tokenKindOf } from './auth.ts'
 import { createGraphQLClient, graphqlError, graphqlOperations, graphqlUrl } from './graphql-client.ts'
@@ -650,8 +650,11 @@ function setupGitHub(ctx: GitHubContext, profile: GitHubProfile): GitHubSpec {
       return results
     }
     const g = await import('./graphql.ts')
+    const chunks: Array<typeof batchable> = []
     for (let start = 0; start < batchable.length; start += GRAPHQL_BATCH) {
-      const chunk = batchable.slice(start, start + GRAPHQL_BATCH)
+      chunks.push(batchable.slice(start, start + GRAPHQL_BATCH))
+    }
+    await mapConcurrent(chunks, 4, async (chunk) => {
       const { query, variables } = g.threadsBatchQuery(chunk.map(item => item.ref))
       const url = graphqlUrl(baseUrl)
       const { data, response } = await fetcher.json<{ data?: ThreadsBatchResult, errors?: Array<{ message: string, type?: string, path?: Array<string | number> }> }>(url, {
@@ -708,7 +711,7 @@ function setupGitHub(ctx: GitHubContext, profile: GitHubProfile): GitHubSpec {
             : g.toGraphQLThread(ref, issueOrPullRequest!),
         }
       })
-    }
+    })
     return results
   }
 
@@ -2047,12 +2050,12 @@ function setupGitHub(ctx: GitHubContext, profile: GitHubProfile): GitHubSpec {
     if (limit !== undefined && perPage !== undefined && total !== undefined && total > commits.length) {
       const first = Math.floor(Math.max(0, total - limit) / perPage) + 1
       const pages = Array.from({ length: Math.ceil(total / perPage) - first + 1 }, (_, index) => first + index)
-      commits = (await Promise.all(pages.map(async page => page === 1
+      commits = (await mapConcurrent(pages, 4, async page => page === 1
         ? commits
         : (await fetcher.json<GitHubComparison>(path, {
             query: { per_page: perPage, page },
             signal: options.signal,
-          })).data.commits ?? []))).flat()
+          })).data.commits ?? [])).flat()
     }
     return {
       base,
@@ -3307,6 +3310,8 @@ export function githubDefinition(profile: GitHubProfile): ProviderDefinition<Git
         baseUrl,
         fetch: options.fetch,
         timeout: options.timeout,
+        maxRetryWait: options.maxRetryWait,
+        maxResponseBytes: options.maxResponseBytes,
         onRetry: options.onRetry,
         onRateLimit: options.onRateLimit,
         headers,

@@ -1,6 +1,6 @@
 import type { CapabilityPath } from './capability-table.ts'
 import type { Fetcher, FetcherOptions } from './fetch.ts'
-import type { BaseOptions, Check, CiJobRef, CiRunQuery, Comment, CommentRef, CommitCommentRef, CommitFilesInput, CompareOptions, Comparison, Cursor, DownloadAssetOptions, EventFeedOptions, ForgeEventInput, ForgeInstance, ForgeKind, ForkOptions, Installation, ListOptions, Notification, NotificationListOptions, OwnerRepoQuery, Page, RateLimit, ReleaseAssetRef, Repo, RepoInput, RepoRef, ReviewRef, ReviewThread, ReviewThreadListOptions, SecurityAlertKind, SecurityAlertListOptions, Support, TextLimits, ThreadKind, ThreadQuery, ThreadRef, WebhookEventType } from './model.ts'
+import type { BaseOptions, Check, CiJobRef, CiRunQuery, Comment, CommentRef, CommitCommentRef, CommitFilesInput, CompareOptions, Comparison, Cursor, DownloadAssetOptions, EventFeedOptions, ForgeEventInput, ForgeInstance, ForgeKind, ForkOptions, Installation, ListOptions, Notification, NotificationListOptions, OwnerRepoQuery, Page, RateLimit, ReleaseAssetRef, Repo, RepoInput, RepoRef, ReviewRef, ReviewThread, ReviewThreadListOptions, SecurityAlertKind, SecurityAlertListOptions, Support, TextLimits, ThreadKind, ThreadQuery, ThreadRef, ThreadUpdate, WebhookEventType } from './model.ts'
 import type {
   AuthKind,
   ChecksApi,
@@ -694,6 +694,7 @@ function createProvider<TOptions extends ForgeOptionsBase, TState, HasWeb extend
   const declaredInstallations = spec.installations
   const installationsSupported = () => Boolean(declaredInstallations?.run && !isUnsupported(resolve(declaredInstallations.support, env)))
 
+  const updateThread = kindGate('threads.update', spec.threads.update?.kinds, spec.threads.update?.run)
   const listThreads = kindGate('threads.list', spec.threads.listPage.kinds, spec.threads.listPage.run)
   const listOwnerRepos = gate('repos.byOwner', spec.repos.byOwnerPage?.support, spec.repos.byOwnerPage?.run)
   const listRuns = gate('ci.runs', spec.ci?.runsPage?.support, spec.ci?.runsPage?.run)
@@ -739,6 +740,12 @@ function createProvider<TOptions extends ForgeOptionsBase, TState, HasWeb extend
     'search.reposPage': search('reposPage'),
     'search.commitsPage': search('commitsPage'),
     'search.codePage': search('codePage'),
+    'threads.update': async (ref: ThreadRef, input: ThreadUpdate, options?: BaseOptions) => {
+      if (input.base !== undefined && ref.kind !== 'pull_request') {
+        throw new UnsupportedOperationError('Only pull requests have a base branch', origin)
+      }
+      return updateThread(ref, input, options)
+    },
     'threads.listPage': async (repo: RepoRef, given: ThreadQuery = {}) => {
       if (given.state === 'merged' && given.kind && given.kind !== 'pull_request') {
         return { items: [] }

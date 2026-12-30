@@ -316,6 +316,15 @@ describe('azure devops thread updates', () => {
     ])
   })
 
+  it('retargets a pull request with a full branch ref', async () => {
+    const { instance, calls } = provider()
+
+    await instance.threads.update(pull, { base: 'release/v1' })
+
+    expect(calls.map(call => call.method)).toEqual(['PATCH'])
+    expect(JSON.parse(calls[0]!.body!)).toEqual({ targetRefName: 'refs/heads/release/v1' })
+  })
+
   it('moves pull request labels before the edit that abandons it', async () => {
     const { instance, calls } = provider({
       [`GET ${A}/git/repositories/widgets/pullRequests/42/labels?api-version=7.1`]: {

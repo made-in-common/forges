@@ -1594,6 +1594,7 @@ describe('gitlab thread updates', () => {
   it('reopens, relabels and reassigns a merge request in one request', async () => {
     const { instance, calls } = provider()
     await instance.threads.update(mr, {
+      base: 'main',
       title: 'Retry uploads',
       state: 'open',
       labels: ['bug', 'ui'],
@@ -1610,6 +1611,7 @@ describe('gitlab thread updates', () => {
 
     expect(calls.map(call => `${call.method} ${call.url}`)).toEqual([`PUT ${P}/merge_requests/23`])
     expect(JSON.parse(calls[0]!.body!)).toEqual({
+      target_branch: 'main',
       title: 'Retry uploads',
       state_event: 'reopen',
       labels: 'bug,ui',

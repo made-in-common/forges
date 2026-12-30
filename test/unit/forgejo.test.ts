@@ -1644,6 +1644,7 @@ describe('forgejo thread updates', () => {
       },
     })
     await instance.threads.update(thread('pull_request', '7'), {
+      base: 'main',
       state: 'closed',
       labels: ['bug', 'ui'],
       assignees: ['jane'],
@@ -1651,6 +1652,7 @@ describe('forgejo thread updates', () => {
 
     expect(writes(calls).map(call => `${call.method} ${call.url}`)).toEqual(['PATCH https://codeberg.org/api/v1/repos/acme/widgets/pulls/7'])
     expect(JSON.parse(calls.at(-1)!.body!)).toEqual({
+      base: 'main',
       state: 'closed',
       labels: [3, 5],
       assignees: ['jane'],

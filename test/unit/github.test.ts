@@ -596,6 +596,52 @@ describe('github thread updates', () => {
     expect(thread.ref.kind).toBe('pull_request')
   })
 
+  it('retargets a pull request in one request', async () => {
+    const { provider, calls } = tokenProvider()
+    await provider.threads.update(pull, { base: 'main' })
+
+    expect(calls.map(call => `${call.method} ${call.url}`)).toEqual(['PATCH https://api.github.com/repos/acme/widgets/pulls/42'])
+    expect(JSON.parse(calls[0]!.body!)).toEqual({ base: 'main' })
+  })
+
+  it('changes the base on the pull request and labels on the issue', async () => {
+    const { provider, calls } = tokenProvider({
+      'PATCH https://api.github.com/repos/acme/widgets/pulls/42': {
+        status: 200,
+        body: {
+          number: 42,
+          state: 'open',
+          base: { ref: 'main' },
+          head: { ref: 'topic' },
+        },
+      },
+    })
+    const thread = await provider.threads.update(pull, { base: 'main', labels: [] })
+
+    expect(calls.map(call => call.method)).toEqual(['PATCH', 'PATCH'])
+    expect(calls.map(call => [
+      new URL(call.url).pathname,
+      JSON.parse(call.body!),
+    ])).toEqual([
+      [
+        '/repos/acme/widgets/issues/42',
+        { labels: [] },
+      ],
+      [
+        '/repos/acme/widgets/pulls/42',
+        { base: 'main' },
+      ],
+    ])
+    expect(thread.branches?.base.ref).toBe('main')
+  })
+
+  it('refuses a base on an issue before editing it', async () => {
+    const { provider, calls } = tokenProvider()
+
+    await expect(provider.threads.update({ ...pull, kind: 'issue' }, { title: 'New', base: 'main' })).rejects.toBeInstanceOf(UnsupportedOperationError)
+    expect(calls).toEqual([])
+  })
+
   it('lists comments since a time when upserting a comment with since', async () => {
     const marked = {
       id: 7,

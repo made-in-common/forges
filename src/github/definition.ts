@@ -3050,7 +3050,7 @@ function setupGitHub(ctx: GitHubContext, profile: GitHubProfile): GitHubSpec {
         })
         return toThread(ref, { ...pull, labels: issue.labels, assignees: issue.assignees })
       }),
-      /** The pulls endpoint takes no labels or assignees, so a pull request with them is edited as an issue. */
+      /** Only the issues endpoint takes labels and assignees, and only the pulls endpoint takes a base. */
       update: perKind({ issue: true, pull_request: true, discussion: true }, async (thread, input, options) => {
         const ref = requireThread(thread, context)
         if (ref.kind === 'discussion') {
@@ -3066,16 +3066,24 @@ function setupGitHub(ctx: GitHubContext, profile: GitHubProfile): GitHubSpec {
           return (await import('./graphql.ts')).toDiscussionThread(ref, data.updateDiscussion.discussion)
         }
         const target = requireIssueOrPull(ref, context, 'update')
+        const issue = {
+          labels: input.labels,
+          assignees: input.assignees?.map(actorLogin),
+        }
         const json = {
           title: input.title,
           body: input.body,
           state: input.state,
-          labels: input.labels,
-          assignees: input.assignees?.map(actorLogin),
+          ...input.base === undefined
+            ? issue
+            : { base: input.base },
         }
         if (target.kind === 'pull_request' && (input.labels || input.assignees)) {
-          await issuePatch(target, json, 'update', options?.signal)
-          return toThread(target, (await fetcher.json<GitHubIssue>(threadPath(target), { signal: options?.signal })).data)
+          if (input.base === undefined) {
+            await issuePatch(target, json, 'update', options?.signal)
+            return toThread(target, (await fetcher.json<GitHubIssue>(threadPath(target), { signal: options?.signal })).data)
+          }
+          await issuePatch(target, issue, 'update', options?.signal)
         }
         const { data } = await fetcher.json<GitHubIssue>(threadPath(target), { method: 'PATCH', json, signal: options?.signal })
         return toThread(target, data)

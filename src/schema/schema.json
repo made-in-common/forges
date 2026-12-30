@@ -3536,7 +3536,7 @@
       }
     },
     "threads.update": {
-      "summary": "Changes the title, body, state, labels or assignees of a thread. Fields left out stay as they are.\nThis is one request where the forge accepts every field together. Elsewhere it makes the same calls as\n`close()`, `setLabels()` and `setAssignees()`, so a failed call can leave earlier fields changed.\nA field the forge cannot set on this kind of thread throws `UnsupportedOperationError` before anything is written.",
+      "summary": "Changes the title, body, state, labels or assignees of a thread, or the base branch of a pull request.\nFields left out stay as they are.\nThis is one request where the forge accepts every field together. Elsewhere it makes the same calls as\n`close()`, `setLabels()` and `setAssignees()`, so a failed call can leave earlier fields changed.\nA field the forge cannot set on this kind of thread throws `UnsupportedOperationError` before anything is written.",
       "write": true,
       "account": false,
       "params": [
@@ -12421,6 +12421,10 @@
     "ThreadUpdate": {
       "type": "object",
       "properties": {
+        "base": {
+          "type": "string",
+          "description": "The new target branch of a pull request."
+        },
         "title": {
           "type": "string"
         },

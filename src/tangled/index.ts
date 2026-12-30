@@ -36,7 +36,7 @@ import {
   NotFoundError,
   UnsupportedOperationError,
 } from '../errors.ts'
-import { degradesToWarning, getManyConcurrently, mapConcurrent, mergeCommitMessage, requireThread } from '../utils.ts'
+import { degradesToWarning, getManyConcurrently, mapConcurrent, mergeCommitMessage, refuseBase, requireThread } from '../utils.ts'
 import { createAtprotoClient, parseAtUri } from './atproto.ts'
 import { endpointOrigin, xrpcUrl } from './endpoint.ts'
 import { accountFeedPage } from './feed.ts'
@@ -515,6 +515,7 @@ const TANGLED: ProviderDefinition<TangledOptions, undefined, true> = {
     }
 
     const update: ThreadsApi['update'] = async (thread, input, options) => {
+      refuseBase(input.base, context)
       const signal = options?.signal
       const assignees = input.assignees
         ? await Promise.all(input.assignees.map(assignee => didOf(assignee, signal)))

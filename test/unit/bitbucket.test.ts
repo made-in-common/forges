@@ -408,9 +408,14 @@ describe('bitbucket thread updates', () => {
     const thread = await bitbucket({
       auth: { type: 'token', token: 't' },
       fetch,
-    }).threads.update(pull, { title: 'Retry uploads', state: 'open' })
+    }).threads.update(pull, { base: 'main', state: 'open' })
 
     expect(calls.map(call => call.method)).toEqual(['GET', 'PUT'])
+    expect(JSON.parse(calls[1]!.body!)).toEqual({
+      destination: {
+        branch: { name: 'main' },
+      },
+    })
     expect(thread.state).toBe('open')
   })
 

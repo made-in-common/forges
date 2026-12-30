@@ -1022,20 +1022,29 @@ const BITBUCKET: ProviderDefinition<BitbucketOptions, undefined, true> = {
           if (input.assignees) {
             throw new UnsupportedOperationError('Bitbucket pull requests have no assignees', context)
           }
-          const edit = { title: input.title, description: input.body }
+          const edit = {
+            title: input.title,
+            description: input.body,
+            destination: input.base === undefined
+              ? undefined
+              : {
+                  branch: { name: input.base },
+                },
+          }
+          const edits = Object.values(edit).some(value => value !== undefined)
           if (input.state === 'open') {
             const { data } = await fetcher.json<BitbucketPullRequest>(threadPath(ref), { signal: options?.signal })
             if (data.state !== 'OPEN') {
               throw new UnsupportedOperationError(`Bitbucket cannot reopen a ${data.state.toLowerCase()} pull request`, context)
             }
-            if (input.title === undefined && input.body === undefined) {
+            if (!edits) {
               return toPullThread(ref, data)
             }
           }
           if (input.state !== 'closed') {
             return toPullThread(ref, (await fetcher.json<BitbucketPullRequest>(threadPath(ref), { method: 'PUT', json: edit, signal: options?.signal })).data)
           }
-          if (input.title !== undefined || input.body !== undefined) {
+          if (edits) {
             await fetcher.raw(threadPath(ref), { method: 'PUT', json: edit, signal: options?.signal })
           }
           return toPullThread(ref, (await fetcher.json<BitbucketPullRequest>(`${threadPath(ref)}/decline`, { method: 'POST', signal: options?.signal })).data)

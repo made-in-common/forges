@@ -136,6 +136,21 @@ describe('fake forge', () => {
     ])
   })
 
+  it('keeps the new base when reading a pull request back', async () => {
+    const forge = fake({ seed })
+    const repo = {
+      forge: 'fake',
+      instance: 'fake.test',
+      owner: 'acme',
+      name: 'widgets',
+    }
+    const [pull] = (await forge.threads.list(repo, { kind: 'pull_request' }).page()).items
+
+    await forge.threads.update(pull!.ref, { base: 'release' })
+
+    expect((await forge.threads.get(pull!.ref)).branches?.base.ref).toBe('release')
+  })
+
   it('creates threads, merges pulls and reports checks', async () => {
     const forge = fake({ seed })
     const repo = {

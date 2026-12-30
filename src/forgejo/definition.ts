@@ -1477,6 +1477,7 @@ function setupForgejo({ options, origin, fetcher: baseFetcher, baseUrl }: Provid
           body: input.body,
           state: input.state,
           assignees: input.assignees?.map(actorLogin),
+          base: input.base,
           labels: pull ? labels : undefined,
         }
         const { data } = await fetcher.json<ForgejoIssue>(pull

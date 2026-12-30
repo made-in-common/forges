@@ -1906,7 +1906,10 @@ export function fake(options: FakeOptions = {}): FakeProvider {
         }),
         update: perKind(kinds('threads.update', WRITABLE), async (ref, input) => {
           const thread = threadState(ref).thread
-          if (input.title !== undefined || input.body !== undefined) {
+          if (input.title !== undefined || input.body !== undefined || input.base !== undefined) {
+            if (input.base !== undefined && thread.branches) {
+              thread.branches.base = { ref: input.base }
+            }
             thread.title = input.title ?? thread.title
             thread.body = input.body ?? thread.body
             record(by, ref, 'other', 'edited', 'edited the thread')

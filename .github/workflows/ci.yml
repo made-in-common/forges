@@ -98,6 +98,9 @@ jobs:
 
   links:
     runs-on: ubuntu-26.04-arm
+    # Usually takes 2 minutes, but lychee can back off for hours when a site-wide link keeps failing.
+    # See https://github.com/lycheeverse/lychee/issues/2390
+    timeout-minutes: 10
     env:
       # The link check doesn't need a deployable build.
       DOCS_TEST_ONLY_BUILD: '1'

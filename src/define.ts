@@ -591,6 +591,7 @@ function createProvider<TOptions extends ForgeOptionsBase, TState, HasWeb extend
   const makeFetcher = (overrides: Partial<FetcherOptions> & { baseUrl: string }) => createFetcher({
     fetch: options.fetch,
     timeout: options.timeout,
+    maxRetryWait: options.maxRetryWait,
     onRetry: options.onRetry,
     onRateLimit: 'authHeaders' in overrides || authHeaders
       ? options.onRateLimit

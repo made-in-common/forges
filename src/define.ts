@@ -741,7 +741,7 @@ function createProvider<TOptions extends ForgeOptionsBase, TState, HasWeb extend
     'search.commitsPage': search('commitsPage'),
     'search.codePage': search('codePage'),
     'threads.update': async (ref: ThreadRef, input: ThreadUpdate, options?: BaseOptions) => {
-      if (input.base !== undefined && ref.kind !== 'pull_request') {
+      if (!flags.readOnly && input.base !== undefined && ref.kind !== 'pull_request') {
         throw new UnsupportedOperationError('Only pull requests have a base branch', origin)
       }
       return updateThread(ref, input, options)

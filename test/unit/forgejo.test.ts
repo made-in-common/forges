@@ -1635,6 +1635,35 @@ describe('forgejo thread updates', () => {
     expect(new URL(calls[0]!.url).searchParams.get('since')).toBe('2026-03-01T12:00:00.000Z')
   })
 
+  it('changes the base before closing a pull request', async () => {
+    const { instance, calls } = provider({
+      'PATCH https://codeberg.org/api/v1/repos/acme/widgets/pulls/7': {
+        status: 200,
+        body: { number: 7, state: 'closed' },
+      },
+    })
+    await instance.threads.update(thread('pull_request', '7'), { base: 'main', state: 'closed' })
+
+    expect(writes(calls).map(call => JSON.parse(call.body!))).toEqual([
+      { base: 'main' },
+      { state: 'closed' },
+    ])
+  })
+
+  it('changes the base and title in one edit', async () => {
+    const { instance, calls } = provider({
+      'PATCH https://codeberg.org/api/v1/repos/acme/widgets/pulls/7': {
+        status: 200,
+        body: { number: 7, state: 'open' },
+      },
+    })
+    await instance.threads.update(thread('pull_request', '7'), { base: 'main', title: 'Widgets' })
+
+    expect(writes(calls).map(call => JSON.parse(call.body!))).toEqual([
+      { base: 'main', title: 'Widgets' },
+    ])
+  })
+
   it('closes, relabels and reassigns a pull request in one edit', async () => {
     const { instance, calls } = provider({
       ...labels,
@@ -1644,7 +1673,6 @@ describe('forgejo thread updates', () => {
       },
     })
     await instance.threads.update(thread('pull_request', '7'), {
-      base: 'main',
       state: 'closed',
       labels: ['bug', 'ui'],
       assignees: ['jane'],
@@ -1652,7 +1680,6 @@ describe('forgejo thread updates', () => {
 
     expect(writes(calls).map(call => `${call.method} ${call.url}`)).toEqual(['PATCH https://codeberg.org/api/v1/repos/acme/widgets/pulls/7'])
     expect(JSON.parse(calls.at(-1)!.body!)).toEqual({
-      base: 'main',
       state: 'closed',
       labels: [3, 5],
       assignees: ['jane'],

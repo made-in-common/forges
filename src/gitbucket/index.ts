@@ -169,7 +169,7 @@ function forGitBucket(spec: GitHubSpec, { fetcher, origin }: GitHubContext): Git
       update: update && {
         ...update,
         run: (ref, input, options) => input.labels || input.assignees
-          ? Promise.reject(new UnsupportedOperationError('GitBucket edits a pull request\'s title, body and state only; set labels with `setLabels()`', origin))
+          ? Promise.reject(new UnsupportedOperationError('GitBucket edits a pull request\'s title, body, base branch and state only; set labels with `setLabels()`', origin))
           : update.run(ref, input, options),
       },
       merge: merge && {

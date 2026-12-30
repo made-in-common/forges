@@ -1032,14 +1032,15 @@ const BITBUCKET: ProviderDefinition<BitbucketOptions, undefined, true> = {
                 },
           }
           const edits = Object.values(edit).some(value => value !== undefined)
-          if (input.state === 'open') {
+          if (input.state === 'open' || (edits && edit.title === undefined)) {
             const { data } = await fetcher.json<BitbucketPullRequest>(threadPath(ref), { signal: options?.signal })
-            if (data.state !== 'OPEN') {
+            if (input.state === 'open' && data.state !== 'OPEN') {
               throw new UnsupportedOperationError(`Bitbucket cannot reopen a ${data.state.toLowerCase()} pull request`, context)
             }
             if (!edits) {
               return toPullThread(ref, data)
             }
+            edit.title ??= data.title
           }
           if (input.state !== 'closed') {
             return toPullThread(ref, (await fetcher.json<BitbucketPullRequest>(threadPath(ref), { method: 'PUT', json: edit, signal: options?.signal })).data)

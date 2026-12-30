@@ -398,20 +398,24 @@ describe('bitbucket thread updates', () => {
     expect(calls.map(call => `${call.method} ${call.url}`)).toEqual(['POST https://api.bitbucket.org/2.0/repositories/acme/widgets/pullrequests/31/decline'])
   })
 
-  it('keeps an open pull request open and edits it', async () => {
+  it.each([
+    {},
+    { state: 'open' },
+  ] as const)('keeps the title when retargeting a pull request with %o', async (input) => {
     const { fetch, calls } = fixtureFetch('bitbucket', {
       'PUT https://api.bitbucket.org/2.0/repositories/acme/widgets/pullrequests/31': {
         status: 200,
-        body: { id: 31, state: 'OPEN', title: 'Retry uploads' },
+        body: { id: 31, state: 'OPEN', title: 'Cache compiled templates' },
       },
     })
     const thread = await bitbucket({
       auth: { type: 'token', token: 't' },
       fetch,
-    }).threads.update(pull, { base: 'main', state: 'open' })
+    }).threads.update(pull, { base: 'main', ...input })
 
     expect(calls.map(call => call.method)).toEqual(['GET', 'PUT'])
     expect(JSON.parse(calls[1]!.body!)).toEqual({
+      title: 'Cache compiled templates',
       destination: {
         branch: { name: 'main' },
       },

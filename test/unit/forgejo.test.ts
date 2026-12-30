@@ -1001,7 +1001,7 @@ describe('forgejo actions', () => {
     })
   })
 
-  it('checks the branch and commit on the page when Forgejo ignores filters', async () => {
+  it('pages runs explicitly and keeps the branch where Forgejo ignores `ref`', async () => {
     const urls: string[] = []
     const run = (id: number, prettyref: string, status: string) => ({
       id,
@@ -1020,12 +1020,8 @@ describe('forgejo actions', () => {
       fetch: async (url) => {
         urls.push(String(url))
         return Response.json({
-          total_count: 4,
+          total_count: 3,
           workflow_runs: [
-            {
-              ...run(4, 'main', 'failure'),
-              commit_sha: 'other',
-            },
             run(3, 'main', 'cancelled'),
             run(2, '#9', 'failure'),
             run(1, 'c4a92ff', 'failure'),
@@ -1046,7 +1042,7 @@ describe('forgejo actions', () => {
         startedAt: undefined,
       },
     ])
-    expect(page.total).toBe(4)
+    expect(page.total).toBe(3)
   })
 
   it('continues runs past a page that Forgejo capped below `perPage`', async () => {

@@ -855,7 +855,7 @@ function setupForgejo({ options, origin, fetcher: baseFetcher, baseUrl }: Provid
       page: 1,
       limit: query.perPage ?? 50,
     }, query)
-    return toPage(result, raw => (query.sha && raw.commit_sha !== query.sha) || (query.branch && actionBranch(raw) !== query.branch) || (query.workflow && raw.workflow_id !== query.workflow)
+    return toPage(result, raw => (query.branch && actionBranch(raw) !== query.branch) || (query.workflow && raw.workflow_id !== query.workflow)
       ? undefined
       : toActionRun(repo, raw))
   }

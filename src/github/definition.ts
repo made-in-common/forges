@@ -154,7 +154,7 @@ import { perKind, supportOnly, verb } from '../define.ts'
 import { AuthenticationRequiredError, BranchMovedError, ForbiddenError, ForgeApiError, ForgeError, ForgeTimeoutError, InsufficientScopeError, MergeBlockedError, MergeConflictError, NotFoundError, RateLimitedError, ReadOnlyError, soleMergeMethod, toMergeError, UnsupportedOperationError } from '../errors.ts'
 import { anySignal, sleep } from '../fetch.ts'
 import { isNamespaceRef, isResolvedThread, reactionContent } from '../model.ts'
-import { actorLogin, createListing, degradesToWarning, forgeIterable, getManyConcurrently, hostOf, isFirstPage, iteratePages, memo, milestoneId, phased, rateLimitPart, requireIssueOrPull, requireThread, resolveToken, summariseChecks, teamOrg, toDate, toPage, toWarning, versionAtLeast } from '../utils.ts'
+import { actorLogin, createListing, degradesToWarning, forgeIterable, getManyConcurrently, hostOf, isFirstPage, iteratePages, mapConcurrent, memo, milestoneId, phased, rateLimitPart, requireIssueOrPull, requireThread, resolveToken, summariseChecks, teamOrg, toDate, toPage, toWarning, versionAtLeast } from '../utils.ts'
 import { nativeEventsFor } from '../webhooks.ts'
 import { createAppCredentials, createAuthHeaders, tokenKindOf } from './auth.ts'
 import { createGraphQLClient, graphqlError, graphqlOperations, graphqlUrl } from './graphql-client.ts'
@@ -650,8 +650,11 @@ function setupGitHub(ctx: GitHubContext, profile: GitHubProfile): GitHubSpec {
       return results
     }
     const g = await import('./graphql.ts')
+    const chunks: Array<typeof batchable> = []
     for (let start = 0; start < batchable.length; start += GRAPHQL_BATCH) {
-      const chunk = batchable.slice(start, start + GRAPHQL_BATCH)
+      chunks.push(batchable.slice(start, start + GRAPHQL_BATCH))
+    }
+    await mapConcurrent(chunks, 4, async (chunk) => {
       const { query, variables } = g.threadsBatchQuery(chunk.map(item => item.ref))
       const url = graphqlUrl(baseUrl)
       const { data, response } = await fetcher.json<{ data?: ThreadsBatchResult, errors?: Array<{ message: string, type?: string, path?: Array<string | number> }> }>(url, {
@@ -708,7 +711,7 @@ function setupGitHub(ctx: GitHubContext, profile: GitHubProfile): GitHubSpec {
             : g.toGraphQLThread(ref, issueOrPullRequest!),
         }
       })
-    }
+    })
     return results
   }
 

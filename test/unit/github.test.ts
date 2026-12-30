@@ -3431,6 +3431,65 @@ describe('github checks, releases and security alerts', () => {
     expect(result?.ok && result.thread).toMatchObject({ authorAssociation: 'first_time_contributor', authorAssociationRaw: 'FIRST_TIME_CONTRIBUTOR' })
   })
 
+  it('reads batches of threads four at a time and returns them in input order', async () => {
+    const refs = Array.from({ length: 100 }, (_, index): ThreadRef => ({
+      ...pull,
+      number: String(index + 1),
+    }))
+    let requests = 0
+    let inFlight = 0
+    let mostInFlight = 0
+    const provider = github({
+      auth: { type: 'token', token: 't' },
+      fetch: async (_url, init) => {
+        const { variables } = JSON.parse(String(init?.body)) as { variables: Record<string, number> }
+        mostInFlight = Math.max(mostInFlight, ++inFlight)
+        // Earlier batches answer later, so that order cannot come from arrival.
+        await new Promise(resolve => setTimeout(resolve, 50 - 10 * requests++))
+        inFlight--
+        return Response.json({
+          data: Object.fromEntries(Array.from({ length: 20 }, (_, index) => [
+            `t${index}`,
+            {
+              issueOrPullRequest: { __typename: 'PullRequest', title: `Pull ${variables[`k${index}`]}`, state: 'OPEN' },
+            },
+          ])),
+        })
+      },
+    })
+    const results = await provider.threads.getMany(refs)
+
+    expect(results.map(result => result.ok && result.thread.title)).toEqual(refs.map(ref => `Pull ${ref.number}`))
+    expect(requests).toBe(5)
+    expect(mostInFlight).toBe(4)
+  })
+
+  it('rejects when one batch of threads is rate limited, and starts no further batches', async () => {
+    const refs = Array.from({ length: 120 }, (_, index): ThreadRef => ({
+      ...pull,
+      number: String(index + 1),
+    }))
+    let requests = 0
+    const provider = github({
+      auth: { type: 'token', token: 't' },
+      fetch: async () => {
+        const limited = ++requests === 2
+        await new Promise(resolve => setTimeout(resolve, limited ? 0 : 20))
+        return Response.json(limited
+          ? {
+              errors: [
+                { type: 'RATE_LIMITED', message: 'API rate limit exceeded for user ID 1.' },
+              ],
+            }
+          : { data: {} })
+      },
+    })
+
+    await expect(provider.threads.getMany(refs)).rejects.toMatchObject({ name: 'RateLimitedError' })
+    await new Promise(resolve => setTimeout(resolve, 40))
+    expect(requests).toBe(4)
+  })
+
   it('reports a token missing a GraphQL scope on every thread it could not read', async () => {
     const message = 'Your token has not been granted the required scopes to execute this query.'
     const provider = github({

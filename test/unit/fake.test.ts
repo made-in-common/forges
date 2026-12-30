@@ -642,12 +642,17 @@ describe('fake forge', () => {
     ])
     expect(open.map(thread => thread.id)).toEqual([second!.thread!.id])
   })
-  it('filters seeded runs by workflow', async () => {
+  it('filters seeded runs by workflow or commit', async () => {
     const forge = fake({
       seed: {
         ...seed,
         runs: [
-          { repo: 'acme/widgets', name: 'ci', workflow: 'ci.yml' },
+          {
+            repo: 'acme/widgets',
+            name: 'ci',
+            workflow: 'ci.yml',
+            sha: 'abc123',
+          },
           { repo: 'acme/widgets', name: 'release' },
         ],
       },
@@ -661,7 +666,9 @@ describe('fake forge', () => {
 
     const ci = await forge.ci.runs(repo, { workflow: 'ci.yml' }).page()
     const release = await forge.ci.runs(repo, { workflow: 'release' }).page()
+    const commit = await forge.ci.runs(repo, { sha: 'abc123' }).page()
 
+    expect(commit.items.map(run => run.name)).toEqual(['ci'])
     expect(ci.items.map(run => run.name)).toEqual(['ci'])
     expect(release.items.map(run => run.name)).toEqual(['release'])
   })

@@ -832,7 +832,12 @@ function setupForgejo({ options, origin, fetcher: baseFetcher, baseUrl }: Provid
       const path = byWorkflow
         ? `${repoPath(repo)}/actions/workflows/${encodeURIComponent(workflow!)}/runs${statuses}`
         : `${repoPath(repo)}/actions/runs${statuses}`
-      const result = await actionsPage<GiteaActionRun>(path, 'workflow_runs', { branch: query.branch, page: 1, limit: query.perPage ?? 50 }, query)
+      const result = await actionsPage<GiteaActionRun>(path, 'workflow_runs', {
+        branch: query.branch,
+        head_sha: query.sha,
+        page: 1,
+        limit: query.perPage ?? 50,
+      }, query)
       return toPage(result, (raw) => {
         const run = toGiteaActionRun(repo, raw)
         return byWorkflow || !workflow || run.name === workflow
@@ -845,11 +850,12 @@ function setupForgejo({ options, origin, fetcher: baseFetcher, baseUrl }: Provid
       ref: query.branch
         ? `refs/heads/${query.branch}`
         : undefined,
+      head_sha: query.sha,
       workflow_id: query.workflow || undefined,
       page: 1,
       limit: query.perPage ?? 50,
     }, query)
-    return toPage(result, raw => (query.branch && actionBranch(raw) !== query.branch) || (query.workflow && raw.workflow_id !== query.workflow)
+    return toPage(result, raw => (query.sha && raw.commit_sha !== query.sha) || (query.branch && actionBranch(raw) !== query.branch) || (query.workflow && raw.workflow_id !== query.workflow)
       ? undefined
       : toActionRun(repo, raw))
   }

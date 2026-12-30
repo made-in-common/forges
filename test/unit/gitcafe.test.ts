@@ -603,6 +603,7 @@ describe('gitcafe reads', () => {
       ...run('run_4', 'completed', 'success'),
       workflowPath: '.github/workflows/lint.yml',
       workflowName: 'lint',
+      headOid: 'b'.repeat(40),
     }
     const nested = {
       ...run('run_5', 'completed', 'success'),
@@ -623,7 +624,11 @@ describe('gitcafe reads', () => {
     })
     const ci = await other.ci.runs(repo, { workflow: 'ci.yml' }).page()
     const sub = await other.ci.runs(repo, { workflow: 'sub/ci.yml' }).page()
+    const commit = await other.ci.runs(repo, {
+      sha: 'b'.repeat(40),
+    }).page()
 
+    expect(commit.items.map(item => item.ref.id)).toEqual(['run_4'])
     expect(ci.items.map(item => item.ref.id)).toEqual(['run_1'])
     expect(sub.items.map(item => item.ref.id)).toEqual(['run_5'])
   })

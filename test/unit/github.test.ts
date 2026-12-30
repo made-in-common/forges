@@ -2587,7 +2587,7 @@ describe('github checks and CI', () => {
 
   it('reads the runs of one workflow from its own listing', async () => {
     const { provider, calls } = tokenProvider({
-      'GET https://api.github.com/repos/acme/widgets/actions/workflows/ci.yml/runs?branch=main': {
+      'GET https://api.github.com/repos/acme/widgets/actions/workflows/ci.yml/runs?branch=main&head_sha=abc123': {
         status: 200,
         body: {
           total_count: 1,
@@ -2605,9 +2605,9 @@ describe('github checks and CI', () => {
       },
     })
 
-    const page = await provider.ci.runs(repo, { workflow: 'ci.yml', branch: 'main' }).page()
+    const page = await provider.ci.runs(repo, { workflow: 'ci.yml', branch: 'main', sha: 'abc123' }).page()
 
-    expect(calls.map(call => call.url)).toEqual(['https://api.github.com/repos/acme/widgets/actions/workflows/ci.yml/runs?branch=main'])
+    expect(calls.map(call => call.url)).toEqual(['https://api.github.com/repos/acme/widgets/actions/workflows/ci.yml/runs?branch=main&head_sha=abc123'])
     expect(page.items.map(run => [run.ref.id, run.name])).toEqual([
       ['78', 'ci'],
     ])

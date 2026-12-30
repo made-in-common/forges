@@ -1001,7 +1001,7 @@ describe('forgejo actions', () => {
     })
   })
 
-  it('pages runs explicitly and keeps the branch where Forgejo ignores `ref`', async () => {
+  it('checks the branch and commit on the page when Forgejo ignores filters', async () => {
     const urls: string[] = []
     const run = (id: number, prettyref: string, status: string) => ({
       id,
@@ -1020,8 +1020,12 @@ describe('forgejo actions', () => {
       fetch: async (url) => {
         urls.push(String(url))
         return Response.json({
-          total_count: 3,
+          total_count: 4,
           workflow_runs: [
+            {
+              ...run(4, 'main', 'failure'),
+              commit_sha: 'other',
+            },
             run(3, 'main', 'cancelled'),
             run(2, '#9', 'failure'),
             run(1, 'c4a92ff', 'failure'),
@@ -1030,9 +1034,9 @@ describe('forgejo actions', () => {
       },
     })
 
-    const page = await provider.ci.runs(repo, { branch: 'main', state: 'failure' }).page()
+    const page = await provider.ci.runs(repo, { branch: 'main', sha: 'c4a92ff', state: 'failure' }).page()
 
-    expect(urls).toEqual(['https://git.example.org/api/v1/repos/acme/widgets/actions/runs?status=failure&status=cancelled&ref=refs%2Fheads%2Fmain&page=1&limit=50'])
+    expect(urls).toEqual(['https://git.example.org/api/v1/repos/acme/widgets/actions/runs?status=failure&status=cancelled&ref=refs%2Fheads%2Fmain&head_sha=c4a92ff&page=1&limit=50'])
     expect(page.items).toMatchObject([
       {
         number: '3',
@@ -1042,7 +1046,7 @@ describe('forgejo actions', () => {
         startedAt: undefined,
       },
     ])
-    expect(page.total).toBe(3)
+    expect(page.total).toBe(4)
   })
 
   it('continues runs past a page that Forgejo capped below `perPage`', async () => {
@@ -1294,7 +1298,7 @@ describe('gitea actions', () => {
   it('reads one workflow\'s runs from its own listing on Gitea 1.27', async () => {
     const { provider, urls } = serve(new Map([
       [
-        'https://git.example.org/api/v1/repos/acme/widgets/actions/workflows/ci.yml/runs?status=failure&status=cancelled&branch=main&page=1&limit=50',
+        'https://git.example.org/api/v1/repos/acme/widgets/actions/workflows/ci.yml/runs?status=failure&status=cancelled&branch=main&head_sha=c4a92ff&page=1&limit=50',
         {
           total_count: 1,
           workflow_runs: [
@@ -1304,7 +1308,12 @@ describe('gitea actions', () => {
       ],
     ]), '1.27.0')
 
-    const page = await provider.ci.runs(repo, { workflow: 'ci.yml', branch: 'main', state: 'failure' }).page()
+    const page = await provider.ci.runs(repo, {
+      workflow: 'ci.yml',
+      branch: 'main',
+      sha: 'c4a92ff',
+      state: 'failure',
+    }).page()
 
     expect(urls).toHaveLength(1)
     expect(page.items.map(item => [item.number, item.name])).toEqual([

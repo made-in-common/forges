@@ -65,7 +65,7 @@ A patchset's page is `https://lists.sr.ht/<owner>/<list>/patches/<id>`, which `u
 
 ## Builds
 
-`builds.sr.ht` lists the builds of the authenticated account, not of one repository, so `ci.runs()` is `'emulated'` and warns that it ignores the repository. `ci.getRun()` reads one build, `ci.jobs()` lists its tasks, and `ci.log()` streams a task's log. A job ref must name its run, because a task has no top-level resolver.
+`builds.sr.ht` lists the builds of the authenticated account, not of one repository, so `ci.runs()` is `'emulated'` and warns that it ignores the repository. It also warns if you filter by branch, commit, state or workflow. `ci.getRun()` reads one build, `ci.jobs()` lists its tasks, and `ci.log()` streams a task's log. A job ref must name its run, because a task has no top-level resolver.
 
 ## Accounts
 

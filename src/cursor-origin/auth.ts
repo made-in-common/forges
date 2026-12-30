@@ -1,5 +1,5 @@
 import type { Fetcher } from '../fetch.ts'
-import type { BaseOptions, InstallationToken } from '../model.ts'
+import type { BaseOptions, InstallationToken, InstallationTokenOptions } from '../model.ts'
 import type { AppAuth, TokenAuth } from '../provider.ts'
 import { signEdDsaJwt } from '../crypto.ts'
 import { installationTokens, REFRESH_MARGIN_MS } from '../utils.ts'
@@ -14,7 +14,7 @@ export type CursorOriginAuth = TokenAuth | AppAuth
 
 export interface OriginAppCredentials {
   appJwt: () => Promise<string>
-  installationTokenDetails: (installationId: string, options?: BaseOptions) => Promise<InstallationToken>
+  installationTokenDetails: (installationId: string, options?: InstallationTokenOptions) => Promise<InstallationToken>
   installationToken: (installationId: string, options?: BaseOptions) => Promise<string>
 }
 

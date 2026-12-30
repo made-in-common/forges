@@ -722,6 +722,25 @@ describe('github app installations', () => {
     expect(calls.at(-1)!.authorization).toBe('Bearer ghs_fixtureinstallationtoken')
   })
 
+  it('refreshes a cached token for a long job and reuses the replacement', async () => {
+    const issue = (token: string, minutes: number) => Response.json({
+      token,
+      expires_at: new Date(Date.now() + minutes * 60_000).toISOString(),
+    })
+    const fetch = vi.fn(async () => issue('fresh', 60)).mockResolvedValueOnce(issue('cached', 10))
+    const { installations } = github({
+      auth: { type: 'app', appId: 12345, privateKey },
+      fetch,
+    })
+
+    await installations.token('55123')
+    await expect(installations.token('55123', { minLifetime: 5 * 60_000 })).resolves.toMatchObject({ token: 'cached' })
+    const options = { minLifetime: 55 * 60_000 }
+    await expect(installations.token('55123', options)).resolves.toMatchObject({ token: 'fresh' })
+    await expect(installations.token('55123', options)).resolves.toMatchObject({ token: 'fresh' })
+    expect(fetch).toHaveBeenCalledTimes(2)
+  })
+
   it('shares one installation token exchange between concurrent requests', async () => {
     const { provider, calls } = appProvider(55123)
 

@@ -188,6 +188,22 @@ describe('cursor origin app', () => {
       expect(fetch).toHaveBeenCalledTimes(2)
     })
 
+    it('keeps the one-minute margin and shares an early refresh', async () => {
+      const fetch = vi.fn(async () => issue()).mockResolvedValueOnce(issue(30_000))
+      const forge = cursorOrigin({ auth, fetch })
+
+      await forge.installations.token('i_1')
+      await forge.installations.token('i_1', { minLifetime: 0 })
+      expect(fetch).toHaveBeenCalledTimes(2)
+
+      const options = { minLifetime: 5 * 60_000 }
+      await Promise.all([
+        forge.installations.token('i_1', options),
+        forge.installations.token('i_1', options),
+      ])
+      expect(fetch).toHaveBeenCalledTimes(3)
+    })
+
     it('retries a failed shared exchange', async () => {
       const fetch = vi.fn(async () => issue()).mockResolvedValueOnce(Response.json({ message: 'Unavailable' }, { status: 500 }))
       const forge = cursorOrigin({ auth, fetch })

@@ -1,6 +1,6 @@
 import type { ForgeErrorContext } from './errors.ts'
 import type { Fetcher, FetchResult, PaginateOptions } from './fetch.ts'
-import type { Actor, BaseOptions, ChecksSummary, CheckState, CommitCommentRef, Cursor, FileStatus, ForgeWarning, GetManyResult, InstallationToken, ListOptions, MergeOptions, Milestone, NotificationSubject, Page, PageOptions, PullStats, RateLimit, RepoRef, ResolvedCommentRef, ResolvedThreadRef, Review, ReviewState, Thread, ThreadRef } from './model.ts'
+import type { Actor, BaseOptions, ChecksSummary, CheckState, CommitCommentRef, Cursor, FileStatus, ForgeWarning, GetManyResult, InstallationToken, InstallationTokenOptions, ListOptions, MergeOptions, Milestone, NotificationSubject, Page, PageOptions, PullStats, RateLimit, RepoRef, ResolvedCommentRef, ResolvedThreadRef, Review, ReviewState, Thread, ThreadRef } from './model.ts'
 import type { ForgeIterable, MilestoneListOptions, TokenAuth } from './provider.ts'
 import { ForgeApiError, ForgeError, RateLimitedError, TokenRevokedError, UnresolvedThreadError, UnsupportedOperationError } from './errors.ts'
 import { abortable, rateLimitOf } from './fetch.ts'
@@ -209,14 +209,15 @@ export const REFRESH_MARGIN_MS = 60_000
 /** Caches the token `exchange` returns for each installation, sharing an exchange in flight between concurrent callers. */
 export function installationTokens(
   exchange: (installationId: string) => Promise<InstallationToken>,
-): (installationId: string, options?: BaseOptions) => Promise<InstallationToken> {
+): (installationId: string, options?: InstallationTokenOptions) => Promise<InstallationToken> {
   const tokens = new Map<string, InstallationToken>()
   const exchanges = new Map<string, Promise<InstallationToken>>()
 
   return async (installationId, options) => {
     options?.signal?.throwIfAborted()
     const cached = tokens.get(installationId)
-    if (cached && cached.expiresAt.getTime() > Date.now() + REFRESH_MARGIN_MS) {
+    const margin = Math.max(REFRESH_MARGIN_MS, options?.minLifetime ?? 0)
+    if (cached && cached.expiresAt.getTime() > Date.now() + margin) {
       return cached
     }
     let pending = exchanges.get(installationId)

@@ -46,6 +46,7 @@ import type {
   GetManyResult,
   Installation,
   InstallationToken,
+  InstallationTokenOptions,
   IssueType,
   Label,
   LabelInput,
@@ -1204,7 +1205,7 @@ export interface InstallationsApi {
   /** Reads one installation. */
   get: (installation: Installation | string, options?: BaseOptions) => Promise<Installation>
   /** Mints (or reuses a cached) installation token. */
-  token: (installation: Installation | string, options?: BaseOptions) => Promise<InstallationToken>
+  token: (installation: Installation | string, options?: InstallationTokenOptions) => Promise<InstallationToken>
   /** Lists the repositories that an installation can access. */
   repos: (installation: Installation | string, options?: PageOptions) => ForgeListing<Repo>
   /** Provider authenticated as one installation, sharing this instance's app credentials. */

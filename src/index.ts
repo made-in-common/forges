@@ -111,6 +111,7 @@ export type {
   GetManyResult,
   Installation,
   InstallationToken,
+  InstallationTokenOptions,
   IssueType,
   KnownForgeKind,
   Label,

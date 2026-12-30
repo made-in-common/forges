@@ -202,6 +202,36 @@ describe('forgejo provider', () => {
     }, 'docs')).requiredChecks).toEqual([])
   })
 
+  it('counts a skipped status as neutral, so it does not hide passing checks', async () => {
+    const { instance } = provider({
+      'GET https://codeberg.org/api/v1/repos/acme/widgets/commits/7b320e5cbee2734071e4310c1d9ae401d8f6cab5/status': {
+        status: 200,
+        body: {
+          state: 'success',
+          total_count: 2,
+          statuses: [
+            { id: 1, context: 'test', status: 'success' },
+            { id: 2, context: 'deploy', status: 'skipped' },
+          ],
+        },
+      },
+    })
+    const pull = await instance.threads.get({
+      forge: 'forgejo',
+      instance: 'codeberg.org',
+      repo: {
+        forge: 'forgejo',
+        instance: 'codeberg.org',
+        owner: 'acme',
+        name: 'widgets',
+      },
+      kind: 'pull_request',
+      number: '7',
+    })
+
+    expect(pull.checks).toEqual({ state: 'success', total: 2, failed: 0 })
+  })
+
   it('updates a branch by the style it is given, and compares the head sha with a read first', async () => {
     const { instance, calls } = provider()
     const pull = {

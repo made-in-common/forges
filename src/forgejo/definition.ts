@@ -185,6 +185,9 @@ const GITEA_LOCK_REASONS: Record<LockReason, string> = {
 /** Timelines send no usable count, so only a full page of an explicit size shows that another follows. */
 const TIMELINE_PAGE_SIZE = 50
 
+/** Label and team ids expire, as Gitea ignores the id of a label that was deleted and recreated, without an error. */
+const IDS_TTL_MS = 600_000
+
 /** Whether `user` has `login`, in any case; `true` when no login is wanted. Forgejo's issue search ignores `created_by` and `assigned_by`. */
 function sameLogin(user: ForgejoUser | null | undefined, login: string | undefined): boolean {
   return !login || user?.login.toLowerCase() === login.toLowerCase()
@@ -347,41 +350,45 @@ function setupForgejo({ options, origin, fetcher: baseFetcher, baseUrl }: Provid
     })
   }
 
+  /** Label ids by name. An organisation shares labels with its repositories; a user has none, and its `/orgs` route is a 404. */
   const labelIdsOf = memoBy(async (path: string) => {
     const map = new Map<string, number>()
-    for await (const label of fetcher.items<{ id: number, name: string }>(path, {
-      query: { limit: 50 },
-    })) {
-      map.set(label.name, label.id)
-    }
-    return map
-  })
-
-  /** Labels an organisation shares with its repositories; none for a user, whose `/orgs` route is a 404. */
-  const orgLabelIdsOf = memoBy(async (owner: string) => {
     try {
-      return await labelIdsOf(`/orgs/${encodeURIComponent(owner)}/labels`)
+      for await (const label of fetcher.items<{ id: number, name: string }>(path, {
+        query: { limit: 50 },
+      })) {
+        map.set(label.name, label.id)
+      }
     }
     catch (error) {
-      if (error instanceof NotFoundError) {
-        return new Map<string, number>()
+      if (!(error instanceof NotFoundError) || !path.startsWith('/orgs/')) {
+        throw error
       }
-      throw error
     }
-  })
+    return map
+  }, IDS_TTL_MS)
 
   async function resolveLabels(repo: RepoRef, names: string[]): Promise<number[]> {
-    const map = await labelIdsOf(`${repoPath(repo)}/labels`)
+    const paths = [`${repoPath(repo)}/labels`, `/orgs/${encodeURIComponent(repo.owner)}/labels`] as const
+    const cached = paths.some(path => labelIdsOf.has(path))
+    const map = await labelIdsOf(paths[0])
     const shared = names.some(name => !map.has(name))
-      ? await orgLabelIdsOf(repo.owner)
+      ? await labelIdsOf(paths[1])
       : undefined
-    return names.map((name) => {
+    const ids: number[] = []
+    for (const name of names) {
       const id = map.get(name) ?? shared?.get(name)
       if (id === undefined) {
+        // The label may be newer than a cached list. With both forgotten, the second try reads them and is the last.
+        if (cached) {
+          paths.forEach(path => labelIdsOf.delete(path))
+          return resolveLabels(repo, names)
+        }
         throw new UnsupportedOperationError(`No label named ${name} in ${repo.owner}/${repo.name}`, context)
       }
-      return id
-    })
+      ids.push(id)
+    }
+    return ids
   }
 
   async function notificationPage(listOptions: NotificationListOptions = {}): Promise<Page<Notification>> {
@@ -783,7 +790,18 @@ function setupForgejo({ options, origin, fetcher: baseFetcher, baseUrl }: Provid
       map.set(team.name.toLowerCase(), team.id)
     }
     return map
-  })
+  }, IDS_TTL_MS)
+
+  /** The id of a team by its slug, read again when a cached list lacks it. */
+  async function teamIdOf(org: string, slug: string): Promise<number | undefined> {
+    const cached = teamIdsOf.has(org)
+    const id = (await teamIdsOf(org)).get(slug.toLowerCase())
+    if (id === undefined && cached) {
+      teamIdsOf.delete(org)
+      return teamIdOf(org, slug)
+    }
+    return id
+  }
 
   /** One page of an Actions listing, read from `key` and continued from `total_count` when no `Link` header is sent. */
   async function actionsPage<T>(path: string, key: 'workflow_runs' | 'jobs', query: Record<string, string | number | undefined>, pageOptions: PageOptions): Promise<FetchResult<T[]>> {
@@ -1126,7 +1144,7 @@ function setupForgejo({ options, origin, fetcher: baseFetcher, baseUrl }: Provid
         (raw: ForgejoTeam) => toTeam(origin, teamOrg(org), raw),
       )),
       teamMembersPage: verb(!anonymous, async (team, listOptions = {}) => {
-        const id = team.id ?? (await teamIdsOf(team.org.owner)).get(team.slug.toLowerCase())
+        const id = team.id ?? await teamIdOf(team.org.owner, team.slug)
         if (id === undefined) {
           throw new NotFoundError(`${team.org.owner} has no team named ${team.slug}`, 404, '', context)
         }

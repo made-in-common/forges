@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { BranchMovedError, NotFoundError, TokenRevokedError, UnsupportedOperationError } from '../../src/errors.ts'
 import { forgejo } from '../../src/forgejo/index.ts'
 import { gitea } from '../../src/gitea/index.ts'
@@ -857,6 +857,108 @@ describe('forgejo label names', () => {
     const { provider, thread } = serve('ada')
 
     await expect(provider.threads.addLabels!(thread, ['triage'])).rejects.toThrow('No label named triage in ada/widgets')
+  })
+
+  function serveLists(lists: Record<string, Array<{ id: number, name: string }>>) {
+    const calls: string[] = []
+    const provider = forgejo({
+      auth: { type: 'token', token: 't' },
+      fetch: async (url, init) => {
+        const path = new URL(url).pathname.replace('/api/v1', '')
+        calls.push(init?.body
+          ? `${init.method} ${path} ${init.body as string}`
+          : path)
+        return !init?.method && !lists[path]
+          ? Response.json({ message: 'not found' }, { status: 404 })
+          : Response.json(lists[path] ?? [])
+      },
+    })
+    return { provider, calls }
+  }
+
+  it.each(['/repos/acme/widgets/labels', '/orgs/acme/labels'])('applies a label added to %s after an earlier write', async (path) => {
+    const lists: Record<string, Array<{ id: number, name: string }>> = {
+      '/repos/acme/widgets/labels': [
+        { id: 1, name: 'bug' },
+      ],
+      '/orgs/acme/labels': [
+        { id: 9, name: 'triage' },
+      ],
+    }
+    const { provider, calls } = serveLists(lists)
+    const { thread } = serve('acme')
+
+    await provider.threads.addLabels!(thread, ['bug', 'triage'])
+    lists[path]!.push({ id: 12, name: 'new' })
+    await provider.threads.addLabels!(thread, ['new'])
+
+    expect(calls.at(-1)).toBe('POST /repos/acme/widgets/issues/7/labels {"labels":[12]}')
+  })
+
+  it('applies a label added to an organisation list that another repository cached', async () => {
+    const lists = {
+      '/repos/acme/widgets/labels': [],
+      '/repos/acme/gadgets/labels': [],
+      '/orgs/acme/labels': [
+        { id: 9, name: 'triage' },
+      ],
+    }
+    const { provider, calls } = serveLists(lists)
+    const { thread } = serve('acme')
+
+    await provider.threads.addLabels!(thread, ['triage'])
+    lists['/orgs/acme/labels'].push({ id: 12, name: 'new' })
+    await provider.threads.addLabels!({
+      ...thread,
+      repo: { ...thread.repo, name: 'gadgets' },
+    }, ['new'])
+
+    expect(calls.at(-1)).toBe('POST /repos/acme/gadgets/issues/7/labels {"labels":[12]}')
+  })
+
+  it('reads each list again once for a name that no label has', async () => {
+    const { provider, calls } = serveLists({
+      '/repos/acme/widgets/labels': [
+        { id: 1, name: 'bug' },
+      ],
+    })
+    const { thread } = serve('acme')
+    const lists = ['/repos/acme/widgets/labels', '/orgs/acme/labels']
+
+    await expect(provider.threads.addLabels!(thread, ['nope'])).rejects.toThrow('No label named nope')
+    expect(calls).toEqual(lists)
+    await expect(provider.threads.addLabels!(thread, ['nope'])).rejects.toThrow('No label named nope')
+    expect(calls).toEqual([
+      ...lists,
+      ...lists,
+    ])
+  })
+
+  it('applies a recreated label by its new id once the cached one expires', async () => {
+    vi.useFakeTimers({
+      toFake: ['Date'],
+    })
+    try {
+      const lists = {
+        '/repos/acme/widgets/labels': [
+          { id: 1, name: 'bug' },
+        ],
+      }
+      const { provider, calls } = serveLists(lists)
+      const { thread } = serve('acme')
+
+      await provider.threads.addLabels!(thread, ['bug'])
+      lists['/repos/acme/widgets/labels'] = [
+        { id: 2, name: 'bug' },
+      ]
+      vi.setSystemTime(Date.now() + 600_001)
+      await provider.threads.addLabels!(thread, ['bug'])
+
+      expect(calls.at(-1)).toBe('POST /repos/acme/widgets/issues/7/labels {"labels":[2]}')
+    }
+    finally {
+      vi.useRealTimers()
+    }
   })
 })
 
@@ -1752,6 +1854,52 @@ describe('forgejo organisation teams', () => {
       slug: '12',
     }).page()).rejects.toThrow(NotFoundError)
     expect(calls.map(call => new URL(call.url).pathname)).toEqual(['/api/v1/orgs/acme/teams'])
+  })
+
+  it('finds a team created, and one recreated, after an earlier read', async () => {
+    vi.useFakeTimers({
+      toFake: ['Date'],
+    })
+    try {
+      let teams = [
+        { id: 11, name: 'stewards' },
+      ]
+      const calls: string[] = []
+      const instance = forgejo({
+        auth: { type: 'token', token: 't' },
+        fetch: async (url) => {
+          const path = new URL(url).pathname.replace('/api/v1', '')
+          calls.push(path)
+          return Response.json(path === '/orgs/acme/teams'
+            ? teams
+            : [])
+        },
+      })
+      const members = (slug: string) => instance.orgs.teamMembers({
+        forge: 'forgejo',
+        instance: 'codeberg.org',
+        org,
+        slug,
+      }).page()
+
+      await members('stewards')
+      teams = [
+        { id: 21, name: 'stewards' },
+        { id: 12, name: 'core' },
+      ]
+      await members('core')
+      expect(calls.at(-1)).toBe('/teams/12/members')
+
+      teams = [
+        { id: 31, name: 'stewards' },
+      ]
+      vi.setSystemTime(Date.now() + 600_001)
+      await members('stewards')
+      expect(calls.at(-1)).toBe('/teams/31/members')
+    }
+    finally {
+      vi.useRealTimers()
+    }
   })
 
   it('reports organisation teams unsupported without a credential', () => {

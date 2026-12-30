@@ -170,7 +170,7 @@ Upstream signs its deliveries like GitHub, with `X-Hub-Signature-256`, and sends
 | `ci.jobs` | unverified | unverified |
 | `ci.getJob` | unverified | unverified |
 | `ci.log` | ❌ | ❌ |
-| `ci.rerun` | ❌ | ❌ |
+| `ci.rerun` | unverified | ❌ |
 | `ci.rerunFailed` | ❌ | ❌ |
 | `contents.getFile` | ✅ | ✅ |
 | `contents.tree` | ✅ | ✅ |

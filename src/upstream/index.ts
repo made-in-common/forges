@@ -73,7 +73,6 @@ const LEVELS: Record<string, RedeclaredSupport> = {
   'commits.deleteComment': false,
   'commits.hideComment': false,
   'ci.log': false,
-  'ci.rerun': false,
   'ci.rerunFailed': false,
   'search.commits': false,
   // Upstream serves these, but the scratch repository has no CI run to record them with.
@@ -85,6 +84,7 @@ const LEVELS: Record<string, RedeclaredSupport> = {
 
 /** Writes Upstream serves that no recording reaches yet; anonymous providers have none. */
 const UNVERIFIED_WRITES: Record<string, RedeclaredSupport> = {
+  'ci.rerun': 'unverified',
   'checks.rerun': 'unverified',
   'webhooks.redeliver': 'unverified',
   // Only for all notifications: Upstream has no endpoint that marks one repository's read.

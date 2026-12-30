@@ -1237,6 +1237,7 @@ export type ForgeWarningCode
     | 'discussion_unresolved'
     | 'feed_throttled'
     | 'files_approximate'
+    | 'files_truncated'
     | 'filter_unsupported'
     | 'index_possibly_stale'
     | 'insufficient_scope'

@@ -272,6 +272,57 @@ describe('radicle', () => {
       : [])
   })
 
+  it('reads a file that `/blob` refuses as too large from `/raw`', async () => {
+    const forge = radicle({
+      fetch: async url => new URL(url).pathname.startsWith('/raw/')
+        ? new Response('big')
+        : Response.json([], { status: 413 }),
+    })
+
+    const file = await forge.contents.getFile(repo, '/src/a b', { ref: head, as: 'text' })
+
+    expect(file).toMatchObject({ path: 'src/a b', size: 3, content: 'big' })
+  })
+
+  it.each([
+    [
+      'left out',
+      3001,
+      ['files_truncated'],
+    ],
+    ['only listed without a diff', 1, undefined],
+  ])('warns about patch files only when they are %s', async (_kind, filesChanged, warnings) => {
+    const id = 'a'.repeat(40)
+    const { forge } = node({
+      [`/api/v1/repos/rad:${repo.name}/patches/${id}`]: patch(id, 'open'),
+      [`/api/v1/repos/rad:${repo.name}/diff/${head}/${head}`]: {
+        diff: {
+          files: [
+            {
+              status: 'added',
+              path: 'big',
+              new: { oid: head, mode: 'blob' },
+              diff: { type: 'binary', tooLarge: true },
+            },
+          ],
+          stats: { filesChanged, insertions: 1, deletions: 0 },
+          truncated: true,
+        },
+        commits: [],
+      },
+    })
+
+    const files = await forge.threads.files({
+      ...origin,
+      repo,
+      kind: 'pull_request',
+      number: id,
+    }).page()
+
+    expect(files.items[0]).not.toHaveProperty('isBinary')
+    expect(files.warnings?.map(warning => warning.code)).toEqual(warnings)
+  })
+
   it('lists the repositories of a delegate by its DID only', async () => {
     const { forge, calls } = node({
       [`/api/v1/delegates/${did}/repos`]: [project],

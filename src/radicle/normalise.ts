@@ -371,7 +371,7 @@ function toUnifiedDiff({ hunks }: Extract<RadicleDiffContent, { type: 'plain' }>
 
 function toDiffFields(diff: RadicleDiffContent | undefined): Pick<ChangedFile, 'isBinary' | 'additions' | 'deletions' | 'patch'> {
   return {
-    ...diff && { isBinary: diff.type === 'binary' },
+    ...diff && !(diff.type === 'binary' && diff.tooLarge) && { isBinary: diff.type === 'binary' },
     ...diff?.type === 'plain' && {
       additions: diff.stats.additions,
       deletions: diff.stats.deletions,

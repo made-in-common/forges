@@ -63,6 +63,10 @@ httpd only accepts full commit SHAs. The provider resolves branches, tags and `H
 
 httpd reports no merge base. `contents.compare()` finds it by paging through the history of both revisions, 100 commits per request, until the two meet. `threads.commits()` does the same for a patch.
 
+From httpd 0.32, a node doesn't diff very large files, such as those over 1 MiB. Such a file is listed without `patch`, line counts or `isBinary`. A node also leaves out the files after the first 3,000. `threads.files()` then adds a `files_truncated` warning. `contents.compare()` and `commits.get()` have the same limit and no warning.
+
+`contents.getFile()` reads files up to 10 MiB.
+
 httpd reports no totals. The cursor is a page number, and a listing ends at the first short page. Each page holds at most 100 items. httpd can't filter or sort these listings beyond a thread's state and a commit's dates, so any other filter or order is ignored with a warning.
 
 ## Web URLs

@@ -6,7 +6,7 @@ import type { WebLinks } from '../web.ts'
 import type { RadicleBlob, RadicleCommit, RadicleCommitDetail, RadicleComparison, RadicleIssue, RadiclePatch, RadicleRepository, RadicleTree } from './types.ts'
 import { isSha, toFileContent } from '../contents.ts'
 import { defineForgeProvider, perKind, verb } from '../define.ts'
-import { NotFoundError, UnsupportedOperationError } from '../errors.ts'
+import { ForgeApiError, NotFoundError, UnsupportedOperationError } from '../errors.ts'
 import { degradesToWarning, getManyConcurrently, isFirstPage, mapConcurrent, phased, requireIssueOrPull, toWarning } from '../utils.ts'
 import { currentRevision, FORGE, toChangedFile, toComment, toCommit, toIssue, toPatch, toRepo, toReviews, toTreeEntry } from './normalise.ts'
 import { RADICLE_EXPLORER, RADICLE_WEB, radicleRepoRef, ridOf } from './web.ts'
@@ -342,13 +342,21 @@ function setupRadicle({ origin, fetcher, baseUrl }: ProviderContext<RadicleOptio
 
   async function blob(repoRef: RepoRef, path: string, fileOptions: FileOptions = {}): Promise<FileContent> {
     const sha = await shaOf(repoRef, fileOptions.ref, fileOptions.signal)
-    const file = `${sha}/${path.replace(/^\//, '').split('/').map(encodeURIComponent).join('/')}`
-    const raw = await json<RadicleBlob>(`${repoPath(repoRef)}/blob/${file}`, undefined, fileOptions.signal)
+    const name = path.replace(/^\//, '')
+    const file = `${sha}/${name.split('/').map(encodeURIComponent).join('/')}`
+    // `/blob` refuses a file over 4 MiB, which `/raw` serves up to 10 MiB.
+    const raw = await json<RadicleBlob>(`${repoPath(repoRef)}/blob/${file}`, undefined, fileOptions.signal).catch((error: unknown) => {
+      if (error instanceof ForgeApiError && error.status === 413) {
+        return undefined
+      }
+      throw error
+    })
     // Bytes that aren't UTF-8 come as base64, and `binary` doesn't say so. Only `/raw` is unambiguous, but it has no 404s.
-    const bytes = raw.binary || /^[\w+/]+={0,2}$/.test(raw.content)
+    const bytes = !raw || raw.binary || /^[\w+/]+={0,2}$/.test(raw.content)
       ? new Uint8Array(await (await fetcher.raw(`${nodeUrl}/raw/${ridOf(repoRef)}/${file}`, { signal: fileOptions.signal })).arrayBuffer())
       : new TextEncoder().encode(raw.content)
-    return toFileContent(bytes, { path: raw.path, size: bytes.length, url: `${webUrl}${web.file!(repoRef, raw.path, sha)}` }, fileOptions, origin)
+    const filePath = raw?.path ?? name
+    return toFileContent(bytes, { path: filePath, size: bytes.length, url: `${webUrl}${web.file!(repoRef, filePath, sha)}` }, fileOptions, origin)
   }
 
   async function treePage(repoRef: RepoRef, treeOptions: TreeOptions = {}): Promise<Page<TreeEntry>> {
@@ -489,8 +497,17 @@ function setupRadicle({ origin, fetcher, baseUrl }: ProviderContext<RadicleOptio
       reviewsPage: verb(true, reviewsPage),
       filesPage: verb(true, async (thread, listOptions: PageOptions = {}) => {
         const revision = await revisionOf(thread, listOptions.signal)
-        const comparison = await diff(revision.repo, revision.base, revision.oid, listOptions.signal)
-        return sliced(comparison.diff.files.map(toChangedFile), listOptions)
+        const { diff: { files, stats, truncated } } = await diff(revision.repo, revision.base, revision.oid, listOptions.signal)
+        const page = sliced(files.map(toChangedFile), listOptions)
+        // `truncated` alone also covers files that are listed without a diff.
+        return truncated && stats.filesChanged > files.length
+          ? {
+              ...page,
+              warnings: [
+                { code: 'files_truncated', message: `Radicle lists ${files.length} of the ${stats.filesChanged} changed files` },
+              ],
+            }
+          : page
       }),
       commitsPage: verb(true, async (thread, listOptions: PageOptions = {}) => {
         const revision = await revisionOf(thread, listOptions.signal)

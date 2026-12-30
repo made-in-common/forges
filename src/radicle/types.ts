@@ -177,7 +177,8 @@ export interface RadicleDiffFile {
 }
 
 export type RadicleDiffContent
-  = | { type: 'binary' }
+  // `tooLarge` marks a file httpd didn't diff, which may well be text.
+  = | { type: 'binary', tooLarge?: boolean }
     | { type: 'empty' }
     | {
       type: 'plain'
@@ -192,6 +193,8 @@ export type RadicleDiffContent
 export interface RadicleDiff {
   files: RadicleFileDiff[]
   stats: { filesChanged: number, insertions: number, deletions: number }
+  /** Set from httpd 0.32 when a file is too large to diff or left out. */
+  truncated?: boolean
 }
 
 /** `GET /repos/{rid}/commits/{sha}`. */

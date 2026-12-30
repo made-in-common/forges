@@ -292,6 +292,27 @@ describe('gitee', () => {
     expect(latest?.tag).toBe('v1.1.0')
   })
 
+  it('reads further pages until it finds a stable release', async () => {
+    const prerelease = { id: 2, tag_name: 'v2.0.0-beta', prerelease: true }
+    const fetch: FetchLike = async (url) => {
+      if (url.endsWith('/releases/latest')) {
+        return Response.json(prerelease)
+      }
+      const first = new URL(url).searchParams.get('page') === '1'
+      return Response.json(first
+        ? [prerelease]
+        : [
+            { id: 1, tag_name: 'v1.0.0', prerelease: false },
+          ], {
+        headers: { total_page: '2' },
+      })
+    }
+
+    const latest = await gitee({ fetch }).releases.latest(repo)
+
+    expect(latest?.tag).toBe('v1.0.0')
+  })
+
   it('verifies signed webhooks as well as passwords', async () => {
     const timestamp = String(Date.now())
     const signature = await sign('s3cret', timestamp)

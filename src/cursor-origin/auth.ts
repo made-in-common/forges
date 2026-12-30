@@ -2,6 +2,7 @@ import type { Fetcher } from '../fetch.ts'
 import type { BaseOptions, InstallationToken } from '../model.ts'
 import type { AppAuth, TokenAuth } from '../provider.ts'
 import { signEdDsaJwt } from '../crypto.ts'
+import { installationTokens, REFRESH_MARGIN_MS } from '../utils.ts'
 
 /**
  * A user access token (what the Origin CLI sends, for example
@@ -19,11 +20,9 @@ export interface OriginAppCredentials {
 
 /** Origin caps installation tokens at the lifetime of the JWT that minted them. */
 const JWT_LIFETIME_SECONDS = 300
-const REFRESH_MARGIN_MS = 60_000
 
 export function createOriginAppCredentials(auth: AppAuth, createFetcher: (authHeaders: () => Promise<Record<string, string>>) => Fetcher): OriginAppCredentials {
   let jwt: { value: string, expiresAt: number } | undefined
-  const tokens = new Map<string, InstallationToken>()
   const appId = String(auth.appId)
 
   async function appJwt(): Promise<string> {
@@ -43,20 +42,14 @@ export function createOriginAppCredentials(auth: AppAuth, createFetcher: (authHe
 
   const fetcher = createFetcher(async () => ({ authorization: `Bearer ${await appJwt()}` }))
 
-  async function installationTokenDetails(installationId: string, options?: BaseOptions): Promise<InstallationToken> {
-    const cached = tokens.get(installationId)
-    if (cached && cached.expiresAt.getTime() > Date.now() + REFRESH_MARGIN_MS) {
-      return cached
-    }
-    const { data } = await fetcher.json<{ token: string, expiresAt: string }>(`/app/installations/${installationId}/access_tokens`, { method: 'POST', json: {}, signal: options?.signal })
-    const token: InstallationToken = {
+  const installationTokenDetails = installationTokens(async (installationId) => {
+    const { data } = await fetcher.json<{ token: string, expiresAt: string }>(`/app/installations/${installationId}/access_tokens`, { method: 'POST', json: {} })
+    return {
       token: data.token,
       expiresAt: new Date(data.expiresAt),
       permissions: {},
     }
-    tokens.set(installationId, token)
-    return token
-  }
+  })
 
   return {
     appJwt,

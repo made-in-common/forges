@@ -1985,6 +1985,11 @@ function setupGitHub(ctx: GitHubContext, profile: GitHubProfile): GitHubSpec {
             headers: { accept: 'application/vnd.github.raw' },
             signal: fileOptions.signal,
           })
+      // The contents API ignores the raw media type for a directory or submodule, and describes it in JSON.
+      if (!rawFetcher && response.headers.get('content-type')?.startsWith('application/json')) {
+        await response.body?.cancel()
+        throw new NotFoundError(`${path} is not a file`, 404, '', context)
+      }
       const bytes = new Uint8Array(await response.arrayBuffer())
       return toFileContent(bytes, { path, size: bytes.byteLength }, fileOptions, context)
     }

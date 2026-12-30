@@ -2758,6 +2758,18 @@ describe('github contents', () => {
     expect(calls[0]!.headers.get('accept')).toBe('application/vnd.github.raw')
   })
 
+  it('rejects a directory without metadata in a browser with a credential', async () => {
+    vi.stubGlobal('document', {})
+    onTestFinished(() => {
+      vi.unstubAllGlobals()
+    })
+    const { provider } = tokenProvider({
+      'GET https://api.github.com/repos/acme/widgets/contents/docs': { status: 200, body: [] },
+    })
+
+    await expect(provider.contents.getFile(repo, 'docs', { metadata: false })).rejects.toBeInstanceOf(NotFoundError)
+  })
+
   it('reads a file without metadata from the raw host in a browser without a credential', async () => {
     vi.stubGlobal('document', {})
     onTestFinished(() => {

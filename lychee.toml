@@ -5,6 +5,10 @@
 root_dir = "docs/.output/public"
 fallback_extensions = [ "html" ]
 no_progress = true
+include_fragments = "anchor-only"
+# Reruns within a day skip links that passed. CI persists `.lycheecache` between runs.
+cache = true
+cache_exclude_status = "429, 500.."
 max_retries = 3
 # Some hosts, such as npm.chart.dev, do not answer requests without a browser user agent.
 user_agent = "Mozilla/5.0 (compatible; lychee)"

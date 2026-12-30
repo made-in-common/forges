@@ -371,44 +371,49 @@ function setupGitee({ options, instance, origin: context, fetcher, baseUrl }: Pr
     if (isFirstPage(query.cursor) && query.involves) {
       warnings.push({ code: 'filter_unsupported', message: 'Gitee has no involves filter; it was ignored' })
     }
+    // Gitee refuses a search without text, but lists a repository's issues with the same filters.
+    if (query.repo && !query.text?.trim()) {
+      const { repo, state = 'all', sort, ...rest } = query
+      const page = await listPage(repo, {
+        ...rest,
+        kind: 'issue',
+        state,
+        sort: sort === 'relevance'
+          ? undefined
+          : sort,
+      })
+      return warnings.length
+        ? {
+            ...page,
+            warnings: [
+              ...warnings,
+              ...page.warnings ?? [],
+            ],
+          }
+        : page
+    }
     if (isFirstPage(query.cursor) && query.since) {
       warnings.push({ code: 'filter_unsupported', message: 'Gitee issue search has no update-time filter; it was ignored' })
     }
     if (isFirstPage(query.cursor) && query.owner && !query.repo) {
       warnings.push({ code: 'filter_unsupported', message: 'Gitee issue search has no owner filter; it was ignored' })
     }
-    const listingRepo = query.text?.trim()
-      ? undefined
-      : query.repo
-    const page = await numberedPage<GiteeIssue>(listingRepo
-      ? `${repoPath(listingRepo)}/issues`
-      : '/search/issues', listingRepo
-      ? {
-          state: query.state ?? 'all',
-          labels: query.labels?.join(','),
-          sort: query.sort === 'updated'
-            ? 'updated'
-            : 'created',
-          direction: query.direction ?? 'desc',
-          creator: query.author,
-          assignee: query.assignee,
-        }
-      : {
-          q: query.text ?? '',
-          repo: query.repo
-            ? `${query.repo.owner}/${query.repo.name}`
-            : undefined,
-          state: query.state && query.state !== 'all'
-            ? query.state
-            : undefined,
-          label: query.labels?.join(','),
-          author: query.author,
-          assignee: query.assignee,
-          sort: query.sort === 'updated'
-            ? 'updated_at'
-            : 'created_at',
-          order: query.direction ?? 'desc',
-        }, { perPage: query.perPage, cursor: query.cursor, signal: query.signal })
+    const page = await numberedPage<GiteeIssue>('/search/issues', {
+      q: query.text ?? '',
+      repo: query.repo
+        ? `${query.repo.owner}/${query.repo.name}`
+        : undefined,
+      state: query.state && query.state !== 'all'
+        ? query.state
+        : undefined,
+      label: query.labels?.join(','),
+      author: query.author,
+      assignee: query.assignee,
+      sort: query.sort === 'updated'
+        ? 'updated_at'
+        : 'created_at',
+      order: query.direction ?? 'desc',
+    }, { perPage: query.perPage, cursor: query.cursor, signal: query.signal })
     return {
       ...page,
       items: page.items.flatMap((raw) => {

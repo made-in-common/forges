@@ -445,7 +445,6 @@ describe('gitee repository search without text', () => {
     }).page()
 
     expect(page.items.map(thread => thread.title)).toEqual(['Crash on save'])
-    expect(page.total).toBe(1)
     const requested = new URL(urls[0]!)
     expect(requested.pathname).toBe('/api/v5/repos/acme/widgets/issues')
     expect(requested.searchParams.get('q')).toBeNull()
@@ -453,6 +452,33 @@ describe('gitee repository search without text', () => {
     expect(requested.searchParams.get('creator')).toBe('ada')
     expect(requested.searchParams.get('assignee')).toBe('grace')
     expect(requested.searchParams.get('labels')).toBe('bug')
+  })
+
+  it.each([
+    [
+      'open',
+      ['open', 'progressing'],
+    ],
+    [
+      'closed',
+      ['closed', 'rejected'],
+    ],
+    [
+      undefined,
+      ['all'],
+    ],
+  ] as const)('finds the issues in every Gitee state that counts as %s', async (state, expected) => {
+    const states: Array<string | null> = []
+    const instance = gitee({
+      fetch: async (url) => {
+        states.push(new URL(url).searchParams.get('state'))
+        return Response.json([])
+      },
+    })
+
+    await Array.fromAsync(instance.search.threads({ repo, kind: 'issue', state }))
+
+    expect(states).toEqual(expected)
   })
 })
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { azureDevOps } from '../../src/azure-devops/index.ts'
 import { NotFoundError } from '../../src/errors.ts'
-import { fixtureFetch, hangingFetch } from '../utils/fixtures.ts'
+import { fixtureFetch, hangingFetch, payloadFixture } from '../utils/fixtures.ts'
 
 const repo = {
   forge: 'azure-devops',
@@ -647,5 +647,62 @@ describe('azure devops commits of files', () => {
       url: `https://dev.azure.com/acme/Widgets/_git/widgets/commit/${sha}`,
     })
     expect(calls.map(call => call.method)).toEqual(['GET', 'POST'])
+  })
+})
+
+describe('azure devops pull request webhooks', () => {
+  function ingest(eventType: string, status: string) {
+    const { resource } = JSON.parse(payloadFixture('azure-devops', 'webhooks/pull-request-comment'))
+    return azureDevOps({ organization: 'acme', webhookSecret: 'user:pass' }).webhooks.ingest({
+      headers: { authorization: `Basic ${btoa('user:pass')}` },
+      body: JSON.stringify({
+        id: 'e1',
+        eventType,
+        resource: { ...resource.pullRequest, status },
+      }),
+    })
+  }
+
+  it.each([
+    [
+      'git.pullrequest.created',
+      'active',
+      'state_change',
+      'opened',
+      'open',
+    ],
+    [
+      'git.pullrequest.merged',
+      'completed',
+      'state_change',
+      'merged',
+      'merged',
+    ],
+    [
+      'git.pullrequest.updated',
+      'abandoned',
+      'state_change',
+      'closed',
+      'closed',
+    ],
+  ])('reports %s of an %s pull request as %s %s', async (eventType, status, kind, action, state) => {
+    expect(await ingest(eventType, status)).toMatchObject([
+      {
+        kind,
+        action,
+        detail: { type: 'state_change', state },
+      },
+    ])
+  })
+
+  it.each([
+    ['git.pullrequest.merged', 'active', 'other'],
+    ['git.pullrequest.merged', 'abandoned', 'other'],
+    ['git.pullrequest.updated', 'active', 'edited'],
+    ['git.pullrequest.updated', 'completed', 'edited'],
+  ])('reports no state change for %s of an %s pull request', async (eventType, status, action) => {
+    const [event] = await ingest(eventType, status)
+    expect(event).toMatchObject({ kind: 'other', action })
+    expect(event!.detail).toBeUndefined()
   })
 })

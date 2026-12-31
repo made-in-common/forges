@@ -649,3 +649,38 @@ describe('azure devops commits of files', () => {
     expect(calls.map(call => call.method)).toEqual(['GET', 'POST'])
   })
 })
+
+describe('azure devops commits and comparisons', () => {
+  const sha = 'a'.repeat(40)
+  const added = (count: number) => Array.from({ length: count }, (_, index) => ({
+    changeType: 'add',
+    item: { path: `/${index}.md` },
+  }))
+  const answering = (body: unknown) => azureDevOps({
+    auth: { type: 'token', token: 'pat' },
+    organization: 'acme',
+    fetch: async () => Response.json(body),
+  })
+
+  it('leaves out stats, since Azure counts changed files and not lines', async () => {
+    const changeCounts = { Add: 2, Edit: 3, Delete: 1 }
+    const listed = await answering({
+      value: [
+        { commitId: sha, changeCounts },
+      ],
+    }).commits.list(repo).page()
+    const commit = await answering({
+      commitId: sha,
+      changeCounts,
+      changes: added(6),
+    }).commits.get({
+      forge: 'azure-devops',
+      instance: 'dev.azure.com',
+      repo,
+      sha,
+    })
+
+    expect(listed.items[0]).not.toHaveProperty('stats')
+    expect(commit).not.toHaveProperty('stats')
+  })
+})

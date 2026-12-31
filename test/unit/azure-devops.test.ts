@@ -683,4 +683,80 @@ describe('azure devops commits and comparisons', () => {
     expect(listed.items[0]).not.toHaveProperty('stats')
     expect(commit).not.toHaveProperty('stats')
   })
+
+  /** Sends as many of `changes` as the request asks for, and the counts of all of them. */
+  function changeServer(changes: Array<{ changeType: string, item: { path: string, isFolder?: boolean } }>) {
+    const limits: number[] = []
+    const instance = azureDevOps({
+      auth: { type: 'token', token: 'pat' },
+      organization: 'acme',
+      fetch: async (url) => {
+        const { searchParams } = new URL(url)
+        const limit = Number(searchParams.get('changeCount') ?? searchParams.get('$top'))
+        limits.push(limit)
+        return Response.json({
+          commitId: sha,
+          changeCounts: { 'Add': changes.length - 1, 'Edit, Rename': 1 },
+          changes: changes.slice(0, limit),
+        })
+      },
+    })
+    return { instance, limits }
+  }
+  const folder = {
+    changeType: 'edit',
+    item: { path: '/docs', isFolder: true },
+  }
+
+  it.each([
+    {
+      files: 99,
+      limits: [100],
+    },
+    {
+      files: 165,
+      limits: [100, 166],
+    },
+  ])('reads all $files files of a commit', async ({ files, limits }) => {
+    const server = changeServer([
+      folder,
+      ...added(files),
+    ])
+    const commit = await server.instance.commits.get({
+      forge: 'azure-devops',
+      instance: 'dev.azure.com',
+      repo,
+      sha,
+    })
+
+    expect(commit.files).toHaveLength(files)
+    expect(server.limits).toEqual(limits)
+  })
+
+  it.each([
+    {
+      files: 999,
+      limits: [1000],
+    },
+    {
+      files: 1333,
+      limits: [1000, 1334],
+    },
+  ])('reads all $files files of a comparison', async ({ files, limits }) => {
+    const server = changeServer([
+      folder,
+      ...added(files),
+    ])
+    const comparison = await server.instance.contents.compare(repo, 'main', 'next')
+
+    expect(comparison.files).toHaveLength(files)
+    expect(server.limits).toEqual(limits)
+  })
+
+  it('reads a large comparison once when the caller wants no files', async () => {
+    const server = changeServer(added(1334))
+    await server.instance.contents.compare(repo, 'main', 'next', { files: false })
+
+    expect(server.limits).toEqual([1000])
+  })
 })

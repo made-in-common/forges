@@ -75,6 +75,8 @@ Azure DevOps has no `HEAD` revision, so `urlFor()` leaves the version off a file
 
 Azure DevOps counts the changed files of a commit but not the lines, so commits have no `stats`.
 
+`commits.get()` and `contents.compare()` make a second request when a commit has more than 100 changes, or a comparison more than 1000. A comparison has no `commits`, only their number in `aheadBy`.
+
 ## Work items as issues
 
 `threads.create({ kind: 'issue' })` creates a work item of the type `Issue`. If your process template uses a different type, such as `Product Backlog Item`, set the `issueType` option. Every work item carries its type as `thread.issueType`, whose `id` and `name` are both the type's name. The tags of a work item are its labels, and `System.AssignedTo` is its single assignee.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { azureDevOps } from '../../src/azure-devops/index.ts'
-import { NotFoundError } from '../../src/errors.ts'
+import { NotFoundError, UnsupportedOperationError } from '../../src/errors.ts'
 import { fixtureFetch, hangingFetch } from '../utils/fixtures.ts'
 
 const repo = {
@@ -137,6 +137,101 @@ describe('azure devops', () => {
 
     expect(thread.checks).toBeUndefined()
     expect(calls.some(call => call.url.includes('/statuses') || call.url.includes('/policy/'))).toBe(false)
+  })
+
+  describe('checks reported on a pull request', () => {
+    const sha = 'a'.repeat(40)
+    const api = 'https://dev.azure.com/acme/Widgets/_apis/git/repositories/widgets'
+    const iterations = (...shas: string[]) => ({
+      [`GET ${api}/pullRequests/42/iterations?api-version=7.1`]: {
+        status: 200,
+        body: {
+          value: shas.map((commitId, index) => ({
+            id: index + 1,
+            sourceRefCommit: { commitId },
+          })),
+        },
+      },
+    })
+
+    it('posts to the pull request, on the latest iteration of the commit, and reads it back', async () => {
+      const posted: unknown[] = []
+      const { fetch } = fixtureFetch('azure-devops', iterations('b'.repeat(40), sha, sha, 'c'.repeat(40)))
+      const instance = azureDevOps({
+        auth: { type: 'token', token: 'pat' },
+        organization: 'acme',
+        fetch: async (url, init) => {
+          if (!url.startsWith(`${api}/pullRequests/42/statuses?`)) {
+            return fetch(url, init)
+          }
+          if (init?.method === 'POST') {
+            posted.push({
+              id: posted.length + 1,
+              ...JSON.parse(init.body as string),
+            })
+            return Response.json(posted.at(-1))
+          }
+          return Response.json({ value: posted })
+        },
+      })
+      const reported = await instance.checks.report({ ...repo, name: 'fork' }, sha, { name: 'deploy', state: 'success', thread: pull })
+
+      expect(posted).toEqual([
+        {
+          id: 1,
+          iterationId: 3,
+          state: 'succeeded',
+          context: { name: 'deploy', genre: 'forges' },
+        },
+      ])
+      expect((await instance.threads.checks(pull)).items).toContainEqual(reported)
+    })
+
+    it('posts nothing for a commit that is not the head of an iteration', async () => {
+      const { instance, calls } = provider(iterations('b'.repeat(40)))
+
+      await expect(instance.checks.report(repo, sha, { name: 'deploy', state: 'success', thread: pull })).rejects.toBeInstanceOf(NotFoundError)
+      expect(calls.some(call => call.method === 'POST')).toBe(false)
+    })
+
+    it('posts nothing for an issue', async () => {
+      const { instance, calls } = provider()
+
+      await expect(instance.checks.report(repo, sha, {
+        name: 'deploy',
+        state: 'success',
+        thread: { ...pull, kind: 'issue' },
+      })).rejects.toBeInstanceOf(UnsupportedOperationError)
+      expect(calls).toEqual([])
+    })
+
+    it('returns only the latest status of each context, from the latest push', async () => {
+      const status = (id: number, iterationId: number, state: string, genre = 'forges') => ({
+        id,
+        iterationId,
+        state,
+        context: { name: 'deploy', genre },
+      })
+      const { instance } = provider({
+        [`GET ${api}/pullRequests/42/statuses?api-version=7.1`]: {
+          status: 200,
+          body: {
+            value: [
+              status(4, 1, 'failed'),
+              status(3, 2, 'succeeded'),
+              status(1, 2, 'pending'),
+              status(2, 1, 'failed', 'other'),
+            ],
+          },
+        },
+      })
+      const { items } = await instance.threads.checks(pull)
+
+      expect(items.filter(check => check.ref.type === 'status').map(check => [check.name, check.state])).toEqual([
+        ['other/deploy', 'failure'],
+        ['forges/deploy', 'success'],
+      ])
+    })
   })
 
   it('closes a work item by moving it to its type\'s completed state', async () => {

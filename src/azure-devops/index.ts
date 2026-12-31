@@ -2,7 +2,7 @@ import type { ProviderContext, ProviderDefinition, ProviderFactoryFunction, Prov
 import type { Actor, BaseOptions, Check, CheckState, Comment, CommentRef, Commit, CommitFilesInput, Cursor, ForgeEventInput, ForgeWarning, Label, ListOptions, MergeMethod, MergeResult, Page, PageOptions, RepoRef, ResolvedThreadRef, Review, ReviewInput, Thread, ThreadQuery, ThreadRef, ThreadSearchQuery } from '../model.ts'
 import type { AnonymousAuth, BasicAuth, ForgeOptionsBase, TokenAuth } from '../provider.ts'
 import type { WebLinks } from '../web.ts'
-import type { AzureCommit, AzureCommitDiffs, AzureIdentity, AzureItem, AzurePolicyEvaluation, AzurePullRequest, AzureRef, AzureRepository, AzureReviewer, AzureStatus, AzureTeam, AzureTeamMember, AzureThread, AzureWorkItem, AzureWorkItemComment, AzureWorkItemUpdate } from './types.ts'
+import type { AzureCommit, AzureCommitDiffs, AzureIdentity, AzureItem, AzureIteration, AzurePolicyEvaluation, AzurePullRequest, AzureRef, AzureRepository, AzureReviewer, AzureStatus, AzureTeam, AzureTeamMember, AzureThread, AzureWorkItem, AzureWorkItemComment, AzureWorkItemUpdate } from './types.ts'
 import { changeBase64, existingFiles, inDirectories, toFileContent } from '../contents.ts'
 import { defineForgeProvider, perKind, verb } from '../define.ts'
 import { BranchMovedError, ForgeApiError, ForgeError, MergeMethodRequiredError, NotFoundError, toMergeError, UnsupportedOperationError } from '../errors.ts'
@@ -277,10 +277,25 @@ function setupAzure({ options, instance, origin: context, fetcher, baseUrl }: Pr
         signal,
       }),
     ])
+    // A repeated status is a new entry. A late result for an old push must not replace the one for a newer push.
+    const latest = new Map(statuses.data.value
+      .toSorted((a, b) => (a.iterationId ?? 0) - (b.iterationId ?? 0) || a.id - b.id)
+      .map(raw => [`${raw.context.genre ?? ''}/${raw.context.name}`, raw]))
     return [
-      ...statuses.data.value.map(raw => toStatusCheck(ref.repo, raw)),
+      ...Array.from(latest.values(), raw => toStatusCheck(ref.repo, raw)),
       ...evaluations.data.value.map(raw => toPolicyCheck(ref.repo, raw)),
     ]
+  }
+
+  /** A policy that resets on new changes rejects a status that names no iteration, which is a push to the pull request. */
+  async function iterationOf(ref: ResolvedThreadRef, sha: string, signal?: AbortSignal): Promise<number> {
+    const { data } = await fetcher.json<{ value: AzureIteration[] }>(`${pullPath(ref)}/iterations`, { signal })
+    // Retargeting the pull request adds an iteration with the same head.
+    const iteration = data.value.findLast(item => item.sourceRefCommit?.commitId === sha)
+    if (!iteration) {
+      throw new NotFoundError(`No push to pull request ${ref.number} has ${sha} as its head`, 404, '', context)
+    }
+    return iteration.id
   }
 
   /** Azure DevOps has reviewer votes, not reviews: one synthesised review per voter. */
@@ -906,16 +921,27 @@ function setupAzure({ options, instance, origin: context, fetcher, baseUrl }: Pr
       list: verb(true, async (repo, sha, options) => ({
         items: (await fetcher.json<{ value: AzureStatus[] }>(`${repoPath(repo)}/commits/${sha}/statuses`, { signal: options?.signal })).data.value.map(raw => toStatusCheck(repo, raw)),
       })),
-      report: verb(true, async (repo, sha, input, options) => toStatusCheck(repo, (await fetcher.json<AzureStatus>(`${repoPath(repo)}/commits/${sha}/statuses`, {
-        method: 'POST',
-        json: {
-          state: STATUS_STATES[input.state],
-          description: input.description,
-          targetUrl: input.url,
-          context: { name: input.name, genre: input.externalId ?? 'forges' },
-        },
-        signal: options?.signal,
-      })).data)),
+      report: verb(true, async (repo, sha, input, options) => {
+        const pull = input.thread && requireThread(input.thread, context)
+        if (pull && pull.kind !== 'pull_request') {
+          throw new UnsupportedOperationError('Only pull requests have checks', context)
+        }
+        const target = pull
+          ? pullPath(pull)
+          : `${repoPath(repo)}/commits/${sha}`
+        const { data } = await fetcher.json<AzureStatus>(`${target}/statuses`, {
+          method: 'POST',
+          json: {
+            iterationId: pull && await iterationOf(pull, sha, options?.signal),
+            state: STATUS_STATES[input.state],
+            description: input.description,
+            targetUrl: input.url,
+            context: { name: input.name, genre: input.externalId ?? 'forges' },
+          },
+          signal: options?.signal,
+        })
+        return toStatusCheck(pull?.repo ?? repo, data)
+      }),
     },
     emulated: {
       getReview: anonymous ? 'unverified' : 'emulated',

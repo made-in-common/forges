@@ -75,6 +75,16 @@ Azure DevOps has no `HEAD` revision, so `urlFor()` leaves the version off a file
 
 `threads.create({ kind: 'issue' })` creates a work item of the type `Issue`. If your process template uses a different type, such as `Product Backlog Item`, set the `issueType` option. Every work item carries its type as `thread.issueType`, whose `id` and `name` are both the type's name. The tags of a work item are its labels, and `System.AssignedTo` is its single assignee.
 
+## Pull request labels
+
+Azure DevOps adds and removes the labels of a pull request one at a time, so `threads.setLabels()`, and `threads.update()` with `labels`, make a request for each label that changes. They add the new labels before they remove the old ones.
+
+::warning
+Replacing the labels of a pull request isn't a transaction. If a request fails, the changes made before it stay, so the pull request can have both old and new labels. To see which labels it has, read it with `threads.get()`. To finish the change, call `setLabels()` again with the same labels.
+::
+
+The tags of a work item change in a single request, so this doesn't apply to them.
+
 ## Merging
 
 The provider doesn't read branch policies, so it can't tell which merge strategies are allowed. For this reason, `merge()` requires a `method` and throws `MergeMethodRequiredError` without it. The `fast_forward_only` method isn't available.

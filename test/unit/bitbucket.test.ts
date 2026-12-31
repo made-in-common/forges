@@ -449,3 +449,48 @@ describe('bitbucket thread updates', () => {
     expect(calls).toEqual([])
   })
 })
+
+describe('bitbucket commits of files', () => {
+  // Without a fixture, the fetch rejects as it does when the network fails.
+  it.each(['server error', 'network failure'])('returns the commit it made when reading it back fails with a %s', async (failure) => {
+    const parent = 'a'.repeat(40)
+    const sha = 'b'.repeat(40)
+    const api = 'https://api.bitbucket.org/2.0/repositories/acme/widgets'
+    const { instance, calls } = provider(undefined, {
+      [`GET ${api}/refs/branches/main`]: {
+        status: 200,
+        body: {
+          name: 'main',
+          target: { hash: parent },
+        },
+      },
+      [`POST ${api}/src`]: {
+        status: 201,
+        headers: { location: `${api}/commit/${sha}` },
+      },
+      ...failure === 'server error'
+        ? {
+            [`GET ${api}/commit/${sha}`]: { status: 500, body: {} },
+          }
+        : {},
+    })
+
+    const commit = await instance.contents.commitFiles(repo, {
+      branch: 'main',
+      message: 'docs: update readme',
+      author: { name: 'Mona Lisa', email: 'octocat@example.com' },
+      changes: [
+        { path: 'README.md', content: '# widgets\n' },
+      ],
+    })
+
+    expect(commit).toMatchObject({
+      ref: { repo, sha },
+      sha,
+      message: 'docs: update readme',
+      author: { name: 'Mona Lisa', email: 'octocat@example.com' },
+      parents: [parent],
+    })
+    expect(calls.at(-1)!.url).toBe(`${api}/commit/${sha}`)
+  })
+})

@@ -167,6 +167,19 @@ for await (const { event, cursor } of reader.sources.stream({
 
 To close the connection, abort the signal or break out of the loop. If the connection drops, the iterator throws `StreamClosedError` with the last cursor. The provider doesn't reconnect by itself, so call `stream()` again with that cursor.
 
+Events arrive in order. Looking up the actor and thread of a record can take up to three seconds. After that, the event arrives with what was found: it can lack its thread, or have the actor's DID as `login` instead of the handle. If 1,000 records are waiting for their lookups, the provider closes the connection, yields the events for those records, and throws `StreamClosedError`. This can happen when you resume from an old cursor.
+
+The stream skips a record that it can't translate into an event. To find out about skipped records, pass `onSkippedRecord`:
+
+```ts
+const forge = tangled({
+  onSkippedRecord: ({ cursor, error }) =>
+    console.warn('Skipped a record before', cursor, error),
+})
+```
+
+If `onSkippedRecord` throws, the stream ends with `StreamClosedError` and a cursor before the record.
+
 ## Activity feeds
 
 An account's issues, pulls, comments and reactions are records on the account's own PDS or on the knots of its repositories, and the index lists them by author. `users.events()` merges those listings by record key, which orders them by when they were written. The events are the ones `sources.stream()` yields for the same records, with `source: 'poll'`.

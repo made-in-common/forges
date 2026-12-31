@@ -168,6 +168,11 @@ export interface ForgeOptionsBase {
    * @default 30000
    */
   timeout?: number
+  /**
+   * The largest response body to read into memory, in bytes after decompression. A larger one rejects with
+   * `ResponseTooLargeError`. Bodies returned as a stream have no limit. Without this option, no body has one.
+   */
+  maxResponseBytes?: number
   /** Shared secret used to verify inbound webhook deliveries. */
   webhookSecret?: string
   /**
@@ -183,7 +188,13 @@ export interface ForgeOptionsBase {
   instanceVersion?: string
   /** Every write, including a mutating `request()`, rejects with `ReadOnlyError` and reports `false`. */
   readOnly?: boolean
-  /** Called before a request is retried after a rate limit that names a wait of at most a minute, with the wait in milliseconds. */
+  /**
+   * The longest wait in milliseconds, named by a rate limit's `retry-after`, that a request sleeps through before
+   * its one retry. A longer wait rejects with `RateLimitedError`, and `0` never waits or retries.
+   * @default 60000
+   */
+  maxRetryWait?: number
+  /** Called before a request is retried after a rate limit that names a wait of at most `maxRetryWait`, with the wait in milliseconds. */
   onRetry?: FetcherOptions['onRetry']
   /**
    * Called with the rate limit of every API response that reports one, so that you can follow the budget without

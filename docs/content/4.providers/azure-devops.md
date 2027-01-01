@@ -107,7 +107,15 @@ Azure DevOps has votes instead of reviews, so the provider presents votes as rev
 
 ## Checks
 
-`threads.checks()` returns the statuses of a pull request and the evaluations of its branch policies in one list.
+`threads.checks()` returns the statuses of a pull request and the evaluations of its branch policies in one list. For a status that was posted more than once, it returns the latest one for the latest push. `checks.list()` also returns only the latest status of each check.
+
+`checks.report()` puts a status on the commit. Azure DevOps doesn't show that status on a pull request, and a branch policy can't require it. To report a check on a pull request instead, pass it as `thread`:
+
+```ts
+await provider.checks.report(repo, sha, { name: 'deploy', state: 'success', thread: pull.ref })
+```
+
+The `sha` must be the head of a push to the pull request, not the merge commit that Azure Pipelines builds, or the call rejects with `NotFoundError`. The status then belongs to that push, and `checks.list()` doesn't return it. A status check policy matches it by its genre, `forges` or your `externalId`, and its name.
 
 ## Webhooks
 

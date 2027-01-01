@@ -771,3 +771,64 @@ describe('azure devops commits of files', () => {
     expect(calls.map(call => call.method)).toEqual(['GET', 'POST'])
   })
 })
+
+describe('azure devops commit listings', () => {
+  function commitServer(total: number) {
+    const shas = Array.from({ length: total }, (_, index) => index.toString(16).padStart(40, '0'))
+    const requests: URLSearchParams[] = []
+    const instance = azureDevOps({
+      auth: { type: 'token', token: 'pat' },
+      organization: 'acme',
+      fetch: async (url) => {
+        const { pathname, searchParams } = new URL(url)
+        requests.push(searchParams)
+        // An endless listing would hang the worker before the test could time out.
+        if (requests.length > 10) {
+          throw new Error('too many requests')
+        }
+        const isPull = pathname.includes('/pullRequests/')
+        const top = Number(searchParams.get('$top') ?? 100)
+        // As on dev.azure.com, pull request commits ignore `$skip` and the token holds more than an offset.
+        const start = isPull
+          ? Number(searchParams.get('continuationToken')?.split(':')[1] ?? 0)
+          : Number(searchParams.get('$skip') ?? 0)
+        const more = start + top < total
+        return Response.json({
+          value: shas.slice(start, start + top).map(commitId => ({ commitId })),
+        }, {
+          headers: isPull && more
+            ? { 'x-ms-continuationtoken': `head:${start + top}` }
+            : {},
+        })
+      },
+    })
+    return { instance, shas, requests }
+  }
+
+  it.each([
+    { perPage: undefined, total: 120, pages: 3 },
+    { perPage: 0, total: 120, pages: 3 },
+    { perPage: 2, total: 5, pages: 3 },
+    { perPage: 2, total: 4, pages: 3 },
+  ])('pages through every commit of a repository with perPage $perPage and $total commits', async ({ perPage, total, pages }) => {
+    const { instance, shas, requests } = commitServer(total)
+    const commits = await Array.fromAsync(instance.commits.list(repo, { perPage, path: 'src' }))
+
+    expect(commits.map(commit => commit.sha)).toEqual(shas)
+    expect(requests).toHaveLength(pages)
+    expect(requests.every(query => query.get('searchCriteria.itemPath') === 'src')).toBe(true)
+  })
+
+  it.each([
+    { perPage: undefined, total: 120, pages: 3 },
+    { perPage: 0, total: 120, pages: 3 },
+    { perPage: 2, total: 5, pages: 3 },
+    { perPage: 2, total: 4, pages: 2 },
+  ])('pages through every commit of a pull request with perPage $perPage and $total commits', async ({ perPage, total, pages }) => {
+    const { instance, shas, requests } = commitServer(total)
+    const commits = await Array.fromAsync(instance.threads.commits(pull, { perPage }))
+
+    expect(commits.map(commit => commit.sha)).toEqual(shas)
+    expect(requests).toHaveLength(pages)
+  })
+})

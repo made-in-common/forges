@@ -895,6 +895,9 @@ function setupAzure({ options, instance, origin: context, fetcher, baseUrl }: Pr
     },
     commits: {
       listPage: verb(true, async (repo, query = {}) => {
+        const skip = Number(query.cursor?.token ?? 0)
+        // `$top=0` returns an empty page that never advances.
+        const top = query.perPage || PER_PAGE
         const { data, response } = await fetcher.json<{ value: AzureCommit[] }>(`${repoPath(repo)}/commits`, {
           query: {
             ...query.ref
@@ -904,12 +907,18 @@ function setupAzure({ options, instance, origin: context, fetcher, baseUrl }: Pr
             'searchCriteria.author': query.author,
             'searchCriteria.fromDate': query.since?.toISOString(),
             'searchCriteria.toDate': query.until?.toISOString(),
-            '$top': query.perPage,
+            '$top': top,
+            '$skip': query.cursor?.token,
           },
           signal: query.signal,
         })
         return {
           items: data.value.map(raw => toCommit(repo, raw)),
+          cursor: data.value.length === top
+            ? {
+                token: String(skip + top),
+              }
+            : undefined,
           ...rateLimitPart(response),
         }
       }),
@@ -964,11 +973,15 @@ function setupAzure({ options, instance, origin: context, fetcher, baseUrl }: Pr
           throw new UnsupportedOperationError('Only pull requests can be read for commits', context)
         }
         const { data, response } = await fetcher.json<{ value: AzureCommit[] }>(`${pullPath(ref)}/commits`, {
-          query: { $top: listOptions.perPage },
+          query: { $top: listOptions.perPage || PER_PAGE, continuationToken: listOptions.cursor?.token },
           signal: listOptions.signal,
         })
+        const token = response.headers.get('x-ms-continuationtoken')
         return {
           items: data.value.map(raw => toCommit(ref.repo, raw)),
+          cursor: token
+            ? { token }
+            : undefined,
           ...rateLimitPart(response),
         }
       }),

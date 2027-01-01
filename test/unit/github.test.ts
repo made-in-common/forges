@@ -2740,23 +2740,14 @@ describe('github contents', () => {
     expect(calls[0]!.authorization).toBe('Bearer t')
   })
 
-  it('reads a file without metadata from the contents API with the credential in a browser', async () => {
+  it('ignores `metadata: false` in a browser with a credential', async () => {
     vi.stubGlobal('document', {})
-    const { provider, calls } = tokenProvider({
-      'GET https://api.github.com/repos/acme/widgets/contents/docs/getting%20started.md?ref=feat%2Fdocs': { status: 200, body: '# Getting started\n' },
-    })
+    const { provider, calls } = tokenProvider()
 
-    const file = await provider.contents.getFile(repo, 'docs/getting started.md', { ref: 'feat/docs', as: 'text', metadata: false })
+    const file = await provider.contents.getFile(repo, 'package.json', { ref: 'main', as: 'text', metadata: false })
 
-    expect(file).toEqual({
-      path: 'docs/getting started.md',
-      size: 18,
-      encoding: 'utf-8',
-      content: '# Getting started\n',
-    })
-    expect(calls).toHaveLength(1)
-    expect(calls[0]!.authorization).toBe('Bearer t')
-    expect(calls[0]!.headers.get('accept')).toBe('application/vnd.github.raw')
+    expect(file).toMatchObject({ sha: 'aa1', content: '{"name":"widgets"}\n' })
+    expect(calls.map(call => new URL(call.url).host)).toEqual(['api.github.com'])
   })
 
   it('rejects a directory without metadata in a browser with a credential', async () => {

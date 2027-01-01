@@ -1979,26 +1979,21 @@ function setupGitHub(ctx: GitHubContext, profile: GitHubProfile): GitHubSpec {
 
   async function readFile(repo: RepoRef, path: string, fileOptions: FileOptions = {}): Promise<FileContent> {
     const encoded = path.split('/').map(encodeURIComponent).join('/')
-    if (fileOptions.metadata === false && host === 'api.github.com') {
-      const response = rawFetcher
-        ? await rawFetcher.raw(`/${encodeURIComponent(repo.owner)}/${encodeURIComponent(repo.name)}/${encodeURIComponent(fileOptions.ref ?? 'HEAD')}/${encoded}`, { signal: fileOptions.signal })
-        : await fetcher.raw(`${repoPath(repo)}/contents/${encoded}`, {
-            query: { ref: fileOptions.ref },
-            headers: { accept: 'application/vnd.github.raw' },
-            signal: fileOptions.signal,
-          })
-      // The contents API ignores the raw media type for a directory or submodule, and describes it in JSON.
-      if (!rawFetcher && response.headers.get('content-type')?.startsWith('application/json')) {
-        await response.body?.cancel()
-        throw new NotFoundError(`${path} is not a file`, 404, '', context)
-      }
+    if (fileOptions.metadata === false && rawFetcher) {
+      const response = await rawFetcher.raw(`/${encodeURIComponent(repo.owner)}/${encodeURIComponent(repo.name)}/${encodeURIComponent(fileOptions.ref ?? 'HEAD')}/${encoded}`, { signal: fileOptions.signal })
       const bytes = new Uint8Array(await response.arrayBuffer())
       return toFileContent(bytes, { path, size: bytes.byteLength }, fileOptions, context)
     }
-    const { data } = await fetcher.json<GitHubContentFile>(`${repoPath(repo)}/contents/${encoded}`, {
+    const { data } = await fetcher.json<GitHubContentFile | GitHubContentFile[]>(`${repoPath(repo)}/contents/${encoded}`, {
       query: { ref: fileOptions.ref },
       signal: fileOptions.signal,
     })
+    // The contents API lists a directory, and answers a submodule with its commit, which has no blob to read.
+    if (Array.isArray(data) || data.type === 'submodule') {
+      throw new NotFoundError(`${path} is a ${Array.isArray(data)
+        ? 'directory'
+        : 'submodule'}, not a file`, 404, '', context)
+    }
     const file = {
       path: data.path,
       sha: data.sha,

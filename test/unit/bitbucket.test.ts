@@ -6,7 +6,7 @@ import { bitbucket } from '../../src/bitbucket/index.ts'
 import { toMergeMethod } from '../../src/bitbucket/normalise.ts'
 import { MergeConflictError, UnsupportedOperationError } from '../../src/errors.ts'
 import { repoKey } from '../../src/model.ts'
-import { fixtureFetch } from '../utils/fixtures.ts'
+import { fixtureFetch, payloadFixture } from '../utils/fixtures.ts'
 
 const repo = {
   forge: 'bitbucket',
@@ -278,6 +278,71 @@ describe('bitbucket webhooks', () => {
       action: 'submitted',
       detail: { type: 'review', state: 'changes_requested' },
     })
+  })
+
+  it('uses full_name paths when a rename reports both display names and paths', () => {
+    const [event] = translateBitbucketWebhook('bitbucket.org', {
+      headers: { 'x-event-key': 'repo:updated' },
+      body: payloadFixture('bitbucket', 'webhooks/repo-updated-rename'),
+    })
+
+    expect(event).toMatchObject({
+      kind: 'repo',
+      action: 'renamed',
+      detail: { type: 'repo_renamed', from: 'acme/old-widgets', to: 'acme/widgets' },
+    })
+    expect(event!.detail).not.toMatchObject({ from: 'Old Display Name', to: 'Widgets App' })
+  })
+
+  it('emits a rename from full_name alone', () => {
+    const [event] = translateBitbucketWebhook('bitbucket.org', {
+      headers: { 'x-event-key': 'repo:updated' },
+      body: JSON.stringify({
+        repository: { full_name: 'acme/widgets', name: 'Widgets App', slug: 'widgets' },
+        changes: {
+          full_name: { old: 'acme/old-widgets', new: 'acme/widgets' },
+        },
+      }),
+    })
+
+    expect(event).toMatchObject({
+      kind: 'repo',
+      action: 'renamed',
+      detail: { type: 'repo_renamed', from: 'acme/old-widgets', to: 'acme/widgets' },
+    })
+  })
+
+  it('falls back to changes.name when full_name is absent', () => {
+    const [event] = translateBitbucketWebhook('bitbucket.org', {
+      headers: { 'x-event-key': 'repo:updated' },
+      body: JSON.stringify({
+        repository: { full_name: 'acme/widgets', name: 'Widgets App' },
+        changes: {
+          name: { old: 'Old Display Name', new: 'Widgets App' },
+        },
+      }),
+    })
+
+    expect(event).toMatchObject({
+      kind: 'repo',
+      action: 'renamed',
+      detail: { type: 'repo_renamed', from: 'Old Display Name', to: 'Widgets App' },
+    })
+  })
+
+  it('does not treat a description-only repo:updated as a rename', () => {
+    const [event] = translateBitbucketWebhook('bitbucket.org', {
+      headers: { 'x-event-key': 'repo:updated' },
+      body: JSON.stringify({
+        repository: { full_name: 'acme/widgets', name: 'widgets' },
+        changes: {
+          description: { old: 'Old', new: 'New' },
+        },
+      }),
+    })
+
+    expect(event).toMatchObject({ kind: 'other', kindRaw: 'repo:updated' })
+    expect(event!.detail).toBeUndefined()
   })
 })
 

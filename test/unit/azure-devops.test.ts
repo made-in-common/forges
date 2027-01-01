@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
+import { translateAzureWebhook } from '../../src/azure-devops/events.ts'
 import { azureDevOps } from '../../src/azure-devops/index.ts'
 import { NotFoundError } from '../../src/errors.ts'
-import { fixtureFetch, hangingFetch } from '../utils/fixtures.ts'
+import { fixtureFetch, hangingFetch, payloadFixture } from '../utils/fixtures.ts'
 
 const repo = {
   forge: 'azure-devops',
@@ -708,5 +709,128 @@ describe('azure devops commit listings', () => {
 
     expect(commits.map(commit => commit.sha)).toEqual(shas)
     expect(requests).toHaveLength(pages)
+  })
+})
+
+describe('azure devops webhooks', () => {
+  const widgets = {
+    forge: 'azure-devops',
+    instance: 'dev.azure.com',
+    owner: 'acme/FabrikamFiberChat',
+    name: 'MainRepo',
+    externalId: 'a6a6a6a6-bbbb-cccc-dddd-e7e7e7e7e7e7',
+  } as const
+  const deleted = {
+    forge: 'azure-devops',
+    instance: 'dev.azure.com',
+    owner: 'acme/Contoso',
+    name: 'Fabrikam-Fiber-Git',
+    externalId: 'c2c2c2c2-dddd-eeee-ffff-a3a3a3a3a3a3',
+  } as const
+
+  const translate = (payload: unknown, organization = 'acme') => translateAzureWebhook('dev.azure.com', organization, {
+    headers: {},
+    body: JSON.stringify(payload),
+  })[0]
+
+  it('reads the repository of a build.complete delivery whose project sits on the resource', () => {
+    expect(translate(JSON.parse(payloadFixture('azure-devops', 'webhooks/build-complete')))).toMatchObject({
+      kindRaw: 'build.complete',
+      repo: widgets,
+    })
+  })
+
+  it('reads the repository of a git.repo.deleted delivery with flat repository fields', () => {
+    expect(translate(JSON.parse(payloadFixture('azure-devops', 'webhooks/repo-deleted')))).toMatchObject({
+      kindRaw: 'git.repo.deleted',
+      repo: deleted,
+    })
+  })
+
+  it('keeps the nested repository of a pull request comment', () => {
+    expect(translate(JSON.parse(payloadFixture('azure-devops', 'webhooks/pull-request-comment')))).toMatchObject({
+      repo: {
+        forge: 'azure-devops',
+        instance: 'dev.azure.com',
+        owner: 'acme/Widgets',
+        name: 'widgets',
+        externalId: 'a4c8e7d2-0000-4000-8000-0000000000aa',
+      },
+    })
+  })
+
+  it.each([
+    [
+      'missing project name',
+      {
+        eventType: 'build.complete',
+        resource: {
+          project: { id: 'p1' },
+          repository: { id: 'r1', name: 'MainRepo' },
+        },
+      },
+    ],
+    [
+      'empty project name',
+      {
+        eventType: 'build.complete',
+        resource: {
+          project: { id: 'p1', name: '' },
+          repository: { id: 'r1', name: 'MainRepo' },
+        },
+      },
+    ],
+    [
+      'missing repository name',
+      {
+        eventType: 'build.complete',
+        resource: {
+          project: { id: 'p1', name: 'Widgets' },
+          repository: { id: 'r1' },
+        },
+      },
+    ],
+    [
+      'empty repository name',
+      {
+        eventType: 'git.repo.deleted',
+        resource: {
+          project: { id: 'p1', name: 'Widgets' },
+          repositoryId: 'r1',
+          repositoryName: '',
+        },
+      },
+    ],
+    [
+      'missing repository name on delete',
+      {
+        eventType: 'git.repo.deleted',
+        resource: {
+          project: { id: 'p1', name: 'Widgets' },
+          repositoryId: 'r1',
+        },
+      },
+    ],
+    [
+      'empty nested project name',
+      {
+        eventType: 'git.push',
+        resource: {
+          repository: {
+            id: 'r1',
+            name: 'widgets',
+            project: { id: 'p1', name: '' },
+          },
+        },
+      },
+    ],
+  ])('leaves repo unset for a %s', (_label, payload) => {
+    const event = translate({ id: 'e1', ...payload })
+    expect(event?.repo).toBeUndefined()
+    expect(JSON.stringify(event)).not.toMatch(/acme\/undefined|acme\/"/)
+  })
+
+  it('leaves repo unset when the organization is empty', () => {
+    expect(translate(JSON.parse(payloadFixture('azure-devops', 'webhooks/repo-deleted')), '')?.repo).toBeUndefined()
   })
 })

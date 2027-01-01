@@ -1,0 +1,28 @@
+{
+  "subscriptionId": "aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e",
+  "notificationId": 1,
+  "id": "a0a0a0a0-bbbb-cccc-dddd-e1e1e1e1e1e1",
+  "eventType": "build.complete",
+  "publisherId": "azure-devops",
+  "message": {
+    "text": "Build 20241202.1 succeeded"
+  },
+  "resource": {
+    "id": 2727068,
+    "buildNumber": "20241202.1",
+    "status": "completed",
+    "result": "succeeded",
+    "project": {
+      "id": "33dd33dd-ee44-ff55-aa66-77bb77bb77bb",
+      "name": "FabrikamFiberChat"
+    },
+    "repository": {
+      "id": "a6a6a6a6-bbbb-cccc-dddd-e7e7e7e7e7e7",
+      "type": "TfsGit",
+      "name": "MainRepo",
+      "url": "https://dev.azure.com/FabrikamFiber/FabrikamFiberChat/_git/FabrikamFiberChat"
+    }
+  },
+  "resourceVersion": "2.0",
+  "createdDate": "2024-12-02T12:21:13.8866607Z"
+}

@@ -160,7 +160,8 @@ export function translateBitbucketWebhook(instance: string, delivery: WebhookDel
     })
   }
 
-  if (event === 'repo:updated' && payload.changes?.name) {
+  const renamed = payload.changes?.full_name ?? payload.changes?.name
+  if (event === 'repo:updated' && renamed) {
     return [
       {
         forge: FORGE,
@@ -174,7 +175,7 @@ export function translateBitbucketWebhook(instance: string, delivery: WebhookDel
         undated: true,
         actor,
         repo,
-        detail: { type: 'repo_renamed', from: payload.changes.name.old, to: payload.changes.name.new },
+        detail: { type: 'repo_renamed', from: renamed.old, to: renamed.new },
         source: 'webhook',
         payload,
       },

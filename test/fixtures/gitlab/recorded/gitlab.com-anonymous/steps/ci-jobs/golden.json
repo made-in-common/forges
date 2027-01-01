@@ -10,7 +10,7 @@
           "owner": "gitlab-org",
           "name": "cli"
         },
-        "id": "18968537871",
+        "id": "19451359271",
         "run": {
           "forge": "gitlab",
           "instance": "gitlab.com",
@@ -20,85 +20,89 @@
             "owner": "gitlab-org",
             "name": "cli"
           },
-          "id": "3198538964"
+          "id": "3270048509"
         }
       },
-      "name": "review-docs-cleanup",
-      "state": "neutral",
-      "stateRaw": "manual",
-      "stage": "review",
-      "url": "https://gitlab.com/gitlab-org/cli/-/jobs/18968537871"
-    },
-    {
-      "ref": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "repo": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "owner": "gitlab-org",
-          "name": "cli"
-        },
-        "id": "18968537870",
-        "run": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "repo": {
-            "forge": "gitlab",
-            "instance": "gitlab.com",
-            "owner": "gitlab-org",
-            "name": "cli"
-          },
-          "id": "3198538964"
-        }
-      },
-      "name": "review-docs-deploy",
-      "state": "neutral",
-      "stateRaw": "manual",
-      "stage": "review",
-      "url": "https://gitlab.com/gitlab-org/cli/-/jobs/18968537870"
-    },
-    {
-      "ref": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "repo": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "owner": "gitlab-org",
-          "name": "cli"
-        },
-        "id": "18968537869",
-        "run": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "repo": {
-            "forge": "gitlab",
-            "instance": "gitlab.com",
-            "owner": "gitlab-org",
-            "name": "cli"
-          },
-          "id": "3198538964"
-        }
-      },
-      "name": "tests:coverage",
+      "name": "snapcraft_release_edge",
       "state": "success",
       "stateRaw": "success",
-      "stage": "test",
-      "url": "https://gitlab.com/gitlab-org/cli/-/jobs/18968537869",
-      "startedAt": "<now>",
-      "completedAt": "<now>"
+      "stage": "release",
+      "url": "https://gitlab.com/gitlab-org/cli/-/jobs/19451359271",
+      "startedAt": "2027-01-01T01:21:18.736Z",
+      "completedAt": "2027-01-01T01:22:22.390Z"
+    },
+    {
+      "ref": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "repo": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "owner": "gitlab-org",
+          "name": "cli"
+        },
+        "id": "19451359270",
+        "run": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "repo": {
+            "forge": "gitlab",
+            "instance": "gitlab.com",
+            "owner": "gitlab-org",
+            "name": "cli"
+          },
+          "id": "3270048509"
+        }
+      },
+      "name": "snapcraft_build_edge",
+      "state": "success",
+      "stateRaw": "success",
+      "stage": "build",
+      "url": "https://gitlab.com/gitlab-org/cli/-/jobs/19451359270",
+      "startedAt": "2027-01-01T01:18:15.049Z",
+      "completedAt": "2027-01-01T01:21:12.702Z"
+    },
+    {
+      "ref": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "repo": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "owner": "gitlab-org",
+          "name": "cli"
+        },
+        "id": "19451359269",
+        "run": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "repo": {
+            "forge": "gitlab",
+            "instance": "gitlab.com",
+            "owner": "gitlab-org",
+            "name": "cli"
+          },
+          "id": "3270048509"
+        }
+      },
+      "name": "build_windows: [arm64]",
+      "state": "success",
+      "stateRaw": "success",
+      "stage": "build",
+      "url": "https://gitlab.com/gitlab-org/cli/-/jobs/19451359269",
+      "startedAt": "2027-01-01T01:13:20.748Z",
+      "completedAt": "2027-01-01T01:14:35.077Z"
     }
   ],
-  "total": 18,
+  "total": 20,
   "cursor": {
-    "nextUrl": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/pipelines/3198538964/jobs?id=gitlab-org%2Fcli&include_retried=false&page=2&per_page=3&pipeline_id=3198538964",
-    "etag": "W/\"6af6e73ad940fdfb0f430c4ba06e189e\""
+    "nextUrl": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/pipelines/3270048509/jobs?id=gitlab-org%2Fcli&include_retried=false&page=2&per_page=3&pipeline_id=3270048509",
+    "etag": "W/\"2664fe2b80f5196dda896451a967c61c\""
   },
-  "etag": "W/\"6af6e73ad940fdfb0f430c4ba06e189e\"",
+  "etag": "W/\"2664fe2b80f5196dda896451a967c61c\"",
   "rateLimit": {
     "limit": 500,
-    "remaining": 448,
+    "remaining": 449,
     "resetAt": "<now>",
     "resource": "throttle_unauthenticated_api"
   }

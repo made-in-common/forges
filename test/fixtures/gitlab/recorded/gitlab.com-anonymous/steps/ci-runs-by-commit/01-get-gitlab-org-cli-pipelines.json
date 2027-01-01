@@ -1,0 +1,61 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/pipelines?sha=2aa6d7483ba8eff6e4e665fe6c7361f270c46d5c&per_page=3"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "link": "<https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/pipelines?id=gitlab-org%2Fcli&order_by=id&page=2&per_page=3&sha=2aa6d7483ba8eff6e4e665fe6c7361f270c46d5c&sort=desc>; rel=\"next\", <https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/pipelines?id=gitlab-org%2Fcli&order_by=id&page=1&per_page=3&sha=2aa6d7483ba8eff6e4e665fe6c7361f270c46d5c&sort=desc>; rel=\"first\"",
+      "etag": "W/\"15c707ca5e434fbb64e04e5998f96a91\"",
+      "ratelimit-limit": "500",
+      "ratelimit-remaining": "451",
+      "ratelimit-reset": "1798816124",
+      "ratelimit-name": "throttle_unauthenticated_api",
+      "x-next-page": "2",
+      "x-page": "1",
+      "x-per-page": "3"
+    },
+    "body": [
+      {
+        "id": 3270048509,
+        "iid": 22737,
+        "project_id": 34675721,
+        "sha": "2aa6d7483ba8eff6e4e665fe6c7361f270c46d5c",
+        "ref": "main",
+        "status": "success",
+        "source": "schedule",
+        "created_at": "2027-01-01T01:13:18.956Z",
+        "updated_at": "2027-01-01T01:24:10.112Z",
+        "web_url": "https://gitlab.com/gitlab-org/cli/-/pipelines/3270048509",
+        "name": null
+      },
+      {
+        "id": 3269437065,
+        "iid": 22736,
+        "project_id": 34675721,
+        "sha": "2aa6d7483ba8eff6e4e665fe6c7361f270c46d5c",
+        "ref": "refs/workloads/3e390bf74af",
+        "status": "success",
+        "source": "duo_workflow",
+        "created_at": "2026-12-31T20:08:52.533Z",
+        "updated_at": "2026-12-31T20:10:08.662Z",
+        "web_url": "https://gitlab.com/gitlab-org/cli/-/pipelines/3269437065",
+        "name": null
+      },
+      {
+        "id": 3269268551,
+        "iid": 22735,
+        "project_id": 34675721,
+        "sha": "2aa6d7483ba8eff6e4e665fe6c7361f270c46d5c",
+        "ref": "refs/workloads/244cd60c1b7",
+        "status": "success",
+        "source": "duo_workflow",
+        "created_at": "2026-12-31T19:15:13.130Z",
+        "updated_at": "2026-12-31T19:16:17.990Z",
+        "web_url": "https://gitlab.com/gitlab-org/cli/-/pipelines/3269268551",
+        "name": null
+      }
+    ]
+  }
+}

@@ -782,6 +782,14 @@ export const STEPS: Step[] = [
     }).page(),
   },
   {
+    name: 'ci runs by commit',
+    verb: 'ci.runs',
+    run: (provider, manifest, context) => provider.ci.runs(manifest.repo, {
+      ...page,
+      sha: need(context.runs?.[0]?.sha, 'a CI run sha'),
+    }).page(),
+  },
+  {
     name: 'ci run',
     verb: 'ci.getRun',
     run: (provider, _manifest, context) => provider.ci.getRun(need(context.runs?.[0], 'a CI run').ref),

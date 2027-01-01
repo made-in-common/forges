@@ -6,10 +6,11 @@
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"59a7d1fabb29930e23e38fe0359ddaff\"",
-      "ratelimit-limit": "2000",
-      "ratelimit-remaining": "1988",
-      "ratelimit-reset": "1791734700"
+      "etag": "W/\"bf424b9c0be810724fc952133576b86c\"",
+      "ratelimit-limit": "100",
+      "ratelimit-remaining": "71",
+      "ratelimit-reset": "1797282540",
+      "ratelimit-name": "burst_traffic_per_user_free_plan"
     },
     "body": {
       "id": 3937819667,
@@ -22,7 +23,7 @@
         "name": "GitLab Dependency Bot",
         "state": "active",
         "locked": false,
-        "avatar_url": "https://secure.gravatar.com/avatar/3d0463f813f54718127bf38acba616ef6bc5160fea8111c47dd4088fcacdb91a?s=80&d=identicon",
+        "avatar_url": "https://secure.gravatar.com/avatar/35ffa04ad561efface9c3207a5898ee51889f425c4ad7f37c51c2a251729b59b?s=80&d=identicon",
         "web_url": "https://gitlab.com/gitlab-dependency-update-bot"
       },
       "created_at": "2026-10-01T13:13:42.551Z",

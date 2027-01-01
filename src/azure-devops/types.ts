@@ -104,9 +104,15 @@ export interface AzureStatus {
   state: 'notSet' | 'pending' | 'succeeded' | 'failed' | 'error' | 'notApplicable'
   description?: string
   context: { name: string, genre?: string }
+  iterationId?: number
   targetUrl?: string
   creationDate?: string
   updatedDate?: string
+}
+
+export interface AzureIteration {
+  id: number
+  sourceRefCommit?: { commitId: string }
 }
 
 export interface AzurePolicyEvaluation {
@@ -176,13 +182,16 @@ export interface AzureChange {
   sourceServerItem?: string
 }
 
+/** Changed files and folders by change type, such as `Add` or `Edit, Rename`, also those that `changes` leaves out. */
+export type AzureChangeCounts = Record<string, number>
+
 export interface AzureCommit {
   commitId: string
   comment?: string
   author?: { name?: string, email?: string, date?: string }
   committer?: { name?: string, email?: string, date?: string }
   parents?: string[]
-  changeCounts?: { Add?: number, Edit?: number, Delete?: number }
+  changeCounts?: AzureChangeCounts
   remoteUrl?: string
   changes?: AzureChange[]
 }
@@ -191,5 +200,6 @@ export interface AzureCommitDiffs {
   aheadCount?: number
   behindCount?: number
   commonCommit?: string
+  changeCounts?: AzureChangeCounts
   changes?: AzureChange[]
 }

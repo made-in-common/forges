@@ -1,0 +1,33 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.tangled.org/xrpc/org.tangled.track.getTickets?uris=at%3A%2F%2Fdid%3Aplc%3Axtz34eivhh2bcj7pgvoipkn5%2Forg.tangled.track.ticket%2F619"
+  },
+  "response": {
+    "status": 200,
+    "headers": {},
+    "body": {
+      "items": [
+        {
+          "cid": "bafyreigjptgop4fgyvegly2nlubnmw7sgfa5xsqqk2ssajzbnyqvmk7gqm",
+          "uri": "at://did:plc:xtz34eivhh2bcj7pgvoipkn5/org.tangled.track.ticket/619",
+          "value": {
+            "$type": "org.tangled.track.ticket",
+            "body": {
+              "$type": "org.tangled.markup.markdown",
+              "text": "Proton's winebus finds gamepads through SDL (run.sh sets SDL_JOYSTICK_DISABLE_UDEV=1 for it), but steam-run has no libSDL2, so no pad reached the game on atlas (Sunshine's virtual Xbox pad existed, winedevice never opened it).\n\nBuilt: the FHS now has libSDL2-2.0.so.0 (sdl2-compat). NOT tested yet: a pad actually reaching the game; that needs atlas deployed and the game restarted."
+            },
+            "createdAt": "2026-12-14T18:07:59Z",
+            "state": "completed",
+            "targetBranch": "master",
+            "title": {
+              "$type": "org.tangled.markup.markdown#inline",
+              "text": "pkgs.victory-xmem: SDL2 in the Steam FHS, for gamepads"
+            },
+            "x-tngl-editor": "did:plc:6nk6tk76up7254wawocoekjr"
+          }
+        }
+      ]
+    }
+  }
+}

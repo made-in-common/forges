@@ -11,31 +11,43 @@
           "name": "forgejo"
         },
         "kind": "pull_request",
-        "number": "15561",
-        "externalId": "8526005"
+        "number": "15669",
+        "externalId": "8622032"
       },
       "kind": "pull_request",
-      "title": "fix(api): return 422 when creating a team without units",
-      "body": "`POST /api/v1/orgs/{org}/teams` without `units` or `units_map` (and a non-admin permission) returned a 500 Internal Server Error. This is invalid input, so it now returns 422 Unprocessable Entity, as the swagger docs already state. A side effect: the error message is now shown to the user instead of being hidden behind a generic 500.\n\nFixes #15523\n\n## Checklist\n\nThe [contributor guide](https://forgejo.org/docs/next/contributor/) contains information that will be helpful to first time contributors. All work and communication must conform to Forgejo's [AI Agreement](https://codeberg.org/forgejo/governance/src/branch/main/AIAgreement.md). There also are a few [conditions for merging Pull Requests in Forgejo repositories](https://codeberg.org/forgejo/governance/src/branch/main/PullRequestsAgreement.md). You are also welcome to join the [Forgejo development chatroom](https://matrix.to/#/#forgejo-development:matrix.org).\n\n### Compliance\n\n- [x] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\n\n### Tests for Go changes\n\n- I added test coverage for Go changes...\n  - [ ] in their respective `*_test.go` for unit tests.\n  - [x] in the `tests/integration` directory if it involves interactions with a live Forgejo server.\n- I ran...\n  - [x] `make pr-go` before pushing\n\n### Documentation\n\n- [ ] I created a pull request [to the documentation](https://codeberg.org/forgejo/docs) to explain to Forgejo users how to use this change.\n- [x] I did not document these changes and I do not expect someone else to do it.\n\n### Release notes\n\n- [x] This change will be noticed by a Forgejo user or admin (feature, bug fix, performance, etc.). I suggest to include a release note for this change.\n- [ ] This change is not visible to a Forgejo user or admin (refactor, dependency upgrade, etc.). I think there is no need to add a release note for this change.",
+      "title": "Set Bot-Label during signup",
+      "body": "This PR is a follow-up of #12571 and enables setting the \"Bot\" Label during sign-up.\nThis increases the possibility of people setting this instead of actively searching for it later.\n\nI manually confirmed that it works and believe, that a test is not needed. The feature of the label is well tested.\n\n- [x] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
       "author": {
         "forge": "forgejo",
         "instance": "codeberg.org",
-        "login": "pansay",
-        "id": "1712745",
-        "avatarUrl": "https://codeberg.org/avatars/04d51a8d753b6a85359b4210fb2b6f1e",
-        "url": "https://codeberg.org/pansay",
+        "login": "zoe",
+        "id": "491131",
+        "name": "Zoë Finja Emilia Kron",
+        "avatarUrl": "https://codeberg.org/avatars/e3298315250201c467e8e74cf7d562c7e0f3a672792ebdcd5671de3bed8a3a71",
+        "url": "https://codeberg.org/zoe",
         "isBotHint": false
       },
       "assignees": [],
       "reviewers": [],
-      "labels": [],
-      "url": "https://codeberg.org/forgejo/forgejo/pulls/15561",
-      "createdAt": "<now>",
-      "updatedAt": "<now>",
-      "lastActivityAt": "<now>",
+      "labels": [
+        {
+          "name": "enhancement/feature",
+          "colour": "207de5",
+          "description": "New feature"
+        },
+        {
+          "name": "forgejo/ui",
+          "colour": "eb6420",
+          "description": "User interface"
+        }
+      ],
+      "url": "https://codeberg.org/forgejo/forgejo/pulls/15669",
+      "createdAt": "2026-12-14T16:57:05.000Z",
+      "updatedAt": "2026-12-14T18:09:23.000Z",
+      "lastActivityAt": "2026-12-14T18:09:23.000Z",
       "locked": false,
       "commentCount": 2
     },
@@ -50,38 +62,42 @@
           "name": "forgejo"
         },
         "kind": "pull_request",
-        "number": "15560",
-        "externalId": "8523818"
+        "number": "15664",
+        "externalId": "8614736"
       },
       "kind": "pull_request",
-      "title": "fix(ui): consistent spacing of checkbox descriptions in admin user settings",
-      "body": "The checkboxes in the admin user settings still used the legacy Fomantic markup, with the descriptions placed after the checkbox. They were spaced differently from the same options in the user's own profile settings (\"Hide email address\", \"Bot account\"), which already use the fieldset markup. They all now use the fieldset markup.\r\n\r\n| Before  | After  |\r\n|---------|---------|\r\n| ![admin-user-edit](/attachments/0a5f1e0a-a079-4053-bc98-632de14b8c18) | ![admin-user-edit](/attachments/7f225169-743a-4ae0-af7f-b17304434ec8) |\r\n\r\n## Checklist\r\n\r\nThe [contributor guide](https://forgejo.org/docs/next/contributor/) contains information that will be helpful to first time contributors. All work and communication must conform to Forgejo's [AI Agreement](https://codeberg.org/forgejo/governance/src/branch/main/AIAgreement.md). There also are a few [conditions for merging Pull Requests in Forgejo repositories](https://codeberg.org/forgejo/governance/src/branch/main/PullRequestsAgreement.md). You are also welcome to join the [Forgejo development chatroom](https://matrix.to/#/#forgejo-development:matrix.org).\r\n\r\n### Compliance\r\n\r\n- [X] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\r\n\r\n### Tests for Go changes\r\n\r\nThe `TestAdmin*` integration tests pass. Toggling every checkbox of another user by its label, saving and reloading keeps the values. The accessibility and form checks from `validate_form` pass for the page.\r\n\r\n### Documentation\r\n\r\n- [ ] I created a pull request [to the documentation](https://codeberg.org/forgejo/docs) to explain to Forgejo users how to use this change.\r\n- [X] I did not document these changes and I do not expect someone else to do it.\r\n\r\n### Release notes\r\n\r\n- [X] This change will be noticed by a Forgejo user or admin (feature, bug fix, performance, etc.). I suggest to include a release note for this change.\r\n- [ ] This change is not visible to a Forgejo user or admin (refactor, dependency upgrade, etc.). I think there is no need to add a release note for this change.",
+      "title": "Update module github.com/ulikunitz/xz to v0.5.18 (forgejo)",
+      "body": "This PR contains the following updates:\n\n| Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) |\n|---|---|---|---|\n| [github.com/ulikunitz/xz](https://github.com/ulikunitz/xz) | `v0.5.17` → `v0.5.18` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fulikunitz%2fxz/v0.5.18?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fulikunitz%2fxz/v0.5.17/v0.5.18?slim=true) |\n\n---\n\n### Release Notes\n\n<details>\n<summary>ulikunitz/xz (github.com/ulikunitz/xz)</summary>\n\n### [`v0.5.18`](https://github.com/ulikunitz/xz/compare/v0.5.17...v0.5.18)\n\n[Compare Source](https://github.com/ulikunitz/xz/compare/v0.5.17...v0.5.18)\n\n</details>\n\n---\n\n### Configuration\n\n📅 **Schedule**: (UTC)\n\n- Branch creation\n  - Between 12:00 AM and 03:59 AM (`* 0-3 * * *`)\n- Automerge\n  - Between 12:00 AM and 03:59 AM (`* 0-3 * * *`)\n\n🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.\n\n♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.\n\n🔕 **Ignore**: Close this PR and you won't be reminded about this update again.\n\n---\n\n - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box\n\n---\n\nThis PR has been generated by [Renovate Operator](https://github.com/mogenius/renovate-operator).\n<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4zMi40IiwibGFiZWxzIjpbImRlcGVuZGVuY3ktdXBncmFkZSIsInRlc3Qvbm90LW5lZWRlZCJdLCJ0YXJnZXRCcmFuY2giOiJmb3JnZWpvIiwidXBkYXRlZEluVmVyIjoiNDUuMzIuNCJ9-->\n",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
       "author": {
         "forge": "forgejo",
         "instance": "codeberg.org",
-        "login": "hloth",
-        "id": "514987",
-        "name": "Viktor Shchelochkov",
-        "avatarUrl": "https://codeberg.org/avatars/4ca3d6414ec856f53bccfee09dd215335a3ff455e768d53ac1effcd476d8bfd1",
-        "url": "https://codeberg.org/hloth",
+        "login": "viceice-bot",
+        "id": "141082",
+        "avatarUrl": "https://codeberg.org/avatars/b25a3a294c6f5514eb9f56b9c808425d05578e5f414b0d36ac88ade50e166d02",
+        "url": "https://codeberg.org/viceice-bot",
         "isBotHint": false
       },
       "assignees": [],
       "reviewers": [],
       "labels": [
         {
-          "name": "test/needed",
+          "name": "dependency-upgrade",
+          "colour": "0052cc",
+          "description": "https://codeberg.org/forgejo/forgejo/issues/2779"
+        },
+        {
+          "name": "test/not-needed",
           "colour": "5319e7",
-          "description": "test should be added"
+          "description": "no additional test is needed"
         }
       ],
-      "url": "https://codeberg.org/forgejo/forgejo/pulls/15560",
-      "createdAt": "2026-12-07T12:05:54.000Z",
-      "updatedAt": "2026-12-07T12:12:49.000Z",
-      "lastActivityAt": "2026-12-07T12:12:49.000Z",
+      "url": "https://codeberg.org/forgejo/forgejo/pulls/15664",
+      "createdAt": "2026-12-14T01:08:18.000Z",
+      "updatedAt": "2026-12-14T01:08:26.000Z",
+      "lastActivityAt": "2026-12-14T01:08:26.000Z",
       "locked": false,
       "commentCount": 0
     },
@@ -96,43 +112,47 @@
           "name": "forgejo"
         },
         "kind": "pull_request",
-        "number": "15559",
-        "externalId": "8523749"
+        "number": "15662",
+        "externalId": "8614427"
       },
       "kind": "pull_request",
-      "title": "fix(ui): consistent checkboxes in authentication source settings",
-      "body": "The checkboxes in the authentication source forms (new and edit, all source types) still used the legacy Fomantic markup. Descriptions like the one of \"Skip local 2FA\" had no gap to their label, and checkboxes such as \"Remove users from synchronized teams…\" had no spacing to the next field. Labels were also wrapped in `<strong>`, unlike checkboxes elsewhere in the admin area. They all now use the fieldset markup.\n\n| Before  | After  |\n|---------|---------|\n| ![edit-ldap](/attachments/84b20731-a731-4957-b286-823c10ab0a6b) | ![edit-ldap](/attachments/c7a70f3b-2c40-4489-bf41-8497ece6058d) |\n| ![edit-oauth2](/attachments/6194e17d-dfcb-460b-bda9-8dde09541615) | ![edit-oauth2](/attachments/7fa3cb83-7748-4f02-b942-7515f886a959) |\n| ![edit-smtp](/attachments/7e3d9c6a-d69c-45e5-882f-d2b3f31e2f29) | ![edit-smtp](/attachments/31d5d432-2a5d-4bd2-85af-a8d78cba5a4e) |\n| ![new-ldap](/attachments/44d69475-93de-402d-b429-e8022d4d2fac) | ![new-ldap](/attachments/b2bb25ec-dc28-4023-8056-fa93c26cbe27) |\n| ![new-oauth2](/attachments/069de5d3-538b-4f9c-89b0-b228cab6c98d) | ![new-oauth2](/attachments/2ee6dc09-36e8-48d0-b34f-ee1638c6b3fe) |\n| ![new-smtp](/attachments/6edef8f6-4d0e-40f2-a9b6-e08b27af9d8f) | ![new-smtp](/attachments/43785d2d-d537-48df-b613-5e58073c8e32) |\n\n## Checklist\n\nThe [contributor guide](https://forgejo.org/docs/next/contributor/) contains information that will be helpful to first time contributors. All work and communication must conform to Forgejo's [AI Agreement](https://codeberg.org/forgejo/governance/src/branch/main/AIAgreement.md). There also are a few [conditions for merging Pull Requests in Forgejo repositories](https://codeberg.org/forgejo/governance/src/branch/main/PullRequestsAgreement.md). You are also welcome to join the [Forgejo development chatroom](https://matrix.to/#/#forgejo-development:matrix.org).\n\n### Compliance\n\n- [X] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\n\n### Tests for Go changes\n\n`TestAdminAuthAllowUsernameChangeSetting` and `TestAdminAuthTrimSpace` pass. On an LDAP, SMTP and OAuth2 source, toggling every checkbox by its label, saving and reloading keeps the values; switching the type on the new form, the LDAP groups toggle and the paged search toggle still work. The accessibility and form checks from `validate_form` pass for the new and edit pages.\n\n### Documentation\n\n- [ ] I created a pull request [to the documentation](https://codeberg.org/forgejo/docs) to explain to Forgejo users how to use this change.\n- [X] I did not document these changes and I do not expect someone else to do it.\n\n### Release notes\n\n- [X] This change will be noticed by a Forgejo user or admin (feature, bug fix, performance, etc.). I suggest to include a release note for this change.\n- [ ] This change is not visible to a Forgejo user or admin (refactor, dependency upgrade, etc.). I think there is no need to add a release note for this change.\n",
+      "title": "Update module github.com/sergi/go-diff to v1.4.5 (forgejo)",
+      "body": "This PR contains the following updates:\n\n| Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) |\n|---|---|---|---|\n| [github.com/sergi/go-diff](https://github.com/sergi/go-diff) | `v1.4.0` → `v1.4.5` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fsergi%2fgo-diff/v1.4.5?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fsergi%2fgo-diff/v1.4.0/v1.4.5?slim=true) |\n\n---\n\n### Release Notes\n\n<details>\n<summary>sergi/go-diff (github.com/sergi/go-diff)</summary>\n\n### [`v1.4.5`](https://github.com/sergi/go-diff/releases/tag/v1.4.5)\n\n[Compare Source](https://github.com/sergi/go-diff/compare/v1.4.4...v1.4.5)\n\nBug fixes:\n\n- PatchApply, PatchSplitMax and PatchAddContext now slice text on UTF-8 rune boundaries. Patches built from or applied to text with multi-byte characters no longer panic with \"slice bounds out of range\" and always produce valid UTF-8 ([#&#8203;132](https://github.com/sergi/go-diff/issues/132), [#&#8203;155](https://github.com/sergi/go-diff/issues/155)).\n- Applying a patch to a text that has changed no longer panics when earlier edits leave the text shorter than the later insert and delete positions expect; positions are clamped to the text, as substring does in the reference implementation. This could panic on plain ASCII text.\n- A patch whose context ends inside a multi-byte rune no longer places an insertion one rune early while still reporting success.\n\nBehavior:\n\n- PatchMake → PatchApply round trips are unchanged, including for multi-byte text. Applying a patch to a changed multi-byte text differs in ambiguous fuzzy-match cases, where previous releases produced invalid UTF-8 or panicked. Verified with a randomized differential comparison of half a million patch applications against v1.4.4: no panics, no invalid UTF-8, and identical round-trip and ASCII results.\n\n### [`v1.4.4`](https://github.com/sergi/go-diff/releases/tag/v1.4.4)\n\n[Compare Source](https://github.com/sergi/go-diff/compare/v1.4.3...v1.4.4)\n\nPerformance:\n\n- PatchSplitMax is up to 50x faster on large patches: it now reads only the few bytes of trailing context it needs instead of rebuilding the remaining patch text for every piece.\n- MatchBitap, and so fuzzy matching in MatchMain and PatchApply, is about 2x faster thanks to an array lookup in its inner loop.\n- PatchFromText is about 20% faster: the header regex is compiled once and each header is matched once.\n- Line-mode diffs of large texts allocate about half as much memory and run up to 39% faster, because the line tables are sized up front.\n\nNo API or behavior changes. New benchmarks cover MatchBitap, PatchFromText, PatchApply and PatchSplitMax.\n\n### [`v1.4.3`](https://github.com/sergi/go-diff/releases/tag/v1.4.3)\n\n[Compare Source](https://github.com/sergi/go-diff/compare/v1.4.2...v1.4.3)\n\nHardening:\n\n- PatchFromText rejects patch headers with out-of-range coordinates instead of silently clamping them; clamped coordinates could apply a patch at a wrong location and report success.\n\nDocumentation:\n\n- Runnable examples for diffing, plain text output, line diffing, the full patch cycle, fuzzy matching and semantic cleanup.\n- Documented the checklines flag, the diff operations, and the unique-line limit of DiffLinesToChars and DiffLinesToRunes.\n- README: live CI badge, corrected install command and origins link, and a status statement.\n\nProject:\n\n- CI runs on Linux (Go 1.13 and latest), macOS and Windows, plus govulncheck, on every push and pull request and weekly.\n- The Makefile lint and test targets work again; Travis and its dead config are gone.\n- Branch protection requires the test suite to pass before merging.\n- Fixed a timing-dependent DiffBisect test on coarse clocks, found by the new Windows CI.\n\n### [`v1.4.2`](https://github.com/sergi/go-diff/releases/tag/v1.4.2)\n\n[Compare Source](https://github.com/sergi/go-diff/compare/v1.4.1...v1.4.2)\n\nBug fixes:\n\n- PatchMake no longer panics when the source text contains invalid UTF-8 ([#&#8203;157](https://github.com/sergi/go-diff/issues/157), [#&#8203;158](https://github.com/sergi/go-diff/issues/158)).\n\n### [`v1.4.1`](https://github.com/sergi/go-diff/releases/tag/v1.4.1)\n\n[Compare Source](https://github.com/sergi/go-diff/compare/v1.4.0...v1.4.1)\n\nBug fixes:\n\n- Semantic cleanup now detects blank lines at the start of the following text, matching upstream diff-match-patch.\n- Semantic lossless cleanup no longer miscounts multibyte characters when shifting edits.\n- PatchFromText returns an error on invalid %xx escapes instead of silently emptying the line.\n- Minor: DiffMainRunes no longer writes to the caller's rune slice; fixed DiffFromDelta and intToRune error messages.\n\nDiff output from semantic cleanup may differ slightly for text with blank lines or non-ASCII characters.\n\n</details>\n\n---\n\n### Configuration\n\n📅 **Schedule**: (UTC)\n\n- Branch creation\n  - Between 12:00 AM and 03:59 AM (`* 0-3 * * *`)\n- Automerge\n  - Between 12:00 AM and 03:59 AM (`* 0-3 * * *`)\n\n🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.\n\n♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.\n\n🔕 **Ignore**: Close this PR and you won't be reminded about this update again.\n\n---\n\n - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box\n\n---\n\nThis PR has been generated by [Renovate Operator](https://github.com/mogenius/renovate-operator).\n<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4zMi40IiwibGFiZWxzIjpbImRlcGVuZGVuY3ktdXBncmFkZSIsInRlc3Qvbm90LW5lZWRlZCJdLCJ0YXJnZXRCcmFuY2giOiJmb3JnZWpvIiwidXBkYXRlZEluVmVyIjoiNDUuMzIuNCJ9-->\n",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
       "author": {
         "forge": "forgejo",
         "instance": "codeberg.org",
-        "login": "hloth",
-        "id": "514987",
-        "name": "Viktor Shchelochkov",
-        "avatarUrl": "https://codeberg.org/avatars/4ca3d6414ec856f53bccfee09dd215335a3ff455e768d53ac1effcd476d8bfd1",
-        "url": "https://codeberg.org/hloth",
+        "login": "viceice-bot",
+        "id": "141082",
+        "avatarUrl": "https://codeberg.org/avatars/b25a3a294c6f5514eb9f56b9c808425d05578e5f414b0d36ac88ade50e166d02",
+        "url": "https://codeberg.org/viceice-bot",
         "isBotHint": false
       },
       "assignees": [],
       "reviewers": [],
       "labels": [
         {
-          "name": "test/needed",
+          "name": "dependency-upgrade",
+          "colour": "0052cc",
+          "description": "https://codeberg.org/forgejo/forgejo/issues/2779"
+        },
+        {
+          "name": "test/not-needed",
           "colour": "5319e7",
-          "description": "test should be added"
+          "description": "no additional test is needed"
         }
       ],
-      "url": "https://codeberg.org/forgejo/forgejo/pulls/15559",
-      "createdAt": "2026-12-07T11:55:59.000Z",
-      "updatedAt": "2026-12-07T12:12:44.000Z",
-      "lastActivityAt": "2026-12-07T12:12:44.000Z",
+      "url": "https://codeberg.org/forgejo/forgejo/pulls/15662",
+      "createdAt": "2026-12-14T00:12:52.000Z",
+      "updatedAt": "2026-12-14T00:12:59.000Z",
+      "lastActivityAt": "2026-12-14T00:12:59.000Z",
       "locked": false,
       "commentCount": 0
     }
   ],
-  "total": 199,
+  "total": 193,
   "cursor": {
     "nextUrl": "https://codeberg.org/api/v1/repos/forgejo/forgejo/issues?limit=3&page=2&state=open&type=pulls"
   },

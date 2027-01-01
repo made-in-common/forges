@@ -3,7 +3,7 @@
     {
       "name": "GitLab Renovate Bot",
       "email": "redacted@example.invalid",
-      "contributions": 381
+      "contributions": 378
     },
     {
       "name": "Kai Armstrong",
@@ -13,18 +13,18 @@
     {
       "name": "Timo Furrer",
       "email": "redacted@example.invalid",
-      "contributions": 175
+      "contributions": 172
     }
   ],
-  "total": 197,
+  "total": 204,
   "cursor": {
     "nextUrl": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/repository/contributors?id=gitlab-org%2Fcli&order_by=commits&page=2&per_page=3&sort=desc",
-    "etag": "W/\"ae5a987aa7b23112eb2f6ffc09991f39\""
+    "etag": "W/\"17f6384f680e1e0f4a49e901f44c402c\""
   },
-  "etag": "W/\"ae5a987aa7b23112eb2f6ffc09991f39\"",
+  "etag": "W/\"17f6384f680e1e0f4a49e901f44c402c\"",
   "rateLimit": {
     "limit": 100,
-    "remaining": 93,
+    "remaining": 94,
     "resetAt": "<now>",
     "resource": "burst_traffic_per_user_free_plan"
   }

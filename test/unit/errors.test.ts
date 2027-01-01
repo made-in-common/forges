@@ -53,4 +53,11 @@ describe('forbiddenReason', () => {
     expect(forbiddenReason('Resource protected by SSO enforcement')).toMatchObject({ reason: 'sso_required' })
     expect(forbiddenReason('Lasso is not allowed here')).toBeUndefined()
   })
+
+  it.each([
+    'This workflow is already running',
+    'Unable to retry this workflow run because it was created over a month ago',
+  ])('does not blame the credential for a refused re-run: %s', (message) => {
+    expect(forbiddenReason(JSON.stringify({ message }))).toMatchObject({ reason: 'unknown' })
+  })
 })

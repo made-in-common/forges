@@ -1,22 +1,22 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/releases/13788204/assets/2251332"
+    "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/releases/14418893/assets/2386793"
   },
   "response": {
     "status": 200,
     "headers": {
-      "ratelimit": "\"baseline\";r=1854;t=600",
+      "ratelimit": "\"baseline\";r=1855;t=600",
       "ratelimit-policy": "\"baseline\";q=2000;w=600"
     },
     "body": {
-      "id": 2251332,
-      "name": "forgejo-src-17.0.2.tar.gz.sha256",
+      "id": 2386793,
+      "name": "forgejo-src-17.0.3.tar.gz.sha256",
       "size": 92,
-      "download_count": 28,
-      "created_at": "2026-11-18T19:33:38+01:00",
-      "uuid": "c8f2518f-576f-4666-9387-8cf7c5c45cc8",
-      "browser_download_url": "https://codeberg.org/attachments/c8f2518f-576f-4666-9387-8cf7c5c45cc8",
+      "download_count": 90,
+      "created_at": "2026-12-10T14:26:17+01:00",
+      "uuid": "0bdbccc5-4b7b-422c-8d34-af4f3d45760a",
+      "browser_download_url": "https://codeberg.org/attachments/0bdbccc5-4b7b-422c-8d34-af4f3d45760a",
       "type": "attachment"
     }
   }

@@ -6,10 +6,11 @@
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"89213a4e7fc9986bfd0b0386f418acd1\"",
-      "ratelimit-limit": "2000",
-      "ratelimit-remaining": "1964",
-      "ratelimit-reset": "1791805800"
+      "etag": "W/\"3654023b7cda262d267c452ae2b5f590\"",
+      "ratelimit-limit": "100",
+      "ratelimit-remaining": "40",
+      "ratelimit-reset": "1797282540",
+      "ratelimit-name": "burst_traffic_per_user_free_plan"
     },
     "body": {
       "id": 8420142,
@@ -18,7 +19,7 @@
       "name": "GitLab Dependency Bot",
       "state": "active",
       "locked": false,
-      "avatar_url": "https://secure.gravatar.com/avatar/3d0463f813f54718127bf38acba616ef6bc5160fea8111c47dd4088fcacdb91a?s=80&d=identicon",
+      "avatar_url": "https://secure.gravatar.com/avatar/35ffa04ad561efface9c3207a5898ee51889f425c4ad7f37c51c2a251729b59b?s=80&d=identicon",
       "web_url": "https://gitlab.com/gitlab-dependency-update-bot",
       "created_at": "2021-03-16T12:46:13.510Z",
       "bio": "Beep Boop: Managed by the Maintainers of https://gitlab.com/gitlab-org/frontend/renovate-gitlab-bot and in Slack #renovate-gitlab.\r\n\r\nDon't confuse me with https://gitlab.com/gitlab-dependency-bot.\r\n\r\n",
@@ -36,7 +37,7 @@
       "followers": 9,
       "following": 0,
       "is_followed": false,
-      "local_time": "11:49 AM",
+      "local_time": "9:08 PM",
       "bio_html": "Beep Boop: Managed by the Maintainers of https://gitlab.com/gitlab-org/frontend/renovate-gitlab-bot and in Slack #renovate-gitlab. &#x000A; Don't confuse me with https://gitlab.com/gitlab-dependency-bot."
     }
   }

@@ -1,7 +1,7 @@
 import type { ForgeErrorContext } from './errors.ts'
 import type { BaseOptions, Cursor, RateLimit } from './model.ts'
 import { assertPublicHostname } from 'forges/internal/dns'
-import { AuthenticationRequiredError, ForbiddenError, forbiddenReason, ForgeApiError, ForgeNetworkError, ForgeTimeoutError, InsufficientScopeError, isSecondaryRateLimit, NotFoundError, RateLimitedError, TokenRevokedError } from './errors.ts'
+import { AuthenticationRequiredError, ForbiddenError, forbiddenReason, ForgeApiError, ForgeNetworkError, ForgeTimeoutError, InsufficientScopeError, isSecondaryRateLimit, NotFoundError, RateLimitedError, ResponseTooLargeError, TokenRevokedError } from './errors.ts'
 import { publicHttpsUrl } from './public-url.ts'
 
 /** The subset of `fetch` that forges needs, so a test or a runtime without a global `fetch` can supply its own. */
@@ -17,6 +17,12 @@ export interface FetcherOptions {
    * @default 30000
    */
   timeout?: number
+  /**
+   * The largest response body to read, in bytes after decompression. A larger one rejects with
+   * `ResponseTooLargeError`, or with the usual error and an empty `body` when the status is an error. A successful
+   * {@link Fetcher.stream} has no limit. Without this option, no body has one.
+   */
+  maxResponseBytes?: number
   /** Default headers, sent only to the API origin. */
   headers?: Record<string, string>
   /** Credentials resolved before each API-origin request. */
@@ -28,8 +34,14 @@ export interface FetcherOptions {
   /** Attached to every error the fetcher throws. */
   context?: ForgeErrorContext
   /**
+   * The longest wait in milliseconds, named by a rate limit's `retry-after`, that a request sleeps through before
+   * its one retry. A longer wait rejects with `RateLimitedError`, and `0` never waits or retries.
+   * @default 60000
+   */
+  maxRetryWait?: number
+  /**
    * Called before a request is retried. A rate limit with a `retry-after`
-   * of at most a minute is retried once, after that wait.
+   * of at most `maxRetryWait` is retried once, after that wait.
    */
   onRetry?: (retry: { url: string, method: string, wait: number }) => void
   /**
@@ -464,12 +476,30 @@ export function abortable<T>(promise: Promise<T>, signal: AbortSignal | undefine
   })
 }
 
+/** Fails `body` with {@link ResponseTooLargeError} once more than `limit` bytes arrive, which also cancels its source. */
+export function limitBody(body: ReadableStream<Uint8Array>, limit: number | undefined, context?: ForgeErrorContext): ReadableStream<Uint8Array> {
+  if (limit === undefined) {
+    return body
+  }
+  let size = 0
+  return body.pipeThrough(new TransformStream<Uint8Array, Uint8Array>({
+    transform(chunk, controller) {
+      size += chunk.byteLength
+      if (size > limit) {
+        throw new ResponseTooLargeError(`Response body is larger than ${limit} bytes`, limit, context)
+      }
+      controller.enqueue(chunk)
+    },
+  }))
+}
+
 /**
  * Creates a fetcher for one forge API.
  * @param options The base URL and the credentials, timeout and error context of every request.
  */
 export function createFetcher(options: FetcherOptions): Fetcher {
   const timeout = options.timeout ?? 30_000
+  const maxRetryWait = options.maxRetryWait ?? 60_000
   const doFetch: FetchLike = options.fetch ?? ((input, init) => globalThis.fetch(input, init))
   assertInput(options.baseUrl)
   const base = assertUrl(new URL(options.baseUrl))
@@ -710,11 +740,21 @@ export function createFetcher(options: FetcherOptions): Fetcher {
       }
       return send(next.toString(), nextOptions, attempt, authenticated && sameOrigin, download, redirects + 1, streaming)
     }
+    // A successful stream is handed to the caller unread; an error body is always read here.
+    if (response.body && options.maxResponseBytes !== undefined && !(streaming && response.ok)) {
+      response = new Response(limitBody(response.body, options.maxResponseBytes, requestContext) as ReadableStream<Uint8Array<ArrayBuffer>>, response)
+    }
     if (response.ok || response.status === 304 || (options_.redirect === 'manual' && (response.type === 'opaqueredirect' || (response.status >= 300 && response.status < 400)))) {
       return response
     }
 
-    const text = await response.text()
+    // The status says more than the size, and callers and the retry below depend on it.
+    const text = await response.text().catch((error: unknown) => {
+      if (error instanceof ResponseTooLargeError) {
+        return ''
+      }
+      throw error
+    })
     const body = text.slice(0, BODY_EXCERPT_LENGTH)
     const context = requestContext
     const targetName = untrusted ? 'an untrusted upstream' : url
@@ -736,7 +776,7 @@ export function createFetcher(options: FetcherOptions): Fetcher {
     if (isRateLimited(response, budget, text)) {
       const secondary = namesSecondaryRateLimit(text) || (budget?.remaining !== 0 && (response.status !== 429 || response.headers.has('retry-after')))
       const wait = retryAfterMs(response)
-      if (attempt === 0 && wait !== undefined && wait <= 60_000) {
+      if (attempt === 0 && wait !== undefined && maxRetryWait > 0 && wait <= maxRetryWait) {
         options.onRetry?.({ url, method: options_.method ?? 'GET', wait })
         await sleep(wait, options_.signal)
         return send(url, options_, attempt + 1, authenticated, download, redirects, streaming, follow)

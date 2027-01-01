@@ -1,29 +1,34 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://api.tangled.org/xrpc/org.tangled.repo.getRepoByRepoDid?repoDid=did%3Aplc%3Acaa54ihrhnlxh5ff3cpcwpdx"
+    "url": "https://api.tangled.org/xrpc/org.tangled.repo.getRepoByRepoDid?repoDid=did%3Aplc%3Acnmfv3pj766lqkqoj2poz6zr"
   },
   "response": {
     "status": 200,
     "headers": {},
     "body": {
-      "cid": "bafyreif4bxgaps6ddcyh3vuooqwvaobdc4rqkrahmaec3z7ofaxpak3t7u",
+      "cid": "bafyreien5a462ttf5zq2skphut4h4mv6roeo4bcfcy7xdfarzucno2t4eq",
       "defaultBranch": "main",
-      "knot": "knot.spaghett.ie",
-      "uri": "at://did:plc:caa54ihrhnlxh5ff3cpcwpdx/org.tangled.repo.manifest/self",
+      "knot": "knot1.tangled.sh",
+      "uri": "at://did:plc:cnmfv3pj766lqkqoj2poz6zr/org.tangled.repo.manifest/self",
       "value": {
         "$type": "org.tangled.repo.manifest",
         "contributionPolicy": "anyone",
-        "createdAt": "2026-12-04T16:58:42Z",
+        "createdAt": "2026-04-03T15:15:17.000000Z",
         "declaration": {
-          "$type": "org.tangled.repo.manifest#declaration",
-          "name": "macrobars",
-          "owner": "did:plc:dol5uk2bcu55d3a6ngaxxosd"
+          "name": "airglow",
+          "owner": "did:plc:tztfs5zp6b4feo4u64adfvmq"
         },
-        "description": "App for building layered World of Warcraft macros visually.",
-        "spindle": "did:web:spindle.spaghett.ie",
-        "website": "https://macrobars.finalgirl.ie/",
-        "x-tngl-editor": "did:plc:dol5uk2bcu55d3a6ngaxxosd"
+        "description": "Automations and webhooks for the AT Protocol",
+        "spindle": "did:web:spindle.tangled.network",
+        "topics": [
+          "automation",
+          "webhook",
+          "atproto",
+          "atprotocol"
+        ],
+        "website": "https://airglow.run",
+        "x-tngl-editor": "did:plc:tztfs5zp6b4feo4u64adfvmq"
       }
     }
   }

@@ -136,6 +136,25 @@ describe('fake forge', () => {
     ])
   })
 
+  it('keeps the new base when reading a pull request back', async () => {
+    const forge = fake({ seed })
+    const repo = {
+      forge: 'fake',
+      instance: 'fake.test',
+      owner: 'acme',
+      name: 'widgets',
+    }
+    const [pull] = (await forge.threads.list(repo, { kind: 'pull_request' }).page()).items
+
+    await forge.threads.update(pull!.ref, { base: 'release' })
+
+    expect((await forge.threads.get(pull!.ref)).branches?.base.ref).toBe('release')
+
+    await expect(forge.threads.update(pull!.ref, { base: pull!.branches!.head.ref })).rejects.toThrow('Cannot change the base')
+    await forge.threads.close(pull!.ref)
+    await expect(forge.threads.update(pull!.ref, { base: 'main' })).rejects.toThrow('Cannot change the base')
+  })
+
   it('creates threads, merges pulls and reports checks', async () => {
     const forge = fake({ seed })
     const repo = {
@@ -738,6 +757,36 @@ describe('fake forge', () => {
       ['test', 'success'],
       ['lint', 'pending'],
     ])
+  })
+  it('re-runs every job even when the run passed', async () => {
+    const forge = fake({
+      seed: {
+        ...seed,
+        runs: [
+          {
+            repo: 'acme/widgets',
+            name: 'ci',
+            state: 'success',
+            jobs: [
+              { name: 'test', state: 'success' },
+              { name: 'lint', state: 'success' },
+            ],
+          },
+        ],
+      },
+    })
+    const repo = {
+      forge: 'fake',
+      instance: 'fake.test',
+      owner: 'acme',
+      name: 'widgets',
+    }
+    const [run] = (await forge.ci.runs(repo).page()).items
+
+    await forge.ci.rerun(run!.ref)
+
+    expect((await forge.ci.getRun(run!.ref)).state).toBe('pending')
+    expect((await forge.ci.jobs(run!.ref).page()).items.map(job => job.state)).toEqual(['pending', 'pending'])
   })
   it('comments on a commit, edits, reads back and deletes the comment', async () => {
     const forge = fake({ seed })

@@ -1,5 +1,5 @@
 {
-  "base": "ab434c3db38ed6426a3d424c4d3ea26e2e373f65",
+  "base": "6b56ea956b7ce429fb0edf79947fe3d8b706761c",
   "head": "forgejo",
   "aheadBy": 4,
   "commits": [
@@ -13,10 +13,10 @@
           "owner": "forgejo",
           "name": "forgejo"
         },
-        "sha": "65905bf7f43a225d3147bf811d68e888a85d80f6"
+        "sha": "764c11b45e8ea13965507a581094dbd9193449f4"
       },
-      "sha": "65905bf7f43a225d3147bf811d68e888a85d80f6",
-      "message": "Update dependency webpack to v5.113.0 (forgejo) (#15556)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15556\nReviewed-by: Gusted <redacted@example.invalid>\n",
+      "sha": "764c11b45e8ea13965507a581094dbd9193449f4",
+      "message": "Update dependency @codemirror/view to v6.44.3 (forgejo) (#15659)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15659\nReviewed-by: Gusted <redacted@example.invalid>\n",
       "author": {
         "actor": {
           "forge": "forgejo",
@@ -29,7 +29,7 @@
         },
         "name": "Renovate Bot",
         "email": "redacted@example.invalid",
-        "date": "2026-12-07T13:03:37.000Z"
+        "date": "2026-12-14T00:42:10.000Z"
       },
       "committer": {
         "actor": {
@@ -43,16 +43,16 @@
         },
         "name": "Gusted",
         "email": "redacted@example.invalid",
-        "date": "2026-12-07T13:03:37.000Z"
+        "date": "2026-12-14T00:42:10.000Z"
       },
       "parents": [
-        "3fd8aa1b33a582fb45bed5a18a1a26248760370c"
+        "1cb4c79d401e3c89c6b9807abe32388a776a3933"
       ],
-      "url": "https://codeberg.org/forgejo/forgejo/commit/65905bf7f43a225d3147bf811d68e888a85d80f6",
+      "url": "https://codeberg.org/forgejo/forgejo/commit/764c11b45e8ea13965507a581094dbd9193449f4",
       "stats": {
-        "additions": 35,
-        "deletions": 36,
-        "total": 71
+        "additions": 5,
+        "deletions": 5,
+        "total": 10
       }
     },
     {
@@ -65,47 +65,46 @@
           "owner": "forgejo",
           "name": "forgejo"
         },
-        "sha": "3fd8aa1b33a582fb45bed5a18a1a26248760370c"
+        "sha": "1cb4c79d401e3c89c6b9807abe32388a776a3933"
       },
-      "sha": "3fd8aa1b33a582fb45bed5a18a1a26248760370c",
-      "message": "fix(api): reject empty or whitespace-only project titles (#15526)\n\nFixes #15404\n\nCreating a project via the API without a title, or with a whitespace-only title, resulted in a project with an empty title that is unusable in the UI.\n\n- `POST .../projects` now returns `422 Unprocessable Entity` when the title is empty or whitespace-only.\n- `PATCH .../projects/{id}` returns `422` when a whitespace-only title is given. An empty title is still treated as \"don't change the title\", so partial updates keep working.\n\nThe title is validated as given and is not trimmed before saving, to avoid changing existing behaviour. Happy to also trim it if reviewers prefer that.\n\nThe whitespace validation in the web form (mentioned in the issue) is not part of this PR.\n\nI'm in the process of learning Go, coming from a c# background so feedback is welcome.\n\n### Compliance\n\n- [x] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\n\n### Tests for Go changes\n\n- I added test coverage for Go changes...\n  - [x] in their respective `*_test.go` for unit tests.\n  - [x] in the `tests/integration` directory if it involves interactions with a live Forgejo server.\n- I ran...\n  - [x] `make pr-go` before pushing\n\n### Documentation\n\n- [ ] I created a pull request [to the documentation](https://codeberg.org/forgejo/docs) to explain to Forgejo users how to use this change.\n- [x] I did not document these changes and I do not expect someone else to do it.\n\n### Release notes\n\n- [x] This change will be noticed by a Forgejo user or admin (feature, bug fix, performance, etc.). I suggest to include a release note for this change.\n- [ ] This change is not visible to a Forgejo user or admin (refactor, dependency upgrade, etc.). I think there is no need to add a release note for this change.\n\nCo-authored-by: Anthony <redacted@example.invalid>\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15526\nReviewed-by: AverageHelper <redacted@example.invalid>\nReviewed-by: patdyn <redacted@example.invalid>\nReviewed-by: Andreas Ahlenstorf <redacted@example.invalid>\n",
+      "sha": "1cb4c79d401e3c89c6b9807abe32388a776a3933",
+      "message": "Update module github.com/go-openapi/spec to v1.0.3 (forgejo) (#15652)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15652\nReviewed-by: Gusted <redacted@example.invalid>\n",
       "author": {
         "actor": {
           "forge": "forgejo",
           "instance": "codeberg.org",
-          "login": "pansay",
-          "id": "1712745",
-          "avatarUrl": "https://codeberg.org/avatars/04d51a8d753b6a85359b4210fb2b6f1e",
-          "url": "https://codeberg.org/pansay",
+          "login": "viceice-bot",
+          "id": "141082",
+          "avatarUrl": "https://codeberg.org/avatars/b25a3a294c6f5514eb9f56b9c808425d05578e5f414b0d36ac88ade50e166d02",
+          "url": "https://codeberg.org/viceice-bot",
           "isBotHint": false
         },
-        "name": "pansay",
+        "name": "Renovate Bot",
         "email": "redacted@example.invalid",
-        "date": "2026-12-07T12:53:47.000Z"
+        "date": "2026-12-13T17:22:40.000Z"
       },
       "committer": {
         "actor": {
           "forge": "forgejo",
           "instance": "codeberg.org",
-          "login": "aahlenst",
-          "id": "468676",
-          "name": "Andreas Ahlenstorf",
-          "avatarUrl": "https://codeberg.org/avatars/d15066c8d70752866771e90b9204536d",
-          "url": "https://codeberg.org/aahlenst",
+          "login": "Gusted",
+          "id": "26734",
+          "avatarUrl": "https://codeberg.org/avatars/44a59264e976fa585ed9f0a92abad9d7",
+          "url": "https://codeberg.org/Gusted",
           "isBotHint": false
         },
-        "name": "Andreas Ahlenstorf",
+        "name": "Gusted",
         "email": "redacted@example.invalid",
-        "date": "2026-12-07T12:53:47.000Z"
+        "date": "2026-12-13T17:22:40.000Z"
       },
       "parents": [
-        "f692326df33327956f5fe402b0330b09d405c45a"
+        "9e3d54c5a42f6978b78571683a03cc41fdc88cad"
       ],
-      "url": "https://codeberg.org/forgejo/forgejo/commit/3fd8aa1b33a582fb45bed5a18a1a26248760370c",
+      "url": "https://codeberg.org/forgejo/forgejo/commit/1cb4c79d401e3c89c6b9807abe32388a776a3933",
       "stats": {
-        "additions": 63,
-        "deletions": 0,
-        "total": 63
+        "additions": 45,
+        "deletions": 39,
+        "total": 84
       }
     }
   ],

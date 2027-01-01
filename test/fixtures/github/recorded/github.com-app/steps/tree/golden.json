@@ -43,8 +43,8 @@
     {
       "path": "CHANGELOG.md",
       "type": "file",
-      "sha": "cb5fe718c160c3e38a90a62fbcdc674e2c889342",
-      "size": 131785,
+      "sha": "dafc931fbbe73a0cf638a8a7ec78c3383b1ba510",
+      "size": 138622,
       "mode": "100644"
     },
     {
@@ -84,40 +84,40 @@
     {
       "path": "build.config.ts",
       "type": "file",
-      "sha": "fff8ea999e555b9498a58dd5103eb6fa919211bb",
-      "size": 1525,
+      "sha": "e1175ede6755ba99b2685eeefdf63f01e1c81ad2",
+      "size": 2590,
       "mode": "100644"
     },
     {
       "path": "docs",
       "type": "directory",
-      "sha": "3303e3564511a7e3c5ceeda1d800f151e7bca58c",
+      "sha": "2ef93979c0e29f116e79a2aad325bb8710585eff",
       "mode": "040000"
     },
     {
       "path": "examples",
       "type": "directory",
-      "sha": "0acf88b54ec999cbc63c67bf236094264b49cda4",
+      "sha": "a7d80607c5c8729103cdd2e73f1f33025fa100be",
       "mode": "040000"
     },
     {
       "path": "package.json",
       "type": "file",
-      "sha": "9290373e5ecf6bd416ac67a5d4915daca044447b",
-      "size": 3662,
+      "sha": "abed307e883ea25306364fa35a97e339bada1892",
+      "size": 3663,
       "mode": "100644"
     },
     {
       "path": "playground",
       "type": "directory",
-      "sha": "0880e6a64b53ea62e2db4a643dd5caaaf7223de6",
+      "sha": "9c56140a5c85219a55749b5c417ba00752965c10",
       "mode": "040000"
     },
     {
       "path": "pnpm-lock.yaml",
       "type": "file",
-      "sha": "09be2e59c50da202cc7a0441a59387225da804c7",
-      "size": 131087,
+      "sha": "ba283530868dd2c4aed1be14348da75b95b3520a",
+      "size": 135144,
       "mode": "100644"
     },
     {
@@ -137,13 +137,13 @@
     {
       "path": "src",
       "type": "directory",
-      "sha": "f01c92a9db71006940ea87043b488d2beeeb2f9c",
+      "sha": "c9d4a407a5727b6a4ecc9b75db5d238aed52ec16",
       "mode": "040000"
     },
     {
       "path": "test",
       "type": "directory",
-      "sha": "417094902993e16feaf354b0662b4c5fd3334e13",
+      "sha": "1dfff70699158cf8d051f5938fdf5f151b1c38e0",
       "mode": "040000"
     },
     {
@@ -170,7 +170,7 @@
   ],
   "rateLimit": {
     "limit": 5000,
-    "remaining": 4911,
+    "remaining": 4956,
     "resetAt": "<now>",
     "resource": "core"
   }

@@ -2,7 +2,7 @@ import type { ProviderContext, ProviderDefinition, ProviderFactoryFunction, Prov
 import type { Actor, BaseOptions, Check, CheckState, Comment, CommentRef, Commit, CommitFilesInput, Cursor, ForgeEventInput, ForgeWarning, Label, ListOptions, MergeMethod, MergeResult, Page, PageOptions, RepoRef, ResolvedThreadRef, Review, ReviewInput, Thread, ThreadQuery, ThreadRef, ThreadSearchQuery } from '../model.ts'
 import type { AnonymousAuth, BasicAuth, ForgeOptionsBase, TokenAuth } from '../provider.ts'
 import type { WebLinks } from '../web.ts'
-import type { AzureCommit, AzureCommitDiffs, AzureIdentity, AzureItem, AzurePolicyEvaluation, AzurePullRequest, AzureRef, AzureRepository, AzureReviewer, AzureStatus, AzureTeam, AzureTeamMember, AzureThread, AzureWorkItem, AzureWorkItemComment, AzureWorkItemUpdate } from './types.ts'
+import type { AzureCommit, AzureCommitDiffs, AzureIdentity, AzureItem, AzureIteration, AzurePolicyEvaluation, AzurePullRequest, AzureRef, AzureRepository, AzureReviewer, AzureStatus, AzureTeam, AzureTeamMember, AzureThread, AzureWorkItem, AzureWorkItemComment, AzureWorkItemUpdate } from './types.ts'
 import { changeBase64, existingFiles, inDirectories, toFileContent } from '../contents.ts'
 import { defineForgeProvider, perKind, verb } from '../define.ts'
 import { BranchMovedError, ForgeApiError, ForgeError, MergeMethodRequiredError, NotFoundError, toMergeError, UnsupportedOperationError } from '../errors.ts'
@@ -46,6 +46,17 @@ export interface AzureDevOpsOptions extends ForgeOptionsBase {
 
 const ISSUE_AND_PULL = { issue: true, pull_request: true } as const
 const PER_PAGE = 50
+
+/** Azure's paged endpoint for a commit's changes needs a sign-in, so past `limit` this asks again for all of them at once. */
+async function withAllChanges<T extends AzureCommit | AzureCommitDiffs>(read: (limit: number) => Promise<T>, limit: number): Promise<T> {
+  const data = await read(limit)
+  const total = Object.values(data.changeCounts ?? {}).reduce((sum, count) => sum + count, 0)
+  // A branch can move between requests, so the next answer can have more changes again.
+  return total > limit
+    ? withAllChanges(read, total)
+    : data
+}
+
 /** System work item types that are not issues: test management and code review records. */
 const NOT_ISSUES = [
   'Test Case',
@@ -80,6 +91,14 @@ function itemVersion(ref: string): Record<string, string> {
       ? {}
       : { 'searchCriteria.itemVersion.versionType': type },
   }
+}
+
+/** A repeated status is a new entry. A late result for an old push must not replace the one for a newer push. */
+function latestStatuses(statuses: AzureStatus[]): AzureStatus[] {
+  const latest = new Map(statuses
+    .toSorted((a, b) => (a.iterationId ?? 0) - (b.iterationId ?? 0) || a.id - b.id)
+    .map(raw => [`${raw.context.genre ?? ''}/${raw.context.name}`, raw]))
+  return Array.from(latest.values())
 }
 
 function setupAzure({ options, instance, origin: context, fetcher, baseUrl }: ProviderContext<AzureDevOpsOptions, undefined>): ProviderSpec & { web: WebLinks } {
@@ -177,7 +196,7 @@ function setupAzure({ options, instance, origin: context, fetcher, baseUrl }: Pr
       }
     }), context)
     const creating = input.createFrom !== undefined
-    const { data } = await fetcher.json<{ commits?: AzureCommit[] }>(`${repoPath(repo)}/pushes`, {
+    const { data } = await fetcher.json<{ commits?: AzureCommit[], repository?: AzureRepository }>(`${repoPath(repo)}/pushes`, {
       method: 'POST',
       json: {
         refUpdates: [
@@ -224,7 +243,13 @@ function setupAzure({ options, instance, origin: context, fetcher, baseUrl }: Pr
     if (!pushed) {
       throw new ForgeError('Azure DevOps did not say which commit it made', context)
     }
-    return toCommit(repo, (await fetcher.json<AzureCommit>(`${repoPath(repo)}/commits/${pushed.commitId}`, { signal })).data)
+    // The commit has landed, so no further request may fail the call. A push's commit has no `remoteUrl` to link to.
+    return {
+      ...toCommit(repo, pushed),
+      url: data.repository?.webUrl
+        ? `${data.repository.webUrl}/commit/${pushed.commitId}`
+        : undefined,
+    }
   }
   const issueRef = (repo: RepoRef, id: string): ResolvedThreadRef => {
     const { org, project } = scope(repo)
@@ -272,9 +297,20 @@ function setupAzure({ options, instance, origin: context, fetcher, baseUrl }: Pr
       }),
     ])
     return [
-      ...statuses.data.value.map(raw => toStatusCheck(ref.repo, raw)),
+      ...latestStatuses(statuses.data.value).map(raw => toStatusCheck(ref.repo, raw)),
       ...evaluations.data.value.map(raw => toPolicyCheck(ref.repo, raw)),
     ]
+  }
+
+  /** A policy that resets on new changes rejects a status that names no iteration, which is a push to the pull request. */
+  async function iterationOf(ref: ResolvedThreadRef, sha: string, signal?: AbortSignal): Promise<number> {
+    const { data } = await fetcher.json<{ value: AzureIteration[] }>(`${pullPath(ref)}/iterations`, { signal })
+    // Retargeting the pull request adds an iteration with the same head.
+    const iteration = data.value.findLast(item => item.sourceRefCommit?.commitId === sha)
+    if (!iteration) {
+      throw new NotFoundError(`No push to pull request ${ref.number} has ${sha} as its head`, 404, '', context)
+    }
+    return iteration.id
   }
 
   /** Azure DevOps has reviewer votes, not reviews: one synthesised review per voter. */
@@ -621,22 +657,23 @@ function setupAzure({ options, instance, origin: context, fetcher, baseUrl }: Pr
   async function setPullLabels(ref: ResolvedThreadRef, labels: string[], signal?: AbortSignal): Promise<Label[]> {
     const { data } = await fetcher.json<{ value: Array<{ id: string, name: string }> }>(`${pullPath(ref)}/labels`, { signal })
     const current = data.value.map(label => label.name)
-    for (const label of data.value.filter(item => !labels.includes(item.name))) {
-      await fetcher.raw(`${pullPath(ref)}/labels/${enc(label.id)}`, { method: 'DELETE', signal })
-    }
-    const kept = data.value.filter(item => labels.includes(item.name)).map(item => ({ name: item.name }))
-    const added: Label[] = []
+    const added: Array<{ id: string, name: string }> = []
     for (const name of labels.filter(item => !current.includes(item))) {
-      added.push({ name: (await fetcher.json<{ name: string }>(`${pullPath(ref)}/labels`, {
+      added.push((await fetcher.json<{ id: string, name: string }>(`${pullPath(ref)}/labels`, {
         method: 'POST',
         json: { name },
         signal,
-      })).data.name })
+      })).data)
+    }
+    // Deletes go last, so a refused add leaves the old labels in place.
+    // An add may resolve to a label already there, such as one in another case, which must stay.
+    for (const label of data.value.filter(item => !labels.includes(item.name) && !added.some(({ id }) => id === item.id))) {
+      await fetcher.raw(`${pullPath(ref)}/labels/${enc(label.id)}`, { method: 'DELETE', signal })
     }
     return [
-      ...kept,
+      ...data.value.filter(item => labels.includes(item.name)),
       ...added,
-    ]
+    ].map(({ name }) => ({ name }))
   }
 
   function splitCommentId(ref: CommentRef): { thread: string, comment: string } {
@@ -844,16 +881,19 @@ function setupAzure({ options, instance, origin: context, fetcher, baseUrl }: Pr
           versionOf(base),
           versionOf(head),
         ]
-        const { data } = await fetcher.json<AzureCommitDiffs>(`${repoPath(repo)}/diffs/commits`, {
+        const read = async (limit: number) => (await fetcher.json<AzureCommitDiffs>(`${repoPath(repo)}/diffs/commits`, {
           query: {
             baseVersion: from.version,
             baseVersionType: from.type,
             targetVersion: to.version,
             targetVersionType: to.type,
-            $top: 1000,
+            $top: limit,
           },
           signal: options?.signal,
-        })
+        })).data
+        const data = options?.files === false
+          ? await read(1000)
+          : await withAllChanges(read, 1000)
         return {
           base,
           head,
@@ -869,6 +909,9 @@ function setupAzure({ options, instance, origin: context, fetcher, baseUrl }: Pr
     },
     commits: {
       listPage: verb(true, async (repo, query = {}) => {
+        const skip = Number(query.cursor?.token ?? 0)
+        // `$top=0` returns an empty page that never advances.
+        const top = query.perPage || PER_PAGE
         const { data, response } = await fetcher.json<{ value: AzureCommit[] }>(`${repoPath(repo)}/commits`, {
           query: {
             ...query.ref
@@ -878,37 +921,54 @@ function setupAzure({ options, instance, origin: context, fetcher, baseUrl }: Pr
             'searchCriteria.author': query.author,
             'searchCriteria.fromDate': query.since?.toISOString(),
             'searchCriteria.toDate': query.until?.toISOString(),
-            '$top': query.perPage,
+            '$top': top,
+            '$skip': query.cursor?.token,
           },
           signal: query.signal,
         })
         return {
           items: data.value.map(raw => toCommit(repo, raw)),
+          cursor: data.value.length === top
+            ? {
+                token: String(skip + top),
+              }
+            : undefined,
           ...rateLimitPart(response),
         }
       }),
       get: verb(true, async ({ repo, sha }, options) => {
-        const { data } = await fetcher.json<AzureCommit>(`${repoPath(repo)}/commits/${sha}`, {
-          query: { changeCount: 100 },
+        const data = await withAllChanges(async limit => (await fetcher.json<AzureCommit>(`${repoPath(repo)}/commits/${sha}`, {
+          query: { changeCount: limit },
           signal: options?.signal,
-        })
+        })).data, 100)
         return toCommit(repo, data, (data.changes ?? []).filter(change => !change.item?.isFolder).map(toChangedFile))
       }),
     },
     checks: {
       list: verb(true, async (repo, sha, options) => ({
-        items: (await fetcher.json<{ value: AzureStatus[] }>(`${repoPath(repo)}/commits/${sha}/statuses`, { signal: options?.signal })).data.value.map(raw => toStatusCheck(repo, raw)),
+        items: latestStatuses((await fetcher.json<{ value: AzureStatus[] }>(`${repoPath(repo)}/commits/${sha}/statuses`, { signal: options?.signal })).data.value).map(raw => toStatusCheck(repo, raw)),
       })),
-      report: verb(true, async (repo, sha, input, options) => toStatusCheck(repo, (await fetcher.json<AzureStatus>(`${repoPath(repo)}/commits/${sha}/statuses`, {
-        method: 'POST',
-        json: {
-          state: STATUS_STATES[input.state],
-          description: input.description,
-          targetUrl: input.url,
-          context: { name: input.name, genre: input.externalId ?? 'forges' },
-        },
-        signal: options?.signal,
-      })).data)),
+      report: verb(true, async (repo, sha, input, options) => {
+        const pull = input.thread && requireThread(input.thread, context)
+        if (pull && pull.kind !== 'pull_request') {
+          throw new UnsupportedOperationError('Only pull requests have checks', context)
+        }
+        const target = pull
+          ? pullPath(pull)
+          : `${repoPath(repo)}/commits/${sha}`
+        const { data } = await fetcher.json<AzureStatus>(`${target}/statuses`, {
+          method: 'POST',
+          json: {
+            iterationId: pull && await iterationOf(pull, sha, options?.signal),
+            state: STATUS_STATES[input.state],
+            description: input.description,
+            targetUrl: input.url,
+            context: { name: input.name, genre: input.externalId ?? 'forges' },
+          },
+          signal: options?.signal,
+        })
+        return toStatusCheck(pull?.repo ?? repo, data)
+      }),
     },
     emulated: {
       getReview: anonymous ? 'unverified' : 'emulated',
@@ -927,11 +987,15 @@ function setupAzure({ options, instance, origin: context, fetcher, baseUrl }: Pr
           throw new UnsupportedOperationError('Only pull requests can be read for commits', context)
         }
         const { data, response } = await fetcher.json<{ value: AzureCommit[] }>(`${pullPath(ref)}/commits`, {
-          query: { $top: listOptions.perPage },
+          query: { $top: listOptions.perPage || PER_PAGE, continuationToken: listOptions.cursor?.token },
           signal: listOptions.signal,
         })
+        const token = response.headers.get('x-ms-continuationtoken')
         return {
           items: data.value.map(raw => toCommit(ref.repo, raw)),
+          cursor: token
+            ? { token }
+            : undefined,
           ...rateLimitPart(response),
         }
       }),
@@ -1097,7 +1161,14 @@ function setupAzure({ options, instance, origin: context, fetcher, baseUrl }: Pr
         if (input.labels) {
           await setPullLabels(ref, input.labels, options?.signal)
         }
-        const json = { title: input.title, description: input.body, status: input.state && PULL_STATUSES[input.state] }
+        const json = {
+          title: input.title,
+          description: input.body,
+          status: input.state && PULL_STATUSES[input.state],
+          targetRefName: input.base === undefined
+            ? undefined
+            : `refs/heads/${input.base}`,
+        }
         const edits = Object.values(json).some(value => value !== undefined)
         const { data } = await fetcher.json<AzurePullRequest>(pullPath(ref), edits
           ? { method: 'PATCH', json, signal: options?.signal }

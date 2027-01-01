@@ -6,36 +6,36 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://codeberg.org/api/v1/repos/forgejo/forgejo/commits?limit=3&page=2>; rel=\"next\",<https://codeberg.org/api/v1/repos/forgejo/forgejo/commits?limit=3&page=8742>; rel=\"last\"",
+      "link": "<https://codeberg.org/api/v1/repos/forgejo/forgejo/commits?limit=3&page=2>; rel=\"next\",<https://codeberg.org/api/v1/repos/forgejo/forgejo/commits?limit=3&page=8752>; rel=\"last\"",
       "ratelimit": "\"baseline\";r=1932;t=600",
       "ratelimit-policy": "\"baseline\";q=2000;w=600",
-      "x-total": "26225",
-      "x-total-count": "26225",
+      "x-total": "26255",
+      "x-total-count": "26255",
       "x-page": "1"
     },
     "body": [
       {
-        "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/65905bf7f43a225d3147bf811d68e888a85d80f6",
-        "sha": "65905bf7f43a225d3147bf811d68e888a85d80f6",
-        "created": "2026-12-07T14:03:37+01:00",
-        "html_url": "https://codeberg.org/forgejo/forgejo/commit/65905bf7f43a225d3147bf811d68e888a85d80f6",
+        "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/764c11b45e8ea13965507a581094dbd9193449f4",
+        "sha": "764c11b45e8ea13965507a581094dbd9193449f4",
+        "created": "2026-12-14T01:42:10+01:00",
+        "html_url": "https://codeberg.org/forgejo/forgejo/commit/764c11b45e8ea13965507a581094dbd9193449f4",
         "commit": {
-          "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/65905bf7f43a225d3147bf811d68e888a85d80f6",
+          "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/764c11b45e8ea13965507a581094dbd9193449f4",
           "author": {
             "name": "Renovate Bot",
             "email": "redacted@example.invalid",
-            "date": "2026-12-07T14:03:37+01:00"
+            "date": "2026-12-14T01:42:10+01:00"
           },
           "committer": {
             "name": "Gusted",
             "email": "redacted@example.invalid",
-            "date": "2026-12-07T14:03:37+01:00"
+            "date": "2026-12-14T01:42:10+01:00"
           },
-          "message": "Update dependency webpack to v5.113.0 (forgejo) (#15556)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15556\nReviewed-by: Gusted <redacted@example.invalid>\n",
+          "message": "Update dependency @codemirror/view to v6.44.3 (forgejo) (#15659)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15659\nReviewed-by: Gusted <redacted@example.invalid>\n",
           "tree": {
-            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/trees/65905bf7f43a225d3147bf811d68e888a85d80f6",
-            "sha": "65905bf7f43a225d3147bf811d68e888a85d80f6",
-            "created": "2026-12-07T14:03:37+01:00"
+            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/trees/764c11b45e8ea13965507a581094dbd9193449f4",
+            "sha": "764c11b45e8ea13965507a581094dbd9193449f4",
+            "created": "2026-12-14T01:42:10+01:00"
           },
           "verification": {
             "verified": false,
@@ -83,8 +83,8 @@
         },
         "parents": [
           {
-            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/3fd8aa1b33a582fb45bed5a18a1a26248760370c",
-            "sha": "3fd8aa1b33a582fb45bed5a18a1a26248760370c",
+            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/1cb4c79d401e3c89c6b9807abe32388a776a3933",
+            "sha": "1cb4c79d401e3c89c6b9807abe32388a776a3933",
             "created": "0001-01-01T00:00:00Z"
           }
         ],
@@ -99,127 +99,33 @@
           }
         ],
         "stats": {
-          "total": 71,
-          "additions": 35,
-          "deletions": 36
+          "total": 10,
+          "additions": 5,
+          "deletions": 5
         }
       },
       {
-        "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/3fd8aa1b33a582fb45bed5a18a1a26248760370c",
-        "sha": "3fd8aa1b33a582fb45bed5a18a1a26248760370c",
-        "created": "2026-12-07T13:53:47+01:00",
-        "html_url": "https://codeberg.org/forgejo/forgejo/commit/3fd8aa1b33a582fb45bed5a18a1a26248760370c",
+        "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/1cb4c79d401e3c89c6b9807abe32388a776a3933",
+        "sha": "1cb4c79d401e3c89c6b9807abe32388a776a3933",
+        "created": "2026-12-13T18:22:40+01:00",
+        "html_url": "https://codeberg.org/forgejo/forgejo/commit/1cb4c79d401e3c89c6b9807abe32388a776a3933",
         "commit": {
-          "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/3fd8aa1b33a582fb45bed5a18a1a26248760370c",
-          "author": {
-            "name": "pansay",
-            "email": "redacted@example.invalid",
-            "date": "2026-12-07T13:53:47+01:00"
-          },
-          "committer": {
-            "name": "Andreas Ahlenstorf",
-            "email": "redacted@example.invalid",
-            "date": "2026-12-07T13:53:47+01:00"
-          },
-          "message": "fix(api): reject empty or whitespace-only project titles (#15526)\n\nFixes #15404\n\nCreating a project via the API without a title, or with a whitespace-only title, resulted in a project with an empty title that is unusable in the UI.\n\n- `POST .../projects` now returns `422 Unprocessable Entity` when the title is empty or whitespace-only.\n- `PATCH .../projects/{id}` returns `422` when a whitespace-only title is given. An empty title is still treated as \"don't change the title\", so partial updates keep working.\n\nThe title is validated as given and is not trimmed before saving, to avoid changing existing behaviour. Happy to also trim it if reviewers prefer that.\n\nThe whitespace validation in the web form (mentioned in the issue) is not part of this PR.\n\nI'm in the process of learning Go, coming from a c# background so feedback is welcome.\n\n### Compliance\n\n- [x] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\n\n### Tests for Go changes\n\n- I added test coverage for Go changes...\n  - [x] in their respective `*_test.go` for unit tests.\n  - [x] in the `tests/integration` directory if it involves interactions with a live Forgejo server.\n- I ran...\n  - [x] `make pr-go` before pushing\n\n### Documentation\n\n- [ ] I created a pull request [to the documentation](https://codeberg.org/forgejo/docs) to explain to Forgejo users how to use this change.\n- [x] I did not document these changes and I do not expect someone else to do it.\n\n### Release notes\n\n- [x] This change will be noticed by a Forgejo user or admin (feature, bug fix, performance, etc.). I suggest to include a release note for this change.\n- [ ] This change is not visible to a Forgejo user or admin (refactor, dependency upgrade, etc.). I think there is no need to add a release note for this change.\n\nCo-authored-by: Anthony <redacted@example.invalid>\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15526\nReviewed-by: AverageHelper <redacted@example.invalid>\nReviewed-by: patdyn <redacted@example.invalid>\nReviewed-by: Andreas Ahlenstorf <redacted@example.invalid>\n",
-          "tree": {
-            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/trees/3fd8aa1b33a582fb45bed5a18a1a26248760370c",
-            "sha": "3fd8aa1b33a582fb45bed5a18a1a26248760370c",
-            "created": "2026-12-07T13:53:47+01:00"
-          },
-          "verification": {
-            "verified": false,
-            "reason": "gpg.error.not_signed_commit",
-            "signature": "",
-            "signer": null,
-            "payload": ""
-          }
-        },
-        "author": {
-          "id": 1712745,
-          "login": "pansay",
-          "source_id": 0,
-          "full_name": "",
-          "email": "redacted@example.invalid",
-          "avatar_url": "https://codeberg.org/avatars/04d51a8d753b6a85359b4210fb2b6f1e",
-          "html_url": "https://codeberg.org/pansay",
-          "active": false,
-          "location": "",
-          "pronouns": "",
-          "website": "",
-          "description": "",
-          "followers_count": 0,
-          "following_count": 0,
-          "starred_repos_count": 0,
-          "username": "pansay"
-        },
-        "committer": {
-          "id": 468676,
-          "login": "aahlenst",
-          "source_id": 0,
-          "full_name": "Andreas Ahlenstorf",
-          "email": "redacted@example.invalid",
-          "avatar_url": "https://codeberg.org/avatars/d15066c8d70752866771e90b9204536d",
-          "html_url": "https://codeberg.org/aahlenst",
-          "active": false,
-          "location": "Switzerland",
-          "pronouns": "he/him",
-          "website": "https://aahlenst.dev/",
-          "description": "",
-          "followers_count": 5,
-          "following_count": 0,
-          "starred_repos_count": 0,
-          "username": "aahlenst"
-        },
-        "parents": [
-          {
-            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/f692326df33327956f5fe402b0330b09d405c45a",
-            "sha": "f692326df33327956f5fe402b0330b09d405c45a",
-            "created": "0001-01-01T00:00:00Z"
-          }
-        ],
-        "files": [
-          {
-            "filename": "services/project/project.go",
-            "status": "modified"
-          },
-          {
-            "filename": "services/project/projects_test.go",
-            "status": "modified"
-          },
-          {
-            "filename": "tests/integration/api_project_test.go",
-            "status": "modified"
-          }
-        ],
-        "stats": {
-          "total": 63,
-          "additions": 63,
-          "deletions": 0
-        }
-      },
-      {
-        "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/f692326df33327956f5fe402b0330b09d405c45a",
-        "sha": "f692326df33327956f5fe402b0330b09d405c45a",
-        "created": "2026-12-07T10:49:29+01:00",
-        "html_url": "https://codeberg.org/forgejo/forgejo/commit/f692326df33327956f5fe402b0330b09d405c45a",
-        "commit": {
-          "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/f692326df33327956f5fe402b0330b09d405c45a",
+          "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/1cb4c79d401e3c89c6b9807abe32388a776a3933",
           "author": {
             "name": "Renovate Bot",
             "email": "redacted@example.invalid",
-            "date": "2026-12-07T10:49:29+01:00"
+            "date": "2026-12-13T18:22:40+01:00"
           },
           "committer": {
             "name": "Gusted",
             "email": "redacted@example.invalid",
-            "date": "2026-12-07T10:49:29+01:00"
+            "date": "2026-12-13T18:22:40+01:00"
           },
-          "message": "Update module github.com/mattn/go-sqlite3 to v1.14.53 (forgejo) (#15555)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15555\nReviewed-by: Gusted <redacted@example.invalid>\n",
+          "message": "Update module github.com/go-openapi/spec to v1.0.3 (forgejo) (#15652)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15652\nReviewed-by: Gusted <redacted@example.invalid>\n",
           "tree": {
-            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/trees/f692326df33327956f5fe402b0330b09d405c45a",
-            "sha": "f692326df33327956f5fe402b0330b09d405c45a",
-            "created": "2026-12-07T10:49:29+01:00"
+            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/trees/1cb4c79d401e3c89c6b9807abe32388a776a3933",
+            "sha": "1cb4c79d401e3c89c6b9807abe32388a776a3933",
+            "created": "2026-12-13T18:22:40+01:00"
           },
           "verification": {
             "verified": false,
@@ -267,8 +173,8 @@
         },
         "parents": [
           {
-            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/51a881af42dc9bb69205cb9c4afcd0bb96fd48f6",
-            "sha": "51a881af42dc9bb69205cb9c4afcd0bb96fd48f6",
+            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/9e3d54c5a42f6978b78571683a03cc41fdc88cad",
+            "sha": "9e3d54c5a42f6978b78571683a03cc41fdc88cad",
             "created": "0001-01-01T00:00:00Z"
           }
         ],
@@ -283,9 +189,95 @@
           }
         ],
         "stats": {
-          "total": 6,
+          "total": 84,
+          "additions": 45,
+          "deletions": 39
+        }
+      },
+      {
+        "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/9e3d54c5a42f6978b78571683a03cc41fdc88cad",
+        "sha": "9e3d54c5a42f6978b78571683a03cc41fdc88cad",
+        "created": "2026-12-13T09:49:17+01:00",
+        "html_url": "https://codeberg.org/forgejo/forgejo/commit/9e3d54c5a42f6978b78571683a03cc41fdc88cad",
+        "commit": {
+          "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/9e3d54c5a42f6978b78571683a03cc41fdc88cad",
+          "author": {
+            "name": "Mathieu Fenniak",
+            "email": "redacted@example.invalid",
+            "date": "2026-12-13T09:49:17+01:00"
+          },
+          "committer": {
+            "name": "Gusted",
+            "email": "redacted@example.invalid",
+            "date": "2026-12-13T09:49:17+01:00"
+          },
+          "message": "ci: fix semgrep failure after https://codeberg.org/forgejo/forgejo/pulls/15373 (#15654)\n\nFix semgrep failure introduced in https://codeberg.org/forgejo/forgejo/pulls/15373 (semgrep rule didn't exist in last tested revision before merge).\n\nFailure is https://codeberg.org/forgejo/forgejo/actions/runs/227026/jobs/11/attempt/1\n\n```\n    modules/git/patch_compare.go\n   ❯❯❱ semgrep.config.unsafe-goroutine\n          ❰❰ Blocking ❱❱\n          Spawning a goroutine without a `recover()` within it introduces a risk where any panic in the\n          goroutine will cause a server process crash.  To fix this, add a recover block, use\n          `donotpanic.SafeFunc`, or use `graceful.GetManager().SafeRunWithShutdownContext()`.\n\n          355┆ go func() {\n          356┆    parseCommitFileChanges(&retval, stdout)\n          357┆    close(done)\n          358┆ }()\n```\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15654\nReviewed-by: Gusted <redacted@example.invalid>\n",
+          "tree": {
+            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/trees/9e3d54c5a42f6978b78571683a03cc41fdc88cad",
+            "sha": "9e3d54c5a42f6978b78571683a03cc41fdc88cad",
+            "created": "2026-12-13T09:49:17+01:00"
+          },
+          "verification": {
+            "verified": false,
+            "reason": "gpg.error.not_signed_commit",
+            "signature": "",
+            "signer": null,
+            "payload": ""
+          }
+        },
+        "author": {
+          "id": 222642,
+          "login": "mfenniak",
+          "source_id": 0,
+          "full_name": "Mathieu Fenniak",
+          "email": "redacted@example.invalid",
+          "avatar_url": "https://codeberg.org/avatars/561ee781e72bbbfd2865db7b4ba4fbf50f64da3d3cb0f4e1897b6da25224a2a7",
+          "html_url": "https://codeberg.org/mfenniak",
+          "active": false,
+          "location": "Calgary, Alberta, Canada",
+          "pronouns": "he/him",
+          "website": "https://mathieu.fenniak.net/",
+          "description": "Open Source Software Developer. My hobbies include poorly maintaining too many bicycles, running distances that are too far, GM-ing TTRPGs, and, well, more software development obviously.",
+          "followers_count": 22,
+          "following_count": 0,
+          "starred_repos_count": 4,
+          "username": "mfenniak"
+        },
+        "committer": {
+          "id": 26734,
+          "login": "Gusted",
+          "source_id": 0,
+          "full_name": "",
+          "email": "redacted@example.invalid",
+          "avatar_url": "https://codeberg.org/avatars/44a59264e976fa585ed9f0a92abad9d7",
+          "html_url": "https://codeberg.org/Gusted",
+          "active": false,
+          "location": "Error 451",
+          "pronouns": "",
+          "website": "https://gusted.xyz",
+          "description": "I’m aware (and the NSA is), that I’m pretty 🌈.\r\n\r\nForgejo contributor  \r\nCodeberg executive board member 2025-2026  \r\nCodeberg presidium member 2025-2027  \r\n\r\nFor more interesting repositories: https://git.gusted.xyz/Gusted",
+          "followers_count": 169,
+          "following_count": 30,
+          "starred_repos_count": 103,
+          "username": "Gusted"
+        },
+        "parents": [
+          {
+            "url": "https://codeberg.org/api/v1/repos/forgejo/forgejo/git/commits/595f6ae932c3c4b9e614f6b298a60a1b2cde632b",
+            "sha": "595f6ae932c3c4b9e614f6b298a60a1b2cde632b",
+            "created": "0001-01-01T00:00:00Z"
+          }
+        ],
+        "files": [
+          {
+            "filename": "modules/git/patch_compare.go",
+            "status": "modified"
+          }
+        ],
+        "stats": {
+          "total": 5,
           "additions": 3,
-          "deletions": 3
+          "deletions": 2
         }
       }
     ]

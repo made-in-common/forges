@@ -1,7 +1,7 @@
 {
   "name": "forges",
   "type": "module",
-  "version": "0.4.2",
+  "version": "0.4.6",
   "devEngines": {
     "runtime": {
       "name": "node",
@@ -18,7 +18,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/danielroe/forges.git"
+    "url": "git+https://github.com/made-in-common/forges.git"
   },
   "keywords": [
     "forge",
@@ -33,6 +33,7 @@
     "azure-devops",
     "tangled",
     "upstream",
+    "radicle",
     "atproto",
     "issues",
     "pull-requests",
@@ -64,6 +65,7 @@
     },
     "./kit": "./src/kit.ts",
     "./pushin": "./src/pushin/index.ts",
+    "./radicle": "./src/radicle/index.ts",
     "./schema": "./src/schema/index.ts",
     "./sourcehut": "./src/sourcehut/index.ts",
     "./tangled": "./src/tangled/index.ts",
@@ -100,6 +102,7 @@
       },
       "./kit": "./dist/kit.mjs",
       "./pushin": "./dist/pushin/index.mjs",
+      "./radicle": "./dist/radicle/index.mjs",
       "./schema": "./dist/schema/index.mjs",
       "./sourcehut": "./dist/sourcehut/index.mjs",
       "./tangled": "./dist/tangled/index.mjs",
@@ -131,7 +134,7 @@
     "test:docs": "vitest run --project docs",
     "test:capabilities": "node scripts/check-capabilities.ts",
     "test:knip": "knip",
-    "test:links": "lychee --config lychee.toml --remap \"https://github\\.com/danielroe/forges/(?:blob|tree)/main/(.*) file://$PWD/\\$1\" --include-fragments docs/.output/public README.md CONTRIBUTING.md CODE_OF_CONDUCT.md docs/README.md docs/content examples test/fixtures",
+    "test:links": "lychee --config lychee.toml --remap \"https://github\\.com/made-in-common/forges/(?:blob|tree)/main/(.*) file://$PWD/\\$1\" docs/.output/public README.md CONTRIBUTING.md CODE_OF_CONDUCT.md docs/README.md docs/content examples test/fixtures",
     "test:types": "tsc --noEmit",
     "dev:docs": "pnpm --filter forges-docs dev",
     "dev:playground": "pnpm --filter playground dev",
@@ -149,8 +152,8 @@
     "@octokit/rest": "22.0.1",
     "@types/node": "26.6.11",
     "@vitest/coverage-v8": "5.1.2",
-    "eslint": "10.16.0",
-    "knip": "6.53.0",
+    "eslint": "10.17.0",
+    "knip": "6.59.0",
     "nano-staged": "1.0.2",
     "pkg-pr-new": "0.0.95",
     "publint": "0.3.25",

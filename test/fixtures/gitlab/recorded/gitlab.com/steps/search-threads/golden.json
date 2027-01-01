@@ -11,68 +11,133 @@
           "name": "cli"
         },
         "kind": "issue",
-        "number": "8836",
-        "externalId": "213228653"
+        "number": "8874",
+        "externalId": "214847489"
       },
       "kind": "issue",
-      "title": "Work items: `features` output shape and opt-in flags for `view` and `list`",
-      "body": "## TL;DR\n\n`glab work-items view` and `list` print every type-dependent attribute under a nested `features` object. A key is present only when the item has that feature and glab fetched it. Cheap data is in the default set, expensive data sits behind named flags (`--children`, `--linked`, `--workplan`, `--comments`). One shape for both commands, whatever glab reads underneath (GraphQL `widgets`, GraphQL `features` or REST).\n\n## Why\n\n- **Features depend on the type, and soon on the customer.** Types are converging (epics got assignees and status, tickets got the issue feature set, test cases follow) and the set of features per type becomes configurable. A customer might decide that epics don't need assignees. So anything a type can have or not have can't be a fixed top-level field. It is present or absent per item.\n- **Cost.** Children lists, linked item lists, the agent plan (object storage) and comments are expensive or long. They shouldn't be in every call or in an agent's context by default.\n- **`widgets` goes away, `features` is new.** `WorkItem.widgets` is deprecated in 19.7 and removed in 20.0 (https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275547). `features` exists since 18.9. glab has to support both for a while, so it picks one per instance and maps both to the same output.\n- **Same names as the API.** The REST API and GraphQL `features` use the same feature names, so moving the backend later doesn't change the output.\n\n## Proposal\n\n### Shape\n\nTop level holds what every work item has: `iid`, `title`, `state`, `type`, `author`, `confidential`, `namespace`, `created_at`, `updated_at`, `closed_at`, `web_url`. Everything else goes under `features`, with the API's feature names (`assignees`, `labels`, `milestone`, `status`, `start_and_due_date`, `hierarchy`, `linked_items`, `health_status`, `description`, `agent_plan`).\n\n| State | JSON |\n| --- | --- |\n| Not requested, or not available on this item | key absent |\n| Available but empty | empty value of the real shape, e.g. `\"assignees\": []` |\n| Available with data | the data |\n\n- Never `false` or `null` for a whole feature. Inside a feature, `false`, `0` and `null` are printed (no `omitempty`).\n- `features` is always present, `{}` when nothing applies, so `.features.status` always works with `--jq`.\n\n```json\n{\n  \"iid\": \"42\",\n  \"title\": \"...\",\n  \"state\": \"OPEN\",\n  \"type\": \"Issue\",\n  \"web_url\": \"https://gitlab.com/gitlab-org/cli/-/work_items/42\",\n  \"features\": {\n    \"assignees\": [{ \"username\": \"phil-wong\", \"name\": \"Phil Wong\" }],\n    \"status\": { \"name\": \"In progress\", \"category\": \"in_progress\" },\n    \"hierarchy\": { \"parent\": { \"iid\": \"8\", \"title\": \"...\", \"web_url\": \"...\" }, \"children_count\": 3 },\n    \"linked_items\": { \"blocked\": false, \"blocked_by_count\": 0, \"blocking_count\": 2 }\n  }\n}\n```\n\n### Default set and flags\n\nRule for `view`: single values, single references and counts are in the default. Lists are behind a flag.\n\n`list` stays slim: the core fields plus `status`, because status says more than `state`. No assignees, labels or parent, so no extra preloads or label batching per page.\n\n| | `list` default | `view` default | Flag (`view`) |\n| --- | --- | --- | --- |\n| `status` | yes | yes | |\n| `assignees`, `labels` | | yes | |\n| `milestone`, `start_and_due_date`, `health_status`, `description` | | yes | |\n| `hierarchy` | | parent and `children_count` | `--children` adds the children list |\n| `linked_items` | | counts and `blocked` | `--linked` adds the linked items |\n| `agent_plan` | never (one item per request) | | `--workplan` |\n| comments | | | `--comments`, `--system-logs`, `--page`, `--per-page` (same as `issue view`) |\n\nFlags name data, not API concepts. Which API glab uses stays an implementation detail.\n\n## Tasks\n\n- [ ] `view`: switch to the `features` shape and separate the `view` and `list` types. Detect per instance whether to select GraphQL `features` or `widgets` (instances before 18.9 have no `features`, `widgets` is removed in 20.0). The output shape is the same either way\n- [ ] `view`: `--children` and `--linked`\n- [ ] `view`: `--workplan` (https://gitlab.com/gitlab-org/cli/-/work_items/8828)\n- [ ] `list`: adopt the shape and add `status` to the default\n- [ ] Update the glab skill references once the shape ships\n\n## Out of scope\n\n- Writing features from glab.\n- Moving `work-items` to REST (https://gitlab.com/groups/gitlab-org/-/work_items/23916).\n\n## Links\n\n- https://gitlab.com/gitlab-org/cli/-/merge_requests/4456 (adds `work-items view`, design discussion)\n- https://gitlab.com/gitlab-org/cli/-/work_items/8828 (agent plan in `view`)\n- https://gitlab.com/gitlab-org/cli/-/work_items/8588 (REST feature names)\n- https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275547 (`widgets` deprecation)",
+      "title": "Show link URL in help text when hyperlinks are disabled",
+      "body": "## Problem\n\nWhen hyperlinks are off, `IOStreams.Hyperlink` returns only the display text and drops the URL (`internal/iostreams/iostreams.go`). `text.ConvertMarkdownLinks` uses it to render `[text](url)` links in `Long` and `Example` help text (`cmd/glab/main.go`).\n\nHyperlinks are off when:\n\n- Output is piped or sent to a pager.\n- `display_hyperlinks` is `never`.\n- `display_hyperlinks` is `auto` and the terminal is not a TTY.\n\nIn these cases, a reader of `glab <command> --help` sees only the link text, with no way to reach the page. This includes agents and scripts that read `--help` output. For example, `glab job artifact --help` shows `see troubleshooting.` with nothing to follow.\n\n## Proposal\n\nWhen hyperlinks are off, render help-text links as `displayText (url)` instead of `displayText`.\n\nScope the fallback to help text. Other commands, such as list commands, also call `IOStreams.Hyperlink`, and adding `(url)` there would clutter their output. For example, apply the fallback where `text.ConvertMarkdownLinks` converts `Long` and `Example` in `cmd/glab/main.go`, rather than changing `Hyperlink` for every caller.\n\nThis fixes every command that uses a Markdown link in its help text. Commands no longer need to write bare URLs, as in `deploy-token create` and https://gitlab.com/gitlab-org/cli/-/merge_requests/4702. Skip the suffix when the display text already equals the URL.\n\n## References\n\n- https://gitlab.com/gitlab-org/cli/-/merge_requests/4702#note_4474289041",
       "state": "open",
       "stateRaw": "opened",
       "isDraft": false,
       "assignees": [],
       "reviewers": [],
-      "lastActivityAt": "2026-12-07T12:18:48.106Z",
+      "lastActivityAt": "<now>",
       "author": {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "login": "msaleiko",
-        "id": "12977570",
-        "name": "Marc Saleiko",
-        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/12977570/avatar.png?v=1796657371",
-        "url": "https://gitlab.com/msaleiko",
+        "login": "lyspin",
+        "id": "15455058",
+        "name": "Lysanne Pinto",
+        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/15455058/avatar.png?v=1797270223",
+        "url": "https://gitlab.com/lyspin",
         "isBotHint": false
       },
-      "url": "https://gitlab.com/gitlab-org/cli/-/work_items/8836",
-      "createdAt": "2026-12-04T15:27:03.564Z",
-      "updatedAt": "2026-12-07T12:18:48.106Z",
+      "url": "https://gitlab.com/gitlab-org/cli/-/work_items/8874",
+      "createdAt": "2026-12-14T18:31:54.690Z",
+      "updatedAt": "<now>",
       "labels": [
         {
-          "name": "Category:Team Planning"
+          "name": "automation:quick-win"
         },
         {
           "name": "automation:quick-win-judged"
         },
         {
+          "name": "devops::ai clients"
+        },
+        {
+          "name": "group::developer clients"
+        },
+        {
+          "name": "quick win"
+        },
+        {
+          "name": "section::ai"
+        },
+        {
+          "name": "type::feature"
+        }
+      ],
+      "commentCount": 3,
+      "reactions": {
+        "total": 0,
+        "counts": {}
+      }
+    },
+    {
+      "ref": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "repo": {
+          "forge": "gitlab",
+          "instance": "gitlab.com",
+          "owner": "gitlab-org",
+          "name": "cli"
+        },
+        "kind": "issue",
+        "number": "8694",
+        "externalId": "208413700"
+      },
+      "kind": "issue",
+      "title": "Duo CLI takes multiple failed round trips (including a red-herring auth check) to resolve a group-level work item URL",
+      "body": "## Summary\nWhen asked to look up a **group-level** work item (e.g. an epic/work item under `gitlab-org` as a group, not a project), GitLab Duo CLI took multiple failed API round trips guessing at the wrong endpoint/query shape before landing on the correct one. An unrelated `glab auth status` check was inserted in the middle of this, which added a round trip but didn't contribute to the fix — authentication was never the actual problem.\n\n## Environment\n- Tool: GitLab Duo CLI (`glab duo cli`)\n- Task: \"Can you summarize these issues?\" with three `https://gitlab.com/groups/gitlab-org/-/work_items/...` URLs\n\n## Steps to reproduce / Evidence\nActual transcript for one of the three URLs (`.../groups/gitlab-org/-/work_items/22955`):\n\n1. `glab api \"groups/gitlab-org/work_items/22955\"` → `{\"error\":\"404 Not Found\"}` (this REST path doesn't exist for a group-level work item)\n2. Internal `gitlab_api_get` tool call to the same REST path (`/api/v4/groups/gitlab-org/work_items/22955`) → same failure\n3. GraphQL query using `workItem(id: \"gid://gitlab/WorkItem/22955\")` (a bare global-ID lookup) → `\"resource that you are attempting to access does not exist or you don't have permission...\"` — wrong query shape for a group-scoped work item\n4. `glab auth status` → confirms `✓ Logged in to gitlab.com as odupre (keyring)` — authentication was fine the entire time; this command added a round trip without resolving anything\n5. GraphQL query restructured as `group(fullPath: \"gitlab-org\") { workItem(iid: \"22955\") { ... } }` → this is the correct shape and (implicitly) succeeds\n\n## Expected behavior\nGiven a `gitlab.com/groups/<group>/-/work_items/<iid>` URL, the CLI should recognize this is a group-scoped work item and go straight to the correct GraphQL query shape (`group(fullPath) { workItem(iid) }`), without first trying a nonexistent REST endpoint and an ID-based GraphQL query that only applies to a different resolution path.\n\n## Actual behavior\nThe CLI needed 4 failed/wasted round trips (2 wrong-shape API attempts, 1 misdiagnosis detour into an auth check, then 1 more attempt) before succeeding on the 5th call with the correct query. None of the failures were caused by an actual auth problem, and the `auth status` check didn't contribute to the eventual fix — it was an unproductive diagnostic detour triggered by the earlier errors' ambiguous wording (\"don't have permission\").\n\n```shell\n> Can you summarize these issues?\n  * https://gitlab.com/groups/gitlab-org/-/work_items/22955\n  * https://gitlab.com/groups/gitlab-org/-/work_items/20707\n  * https://gitlab.com/groups/gitlab-org/-/work_items/22590\n\n┃ → Read /Users/odupre/.gitlab/duo/skills/cli-bundled/use-glab/SKILL.md\n\n┃ Run command\n┃ $ glab api \"groups/gitlab-org/work_items/22955\" 2>/dev/null || echo \"FAILED\"\n┃   Exit code: 0\n┃   {\"error\":\"404 Not Found\"}FAILED\n\n┃ gitlab_api_get\n┃   Input:\n┃   {\n┃     \"endpoint\": \"/api/v4/groups/gitlab-org/work_items/22955\"\n┃   }\n┃   Output:\n┃   An error occurred when executing the tool: Making GitLab API request: /api/v4/groups/gitlab-org/work_items/22955\n\n┃ Run command\n┃ $ glab api \"graphql\" -f query=' {   workItem(id: \"gid://gitlab/WorkItem/22955\") {     title     description     state     workItemType { name }     widgets {       ... on WorkItemWidgetDescription { description\n┃  }     }   } } ' 2>&1 | head -100\n┃   Exit code: 0\n┃   {\"errors\":[{\"message\":\"The resource that you are attempting to access does not exist or you don't have permission to ...\n┃   (truncated)\n\n┃ Run command\n┃ $ glab auth status 2>&1\n┃   Exit code: 0\n┃   gitlab.com\n┃     ✓ Logged in to gitlab.com as odupre (keyring)\n┃     ✓ Git operations for gitlab.com configured to use ssh protocol.\n┃     ✓ API calls for gitlab.com are made over https protocol.\n┃   (truncated)\n\n┃ Run command?\n┃ $ glab api \"graphql\" -f query=' {   group(fullPath: \"gitlab-org\") {     workItem(iid: \"22955\") {       title       state       workItemType { name }       description       widgets {         ... on\n┃ WorkItemWidgetDescription { description }       }     }   } } ' 2>&1 | head -200\n```\n\n## Impact\nEach of these round trips is a real API call and a real delay; for a task involving multiple group-level work items (three in this case), the wasted attempts multiply. It also suggests the CLI doesn't have a clear internal mapping from a `groups/.../work_items/<iid>` URL pattern to the correct GraphQL resolution path, and falls back to trial-and-error, including chasing a red herring (auth) based on ambiguous GraphQL error wording rather than the actual cause.\n\n## Suggested improvement\nRecognize the `groups/<path>/-/work_items/<iid>` URL shape upfront and route directly to `group(fullPath: \"<path>\") { workItem(iid: \"<iid>\") { ... } }`, skipping the REST attempt and the ID-based GraphQL lookup that don't apply to this resource type.",
+      "state": "open",
+      "stateRaw": "opened",
+      "isDraft": false,
+      "assignees": [],
+      "reviewers": [],
+      "lastActivityAt": "2026-12-14T11:25:26.033Z",
+      "author": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "login": "odupre",
+        "id": "14509426",
+        "name": "Olivier Dupré",
+        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/14509426/avatar.png?v=1797276263",
+        "url": "https://gitlab.com/odupre",
+        "isBotHint": false
+      },
+      "url": "https://gitlab.com/gitlab-org/cli/-/work_items/8694",
+      "createdAt": "2026-09-21T16:48:27.875Z",
+      "updatedAt": "2026-12-14T11:25:26.033Z",
+      "labels": [
+        {
+          "name": "automation:ml"
+        },
+        {
+          "name": "backend"
+        },
+        {
           "name": "category:gitlab cli"
         },
         {
-          "name": "devops::plan"
+          "name": "devops::ai clients"
         },
         {
-          "name": "feature::enhancement"
+          "name": "group::developer clients"
         },
         {
-          "name": "group::work items"
+          "name": "section::ai"
         },
         {
-          "name": "section::dev"
+          "name": "severity::4"
         },
         {
           "name": "type::feature"
         },
         {
-          "name": "workflow::planning breakdown"
+          "name": "workflow::scheduling"
         }
       ],
       "commentCount": 3,
       "milestone": {
-        "id": "7324679",
-        "title": "19.8",
+        "id": "7324674",
+        "title": "19.7",
         "state": "open",
         "description": "",
-        "dueOn": "2027-01-08T00:00:00.000Z",
-        "url": "https://gitlab.com/groups/gitlab-org/-/milestones/146"
+        "dueOn": "2026-12-11T00:00:00.000Z",
+        "url": "https://gitlab.com/groups/gitlab-org/-/milestones/145"
       },
       "reactions": {
         "total": 0,
@@ -90,12 +155,12 @@
           "name": "cli"
         },
         "kind": "issue",
-        "number": "8805",
-        "externalId": "211860621"
+        "number": "8710",
+        "externalId": "208852244"
       },
       "kind": "issue",
-      "title": "Follow-up from \"fix(config): stop repository-local config choosing programs glab runs\"",
-      "body": "The following discussion from !4552 should be addressed:\n\n- [ ] @viktomas started a [discussion](https://gitlab.com/gitlab-org/cli/-/merge_requests/4552#note_4319488440): \n\n    > :robot: AI-generated\n    > \n    > **[P3] `RunsProgram` duplicates `GlobalOnly`**\n    > \n    > The two flags do exactly the same thing: `GetWithSource` skips the local file and `config set` routes the key to the global file. The only difference is the stderr message. `GlobalOnly` already covers keys that name a program glab runs (`duo_cli_binary_path`, `orbit_cli_binary_path`, `minder_cli_binary_path`), so the new flag doesn't draw a clear line. A key can also set both flags, and then the \"managed by glab\" message silently wins. You could set `GlobalOnly: true` on `editor`, `browser` and `glab_pager`, widen its doc comment to cover both reasons, and use one neutral message such as \"`%s` is always stored in the global configuration\". That removes the second set, `IsRunsProgramKey`, the `keyNames` refactor and the `switch`, and the existing `Test_IsGlobalOnlyKey` schema loop would then cover these keys too. Not a blocker.",
+      "title": "glab telemetry sends properties that GitLab instances older than 19.4 reject, causing an InvalidPropertyError flood",
+      "body": "### Summary\n\nglab sends `additional_properties` with its usage event (`POST /api/v4/usage_data/track_event`) that only GitLab 19.4+ recognises. Older self-managed instances log a `Gitlab::Tracking::EventValidator::InvalidPropertyError` for each unknown property, so every glab command produces several exceptions. Commands still work, but the instance's error tracking gets flooded.\n\n### Customer impact\n\nA large self-managed Ultimate customer on **18.11** started seeing this in October 2026. The exception volume has been climbing steeply since, and they asked how to stop it.\n\n- The instance has no admin setting to reject or silence these events.\n- The only workaround is on the client: turn telemetry off on every developer machine and CI image (`GLAB_SEND_TELEMETRY=false` or `glab config set telemetry false --global`). This is hard to roll out across a large engineering org, and GitLab loses their usage data.\n- Upgrading to 19.5+ fixes it, but customers can't always upgrade quickly. This customer is mid-way through a multi-version upgrade.\n\n### Steps to reproduce\n\nRun any glab v1.117+ command with telemetry on against an instance older than 19.4, then check the instance logs for `InvalidPropertyError` on `POST /api/:version/usage_data/track_event`.\n\n### What is the current _bug_ behavior?\n\nglab sends the same telemetry properties to every instance, whatever its version. Older instances reject the unknown properties and log an exception for each one.\n\n### What is the expected _correct_ behavior?\n\nglab should only send telemetry properties that the target instance supports, so older instances don't log errors.",
       "state": "open",
       "stateRaw": "opened",
       "isDraft": false,
@@ -106,47 +171,68 @@
           "login": "jay_mccure",
           "id": "11809982",
           "name": "Jay McCure",
-          "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1796622614",
+          "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1797236859",
           "url": "https://gitlab.com/jay_mccure",
           "isBotHint": false
         }
       ],
       "reviewers": [],
-      "lastActivityAt": "2026-12-07T04:25:22.000Z",
+      "lastActivityAt": "2026-12-14T08:02:00.339Z",
       "author": {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "login": "jay_mccure",
-        "id": "11809982",
-        "name": "Jay McCure",
-        "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1796622614",
-        "url": "https://gitlab.com/jay_mccure",
+        "login": "melkhedel",
+        "id": "40861987",
+        "name": "Muhammad ElKhedel",
+        "avatarUrl": "https://secure.gravatar.com/avatar/f5bc01a29172437d0bea271aa8cc0a0de742bd4bf7a2e29dd57602bc1fbe2e8f?s=80&d=identicon",
+        "url": "https://gitlab.com/melkhedel",
         "isBotHint": false
       },
-      "url": "https://gitlab.com/gitlab-org/cli/-/work_items/8805",
-      "createdAt": "2026-11-25T09:51:10.564Z",
-      "updatedAt": "2026-12-07T04:25:22.000Z",
+      "url": "https://gitlab.com/gitlab-org/cli/-/work_items/8710",
+      "createdAt": "2026-11-02T15:00:12.691Z",
+      "updatedAt": "2026-12-14T08:02:00.339Z",
       "labels": [
         {
+          "name": "Deliverable"
+        },
+        {
           "name": "automation:ml"
+        },
+        {
+          "name": "automation:quick-win-judged"
         },
         {
           "name": "backend"
         },
         {
-          "name": "built-with-sf"
+          "name": "bug"
         },
         {
-          "name": "maintenance::refactor"
+          "name": "bug::functional"
         },
         {
-          "name": "type::maintenance"
+          "name": "category:gitlab cli"
         },
         {
-          "name": "workflow::in review"
+          "name": "devops::ai clients"
+        },
+        {
+          "name": "group::developer clients"
+        },
+        {
+          "name": "section::ai"
+        },
+        {
+          "name": "suppress-contributor-links"
+        },
+        {
+          "name": "type::bug"
+        },
+        {
+          "name": "workflow::in dev"
         }
       ],
-      "commentCount": 9,
+      "commentCount": 3,
       "milestone": {
         "id": "7324674",
         "title": "19.7",
@@ -156,108 +242,20 @@
         "url": "https://gitlab.com/groups/gitlab-org/-/milestones/145"
       },
       "reactions": {
-        "total": 1,
-        "counts": {
-          "+1": 1
-        }
-      }
-    },
-    {
-      "ref": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "repo": {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "owner": "gitlab-org",
-          "name": "cli"
-        },
-        "kind": "issue",
-        "number": "8080",
-        "externalId": "178216226"
-      },
-      "kind": "issue",
-      "title": "Add merge_after to gl mr create/update",
-      "body": "<!---\nPlease read this!\n\nBefore opening a new issue, make sure to search for keywords in the issues\nfiltered by the \"feature\" label:\n\n - https://gitlab.com/gitlab-org/cli/-/issues/?label_name%5B%5D=type%3A%3Afeature\n\nand verify the issue you're about to submit isn't a duplicate.\n--->\n\n### Problem to solve\n\n- Be on-par with API and UI.\n- Merge-after is especially useful for automated merges, which glab would be used for.\n\n### Proposal\n\nglab mr create/update does not support the merge_after flag (https://docs.gitlab.com/api/merge_requests/#create-mr).\n\n### Further details\n\n<!--Include examples, use cases, benefits, goals, or any other details that will help us understand the problem better.-->\n\n### Links / references\n\nhttps://gitlab.com/gitlab-org/gitlab/-/issues/510992\n\n<!-- implementation plan added during 2026-09 backlog triage -->\n\n## Implementation plan\n\n> **Note:** This plan was drafted during an AI-assisted triage of the backlog and has not been validated by a maintainer. Treat it as a starting point: file paths, line numbers, and the approach may need adjusting.\n\nThe REST API accepts `merge_after` on both Create MR and Update MR since GitLab 17.8, but `client-go` v3.13.0 does not model it in the option structs glab passes, so the first step is upstream.\n\n1. **Add the field upstream in `client-go`.** In `gitlab.com/gitlab-org/api/client-go`, add `MergeAfter *time.Time` with the tags `url:\"merge_after,omitempty\" json:\"merge_after,omitempty\"` to both `CreateMergeRequestOptions` and `UpdateMergeRequestOptions` in `merge_requests.go`. `ListIssuesOptions` in `issues.go` is the tag pattern to copy. Once that release is out, bump `gitlab.com/gitlab-org/api/client-go/v3` in glab's `go.mod` and run `go mod vendor`.\n2. **Add the flag to `glab mr create`.** In `internal/commands/mr/create/mr_create.go`, add a `mergeAfter time.Time` field to `options`, register the flag next to the other create flags with `mrCreateCmd.Flags().TimeVar(&opts.mergeAfter, \"merge-after\", time.Time{}, []string{time.RFC3339}, \"...\")`, copying the pattern at `internal/commands/mr/list/mr_list.go:144`, and set `mrCreateOpts.MergeAfter` in `run` (the struct is built at `mr_create.go:376`) only when `cmd.Flags().Changed(\"merge-after\")` is true. `TimeVar` handles parsing and the invalid-format error, so no hand-rolled `time.Parse` is needed.\n3. **Add the flag to `glab mr update`.** Same flag registration in `internal/commands/mr/update/mr_update.go` near the other flag definitions, and set `l.MergeAfter` on the `gitlab.UpdateMergeRequestOptions` built at `mr_update.go:130`, guarded on `Changed(\"merge-after\")`. Add the value to the action list the command prints so the output reports what changed.\n4. **Tests.** Extend `internal/commands/mr/create/mr_create_test.go` and `internal/commands/mr/update/mr_update_test.go`. Use the existing `cmdtest` setup in those files and assert on the request body the `httpmock` stub receives, so the test proves `merge_after` reaches the API, plus one case asserting the error message for a non-RFC3339 value.\n5. **Docs.** Run `make gen-docs` and commit the regenerated `docs/source/mr/create.md` and `docs/source/mr/update.md` in the same commit. Do not edit those files by hand.\n\nPrior attempt: merge request !2767 added the flag by hand-rolling `CreateMR`/`UpdateMRWithMergeAfter` wrappers in `internal/api/merge_request.go` to work around the missing `client-go` field. That MR was closed as stale. Fixing `client-go` first avoids the duplicate API layer.",
-      "state": "closed",
-      "stateRaw": "closed",
-      "isDraft": false,
-      "assignees": [
-        {
-          "forge": "gitlab",
-          "instance": "gitlab.com",
-          "login": "shubhmehta942",
-          "id": "44418489",
-          "name": "Shubh Mehta",
-          "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/44418489/avatar.png?v=1796656105",
-          "url": "https://gitlab.com/shubhmehta942",
-          "isBotHint": false
-        }
-      ],
-      "reviewers": [],
-      "lastActivityAt": "2026-12-07T02:26:02.437Z",
-      "author": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "login": "zagy",
-        "id": "601090",
-        "name": "Christian Zagrodnick",
-        "avatarUrl": "https://secure.gravatar.com/avatar/eebf419847dcde335ee2564b6292626a48a5702c6e2271d12da248b932bb2577?s=80&d=identicon",
-        "url": "https://gitlab.com/zagy",
-        "isBotHint": false
-      },
-      "url": "https://gitlab.com/gitlab-org/cli/-/work_items/8080",
-      "createdAt": "2025-12-05T06:57:31.008Z",
-      "updatedAt": "2026-12-07T02:26:02.437Z",
-      "closedAt": "2026-12-07T02:26:01.491Z",
-      "labels": [
-        {
-          "name": "automation:ml"
-        },
-        {
-          "name": "backend"
-        },
-        {
-          "name": "category:code review workflow"
-        },
-        {
-          "name": "category:gitlab cli"
-        },
-        {
-          "name": "devops::ai clients"
-        },
-        {
-          "name": "feature::addition"
-        },
-        {
-          "name": "group::developer clients"
-        },
-        {
-          "name": "section::ai"
-        },
-        {
-          "name": "type::feature"
-        },
-        {
-          "name": "workflow::complete"
-        }
-      ],
-      "commentCount": 8,
-      "reactions": {
         "total": 0,
         "counts": {}
       }
     }
   ],
-  "total": 725,
+  "total": 735,
   "cursor": {
     "nextUrl": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/issues?id=gitlab-org%2Fcli&in=title%2Cdescription&order_by=updated_at&page=2&per_page=3&search=fix&sort=desc&state=all&with_labels_details=false",
-    "etag": "W/\"b730a22055f78af35a81790b63d20206\"",
+    "etag": "W/\"3e435cf239940fcf8aed908d0e4f1c6b\"",
     "token": "0:"
   },
   "rateLimit": {
     "limit": 100,
-    "remaining": 98,
+    "remaining": 4,
     "resetAt": "<now>",
     "resource": "burst_traffic_per_user_free_plan"
   }

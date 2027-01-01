@@ -9,18 +9,18 @@
     "body": {
       "name": "main",
       "commit": {
-        "id": "9cf7d40f729c96489e0257bee815d55c705b76974135ee5db14d6feefb95b773",
-        "message": "feat: add gt skill to install agent skills from repositories (preview) (#59)\n\nCo-authored-by: Lunny Xiao <redacted@example.invalid>\n",
-        "url": "https://gitea.com/gitea/cli/commit/9cf7d40f729c96489e0257bee815d55c705b76974135ee5db14d6feefb95b773",
+        "id": "f52696a5930f6469d50f4078ec0253394857c4290e3c6c41c5d572d92ff6db71",
+        "message": "enhance: add --all to auth setup-git (#144)\n\n`gt auth setup-git` configures one instance per run, so users with several Gitea instances repeat it for each. `--all` configures every stored instance whose active account has a token, and skips the rest with a warning. It cannot be combined with `--host` or `--user`.\n\nAssisted-by: Codet:unknown\nReviewed-on: https://gitea.com/gitea/cli/pulls/144\nReviewed-by: bircni <redacted@example.invalid>\n",
+        "url": "https://gitea.com/gitea/cli/commit/f52696a5930f6469d50f4078ec0253394857c4290e3c6c41c5d572d92ff6db71",
         "author": {
           "name": "Lunny Xiao",
           "email": "redacted@example.invalid",
           "username": "lunny"
         },
         "committer": {
-          "name": "bircni",
+          "name": "Lunny Xiao",
           "email": "redacted@example.invalid",
-          "username": "bircni"
+          "username": "lunny"
         },
         "verification": {
           "verified": false,
@@ -29,7 +29,7 @@
           "signer": null,
           "payload": ""
         },
-        "timestamp": "2026-11-30T18:55:16Z",
+        "timestamp": "2026-12-12T04:33:44Z",
         "added": null,
         "removed": null,
         "modified": null

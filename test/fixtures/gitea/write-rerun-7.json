@@ -1,0 +1,15 @@
+{
+  "handAuthored": true,
+  "request": {
+    "method": "POST",
+    "url": "https://gitea.com/api/v1/repos/acme/widgets/actions/runs/7/rerun"
+  },
+  "response": {
+    "status": 201,
+    "headers": {},
+    "body": {
+      "id": 7,
+      "status": "queued"
+    }
+  }
+}

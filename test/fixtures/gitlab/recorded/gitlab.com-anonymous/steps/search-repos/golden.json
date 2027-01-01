@@ -4,71 +4,70 @@
       "ref": {
         "forge": "gitlab",
         "instance": "gitlab.com",
-        "owner": "rachel.green.r",
-        "name": "ecoscan-4406244-deletion_scheduled-89991404",
-        "externalId": "89991404"
+        "owner": "marcelopm240",
+        "name": "Ciclistas_Hopper",
+        "externalId": "90316496"
       },
-      "description": "A book about using CMake for your projects: [website](https://CLIUtils.gitlab.io/modern-cmake)",
-      "defaultBranch": "master",
-      "visibility": "public",
-      "visibilityRaw": "public",
-      "isFork": false,
-      "isArchived": false,
-      "topics": [],
-      "url": "https://gitlab.com/rachel.green.r/ecoscan-4406244-deletion_scheduled-89991404",
-      "cloneUrls": {
-        "https": "https://gitlab.com/rachel.green.r/ecoscan-4406244-deletion_scheduled-89991404.git",
-        "ssh": "git@gitlab.com:rachel.green.r/ecoscan-4406244-deletion_scheduled-89991404.git"
-      },
-      "createdAt": "<now>",
-      "updatedAt": "<now>",
-      "stars": 0,
-      "forks": 0
-    },
-    {
-      "ref": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "owner": "rachel.green.r",
-        "name": "ecoscan-6922885-deletion_scheduled-89991000",
-        "externalId": "89991000"
-      },
-      "description": "An unofficial FOSS client to Google Play.",
-      "defaultBranch": "master",
-      "visibility": "public",
-      "visibilityRaw": "public",
-      "isFork": false,
-      "isArchived": false,
-      "topics": [],
-      "url": "https://gitlab.com/rachel.green.r/ecoscan-6922885-deletion_scheduled-89991000",
-      "cloneUrls": {
-        "https": "https://gitlab.com/rachel.green.r/ecoscan-6922885-deletion_scheduled-89991000.git",
-        "ssh": "git@gitlab.com:rachel.green.r/ecoscan-6922885-deletion_scheduled-89991000.git"
-      },
-      "createdAt": "<now>",
-      "updatedAt": "<now>",
-      "stars": 0,
-      "forks": 0
-    },
-    {
-      "ref": {
-        "forge": "gitlab",
-        "instance": "gitlab.com",
-        "owner": "chandler.bing",
-        "name": "ecoscan-2402567-deletion_scheduled-89990857",
-        "externalId": "89990857"
-      },
-      "description": "Wallabag client for Kobo readers. Downloads unread articles as individual EPUB files.",
       "defaultBranch": "main",
       "visibility": "public",
       "visibilityRaw": "public",
       "isFork": false,
       "isArchived": false,
       "topics": [],
-      "url": "https://gitlab.com/chandler.bing/ecoscan-2402567-deletion_scheduled-89990857",
+      "url": "https://gitlab.com/marcelopm240/Ciclistas_Hopper",
       "cloneUrls": {
-        "https": "https://gitlab.com/chandler.bing/ecoscan-2402567-deletion_scheduled-89990857.git",
-        "ssh": "git@gitlab.com:chandler.bing/ecoscan-2402567-deletion_scheduled-89990857.git"
+        "https": "https://gitlab.com/marcelopm240/Ciclistas_Hopper.git",
+        "ssh": "git@gitlab.com:marcelopm240/Ciclistas_Hopper.git"
+      },
+      "createdAt": "<now>",
+      "updatedAt": "<now>",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "ref": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "owner": "tehnate",
+        "name": "npu-king",
+        "externalId": "90316101"
+      },
+      "description": "Android NPU compute client — standalone device probe or worker for a BatchDaddy tracker.",
+      "defaultBranch": "master",
+      "visibility": "public",
+      "visibilityRaw": "public",
+      "isFork": false,
+      "isArchived": false,
+      "topics": [],
+      "url": "https://gitlab.com/tehnate/npu-king",
+      "cloneUrls": {
+        "https": "https://gitlab.com/tehnate/npu-king.git",
+        "ssh": "git@gitlab.com:tehnate/npu-king.git"
+      },
+      "createdAt": "<now>",
+      "updatedAt": "<now>",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "ref": {
+        "forge": "gitlab",
+        "instance": "gitlab.com",
+        "owner": "tehnate",
+        "name": "EmailTheCode",
+        "externalId": "90316097"
+      },
+      "description": "Self-hosted, Resend-shaped transactional email API and Node.js client",
+      "defaultBranch": "main",
+      "visibility": "public",
+      "visibilityRaw": "public",
+      "isFork": false,
+      "isArchived": false,
+      "topics": [],
+      "url": "https://gitlab.com/tehnate/EmailTheCode",
+      "cloneUrls": {
+        "https": "https://gitlab.com/tehnate/EmailTheCode.git",
+        "ssh": "git@gitlab.com:tehnate/EmailTheCode.git"
       },
       "createdAt": "<now>",
       "updatedAt": "<now>",
@@ -78,9 +77,9 @@
   ],
   "cursor": {
     "nextUrl": "https://gitlab.com/api/v4/projects?imported=false&include_hidden=false&membership=false&order_by=created_at&owned=false&page=2&per_page=3&repository_checksum_failed=false&search=cli&simple=false&sort=desc&starred=false&statistics=false&wiki_checksum_failed=false&with_custom_attributes=false&with_issues_enabled=false&with_merge_requests_enabled=false",
-    "etag": "W/\"308abbbdf732409af1d241c391b304a3\""
+    "etag": "W/\"8cce650b969a89f769487cbdb113e7b1\""
   },
-  "etag": "W/\"308abbbdf732409af1d241c391b304a3\"",
+  "etag": "W/\"8cce650b969a89f769487cbdb113e7b1\"",
   "rateLimit": {
     "limit": 500,
     "remaining": 428,

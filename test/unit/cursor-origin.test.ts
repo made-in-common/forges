@@ -1,9 +1,11 @@
 import type { ResolvedThreadRef } from '../../src/model.ts'
 import type { Fixture } from '../../src/testing/index.ts'
+import { generateKeyPairSync } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { cursorOrigin } from '../../src/cursor-origin/index.ts'
 import { UnsupportedOperationError } from '../../src/errors.ts'
+import { abortable } from '../../src/fetch.ts'
 import { contracts, WEBHOOK_SECRET } from '../contract/providers.ts'
 import { fixtureDirectory, fixtureFetch } from '../utils/fixtures.ts'
 
@@ -82,6 +84,124 @@ describe('cursor origin app', () => {
     expect(forge.can('repos.list')).toBe(false)
     expect(installation.can('repos.get')).toBe(true)
     expect(installation.can('repos.list')).toBe(true)
+  })
+
+  describe('installation token exchange', () => {
+    const { privateKey } = generateKeyPairSync('ed25519', {
+      publicKeyEncoding: { type: 'spki', format: 'pem' },
+      privateKeyEncoding: { type: 'pkcs8', format: 'pem' },
+    })
+    const auth = { type: 'app', appId: 'app_1', privateKey } as const
+    const issue = (lifetime = 300_000) => Response.json({
+      token: 'installation-token',
+      expiresAt: new Date(Date.now() + lifetime).toISOString(),
+    })
+
+    it('shares one exchange between concurrent requests', async () => {
+      const { fetch: replay, calls } = fixtureFetch('cursor-origin')
+      const exchange = vi.fn(() => issue())
+      const forge = cursorOrigin({
+        auth: { ...auth, installationId: 'i_1' },
+        fetch: async (input, init) => String(input).endsWith('/access_tokens')
+          ? exchange()
+          : replay(input, init),
+      })
+
+      await Promise.all(Array.from({ length: 20 }, () => forge.repos.get(repo)))
+
+      expect(exchange).toHaveBeenCalledTimes(1)
+      expect(calls.map(call => call.authorization)).toEqual(Array.from({ length: 20 }).fill('Bearer installation-token'))
+    })
+
+    it('exchanges a token for each installation', async () => {
+      const urls: string[] = []
+      const forge = cursorOrigin({
+        auth,
+        fetch: async (input) => {
+          urls.push(new URL(String(input)).pathname)
+          return issue()
+        },
+      })
+
+      await Promise.all([
+        forge.installations.token('i_1'),
+        forge.installations.token('i_2'),
+      ])
+
+      expect(urls.sort()).toEqual([
+        '/v1/origin/app/installations/i_1/access_tokens',
+        '/v1/origin/app/installations/i_2/access_tokens',
+      ])
+    })
+
+    it('does not start an exchange for an already-aborted caller', async () => {
+      const importKey = vi.spyOn(crypto.subtle, 'importKey')
+      const forge = cursorOrigin({
+        auth,
+        fetch: async () => issue(),
+      })
+      const reason = new Error('cancelled')
+
+      try {
+        await expect(forge.installations.token('i_1', {
+          signal: AbortSignal.abort(reason),
+        })).rejects.toBe(reason)
+
+        expect(importKey).not.toHaveBeenCalled()
+      }
+      finally {
+        importKey.mockRestore()
+      }
+    })
+
+    it('aborts one caller without cancelling the shared exchange', async () => {
+      const started = Promise.withResolvers<void>()
+      const pending = Promise.withResolvers<void>()
+      const fetch = vi.fn(async (_input: unknown, init?: RequestInit) => {
+        started.resolve()
+        await abortable(pending.promise, init?.signal ?? undefined)
+        return issue()
+      })
+      const forge = cursorOrigin({ auth, fetch })
+      const controller = new AbortController()
+      const reason = new Error('cancelled')
+      const first = expect(forge.installations.token('i_1', { signal: controller.signal })).rejects.toBe(reason)
+      const second = forge.installations.token('i_1')
+
+      await started.promise
+      controller.abort(reason)
+      await first
+      pending.resolve()
+
+      await expect(second).resolves.toMatchObject({ token: 'installation-token' })
+      await expect(forge.installations.token('i_1')).resolves.toMatchObject({ token: 'installation-token' })
+      expect(fetch).toHaveBeenCalledTimes(1)
+    })
+
+    it('exchanges again for a token about to expire', async () => {
+      const fetch = vi.fn(async () => issue(30_000))
+      const forge = cursorOrigin({ auth, fetch })
+
+      await forge.installations.token('i_1')
+      await forge.installations.token('i_1')
+
+      expect(fetch).toHaveBeenCalledTimes(2)
+    })
+
+    it('retries a failed shared exchange', async () => {
+      const fetch = vi.fn(async () => issue()).mockResolvedValueOnce(Response.json({ message: 'Unavailable' }, { status: 500 }))
+      const forge = cursorOrigin({ auth, fetch })
+
+      const results = await Promise.allSettled([
+        forge.installations.token('i_1'),
+        forge.installations.token('i_1'),
+      ])
+
+      expect(results.map(result => result.status)).toEqual(['rejected', 'rejected'])
+      expect(fetch).toHaveBeenCalledTimes(1)
+      await expect(forge.installations.token('i_1')).resolves.toMatchObject({ token: 'installation-token' })
+      expect(fetch).toHaveBeenCalledTimes(2)
+    })
   })
 })
 
@@ -217,6 +337,13 @@ describe('cursor origin thread updates', () => {
     })
 
     expect(calls.map(call => `${call.method} ${call.path.replace(/^.*\/pulls\//, '')}`)).toEqual(['PUT 12/labels', 'GET 12'])
+  })
+
+  it('refuses a new base before it changes labels', async () => {
+    const { instance, calls } = serve()
+
+    await expect(instance.threads.update(pull, { base: 'main', labels: [] })).rejects.toThrow(UnsupportedOperationError)
+    expect(calls).toEqual([])
   })
 
   it('refuses assignees before it writes anything', async () => {

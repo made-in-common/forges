@@ -1,19 +1,19 @@
 {
   "items": [
     {
+      "name": "v15.0.13",
+      "sha": "f0789604ee887183495d144f2792102c80bcf5ef"
+    },
+    {
+      "name": "v17.0.3",
+      "sha": "7dece448dc40635c5cd94757a811092ce8631009"
+    },
+    {
       "name": "v17.0.2",
       "sha": "eea4b0052f24f5ee986b46c00ebf30bdbbf654cb"
-    },
-    {
-      "name": "v15.0.12",
-      "sha": "94c6cd65f5c25043e5c9fdb9328d1b8d3f89941a"
-    },
-    {
-      "name": "v17.0.1",
-      "sha": "363f3dc30beef902b187af5a5244ff7af44901e6"
     }
   ],
-  "total": 311,
+  "total": 313,
   "cursor": {
     "nextUrl": "https://codeberg.org/api/v1/repos/forgejo/forgejo/tags?limit=3&page=2"
   },

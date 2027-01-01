@@ -67,7 +67,7 @@ There's no endpoint that lists conversations, so `reviewThreads()` builds them t
 
 The `ci` methods read Forgejo Actions. Runs need Forgejo 12 or later, and jobs and job logs need Forgejo 16. Codeberg runs a current release, so they work there out of the box. For a self-hosted instance, pass `instanceVersion` or call `refreshCapabilities()` first.
 
-Before Forgejo 15, `ci.runs()` filters branches and workflows itself. A page can come back shorter than `perPage`. Forgejo doesn't page a run's jobs, so `ci.jobs()` returns them all in one page. Forgejo has no API to re-run a run's jobs, so `ci.rerunFailed()` isn't available.
+Before Forgejo 15, `ci.runs()` filters branches and workflows itself. A page can come back shorter than `perPage`. Forgejo doesn't page a run's jobs, so `ci.jobs()` returns them all in one page. On Forgejo 17 or later, `ci.rerun()` runs every job again. Forgejo has no API to re-run only failed jobs.
 
 ## Branch rules
 
@@ -239,6 +239,7 @@ A label delivery doesn't say which labels were added or removed. When the set of
 | `ci.jobs` | ✅ | ✅ |
 | `ci.getJob` | emulated | emulated |
 | `ci.log` | ✅ | ✅ |
+| `ci.rerun` | ✅ | ❌ |
 | `ci.rerunFailed` | ❌ | ❌ |
 | `contents.getFile` | ✅ | ✅ |
 | `contents.tree` | ✅ | ✅ |

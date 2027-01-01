@@ -1,30 +1,26 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://api.tangled.org/xrpc/org.tangled.repo.getRepoByRepoDid?repoDid=did%3Aplc%3Axd7njr4qp5dycogp5zjg6rgs"
+    "url": "https://api.tangled.org/xrpc/org.tangled.repo.getRepoByRepoDid?repoDid=did%3Aplc%3At73o44q7fppgagkrevtztyok"
   },
   "response": {
     "status": 200,
     "headers": {},
     "body": {
-      "cid": "bafyreicnpyo3nj6xkzdqq7e4r5smgmbpbfw4kihycentvcvsxlwbypszlm",
+      "cid": "bafyreidwqp7izr2rl2odhtkx3xnzl7gbd2hnvh727dnkpwlyvbdekitpqq",
       "defaultBranch": "main",
-      "knot": "knot.babariviere.com",
-      "uri": "at://did:plc:xd7njr4qp5dycogp5zjg6rgs/org.tangled.repo.manifest/self",
+      "knot": "knot1.tangled.sh",
+      "uri": "at://did:plc:t73o44q7fppgagkrevtztyok/org.tangled.repo.manifest/self",
       "value": {
         "$type": "org.tangled.repo.manifest",
         "contributionPolicy": "anyone",
-        "createdAt": "2026-12-01T20:29:52Z",
+        "createdAt": "2026-10-09T17:02:20.000000Z",
         "declaration": {
-          "name": "pilot",
-          "owner": "did:plc:pa6hwniwfxtdh6ryrrq26kkl"
+          "name": "forges-fixtures",
+          "owner": "did:plc:7qksav5io2s4qfg67pe7iqqk"
         },
-        "source": {
-          "$type": "org.tangled.repo.defs#sourceExternal",
-          "uri": "https://knot1.tangled.sh/did:plc:evucch3obvhb5pl7cmd657uv"
-        },
-        "spindle": "did:web:spindle.babariviere.com",
-        "x-tngl-editor": "did:plc:pa6hwniwfxtdh6ryrrq26kkl"
+        "spindle": "did:web:spindle.tangled.network",
+        "x-tngl-editor": "did:plc:7qksav5io2s4qfg67pe7iqqk"
       }
     }
   }

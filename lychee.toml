@@ -5,6 +5,12 @@
 root_dir = "docs/.output/public"
 fallback_extensions = [ "html" ]
 no_progress = true
+include_fragments = "anchor-only"
+# Reruns within a day skip links that passed. CI persists `.lycheecache` between runs.
+cache = true
+cache_exclude_status = "429, 500.."
+# Likelier not to get blocked by firewalls and such
+method = "head"
 max_retries = 3
 # Some hosts, such as npm.chart.dev, do not answer requests without a browser user agent.
 user_agent = "Mozilla/5.0 (compatible; lychee)"
@@ -17,6 +23,8 @@ exclude = [
   "^https://api\\.bitbucket\\.org/2\\.0$",
   # The Bluesky API root has no page of its own and returns 502 for anonymous requests.
   "^https://public\\.api\\.bsky\\.app/?$",
+  # Redirects anonymous requests to a login page
+  "^https://upstream\\.codes/settings/tokens$",
   # Shell commands in the docs build URLs from variables, such as `$CLOUDFLARE_ARTIFACTS_ACCOUNT_ID`.
   "\\$\\{?[A-Z_]+",
 ]

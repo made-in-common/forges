@@ -1,28 +1,28 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://api.tangled.org/xrpc/org.tangled.repo.getRepoByRepoDid?repoDid=did%3Aplc%3Aj5hmlfdrwkvtxm7cjmu7j2is"
+    "url": "https://api.tangled.org/xrpc/org.tangled.repo.getRepoByRepoDid?repoDid=did%3Aplc%3Ahvpjiwnutiheyy2353helncq"
   },
   "response": {
     "status": 200,
     "headers": {},
     "body": {
-      "cid": "bafyreifre5mcp6gnppyd35b4yvki7ci4yppew3ry5flpgr4il73xocssvi",
-      "defaultBranch": "master",
+      "cid": "bafyreihkzmcr4fsgne47cojjhbdkcfwyrqdywezg7c4qn7w3x6zq2t2w4e",
+      "defaultBranch": "main",
       "knot": "knot1.tangled.sh",
-      "uri": "at://did:plc:j5hmlfdrwkvtxm7cjmu7j2is/org.tangled.repo.manifest/self",
+      "uri": "at://did:plc:hvpjiwnutiheyy2353helncq/org.tangled.repo.manifest/self",
       "value": {
         "$type": "org.tangled.repo.manifest",
         "contributionPolicy": "anyone",
-        "createdAt": "2025-02-23T18:43:18.000000Z",
+        "createdAt": "2026-12-11T23:46:49Z",
         "declaration": {
-          "name": "core",
-          "owner": "did:plc:wshs7t2adsemcrrd4snkeqli"
+          "$type": "org.tangled.repo.manifest#declaration",
+          "name": "sqlkeeper",
+          "owner": "did:plc:cparfwjkkdr42ctu4y4umj7k"
         },
-        "description": "Monorepo for Tangled",
+        "description": "a lorekeeper and gatekeeper for your agentic sql queries",
         "spindle": "did:web:spindle.tangled.network",
-        "website": "https://tangled.org",
-        "x-tngl-editor": "did:plc:wshs7t2adsemcrrd4snkeqli"
+        "x-tngl-editor": "did:plc:cparfwjkkdr42ctu4y4umj7k"
       }
     }
   }

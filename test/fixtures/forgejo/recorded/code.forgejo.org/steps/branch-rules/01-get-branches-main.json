@@ -9,13 +9,13 @@
     "body": {
       "name": "main",
       "commit": {
-        "id": "9de539783766c849062fbe31e62f578ef8e63333",
-        "message": "feat: merge NanoCPUs into job containers (--cpus honored) (#1781)\n\nmergeJobOptions dropped the parsed --cpus value. This PR merges it with\nthe same guard semantics as --memory (a workflow may not exceed a runner\nconfig limit when set).\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1781\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>\n",
-        "url": "https://code.forgejo.org/forgejo/runner/commit/9de539783766c849062fbe31e62f578ef8e63333",
+        "id": "e5c5a19665648550c01eec099e030e2dba4c3a69",
+        "message": "Update go toolchain directive to v1.26.12 [SECURITY] (#1827)\n\nReviewed-on: https://code.forgejo.org/forgejo/runner/pulls/1827\nReviewed-by: Mathieu Fenniak <redacted@example.invalid>\n",
+        "url": "https://code.forgejo.org/forgejo/runner/commit/e5c5a19665648550c01eec099e030e2dba4c3a69",
         "author": {
-          "name": "FricoRico",
+          "name": "Renovate Bot",
           "email": "redacted@example.invalid",
-          "username": "FricoRico"
+          "username": "viceice-bot"
         },
         "committer": {
           "name": "Mathieu Fenniak",
@@ -29,7 +29,7 @@
           "signer": null,
           "payload": ""
         },
-        "timestamp": "2026-12-04T01:58:58Z",
+        "timestamp": "2026-12-12T01:52:34Z",
         "added": null,
         "removed": null,
         "modified": null

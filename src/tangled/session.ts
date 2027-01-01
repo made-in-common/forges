@@ -95,6 +95,8 @@ export function createTangledSession({ options, fetcher, atproto, context }: { o
         fetch: auth.fetch,
         authenticated: true,
         timeout: options.timeout,
+        maxRetryWait: options.maxRetryWait,
+        maxResponseBytes: options.maxResponseBytes,
         context,
       })
       return (await client.json<T>(xrpcUrl(pds, nsid), init)).data

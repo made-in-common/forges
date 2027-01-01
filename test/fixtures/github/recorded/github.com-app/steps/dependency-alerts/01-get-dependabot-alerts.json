@@ -6,11 +6,11 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://api.github.com/repositories/1411702196/dependabot/alerts?per_page=3&after=Y3Vyc29yOnYyOpPPAAABoSBhJADLP_eTX8O09hbPAAAAAc59BMo%3D>; rel=\"next\"",
-      "etag": "W/\"8728f0c90e61b0053e222d923856428e8887d58e835ac8b9c706dcaa1c45e3a7\"",
+      "link": "<https://api.github.com/repositories/1411702196/dependabot/alerts?per_page=3&after=Y3Vyc29yOnYyOpPPAAABoSBhJADLP_a1x82Jiy_PAAAAAc59BMo%3D>; rel=\"next\"",
+      "etag": "W/\"ba561bd8ce0a9e5fa30f264f5c3f3208eb309668eec6d562830d629a2c525e59\"",
       "x-ratelimit-limit": "5000",
-      "x-ratelimit-remaining": "4894",
-      "x-ratelimit-reset": "1796661683",
+      "x-ratelimit-remaining": "4942",
+      "x-ratelimit-reset": "1797286129",
       "x-ratelimit-resource": "core"
     },
     "body": [
@@ -123,8 +123,8 @@
             }
           },
           "epss": {
-            "percentage": 0.03067,
-            "percentile": 0.87983
+            "percentage": 0.0139,
+            "percentile": 0.73672
           },
           "cvss": {
             "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
@@ -546,8 +546,8 @@
             }
           },
           "epss": {
-            "percentage": 0.01823,
-            "percentile": 0.79518
+            "percentage": 0.00807,
+            "percentile": 0.58533
           },
           "cvss": {
             "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
@@ -746,8 +746,8 @@
             }
           },
           "epss": {
-            "percentage": 0.07424,
-            "percentile": 0.94521
+            "percentage": 0.04719,
+            "percentile": 0.92261
           },
           "cvss": {
             "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",

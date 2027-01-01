@@ -1,7 +1,7 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://api.tangled.org/xrpc/org.tangled.track.getTickets?uris=at%3A%2F%2Fdid%3Aplc%3Adhwjwpl7fp23j5jnzcnrztwb%2Forg.tangled.track.ticket%2F53"
+    "url": "https://api.tangled.org/xrpc/org.tangled.track.getTickets?uris=at%3A%2F%2Fdid%3Aplc%3Ahvpjiwnutiheyy2353helncq%2Forg.tangled.track.ticket%2F42"
   },
   "response": {
     "status": 200,
@@ -9,22 +9,22 @@
     "body": {
       "items": [
         {
-          "cid": "bafyreid5m3wezhoysjkc2xmo4jmn4ohmi2wmw7yu5aidbugqva6ghxizri",
-          "uri": "at://did:plc:dhwjwpl7fp23j5jnzcnrztwb/org.tangled.track.ticket/53",
+          "cid": "bafyreifhsel7ajl6jubcvuf3nydwsiaffc5ubgiov43uchlz6qnbbdaiqy",
+          "uri": "at://did:plc:hvpjiwnutiheyy2353helncq/org.tangled.track.ticket/42",
           "value": {
             "$type": "org.tangled.track.ticket",
             "body": {
               "$type": "org.tangled.markup.markdown",
-              "text": "Works the ordered next-steps from `plans/NEW-FEATURES.md` (the 2026-12-07 review backlog) up to and including SSE replay.\n\n## Changes\n\n**1. Docs sync to the implementation** (`a71af28`)\n- `CONTEXT.md`: cache-schema section rewritten to match schema v4 (integer `dir_id`/`parent_id` keys, LEB128 histogram blobs, top-15-files-per-dir, `change_events` with 24 h TTL, drop-and-VACUUM policy); added `GET /api/movers`; corrected the SSE event set (`resync_required`, not `heartbeat`); documented adaptive telemetry polling.\n- Cross-platform framing (launchd / `systemd --user` / Task Scheduler; per-OS cache/config/log paths) across `CONTEXT.md`, `AGENTS.md`, `GLOSSARY.md`; Time Machine + APFS container telemetry stays marked macOS-only.\n- `DESIGN.md`: 28 themes (was 27) and the `@fontsource-variable/*` font strategy.\n- Every claim verified against source; two review-doc nuances corrected rather than copied (the 15 s \"heartbeat\" is an axum keep-alive comment, not a named event; schema-mismatch drops three tables, not all).\n\n**2. Snapshot research committed** (`c303d8a`)\n- `plans/RESEARCH-filesystem-snapshots.md` carried onto a branch off `dev` as the baseline for issues #50/#51.\n\n**3. SSE `Last-Event-ID` replay** (`4b49fd8`)\n- New `src/engine/replay.rs`: `SseReplay` ring buffer retaining 256 events with monotonic ids; `replay_since` returns retained frames after a client's last id, or a `Gap` when the history was evicted or the id is stale from a previous server lifetime.\n- `Engine::publish` assigns each event its id, buffers it, and fans a `PublishedEvent { seq, event }` to subscribers; `Engine::subscribe` now yields `PublishedEvent`.\n- `GET /api/events` stamps every frame with `id:`, replays missed events on reconnect via `Last-Event-ID`, recovers lagged clients from the ring buffer, and keeps `resync_required` as the overflow fallback. Browser `EventSource` reconnects carry `Last-Event-ID` automatically, so the frontend needs no change.\n- Tray + engine tests updated for `PublishedEvent`.\n\nAlso pruned the stale `issue-48-maximised-toggle` and `codex-snapshot-research` worktrees (housekeeping; not a diff item).\n\n## Verification\n\n- `cargo fmt --check` clean.\n- `cargo clippy --all-targets --all-features -- -D warnings` clean.\n- `cargo test`: **70 lib + 2 integration tests pass** (up from 64) — added six `SseReplay` unit tests and two SSE e2e tests (reconnect replay, eviction-triggered resync).\n- Real-server smoke on a temporary `HOME`: `/api/health` and `/api/tree` respond, and `/api/events` streams `id:`-tagged frames.\n\nNo frontend changes; no new runtime dependencies. Read-only invariant preserved."
+              "text": "Addresses all 14 P1/P2 findings from independent review by GPT-6.3 Astra across PRs #32-#41 (`b8f37f5..806d458`).\n\n### P1 fixes\n- **Filter enforcement predicates (`sqlkeeper/assumptions.py`):** Boolean conjunction/disjunction (`AND`/`OR`/`NOT`) analysis, rejecting self-comparisons (`tenant = tenant`, `tenant - tenant = 0`, `tenant IN (tenant, 1)`), nested Boolean wrappers (`(tenant = 1 OR TRUE) = TRUE`), correlated scalar/set subqueries on either side (`tenant IN (SELECT tenant)`, `o.tenant - (SELECT o.tenant) = 0`), and ungrouped/empty-grouping-set `EXISTS` aggregates (`SELECT COUNT(*)`, `GROUP BY ()`).\n- **CTE column lists, UNION ordinals & DuckDB star modifiers (`sqlkeeper/assumptions.py`):** Resolves explicit CTE/derived-table alias column lists by ordinal, aligns positional `UNION` branches against leftmost outputs, handles pure DuckDB `UNION [ALL] BY NAME` by name (conservatively rejecting mixed `BY NAME` + positional chains), and honors DuckDB `SELECT * REPLACE / EXCLUDE / RENAME`.\n- **SEMI / ANTI JOIN handling (`sqlkeeper/assumptions.py`):** Includes right-hand `SEMI`/`ANTI` join tables in scope evaluation and prevents `ANTI JOIN ... ON` from crediting predicates on its preserved left side.\n- **MCP metadata tool conflicts (`sqlkeeper/backends/mcp_proxy.py`, `sqlkeeper/mcp_server.py`):** Rejects `schema_tool` / `list_tables_tool` aliasing `query_tool` statically and post-resolution.\n- **Injected SQLAlchemy engines & SQLite URI detection (`sqlkeeper/backends/direct.py`):** Attaches read-only listeners on injected real `Engine` instances using the engine's actual `url` (rejecting explicit scheme conflicts, ignoring unapplied `connect_args`), and requires both `uri=true` and a `file:` URI scheme (with exact `:memory:` or `mode=memory`) before treating a SQLite DSN as in-memory.\n- **Trino integration fixture isolation (`tests/integration/test_engines.py`):** Uses unique per-run schema/table names, drops only objects actually created by the run, and attaches cleanup failures via `add_note()` when a primary failure exists.\n\n### P2 fixes\n- Unwraps MCP v2 `structured_content == {\"result\": <list|dict|str>}` for typed list/dict tool returns (`sqlkeeper/backends/mcp_proxy.py`).\n- Strictly parses DuckDB `?read_only=` via `_parse_bool` with `keep_blank_values=True`, rejecting blank/whitespace/unknown values (`sqlkeeper/backends/direct.py`).\n- Rejects `--dry-run` without `--from-db` or combined with local source seeders (`sqlkeeper/cli.py`).\n- Preserves unselected previously-seeded table subsections on filtered `--from-db` reseeds (`sqlkeeper/knowledge/seeder.py`).\n- Passes `TANGLED_REF` directly to `scripts/verify_release_tag.py` in `.tangled/workflows/release.yml`.\n- Serializes shared `StaticPool` SQLite executions across multiple `DirectBackend` instances via a pool-keyed `WeakKeyDictionary` lock (`sqlkeeper/backends/direct.py`).\n- Requires `math.isfinite()` for `query_timeout_seconds` in `Config` and `DirectBackend`.\n\nReviewed and approved by GPT-6.3 Astra (`d29e713`)."
             },
-            "createdAt": "2026-12-07T13:03:21Z",
+            "createdAt": "2026-12-14T18:14:25Z",
             "state": "completed",
-            "targetBranch": "dev",
+            "targetBranch": "main",
             "title": {
               "$type": "org.tangled.markup.markdown#inline",
-              "text": "Sync docs, commit snapshot research, and add SSE Last-Event-ID replay"
+              "text": "Address independent review findings across P1 batch (PRs #32-#41)"
             },
-            "x-tngl-editor": "did:plc:lp2lwdajhchgtga2hcrros26"
+            "x-tngl-editor": "did:plc:cparfwjkkdr42ctu4y4umj7k"
           }
         }
       ]

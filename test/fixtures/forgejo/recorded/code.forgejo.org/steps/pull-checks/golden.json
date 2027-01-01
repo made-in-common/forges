@@ -14,7 +14,7 @@
         "type": "status"
       },
       "name": "pr-checklist / warn-user (pull_request_target)",
-      "state": "unknown",
+      "state": "neutral",
       "stateRaw": "skipped",
       "url": "/forgejo/runner/actions/runs/23878/jobs/0",
       "startedAt": "2026-09-30T22:03:00.000Z",
@@ -34,7 +34,7 @@
         "type": "status"
       },
       "name": "issue-labels / release-notes (pull_request_target)",
-      "state": "unknown",
+      "state": "neutral",
       "stateRaw": "skipped",
       "url": "/forgejo/runner/actions/runs/23879/jobs/0",
       "startedAt": "2026-09-30T22:03:00.000Z",
@@ -54,7 +54,7 @@
         "type": "status"
       },
       "name": "cascade / debug (pull_request_target)",
-      "state": "unknown",
+      "state": "neutral",
       "stateRaw": "skipped",
       "url": "/forgejo/runner/actions/runs/23882/jobs/0",
       "startedAt": "2026-09-30T22:03:00.000Z",
@@ -74,7 +74,7 @@
         "type": "status"
       },
       "name": "test-multi-platform / Build Forgejo Runner (pull_request)",
-      "state": "unknown",
+      "state": "neutral",
       "stateRaw": "skipped",
       "url": "/forgejo/runner/actions/runs/23885/jobs/1",
       "startedAt": "2026-09-30T22:03:00.000Z",
@@ -94,7 +94,7 @@
         "type": "status"
       },
       "name": "test-multi-platform / Build unsupported platforms (pull_request)",
-      "state": "unknown",
+      "state": "neutral",
       "stateRaw": "skipped",
       "url": "/forgejo/runner/actions/runs/23885/jobs/2",
       "startedAt": "2026-09-30T22:03:00.000Z",
@@ -114,7 +114,7 @@
         "type": "status"
       },
       "name": "test-multi-platform / Run exec tests with Docker (docker-latest) (pull_request)",
-      "state": "unknown",
+      "state": "neutral",
       "stateRaw": "skipped",
       "url": "/forgejo/runner/actions/runs/23885/jobs/3",
       "startedAt": "2026-09-30T22:03:00.000Z",
@@ -134,7 +134,7 @@
         "type": "status"
       },
       "name": "test-multi-platform / Run integration tests with Docker (docker-latest) (pull_request)",
-      "state": "unknown",
+      "state": "neutral",
       "stateRaw": "skipped",
       "url": "/forgejo/runner/actions/runs/23885/jobs/4",
       "startedAt": "2026-09-30T22:03:00.000Z",
@@ -154,7 +154,7 @@
         "type": "status"
       },
       "name": "test-multi-platform / Run integration tests with Docker (docker-stable) (pull_request)",
-      "state": "unknown",
+      "state": "neutral",
       "stateRaw": "skipped",
       "url": "/forgejo/runner/actions/runs/23885/jobs/5",
       "startedAt": "2026-09-30T22:03:00.000Z",
@@ -174,7 +174,7 @@
         "type": "status"
       },
       "name": "test-multi-platform / Run integration tests with Podman (pull_request)",
-      "state": "unknown",
+      "state": "neutral",
       "stateRaw": "skipped",
       "url": "/forgejo/runner/actions/runs/23885/jobs/6",
       "startedAt": "2026-09-30T22:03:00.000Z",
@@ -194,7 +194,7 @@
         "type": "status"
       },
       "name": "test-multi-platform / validate mocks (pull_request)",
-      "state": "unknown",
+      "state": "neutral",
       "stateRaw": "skipped",
       "url": "/forgejo/runner/actions/runs/23885/jobs/7",
       "startedAt": "2026-09-30T22:03:00.000Z",
@@ -214,7 +214,7 @@
         "type": "status"
       },
       "name": "test-multi-platform / validate pre-commit-hooks file (pull_request)",
-      "state": "unknown",
+      "state": "neutral",
       "stateRaw": "skipped",
       "url": "/forgejo/runner/actions/runs/23885/jobs/8",
       "startedAt": "2026-09-30T22:03:00.000Z",
@@ -414,7 +414,7 @@
         "type": "status"
       },
       "name": "test-multi-platform / arm64 (pull_request)",
-      "state": "unknown",
+      "state": "neutral",
       "stateRaw": "skipped",
       "url": "/forgejo/runner/actions/runs/23958/jobs/0",
       "startedAt": "2026-10-02T02:59:30.000Z",

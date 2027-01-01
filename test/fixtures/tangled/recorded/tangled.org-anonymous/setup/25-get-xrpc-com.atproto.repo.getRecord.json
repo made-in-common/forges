@@ -1,0 +1,28 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://knot1.tangled.sh/xrpc/com.atproto.repo.getRecord?repo=did%3Aplc%3Ajj6ajj6duxnlthwtnob4qyuv&collection=org.tangled.feed.comment&rkey=3n4nj7dwulxhr"
+  },
+  "response": {
+    "status": 200,
+    "headers": {},
+    "body": {
+      "cid": "bafyreifd5vsrh6gfhedge23citpc2ujsugzce2i5u3456fq4pruljcbd2e",
+      "uri": "at://did:plc:jj6ajj6duxnlthwtnob4qyuv/org.tangled.feed.comment/3n4nj7dwulxhr",
+      "value": {
+        "$type": "org.tangled.feed.comment",
+        "body": {
+          "$type": "org.tangled.markup.markdown",
+          "text": "my bad! closing due to https://tangled.org/tranquil.farm/tranquil-pds/issues/750#comment-3n4nix2plbrhr"
+        },
+        "createdAt": "2026-12-14T17:58:39Z",
+        "subject": {
+          "$type": "com.atproto.repo.strongRef",
+          "cid": "bafyreihan7x6ezbjtiywtd4atprpnu3a2h6st6sv3iobifxbdsaxat6pre",
+          "uri": "at://did:plc:jj6ajj6duxnlthwtnob4qyuv/org.tangled.track.ticket/755"
+        },
+        "x-tngl-editor": "did:plc:3fwecdnvtcscjnrx2p4n7alz"
+      }
+    }
+  }
+}

@@ -15,8 +15,8 @@
     "status": 200,
     "headers": {
       "x-ratelimit-limit": "5000",
-      "x-ratelimit-remaining": "4990",
-      "x-ratelimit-reset": "1792388363",
+      "x-ratelimit-remaining": "4997",
+      "x-ratelimit-reset": "1797286144",
       "x-ratelimit-resource": "graphql"
     },
     "body": {
@@ -58,7 +58,7 @@
                     "databaseId": 286783767,
                     "name": "pi0x"
                   },
-                  "authorAssociation": "CONTRIBUTOR",
+                  "authorAssociation": "COLLABORATOR",
                   "mergedBy": {
                     "__typename": "User",
                     "login": "pi0",

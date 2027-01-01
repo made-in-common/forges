@@ -6,14 +6,34 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://api.github.com/repositories/313641207/tags?per_page=3&page=2>; rel=\"next\", <https://api.github.com/repositories/313641207/tags?per_page=3&page=58>; rel=\"last\"",
-      "etag": "W/\"b373a79163550790d98f49e8928e0e4bfc8628a81eb56782b434a09bf74e6e66\"",
+      "link": "<https://api.github.com/repositories/313641207/tags?per_page=3&page=2>; rel=\"next\", <https://api.github.com/repositories/313641207/tags?per_page=3&page=59>; rel=\"last\"",
+      "etag": "W/\"ac96f19f5404d146512fcc4e5033db0529e7c120d7000cce3fdfc82386866edb\"",
       "x-ratelimit-limit": "5000",
-      "x-ratelimit-remaining": "4908",
-      "x-ratelimit-reset": "1796661683",
+      "x-ratelimit-remaining": "4954",
+      "x-ratelimit-reset": "1797286132",
       "x-ratelimit-resource": "core"
     },
     "body": [
+      {
+        "name": "v2.1.1",
+        "zipball_url": "https://api.github.com/repos/h3js/h3/zipball/refs/tags/v2.1.1",
+        "tarball_url": "https://api.github.com/repos/h3js/h3/tarball/refs/tags/v2.1.1",
+        "commit": {
+          "sha": "13f2211349a16ba0cf04531691acf70ed177489b",
+          "url": "https://api.github.com/repos/h3js/h3/commits/13f2211349a16ba0cf04531691acf70ed177489b"
+        },
+        "node_id": "MDM6UmVmMzEzNjQxMjA3OnJlZnMvdGFncy92Mi4xLjE="
+      },
+      {
+        "name": "v2.1.0",
+        "zipball_url": "https://api.github.com/repos/h3js/h3/zipball/refs/tags/v2.1.0",
+        "tarball_url": "https://api.github.com/repos/h3js/h3/tarball/refs/tags/v2.1.0",
+        "commit": {
+          "sha": "5124d0e1f13a2fd1fade7753746292b60329bb38",
+          "url": "https://api.github.com/repos/h3js/h3/commits/5124d0e1f13a2fd1fade7753746292b60329bb38"
+        },
+        "node_id": "MDM6UmVmMzEzNjQxMjA3OnJlZnMvdGFncy92Mi4xLjA="
+      },
       {
         "name": "v2.0.8",
         "zipball_url": "https://api.github.com/repos/h3js/h3/zipball/refs/tags/v2.0.8",
@@ -23,26 +43,6 @@
           "url": "https://api.github.com/repos/h3js/h3/commits/f0e17808ac2439b6434bb10609a961067f4d555b"
         },
         "node_id": "MDM6UmVmMzEzNjQxMjA3OnJlZnMvdGFncy92Mi4wLjg="
-      },
-      {
-        "name": "v2.0.7",
-        "zipball_url": "https://api.github.com/repos/h3js/h3/zipball/refs/tags/v2.0.7",
-        "tarball_url": "https://api.github.com/repos/h3js/h3/tarball/refs/tags/v2.0.7",
-        "commit": {
-          "sha": "9d70cf30099281668929e097d1fd0a18778af5d3",
-          "url": "https://api.github.com/repos/h3js/h3/commits/9d70cf30099281668929e097d1fd0a18778af5d3"
-        },
-        "node_id": "MDM6UmVmMzEzNjQxMjA3OnJlZnMvdGFncy92Mi4wLjc="
-      },
-      {
-        "name": "v2.0.6",
-        "zipball_url": "https://api.github.com/repos/h3js/h3/zipball/refs/tags/v2.0.6",
-        "tarball_url": "https://api.github.com/repos/h3js/h3/tarball/refs/tags/v2.0.6",
-        "commit": {
-          "sha": "31062a07254e61a2826bd87b0a7ed63fe89ff283",
-          "url": "https://api.github.com/repos/h3js/h3/commits/31062a07254e61a2826bd87b0a7ed63fe89ff283"
-        },
-        "node_id": "MDM6UmVmMzEzNjQxMjA3OnJlZnMvdGFncy92Mi4wLjY="
       }
     ]
   }

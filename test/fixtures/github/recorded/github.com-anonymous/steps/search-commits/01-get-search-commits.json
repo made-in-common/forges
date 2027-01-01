@@ -6,58 +6,58 @@
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://api.github.com/search/commits?q=fix+repo%3Ah3js%2Fh3&per_page=3&page=2>; rel=\"next\", <https://api.github.com/search/commits?q=fix+repo%3Ah3js%2Fh3&per_page=3&page=153>; rel=\"last\"",
+      "link": "<https://api.github.com/search/commits?q=fix+repo%3Ah3js%2Fh3&per_page=3&page=2>; rel=\"next\", <https://api.github.com/search/commits?q=fix+repo%3Ah3js%2Fh3&per_page=3&page=159>; rel=\"last\"",
       "x-ratelimit-limit": "10",
       "x-ratelimit-remaining": "9",
-      "x-ratelimit-reset": "1796658143",
+      "x-ratelimit-reset": "1797282588",
       "x-ratelimit-resource": "search"
     },
     "body": {
-      "total_count": 458,
+      "total_count": 475,
       "incomplete_results": false,
       "items": [
         {
-          "url": "https://api.github.com/repos/h3js/h3/commits/e379a329df994022f2a9924ae55bb8a8c485f91f",
-          "sha": "e379a329df994022f2a9924ae55bb8a8c485f91f",
-          "node_id": "MDY6Q29tbWl0MzEzNjQxMjA3OmUzNzlhMzI5ZGY5OTQwMjJmMmE5OTI0YWU1NWJiOGE4YzQ4NWY5MWY=",
-          "html_url": "https://github.com/h3js/h3/commit/e379a329df994022f2a9924ae55bb8a8c485f91f",
-          "comments_url": "https://api.github.com/repos/h3js/h3/commits/e379a329df994022f2a9924ae55bb8a8c485f91f/comments",
+          "url": "https://api.github.com/repos/h3js/h3/commits/fe8b15006ff39a6216db73e7391289496d9d25c5",
+          "sha": "fe8b15006ff39a6216db73e7391289496d9d25c5",
+          "node_id": "MDY6Q29tbWl0MzEzNjQxMjA3OmZlOGIxNTAwNmZmMzlhNjIxNmRiNzNlNzM5MTI4OTQ5NmQ5ZDI1YzU=",
+          "html_url": "https://github.com/h3js/h3/commit/fe8b15006ff39a6216db73e7391289496d9d25c5",
+          "comments_url": "https://api.github.com/repos/h3js/h3/commits/fe8b15006ff39a6216db73e7391289496d9d25c5/comments",
           "commit": {
-            "url": "https://api.github.com/repos/h3js/h3/git/commits/e379a329df994022f2a9924ae55bb8a8c485f91f",
+            "url": "https://api.github.com/repos/h3js/h3/git/commits/fe8b15006ff39a6216db73e7391289496d9d25c5",
             "author": {
-              "date": "2026-11-10T11:20:13.000-03:00",
-              "name": "Henrico Piubello",
+              "date": "2026-12-10T16:51:24.000-06:00",
+              "name": "Aariv Patel",
               "email": "redacted@example.invalid"
             },
             "committer": {
-              "date": "2026-11-10T15:20:13.000+01:00",
+              "date": "2026-12-10T23:51:24.000+01:00",
               "name": "GitHub",
               "email": "redacted@example.invalid"
             },
-            "message": "fix(query): reject malformed Content-Type tokens (#1634)",
+            "message": "fix(session): vary cookie-backed session responses by cookie (#1680)\n\n* fix(session): vary cookie-backed session responses by cookie\n\n* fix(session): keep `Vary: cookie` on error responses\n\n---------\n\nCo-authored-by: Pooya Parsa <redacted@example.invalid>",
             "tree": {
-              "url": "https://api.github.com/repos/h3js/h3/git/trees/89808cea5c89b617af83eb8555ebcb9631d63154",
-              "sha": "89808cea5c89b617af83eb8555ebcb9631d63154"
+              "url": "https://api.github.com/repos/h3js/h3/git/trees/d73d8b914eda8e2e7b8505f7b475418c0c7e4239",
+              "sha": "d73d8b914eda8e2e7b8505f7b475418c0c7e4239"
             },
             "comment_count": 0
           },
           "author": {
-            "login": "henricop",
-            "id": 54844857,
+            "login": "draarivpatel-ui",
+            "id": 287273626,
             "node_id": "REDACTED",
-            "avatar_url": "https://avatars.githubusercontent.com/u/54844857?v=4",
+            "avatar_url": "https://avatars.githubusercontent.com/u/287273626?v=4",
             "gravatar_id": "",
-            "url": "https://api.github.com/users/henricop",
-            "html_url": "https://github.com/henricop",
-            "followers_url": "https://api.github.com/users/henricop/followers",
-            "following_url": "https://api.github.com/users/henricop/following{/other_user}",
-            "gists_url": "https://api.github.com/users/henricop/gists{/gist_id}",
-            "starred_url": "https://api.github.com/users/henricop/starred{/owner}{/repo}",
-            "subscriptions_url": "https://api.github.com/users/henricop/subscriptions",
-            "organizations_url": "https://api.github.com/users/henricop/orgs",
-            "repos_url": "https://api.github.com/users/henricop/repos",
-            "events_url": "https://api.github.com/users/henricop/events{/privacy}",
-            "received_events_url": "https://api.github.com/users/henricop/received_events",
+            "url": "https://api.github.com/users/draarivpatel-ui",
+            "html_url": "https://github.com/draarivpatel-ui",
+            "followers_url": "https://api.github.com/users/draarivpatel-ui/followers",
+            "following_url": "https://api.github.com/users/draarivpatel-ui/following{/other_user}",
+            "gists_url": "https://api.github.com/users/draarivpatel-ui/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/draarivpatel-ui/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/draarivpatel-ui/subscriptions",
+            "organizations_url": "https://api.github.com/users/draarivpatel-ui/orgs",
+            "repos_url": "https://api.github.com/users/draarivpatel-ui/repos",
+            "events_url": "https://api.github.com/users/draarivpatel-ui/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/draarivpatel-ui/received_events",
             "type": "User",
             "user_view_type": "public",
             "site_admin": false
@@ -85,9 +85,9 @@
           },
           "parents": [
             {
-              "url": "https://api.github.com/repos/h3js/h3/commits/ef941511f41e22a9c9bfdef0750b5fea0c28c6a7",
-              "html_url": "https://github.com/h3js/h3/commit/ef941511f41e22a9c9bfdef0750b5fea0c28c6a7",
-              "sha": "ef941511f41e22a9c9bfdef0750b5fea0c28c6a7"
+              "url": "https://api.github.com/repos/h3js/h3/commits/d479964b0a70dbbb488a751b4b7d627d14658d96",
+              "html_url": "https://github.com/h3js/h3/commit/d479964b0a70dbbb488a751b4b7d627d14658d96",
+              "sha": "d479964b0a70dbbb488a751b4b7d627d14658d96"
             }
           ],
           "repository": {
@@ -161,47 +161,47 @@
           "score": 1
         },
         {
-          "url": "https://api.github.com/repos/h3js/h3/commits/d252549ca9f39690a3547fe440f42db6b7c4f612",
-          "sha": "d252549ca9f39690a3547fe440f42db6b7c4f612",
-          "node_id": "MDY6Q29tbWl0MzEzNjQxMjA3OmQyNTI1NDljYTlmMzk2OTBhMzU0N2ZlNDQwZjQyZGI2YjdjNGY2MTI=",
-          "html_url": "https://github.com/h3js/h3/commit/d252549ca9f39690a3547fe440f42db6b7c4f612",
-          "comments_url": "https://api.github.com/repos/h3js/h3/commits/d252549ca9f39690a3547fe440f42db6b7c4f612/comments",
+          "url": "https://api.github.com/repos/h3js/h3/commits/9c442ca6142c89f6f6bf9206c543a2e34e38b329",
+          "sha": "9c442ca6142c89f6f6bf9206c543a2e34e38b329",
+          "node_id": "MDY6Q29tbWl0MzEzNjQxMjA3OjljNDQyY2E2MTQyYzg5ZjZmNmJmOTIwNmM1NDNhMmUzNGUzOGIzMjk=",
+          "html_url": "https://github.com/h3js/h3/commit/9c442ca6142c89f6f6bf9206c543a2e34e38b329",
+          "comments_url": "https://api.github.com/repos/h3js/h3/commits/9c442ca6142c89f6f6bf9206c543a2e34e38b329/comments",
           "commit": {
-            "url": "https://api.github.com/repos/h3js/h3/git/commits/d252549ca9f39690a3547fe440f42db6b7c4f612",
+            "url": "https://api.github.com/repos/h3js/h3/git/commits/9c442ca6142c89f6f6bf9206c543a2e34e38b329",
             "author": {
-              "date": "2026-11-10T22:45:14.000+07:00",
-              "name": "Ngo Quoc Viet",
+              "date": "2026-12-10T21:54:46.000+01:00",
+              "name": "Jonas Thelemann",
               "email": "redacted@example.invalid"
             },
             "committer": {
-              "date": "2026-11-10T16:45:14.000+01:00",
+              "date": "2026-12-10T21:54:46.000+01:00",
               "name": "GitHub",
               "email": "redacted@example.invalid"
             },
-            "message": "fix(response): keep `iterable` streaming past skipped values (#1615)",
+            "message": "fix(request): fall back to the request url host in `getRequestHost` (#1708)\n\n* fix(request): fall back to the request url host in `getRequestHost`\n\n* fix(request): reuse parsed `event.url` for the `getRequestHost` fallback\n\nAvoids a second URL parse for H3Event and the `URL.parse` dependency on\nruntimes that lack it (e.g. older Safari service workers, where the `host`\nheader is always absent). Adds unit tests for plain HTTPEvent fallback.\n\n* fix(request): avoid `URL.parse` in the `getRequestHost` fallback\n\n`URL.parse` is missing in Node.js 22.0 (allowed by engines) and older\nbrowsers; guard with `URL.canParse` + `new URL` so bare `HTTPEvent`\ninputs keep the empty-string fallback instead of throwing.\n\n---------\n\nCo-authored-by: Pooya Parsa <redacted@example.invalid>",
             "tree": {
-              "url": "https://api.github.com/repos/h3js/h3/git/trees/064b0c448c7d356fe94202064a89092d05a20f26",
-              "sha": "064b0c448c7d356fe94202064a89092d05a20f26"
+              "url": "https://api.github.com/repos/h3js/h3/git/trees/ac0415621662ea923366ae807d1069253ec9ef8e",
+              "sha": "ac0415621662ea923366ae807d1069253ec9ef8e"
             },
             "comment_count": 0
           },
           "author": {
-            "login": "NgoQuocViet2001",
-            "id": 123613986,
+            "login": "dargmuesli",
+            "id": 4778485,
             "node_id": "REDACTED",
-            "avatar_url": "https://avatars.githubusercontent.com/u/123613986?v=4",
+            "avatar_url": "https://avatars.githubusercontent.com/u/4778485?v=4",
             "gravatar_id": "",
-            "url": "https://api.github.com/users/NgoQuocViet2001",
-            "html_url": "https://github.com/NgoQuocViet2001",
-            "followers_url": "https://api.github.com/users/NgoQuocViet2001/followers",
-            "following_url": "https://api.github.com/users/NgoQuocViet2001/following{/other_user}",
-            "gists_url": "https://api.github.com/users/NgoQuocViet2001/gists{/gist_id}",
-            "starred_url": "https://api.github.com/users/NgoQuocViet2001/starred{/owner}{/repo}",
-            "subscriptions_url": "https://api.github.com/users/NgoQuocViet2001/subscriptions",
-            "organizations_url": "https://api.github.com/users/NgoQuocViet2001/orgs",
-            "repos_url": "https://api.github.com/users/NgoQuocViet2001/repos",
-            "events_url": "https://api.github.com/users/NgoQuocViet2001/events{/privacy}",
-            "received_events_url": "https://api.github.com/users/NgoQuocViet2001/received_events",
+            "url": "https://api.github.com/users/dargmuesli",
+            "html_url": "https://github.com/dargmuesli",
+            "followers_url": "https://api.github.com/users/dargmuesli/followers",
+            "following_url": "https://api.github.com/users/dargmuesli/following{/other_user}",
+            "gists_url": "https://api.github.com/users/dargmuesli/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/dargmuesli/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/dargmuesli/subscriptions",
+            "organizations_url": "https://api.github.com/users/dargmuesli/orgs",
+            "repos_url": "https://api.github.com/users/dargmuesli/repos",
+            "events_url": "https://api.github.com/users/dargmuesli/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/dargmuesli/received_events",
             "type": "User",
             "user_view_type": "public",
             "site_admin": false
@@ -229,9 +229,9 @@
           },
           "parents": [
             {
-              "url": "https://api.github.com/repos/h3js/h3/commits/2ce0e5f660589b841c1abce2942c27dd46c5d3a0",
-              "html_url": "https://github.com/h3js/h3/commit/2ce0e5f660589b841c1abce2942c27dd46c5d3a0",
-              "sha": "2ce0e5f660589b841c1abce2942c27dd46c5d3a0"
+              "url": "https://api.github.com/repos/h3js/h3/commits/b48a0ba17e46b44108a98188ff8722eb1a3e69fd",
+              "html_url": "https://github.com/h3js/h3/commit/b48a0ba17e46b44108a98188ff8722eb1a3e69fd",
+              "sha": "b48a0ba17e46b44108a98188ff8722eb1a3e69fd"
             }
           ],
           "repository": {
@@ -305,47 +305,47 @@
           "score": 1
         },
         {
-          "url": "https://api.github.com/repos/h3js/h3/commits/060121a0ad76b2d9b50f23f0530b7129f2446662",
-          "sha": "060121a0ad76b2d9b50f23f0530b7129f2446662",
-          "node_id": "MDY6Q29tbWl0MzEzNjQxMjA3OjA2MDEyMWEwYWQ3NmIyZDliNTBmMjNmMDUzMGI3MTI5ZjI0NDY2NjI=",
-          "html_url": "https://github.com/h3js/h3/commit/060121a0ad76b2d9b50f23f0530b7129f2446662",
-          "comments_url": "https://api.github.com/repos/h3js/h3/commits/060121a0ad76b2d9b50f23f0530b7129f2446662/comments",
+          "url": "https://api.github.com/repos/h3js/h3/commits/ba0c72ae74ba9012d76a5dd6aca39fc4ba602609",
+          "sha": "ba0c72ae74ba9012d76a5dd6aca39fc4ba602609",
+          "node_id": "MDY6Q29tbWl0MzEzNjQxMjA3OmJhMGM3MmFlNzRiYTkwMTJkNzZhNWRkNmFjYTM5ZmM0YmE2MDI2MDk=",
+          "html_url": "https://github.com/h3js/h3/commit/ba0c72ae74ba9012d76a5dd6aca39fc4ba602609",
+          "comments_url": "https://api.github.com/repos/h3js/h3/commits/ba0c72ae74ba9012d76a5dd6aca39fc4ba602609/comments",
           "commit": {
-            "url": "https://api.github.com/repos/h3js/h3/git/commits/060121a0ad76b2d9b50f23f0530b7129f2446662",
+            "url": "https://api.github.com/repos/h3js/h3/git/commits/ba0c72ae74ba9012d76a5dd6aca39fc4ba602609",
             "author": {
-              "date": "2026-11-10T23:26:59.000+08:00",
-              "name": "clean99",
+              "date": "2026-12-10T23:51:17.000+03:00",
+              "name": "Cihat Dikyer",
               "email": "redacted@example.invalid"
             },
             "committer": {
-              "date": "2026-11-10T16:26:59.000+01:00",
+              "date": "2026-12-10T21:51:17.000+01:00",
               "name": "GitHub",
               "email": "redacted@example.invalid"
             },
-            "message": "fix(cache): honor request methods when evaluating cache headers (#1624)",
+            "message": "fix(static): evaluate `If-Match` and `If-Unmodified-Since` (#1703)\n\n* fix(static): evaluate `If-Match` and `If-Unmodified-Since`\n\nCo-Authored-By: Claude Opus 5.5 <redacted@example.invalid>\nClaude-Session: https://claude.ai/code/session_01DUiRM2RHYq4aQFhWNfzkCs\n\n* fix(static): only accept HTTP-dates in `If-Unmodified-Since`\n\nCo-Authored-By: Claude Opus 5.5 <redacted@example.invalid>\nClaude-Session: https://claude.ai/code/session_01DUiRM3eSqUuDaayghgGtVc\n\n* test(static): cover `If-Match` against a weak etag\n\n---------\n\nCo-authored-by: Claude Opus 5.5 <redacted@example.invalid>\nCo-authored-by: Pooya Parsa <redacted@example.invalid>",
             "tree": {
-              "url": "https://api.github.com/repos/h3js/h3/git/trees/2e4ccdb59031c3693df2abf2a5dddf946cc068d5",
-              "sha": "2e4ccdb59031c3693df2abf2a5dddf946cc068d5"
+              "url": "https://api.github.com/repos/h3js/h3/git/trees/5cbc0044e06871f26d990b0ba08dc4583fd7ffc4",
+              "sha": "5cbc0044e06871f26d990b0ba08dc4583fd7ffc4"
             },
             "comment_count": 0
           },
           "author": {
-            "login": "clean99",
-            "id": 53188310,
+            "login": "balekki",
+            "id": 153011418,
             "node_id": "REDACTED",
-            "avatar_url": "https://avatars.githubusercontent.com/u/53188310?v=4",
+            "avatar_url": "https://avatars.githubusercontent.com/u/153011418?v=4",
             "gravatar_id": "",
-            "url": "https://api.github.com/users/clean99",
-            "html_url": "https://github.com/clean99",
-            "followers_url": "https://api.github.com/users/clean99/followers",
-            "following_url": "https://api.github.com/users/clean99/following{/other_user}",
-            "gists_url": "https://api.github.com/users/clean99/gists{/gist_id}",
-            "starred_url": "https://api.github.com/users/clean99/starred{/owner}{/repo}",
-            "subscriptions_url": "https://api.github.com/users/clean99/subscriptions",
-            "organizations_url": "https://api.github.com/users/clean99/orgs",
-            "repos_url": "https://api.github.com/users/clean99/repos",
-            "events_url": "https://api.github.com/users/clean99/events{/privacy}",
-            "received_events_url": "https://api.github.com/users/clean99/received_events",
+            "url": "https://api.github.com/users/balekki",
+            "html_url": "https://github.com/balekki",
+            "followers_url": "https://api.github.com/users/balekki/followers",
+            "following_url": "https://api.github.com/users/balekki/following{/other_user}",
+            "gists_url": "https://api.github.com/users/balekki/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/balekki/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/balekki/subscriptions",
+            "organizations_url": "https://api.github.com/users/balekki/orgs",
+            "repos_url": "https://api.github.com/users/balekki/repos",
+            "events_url": "https://api.github.com/users/balekki/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/balekki/received_events",
             "type": "User",
             "user_view_type": "public",
             "site_admin": false
@@ -373,9 +373,9 @@
           },
           "parents": [
             {
-              "url": "https://api.github.com/repos/h3js/h3/commits/ccd127b48e21a8be1439406932372aaa20a0b0fd",
-              "html_url": "https://github.com/h3js/h3/commit/ccd127b48e21a8be1439406932372aaa20a0b0fd",
-              "sha": "ccd127b48e21a8be1439406932372aaa20a0b0fd"
+              "url": "https://api.github.com/repos/h3js/h3/commits/fdab6944bdeedcf5a4dfd0d74a82d70f209be3f1",
+              "html_url": "https://github.com/h3js/h3/commit/fdab6944bdeedcf5a4dfd0d74a82d70f209be3f1",
+              "sha": "fdab6944bdeedcf5a4dfd0d74a82d70f209be3f1"
             }
           ],
           "repository": {

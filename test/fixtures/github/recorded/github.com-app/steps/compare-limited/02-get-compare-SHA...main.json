@@ -1,185 +1,185 @@
 {
   "request": {
     "method": "GET",
-    "url": "https://api.github.com/repos/h3js/h3/compare/060121a0ad76b2d9b50f23f0530b7129f2446662...main?per_page=2"
+    "url": "https://api.github.com/repos/h3js/h3/compare/5124d0e1f13a2fd1fade7753746292b60329bb38...main?per_page=2"
   },
   "response": {
     "status": 200,
     "headers": {
-      "link": "<https://api.github.com/repositories/313641207/compare/060121a0ad76b2d9b50f23f0530b7129f2446662...main?per_page=2&page=2>; rel=\"last\", <https://api.github.com/repositories/313641207/compare/060121a0ad76b2d9b50f23f0530b7129f2446662...main?per_page=2&page=2>; rel=\"next\", <https://api.github.com/repositories/313641207/compare/060121a0ad76b2d9b50f23f0530b7129f2446662...main?per_page=2&page=1>; rel=\"first\"",
-      "etag": "W/\"082a22f0310e9de3577cc5b39c1731e9a5072b22bb068ee06b7409bcd4ad461c\"",
+      "link": "<https://api.github.com/repositories/313641207/compare/5124d0e1f13a2fd1fade7753746292b60329bb38...main?per_page=2&page=2>; rel=\"last\", <https://api.github.com/repositories/313641207/compare/5124d0e1f13a2fd1fade7753746292b60329bb38...main?per_page=2&page=2>; rel=\"next\", <https://api.github.com/repositories/313641207/compare/5124d0e1f13a2fd1fade7753746292b60329bb38...main?per_page=2&page=1>; rel=\"first\"",
+      "etag": "W/\"1588b9f0489c0cd0d22460f103203c01d56d144fa14463c84c9e98dfcd6bf4a9\"",
       "x-ratelimit-limit": "5000",
-      "x-ratelimit-remaining": "4902",
-      "x-ratelimit-reset": "1796661683",
+      "x-ratelimit-remaining": "4950",
+      "x-ratelimit-reset": "1797286129",
       "x-ratelimit-resource": "core"
     },
     "body": {
-      "url": "https://api.github.com/repos/h3js/h3/compare/060121a0ad76b2d9b50f23f0530b7129f2446662...main",
-      "html_url": "https://github.com/h3js/h3/compare/060121a0ad76b2d9b50f23f0530b7129f2446662...main",
-      "permalink_url": "https://github.com/h3js/h3/compare/h3js:060121a...h3js:2f29b87",
-      "diff_url": "https://github.com/h3js/h3/compare/060121a0ad76b2d9b50f23f0530b7129f2446662...main.diff",
-      "patch_url": "https://github.com/h3js/h3/compare/060121a0ad76b2d9b50f23f0530b7129f2446662...main.patch",
+      "url": "https://api.github.com/repos/h3js/h3/compare/5124d0e1f13a2fd1fade7753746292b60329bb38...main",
+      "html_url": "https://github.com/h3js/h3/compare/5124d0e1f13a2fd1fade7753746292b60329bb38...main",
+      "permalink_url": "https://github.com/h3js/h3/compare/h3js:5124d0e...h3js:13f2211",
+      "diff_url": "https://github.com/h3js/h3/compare/5124d0e1f13a2fd1fade7753746292b60329bb38...main.diff",
+      "patch_url": "https://github.com/h3js/h3/compare/5124d0e1f13a2fd1fade7753746292b60329bb38...main.patch",
       "base_commit": {
-        "sha": "060121a0ad76b2d9b50f23f0530b7129f2446662",
-        "node_id": "C_kwDOErHI99oAKDA2MDEyMWEwYWQ3NmIyZDliNTBmMjNmMDUzMGI3MTI5ZjI0NDY2NjI",
+        "sha": "5124d0e1f13a2fd1fade7753746292b60329bb38",
+        "node_id": "C_kwDOErHI99oAKDUxMjRkMGUxZjEzYTJmZDFmYWRlNzc1Mzc0NjI5MmI2MDMyOWJiMzg",
         "commit": {
           "author": {
-            "name": "clean99",
+            "name": "Pooya Parsa",
             "email": "redacted@example.invalid",
-            "date": "2026-11-10T15:26:59Z"
+            "date": "2026-12-10T23:49:46Z"
           },
           "committer": {
-            "name": "GitHub",
+            "name": "Pooya Parsa",
             "email": "redacted@example.invalid",
-            "date": "2026-11-10T15:26:59Z"
+            "date": "2026-12-10T23:49:46Z"
           },
-          "message": "fix(cache): honor request methods when evaluating cache headers (#1624)",
+          "message": "chore(release): v2.1.0",
           "tree": {
-            "sha": "2e4ccdb59031c3693df2abf2a5dddf946cc068d5",
-            "url": "https://api.github.com/repos/h3js/h3/git/trees/2e4ccdb59031c3693df2abf2a5dddf946cc068d5"
+            "sha": "509429e5abf4805eb51a30b9177cd7aba0cfd6c9",
+            "url": "https://api.github.com/repos/h3js/h3/git/trees/509429e5abf4805eb51a30b9177cd7aba0cfd6c9"
           },
-          "url": "https://api.github.com/repos/h3js/h3/git/commits/060121a0ad76b2d9b50f23f0530b7129f2446662",
+          "url": "https://api.github.com/repos/h3js/h3/git/commits/5124d0e1f13a2fd1fade7753746292b60329bb38",
           "comment_count": 0,
           "verification": {
-            "verified": true,
-            "reason": "valid",
-            "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJq8zfDCRC1aQ7uu5UhlAAA22IQADp3RCCUT0PpCvH0sM38xVqQ\n9YBk2U45Xa/5yPd326cx/WKoeHxFCGcqJcsqXJCRLLHQETg99NpcwZcdj8gdaI70\nEHH7kn3Qy80Y1oK5GZsrUBRWeFS8XIpT1STI8euXicjg0aCBSpOfKbzuY3CPvt91\nFhfuLKzIxmKjrW7I9AwGtega4fLF8gGu9UntSuPjgOb6UyVKeX8Y53aXorWOf7Nc\nSP2vhMJl8gUiJUDXxULICFJq+5VcxcC293Fsutxc0Ik6gIzNl+0ckvpbaMfe30C4\njhdwGCE8LDX+/AfWkuryzi5X+d0NaRXb8zENlrQ84NOi6wPmbm9xgs8N1IvF3mPp\nWCC1TIuK5fu19ApDRaAb6gVbJLK6rtBRxdja8vY1B1N8gEDG/33oakgmmJHsSIgH\nv89Q9o3uyX1Zs8Des/8WusGK5F7un167ZtbuhZF9Pm8fBhqkFFpN9o5XRkQFL4Eq\nalPflW+a1MIXRr/shZmphuApWa7zn4VtpkTf253FeL0g36AiG4LqyQ+mYKlJSUdZ\nfGFZGTDaZOCoZyQZbNUNh2VSObtTJi4ZAArkKVeJZmobDiELkugL5OXEBpnOZjsw\nzb1cb+dLuloPQ23xLUyaxSgde1Z+ltzJvwtURUJJtC39EdeOfc5Wj0w+WE6DOm8e\nrvx6NP2bziXaFAfxX13l\n=giB8\n-----END PGP SIGNATURE-----\n",
-            "payload": "tree 2e4ccdb59031c3693df2abf2a5dddf946cc068d5\nparent ccd127b48e21a8be1439406932372aaa20a0b0fd\nauthor clean99 <redacted@example.invalid> 1794324419 +0800\ncommitter GitHub <redacted@example.invalid> 1794324419 +0100\n\nfix(cache): honor request methods when evaluating cache headers (#1624)",
-            "verified_at": "2026-11-10T15:26:59Z"
+            "verified": false,
+            "reason": "unsigned",
+            "signature": null,
+            "payload": null,
+            "verified_at": null
           }
         },
-        "url": "https://api.github.com/repos/h3js/h3/commits/060121a0ad76b2d9b50f23f0530b7129f2446662",
-        "html_url": "https://github.com/h3js/h3/commit/060121a0ad76b2d9b50f23f0530b7129f2446662",
-        "comments_url": "https://api.github.com/repos/h3js/h3/commits/060121a0ad76b2d9b50f23f0530b7129f2446662/comments",
+        "url": "https://api.github.com/repos/h3js/h3/commits/5124d0e1f13a2fd1fade7753746292b60329bb38",
+        "html_url": "https://github.com/h3js/h3/commit/5124d0e1f13a2fd1fade7753746292b60329bb38",
+        "comments_url": "https://api.github.com/repos/h3js/h3/commits/5124d0e1f13a2fd1fade7753746292b60329bb38/comments",
         "author": {
-          "login": "clean99",
-          "id": 53188310,
+          "login": "pi0",
+          "id": 5158436,
           "node_id": "REDACTED",
-          "avatar_url": "https://avatars.githubusercontent.com/u/53188310?v=4",
+          "avatar_url": "https://avatars.githubusercontent.com/u/5158436?v=4",
           "gravatar_id": "",
-          "url": "https://api.github.com/users/clean99",
-          "html_url": "https://github.com/clean99",
-          "followers_url": "https://api.github.com/users/clean99/followers",
-          "following_url": "https://api.github.com/users/clean99/following{/other_user}",
-          "gists_url": "https://api.github.com/users/clean99/gists{/gist_id}",
-          "starred_url": "https://api.github.com/users/clean99/starred{/owner}{/repo}",
-          "subscriptions_url": "https://api.github.com/users/clean99/subscriptions",
-          "organizations_url": "https://api.github.com/users/clean99/orgs",
-          "repos_url": "https://api.github.com/users/clean99/repos",
-          "events_url": "https://api.github.com/users/clean99/events{/privacy}",
-          "received_events_url": "https://api.github.com/users/clean99/received_events",
+          "url": "https://api.github.com/users/pi0",
+          "html_url": "https://github.com/pi0",
+          "followers_url": "https://api.github.com/users/pi0/followers",
+          "following_url": "https://api.github.com/users/pi0/following{/other_user}",
+          "gists_url": "https://api.github.com/users/pi0/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/pi0/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/pi0/subscriptions",
+          "organizations_url": "https://api.github.com/users/pi0/orgs",
+          "repos_url": "https://api.github.com/users/pi0/repos",
+          "events_url": "https://api.github.com/users/pi0/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/pi0/received_events",
           "type": "User",
           "user_view_type": "public",
           "site_admin": false
         },
         "committer": {
-          "login": "web-flow",
-          "id": 19864447,
+          "login": "pi0",
+          "id": 5158436,
           "node_id": "REDACTED",
-          "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+          "avatar_url": "https://avatars.githubusercontent.com/u/5158436?v=4",
           "gravatar_id": "",
-          "url": "https://api.github.com/users/web-flow",
-          "html_url": "https://github.com/web-flow",
-          "followers_url": "https://api.github.com/users/web-flow/followers",
-          "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
-          "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
-          "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
-          "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
-          "organizations_url": "https://api.github.com/users/web-flow/orgs",
-          "repos_url": "https://api.github.com/users/web-flow/repos",
-          "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
-          "received_events_url": "https://api.github.com/users/web-flow/received_events",
+          "url": "https://api.github.com/users/pi0",
+          "html_url": "https://github.com/pi0",
+          "followers_url": "https://api.github.com/users/pi0/followers",
+          "following_url": "https://api.github.com/users/pi0/following{/other_user}",
+          "gists_url": "https://api.github.com/users/pi0/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/pi0/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/pi0/subscriptions",
+          "organizations_url": "https://api.github.com/users/pi0/orgs",
+          "repos_url": "https://api.github.com/users/pi0/repos",
+          "events_url": "https://api.github.com/users/pi0/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/pi0/received_events",
           "type": "User",
           "user_view_type": "public",
           "site_admin": false
         },
         "parents": [
           {
-            "sha": "ccd127b48e21a8be1439406932372aaa20a0b0fd",
-            "url": "https://api.github.com/repos/h3js/h3/commits/ccd127b48e21a8be1439406932372aaa20a0b0fd",
-            "html_url": "https://github.com/h3js/h3/commit/ccd127b48e21a8be1439406932372aaa20a0b0fd"
+            "sha": "e5fe432ff304b161e158701e0b44c7b531a1c264",
+            "url": "https://api.github.com/repos/h3js/h3/commits/e5fe432ff304b161e158701e0b44c7b531a1c264",
+            "html_url": "https://github.com/h3js/h3/commit/e5fe432ff304b161e158701e0b44c7b531a1c264"
           }
         ]
       },
       "merge_base_commit": {
-        "sha": "060121a0ad76b2d9b50f23f0530b7129f2446662",
-        "node_id": "C_kwDOErHI99oAKDA2MDEyMWEwYWQ3NmIyZDliNTBmMjNmMDUzMGI3MTI5ZjI0NDY2NjI",
+        "sha": "5124d0e1f13a2fd1fade7753746292b60329bb38",
+        "node_id": "C_kwDOErHI99oAKDUxMjRkMGUxZjEzYTJmZDFmYWRlNzc1Mzc0NjI5MmI2MDMyOWJiMzg",
         "commit": {
           "author": {
-            "name": "clean99",
+            "name": "Pooya Parsa",
             "email": "redacted@example.invalid",
-            "date": "2026-11-10T15:26:59Z"
+            "date": "2026-12-10T23:49:46Z"
           },
           "committer": {
-            "name": "GitHub",
+            "name": "Pooya Parsa",
             "email": "redacted@example.invalid",
-            "date": "2026-11-10T15:26:59Z"
+            "date": "2026-12-10T23:49:46Z"
           },
-          "message": "fix(cache): honor request methods when evaluating cache headers (#1624)",
+          "message": "chore(release): v2.1.0",
           "tree": {
-            "sha": "2e4ccdb59031c3693df2abf2a5dddf946cc068d5",
-            "url": "https://api.github.com/repos/h3js/h3/git/trees/2e4ccdb59031c3693df2abf2a5dddf946cc068d5"
+            "sha": "509429e5abf4805eb51a30b9177cd7aba0cfd6c9",
+            "url": "https://api.github.com/repos/h3js/h3/git/trees/509429e5abf4805eb51a30b9177cd7aba0cfd6c9"
           },
-          "url": "https://api.github.com/repos/h3js/h3/git/commits/060121a0ad76b2d9b50f23f0530b7129f2446662",
+          "url": "https://api.github.com/repos/h3js/h3/git/commits/5124d0e1f13a2fd1fade7753746292b60329bb38",
           "comment_count": 0,
           "verification": {
-            "verified": true,
-            "reason": "valid",
-            "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJq8zfDCRC1aQ7uu5UhlAAA22IQADp3RCCUT0PpCvH0sM38xVqQ\n9YBk2U45Xa/5yPd326cx/WKoeHxFCGcqJcsqXJCRLLHQETg99NpcwZcdj8gdaI70\nEHH7kn3Qy80Y1oK5GZsrUBRWeFS8XIpT1STI8euXicjg0aCBSpOfKbzuY3CPvt91\nFhfuLKzIxmKjrW7I9AwGtega4fLF8gGu9UntSuPjgOb6UyVKeX8Y53aXorWOf7Nc\nSP2vhMJl8gUiJUDXxULICFJq+5VcxcC293Fsutxc0Ik6gIzNl+0ckvpbaMfe30C4\njhdwGCE8LDX+/AfWkuryzi5X+d0NaRXb8zENlrQ84NOi6wPmbm9xgs8N1IvF3mPp\nWCC1TIuK5fu19ApDRaAb6gVbJLK6rtBRxdja8vY1B1N8gEDG/33oakgmmJHsSIgH\nv89Q9o3uyX1Zs8Des/8WusGK5F7un167ZtbuhZF9Pm8fBhqkFFpN9o5XRkQFL4Eq\nalPflW+a1MIXRr/shZmphuApWa7zn4VtpkTf253FeL0g36AiG4LqyQ+mYKlJSUdZ\nfGFZGTDaZOCoZyQZbNUNh2VSObtTJi4ZAArkKVeJZmobDiELkugL5OXEBpnOZjsw\nzb1cb+dLuloPQ23xLUyaxSgde1Z+ltzJvwtURUJJtC39EdeOfc5Wj0w+WE6DOm8e\nrvx6NP2bziXaFAfxX13l\n=giB8\n-----END PGP SIGNATURE-----\n",
-            "payload": "tree 2e4ccdb59031c3693df2abf2a5dddf946cc068d5\nparent ccd127b48e21a8be1439406932372aaa20a0b0fd\nauthor clean99 <redacted@example.invalid> 1794324419 +0800\ncommitter GitHub <redacted@example.invalid> 1794324419 +0100\n\nfix(cache): honor request methods when evaluating cache headers (#1624)",
-            "verified_at": "2026-11-10T15:26:59Z"
+            "verified": false,
+            "reason": "unsigned",
+            "signature": null,
+            "payload": null,
+            "verified_at": null
           }
         },
-        "url": "https://api.github.com/repos/h3js/h3/commits/060121a0ad76b2d9b50f23f0530b7129f2446662",
-        "html_url": "https://github.com/h3js/h3/commit/060121a0ad76b2d9b50f23f0530b7129f2446662",
-        "comments_url": "https://api.github.com/repos/h3js/h3/commits/060121a0ad76b2d9b50f23f0530b7129f2446662/comments",
+        "url": "https://api.github.com/repos/h3js/h3/commits/5124d0e1f13a2fd1fade7753746292b60329bb38",
+        "html_url": "https://github.com/h3js/h3/commit/5124d0e1f13a2fd1fade7753746292b60329bb38",
+        "comments_url": "https://api.github.com/repos/h3js/h3/commits/5124d0e1f13a2fd1fade7753746292b60329bb38/comments",
         "author": {
-          "login": "clean99",
-          "id": 53188310,
+          "login": "pi0",
+          "id": 5158436,
           "node_id": "REDACTED",
-          "avatar_url": "https://avatars.githubusercontent.com/u/53188310?v=4",
+          "avatar_url": "https://avatars.githubusercontent.com/u/5158436?v=4",
           "gravatar_id": "",
-          "url": "https://api.github.com/users/clean99",
-          "html_url": "https://github.com/clean99",
-          "followers_url": "https://api.github.com/users/clean99/followers",
-          "following_url": "https://api.github.com/users/clean99/following{/other_user}",
-          "gists_url": "https://api.github.com/users/clean99/gists{/gist_id}",
-          "starred_url": "https://api.github.com/users/clean99/starred{/owner}{/repo}",
-          "subscriptions_url": "https://api.github.com/users/clean99/subscriptions",
-          "organizations_url": "https://api.github.com/users/clean99/orgs",
-          "repos_url": "https://api.github.com/users/clean99/repos",
-          "events_url": "https://api.github.com/users/clean99/events{/privacy}",
-          "received_events_url": "https://api.github.com/users/clean99/received_events",
+          "url": "https://api.github.com/users/pi0",
+          "html_url": "https://github.com/pi0",
+          "followers_url": "https://api.github.com/users/pi0/followers",
+          "following_url": "https://api.github.com/users/pi0/following{/other_user}",
+          "gists_url": "https://api.github.com/users/pi0/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/pi0/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/pi0/subscriptions",
+          "organizations_url": "https://api.github.com/users/pi0/orgs",
+          "repos_url": "https://api.github.com/users/pi0/repos",
+          "events_url": "https://api.github.com/users/pi0/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/pi0/received_events",
           "type": "User",
           "user_view_type": "public",
           "site_admin": false
         },
         "committer": {
-          "login": "web-flow",
-          "id": 19864447,
+          "login": "pi0",
+          "id": 5158436,
           "node_id": "REDACTED",
-          "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+          "avatar_url": "https://avatars.githubusercontent.com/u/5158436?v=4",
           "gravatar_id": "",
-          "url": "https://api.github.com/users/web-flow",
-          "html_url": "https://github.com/web-flow",
-          "followers_url": "https://api.github.com/users/web-flow/followers",
-          "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
-          "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
-          "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
-          "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
-          "organizations_url": "https://api.github.com/users/web-flow/orgs",
-          "repos_url": "https://api.github.com/users/web-flow/repos",
-          "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
-          "received_events_url": "https://api.github.com/users/web-flow/received_events",
+          "url": "https://api.github.com/users/pi0",
+          "html_url": "https://github.com/pi0",
+          "followers_url": "https://api.github.com/users/pi0/followers",
+          "following_url": "https://api.github.com/users/pi0/following{/other_user}",
+          "gists_url": "https://api.github.com/users/pi0/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/pi0/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/pi0/subscriptions",
+          "organizations_url": "https://api.github.com/users/pi0/orgs",
+          "repos_url": "https://api.github.com/users/pi0/repos",
+          "events_url": "https://api.github.com/users/pi0/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/pi0/received_events",
           "type": "User",
           "user_view_type": "public",
           "site_admin": false
         },
         "parents": [
           {
-            "sha": "ccd127b48e21a8be1439406932372aaa20a0b0fd",
-            "url": "https://api.github.com/repos/h3js/h3/commits/ccd127b48e21a8be1439406932372aaa20a0b0fd",
-            "html_url": "https://github.com/h3js/h3/commit/ccd127b48e21a8be1439406932372aaa20a0b0fd"
+            "sha": "e5fe432ff304b161e158701e0b44c7b531a1c264",
+            "url": "https://api.github.com/repos/h3js/h3/commits/e5fe432ff304b161e158701e0b44c7b531a1c264",
+            "html_url": "https://github.com/h3js/h3/commit/e5fe432ff304b161e158701e0b44c7b531a1c264"
           }
         ]
       },
@@ -189,54 +189,54 @@
       "total_commits": 4,
       "commits": [
         {
-          "sha": "2ce0e5f660589b841c1abce2942c27dd46c5d3a0",
-          "node_id": "C_kwDOErHI99oAKDJjZTBlNWY2NjA1ODliODQxYzFhYmNlMjk0MmMyN2RkNDZjNWQzYTA",
+          "sha": "d2c016422577bbfbd10aaedf74245b87720b0ba1",
+          "node_id": "C_kwDOErHI99oAKGQyYzAxNjQyMjU3N2JiZmJkMTBhYWVkZjc0MjQ1Yjg3NzIwYjBiYTE",
           "commit": {
             "author": {
-              "name": "Pavel Kuzmin",
+              "name": "Damian Głowala",
               "email": "redacted@example.invalid",
-              "date": "2026-11-10T15:28:51Z"
+              "date": "2026-12-11T10:48:58Z"
             },
             "committer": {
               "name": "GitHub",
               "email": "redacted@example.invalid",
-              "date": "2026-11-10T15:28:51Z"
+              "date": "2026-12-11T10:48:58Z"
             },
-            "message": "docs: add h3-prometheus to community section (#1575)",
+            "message": "types: drop remaining `as any` casts (#1720)\n\n* types: drop remaining `as any` casts\n\n* fix: apply code review changes",
             "tree": {
-              "sha": "4f9db436856c299acc3d6d17df364378353e17fc",
-              "url": "https://api.github.com/repos/h3js/h3/git/trees/4f9db436856c299acc3d6d17df364378353e17fc"
+              "sha": "e8d3467fc10a6443c52b2e751450b0b37b3ddd1e",
+              "url": "https://api.github.com/repos/h3js/h3/git/trees/e8d3467fc10a6443c52b2e751450b0b37b3ddd1e"
             },
-            "url": "https://api.github.com/repos/h3js/h3/git/commits/2ce0e5f660589b841c1abce2942c27dd46c5d3a0",
+            "url": "https://api.github.com/repos/h3js/h3/git/commits/d2c016422577bbfbd10aaedf74245b87720b0ba1",
             "comment_count": 0,
             "verification": {
               "verified": true,
               "reason": "valid",
-              "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJq8zgzCRC1aQ7uu5UhlAAAo2IQAFghBHLg26AOi3eYkFKLX7d5\nwB1OGn526pf7gN8B6hivzSKiUJ+g/kfiSCNOKGjBdN+gDkeDuuc5ft2SP4NNi9H2\nrGt5ns0ey+MRq38U5ZIoi/5MJeq679rukcILM5BVaGy4JE8ACvuC+VOMGNJ+Xetl\n98Et0EIb+mZeSxVJXk688Sg/sS/c7BiU2pe0+0aTS9V/PJv1K9v90g8NdSMQrl2B\n3kcPVHTuzQlveyw3V1p2nI0v3p03gy/yB3+gyBKLS5RS0MfhkOh1E2jpOs26qeVI\nU0U1IlSAjhoa/kc6zOElZYzRSYTPHI+lKL/3E2i2xefHzP3fnic7tggxNf+PCpuu\nSzTy/19Iw5knzCt2vp5hjjqsc0+7riWVAOVIMCzrZbbPPj9yNvLOYE6MXemGmVhe\nnWYkXyaqzRnsJct3oWh8A7/bSEzx0DELUg8ZTv1ppozfW9DAy1CiSf0pC/u6RGu7\ni107KV7Pv75iyqHOmWeoe9ldQ1CDG3kShABeCYEcW4agShkak53PGxl83LhV3Lns\n7Ocay6aYN3bvomicvx5tRoZFej5yocuYFBm7T2zDO7pyH6QhoUaLR3h/dQMGIQuS\nwr7adL5mEVD7FviyaiRkE3A6S+yubDgId4xtjDJN8LmDGvMgTyFBsCAYE1z+oEC2\nsu+7Uq7RFG63+sSflTHt\n=LNW2\n-----END PGP SIGNATURE-----\n",
-              "payload": "tree 4f9db436856c299acc3d6d17df364378353e17fc\nparent 060121a0ad76b2d9b50f23f0530b7129f2446662\nauthor Pavel Kuzmin <redacted@example.invalid> 1794324531 +0500\ncommitter GitHub <redacted@example.invalid> 1794324531 +0100\n\ndocs: add h3-prometheus to community section (#1575)",
-              "verified_at": "2026-11-10T15:28:52Z"
+              "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrG9UaCRC1aQ7uu5UhlAAA4FMQAKwOzOysmLRTeICO0U85hwqy\n+Vm6gBLQ3HC6PVM1XIE8n5/wG2MK2Eu5ySfz3f8oUtRAjXzRL2qOMNXaWh4K+B9H\nuECz9CzoFlugJbvDbXxYNgWYL7lEOqrkPeg3W/KtbSAWEeqQWzWbLAvXUffbo70m\n32Vs38ibnxpZZz5HZwCyRsWrGpc379iRInXEpq1TLUaWniUTRVUgnpcMBUCCEWzF\nsaan7trb766SLCDPD+cETEnW0ZI9kH8skIlNgJ2a6Bd/5+r9TZyvgO6uwPKsyzug\nHeq5SgOGoDG3YVdozbTitmTW4DFSlrPJLdGlGjXS00XCl/P6NfsTbv3LZNUKUEzC\n6jgxQYqLuMtMqmWqQEAIOduES7pWN560/nDSlAQ3NEwIb1i+69H/Ohp9qlzKypt8\nWVXCLyGbBB5CTOo7IFlyPrq57HwpScl0VWdl2HF46RFG79ErMO696F5yFsVecxgP\nd8kkAIVs0Y68cxhwBKtN+jrEVbz5fPgKPAtWIND2imZLLBrq0dO2TE3KHUvHzuGr\nWNyTvq4elIjl9/EEPkz7rStlKmRwRgwxtee2Q1mQzs0sSchDMDUM9QyL9/ewlpm3\nBoUd3sROKGwN797ahJbap9UcUbJ9UJSQn4Ooe9ENYglmIEkeicSJ0J97M3yT0LNT\nubcS5SoSiPI+5Ej87fDA\n=4ZJH\n-----END PGP SIGNATURE-----\n",
+              "payload": "tree e8d3467fc10a6443c52b2e751450b0b37b3ddd1e\nparent 5124d0e1f13a2fd1fade7753746292b60329bb38\nauthor Damian Głowala <redacted@example.invalid> 1796986138 +0100\ncommitter GitHub <redacted@example.invalid> 1796986138 +0100\n\ntypes: drop remaining `as any` casts (#1720)\n\n* types: drop remaining `as any` casts\n\n* fix: apply code review changes",
+              "verified_at": "2026-12-11T10:48:58Z"
             }
           },
-          "url": "https://api.github.com/repos/h3js/h3/commits/2ce0e5f660589b841c1abce2942c27dd46c5d3a0",
-          "html_url": "https://github.com/h3js/h3/commit/2ce0e5f660589b841c1abce2942c27dd46c5d3a0",
-          "comments_url": "https://api.github.com/repos/h3js/h3/commits/2ce0e5f660589b841c1abce2942c27dd46c5d3a0/comments",
+          "url": "https://api.github.com/repos/h3js/h3/commits/d2c016422577bbfbd10aaedf74245b87720b0ba1",
+          "html_url": "https://github.com/h3js/h3/commit/d2c016422577bbfbd10aaedf74245b87720b0ba1",
+          "comments_url": "https://api.github.com/repos/h3js/h3/commits/d2c016422577bbfbd10aaedf74245b87720b0ba1/comments",
           "author": {
-            "login": "s00d",
-            "id": 2684895,
+            "login": "DamianGlowala",
+            "id": 48835293,
             "node_id": "REDACTED",
-            "avatar_url": "https://avatars.githubusercontent.com/u/2684895?v=4",
+            "avatar_url": "https://avatars.githubusercontent.com/u/48835293?v=4",
             "gravatar_id": "",
-            "url": "https://api.github.com/users/s00d",
-            "html_url": "https://github.com/s00d",
-            "followers_url": "https://api.github.com/users/s00d/followers",
-            "following_url": "https://api.github.com/users/s00d/following{/other_user}",
-            "gists_url": "https://api.github.com/users/s00d/gists{/gist_id}",
-            "starred_url": "https://api.github.com/users/s00d/starred{/owner}{/repo}",
-            "subscriptions_url": "https://api.github.com/users/s00d/subscriptions",
-            "organizations_url": "https://api.github.com/users/s00d/orgs",
-            "repos_url": "https://api.github.com/users/s00d/repos",
-            "events_url": "https://api.github.com/users/s00d/events{/privacy}",
-            "received_events_url": "https://api.github.com/users/s00d/received_events",
+            "url": "https://api.github.com/users/DamianGlowala",
+            "html_url": "https://github.com/DamianGlowala",
+            "followers_url": "https://api.github.com/users/DamianGlowala/followers",
+            "following_url": "https://api.github.com/users/DamianGlowala/following{/other_user}",
+            "gists_url": "https://api.github.com/users/DamianGlowala/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/DamianGlowala/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/DamianGlowala/subscriptions",
+            "organizations_url": "https://api.github.com/users/DamianGlowala/orgs",
+            "repos_url": "https://api.github.com/users/DamianGlowala/repos",
+            "events_url": "https://api.github.com/users/DamianGlowala/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/DamianGlowala/received_events",
             "type": "User",
             "user_view_type": "public",
             "site_admin": false
@@ -264,61 +264,61 @@
           },
           "parents": [
             {
-              "sha": "060121a0ad76b2d9b50f23f0530b7129f2446662",
-              "url": "https://api.github.com/repos/h3js/h3/commits/060121a0ad76b2d9b50f23f0530b7129f2446662",
-              "html_url": "https://github.com/h3js/h3/commit/060121a0ad76b2d9b50f23f0530b7129f2446662"
+              "sha": "5124d0e1f13a2fd1fade7753746292b60329bb38",
+              "url": "https://api.github.com/repos/h3js/h3/commits/5124d0e1f13a2fd1fade7753746292b60329bb38",
+              "html_url": "https://github.com/h3js/h3/commit/5124d0e1f13a2fd1fade7753746292b60329bb38"
             }
           ]
         },
         {
-          "sha": "d252549ca9f39690a3547fe440f42db6b7c4f612",
-          "node_id": "C_kwDOErHI99oAKGQyNTI1NDljYTlmMzk2OTBhMzU0N2ZlNDQwZjQyZGI2YjdjNGY2MTI",
+          "sha": "7c2c9a2f9af97495b9245e9cfa0540fa67de1a2f",
+          "node_id": "C_kwDOErHI99oAKDdjMmM5YTJmOWFmOTc0OTViOTI0NWU5Y2ZhMDU0MGZhNjdkZTFhMmY",
           "commit": {
             "author": {
-              "name": "Ngo Quoc Viet",
+              "name": "pi0x",
               "email": "redacted@example.invalid",
-              "date": "2026-11-10T15:45:14Z"
+              "date": "2026-12-11T11:53:15Z"
             },
             "committer": {
               "name": "GitHub",
               "email": "redacted@example.invalid",
-              "date": "2026-11-10T15:45:14Z"
+              "date": "2026-12-11T11:53:15Z"
             },
-            "message": "fix(response): keep `iterable` streaming past skipped values (#1615)",
+            "message": "perf(response): merge prepared headers without materializing `FastResponse` (#1722)\n\nUse srvx's internal `NodeResponse._withHeaders()` (srvx 1.0.10) when merging\n`event.res.headers` into a handler-returned response. Reading `val.body` built\nthe native `Response` on Node: merged responses were sent chunked instead of\nwith `content-length`, and a reused module-level `FastResponse` failed on its\nsecond request with a locked stream. Older srvx and other runtimes keep the\nprevious path.\n\nRefs #1715\n\nCo-authored-by: Pooya Parsa <redacted@example.invalid>",
             "tree": {
-              "sha": "064b0c448c7d356fe94202064a89092d05a20f26",
-              "url": "https://api.github.com/repos/h3js/h3/git/trees/064b0c448c7d356fe94202064a89092d05a20f26"
+              "sha": "04334abff6b76a4281bc18ec7420fb916b97c065",
+              "url": "https://api.github.com/repos/h3js/h3/git/trees/04334abff6b76a4281bc18ec7420fb916b97c065"
             },
-            "url": "https://api.github.com/repos/h3js/h3/git/commits/d252549ca9f39690a3547fe440f42db6b7c4f612",
+            "url": "https://api.github.com/repos/h3js/h3/git/commits/7c2c9a2f9af97495b9245e9cfa0540fa67de1a2f",
             "comment_count": 0,
             "verification": {
               "verified": true,
               "reason": "valid",
-              "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJq8zwKCRC1aQ7uu5UhlAAA38YQAFC0xXuF0NMEE1V0T7cfDU0S\nBYcmS0Ckd0nME1PR/+5od/0DiBXBCkg/IAWi6GnYBJtN1/KkdggwKuZvJXRbVHKm\nr2+AFLTJHgp3Pt+duXr3fnvJSg+IyatngV0X6GJEX8LvAOrNr94ipg/dq6KGdVxA\nFiiuxmdH/r4185mDsCmYvO2DfCHP7/1/v8+h45JP+IuD/3Kzpo4IdyI/MoYFF7ZM\nzaWWbnxTST3SrlPQNCEh9VEqHMjqg3WVD7GfOIwO6oN9PBm60kQJxVE+8LzT1tUA\n5PyRFe3MCPHLnlwWYcy8QNFv7n/oWxd3/0t0ouhtH9FKuhRhkXLdkytljW2DZDIA\nwidDxE3iKQLgTAMIElMIqFaMMICEWegAsodC/Hl1z+XHvl9VH42k+4+qZS0KHtbA\n5Nb1iTWLANwrWIXEmeUNNAW75ll5pHrWw/2Ma9qcxXDgoQzpDLAtM9zFcmbKHcqT\nETGLUEF/5MiMledSBjlDNrG85hBwxmqrsJNkl0yR5Q79tm7AOAx3SaBFFLTosAXt\nR1nn8oDyVPPtRjpVJz/ZQzxHpdHEeE02Ox9Kv7HKDVC6RYfW9ZB9O/hmX0wac7sd\nxl9dR7ahqmp65KChmeX+ENWZdG5PPEx90BqF716cNmvqDTSZicKw03WvfcAj/8JS\nCITVwINz0Vs/5/xm7FzF\n=Dqia\n-----END PGP SIGNATURE-----\n",
-              "payload": "tree 064b0c448c7d356fe94202064a89092d05a20f26\nparent 2ce0e5f660589b841c1abce2942c27dd46c5d3a0\nauthor Ngo Quoc Viet <redacted@example.invalid> 1794325514 +0700\ncommitter GitHub <redacted@example.invalid> 1794325514 +0100\n\nfix(response): keep `iterable` streaming past skipped values (#1615)",
-              "verified_at": "2026-11-10T15:45:15Z"
+              "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrG+QrCRC1aQ7uu5UhlAAAAbMQACF8VksjNduOdwyyaHoCM0ul\nnNh97nHf5XHrWvABh+N/jmyBG4xyzc1AKeo4593FQ5yzQ2C/cl1cQKxMtyh1nN0t\n5iOyl9bWICzAEfFMiyy/RcxJhlWImzfQC0Udz/L6HpTUqyHFJtcl+bxOxNce2L5f\nsUmokHTndNydJf946UTohcvUpsYXoH9rKqaWvm1+H+0vO7MBRhdk+Fbvb/NfB9GI\nBfpv/B2xEZgT1Reh6qVPvWH+j5BYSjHi7gG9fMPSuKMoOReReWE6oHHkpuEV0JrF\nhWHEem6exxaNYtkCCUo8Lkrw/nfPpPi7e+yXE0Phz1bGfUmSNqq2RM6DFlX5GOc2\nIo0Y3PfE5YD6Z+hiwwlOiIbAFt9zb0xUqhHqwErVFSpciTeiMKA4pqAdRSZOKPlI\nCH0frIAQ0xSgk0TKvaOVABBHqxVnBCmuFTnt6+iZTMI9C10dttHdp4NKmW5G+iJ0\nj1r3L0ilFPi8EjhwoRogNgTqtRe9Ny6HZLgvmkkNLxNObuMpPUSSmvtkys20hdqu\n53sYk+pZLdWM+nNDcETSNIfBMQLBD4e6QiDVQNSnwmhx9EOU16jEnZ/omE/mVwcW\ntg4YKDQahNnQyiP7rH2tY/Q2qzc2UCk2E2My4CiaTHN0THa0fohIIMg/v/NDlX7G\nCq0oZQhj1N5poa4SHdqX\n=3Q6G\n-----END PGP SIGNATURE-----\n",
+              "payload": "tree 04334abff6b76a4281bc18ec7420fb916b97c065\nparent d2c016422577bbfbd10aaedf74245b87720b0ba1\nauthor pi0x <redacted@example.invalid> 1796989995 +0900\ncommitter GitHub <redacted@example.invalid> 1796989995 +0100\n\nperf(response): merge prepared headers without materializing `FastResponse` (#1722)\n\nUse srvx's internal `NodeResponse._withHeaders()` (srvx 1.0.10) when merging\n`event.res.headers` into a handler-returned response. Reading `val.body` built\nthe native `Response` on Node: merged responses were sent chunked instead of\nwith `content-length`, and a reused module-level `FastResponse` failed on its\nsecond request with a locked stream. Older srvx and other runtimes keep the\nprevious path.\n\nRefs #1715\n\nCo-authored-by: Pooya Parsa <redacted@example.invalid>",
+              "verified_at": "2026-12-11T11:53:16Z"
             }
           },
-          "url": "https://api.github.com/repos/h3js/h3/commits/d252549ca9f39690a3547fe440f42db6b7c4f612",
-          "html_url": "https://github.com/h3js/h3/commit/d252549ca9f39690a3547fe440f42db6b7c4f612",
-          "comments_url": "https://api.github.com/repos/h3js/h3/commits/d252549ca9f39690a3547fe440f42db6b7c4f612/comments",
+          "url": "https://api.github.com/repos/h3js/h3/commits/7c2c9a2f9af97495b9245e9cfa0540fa67de1a2f",
+          "html_url": "https://github.com/h3js/h3/commit/7c2c9a2f9af97495b9245e9cfa0540fa67de1a2f",
+          "comments_url": "https://api.github.com/repos/h3js/h3/commits/7c2c9a2f9af97495b9245e9cfa0540fa67de1a2f/comments",
           "author": {
-            "login": "NgoQuocViet2001",
-            "id": 123613986,
+            "login": "pi0x",
+            "id": 286783767,
             "node_id": "REDACTED",
-            "avatar_url": "https://avatars.githubusercontent.com/u/123613986?v=4",
+            "avatar_url": "https://avatars.githubusercontent.com/u/286783767?v=4",
             "gravatar_id": "",
-            "url": "https://api.github.com/users/NgoQuocViet2001",
-            "html_url": "https://github.com/NgoQuocViet2001",
-            "followers_url": "https://api.github.com/users/NgoQuocViet2001/followers",
-            "following_url": "https://api.github.com/users/NgoQuocViet2001/following{/other_user}",
-            "gists_url": "https://api.github.com/users/NgoQuocViet2001/gists{/gist_id}",
-            "starred_url": "https://api.github.com/users/NgoQuocViet2001/starred{/owner}{/repo}",
-            "subscriptions_url": "https://api.github.com/users/NgoQuocViet2001/subscriptions",
-            "organizations_url": "https://api.github.com/users/NgoQuocViet2001/orgs",
-            "repos_url": "https://api.github.com/users/NgoQuocViet2001/repos",
-            "events_url": "https://api.github.com/users/NgoQuocViet2001/events{/privacy}",
-            "received_events_url": "https://api.github.com/users/NgoQuocViet2001/received_events",
+            "url": "https://api.github.com/users/pi0x",
+            "html_url": "https://github.com/pi0x",
+            "followers_url": "https://api.github.com/users/pi0x/followers",
+            "following_url": "https://api.github.com/users/pi0x/following{/other_user}",
+            "gists_url": "https://api.github.com/users/pi0x/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/pi0x/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/pi0x/subscriptions",
+            "organizations_url": "https://api.github.com/users/pi0x/orgs",
+            "repos_url": "https://api.github.com/users/pi0x/repos",
+            "events_url": "https://api.github.com/users/pi0x/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/pi0x/received_events",
             "type": "User",
             "user_view_type": "public",
             "site_admin": false
@@ -346,73 +346,385 @@
           },
           "parents": [
             {
-              "sha": "2ce0e5f660589b841c1abce2942c27dd46c5d3a0",
-              "url": "https://api.github.com/repos/h3js/h3/commits/2ce0e5f660589b841c1abce2942c27dd46c5d3a0",
-              "html_url": "https://github.com/h3js/h3/commit/2ce0e5f660589b841c1abce2942c27dd46c5d3a0"
+              "sha": "d2c016422577bbfbd10aaedf74245b87720b0ba1",
+              "url": "https://api.github.com/repos/h3js/h3/commits/d2c016422577bbfbd10aaedf74245b87720b0ba1",
+              "html_url": "https://github.com/h3js/h3/commit/d2c016422577bbfbd10aaedf74245b87720b0ba1"
             }
           ]
         }
       ],
       "files": [
         {
-          "sha": "9ff395fe8ffd28368940bb438a780ba91951dd5c",
-          "filename": "docs/2.utils/99.community.md",
+          "sha": "dafc931fbbe73a0cf638a8a7ec78c3383b1ba510",
+          "filename": "CHANGELOG.md",
+          "status": "modified",
+          "additions": 18,
+          "deletions": 0,
+          "changes": 18,
+          "blob_url": "https://github.com/h3js/h3/blob/13f2211349a16ba0cf04531691acf70ed177489b/CHANGELOG.md",
+          "raw_url": "https://github.com/h3js/h3/raw/13f2211349a16ba0cf04531691acf70ed177489b/CHANGELOG.md",
+          "contents_url": "https://api.github.com/repos/h3js/h3/contents/CHANGELOG.md?ref=13f2211349a16ba0cf04531691acf70ed177489b",
+          "patch": "@@ -2,6 +2,24 @@\n \n All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.\n \n+## v2.1.1\n+\n+[compare changes](https://github.com/h3js/h3/compare/v2.1.0...v2.1.1)\n+\n+### 🔥 Performance\n+\n+- **response:** Merge prepared headers without materializing `FastResponse` ([#1722](https://github.com/h3js/h3/pull/1722))\n+\n+### 🌊 Types\n+\n+- Drop remaining `as any` casts ([#1720](https://github.com/h3js/h3/pull/1720))\n+- Drop redundant type assertions and annotations ([#1721](https://github.com/h3js/h3/pull/1721))\n+\n+### ❤️ Contributors\n+\n+- Damian Głowala ([@DamianGlowala](https://github.com/DamianGlowala))\n+- Pi0x <redacted@example.invalid>\n+\n ## v2.1.0\n \n [compare changes](https://github.com/h3js/h3/compare/v2.0.8...v2.1.0)"
+        },
+        {
+          "sha": "abed307e883ea25306364fa35a97e339bada1892",
+          "filename": "package.json",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/h3js/h3/blob/13f2211349a16ba0cf04531691acf70ed177489b/package.json",
+          "raw_url": "https://github.com/h3js/h3/raw/13f2211349a16ba0cf04531691acf70ed177489b/package.json",
+          "contents_url": "https://api.github.com/repos/h3js/h3/contents/package.json?ref=13f2211349a16ba0cf04531691acf70ed177489b",
+          "patch": "@@ -1,6 +1,6 @@\n {\n   \"name\": \"h3\",\n-  \"version\": \"2.1.0\",\n+  \"version\": \"2.1.1\",\n   \"description\": \"Minimal H(TTP) framework built for high performance and portability.\",\n   \"homepage\": \"https://h3.dev\",\n   \"license\": \"MIT\",\n@@ -55,7 +55,7 @@\n   },\n   \"dependencies\": {\n     \"rou3\": \"^1.0.0\",\n-    \"srvx\": \"^1.0.9\"\n+    \"srvx\": \"^1.0.10\"\n   },\n   \"devDependencies\": {\n     \"@happy-dom/global-registrator\": \"^21.0.4\","
+        },
+        {
+          "sha": "ba283530868dd2c4aed1be14348da75b95b3520a",
+          "filename": "pnpm-lock.yaml",
+          "status": "modified",
+          "additions": 41,
+          "deletions": 19,
+          "changes": 60,
+          "blob_url": "https://github.com/h3js/h3/blob/13f2211349a16ba0cf04531691acf70ed177489b/pnpm-lock.yaml",
+          "raw_url": "https://github.com/h3js/h3/raw/13f2211349a16ba0cf04531691acf70ed177489b/pnpm-lock.yaml",
+          "contents_url": "https://api.github.com/repos/h3js/h3/contents/pnpm-lock.yaml?ref=13f2211349a16ba0cf04531691acf70ed177489b",
+          "patch": "@@ -189,8 +189,8 @@ importers:\n         specifier: ^1.0.0\n         version: 1.0.0\n       srvx:\n-        specifier: ^1.0.9\n-        version: 1.0.9\n+        specifier: ^1.0.10\n+        version: 1.0.10\n     devDependencies:\n       '@happy-dom/global-registrator':\n         specifier: ^21.0.4\n@@ -233,7 +233,7 @@ importers:\n         version: 3.1.1\n       crossws:\n         specifier: ^0.4.17\n-        version: 0.4.17(srvx@1.0.9)\n+        version: 0.4.17(srvx@1.0.10)\n       elysia:\n         specifier: ^1.4.32\n         version: 1.4.32(@sinclair/typebox@0.34.52)(exact-mirror@0.2.9(@sinclair/typebox@0.34.52))(file-type@22.3.0)(openapi-types@12.1.3)(typescript@7.0.2)\n@@ -254,7 +254,7 @@ importers:\n         version: 'link:'\n       h3-nightly:\n         specifier: latest\n-        version: 2.0.0-20261210-234150-bfedaef(crossws@0.4.17(srvx@1.0.9))(ocache@0.3.2)\n+        version: 2.0.0-20261211-104956-d2c0164(crossws@0.4.17(srvx@1.0.10))(ocache@0.3.2)\n       happy-dom:\n         specifier: ^21.0.4\n         version: 21.0.4\n@@ -311,13 +311,13 @@ importers:\n     dependencies:\n       h3:\n         specifier: latest\n-        version: 2.0.8(crossws@0.4.17(srvx@1.0.9))(ocache@0.3.2)\n+        version: 2.1.0(crossws@0.4.17(srvx@1.0.10))(ocache@0.3.2)\n \n   playground:\n     dependencies:\n       h3:\n         specifier: ^2.0.8\n-        version: 2.0.8(crossws@0.4.17(srvx@1.0.9))(ocache@0.3.2)\n+        version: 2.0.8(crossws@0.4.17(srvx@1.0.10))(ocache@0.3.2)\n \n packages:\n \n@@ -1605,6 +1605,7 @@ packages:\n   dts-resolver@3.0.0:\n     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}\n     engines: {node: ^22.18.0 || >=24.0.0}\n+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'\n     peerDependencies:\n       oxc-resolver: '>=11.0.0'\n     peerDependenciesMeta:\n@@ -1764,8 +1765,8 @@ packages:\n     resolution: {integrity: sha512-ZUKRh6/kUFoAiTAtTYPZJ3hw9wNxx+BIBOijnlG9PnrJsCcSjs1wyyD6vJpaYtgnzDrKYRSqf3OO6Rfa93xsRg==}\n     engines: {node: '>= 0.4'}\n \n-  h3-nightly@2.0.0-20261210-234150-bfedaef:\n-    resolution: {integrity: sha512-0lYeyMOz8L4FRt/XueBRhqmAdgGmADZWwhlBkxa+1psg5x+LYkMpzRbn8s9l+94fPKyL6pI31Y6RTkiJp6w0Rw==}\n+  h3-nightly@2.0.0-20261211-104956-d2c0164:\n+    resolution: {integrity: sha512-uJqwxj0GoPRuWqd1iUrx8x9o+vXTpVHL1KrvHRKXN7gxLojPSr/dOD5dxcT5w7ZpVUW+UTFzYHfoRmWq1Js+2w==}\n     engines: {node: '>=20.19.0'}\n     hasBin: true\n     peerDependencies:\n@@ -1790,6 +1791,19 @@ packages:\n       ocache:\n         optional: true\n \n+  h3@2.1.0:\n+    resolution: {integrity: sha512-wyJkpg7aRVmuGetgeHUGzhY69EcF1uyhj8PnOrputSrIdWEiwKL5eGz7ZwaiqhyC0BW/0bQ5bsWGsOZssswbiw==}\n+    engines: {node: '>=20.19.0'}\n+    hasBin: true\n+    peerDependencies:\n+      crossws: ^0.4.12\n+      ocache: '>=0.3.0'\n+    peerDependenciesMeta:\n+      crossws:\n+        optional: true\n+      ocache:\n+        optional: true\n+\n   happy-dom@21.0.4:\n     resolution: {integrity: sha512-tFm+GaLBgo6o0awHnvHaNoraVo27qJ+2tZEtZ+cIa08hXbeitrxAJajLI05hsUy/2/YTKcUjQYzHe5mCcraLBw==}\n     engines: {node: '>=20.0.0'}\n@@ -2242,8 +2256,8 @@ packages:\n     resolution: {integrity: sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==}\n     engines: {node: '>=6.0.0'}\n \n-  srvx@1.0.9:\n-    resolution: {integrity: sha512-F3Wi32GRJltb2BV7lhLlja8ppkQAFjFLWDCyDvQsRv2kmirPZv92Zju5llHtpN8hroj+9DFkY+5vyHc6lnHMDQ==}\n+  srvx@1.0.10:\n+    resolution: {integrity: sha512-3kIzb8RHaNTTuQEy/9hgh/UQudSzqYP6kZzyzBBULm1D4kGbgBU867Q/2kCfWS0X3GZuVEgmOKcY0nAXXBePXg==}\n     engines: {node: '>=20.16.0'}\n     hasBin: true\n \n@@ -3261,9 +3275,9 @@ snapshots:\n \n   cookie@1.1.1: {}\n \n-  crossws@0.4.17(srvx@1.0.9):\n+  crossws@0.4.17(srvx@1.0.10):\n     optionalDependencies:\n-      srvx: 1.0.9\n+      srvx: 1.0.10\n \n   csstype@3.2.4: {}\n \n@@ -3495,20 +3509,28 @@ snapshots:\n \n   gopd@1.2.0: {}\n \n-  h3-nightly@2.0.0-20261210-234150-bfedaef(crossws@0.4.17(srvx@1.0.9))(ocache@0.3.2):\n+  h3-nightly@2.0.0-20261211-104956-d2c0164(crossws@0.4.17(srvx@1.0.10))(ocache@0.3.2):\n+    dependencies:\n+      rou3: 1.0.0\n+      srvx: 1.0.10\n+    optionalDependencies:\n+      crossws: 0.4.17(srvx@1.0.10)\n+      ocache: 0.3.2\n+\n+  h3@2.0.8(crossws@0.4.17(srvx@1.0.10))(ocache@0.3.2):\n     dependencies:\n       rou3: 1.0.0\n-      srvx: 1.0.9\n+      srvx: 1.0.10\n     optionalDependencies:\n-      crossws: 0.4.17(srvx@1.0.9)\n+      crossws: 0.4.17(srvx@1.0.10)\n       ocache: 0.3.2\n \n-  h3@2.0.8(crossws@0.4.17(srvx@1.0.9))(ocache@0.3.2):\n+  h3@2.1.0(crossws@0.4.17(srvx@1.0.10))(ocache@0.3.2):\n     dependencies:\n       rou3: 1.0.0\n-      srvx: 1.0.9\n+      srvx: 1.0.10\n     optionalDependencies:\n-      crossws: 0.4.17(srvx@1.0.9)\n+      crossws: 0.4.17(srvx@1.0.10)\n       ocache: 0.3.2\n \n   happy-dom@21.0.4:\n@@ -4003,7 +4025,7 @@ snapshots:\n \n   source-map-js@1.3.0: {}\n \n-  srvx@1.0.9: {}\n+  srvx@1.0.10: {}\n \n   statuses@1.5.0: {}\n "
+        },
+        {
+          "sha": "e33ccaf2f120c7e392c1dea39ab479c318a747d6",
+          "filename": "src/_deprecated.ts",
+          "status": "modified",
+          "additions": 27,
+          "deletions": 23,
+          "changes": 50,
+          "blob_url": "https://github.com/h3js/h3/blob/13f2211349a16ba0cf04531691acf70ed177489b/src%2F_deprecated.ts",
+          "raw_url": "https://github.com/h3js/h3/raw/13f2211349a16ba0cf04531691acf70ed177489b/src%2F_deprecated.ts",
+          "contents_url": "https://api.github.com/repos/h3js/h3/contents/src%2F_deprecated.ts?ref=13f2211349a16ba0cf04531691acf70ed177489b",
+          "patch": "@@ -71,11 +71,13 @@ export function getMethod(event: H3Event, defaultMethod = \"GET\"): string {\n /** @deprecated Please use `event.req.text()` or `event.req.arrayBuffer()` */\n export function readRawBody<E extends \"utf8\" | false = \"utf8\">(\n   event: H3Event,\n-  encoding = \"utf8\" as E,\n-): E extends false ? Promise<Uint8Array | undefined> : Promise<string | undefined> {\n-  return encoding\n-    ? (event.req.text() as any)\n-    : (event.req.arrayBuffer().then((r) => new Uint8Array(r)) as any);\n+  encoding?: E,\n+): E extends false ? Promise<Uint8Array | undefined> : Promise<string | undefined>;\n+export function readRawBody(\n+  event: H3Event,\n+  encoding: \"utf8\" | false = \"utf8\",\n+): Promise<string | Uint8Array | undefined> {\n+  return encoding ? event.req.text() : event.req.arrayBuffer().then((r) => new Uint8Array(r));\n }\n \n /** @deprecated Please use `event.req.formData()` */\n@@ -102,9 +104,9 @@ export async function readMultipartFormData(event: H3Event): Promise<\n       return typeof value === \"object\"\n         ? {\n             name: key,\n-            type: (value as Blob).type,\n-            filename: (value as File).name,\n-            data: await (value as Blob).bytes(),\n+            type: value.type,\n+            filename: value.name,\n+            data: await value.bytes(),\n           }\n         : { name: key, data: new TextEncoder().encode(value) };\n     }),\n@@ -172,10 +174,10 @@ export function getResponseStatusText(event: H3Event): string {\n export function appendResponseHeader(event: H3Event, name: string, value: string | string[]): void {\n   if (Array.isArray(value)) {\n     for (const valueItem of value) {\n-      event.res.headers.append(name, valueItem!);\n+      event.res.headers.append(name, valueItem);\n     }\n   } else {\n-    event.res.headers.append(name, value!);\n+    event.res.headers.append(name, value);\n   }\n }\n \n@@ -188,10 +190,10 @@ export function setResponseHeader(event: H3Event, name: string, value: string |\n   if (Array.isArray(value)) {\n     event.res.headers.delete(name);\n     for (const valueItem of value) {\n-      event.res.headers.append(name, valueItem!);\n+      event.res.headers.append(name, valueItem);\n     }\n   } else {\n-    event.res.headers.set(name, value!);\n+    event.res.headers.set(name, value);\n   }\n }\n \n@@ -202,7 +204,7 @@ export const setHeader: (event: H3Event, name: string, value: string | string[])\n /** @deprecated Please use `event.res.headers.set(name, value)` */\n export function setResponseHeaders(event: H3Event, headers: Record<string, string>): void {\n   for (const [name, value] of Object.entries(headers)) {\n-    event.res.headers.set(name, value!);\n+    event.res.headers.set(name, value);\n   }\n }\n \n@@ -250,7 +252,7 @@ export function removeResponseHeader(event: H3Event, name: string): void {\n /** @deprecated Please use `event.res.headers.append(name, value)` */\n export function appendResponseHeaders(event: H3Event, headers: Record<string, string>): void {\n   for (const [name, value] of Object.entries(headers)) {\n-    appendResponseHeader(event, name, value!);\n+    appendResponseHeader(event, name, value);\n   }\n }\n \n@@ -284,23 +286,25 @@ export const defineNodeListener: typeof defineNodeHandler = defineNodeHandler;\n export const fromNodeMiddleware: (handler: NodeHandler | NodeMiddleware) => EventHandler =\n   fromNodeHandler;\n \n+type SrvxToNodeHandler = (fetch: H3[\"fetch\"]) => NodeHandler;\n+\n+let _toNodeHandlerWarned = false;\n+let _srvxToNodeHandler: SrvxToNodeHandler | undefined;\n+\n /**\n  * @deprecated please use `toNodeHandler` from `h3/node`.\n  */\n export function toNodeHandler(app: H3): NodeHandler {\n-  if ((toNodeHandler as any)._isWarned !== true) {\n+  if (!_toNodeHandlerWarned) {\n     console.warn(\n       `[h3] \"toNodeHandler\" export from h3 is deprecated. Please import \"toNodeHandler\" from \"h3/node\".`,\n     );\n-    (toNodeHandler as any)._isWarned = true;\n+    _toNodeHandlerWarned = true;\n   }\n-  const _toNodeHandler = ((toNodeHandler as any)._toNodeHandler ??= () => {\n-    const _require = globalThis.process\n-      .getBuiltinModule(\"node:module\")\n-      .createRequire(import.meta.url);\n-    return _require(\"srvx/node\").toNodeHandler;\n-  })();\n-  return _toNodeHandler(app.fetch);\n+  const srvxToNodeHandler: SrvxToNodeHandler = (_srvxToNodeHandler ??= globalThis.process\n+    .getBuiltinModule(\"node:module\")\n+    .createRequire(import.meta.url)(\"srvx/node\").toNodeHandler);\n+  return srvxToNodeHandler(app.fetch);\n }\n \n /** @deprecated Please use `toNodeHandler` */"
+        },
+        {
+          "sha": "3bd596c656717e94ef43344a3cc4b78f4f3b8db4",
+          "filename": "src/adapters.ts",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/h3js/h3/blob/13f2211349a16ba0cf04531691acf70ed177489b/src%2Fadapters.ts",
+          "raw_url": "https://github.com/h3js/h3/raw/13f2211349a16ba0cf04531691acf70ed177489b/src%2Fadapters.ts",
+          "contents_url": "https://api.github.com/repos/h3js/h3/contents/src%2Fadapters.ts?ref=13f2211349a16ba0cf04531691acf70ed177489b",
+          "patch": "@@ -61,7 +61,7 @@ export function fromNodeHandler(handler: NodeHandler | NodeMiddleware): EventHan\n     }\n     const originalUrl = node.req.url;\n     node.req.url = url;\n-    return (callNodeHandler(handler, node.req, node.res, event) as Promise<unknown>).finally(() => {\n+    return callNodeHandler(handler, node.req, node.res, event).finally(() => {\n       node.req.url = originalUrl;\n     }) as EventHandlerResponse;\n   };"
+        },
+        {
+          "sha": "0434f3141733b64b2c7193a455c8274ffdf5c22f",
+          "filename": "src/error.ts",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/h3js/h3/blob/13f2211349a16ba0cf04531691acf70ed177489b/src%2Ferror.ts",
+          "raw_url": "https://github.com/h3js/h3/raw/13f2211349a16ba0cf04531691acf70ed177489b/src%2Ferror.ts",
+          "contents_url": "https://api.github.com/repos/h3js/h3/contents/src%2Ferror.ts?ref=13f2211349a16ba0cf04531691acf70ed177489b",
+          "patch": "@@ -187,7 +187,7 @@ export class HTTPError<TData = unknown> extends Error implements ErrorBody<TData\n         (details?.cause as ErrorInput)?.statusMessage,\n     );\n \n-    const message: string =\n+    const message =\n       messageInput ||\n       details?.message ||\n       (details?.cause as ErrorDetails)?.message ||"
+        },
+        {
+          "sha": "746ebbc8662979f0acc6523be24964ec0899a57f",
+          "filename": "src/event.ts",
+          "status": "modified",
+          "additions": 38,
+          "deletions": 4,
+          "changes": 42,
+          "blob_url": "https://github.com/h3js/h3/blob/13f2211349a16ba0cf04531691acf70ed177489b/src%2Fevent.ts",
+          "raw_url": "https://github.com/h3js/h3/raw/13f2211349a16ba0cf04531691acf70ed177489b/src%2Fevent.ts",
+          "contents_url": "https://api.github.com/repos/h3js/h3/contents/src%2Fevent.ts?ref=13f2211349a16ba0cf04531691acf70ed177489b",
+          "patch": "@@ -10,6 +10,8 @@ import {\n import { FastURL } from \"srvx\";\n import type { EventHandlerRequest, TypedServerRequest } from \"./types/handler.ts\";\n import type { H3Core } from \"./h3.ts\";\n+import type { DisposeState } from \"./utils/internal/dispose.ts\";\n+import type { kNotFound } from \"./response.ts\";\n \n const kEventNS = \"h3.internal.event.\";\n \n@@ -22,6 +24,8 @@ export const kEventResErrHeaders: unique symbol = /* @__PURE__ */ Symbol.for(\n \n export const kMalformedURL: unique symbol = /* @__PURE__ */ Symbol.for(`${kEventNS}malformed`);\n \n+export const kEventDispose: unique symbol = /* @__PURE__ */ Symbol.for(`${kEventNS}dispose`);\n+\n export interface HTTPEvent<TRequest extends EventHandlerRequest = EventHandlerRequest> {\n   /**\n    * Incoming HTTP request info.\n@@ -31,6 +35,26 @@ export interface HTTPEvent<TRequest extends EventHandlerRequest = EventHandlerRe\n   req: TypedServerRequest<TRequest>;\n }\n \n+// Internal symbol-keyed state, typed through declaration merging since\n+// `isolatedDeclarations` rejects computed keys on a class (not on an interface).\n+// Every member is optional, so merging cannot hide an uninitialized property.\n+// eslint-disable-next-line @typescript-eslint/no-unsafe-declaration-merging, no-unused-vars -- type params must match the class\n+export interface H3Event<TRequest extends EventHandlerRequest = EventHandlerRequest> {\n+  /** @internal Prepared response, created on first `event.res` access. */\n+  [kEventRes]?: H3EventResponse;\n+  /** @internal Set when the request pathname has malformed percent-encoding. */\n+  [kMalformedURL]?: boolean;\n+  /** @internal Dispose state, installed by the first `onDispose` registration. */\n+  [kEventDispose]?: DisposeState;\n+  /**\n+   * @internal Set when no route matched in the app that owns the event, so\n+   * `onError()` renders the miss as a 404. Shares its key with the `kNotFound`\n+   * handler return value.\n+   */\n+  [kNotFound]?: boolean;\n+}\n+\n+// eslint-disable-next-line @typescript-eslint/no-unsafe-declaration-merging -- see interface above\n export class H3Event<\n   TRequest extends EventHandlerRequest = EventHandlerRequest,\n > implements HTTPEvent<TRequest> {\n@@ -106,7 +130,7 @@ export class H3Event<\n         // Malformed percent-encoding (e.g. `/foo%`, `/%ZZ`): no canonical form\n         // to decode to. Flag for a 400 response and keep the raw pathname so\n         // route matching and middleware guards still see one consistent value.\n-        (this as any)[kMalformedURL] = true;\n+        this[kMalformedURL] = true;\n       } else if (isNonCanonicalPathname(pathname)) {\n         // Clone instead of mutating: the parsed URL is shared with the runtime,\n         // and req.url must keep the original wire encoding (#1432). Only reached\n@@ -126,7 +150,7 @@ export class H3Event<\n    * Prepared HTTP response.\n    */\n   get res(): H3EventResponse {\n-    return ((this as any)[kEventRes] ||= new H3EventResponse());\n+    return (this[kEventRes] ||= new H3EventResponse());\n   }\n \n   /**\n@@ -194,15 +218,25 @@ export class H3Event<\n   }\n }\n \n+// Internal symbol-keyed state, merged into the class like `H3Event` above.\n+// eslint-disable-next-line @typescript-eslint/no-unsafe-declaration-merging -- all members optional\n+interface H3EventResponse {\n+  /** @internal Headers staged for the response, created on first `headers` access. */\n+  [kEventResHeaders]?: Headers;\n+  /** @internal Headers staged for error responses, created on first `errHeaders` access. */\n+  [kEventResErrHeaders]?: Headers;\n+}\n+\n+// eslint-disable-next-line @typescript-eslint/no-unsafe-declaration-merging -- see interface above\n class H3EventResponse {\n   status?: number;\n   statusText?: string;\n \n   get headers(): Headers {\n-    return ((this as any)[kEventResHeaders] ||= new Headers());\n+    return (this[kEventResHeaders] ||= new Headers());\n   }\n \n   get errHeaders(): Headers {\n-    return ((this as any)[kEventResErrHeaders] ||= new Headers());\n+    return (this[kEventResErrHeaders] ||= new Headers());\n   }\n }"
+        },
+        {
+          "sha": "a3ef3a9398c57213a7257f34f861b4de2f925925",
+          "filename": "src/h3.ts",
           "status": "modified",
           "additions": 6,
-          "deletions": 0,
-          "changes": 6,
-          "blob_url": "https://github.com/h3js/h3/blob/2f29b875617e8daf39d25118f7474fd4c24fbfe1/docs%2F2.utils%2F99.community.md",
-          "raw_url": "https://github.com/h3js/h3/raw/2f29b875617e8daf39d25118f7474fd4c24fbfe1/docs%2F2.utils%2F99.community.md",
-          "contents_url": "https://api.github.com/repos/h3js/h3/contents/docs%2F2.utils%2F99.community.md?ref=2f29b875617e8daf39d25118f7474fd4c24fbfe1",
-          "patch": "@@ -50,3 +50,9 @@ Laravel-style routing system for H3 and Express.js. Clean route definitions, mid\n [Arkstack](https://arkstack.toneflix.net) is a runtime-agnostic TypeScript backend framework for building structured, production-ready server applications with first-class support for H3.\n \n :read-more{to=\"https://arkstack.toneflix.net/guide/getting-started\"}\n+\n+## `h3-prometheus`\n+\n+[`h3-prometheus`](https://github.com/s00d/h3-prometheus) is a Prometheus metrics plugin for H3 v2. It records RED and optional lifecycle signals (errors, sizes, Server-Timing, tracing, WebSocket) behind feature flags, keeps route labels low-cardinality, and ships a scrape endpoint plus a Grafana dashboard.\n+\n+:read-more{to=\"https://github.com/s00d/h3-prometheus\"}"
+          "deletions": 5,
+          "changes": 11,
+          "blob_url": "https://github.com/h3js/h3/blob/13f2211349a16ba0cf04531691acf70ed177489b/src%2Fh3.ts",
+          "raw_url": "https://github.com/h3js/h3/raw/13f2211349a16ba0cf04531691acf70ed177489b/src%2Fh3.ts",
+          "contents_url": "https://api.github.com/repos/h3js/h3/contents/src%2Fh3.ts?ref=13f2211349a16ba0cf04531691acf70ed177489b",
+          "patch": "@@ -77,7 +77,7 @@ export class H3Core implements H3CoreType {\n     // Execute the handler\n     let handlerRes: unknown | Promise<unknown>;\n     try {\n-      if ((event as any)[kMalformedURL] && !this.config.allowMalformedURL) {\n+      if (event[kMalformedURL] && !this.config.allowMalformedURL) {\n         // Reject malformed request URLs before any routing or app logic runs.\n         // Opt out with `allowMalformedURL` to receive the raw pathname instead.\n         throw new HTTPError({ status: 400, message: \"Bad Request\" });\n@@ -122,7 +122,7 @@ function createDispatcher(app: H3Core): NonNullable<H3Core[\"~dispatch\"]> {\n   // and the outer app keeps falling through to its own routes.\n   const notFound: EventHandler = (event) => {\n     if (event.app === app) {\n-      (event as any)[kNotFound] = true;\n+      event[kNotFound] = true;\n     }\n     return kNotFound;\n   };\n@@ -291,7 +291,7 @@ export const H3 = /* @__PURE__ */ (() => {\n         opts = arg2 as MiddlewareOptions;\n       }\n       if (typeof fn !== \"function\" && \"handler\" in (fn as object)) {\n-        return this.mount(route || \"\", fn as unknown as H3Type);\n+        return this.mount(route || \"\", fn);\n       }\n       this[\"~middleware\"].push(normalizeMiddleware(fn as Middleware, { ...opts, route }));\n       this[\"~dispatch\"] = this[\"~composed\"] = undefined;\n@@ -300,8 +300,9 @@ export const H3 = /* @__PURE__ */ (() => {\n   }\n \n   // prettier-ignore\n-  for (const method of [\"GET\", \"POST\", \"PUT\", \"DELETE\", \"PATCH\", \"HEAD\", \"OPTIONS\", \"CONNECT\", \"TRACE\", \"QUERY\"] as const) {\n-    (H3Core as any).prototype[method.toLowerCase()] = function (\n+  for (const method of [\"get\", \"post\", \"put\", \"delete\", \"patch\", \"head\", \"options\", \"connect\", \"trace\", \"query\"] as const) {\n+    // Installed on the prototype, typed by the `H3` declaration (see `types/h3.ts`).\n+    (H3Core.prototype as Partial<Pick<H3Type, typeof method>>)[method] = function (\n       this: H3Type,\n       route: string,\n       handler: HTTPHandler,"
         },
         {
-          "sha": "5477fc5f539cdf89d0fa5d7dc2676eb850bf5ae9",
-          "filename": "src/utils/response.ts",
+          "sha": "de9927217003d0190e2423677acd82d773a2ead2",
+          "filename": "src/handler.ts",
           "status": "modified",
-          "additions": 24,
+          "additions": 12,
           "deletions": 8,
-          "changes": 32,
-          "blob_url": "https://github.com/h3js/h3/blob/2f29b875617e8daf39d25118f7474fd4c24fbfe1/src%2Futils%2Fresponse.ts",
-          "raw_url": "https://github.com/h3js/h3/raw/2f29b875617e8daf39d25118f7474fd4c24fbfe1/src%2Futils%2Fresponse.ts",
-          "contents_url": "https://api.github.com/repos/h3js/h3/contents/src%2Futils%2Fresponse.ts?ref=2f29b875617e8daf39d25118f7474fd4c24fbfe1",
-          "patch": "@@ -225,23 +225,39 @@ export async function iterable<Value = unknown, Return = unknown>(\n   // Pull the first chunk up-front: the response is built as soon as the handler returns, so this\n   // is the only point where the producer can still influence status and headers.\n   let first: IteratorResult<Value | Return> | undefined = await iterator.next();\n+  let cancelled = false;\n   return new HTTPResponse(\n     new ReadableStream({\n       async pull(controller) {\n-        const { value, done } = first ?? (await iterator.next());\n-        first = undefined;\n-        if (value !== undefined) {\n-          const chunk = serializer(value);\n+        // A pull that enqueues nothing can leave a pending read unanswered,\n+        // so keep reading past skipped values.\n+        for (;;) {\n+          const { value, done } = first ?? (await iterator.next());\n+          first = undefined;\n+          // Cancelled while awaiting: stop reading and drop the value.\n+          if (cancelled) {\n+            return;\n+          }\n+          const chunk = value === undefined ? undefined : serializer(value);\n           if (chunk !== undefined) {\n             controller.enqueue(chunk);\n           }\n-        }\n-        if (done) {\n-          controller.close();\n+          if (done) {\n+            controller.close();\n+            return;\n+          }\n+          if (chunk !== undefined) {\n+            return;\n+          }\n         }\n       },\n       cancel() {\n-        iterator.return?.();\n+        cancelled = true;\n+        // Nobody awaits a cancelled body (e.g. client disconnect), so a failing cleanup\n+        // (sync throw or rejected `return()`) must not surface as an unhandled rejection.\n+        try {\n+          Promise.resolve(iterator.return?.()).catch(() => {});\n+        } catch {}\n       },\n     }),\n   );"
+          "changes": 20,
+          "blob_url": "https://github.com/h3js/h3/blob/13f2211349a16ba0cf04531691acf70ed177489b/src%2Fhandler.ts",
+          "raw_url": "https://github.com/h3js/h3/raw/13f2211349a16ba0cf04531691acf70ed177489b/src%2Fhandler.ts",
+          "contents_url": "https://api.github.com/repos/h3js/h3/contents/src%2Fhandler.ts?ref=13f2211349a16ba0cf04531691acf70ed177489b",
+          "patch": "@@ -1,5 +1,5 @@\n import type { ServerRequest } from \"srvx\";\n-import { H3Event } from \"./event.ts\";\n+import { H3Event, type HTTPEvent } from \"./event.ts\";\n import { composeHandler } from \"./middleware.ts\";\n import { toError, toResponse } from \"./response.ts\";\n \n@@ -32,7 +32,7 @@ export function defineHandler<\n \n export function defineHandler(input: EventHandler | EventHandlerObject): EventHandlerWithFetch {\n   if (typeof input === \"function\") {\n-    return handlerWithFetch(input as EventHandler);\n+    return handlerWithFetch(input);\n   }\n   const handler: EventHandler =\n     input.handler ||\n@@ -152,7 +152,8 @@ export function defineValidatedHandler(\n   return defineHandler({\n     ...def,\n     handler: async function _validatedHandler(event) {\n-      (event as any) /* readonly */.req = await validatedRequest(event.req, def.validate!);\n+      // `H3Event.req` is readonly to users; the validated request replaces it here.\n+      (event as HTTPEvent).req = await validatedRequest(event.req, def.validate!);\n       event.url = await validatedURL(event.url, def.validate!);\n \n       return def.handler(event);\n@@ -190,7 +191,7 @@ function handlerWithFetch<\n //  --- dynamic event handler ---\n \n export function dynamicEventHandler(initial?: EventHandler | FetchableObject): DynamicEventHandler {\n-  let current: EventHandler | undefined = toEventHandler(initial);\n+  let current = toEventHandler(initial);\n   return Object.assign(\n     defineHandler(function _dynamicEventHandler(event: H3Event) {\n       return current?.(event);\n@@ -254,12 +255,15 @@ export function toEventHandler<TRequest extends EventHandlerRequest = EventHandl\n   if (typeof handler === \"function\") {\n     return handler as EventHandler<ResolvedRequest<TRequest>>;\n   }\n-  if (typeof (handler as H3Core)?.handler === \"function\" && (handler as any).constructor?.[\"~h3\"]) {\n+  if (\n+    typeof (handler as H3Core)?.handler === \"function\" &&\n+    ((handler as H3Core).constructor as Partial<Pick<typeof H3Core, \"~h3\">> | undefined)?.[\"~h3\"]\n+  ) {\n     return (handler as H3Core).handler as EventHandler<ResolvedRequest<TRequest>>;\n   }\n-  if (typeof (handler as FetchableObject)?.fetch === \"function\") {\n-    return function _fetchHandler(event: H3Event) {\n-      return (handler as FetchableObject).fetch!(event.req);\n+  if (typeof handler?.fetch === \"function\") {\n+    return function _fetchHandler(event) {\n+      return handler.fetch(event.req);\n     };\n   }\n }"
         },
         {
-          "sha": "f403e99d7cf86d9ff3a3b88697c71dc178c69690",
-          "filename": "src/utils/static.ts",
+          "sha": "9d6f7628f6ef99644053c0afa8256638f6027c04",
+          "filename": "src/middleware.ts",
           "status": "modified",
-          "additions": 23,
+          "additions": 2,
           "deletions": 2,
-          "changes": 25,
-          "blob_url": "https://github.com/h3js/h3/blob/2f29b875617e8daf39d25118f7474fd4c24fbfe1/src%2Futils%2Fstatic.ts",
-          "raw_url": "https://github.com/h3js/h3/raw/2f29b875617e8daf39d25118f7474fd4c24fbfe1/src%2Futils%2Fstatic.ts",
-          "contents_url": "https://api.github.com/repos/h3js/h3/contents/src%2Futils%2Fstatic.ts?ref=2f29b875617e8daf39d25118f7474fd4c24fbfe1",
-          "patch": "@@ -47,7 +47,13 @@ export interface ServeStaticOptions {\n   encodings?: Record<string, string>;\n \n   /**\n-   * Default index file to serve when the path is a directory\n+   * Candidate names tried, in order, when the exact path is not found.\n+   *\n+   * - Entries starting with `.` are extension fallbacks appended to the path\n+   *   (e.g. `\".html\"` resolves `/about` to `/about.html`).\n+   * - Other entries are directory index files joined with `/`; the leading slash\n+   *   is optional (`\"/index.html\"` and `\"index.html\"` both resolve `/` to\n+   *   `/index.html` and `/docs` to `/docs/index.html`).\n    *\n    * @default [\"/index.html\"]\n    */\n@@ -341,11 +347,26 @@ function idSearchPaths(id: string, encodings: string[], indexNames: string[]) {\n   const ids: { id: string; assetId: string }[] = [];\n \n   for (const suffix of [\"\", ...indexNames]) {\n-    const assetId = `${id}${suffix}`;\n+    const assetId = withIndexName(id, suffix);\n     for (const encoding of [...encodings, \"\"]) {\n       ids.push({ id: `${assetId}${encoding}`, assetId });\n     }\n   }\n \n   return ids;\n }\n+\n+/**\n+ * Resolve an `indexNames` entry against the request path `id`.\n+ *\n+ * Entries starting with `.` are extension fallbacks appended as-is (`/about` → `/about.html`).\n+ * Other entries are index files joined on a single `/`, with leading slashes optional\n+ * (`/` → `/index.html`, `/docs` → `/docs/index.html`).\n+ */\n+function withIndexName(id: string, name: string): string {\n+  if (!name || name[0] === \".\") {\n+    return id + name;\n+  }\n+  const file = name.replace(/^\\/+/, \"\");\n+  return !file ? id : id === \"/\" ? `/${file}` : `${id}/${file}`;\n+}"
+          "changes": 4,
+          "blob_url": "https://github.com/h3js/h3/blob/13f2211349a16ba0cf04531691acf70ed177489b/src%2Fmiddleware.ts",
+          "raw_url": "https://github.com/h3js/h3/raw/13f2211349a16ba0cf04531691acf70ed177489b/src%2Fmiddleware.ts",
+          "contents_url": "https://api.github.com/repos/h3js/h3/contents/src%2Fmiddleware.ts?ref=13f2211349a16ba0cf04531691acf70ed177489b",
+          "patch": "@@ -161,11 +161,11 @@ function isUnhandledResponse(val: unknown) {\n  */\n export function toMiddleware(input: HTTPHandler | Middleware | undefined): Middleware {\n   let h = (input as H3Core).handler || (input as EventHandler | Middleware);\n-  let isFunction: boolean = typeof h === \"function\";\n+  let isFunction = typeof h === \"function\";\n   if (!isFunction && typeof (input as FetchableObject)?.fetch === \"function\") {\n     isFunction = true;\n     h = function _fetchHandler(event: H3Event) {\n-      return (input as FetchableObject).fetch!(event.req);\n+      return (input as FetchableObject).fetch(event.req);\n     };\n   }\n   if (!isFunction) {"
         },
         {
-          "sha": "078eb4e9a09f1d28f37b9eb38d4eff94fc4d6865",
-          "filename": "test/iterable.test.ts",
+          "sha": "f671397c9acf7ad78fd1bc9eb0d6940ded61629f",
+          "filename": "src/plugin.ts",
           "status": "modified",
-          "additions": 121,
-          "deletions": 0,
-          "changes": 121,
-          "blob_url": "https://github.com/h3js/h3/blob/2f29b875617e8daf39d25118f7474fd4c24fbfe1/test%2Fiterable.test.ts",
-          "raw_url": "https://github.com/h3js/h3/raw/2f29b875617e8daf39d25118f7474fd4c24fbfe1/test%2Fiterable.test.ts",
-          "contents_url": "https://api.github.com/repos/h3js/h3/contents/test%2Fiterable.test.ts?ref=2f29b875617e8daf39d25118f7474fd4c24fbfe1",
-          "patch": "@@ -18,6 +18,118 @@ describeMatrix(\"iterable\", (t, { it, expect, describe }) => {\n       expect(await result.text()).toBe(\"abc\");\n     });\n \n+    it(\"skips undefined values\", async () => {\n+      t.app.use(() => iterable([\"a\", undefined, \"b\", undefined]));\n+      const result = await t.fetch(\"/\");\n+      expect(await result.text()).toBe(\"ab\");\n+    });\n+\n+    it(\"stops reading skipped values once the response is cancelled\", async () => {\n+      let reads = 0;\n+      let returned = false;\n+      // `return()` only records the cancel; `next()` keeps producing skipped values,\n+      // so only the stream itself can stop the reads.\n+      const iterator = {\n+        async next() {\n+          reads++;\n+          await new Promise((resolve) => setTimeout(resolve, 5));\n+          return { value: reads === 1 ? \"a\" : undefined, done: reads > 200 };\n+        },\n+        async return() {\n+          returned = true;\n+          return { value: undefined, done: true as const };\n+        },\n+      };\n+      t.app.use(() => iterable(iterator));\n+      const controller = new AbortController();\n+      const result = await t.fetch(\"/\", { signal: controller.signal });\n+      const reader = result.body!.getReader();\n+      await reader.read();\n+      controller.abort();\n+      reader.cancel().catch(() => {});\n+      await vi.waitFor(() => expect(returned).toBe(true));\n+      const readsAtCancel = reads;\n+      await new Promise((resolve) => setTimeout(resolve, 50));\n+      // At most the read already in flight when cancel landed.\n+      expect(reads).toBeLessThanOrEqual(readsAtCancel + 1);\n+    });\n+\n+    it(\"drops a value that arrives after the response is cancelled\", async () => {\n+      let release: ((result: IteratorResult<string>) => void) | undefined;\n+      let reads = 0;\n+      let returned = false;\n+      const iterator = {\n+        next() {\n+          reads++;\n+          if (reads === 1) {\n+            return Promise.resolve({ value: \"a\", done: false });\n+          }\n+          return new Promise<IteratorResult<string>>((resolve) => {\n+            release = resolve;\n+          });\n+        },\n+        // Only records the cancel; the pending `next()` still resolves below.\n+        return() {\n+          returned = true;\n+          return Promise.resolve({ value: undefined, done: true as const });\n+        },\n+      };\n+      const serialized: unknown[] = [];\n+      t.app.use(() =>\n+        iterable(iterator, {\n+          serializer: (value) => {\n+            serialized.push(value);\n+            return new TextEncoder().encode(String(value));\n+          },\n+        }),\n+      );\n+      const controller = new AbortController();\n+      const result = await t.fetch(\"/\", { signal: controller.signal });\n+      const reader = result.body!.getReader();\n+      await reader.read();\n+      await vi.waitFor(() => expect(release).toBeDefined());\n+      controller.abort();\n+      reader.cancel().catch(() => {});\n+      await vi.waitFor(() => expect(returned).toBe(true));\n+      release!({ value: \"b\", done: false });\n+      await new Promise((resolve) => setTimeout(resolve, 0));\n+      expect(serialized).toEqual([\"a\"]);\n+    });\n+\n+    it(\"absorbs a rejected iterator cleanup when the response is cancelled\", async () => {\n+      const unhandled: unknown[] = [];\n+      const onUnhandled = (reason: unknown) => unhandled.push(reason);\n+      process.on(\"unhandledRejection\", onUnhandled);\n+      try {\n+        let cleanedUp = false;\n+        t.app.use(() =>\n+          iterable(async function* () {\n+            try {\n+              for (;;) {\n+                yield \"a\";\n+                await new Promise((resolve) => setTimeout(resolve, 5));\n+              }\n+            } finally {\n+              cleanedUp = true;\n+              // oxlint-disable-next-line no-unsafe-finally\n+              throw new Error(\"cleanup failed\");\n+            }\n+          }),\n+        );\n+        const controller = new AbortController();\n+        const result = await t.fetch(\"/\", { signal: controller.signal });\n+        const reader = result.body!.getReader();\n+        await reader.read();\n+        controller.abort();\n+        reader.cancel().catch(() => {});\n+        await vi.waitFor(() => expect(cleanedUp).toBe(true));\n+        await new Promise((resolve) => setTimeout(resolve, 10));\n+        expect(unhandled).toEqual([]);\n+      } finally {\n+        process.off(\"unhandledRejection\", onUnhandled);\n+      }\n+    });\n+\n     describe(\"iterable support\", () => {\n       const cases: [string, () => unknown][] = [\n         [\"Array\", () => [\"the-value\"]],\n@@ -159,6 +271,15 @@ describeMatrix(\"iterable\", (t, { it, expect, describe }) => {\n           expect.soft(serializer).toHaveBeenNthCalledWith(i + 1, obj);\n         }\n       });\n+\n+      it(\"skips values the serializer returns undefined for\", async () => {\n+        const textEncoder = new TextEncoder();\n+        const serializer = (value: string) =>\n+          value === \"skip\" ? undefined : textEncoder.encode(value);\n+        t.app.use(() => iterable([\"a\", \"skip\", \"skip\", \"b\"], { serializer }));\n+        const response = await t.fetch(\"/\");\n+        expect(await response.text()).toBe(\"ab\");\n+      });\n     });\n   });\n });"
+          "additions": 3,
+          "deletions": 2,
+          "changes": 5,
+          "blob_url": "https://github.com/h3js/h3/blob/13f2211349a16ba0cf04531691acf70ed177489b/src%2Fplugin.ts",
+          "raw_url": "https://github.com/h3js/h3/raw/13f2211349a16ba0cf04531691acf70ed177489b/src%2Fplugin.ts",
+          "contents_url": "https://api.github.com/repos/h3js/h3/contents/src%2Fplugin.ts?ref=13f2211349a16ba0cf04531691acf70ed177489b",
+          "patch": "@@ -4,6 +4,7 @@ export type H3Plugin = (h3: H3) => void;\n \n export function definePlugin<T = unknown>(\n   def: (h3: H3, options: T) => void,\n-): undefined extends T ? (options?: T) => H3Plugin : (options: T) => H3Plugin {\n-  return ((opts?: any) => (h3: H3) => def(h3, opts)) as any;\n+): undefined extends T ? (options?: T) => H3Plugin : (options: T) => H3Plugin;\n+export function definePlugin<T>(def: (h3: H3, options: T) => void): (options: T) => H3Plugin {\n+  return (opts) => (h3) => def(h3, opts);\n }"
         },
         {
-          "sha": "67b61ea3e46ee1791ec62c6e8afedf99b8b67e8d",
-          "filename": "test/static.test.ts",
+          "sha": "4fdeda53b04b096e546647e07b82ce498913e2f1",
+          "filename": "src/response.ts",
           "status": "modified",
-          "additions": 81,
+          "additions": 39,
+          "deletions": 31,
+          "changes": 70,
+          "blob_url": "https://github.com/h3js/h3/blob/13f2211349a16ba0cf04531691acf70ed177489b/src%2Fresponse.ts",
+          "raw_url": "https://github.com/h3js/h3/raw/13f2211349a16ba0cf04531691acf70ed177489b/src%2Fresponse.ts",
+          "contents_url": "https://api.github.com/repos/h3js/h3/contents/src%2Fresponse.ts?ref=13f2211349a16ba0cf04531691acf70ed177489b",
+          "patch": "@@ -2,13 +2,18 @@ import { FastResponse } from \"srvx\";\n import { HTTPError } from \"./error.ts\";\n import { isJSONSerializable } from \"./utils/internal/object.ts\";\n import { sanitizeStatusCode, sanitizeStatusMessage } from \"./utils/sanitize.ts\";\n-import { kEventDispose, type DisposeState } from \"./utils/internal/dispose.ts\";\n \n import type { H3Config } from \"./types/h3.ts\";\n-import { kEventRes, kEventResHeaders, kEventResErrHeaders, type H3Event } from \"./event.ts\";\n+import {\n+  kEventDispose,\n+  kEventRes,\n+  kEventResHeaders,\n+  kEventResErrHeaders,\n+  type H3Event,\n+} from \"./event.ts\";\n \n-export const kNotFound: symbol = /* @__PURE__ */ Symbol.for(\"h3.notFound\");\n-export const kHandled: symbol = /* @__PURE__ */ Symbol.for(\"h3.handled\");\n+export const kNotFound: unique symbol = /* @__PURE__ */ Symbol.for(\"h3.notFound\");\n+export const kHandled: unique symbol = /* @__PURE__ */ Symbol.for(\"h3.handled\");\n \n export function toResponse(\n   val: unknown,\n@@ -19,7 +24,7 @@ export function toResponse(\n     return (val as Promise<unknown>).then(\n       (resolvedVal) => toResponse(resolvedVal, event, config),\n       (r) => toResponse(toError(r), event, config),\n-    ) as Promise<Response>;\n+    );\n   }\n \n   let response: Response | Promise<Response>;\n@@ -57,9 +62,7 @@ export function toResponse(\n }\n \n function observeDispose(event: H3Event, response: Response, val: unknown): Response {\n-  return (\n-    ((event as any)[kEventDispose] as DisposeState | undefined)?.observe(response, val) ?? response\n-  );\n+  return event[kEventDispose]?.observe(response, val) ?? response;\n }\n \n /**\n@@ -96,6 +99,10 @@ export function toError(value: unknown): unknown {\n  */\n const kHTTPResponse: unique symbol = /* @__PURE__ */ Symbol.for(\"h3.HTTPResponse\");\n \n+interface HTTPResponseBrand {\n+  [kHTTPResponse]?: true;\n+}\n+\n export class HTTPResponse {\n   #headers?: Headers;\n   #init?: Pick<ResponseInit, \"status\" | \"statusText\" | \"headers\"> | undefined;\n@@ -127,7 +134,7 @@ export class HTTPResponse {\n }\n \n // Assigned on the prototype (not as a class field) to keep it out of the public type surface.\n-(HTTPResponse.prototype as any)[kHTTPResponse] = true;\n+(HTTPResponse.prototype as HTTPResponseBrand)[kHTTPResponse] = true;\n \n function prepareResponse(\n   val: unknown,\n@@ -164,7 +171,7 @@ function prepareResponse(\n       console.error(error);\n     }\n     const { onError } = config;\n-    const errHeaders: Headers | undefined = (event as any)[kEventRes]?.[kEventResErrHeaders];\n+    const errHeaders = event[kEventRes]?.[kEventResErrHeaders];\n     if (onError && !nested) {\n       return Promise.resolve()\n         .then(() => onError(error, event))\n@@ -176,21 +183,14 @@ function prepareResponse(\n     // Response is passed back through `prepareResponse`, which would otherwise merge\n     // `errHeaders` a second time — harmless for single-valued headers (`set`), but\n     // `set-cookie` is appended and would be duplicated.\n-    (event as any)[kEventRes] = undefined;\n+    event[kEventRes] = undefined;\n     val = errorResponse(error, config.debug, errHeaders);\n   }\n \n   // Only set if event.res.headers is accessed\n-  const preparedRes:\n-    | undefined\n-    | {\n-        status?: number;\n-        statusText?: string;\n-        [kEventResHeaders]?: Headers;\n-        [kEventResErrHeaders]?: Headers;\n-      } = (event as any)[kEventRes];\n+  const preparedRes = event[kEventRes];\n   let preparedHeaders = preparedRes?.[kEventResHeaders];\n-  (event as any)[kEventRes] = undefined; // Clear prepared response to avoid duplication\n+  event[kEventRes] = undefined; // Clear prepared response to avoid duplication\n \n   if (!(val instanceof Response)) {\n     const res = prepareResponseBody(val, event, config);\n@@ -230,22 +230,32 @@ function prepareResponse(\n     // request-scoped headers stick to it permanently, and because `set-cookie` is\n     // appended rather than set, one request's session cookie would then be re-emitted to\n     // every later client receiving that same object. Build a new response instead.\n-    return new FastResponse(nullBody(event.req.method, val.status) ? null : val.body, {\n-      status: val.status,\n-      statusText: val.statusText,\n-      headers: mergeHeaders(val.headers, preparedHeaders),\n-    }) as Response;\n+    const stripBody = !!nullBody(event.req.method, val.status);\n+    const headers = mergeHeaders(val.headers, preparedHeaders);\n+    // srvx's Node `FastResponse` copies itself without reading `.body`, which would build the\n+    // native `Response` (chunked instead of `content-length`, and a locked stream on reuse).\n+    return (\n+      (val as { _withHeaders?: (headers: Headers, nullBody?: boolean) => Response })._withHeaders?.(\n+        headers,\n+        stripBody,\n+      ) ||\n+      new FastResponse(stripBody ? null : val.body, {\n+        status: val.status,\n+        statusText: val.statusText,\n+        headers,\n+      })\n+    );\n   }\n \n   // Strip the body for HEAD requests (runtimes usually do this, but keep\n   // self-consistent for web-mode / service-worker consumers). Covers the\n   // in-place merge path above, which previously returned the body intact.\n   return event.req.method === \"HEAD\" && val.body !== null\n-    ? (new FastResponse(null, {\n+    ? new FastResponse(null, {\n         status: val.status,\n         statusText: val.statusText,\n         headers: val.headers,\n-      }) as Response)\n+      })\n     : val;\n }\n \n@@ -312,7 +322,7 @@ function prepareResponseBody(\n   }\n \n   // Partial Response\n-  if (val instanceof HTTPResponse || (val as any)?.[kHTTPResponse] === true) {\n+  if (val instanceof HTTPResponse || (val as HTTPResponseBrand)[kHTTPResponse] === true) {\n     return val;\n   }\n \n@@ -367,9 +377,7 @@ function nullBody(method: string, status: number | undefined): boolean | 0 | und\n }\n \n function errorResponse(error: HTTPError, debug?: boolean, errHeaders?: Headers): Response {\n-  let headers: Headers = error.headers\n-    ? mergeHeaders(jsonHeaders, error.headers)\n-    : new Headers(jsonHeaders);\n+  let headers = error.headers ? mergeHeaders(jsonHeaders, error.headers) : new Headers(jsonHeaders);\n   if (errHeaders) {\n     headers = mergeHeaders(headers, errHeaders);\n   }"
+        },
+        {
+          "sha": "44afa6a4f7867d1444af686ff2362c4164b02ef8",
+          "filename": "src/rules/cache.ts",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 13,
+          "changes": 19,
+          "blob_url": "https://github.com/h3js/h3/blob/13f2211349a16ba0cf04531691acf70ed177489b/src%2Frules%2Fcache.ts",
+          "raw_url": "https://github.com/h3js/h3/raw/13f2211349a16ba0cf04531691acf70ed177489b/src%2Frules%2Fcache.ts",
+          "contents_url": "https://api.github.com/repos/h3js/h3/contents/src%2Frules%2Fcache.ts?ref=13f2211349a16ba0cf04531691acf70ed177489b",
+          "patch": "@@ -96,7 +96,7 @@ function moveVolatileHeaders(res: Response, event: H3Event): Response {\n   // declares one keeps it, and ocache then declines to store its response.\n   const vary = event.context.routeRules?.cors ? res.headers.get(\"vary\") : null;\n   const dropVaryOrigin = vary !== null && RE_VARY_ORIGIN.test(vary);\n-  const varyRest = dropVaryOrigin ? withoutVaryOrigin(vary!) : undefined;\n+  const varyRest = dropVaryOrigin ? withoutVaryOrigin(vary) : undefined;\n   if (moved.length === 0 && cookies.length === 0 && !dropVaryOrigin) {\n     return res;\n   }\n@@ -131,7 +131,7 @@ function moveVolatileHeaders(res: Response, event: H3Event): Response {\n   if (dropVaryOrigin) {\n     // `toResponse` above consumed the staged headers, so the miss response only\n     // keeps what is staged again here — the full `Vary` the client should see.\n-    event.res.headers.set(\"vary\", vary!);\n+    event.res.headers.set(\"vary\", vary);\n   }\n   return res;\n }\n@@ -294,7 +294,7 @@ export function createOcacheRuleHandler(opts?: OcacheRuleHandlerOptions): RuleHa\n   // handler keeps all of an app's routes in a single bounded cache instead.\n   let memoryStorage: StorageInterface | undefined;\n   const id = opts?.id;\n-  const storage: StorageOption =\n+  const storage =\n     opts?.storage ??\n     (id === undefined ? () => (memoryStorage ??= createMemoryStorage()) : () => idStorage(id));\n   return createCacheRuleHandler({\n@@ -310,22 +310,15 @@ export function createOcacheRuleHandler(opts?: OcacheRuleHandlerOptions): RuleHa\n         cachedOpts.headersOnly ? handler : withRequestHeaderFilter(handler, strip, restore),\n         {\n           toResponse: async (value, event) => {\n-            const res = moveVolatileHeaders(\n-              await toResponse(value, event as H3Event),\n-              event as H3Event,\n-            );\n+            const res = moveVolatileHeaders(await toResponse(value, event), event);\n             const cacheControl = res.headers.get(\"cache-control\");\n             if (cacheControl) {\n-              servedCacheControl.set(event as H3Event, cacheControl);\n+              servedCacheControl.set(event, cacheControl);\n             }\n             return res;\n           },\n           handleCacheHeaders: (event, conditions) =>\n-            withPreservedCacheControl(\n-              event as H3Event,\n-              conditions,\n-              cachedOpts.sendCacheControl !== false,\n-            ),\n+            withPreservedCacheControl(event, conditions, cachedOpts.sendCacheControl !== false),\n           storage,\n           ...cachedOpts,\n           ...(allowCredentials && {"
+        },
+        {
+          "sha": "c38d0075d701fbf2bfd3f6877b88c62624173786",
+          "filename": "src/rules/compiler/codegen.ts",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 2,
+          "changes": 3,
+          "blob_url": "https://github.com/h3js/h3/blob/13f2211349a16ba0cf04531691acf70ed177489b/src%2Frules%2Fcompiler%2Fcodegen.ts",
+          "raw_url": "https://github.com/h3js/h3/raw/13f2211349a16ba0cf04531691acf70ed177489b/src%2Frules%2Fcompiler%2Fcodegen.ts",
+          "contents_url": "https://api.github.com/repos/h3js/h3/contents/src%2Frules%2Fcompiler%2Fcodegen.ts?ref=13f2211349a16ba0cf04531691acf70ed177489b",
+          "patch": "@@ -172,8 +172,7 @@ function assertSerializableOptions(value: unknown, entry: RouteRuleEntry, path:\n     }\n     return;\n   }\n-  const kind =\n-    typeof value === \"object\" ? (value as object).constructor?.name || \"object\" : typeof value;\n+  const kind = typeof value === \"object\" ? value.constructor?.name || \"object\" : typeof value;\n   throw new Error(\n     `[h3] rules: compiler: \\`${entry.name}\\` rule for \\`${entry.route}\\` has a non-JSON-serializable value at \\`${path}\\` (${kind}) — compiled rule options must survive a JSON round-trip`,\n   );"
+        },
+        {
+          "sha": "c886b6081d02e53558248a4f3ea7be8da710c1ae",
+          "filename": "src/rules/compiler/compile.ts",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/h3js/h3/blob/13f2211349a16ba0cf04531691acf70ed177489b/src%2Frules%2Fcompiler%2Fcompile.ts",
+          "raw_url": "https://github.com/h3js/h3/raw/13f2211349a16ba0cf04531691acf70ed177489b/src%2Frules%2Fcompiler%2Fcompile.ts",
+          "contents_url": "https://api.github.com/repos/h3js/h3/contents/src%2Frules%2Fcompiler%2Fcompile.ts?ref=13f2211349a16ba0cf04531691acf70ed177489b",
+          "patch": "@@ -155,8 +155,8 @@ function emitFindRouteRules(ctx: CompileCtx): string {\n     matchAll: true,\n     serialize: (data) =>\n       Array.isArray(data)\n-        ? serializeRouteRuleEntries(data as RouteRuleEntry[], ctx.ns, ctx.runtimeRules)\n-        : serializePreMergedRouteRules(data as PreMergedRouteRules, ctx.ns, ctx.runtimeRules),\n+        ? serializeRouteRuleEntries(data, ctx.ns, ctx.runtimeRules)\n+        : serializePreMergedRouteRules(data, ctx.ns, ctx.runtimeRules),\n   });\n }\n "
+        },
+        {
+          "sha": "2892c052390c865726a62470885e2cd46467b15c",
+          "filename": "src/rules/handlers/cors.ts",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/h3js/h3/blob/13f2211349a16ba0cf04531691acf70ed177489b/src%2Frules%2Fhandlers%2Fcors.ts",
+          "raw_url": "https://github.com/h3js/h3/raw/13f2211349a16ba0cf04531691acf70ed177489b/src%2Frules%2Fhandlers%2Fcors.ts",
+          "contents_url": "https://api.github.com/repos/h3js/h3/contents/src%2Frules%2Fhandlers%2Fcors.ts?ref=13f2211349a16ba0cf04531691acf70ed177489b",
+          "patch": "@@ -40,7 +40,7 @@ export const cors: RuleHandler<\"cors\"> = {\n   order: -3,\n   handler: (m) =>\n     function corsRouteRule(event, next) {\n-      const preflight = handleCors(event, safeCorsOptions((m.options || {}) as CorsOptions));\n+      const preflight = handleCors(event, safeCorsOptions(m.options || {}));\n       return preflight === false ? next() : preflight;\n     },\n };"
+        },
+        {
+          "sha": "318240bc60edbe33525dfcc6aaae04b15e5fee2f",
+          "filename": "src/rules/merge.ts",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/h3js/h3/blob/13f2211349a16ba0cf04531691acf70ed177489b/src%2Frules%2Fmerge.ts",
+          "raw_url": "https://github.com/h3js/h3/raw/13f2211349a16ba0cf04531691acf70ed177489b/src%2Frules%2Fmerge.ts",
+          "contents_url": "https://api.github.com/repos/h3js/h3/contents/src%2Frules%2Fmerge.ts?ref=13f2211349a16ba0cf04531691acf70ed177489b",
+          "patch": "@@ -86,7 +86,7 @@ function resolveLayers(\n ): MatchedRouteRules {\n   const firstData = layers?.[0]?.data;\n   if (firstData && !Array.isArray(firstData)) {\n-    return resolvePreMergedLayers(layers!, resets);\n+    return resolvePreMergedLayers(layers, resets);\n   }\n   const routeRules = emptyRouteRules();\n   let resetEntries: RouteRuleEntry[] | undefined;"
+        },
+        {
+          "sha": "0b8a9633bf1fe4036ed55c3553ae2e7647dcfe36",
+          "filename": "src/tracing.ts",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/h3js/h3/blob/13f2211349a16ba0cf04531691acf70ed177489b/src%2Ftracing.ts",
+          "raw_url": "https://github.com/h3js/h3/raw/13f2211349a16ba0cf04531691acf70ed177489b/src%2Ftracing.ts",
+          "contents_url": "https://api.github.com/repos/h3js/h3/contents/src%2Ftracing.ts?ref=13f2211349a16ba0cf04531691acf70ed177489b",
+          "patch": "@@ -112,7 +112,7 @@ export function tracingPlugin(traceOpts?: TracingPluginOptions): H3Plugin {\n         let opts: MiddlewareOptions | undefined;\n \n         if (typeof arg1 === \"string\") {\n-          route = arg1 as string;\n+          route = arg1;\n           fn = arg2 as Middleware;\n           opts = arg3 as MiddlewareOptions;\n "
+        },
+        {
+          "sha": "ac28e042491b3b259e834c64350926f91c8f634c",
+          "filename": "src/utils/cache.ts",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/h3js/h3/blob/13f2211349a16ba0cf04531691acf70ed177489b/src%2Futils%2Fcache.ts",
+          "raw_url": "https://github.com/h3js/h3/raw/13f2211349a16ba0cf04531691acf70ed177489b/src%2Futils%2Fcache.ts",
+          "contents_url": "https://api.github.com/repos/h3js/h3/contents/src%2Futils%2Fcache.ts?ref=13f2211349a16ba0cf04531691acf70ed177489b",
+          "patch": "@@ -154,7 +154,7 @@ export function withCacheIsolation<T extends (event: H3Event) => unknown>(\n     reattachStagedHeaders(event, staged);\n     return res;\n   }\n-  return Object.assign(_handlerWithCacheIsolation, handler) as unknown as CacheIsolatedHandler<T>;\n+  return Object.assign(_handlerWithCacheIsolation, handler) as CacheIsolatedHandler<T>;\n }\n \n // The wrapper is async, so it returns a Promise even for a synchronous handler."
+        },
+        {
+          "sha": "5c8ca06a2cf52de485ad3ba5dd076da169ad2fda",
+          "filename": "src/utils/event.ts",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 2,
+          "changes": 5,
+          "blob_url": "https://github.com/h3js/h3/blob/13f2211349a16ba0cf04531691acf70ed177489b/src%2Futils%2Fevent.ts",
+          "raw_url": "https://github.com/h3js/h3/raw/13f2211349a16ba0cf04531691acf70ed177489b/src%2Futils%2Fevent.ts",
+          "contents_url": "https://api.github.com/repos/h3js/h3/contents/src%2Futils%2Fevent.ts?ref=13f2211349a16ba0cf04531691acf70ed177489b",
+          "patch": "@@ -39,8 +39,9 @@ export function mockEvent(\n   options?: RequestInit & { h3?: H3EventContext },\n ): H3Event {\n   let request: Request;\n-  if (options?.body && !(options as any).duplex) {\n-    (options as any).duplex = \"half\";\n+  const init: (RequestInit & { duplex?: string }) | undefined = options;\n+  if (init?.body && !init.duplex) {\n+    init.duplex = \"half\";\n   }\n   if (typeof _request === \"string\") {\n     let url = _request;"
+        },
+        {
+          "sha": "a2ef084139bdf460cbe48fdc6559e9bcb4b89c62",
+          "filename": "src/utils/internal/dispose.ts",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 5,
+          "changes": 8,
+          "blob_url": "https://github.com/h3js/h3/blob/13f2211349a16ba0cf04531691acf70ed177489b/src%2Futils%2Finternal%2Fdispose.ts",
+          "raw_url": "https://github.com/h3js/h3/raw/13f2211349a16ba0cf04531691acf70ed177489b/src%2Futils%2Finternal%2Fdispose.ts",
+          "contents_url": "https://api.github.com/repos/h3js/h3/contents/src%2Futils%2Finternal%2Fdispose.ts?ref=13f2211349a16ba0cf04531691acf70ed177489b",
+          "patch": "@@ -1,8 +1,6 @@\n import { FastResponse } from \"srvx\";\n \n-import type { H3Event } from \"../../event.ts\";\n-\n-export const kEventDispose: unique symbol = /* @__PURE__ */ Symbol.for(\"h3.internal.event.dispose\");\n+import { kEventDispose, type H3Event } from \"../../event.ts\";\n \n export type DisposeCallback = (reason?: unknown) => unknown;\n \n@@ -41,13 +39,13 @@ export interface DisposeState {\n  * it fires when the response is handed to the runtime.\n  */\n export function onDispose(event: H3Event, cb: DisposeCallback): void {\n-  let state = (event as any)[kEventDispose] as DisposeState | undefined;\n+  let state = event[kEventDispose];\n   if (!state) {\n     const _state: DisposeState = {\n       callbacks: [],\n       observe: (response, val) => observeResponse(response, val, event, _state),\n     };\n-    state = (event as any)[kEventDispose] = _state;\n+    state = event[kEventDispose] = _state;\n   }\n   if (state.disposed) {\n     invokeDisposeCallbacks(event, [cb], state.reason);"
+        },
+        {
+          "sha": "cab73d9f8b4512247053358fbb2f245a12c21162",
+          "filename": "src/utils/internal/proxy.ts",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/h3js/h3/blob/13f2211349a16ba0cf04531691acf70ed177489b/src%2Futils%2Finternal%2Fproxy.ts",
+          "raw_url": "https://github.com/h3js/h3/raw/13f2211349a16ba0cf04531691acf70ed177489b/src%2Futils%2Finternal%2Fproxy.ts",
+          "contents_url": "https://api.github.com/repos/h3js/h3/contents/src%2Futils%2Finternal%2Fproxy.ts?ref=13f2211349a16ba0cf04531691acf70ed177489b",
+          "patch": "@@ -166,7 +166,7 @@ export function rewriteLocationHeaders(\n     const match = refresh.match(/^(\\s*(?:[\\d.]+\\s*[;,]\\s*)?url\\s*=\\s*)(['\"]?)(.*?)\\2(\\s*)$/i);\n     const rewritten = match && rewriteValue(match[3]!);\n     if (rewritten) {\n-      headers.set(\"refresh\", match![1]! + match![2]! + rewritten + match![2]! + match![4]!);\n+      headers.set(\"refresh\", match[1]! + match[2]! + rewritten + match[2]! + match[4]!);\n     }\n   }\n }"
+        },
+        {
+          "sha": "a840a7ff8ff21fac2aa0c88123689bf714def0a4",
+          "filename": "src/utils/internal/staged-headers.ts",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 6,
+          "changes": 12,
+          "blob_url": "https://github.com/h3js/h3/blob/13f2211349a16ba0cf04531691acf70ed177489b/src%2Futils%2Finternal%2Fstaged-headers.ts",
+          "raw_url": "https://github.com/h3js/h3/raw/13f2211349a16ba0cf04531691acf70ed177489b/src%2Futils%2Finternal%2Fstaged-headers.ts",
+          "contents_url": "https://api.github.com/repos/h3js/h3/contents/src%2Futils%2Finternal%2Fstaged-headers.ts?ref=13f2211349a16ba0cf04531691acf70ed177489b",
+          "patch": "@@ -3,7 +3,7 @@ import type { H3Event } from \"../../event.ts\";\n \n /** Read a header staged on `event.res` without creating the response. */\n export function getStagedHeader(event: H3Event, name: string): string | null {\n-  return (event as any)[kEventRes]?.[kEventResHeaders]?.get(name) ?? null;\n+  return event[kEventRes]?.[kEventResHeaders]?.get(name) ?? null;\n }\n \n /**\n@@ -24,9 +24,9 @@ export function getStagedHeader(event: H3Event, name: string): string | null {\n  * is never stored.\n  */\n export function detachStagedHeaders(event: H3Event): Headers | undefined {\n-  const res = (event as any)[kEventRes];\n-  const staged: Headers | undefined = res?.[kEventResHeaders];\n-  if (!staged) {\n+  const res = event[kEventRes];\n+  const staged = res?.[kEventResHeaders];\n+  if (!res || !staged) {\n     return;\n   }\n   const kept = new Headers();\n@@ -76,8 +76,8 @@ export function withStagedHeaders(res: Response, staged: Headers): Response {\n \n /** Put detached headers back under whatever was staged since, for h3 to render. */\n export function reattachStagedHeaders(event: H3Event, staged: Headers): void {\n-  const res = event.res as any;\n-  const after: Headers | undefined = res[kEventResHeaders];\n+  const res = event.res;\n+  const after = res[kEventResHeaders];\n   if (after) {\n     mergeStagedHeaders(staged, after);\n   }"
+        },
+        {
+          "sha": "ab2503e75b87a16b363076a6902c7b05da3a3a5f",
+          "filename": "src/utils/json-rpc.ts",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "blob_url": "https://github.com/h3js/h3/blob/13f2211349a16ba0cf04531691acf70ed177489b/src%2Futils%2Fjson-rpc.ts",
+          "raw_url": "https://github.com/h3js/h3/raw/13f2211349a16ba0cf04531691acf70ed177489b/src%2Futils%2Fjson-rpc.ts",
+          "contents_url": "https://api.github.com/repos/h3js/h3/contents/src%2Futils%2Fjson-rpc.ts?ref=13f2211349a16ba0cf04531691acf70ed177489b",
+          "patch": "@@ -158,7 +158,7 @@ export function defineJsonRpcHandler<TRequest extends EventHandlerRequest = Even\n      * (`/^https:\\/\\/app\\.example\\.com$/`).\n      */\n     allowedOrigins?: \"*\" | string | (string | RegExp)[] | ((origin: string) => boolean);\n-  } = {} as any,\n+  },\n ): EventHandler<TRequest> {\n   const methodMap = createMethodMap(opts.methods);\n   const maxBatchSize = opts.maxBatchSize ?? DEFAULT_MAX_BATCH_SIZE;\n@@ -437,13 +437,13 @@ async function processJsonRpcMethod<C extends H3Event | WebSocketPeer>(\n   }\n \n   // Per spec §8: method names starting with \"rpc.\" are reserved.\n-  if ((req.method as string).startsWith(\"rpc.\")) {\n+  if (req.method.startsWith(\"rpc.\")) {\n     return isNotification(req)\n       ? undefined\n       : createJsonRpcError(req.id as string | number | null, METHOD_NOT_FOUND, \"Method not found\");\n   }\n \n-  const method = req.method as string;\n+  const method = req.method;\n   const params = req.params as JsonRpcParams | undefined;\n   const notification = isNotification(req);\n   const id = notification ? undefined : (req.id as string | number | null);"
+        },
+        {
+          "sha": "a7a44035302a4a3dbc5e964d1ed477f4e47601fb",
+          "filename": "src/utils/middleware.ts",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/h3js/h3/blob/13f2211349a16ba0cf04531691acf70ed177489b/src%2Futils%2Fmiddleware.ts",
+          "raw_url": "https://github.com/h3js/h3/raw/13f2211349a16ba0cf04531691acf70ed177489b/src%2Futils%2Fmiddleware.ts",
+          "contents_url": "https://api.github.com/repos/h3js/h3/contents/src%2Futils%2Fmiddleware.ts?ref=13f2211349a16ba0cf04531691acf70ed177489b",
+          "patch": "@@ -39,7 +39,7 @@ export function onError(hook: (error: HTTPError, event: H3Event) => unknown): Mi\n     try {\n       const res = await next();\n       // No route matched in the app the event belongs to (see `createDispatcher`)\n-      if (res === kNotFound && (event as any)[kNotFound]) {\n+      if (res === kNotFound && event[kNotFound]) {\n         throw new HTTPError({\n           status: 404,\n           message: `Cannot find any route matching [${event.req.method}] ${event.url}`,\n@@ -53,7 +53,7 @@ export function onError(hook: (error: HTTPError, event: H3Event) => unknown): Mi\n         throw rawError;\n       }\n       const isHTTPError = HTTPError.isError(rawError);\n-      const error = isHTTPError ? (rawError as HTTPError) : new HTTPError(rawError);\n+      const error = isHTTPError ? rawError : new HTTPError(rawError);\n       if (!isHTTPError) {\n         // @ts-expect-error unhandled is readonly for public interface\n         error.unhandled = true;"
+        },
+        {
+          "sha": "f9495577de1f8584294ee299c2211b875af91cd0",
+          "filename": "src/utils/proxy.ts",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/h3js/h3/blob/13f2211349a16ba0cf04531691acf70ed177489b/src%2Futils%2Fproxy.ts",
+          "raw_url": "https://github.com/h3js/h3/raw/13f2211349a16ba0cf04531691acf70ed177489b/src%2Futils%2Fproxy.ts",
+          "contents_url": "https://api.github.com/repos/h3js/h3/contents/src%2Futils%2Fproxy.ts?ref=13f2211349a16ba0cf04531691acf70ed177489b",
+          "patch": "@@ -224,7 +224,7 @@ export async function proxyRequest(\n     if (fetchHeaders instanceof Headers) {\n       fetchHeaders.delete(\"content-length\");\n     } else if (!Array.isArray(fetchHeaders)) {\n-      delete (fetchHeaders as Record<string, string>)[\"content-length\"];\n+      delete fetchHeaders[\"content-length\"];\n     }\n   }\n "
+        },
+        {
+          "sha": "e45da2f7ee5eb9b04db81ec34dc8d6c8580aeb38",
+          "filename": "src/utils/request.ts",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/h3js/h3/blob/13f2211349a16ba0cf04531691acf70ed177489b/src%2Futils%2Frequest.ts",
+          "raw_url": "https://github.com/h3js/h3/raw/13f2211349a16ba0cf04531691acf70ed177489b/src%2Futils%2Frequest.ts",
+          "contents_url": "https://api.github.com/repos/h3js/h3/contents/src%2Futils%2Frequest.ts?ref=13f2211349a16ba0cf04531691acf70ed177489b",
+          "patch": "@@ -239,7 +239,7 @@ export function getRouterParams(\n ): NonNullable<H3Event[\"context\"][\"params\"]> {\n   // Fallback object needs to be returned in case router is not used (#149)\n   const context = getEventContext<H3EventContext>(event);\n-  let params = (context.params || {}) as NonNullable<H3Event[\"context\"][\"params\"]>;\n+  let params = context.params || {};\n   if (opts.decode) {\n     params = { ...params };\n     for (const key in params) {"
+        },
+        {
+          "sha": "a239a933b384c63194fdc9abe0742b7d7510eb83",
+          "filename": "src/utils/session.ts",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 7,
+          "changes": 16,
+          "blob_url": "https://github.com/h3js/h3/blob/13f2211349a16ba0cf04531691acf70ed177489b/src%2Futils%2Fsession.ts",
+          "raw_url": "https://github.com/h3js/h3/raw/13f2211349a16ba0cf04531691acf70ed177489b/src%2Futils%2Fsession.ts",
+          "contents_url": "https://api.github.com/repos/h3js/h3/contents/src%2Futils%2Fsession.ts?ref=13f2211349a16ba0cf04531691acf70ed177489b",
+          "patch": "@@ -27,6 +27,8 @@ export interface Session<T extends SessionDataT = SessionDataT> {\n   [kGetSession]?: Promise<Session<T>>;\n   /** Set on a session created in-memory for this request and not yet persisted */\n   [kSessionNew]?: true;\n+  /** Set by `unsealSession` when only the legacy (1-iteration) seal options verified */\n+  [kLegacySeal]?: true;\n }\n \n export interface SessionManager<T extends SessionDataT = SessionDataT> {\n@@ -196,9 +198,9 @@ export async function getSession<T extends SessionData = SessionData>(\n     const promise = unsealSession(event, config, sealedSession)\n       .catch(() => {})\n       .then(async (unsealed) => {\n-        const legacySeal = unsealed && (unsealed as any)[kLegacySeal];\n+        const legacySeal = unsealed && unsealed[kLegacySeal];\n         if (legacySeal) {\n-          delete (unsealed as any)[kLegacySeal];\n+          delete unsealed[kLegacySeal];\n         }\n         // `JSON.parse` yields plain objects; keep live data prototype-free so a\n         // `__proto__` key in a later `updateSession` cannot swap its prototype.\n@@ -217,7 +219,7 @@ export async function getSession<T extends SessionData = SessionData>(\n             await updateSession(event, config);\n           }\n         }\n-        return session as Session<T>;\n+        return session;\n       });\n     context.sessions![sessionName][kGetSession] = promise;\n     await promise;\n@@ -267,7 +269,7 @@ export async function updateSession<T extends SessionData = SessionData>(\n \n   // Access current session\n   const context = getEventContext<H3EventContext>(event);\n-  const session: Session<T> =\n+  const session =\n     (context.sessions?.[sessionName] as Session<T>) || (await getSession<T>(event, config));\n \n   // Update session data if provided\n@@ -307,7 +309,7 @@ export async function sealSession<T extends SessionData = SessionData>(\n \n   // Access current session\n   const context = getEventContext<H3EventContext>(event);\n-  const session: Session<T> =\n+  const session =\n     (context.sessions?.[sessionName] as Session<T>) || (await getSession<T>(event, config));\n \n   if (config.idleTimeout) {\n@@ -363,7 +365,7 @@ export async function unsealSession(\n       integrity: { ...sealOptions.integrity, iterations: 1 },\n     })) as Partial<Session>;\n     if (unsealed) {\n-      (unsealed as any)[kLegacySeal] = true;\n+      unsealed[kLegacySeal] = true;\n     }\n   }\n   // Absolute lifetime, counted from when the session was created\n@@ -393,7 +395,7 @@ export function clearSession(event: HTTPEvent, config: Partial<SessionConfig>):\n   const context = getEventContext<H3EventContext>(event);\n   const sessionName = config.name || DEFAULT_SESSION_NAME;\n   if (context.sessions?.[sessionName]) {\n-    delete context.sessions![sessionName];\n+    delete context.sessions[sessionName];\n   }\n   if ((event as H3Event).res && config.cookie !== false) {\n     deleteChunkedCookie(event as H3Event, sessionName, {"
+        },
+        {
+          "sha": "a257b28bf8490337451f5e515ea265664e3a4e50",
+          "filename": "src/utils/timing.ts",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 2,
+          "changes": 3,
+          "blob_url": "https://github.com/h3js/h3/blob/13f2211349a16ba0cf04531691acf70ed177489b/src%2Futils%2Ftiming.ts",
+          "raw_url": "https://github.com/h3js/h3/raw/13f2211349a16ba0cf04531691acf70ed177489b/src%2Futils%2Ftiming.ts",
+          "contents_url": "https://api.github.com/repos/h3js/h3/contents/src%2Futils%2Ftiming.ts?ref=13f2211349a16ba0cf04531691acf70ed177489b",
+          "patch": "@@ -1,5 +1,4 @@\n import type { H3Event } from \"../event.ts\";\n-import type { H3EventContext } from \"../types/context.ts\";\n \n /**\n  * Append a `Server-Timing` entry to the response.\n@@ -35,7 +34,7 @@ export function setServerTiming(\n     (opts?.dur !== undefined ? `;dur=${opts.dur}` : \"\");\n   event.res.headers.append(\"server-timing\", value);\n   event.res.errHeaders.append(\"server-timing\", value);\n-  const ctx = event.context as H3EventContext;\n+  const ctx = event.context;\n   if (!Array.isArray(ctx.timing)) {\n     ctx.timing = [];\n   }"
+        },
+        {
+          "sha": "4ea024cdc80bab6bd3b74ed1ceccdeaf331ed3ab",
+          "filename": "test/app.test.ts",
+          "status": "modified",
+          "additions": 63,
           "deletions": 0,
-          "changes": 81,
-          "blob_url": "https://github.com/h3js/h3/blob/2f29b875617e8daf39d25118f7474fd4c24fbfe1/test%2Fstatic.test.ts",
-          "raw_url": "https://github.com/h3js/h3/raw/2f29b875617e8daf39d25118f7474fd4c24fbfe1/test%2Fstatic.test.ts",
-          "contents_url": "https://api.github.com/repos/h3js/h3/contents/test%2Fstatic.test.ts?ref=2f29b875617e8daf39d25118f7474fd4c24fbfe1",
-          "patch": "@@ -676,3 +676,84 @@ describe(\"serve static (malformed url)\", () => {\n     expect(servedId).not.toMatch(/(^|[\\\\/])\\.\\.([\\\\/]|$)/); // no bare `..` segment\n   });\n });\n+\n+describeMatrix(\"serve static index resolution\", (t, { it, expect }) => {\n+  const assets: Record<string, string> = {\n+    \"/index.html\": \"root-index\",\n+    \"/about.html\": \"about-page\",\n+    \"/docs/index.html\": \"docs-index\",\n+  };\n+\n+  const createOptions = (indexNames?: string[]): ServeStaticOptions => ({\n+    getContents: (id) => assets[id] ?? null,\n+    getMeta: (id) => (assets[id] ? { size: assets[id].length } : undefined),\n+    indexNames,\n+  });\n+\n+  it(\"serves root index.html without double slashes\", async () => {\n+    t.app.all(\"/**\", (event) => serveStatic(event, createOptions([\"/index.html\"])));\n+    const res = await t.fetch(\"/\");\n+    expect(res.status).toBe(200);\n+    expect(await res.text()).toBe(\"root-index\");\n+  });\n+\n+  it(\"serves subdirectory index.html with leading slash indexName\", async () => {\n+    t.app.all(\"/**\", (event) => serveStatic(event, createOptions([\"/index.html\"])));\n+    const res = await t.fetch(\"/docs\");\n+    expect(res.status).toBe(200);\n+    expect(await res.text()).toBe(\"docs-index\");\n+\n+    const resSlash = await t.fetch(\"/docs/\");\n+    expect(resSlash.status).toBe(200);\n+    expect(await resSlash.text()).toBe(\"docs-index\");\n+  });\n+\n+  it(\"supports extension fallback with indexNames\", async () => {\n+    t.app.all(\"/**\", (event) => serveStatic(event, createOptions([\".html\", \"/index.html\"])));\n+    const res = await t.fetch(\"/about\");\n+    expect(res.status).toBe(200);\n+    expect(await res.text()).toBe(\"about-page\");\n+  });\n+\n+  it(\"serves index.html when relative indexNames entries lack leading slashes\", async () => {\n+    t.app.all(\"/**\", (event) => serveStatic(event, createOptions([\"index.html\"])));\n+    const rootRes = await t.fetch(\"/\");\n+    expect(rootRes.status).toBe(200);\n+    expect(await rootRes.text()).toBe(\"root-index\");\n+\n+    const docsRes = await t.fetch(\"/docs\");\n+    expect(docsRes.status).toBe(200);\n+    expect(await docsRes.text()).toBe(\"docs-index\");\n+\n+    const docsSlashRes = await t.fetch(\"/docs/\");\n+    expect(docsSlashRes.status).toBe(200);\n+    expect(await docsSlashRes.text()).toBe(\"docs-index\");\n+  });\n+\n+  it(\"does not add a double slash when joining indexNames\", async () => {\n+    const options = createOptions([\"/index.html\", \"index.html\", \"//index.html\"]);\n+    const getMeta = vi.fn(options.getMeta);\n+    t.app.all(\"/**\", (event) => serveStatic(event, { ...options, getMeta }));\n+    await t.fetch(\"/\");\n+    await t.fetch(\"/missing/\");\n+    const ids = getMeta.mock.calls.map(([id]) => id);\n+    expect(ids).toContain(\"/index.html\");\n+    expect(ids).toContain(\"/missing/index.html\");\n+    expect(ids.filter((id) => id.includes(\"//\"))).toEqual([]);\n+  });\n+\n+  it(\"normalizes multiple leading slashes in indexNames entries\", async () => {\n+    t.app.all(\"/**\", (event) => serveStatic(event, createOptions([\"//index.html\"])));\n+    const rootRes = await t.fetch(\"/\");\n+    expect(rootRes.status).toBe(200);\n+    expect(await rootRes.text()).toBe(\"root-index\");\n+\n+    const docsRes = await t.fetch(\"/docs\");\n+    expect(docsRes.status).toBe(200);\n+    expect(await docsRes.text()).toBe(\"docs-index\");\n+\n+    const docsSlashRes = await t.fetch(\"/docs/\");\n+    expect(docsSlashRes.status).toBe(200);\n+    expect(await docsSlashRes.text()).toBe(\"docs-index\");\n+  });\n+});"
+          "changes": 63,
+          "blob_url": "https://github.com/h3js/h3/blob/13f2211349a16ba0cf04531691acf70ed177489b/test%2Fapp.test.ts",
+          "raw_url": "https://github.com/h3js/h3/raw/13f2211349a16ba0cf04531691acf70ed177489b/test%2Fapp.test.ts",
+          "contents_url": "https://api.github.com/repos/h3js/h3/contents/test%2Fapp.test.ts?ref=13f2211349a16ba0cf04531691acf70ed177489b",
+          "patch": "@@ -7,6 +7,7 @@ import { onError, onResponse } from \"../src/utils/middleware.ts\";\n import { HTTPResponse, onDispose } from \"../src/index.ts\";\n import { setCookie } from \"../src/utils/cookie.ts\";\n import { handleCors } from \"../src/utils/cors.ts\";\n+import { FastResponse } from \"srvx\";\n import { describeMatrix } from \"./_setup.ts\";\n \n describeMatrix(\"app\", (t, { it, expect }) => {\n@@ -636,6 +637,68 @@ describeMatrix(\"app\", (t, { it, expect }) => {\n     expect(res.headers.getSetCookie()).toEqual([\"a=1; Path=/\", \"b=2; Path=/\", \"staged=s; Path=/\"]);\n   });\n \n+  it(\"serves a reused FastResponse with prepared headers on repeated requests\", async () => {\n+    // Merging used to read `val.body`, which on Node materializes the `NodeResponse` and locks\n+    // its stream: the 2nd request then failed with `ERR_INVALID_STATE` (#1715).\n+    const shared = new FastResponse(\"hello\");\n+    t.app.get(\"/shared\", (event) => {\n+      event.res.headers.set(\"x-staged\", \"1\");\n+      return shared;\n+    });\n+    for (let i = 0; i < 3; i++) {\n+      const res = await t.fetch(\"/shared\");\n+      expect(res.status).toBe(200);\n+      expect(res.headers.get(\"x-staged\")).toBe(\"1\");\n+      expect(await res.text()).toBe(\"hello\");\n+    }\n+    expect(shared.headers.has(\"x-staged\")).toBe(false);\n+  });\n+\n+  it.skipIf(t.target !== \"node\")(\n+    \"sends content-length for a FastResponse merged with prepared headers\",\n+    async () => {\n+      t.app.get(\"/merged\", (event) => {\n+        event.res.headers.set(\"x-staged\", \"1\");\n+        return new FastResponse(\"hello\");\n+      });\n+      const res = await t.fetch(\"/merged\");\n+      expect(res.headers.get(\"x-staged\")).toBe(\"1\");\n+      expect(res.headers.get(\"content-length\")).toBe(\"5\");\n+      expect(res.headers.get(\"transfer-encoding\")).toBeNull();\n+      expect(res.headers.get(\"content-type\")).toMatch(/^text\\/plain/);\n+      expect(await res.text()).toBe(\"hello\");\n+    },\n+  );\n+\n+  it.skipIf(t.target !== \"node\")(\n+    \"releases the body of a FastResponse merged with prepared headers on HEAD\",\n+    async () => {\n+      const cancel = vi.fn();\n+      t.app.get(\"/stream\", (event) => {\n+        event.res.headers.set(\"x-staged\", \"1\");\n+        return new FastResponse(new ReadableStream({ cancel }));\n+      });\n+      const res = await t.fetch(\"/stream\", { method: \"HEAD\" });\n+      expect(res.status).toBe(200);\n+      expect(res.headers.get(\"x-staged\")).toBe(\"1\");\n+      await vi.waitFor(() => expect(cancel).toHaveBeenCalled());\n+    },\n+  );\n+\n+  it(\"merges prepared Server-Timing and Set-Cookie into a returned FastResponse\", async () => {\n+    t.app.get(\"/\", (event) => {\n+      event.res.headers.append(\"server-timing\", \"staged;dur=1\");\n+      setCookie(event, \"staged\", \"s\");\n+      const headers = new Headers({ \"server-timing\": \"own;dur=2\" });\n+      headers.append(\"set-cookie\", \"own=1; Path=/\");\n+      return new FastResponse(\"hi\", { headers });\n+    });\n+    const res = await t.fetch(\"/\");\n+    expect(res.headers.get(\"server-timing\")).toBe(\"own;dur=2, staged;dur=1\");\n+    expect(res.headers.getSetCookie()).toEqual([\"own=1; Path=/\", \"staged=s; Path=/\"]);\n+    expect(await res.text()).toBe(\"hi\");\n+  });\n+\n   it(\"merges prepared Vary with a returned Response's own Vary\", async () => {\n     t.app.use((event) => {\n       event.res.headers.append(\"Vary\", \"Accept-Encoding\");"
+        },
+        {
+          "sha": "c73c7a0d0474e184c27c4d536127879eeffae1ee",
+          "filename": "test/bench/bundle.test.ts",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 4,
+          "changes": 8,
+          "blob_url": "https://github.com/h3js/h3/blob/13f2211349a16ba0cf04531691acf70ed177489b/test%2Fbench%2Fbundle.test.ts",
+          "raw_url": "https://github.com/h3js/h3/raw/13f2211349a16ba0cf04531691acf70ed177489b/test%2Fbench%2Fbundle.test.ts",
+          "contents_url": "https://api.github.com/repos/h3js/h3/contents/test%2Fbench%2Fbundle.test.ts?ref=13f2211349a16ba0cf04531691acf70ed177489b",
+          "patch": "@@ -34,8 +34,8 @@ describe(\"benchmark\", () => {\n     if (process.env.DEBUG) {\n       console.log(`Bundle size (H3Core): ${bundle.bytes} (gzip: ${bundle.gzipSize})`);\n     }\n-    expect(bundle.bytes).toBeLessThanOrEqual(8100); // <8.1kb\n-    expect(bundle.gzipSize).toBeLessThanOrEqual(3240); // <3.24kb\n+    expect(bundle.bytes).toBeLessThanOrEqual(8150); // <8.15kb\n+    expect(bundle.gzipSize).toBeLessThanOrEqual(3270); // <3.27kb\n   });\n \n   it(\"bundle size (defineHandler)\", async () => {\n@@ -50,8 +50,8 @@ describe(\"benchmark\", () => {\n     if (process.env.DEBUG) {\n       console.log(`Bundle size (defineHandler): ${bundle.bytes} (gzip: ${bundle.gzipSize})`);\n     }\n-    expect(bundle.bytes).toBeLessThanOrEqual(7250); // <7.25kb\n-    expect(bundle.gzipSize).toBeLessThanOrEqual(2950); // <2.95kb\n+    expect(bundle.bytes).toBeLessThanOrEqual(7300); // <7.3kb\n+    expect(bundle.gzipSize).toBeLessThanOrEqual(2980); // <2.98kb\n   });\n });\n "
         }
       ]
     }

@@ -7,10 +7,10 @@
     "status": 200,
     "headers": {
       "link": "<https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/merge_requests/3988/discussions?id=gitlab-org%2Fcli&noteable_id=3988&page=2&per_page=3>; rel=\"next\", <https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/merge_requests/3988/discussions?id=gitlab-org%2Fcli&noteable_id=3988&page=1&per_page=3>; rel=\"first\", <https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/merge_requests/3988/discussions?id=gitlab-org%2Fcli&noteable_id=3988&page=3&per_page=3>; rel=\"last\"",
-      "etag": "W/\"b4c1c312916a6a3bfd1531860e304133\"",
+      "etag": "W/\"395de11fdf0f5434c99057c60f7280fd\"",
       "ratelimit-limit": "100",
-      "ratelimit-remaining": "65",
-      "ratelimit-reset": "1796658120",
+      "ratelimit-remaining": "66",
+      "ratelimit-reset": "1797282540",
       "ratelimit-name": "burst_traffic_per_user_free_plan",
       "x-total": "7",
       "x-total-pages": "3",
@@ -35,7 +35,7 @@
               "name": "GitLab Dependency Bot",
               "state": "active",
               "locked": false,
-              "avatar_url": "https://secure.gravatar.com/avatar/3d0463f813f54718127bf38acba616ef6bc5160fea8111c47dd4088fcacdb91a?s=80&d=identicon",
+              "avatar_url": "https://secure.gravatar.com/avatar/35ffa04ad561efface9c3207a5898ee51889f425c4ad7f37c51c2a251729b59b?s=80&d=identicon",
               "web_url": "https://gitlab.com/gitlab-dependency-update-bot"
             },
             "created_at": "2026-10-01T13:13:42.551Z",
@@ -70,7 +70,7 @@
               "name": "🤖 GitLab Bot 🤖",
               "state": "active",
               "locked": false,
-              "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/1786152/avatar.png?v=1796654782",
+              "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/1786152/avatar.png?v=1797281771",
               "web_url": "https://gitlab.com/gitlab-bot"
             },
             "created_at": "2026-10-01T13:13:50.970Z",
@@ -105,7 +105,7 @@
               "name": "🤖 GitLab Bot 🤖",
               "state": "active",
               "locked": false,
-              "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/1786152/avatar.png?v=1796654782",
+              "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/1786152/avatar.png?v=1797281771",
               "web_url": "https://gitlab.com/gitlab-bot"
             },
             "created_at": "2026-10-01T13:13:51.006Z",

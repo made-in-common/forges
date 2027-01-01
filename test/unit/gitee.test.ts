@@ -257,6 +257,62 @@ describe('gitee', () => {
     expect(urls.at(-1)).toContain('/releases?')
   })
 
+  it('falls back to the newest stable release when the flagged release is a prerelease', async () => {
+    const releases = [
+      {
+        id: 1,
+        tag_name: 'v1.0.0',
+        prerelease: false,
+        created_at: '2025-01-01T00:00:00Z',
+      },
+      {
+        id: 2,
+        tag_name: 'v1.1.0',
+        prerelease: false,
+        created_at: '2025-01-02T00:00:00Z',
+      },
+      {
+        id: 3,
+        tag_name: 'v2.0.0-beta',
+        prerelease: true,
+        created_at: '2025-01-03T00:00:00Z',
+      },
+    ]
+    const fetch: FetchLike = async (url) => {
+      if (url.endsWith('/releases/latest')) {
+        return Response.json(releases.at(-1))
+      }
+      return Response.json(new URL(url).searchParams.get('direction') === 'desc'
+        ? releases.toReversed()
+        : releases)
+    }
+
+    const latest = await gitee({ fetch }).releases.latest(repo)
+
+    expect(latest?.tag).toBe('v1.1.0')
+  })
+
+  it('reads further pages until it finds a stable release', async () => {
+    const prerelease = { id: 2, tag_name: 'v2.0.0-beta', prerelease: true }
+    const fetch: FetchLike = async (url) => {
+      if (url.endsWith('/releases/latest')) {
+        return Response.json(prerelease)
+      }
+      const first = new URL(url).searchParams.get('page') === '1'
+      return Response.json(first
+        ? [prerelease]
+        : [
+            { id: 1, tag_name: 'v1.0.0', prerelease: false },
+          ], {
+        headers: { total_page: '2' },
+      })
+    }
+
+    const latest = await gitee({ fetch }).releases.latest(repo)
+
+    expect(latest?.tag).toBe('v1.0.0')
+  })
+
   it('verifies signed webhooks as well as passwords', async () => {
     const timestamp = String(Date.now())
     const signature = await sign('s3cret', timestamp)
@@ -403,6 +459,82 @@ describe('gitee label filters', () => {
     }).page()
 
     expect(page.items.map(thread => thread.title)).toEqual(['Both'])
+  })
+})
+
+describe('gitee repository search without text', () => {
+  it('uses the repository issue listing when there is no search text', async () => {
+    const urls: string[] = []
+    const instance = gitee({
+      auth: { type: 'token', token: 't' },
+      fetch: async (url) => {
+        urls.push(String(url))
+        if (new URL(String(url)).pathname === '/api/v5/search/issues') {
+          return Response.json({
+            messages: ['q is empty'],
+          }, { status: 400 })
+        }
+        return Response.json([
+          {
+            id: 1,
+            number: 'I1',
+            title: 'Crash on save',
+            state: 'open',
+            labels: [
+              { name: 'bug' },
+            ],
+          },
+        ], {
+          headers: { total_count: '1' },
+        })
+      },
+    })
+
+    const page = await instance.search.threads({
+      repo,
+      kind: 'issue',
+      state: 'open',
+      perPage: 1,
+      author: 'ada',
+      assignee: 'grace',
+      labels: ['bug'],
+    }).page()
+
+    expect(page.items.map(thread => thread.title)).toEqual(['Crash on save'])
+    const requested = new URL(urls[0]!)
+    expect(requested.pathname).toBe('/api/v5/repos/acme/widgets/issues')
+    expect(requested.searchParams.get('q')).toBeNull()
+    expect(requested.searchParams.get('state')).toBe('open')
+    expect(requested.searchParams.get('creator')).toBe('ada')
+    expect(requested.searchParams.get('assignee')).toBe('grace')
+    expect(requested.searchParams.get('labels')).toBe('bug')
+  })
+
+  it.each([
+    [
+      'open',
+      ['open', 'progressing'],
+    ],
+    [
+      'closed',
+      ['closed', 'rejected'],
+    ],
+    [
+      undefined,
+      ['all'],
+    ],
+  ] as const)('finds the issues in every Gitee state that counts as %s', async (state, expected) => {
+    const states: Array<string | null> = []
+    const instance = gitee({
+      fetch: async (url) => {
+        states.push(new URL(url).searchParams.get('state'))
+        return Response.json([])
+      },
+    })
+
+    await Array.fromAsync(instance.search.threads({ repo, kind: 'issue', state }))
+
+    expect(states).toEqual(expected)
   })
 })
 

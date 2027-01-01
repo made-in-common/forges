@@ -168,6 +168,11 @@ export interface ForgeOptionsBase {
    * @default 30000
    */
   timeout?: number
+  /**
+   * The largest response body to read into memory, in bytes after decompression. A larger one rejects with
+   * `ResponseTooLargeError`. Bodies returned as a stream have no limit. Without this option, no body has one.
+   */
+  maxResponseBytes?: number
   /** Shared secret used to verify inbound webhook deliveries. */
   webhookSecret?: string
   /**
@@ -183,7 +188,13 @@ export interface ForgeOptionsBase {
   instanceVersion?: string
   /** Every write, including a mutating `request()`, rejects with `ReadOnlyError` and reports `false`. */
   readOnly?: boolean
-  /** Called before a request is retried after a rate limit that names a wait of at most a minute, with the wait in milliseconds. */
+  /**
+   * The longest wait in milliseconds, named by a rate limit's `retry-after`, that a request sleeps through before
+   * its one retry. A longer wait rejects with `RateLimitedError`, and `0` never waits or retries.
+   * @default 60000
+   */
+  maxRetryWait?: number
+  /** Called before a request is retried after a rate limit that names a wait of at most `maxRetryWait`, with the wait in milliseconds. */
   onRetry?: FetcherOptions['onRetry']
   /**
    * Called with the rate limit of every API response that reports one, so that you can follow the budget without
@@ -429,6 +440,8 @@ export interface ForgeCapabilities {
     getJob: Support
     /** Support for `ci.log()`. `false` where job logs are not reachable over the API. */
     log: Support
+    /** Support for `ci.rerun()`. */
+    rerun: Support
     /** Support for `ci.rerunFailed()`. */
     rerunFailed: Support
   }
@@ -693,12 +706,14 @@ export interface ThreadsApi {
    */
   create: (repo: RepoRef, input: ThreadInput, options?: BaseOptions) => Promise<Thread>
   /**
-   * Changes the title, body, state, labels or assignees of a thread. Fields left out stay as they are.
+   * Changes the title, body, state, labels or assignees of a thread, or the base branch of a pull request.
+   * Fields left out stay as they are.
    * This is one request where the forge accepts every field together. Elsewhere it makes the same calls as
    * `close()`, `setLabels()` and `setAssignees()`, so a failed call can leave earlier fields changed.
    * A field the forge cannot set on this kind of thread throws `UnsupportedOperationError` before anything is written.
    * @example
    * ```ts
+   * await provider.threads.update(pull, { base: 'main' })
    * await provider.threads.update(ref, { state: 'closed', labels: ['wontfix'], assignees: [] })
    * ```
    */
@@ -867,7 +882,7 @@ export interface ChecksApi {
   rerun: (ref: CheckRef, options?: BaseOptions) => Promise<void>
 }
 
-/** Reading CI runs and their jobs, and re-running the jobs that failed. */
+/** Reading CI runs and their jobs, and re-running all or failed jobs. */
 export interface CiApi {
   /** Lists the CI runs of a repository. */
   runs: (repo: RepoRef, query?: CiRunQuery) => ForgeListing<CiRun>
@@ -883,6 +898,8 @@ export interface CiApi {
   getJob: (ref: CiJobRef, options?: BaseOptions) => Promise<CiJob>
   /** The job's log as it arrives. */
   log: (ref: CiJobRef, options?: BaseOptions) => Promise<ReadableStream<Uint8Array>>
+  /** Re-runs every job of a finished CI run. Forges reject a run that is still going. A repeat can start another attempt. */
+  rerun: (ref: CiRunRef, options?: BaseOptions) => Promise<void>
   /** Re-runs the jobs of a CI run that failed, and the jobs that depend on them. A repeat can start another attempt. */
   rerunFailed: (ref: CiRunRef, options?: BaseOptions) => Promise<void>
 }
@@ -1616,7 +1633,7 @@ function mergeByTime<Q extends Partial<SearchOrder>, T extends { createdAt?: Dat
  *   gitlab(),
  * ])
  *
- * const ref = { forge: 'github', instance: 'github.com', owner: 'danielroe', name: 'forges' } as const
+ * const ref = { forge: 'github', instance: 'github.com', owner: 'made-in-common', name: 'forges' } as const
  * const provider = forges.for(ref)
  * if (!provider) {
  *   throw new UnknownForgeError(`No provider registered for ${ref.forge} on ${ref.instance}`, ref)

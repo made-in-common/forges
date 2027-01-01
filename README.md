@@ -7,7 +7,7 @@
 
 One client, every forge.
 
-`forges` is a TypeScript library for working with issues, pull requests, notifications, checks and webhooks on fourteen forges: GitHub, GitLab, Bitbucket, Forgejo, Gitea, Gitee, Azure DevOps, Cursor Origin, Tangled, Pushin.eu, Sourcehut, GitBucket, GitCafe and Upstream. A forge is a service that hosts Git repositories and the collaboration around them. It also reads repositories and their contents from Git hosts without the collaboration, such as Cloudflare Artifacts. Each provider normalises the forge's responses into one data model and declares which operations it supports.
+`forges` is a TypeScript library for working with issues, pull requests, notifications, checks and webhooks on fifteen forges: GitHub, GitLab, Bitbucket, Forgejo, Gitea, Gitee, Azure DevOps, Cursor Origin, Tangled, Pushin.eu, Sourcehut, GitBucket, GitCafe, Upstream and Radicle. A forge is a service that hosts Git repositories and the collaboration around them. It also reads repositories and their contents from Git hosts without the collaboration, such as Cloudflare Artifacts. Each provider normalises the forge's responses into one data model and declares which operations it supports.
 
 Read the documentation at [forges.link](https://forges.link).
 
@@ -71,7 +71,7 @@ Published under the [MIT licence](./LICENCE).
 [npm-version-href]: https://npmx.dev/package/forges
 [npm-downloads-src]: https://npmx.dev/api/registry/badge/downloads/forges
 [npm-downloads-href]: https://npm.chart.dev/forges
-[github-actions-src]: https://img.shields.io/github/actions/workflow/status/danielroe/forges/ci.yml?branch=main&style=flat-square
-[github-actions-href]: https://github.com/danielroe/forges/actions?query=workflow%3Aci
-[codecov-src]: https://img.shields.io/codecov/c/gh/danielroe/forges/main?style=flat-square
-[codecov-href]: https://codecov.io/gh/danielroe/forges
+[github-actions-src]: https://img.shields.io/github/actions/workflow/status/made-in-common/forges/ci.yml?branch=main&style=flat-square
+[github-actions-href]: https://github.com/made-in-common/forges/actions?query=workflow%3Aci
+[codecov-src]: https://img.shields.io/codecov/c/gh/made-in-common/forges/main?style=flat-square
+[codecov-href]: https://codecov.io/gh/made-in-common/forges

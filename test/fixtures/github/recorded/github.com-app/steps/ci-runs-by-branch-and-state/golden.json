@@ -10,6 +10,40 @@
           "owner": "h3js",
           "name": "h3"
         },
+        "id": "48444559170"
+      },
+      "name": "ci",
+      "state": "failure",
+      "stateRaw": "completed",
+      "number": "4931",
+      "eventRaw": "push",
+      "branch": "main",
+      "sha": "b6e6e089aa9c2dafef8fa7b38e712656aa17c199",
+      "url": "https://github.com/h3js/h3/actions/runs/48444559170",
+      "actor": {
+        "forge": "github",
+        "instance": "github.com",
+        "login": "pi0x",
+        "id": "286783767",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/286783767?v=4",
+        "url": "https://github.com/pi0x",
+        "typeRaw": "User",
+        "isBotHint": false
+      },
+      "createdAt": "2026-12-10T00:59:34.000Z",
+      "startedAt": "2026-12-10T00:59:34.000Z",
+      "completedAt": "2026-12-10T01:00:16.000Z"
+    },
+    {
+      "ref": {
+        "forge": "github",
+        "instance": "github.com",
+        "repo": {
+          "forge": "github",
+          "instance": "github.com",
+          "owner": "h3js",
+          "name": "h3"
+        },
         "id": "42869475578"
       },
       "name": "ci",
@@ -67,51 +101,17 @@
       "createdAt": "2026-11-10T15:47:55.000Z",
       "startedAt": "2026-11-10T15:47:55.000Z",
       "completedAt": "2026-11-10T15:48:36.000Z"
-    },
-    {
-      "ref": {
-        "forge": "github",
-        "instance": "github.com",
-        "repo": {
-          "forge": "github",
-          "instance": "github.com",
-          "owner": "h3js",
-          "name": "h3"
-        },
-        "id": "42847650830"
-      },
-      "name": "ci",
-      "state": "failure",
-      "stateRaw": "completed",
-      "number": "4858",
-      "eventRaw": "push",
-      "branch": "main",
-      "sha": "d252549ca9f39690a3547fe440f42db6b7c4f612",
-      "url": "https://github.com/h3js/h3/actions/runs/42847650830",
-      "actor": {
-        "forge": "github",
-        "instance": "github.com",
-        "login": "pi0",
-        "id": "5158436",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/5158436?v=4",
-        "url": "https://github.com/pi0",
-        "typeRaw": "User",
-        "isBotHint": false
-      },
-      "createdAt": "2026-11-10T15:45:19.000Z",
-      "startedAt": "2026-11-10T15:45:19.000Z",
-      "completedAt": "2026-11-10T15:45:56.000Z"
     }
   ],
-  "total": 133,
+  "total": 131,
   "cursor": {
     "nextUrl": "https://api.github.com/repositories/313641207/actions/runs?branch=main&status=failure&per_page=3&page=2",
-    "etag": "W/\"dda699da0f1e495676217347c55cf1c02c36cd0c8151ee083591252803fd1aca\""
+    "etag": "W/\"9f430fc44614a0e457dcf9d57a1c44db4f15def9a4a9bda49358f6db0f381ac7\""
   },
-  "etag": "W/\"dda699da0f1e495676217347c55cf1c02c36cd0c8151ee083591252803fd1aca\"",
+  "etag": "W/\"9f430fc44614a0e457dcf9d57a1c44db4f15def9a4a9bda49358f6db0f381ac7\"",
   "rateLimit": {
     "limit": 5000,
-    "remaining": 4925,
+    "remaining": 4964,
     "resetAt": "<now>",
     "resource": "core"
   }

@@ -13,11 +13,91 @@
     },
     "body": [
       {
+        "name": "renovate/forgejo-github.com-huandu-xstrings-1.x",
+        "commit": {
+          "id": "d852a6d70299d2c2e9c22934357ee69be70f247b",
+          "message": "Update module github.com/huandu/xstrings to v1.6.10\n",
+          "url": "https://codeberg.org/forgejo/forgejo/commit/d852a6d70299d2c2e9c22934357ee69be70f247b",
+          "author": {
+            "name": "Renovate Bot",
+            "email": "redacted@example.invalid",
+            "username": "viceice-bot"
+          },
+          "committer": {
+            "name": "Renovate Bot",
+            "email": "redacted@example.invalid",
+            "username": "viceice-bot"
+          },
+          "verification": {
+            "verified": true,
+            "reason": "viceice-bot / 8AC4BEEB5900F976",
+            "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQT3nQW3uNw+hzJoFlCKxL7rWQD5dgUCax+IQwAKCRCKxL7rWQD5\ndmr4AQDB4Ha2WodUZnT9RUCfGLo9oHkFAQXsHE9ozuiItKGqYwEAmWKAfD9P8Gnp\nu6u9m0q5bGelFrsRXpQci4Q45+5x3QM=\n=N9QU\n-----END PGP SIGNATURE-----\n",
+            "signer": {
+              "name": "viceice-bot",
+              "email": "redacted@example.invalid",
+              "username": ""
+            },
+            "payload": "tree acb2f82f552648d47885e01d10b112fc8964c5e6\nparent 764c11b45e8ea13965507a581094dbd9193449f4\nauthor Renovate Bot <redacted@example.invalid> 1797228611 +0000\ncommitter Renovate Bot <redacted@example.invalid> 1797228611 +0000\n\nUpdate module github.com/huandu/xstrings to v1.6.10\n"
+          },
+          "timestamp": "2026-12-14T06:10:11Z",
+          "added": null,
+          "removed": null,
+          "modified": null
+        },
+        "protected": false,
+        "required_approvals": 0,
+        "enable_status_check": false,
+        "status_check_contexts": [],
+        "user_can_push": false,
+        "user_can_merge": false,
+        "effective_branch_protection_name": ""
+      },
+      {
+        "name": "renovate/forgejo-github.com-ulikunitz-xz-0.x",
+        "commit": {
+          "id": "21d6a9c7f7823db6a725313d51b045a8e525e3a0",
+          "message": "Update module github.com/ulikunitz/xz to v0.5.18\n",
+          "url": "https://codeberg.org/forgejo/forgejo/commit/21d6a9c7f7823db6a725313d51b045a8e525e3a0",
+          "author": {
+            "name": "Renovate Bot",
+            "email": "redacted@example.invalid",
+            "username": "viceice-bot"
+          },
+          "committer": {
+            "name": "Renovate Bot",
+            "email": "redacted@example.invalid",
+            "username": "viceice-bot"
+          },
+          "verification": {
+            "verified": true,
+            "reason": "viceice-bot / 8AC4BEEB5900F976",
+            "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQT3nQW3uNw+hzJoFlCKxL7rWQD5dgUCax9BegAKCRCKxL7rWQD5\nduwhAP9REDjttIwzDegHY9yea+X1PXCoeA4OYiXMYGk89zLYpQEA5rU0KbIIC/KZ\nGR+zDemd59ECvcZXaD1C8J0Dw0/UEgY=\n=Zamt\n-----END PGP SIGNATURE-----\n",
+            "signer": {
+              "name": "viceice-bot",
+              "email": "redacted@example.invalid",
+              "username": ""
+            },
+            "payload": "tree 3f93fda172b8e3a4fb1330b43fb0108e62410d08\nparent 764c11b45e8ea13965507a581094dbd9193449f4\nauthor Renovate Bot <redacted@example.invalid> 1797210490 +0000\ncommitter Renovate Bot <redacted@example.invalid> 1797210490 +0000\n\nUpdate module github.com/ulikunitz/xz to v0.5.18\n"
+          },
+          "timestamp": "2026-12-14T01:08:10Z",
+          "added": null,
+          "removed": null,
+          "modified": null
+        },
+        "protected": false,
+        "required_approvals": 0,
+        "enable_status_check": false,
+        "status_check_contexts": [],
+        "user_can_push": false,
+        "user_can_merge": false,
+        "effective_branch_protection_name": ""
+      },
+      {
         "name": "forgejo",
         "commit": {
-          "id": "65905bf7f43a225d3147bf811d68e888a85d80f6",
-          "message": "Update dependency webpack to v5.113.0 (forgejo) (#15556)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15556\nReviewed-by: Gusted <redacted@example.invalid>\n",
-          "url": "https://codeberg.org/forgejo/forgejo/commit/65905bf7f43a225d3147bf811d68e888a85d80f6",
+          "id": "764c11b45e8ea13965507a581094dbd9193449f4",
+          "message": "Update dependency @codemirror/view to v6.44.3 (forgejo) (#15659)\n\nReviewed-on: https://codeberg.org/forgejo/forgejo/pulls/15659\nReviewed-by: Gusted <redacted@example.invalid>\n",
+          "url": "https://codeberg.org/forgejo/forgejo/commit/764c11b45e8ea13965507a581094dbd9193449f4",
           "author": {
             "name": "Renovate Bot",
             "email": "redacted@example.invalid",
@@ -35,7 +115,7 @@
             "signer": null,
             "payload": ""
           },
-          "timestamp": "2026-12-07T14:03:37+01:00",
+          "timestamp": "2026-12-14T01:42:10+01:00",
           "added": null,
           "removed": null,
           "modified": null
@@ -51,86 +131,6 @@
           "testing / test-sqlite (pull_request)",
           "testing / test-mysql (pull_request)"
         ],
-        "user_can_push": false,
-        "user_can_merge": false,
-        "effective_branch_protection_name": ""
-      },
-      {
-        "name": "renovate/forgejo-github.com-klauspost-compress-1.x",
-        "commit": {
-          "id": "e6b52f7c51cffa90799412d079aac8b93b71d03f",
-          "message": "Update module github.com/klauspost/compress to v1.20.5\n",
-          "url": "https://codeberg.org/forgejo/forgejo/commit/e6b52f7c51cffa90799412d079aac8b93b71d03f",
-          "author": {
-            "name": "Renovate Bot",
-            "email": "redacted@example.invalid",
-            "username": "viceice-bot"
-          },
-          "committer": {
-            "name": "Renovate Bot",
-            "email": "redacted@example.invalid",
-            "username": "viceice-bot"
-          },
-          "verification": {
-            "verified": true,
-            "reason": "viceice-bot / 8AC4BEEB5900F976",
-            "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQT3nQW3uNw+hzJoFlCKxL7rWQD5dgUCaxZcrgAKCRCKxL7rWQD5\ndqY2AQDvXXOt+GldobP1WKWxfX9FpP0lkP6g7Ok050h6FfKYhgD/ah2NqG8wmYDL\n9zf8glHXFhO7Y4Yvpa2cIXeMS3N0Ogg=\n=ZAok\n-----END PGP SIGNATURE-----\n",
-            "signer": {
-              "name": "viceice-bot",
-              "email": "redacted@example.invalid",
-              "username": ""
-            },
-            "payload": "tree 590c517bddeac4c0fba2ede8c4337650f4dc57ae\nparent 51a881af42dc9bb69205cb9c4afcd0bb96fd48f6\nauthor Renovate Bot <redacted@example.invalid> 1796627630 +0000\ncommitter Renovate Bot <redacted@example.invalid> 1796627630 +0000\n\nUpdate module github.com/klauspost/compress to v1.20.5\n"
-          },
-          "timestamp": "2026-12-07T07:13:50Z",
-          "added": null,
-          "removed": null,
-          "modified": null
-        },
-        "protected": false,
-        "required_approvals": 0,
-        "enable_status_check": false,
-        "status_check_contexts": [],
-        "user_can_push": false,
-        "user_can_merge": false,
-        "effective_branch_protection_name": ""
-      },
-      {
-        "name": "renovate/forgejo-github.com-blevesearch-bleve-v2-2.x",
-        "commit": {
-          "id": "004d5e22f431ada5a4e221755cac8c9275890f82",
-          "message": "Update module github.com/blevesearch/bleve/v2 to v2.6.4\n",
-          "url": "https://codeberg.org/forgejo/forgejo/commit/004d5e22f431ada5a4e221755cac8c9275890f82",
-          "author": {
-            "name": "Renovate Bot",
-            "email": "redacted@example.invalid",
-            "username": "viceice-bot"
-          },
-          "committer": {
-            "name": "Renovate Bot",
-            "email": "redacted@example.invalid",
-            "username": "viceice-bot"
-          },
-          "verification": {
-            "verified": true,
-            "reason": "viceice-bot / 8AC4BEEB5900F976",
-            "signature": "-----BEGIN PGP SIGNATURE-----\n\niHUEABYKAB0WIQT3nQW3uNw+hzJoFlCKxL7rWQD5dgUCaxZcnQAKCRCKxL7rWQD5\ndn59AQC9kr9eulYbJXnvZn/Kd/mfIrMLzQoHQfpoDBy9eW4EUgD+LQvA/osQZ5uL\nmVdB60HRBYjyJ4M1s+b46fA6IWQK2gc=\n=rUAA\n-----END PGP SIGNATURE-----\n",
-            "signer": {
-              "name": "viceice-bot",
-              "email": "redacted@example.invalid",
-              "username": ""
-            },
-            "payload": "tree 9c0c1502a181042276c4779cff4c4bfcff179785\nparent 51a881af42dc9bb69205cb9c4afcd0bb96fd48f6\nauthor Renovate Bot <redacted@example.invalid> 1796627613 +0000\ncommitter Renovate Bot <redacted@example.invalid> 1796627613 +0000\n\nUpdate module github.com/blevesearch/bleve/v2 to v2.6.4\n"
-          },
-          "timestamp": "2026-12-07T07:13:33Z",
-          "added": null,
-          "removed": null,
-          "modified": null
-        },
-        "protected": false,
-        "required_approvals": 0,
-        "enable_status_check": false,
-        "status_check_contexts": [],
         "user_can_push": false,
         "user_can_merge": false,
         "effective_branch_protection_name": ""

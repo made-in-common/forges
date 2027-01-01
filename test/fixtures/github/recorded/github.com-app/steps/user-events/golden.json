@@ -3,173 +3,7 @@
     {
       "forge": "github",
       "instance": "github.com",
-      "id": "29429155135",
-      "kind": "ref",
-      "action": "deleted",
-      "kindRaw": "DeleteEvent",
-      "summary": "danielroe deleted branch renovate/4.x-all-minor-patch",
-      "occurredAt": "2026-12-07T11:49:31.000Z",
-      "actor": {
-        "forge": "github",
-        "instance": "github.com",
-        "login": "danielroe",
-        "id": "28706372",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/28706372?",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "github",
-        "instance": "github.com",
-        "owner": "nuxt",
-        "name": "nuxt",
-        "externalId": "71995937"
-      },
-      "detail": {
-        "type": "ref",
-        "ref": "renovate/4.x-all-minor-patch",
-        "refType": "branch"
-      },
-      "source": "poll",
-      "isPublic": true
-    },
-    {
-      "forge": "github",
-      "instance": "github.com",
-      "id": "29427432346",
-      "kind": "ref",
-      "action": "deleted",
-      "kindRaw": "DeleteEvent",
-      "summary": "danielroe deleted branch renovate/all-minor-patch",
-      "occurredAt": "2026-12-07T11:35:12.000Z",
-      "actor": {
-        "forge": "github",
-        "instance": "github.com",
-        "login": "danielroe",
-        "id": "28706372",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/28706372?",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "github",
-        "instance": "github.com",
-        "owner": "danielroe",
-        "name": "nuxt.fyi",
-        "externalId": "1251643154"
-      },
-      "detail": {
-        "type": "ref",
-        "ref": "renovate/all-minor-patch",
-        "refType": "branch"
-      },
-      "source": "poll",
-      "isPublic": true
-    },
-    {
-      "forge": "github",
-      "instance": "github.com",
-      "id": "29427429813",
-      "kind": "push",
-      "action": "other",
-      "kindRaw": "PushEvent",
-      "summary": "danielroe pushed to main",
-      "occurredAt": "2026-12-07T11:35:10.000Z",
-      "actor": {
-        "forge": "github",
-        "instance": "github.com",
-        "login": "danielroe",
-        "id": "28706372",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/28706372?",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "github",
-        "instance": "github.com",
-        "owner": "danielroe",
-        "name": "nuxt.fyi",
-        "externalId": "1251643154"
-      },
-      "detail": {
-        "type": "push",
-        "ref": "refs/heads/main",
-        "before": "1310baaae3f1333069cbeafc9239974a10f6e60d",
-        "after": "f4414880b488e7dfcee090b8da8b5160027e320f",
-        "forced": false,
-        "commits": []
-      },
-      "source": "poll",
-      "isPublic": true
-    },
-    {
-      "forge": "github",
-      "instance": "github.com",
-      "id": "29426951898",
-      "kind": "ref",
-      "action": "created",
-      "kindRaw": "CreateEvent",
-      "summary": "danielroe created branch fix/nested-schema-deps",
-      "occurredAt": "2026-12-07T09:10:15.000Z",
-      "actor": {
-        "forge": "github",
-        "instance": "github.com",
-        "login": "danielroe",
-        "id": "28706372",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/28706372?",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "github",
-        "instance": "github.com",
-        "owner": "nuxt",
-        "name": "nuxt",
-        "externalId": "71995937"
-      },
-      "detail": {
-        "type": "ref",
-        "ref": "fix/nested-schema-deps",
-        "refType": "branch"
-      },
-      "source": "poll",
-      "isPublic": true
-    },
-    {
-      "forge": "github",
-      "instance": "github.com",
-      "id": "29426940896",
-      "kind": "push",
-      "action": "other",
-      "kindRaw": "PushEvent",
-      "summary": "danielroe pushed to main",
-      "occurredAt": "2026-12-07T12:35:59.000Z",
-      "actor": {
-        "forge": "github",
-        "instance": "github.com",
-        "login": "danielroe",
-        "id": "28706372",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/28706372?",
-        "isBotHint": false
-      },
-      "repo": {
-        "forge": "github",
-        "instance": "github.com",
-        "owner": "made-in-common",
-        "name": "beasties",
-        "externalId": "878458624"
-      },
-      "detail": {
-        "type": "push",
-        "ref": "refs/heads/main",
-        "before": "f3a6470e622cddd8b5b064819bfef6857c9f08ff",
-        "after": "60805a701e65ee8273cc7fbb4a02c527ce24e5b1",
-        "forced": false,
-        "commits": []
-      },
-      "source": "poll",
-      "isPublic": true
-    },
-    {
-      "forge": "github",
-      "instance": "github.com",
-      "id": "22555005930",
+      "id": "23450033360",
       "kind": "state_change",
       "kindRaw": "PullRequestEvent.opened",
       "action": "opened",
@@ -206,13 +40,13 @@
           "externalId": "71995937"
         },
         "kind": "pull_request",
-        "number": "37439"
+        "number": "37584"
       },
       "threadSnapshot": {
         "branches": {
           "head": {
-            "ref": "fix-builder-package-name",
-            "sha": "f9f087e8b9c82c6f283d021b197f44696ba4eaf2",
+            "ref": "fix/encoded-plus",
+            "sha": "f511c61a50bb6d465635e1118031fe200d082375",
             "repo": {
               "forge": "github",
               "instance": "github.com",
@@ -223,7 +57,7 @@
           },
           "base": {
             "ref": "main",
-            "sha": "56cae4adfa334fa8f43f46d7cf894731fa79eea0"
+            "sha": "7d5d3d3dcf4547deee45d8cb14d13ce611fcb622"
           }
         }
       },
@@ -233,12 +67,12 @@
     {
       "forge": "github",
       "instance": "github.com",
-      "id": "29426594795",
+      "id": "30169506141",
       "kind": "ref",
-      "action": "created",
-      "kindRaw": "CreateEvent",
-      "summary": "danielroe created branch fix-dev-cold-route-css",
-      "occurredAt": "2026-12-05T19:58:44.000Z",
+      "action": "deleted",
+      "kindRaw": "DeleteEvent",
+      "summary": "danielroe deleted branch renovate/all-linters",
+      "occurredAt": "2026-12-14T16:22:33.000Z",
       "actor": {
         "forge": "github",
         "instance": "github.com",
@@ -250,13 +84,13 @@
       "repo": {
         "forge": "github",
         "instance": "github.com",
-        "owner": "nuxt",
-        "name": "nuxt",
-        "externalId": "71995937"
+        "owner": "nuxt-contrib",
+        "name": "vue-sfc-transformer",
+        "externalId": "960370799"
       },
       "detail": {
         "type": "ref",
-        "ref": "fix-dev-cold-route-css",
+        "ref": "renovate/all-linters",
         "refType": "branch"
       },
       "source": "poll",
@@ -265,7 +99,77 @@
     {
       "forge": "github",
       "instance": "github.com",
-      "id": "22553659245",
+      "id": "30169465569",
+      "kind": "push",
+      "action": "other",
+      "kindRaw": "PushEvent",
+      "summary": "danielroe pushed to main",
+      "occurredAt": "2026-12-14T16:22:14.000Z",
+      "actor": {
+        "forge": "github",
+        "instance": "github.com",
+        "login": "danielroe",
+        "id": "28706372",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/28706372?",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "github",
+        "instance": "github.com",
+        "owner": "danielroe",
+        "name": "crossword.monster",
+        "externalId": "986040953"
+      },
+      "detail": {
+        "type": "push",
+        "ref": "refs/heads/main",
+        "before": "995e057ec83f280448a225d23483264a07fbca20",
+        "after": "e818d4c50b8a048e9fa798675ab8143c4173b1ef",
+        "forced": false,
+        "commits": []
+      },
+      "source": "poll",
+      "isPublic": true
+    },
+    {
+      "forge": "github",
+      "instance": "github.com",
+      "id": "30169465548",
+      "kind": "push",
+      "action": "other",
+      "kindRaw": "PushEvent",
+      "summary": "danielroe pushed to main",
+      "occurredAt": "2026-12-14T16:22:14.000Z",
+      "actor": {
+        "forge": "github",
+        "instance": "github.com",
+        "login": "danielroe",
+        "id": "28706372",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/28706372?",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "github",
+        "instance": "github.com",
+        "owner": "danielroe",
+        "name": "firstcommit.is",
+        "externalId": "682162565"
+      },
+      "detail": {
+        "type": "push",
+        "ref": "refs/heads/main",
+        "before": "de13fa8eae5c35109f7c4f4500a197b91c5254a1",
+        "after": "7691ac773693f620e6718687b8ae048072d02810",
+        "forced": false,
+        "commits": []
+      },
+      "source": "poll",
+      "isPublic": true
+    },
+    {
+      "forge": "github",
+      "instance": "github.com",
+      "id": "23449685349",
       "kind": "state_change",
       "kindRaw": "PullRequestEvent.merged",
       "action": "merged",
@@ -275,7 +179,7 @@
         "state": "merged"
       },
       "summary": "danielroe merged pull_request",
-      "occurredAt": "2026-12-07T14:24:09.000Z",
+      "occurredAt": "<now>",
       "actor": {
         "forge": "github",
         "instance": "github.com",
@@ -302,13 +206,13 @@
           "externalId": "71995937"
         },
         "kind": "pull_request",
-        "number": "37436"
+        "number": "37567"
       },
       "threadSnapshot": {
         "branches": {
           "head": {
-            "ref": "fix/dev-vite-cors",
-            "sha": "85e0bf1d8c97d927ac39d26ae50fa5a39cf400ca",
+            "ref": "feat/static-routes",
+            "sha": "f2bf4f44dfd430a74987db3122c6d0f02c7e78df",
             "repo": {
               "forge": "github",
               "instance": "github.com",
@@ -318,8 +222,8 @@
             }
           },
           "base": {
-            "ref": "main",
-            "sha": "f5ef7d4a31211637bce844e3ae1e08f61cec391e"
+            "ref": "fix-early-404-cache-control",
+            "sha": "e164b6570972017df33f735bc010f8054048634f"
           }
         }
       },
@@ -329,12 +233,17 @@
     {
       "forge": "github",
       "instance": "github.com",
-      "id": "29423872394",
-      "kind": "ref",
-      "action": "deleted",
-      "kindRaw": "DeleteEvent",
-      "summary": "danielroe deleted branch chore/4x-minor-deps",
-      "occurredAt": "2026-12-07T11:04:42.000Z",
+      "id": "23449685201",
+      "kind": "state_change",
+      "kindRaw": "PullRequestEvent.merged",
+      "action": "merged",
+      "actionRaw": "merged",
+      "detail": {
+        "type": "state_change",
+        "state": "merged"
+      },
+      "summary": "danielroe merged pull_request",
+      "occurredAt": "<now>",
       "actor": {
         "forge": "github",
         "instance": "github.com",
@@ -350,9 +259,68 @@
         "name": "nuxt",
         "externalId": "71995937"
       },
+      "thread": {
+        "forge": "github",
+        "instance": "github.com",
+        "repo": {
+          "forge": "github",
+          "instance": "github.com",
+          "owner": "nuxt",
+          "name": "nuxt",
+          "externalId": "71995937"
+        },
+        "kind": "pull_request",
+        "number": "37576"
+      },
+      "threadSnapshot": {
+        "branches": {
+          "head": {
+            "ref": "inline-errors",
+            "sha": "ad7054d8d4fe22b21cbff7868d9145353691a289",
+            "repo": {
+              "forge": "github",
+              "instance": "github.com",
+              "owner": "nuxt",
+              "name": "nuxt",
+              "externalId": "71995937"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "44118b569b1d2bb861c2c6ae68c4f55d657da069"
+          }
+        }
+      },
+      "source": "poll",
+      "isPublic": true
+    },
+    {
+      "forge": "github",
+      "instance": "github.com",
+      "id": "30168310443",
+      "kind": "ref",
+      "action": "deleted",
+      "kindRaw": "DeleteEvent",
+      "summary": "danielroe deleted branch renovate/github-codeql-action-digest",
+      "occurredAt": "2026-12-14T16:14:35.000Z",
+      "actor": {
+        "forge": "github",
+        "instance": "github.com",
+        "login": "danielroe",
+        "id": "28706372",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/28706372?",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "github",
+        "instance": "github.com",
+        "owner": "made-in-common",
+        "name": "zero-vue",
+        "externalId": "909026429"
+      },
       "detail": {
         "type": "ref",
-        "ref": "chore/4x-minor-deps",
+        "ref": "renovate/github-codeql-action-digest",
         "refType": "branch"
       },
       "source": "poll",
@@ -361,17 +329,12 @@
     {
       "forge": "github",
       "instance": "github.com",
-      "id": "22549978233",
-      "kind": "state_change",
-      "kindRaw": "PullRequestEvent.opened",
-      "action": "opened",
-      "actionRaw": "opened",
-      "detail": {
-        "type": "state_change",
-        "state": "open"
-      },
-      "summary": "danielroe opened pull_request",
-      "occurredAt": "2026-12-07T14:00:36.000Z",
+      "id": "30168308716",
+      "kind": "ref",
+      "action": "deleted",
+      "kindRaw": "DeleteEvent",
+      "summary": "danielroe deleted branch renovate/github-codeql-action-digest",
+      "occurredAt": "2026-12-14T16:14:34.000Z",
       "actor": {
         "forge": "github",
         "instance": "github.com",
@@ -383,41 +346,81 @@
       "repo": {
         "forge": "github",
         "instance": "github.com",
-        "owner": "nuxt",
-        "name": "nuxt",
-        "externalId": "71995937"
+        "owner": "danielroe",
+        "name": "postcss-capsize",
+        "externalId": "347486957"
       },
-      "thread": {
+      "detail": {
+        "type": "ref",
+        "ref": "renovate/github-codeql-action-digest",
+        "refType": "branch"
+      },
+      "source": "poll",
+      "isPublic": true
+    },
+    {
+      "forge": "github",
+      "instance": "github.com",
+      "id": "30168306290",
+      "kind": "ref",
+      "action": "deleted",
+      "kindRaw": "DeleteEvent",
+      "summary": "danielroe deleted branch renovate/all-linters",
+      "occurredAt": "2026-12-14T16:14:34.000Z",
+      "actor": {
         "forge": "github",
         "instance": "github.com",
-        "repo": {
-          "forge": "github",
-          "instance": "github.com",
-          "owner": "nuxt",
-          "name": "nuxt",
-          "externalId": "71995937"
-        },
-        "kind": "pull_request",
-        "number": "37438"
+        "login": "danielroe",
+        "id": "28706372",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/28706372?",
+        "isBotHint": false
       },
-      "threadSnapshot": {
-        "branches": {
-          "head": {
-            "ref": "fix-kit-runtime-config-arrays",
-            "sha": "172b823709d07b74945a40a85085da275dbea367",
-            "repo": {
-              "forge": "github",
-              "instance": "github.com",
-              "owner": "nuxt",
-              "name": "nuxt",
-              "externalId": "71995937"
-            }
-          },
-          "base": {
-            "ref": "main",
-            "sha": "f5ef7d4a31211637bce844e3ae1e08f61cec391e"
-          }
-        }
+      "repo": {
+        "forge": "github",
+        "instance": "github.com",
+        "owner": "danielroe",
+        "name": "roe.dev",
+        "externalId": "227208134"
+      },
+      "detail": {
+        "type": "ref",
+        "ref": "renovate/all-linters",
+        "refType": "branch"
+      },
+      "source": "poll",
+      "isPublic": true
+    },
+    {
+      "forge": "github",
+      "instance": "github.com",
+      "id": "30168305318",
+      "kind": "push",
+      "action": "other",
+      "kindRaw": "PushEvent",
+      "summary": "danielroe pushed to main",
+      "occurredAt": "2026-12-14T16:14:33.000Z",
+      "actor": {
+        "forge": "github",
+        "instance": "github.com",
+        "login": "danielroe",
+        "id": "28706372",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/28706372?",
+        "isBotHint": false
+      },
+      "repo": {
+        "forge": "github",
+        "instance": "github.com",
+        "owner": "danielroe",
+        "name": "unsight.dev",
+        "externalId": "899914314"
+      },
+      "detail": {
+        "type": "push",
+        "ref": "refs/heads/main",
+        "before": "f046d7713d90a4f22b0b4d2c70276553869172d9",
+        "after": "c47c5802a95bd2006a9c1113a8ac7907da99c7d6",
+        "forced": false,
+        "commits": []
       },
       "source": "poll",
       "isPublic": true
@@ -426,12 +429,12 @@
   "total": 300,
   "cursor": {
     "nextUrl": "https://api.github.com/user/28706372/events?per_page=10&page=2",
-    "etag": "W/\"3af73177e60268e1f98ee5ed9d777b822ffea8bfd7d8422de187d457c8d9aff7\""
+    "etag": "W/\"40e8d63963a90f86108838e727307b6eee12f2c509eb5cdc99beb972f4fcaf12\""
   },
-  "etag": "W/\"3af73177e60268e1f98ee5ed9d777b822ffea8bfd7d8422de187d457c8d9aff7\"",
+  "etag": "W/\"40e8d63963a90f86108838e727307b6eee12f2c509eb5cdc99beb972f4fcaf12\"",
   "rateLimit": {
     "limit": 5000,
-    "remaining": 4935,
+    "remaining": 4964,
     "resetAt": "<now>",
     "resource": "core"
   },

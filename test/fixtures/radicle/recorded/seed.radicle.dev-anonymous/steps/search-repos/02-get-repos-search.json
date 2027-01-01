@@ -1,0 +1,47 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://seed.radicle.dev/api/v1/repos/search?q=radicle-job&page=0&perPage=3"
+  },
+  "response": {
+    "status": 200,
+    "headers": {},
+    "body": [
+      {
+        "rid": "rad:z2UcCU1LgMshWvXj6hXSDDrwB8q8M",
+        "payloads": {
+          "xyz.radicle.crefs": {
+            "rules": {
+              "refs/tags/releases/*": {
+                "allow": [
+                  "did:key:z6MkireRatUThvd3qzfKht1S44wpm4FEWSSa4PRMTSQZ3voM"
+                ],
+                "threshold": 1
+              }
+            }
+          },
+          "xyz.radicle.project": {
+            "defaultBranch": "main",
+            "description": "Radicle Job Collaborative Object",
+            "name": "radicle-job"
+          }
+        },
+        "delegates": [
+          {
+            "id": "did:key:z6MkgEMYod7Hxfy9qCvDv5hYHkZ4ciWmLFgfvm3Wn1b2w2FV",
+            "alias": "liw"
+          },
+          {
+            "id": "did:key:z6Mku8hpprWTmCv3BqkssCYDfr2feUdyLSUnycVajFo9XVAx",
+            "alias": "levitte"
+          },
+          {
+            "id": "did:key:z6MktwkohCx8aHZ1QCjVZUiLmX92oPZFxRiFZkbq32Tk5Tkm",
+            "alias": "2color"
+          }
+        ],
+        "seeds": 51
+      }
+    ]
+  }
+}

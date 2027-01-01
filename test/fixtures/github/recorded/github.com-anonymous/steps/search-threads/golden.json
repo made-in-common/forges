@@ -11,34 +11,97 @@
           "name": "h3"
         },
         "kind": "pull_request",
-        "number": "1674",
-        "externalId": "PR_kwDOErHI988AAAABRDX3zw"
+        "number": "1725",
+        "externalId": "PR_kwDOErHI988AAAABWGMKmQ"
       },
       "kind": "pull_request",
-      "title": "chore: fix tiny typo",
-      "body": "<!--\nPLEASE DO THIS BEFORE SUBMITTING A PR\n\n1) Make sure there is an issue covering the problem or idea first. If not, please create one. Reference it in the PR via \"resolves #12312312\" \n2) Please keep your changes minimal and split them if you need to.\n3) Ensure there is a minimal reproduction attached for bug fixes.\n\nThis will greatly help speed up the review process.\n\nThanks for your contribution ❤️\n-->\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Documentation**\n  * Corrected the spelling of “testing” in a comment in the fetch-handler example. This text-only update does not change the example’s behavior or add or remove any user-facing functionality. No other changes are included in this release.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+      "title": "fix: share one staged-header merge",
+      "body": "Staged headers were merged into a handler's response in three places, each with slightly different rules. This puts them in one `mergeStagedHeaders`, which fixes `withCacheIsolation` dropping `Server-Timing` entries (it replaced them instead of appending).\n\nIt also reads `Cache-Control` directives outside quoted arguments, in `handleCacheHeaders` and in the `cache` rule. A `private` inside `x=\"a, private\"` is no longer read as a directive.\n\n### Precedence stays as on main\nThe merge doesn't depend on which header it is. A staged header replaces the returned `Response`'s (or `HTTPError`'s) own header of the same name, and `Set-Cookie`, `Server-Timing` and `Vary` are appended. Tests now pin this, and the docs show how to stage a header only as a default: after `next()`, when the returned value doesn't already have it.\n\nAn earlier version of this PR kept a handler's `private`/`no-store` over a staged `Cache-Control`. It was dropped because:\n- It blocked deliberate overrides. For example, a `headers` route rule could no longer make a `no-store` upstream cacheable.\n- Every other single-valued header raises the same question (`CDN-Cache-Control`, `Surrogate-Control`, CSP, `X-Frame-Options`, …).\n\nThe merge can't tell a default from an override; only the code staging the header can.\n\n🤖 Generated with AI assistant\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Prepared response headers now replace matching headers, while `Set-Cookie`, `Server-Timing`, and `Vary` values are combined.\n  * Cache visibility directives are interpreted correctly even when they appear inside quoted values.\n  * CORS responses retain other `Vary` values without preventing cache hits across origins.\n* **Documentation**\n  * Clarified how prepared headers and error headers combine with response headers, and how prepared status values are handled.\n  * Added guidance for setting `Cache-Control` in middleware without overwriting an existing value.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
       "author": {
         "forge": "github",
         "instance": "github.com",
-        "login": "iiio2",
-        "id": "47961062",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/47961062?v=4",
-        "url": "https://github.com/iiio2",
+        "login": "sandros94",
+        "id": "13056429",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/13056429?v=4",
+        "url": "https://github.com/sandros94",
         "typeRaw": "User",
         "isBotHint": false
       },
-      "authorAssociation": "contributor",
-      "authorAssociationRaw": "CONTRIBUTOR",
+      "authorAssociation": "member",
+      "authorAssociationRaw": "MEMBER",
       "assignees": [],
       "reviewers": [],
-      "labels": [],
-      "url": "https://github.com/h3js/h3/pull/1674",
-      "createdAt": "2026-11-22T13:16:43.000Z",
-      "updatedAt": "2026-11-22T13:17:48.000Z",
-      "lastActivityAt": "2026-11-22T13:17:48.000Z",
+      "labels": [
+        {
+          "name": "bug",
+          "colour": "d73a4a",
+          "description": "Something isn't working"
+        }
+      ],
+      "url": "https://github.com/h3js/h3/pull/1725",
+      "createdAt": "2026-12-11T15:28:46.000Z",
+      "updatedAt": "2026-12-13T16:58:27.000Z",
+      "lastActivityAt": "2026-12-13T16:58:27.000Z",
+      "locked": false,
+      "commentCount": 5,
+      "reactions": {
+        "total": 0,
+        "counts": {}
+      }
+    },
+    {
+      "ref": {
+        "forge": "github",
+        "instance": "github.com",
+        "repo": {
+          "forge": "github",
+          "instance": "github.com",
+          "owner": "h3js",
+          "name": "h3"
+        },
+        "kind": "pull_request",
+        "number": "1627",
+        "externalId": "PR_kwDOErHI988AAAABMiypiw"
+      },
+      "kind": "pull_request",
+      "title": "fix(body): clean up cancelled request streams",
+      "body": "`getRequestWebStream()`'s Node fallback adds `data`/`end`/`error` listeners to `event.node.req` when the stream is created and never removes them. If the stream is cancelled while the client is still sending, the next chunk calls `controller.enqueue()` on a closed stream and throws `TypeError [ERR_INVALID_STATE]: Invalid state: Controller is already closed` outside any handler. It also enqueues every chunk regardless of demand, so a fast upload is buffered in memory while the handler is busy.\n\nThis makes the bridge lazy and pull-based. The stream uses `highWaterMark: 0`; a Web stream that is never read doesn't touch the request, so Node's own drain and `readRawBody()` behave as before. No new imports.\n\n- The first `pull()` checks the request first: an errored request rejects with its error; if the response already finished while the upload was incomplete, it rejects with `Response already finished`; an ended request closes; a destroyed one rejects with an `aborted` error (`ECONNRESET`). Otherwise it attaches the listeners and resumes the request. A request that closes later without `end` or `error` rejects a pending read with the same `aborted` error.\n- Each chunk is enqueued and the request is paused again unless another read is already waiting (`enqueue()` can call `pull()` synchronously for it).\n- `cancel()` removes the listeners and resumes the request, so the rest of the upload drains and the handler can still respond (e.g. 413).\n- When the response finishes, the listeners are removed and the request is resumed, so a handler that read part of the body and returned without cancelling doesn't leave the upload paused on a keep-alive socket. A read still pending at that point, or any later one, rejects with `Response already finished` rather than hanging or ending as if the upload were complete.\n\nTests (`test/body.test.ts`): cancel then keep sending, then respond (no uncaught error, listeners released, response delivered), also with the upload still open; an unread 8 MiB body stays bounded after one read; two concurrent reads; a request that ended or was aborted before the first read; a first read after the response finished; a request closed without an error while a read is pending; a pending read when the response finishes; keep-alive reuse after an unused Web body, after `toWebRequest()` + `readRawBody()`, and after a partial Web body read. `pnpm test` (369) and `pnpm build` pass.\n",
+      "state": "open",
+      "stateRaw": "open",
+      "isDraft": true,
+      "author": {
+        "forge": "github",
+        "instance": "github.com",
+        "login": "realies",
+        "id": "5107843",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/5107843?v=4",
+        "url": "https://github.com/realies",
+        "typeRaw": "User",
+        "isBotHint": false
+      },
+      "authorAssociation": "none",
+      "authorAssociationRaw": "NONE",
+      "assignees": [],
+      "reviewers": [],
+      "labels": [
+        {
+          "name": "bug",
+          "colour": "d73a4a",
+          "description": "Something isn't working"
+        },
+        {
+          "name": "v1",
+          "colour": "B42F7D",
+          "description": ""
+        }
+      ],
+      "url": "https://github.com/h3js/h3/pull/1627",
+      "createdAt": "2026-11-03T11:52:51.000Z",
+      "updatedAt": "2026-12-10T21:20:41.000Z",
+      "lastActivityAt": "2026-12-10T21:20:41.000Z",
       "locked": false,
       "commentCount": 1,
       "reactions": {
@@ -57,22 +120,22 @@
           "name": "h3"
         },
         "kind": "pull_request",
-        "number": "1685",
-        "externalId": "PR_kwDOErHI988AAAABS3wjjQ"
+        "number": "1047",
+        "externalId": "PR_kwDOErHI986U1Xa3"
       },
       "kind": "pull_request",
-      "title": "fix(response): merge Vary headers instead of overwriting",
-      "body": "Fixes #1642\n\n### Summary\n\n- Update `mergeHeaders()` in `src/response.ts` so `vary` headers are merged via `mergeVary()` when `target` already has a `vary` header instead of overwriting it with `target.set()`.\n- `mergeVary()` splits comma-separated tokens, trims whitespace, ignores empty tokens, collapses to `*` when either side contains `*` (RFC 9110 §12.5.5), and deduplicates case-insensitively while preserving first-seen casing and order.\n- Covers both `prepareResponse()` (returned `Response` / `HTTPResponse` + staged `event.res.headers` / `errHeaders`) and `errorResponse()` (`HTTPError.headers` + `event.res.errHeaders`).\n- Add matrix tests (web + node) in `test/app.test.ts` and `test/errors.test.ts` covering middleware/CORS `Vary` merging, deduplication, wildcard `*`, `HTTPResponse`, and error responses.\n\n### Verification\n\n- `pnpm lint` (`oxlint . && oxfmt --check .`): passed (0 warnings, 0 errors)\n- `pnpm typecheck` (`tsc --noEmit`): passed\n- `pnpm build` (`obuild`): passed\n- `pnpm vitest --run --coverage`: 74/75 files passed (3347 tests passed). Note: `test/bench/bundle.test.ts` fails on `H3Core` (8120 vs 7900 limit) and `defineHandler` (7312 vs 7040 limit, already 7045 on `main`) due to `mergeVary` adding ~267 bytes minified — left thresholds untouched for maintainers to decide.\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * `Vary` headers now combine values from prepared and returned responses, remove case-insensitive duplicates, and preserve the original order and spelling.\n  * Empty values are skipped, and a wildcard value takes precedence. This behavior also applies to error responses and avoids modifying shared responses.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
+      "title": "fix(sendStream): handle stream abortion",
+      "body": "resolves #1045\r\n\r\nImplements the fix proposed in #1045. Enables handling of aborted (endless) streams e.g. proxied SSE streams.\r\n\r\n\r\n**Note:**\r\nThis is my first contribution, feel free to suggest improvements of any kind 😊\r\n",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
       "author": {
         "forge": "github",
         "instance": "github.com",
-        "login": "2tsoftwareapp",
-        "id": "87919564",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/87919564?v=4",
-        "url": "https://github.com/2tsoftwareapp",
+        "login": "JHolcman-T",
+        "id": "79207679",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/79207679?v=4",
+        "url": "https://github.com/JHolcman-T",
         "typeRaw": "User",
         "isBotHint": false
       },
@@ -80,72 +143,39 @@
       "authorAssociationRaw": "NONE",
       "assignees": [],
       "reviewers": [],
-      "labels": [],
-      "url": "https://github.com/h3js/h3/pull/1685",
-      "createdAt": "2026-11-30T08:04:16.000Z",
-      "updatedAt": "2026-11-30T08:08:48.000Z",
-      "lastActivityAt": "2026-11-30T08:08:48.000Z",
-      "locked": false,
-      "commentCount": 1,
-      "reactions": {
-        "total": 0,
-        "counts": {}
-      }
-    },
-    {
-      "ref": {
-        "forge": "github",
-        "instance": "github.com",
-        "repo": {
-          "forge": "github",
-          "instance": "github.com",
-          "owner": "h3js",
-          "name": "h3"
+      "labels": [
+        {
+          "name": "bug",
+          "colour": "d73a4a",
+          "description": "Something isn't working"
         },
-        "kind": "pull_request",
-        "number": "1672",
-        "externalId": "PR_kwDOErHI988AAAABQ2eiZA"
-      },
-      "kind": "pull_request",
-      "title": "fix(deprecated): clear every header in `clearResponseHeaders`",
-      "body": "## Summary\n\n`clearResponseHeaders(event)` with no name list should remove every response header. Right now it deletes from `event.res.headers` while looping over its live `keys()` iterator. Each delete shifts the remaining entries, so the header after each deleted one gets skipped and about half the headers are left behind.\n\n```js\napp.get(\"/\", (event) => {\n  event.res.headers.set(\"x-a\", \"1\");\n  event.res.headers.set(\"x-b\", \"2\");\n  event.res.headers.set(\"x-c\", \"3\");\n  event.res.headers.set(\"x-d\", \"4\");\n  clearResponseHeaders(event);\n  return [...event.res.headers.keys()]; // [\"x-b\", \"x-d\"] on main\n});\n```\n\nThe fix copies the header names into an array before deleting. The `headerNames` path already worked.\n\nTests: new `clearResponseHeaders` cases in `test/utils.test.ts` (web + node matrix) cover clearing all headers, including multiple `set-cookie` entries, and clearing only named ones. The first case fails on `main` and passes with this change. `pnpm vitest run test/utils.test.ts` and `pnpm lint` pass.\n\n_Found and fixed with help from an AI coding assistant. I reviewed the change and tests._\n\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai -->\n\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n  * Clearing response headers without specifying names now removes all headers reliably, including multiple cookie headers. Specifying a header name continues to remove only that header, leaving other response headers unchanged. This makes header-clearing behavior more consistent across responses and preserves unrelated headers when clearing a specific one.\n\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->",
-      "state": "open",
-      "stateRaw": "open",
-      "isDraft": false,
-      "author": {
-        "forge": "github",
-        "instance": "github.com",
-        "login": "itisrmk",
-        "id": "30754662",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/30754662?v=4",
-        "url": "https://github.com/itisrmk",
-        "typeRaw": "User",
-        "isBotHint": false
-      },
-      "authorAssociation": "none",
-      "authorAssociationRaw": "NONE",
-      "assignees": [],
-      "reviewers": [],
-      "labels": [],
-      "url": "https://github.com/h3js/h3/pull/1672",
-      "createdAt": "2026-11-21T08:07:42.000Z",
-      "updatedAt": "2026-11-21T08:09:50.000Z",
-      "lastActivityAt": "2026-11-21T08:09:50.000Z",
+        {
+          "name": "v1",
+          "colour": "B42F7D",
+          "description": ""
+        }
+      ],
+      "url": "https://github.com/h3js/h3/pull/1047",
+      "createdAt": "2025-05-03T21:05:35.000Z",
+      "updatedAt": "2026-12-10T21:20:48.000Z",
+      "lastActivityAt": "2026-12-10T21:20:48.000Z",
       "locked": false,
-      "commentCount": 1,
+      "commentCount": 5,
       "reactions": {
-        "total": 0,
-        "counts": {}
+        "total": 2,
+        "counts": {
+          "heart": 2
+        }
       }
     }
   ],
-  "total": 913,
+  "total": 940,
   "cursor": {
     "nextUrl": "https://api.github.com/search/issues?q=%28fix%29+repo%3Ah3js%2Fh3+%28is%3Aissue+OR+is%3Apr%29&advanced_search=true&per_page=3&page=2"
   },
   "rateLimit": {
     "limit": 10,
-    "remaining": 8,
+    "remaining": 7,
     "resetAt": "<now>",
     "resource": "search"
   }

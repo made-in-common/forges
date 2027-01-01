@@ -7,7 +7,7 @@ import type { GiteeBranch, GiteeCheckRun, GiteeComment, GiteeCommit, GiteeCompar
 import { fromBase64, toFileContent } from '../contents.ts'
 import { defineForgeProvider, perKind, verb } from '../define.ts'
 import { ForgeError, MergeMethodRequiredError, NotFoundError, toMergeError, UnsupportedOperationError } from '../errors.ts'
-import { actorLogin, firstPageEtag, getManyConcurrently, hasEveryLabel, hexColour, isFirstPage, iteratePages, phased, rateLimitPart, requireIssueOrPull, requireThread, resolveToken, summariseChecks, toDate, toPage, toWarning, withEtag } from '../utils.ts'
+import { actorLogin, firstPageEtag, getManyConcurrently, hasEveryLabel, hexColour, isFirstPage, iteratePages, phased, rateLimitPart, refuseBase, requireIssueOrPull, requireThread, resolveToken, summariseChecks, toDate, toPage, toWarning, withEtag } from '../utils.ts'
 import { nativeEventsFor } from '../webhooks.ts'
 import { FORGE, isConversationComment, toActor, toBranch, toChangedFile, toCheck, toComment, toCommentEvent, toCommit, toIssueThread, toLabel, toLogEvent, toNotification, toPullThread, toRelease, toRepo, toRepoRef, toTag, toTreeEntry, toWebhook } from './normalise.ts'
 import { GITEE_WEB } from './web.ts'
@@ -370,6 +370,27 @@ function setupGitee({ options, instance, origin: context, fetcher, baseUrl }: Pr
     const warnings: ForgeWarning[] = []
     if (isFirstPage(query.cursor) && query.involves) {
       warnings.push({ code: 'filter_unsupported', message: 'Gitee has no involves filter; it was ignored' })
+    }
+    // Gitee refuses a search without text, but lists a repository's issues with the same filters.
+    if (query.repo && !query.text?.trim()) {
+      const { repo, state = 'all', sort, ...rest } = query
+      const page = await listPage(repo, {
+        ...rest,
+        kind: 'issue',
+        state,
+        sort: sort === 'relevance'
+          ? undefined
+          : sort,
+      })
+      return warnings.length
+        ? {
+            ...page,
+            warnings: [
+              ...warnings,
+              ...page.warnings ?? [],
+            ],
+          }
+        : page
     }
     if (isFirstPage(query.cursor) && query.since) {
       warnings.push({ code: 'filter_unsupported', message: 'Gitee issue search has no update-time filter; it was ignored' })
@@ -814,7 +835,13 @@ function setupGitee({ options, instance, origin: context, fetcher, baseUrl }: Pr
           }
           return undefined
         }
-        return (await releasesPage(repo, { perPage: 20, signal: options?.signal })).items.find(release => !release.isPrerelease)
+        // Gitee lists releases oldest first by default.
+        for await (const raw of iteratePages<GiteeRelease, PageOptions>(page => numberedPage<GiteeRelease>(`${repoPath(repo)}/releases`, { direction: 'desc' }, page), { perPage: 100, signal: options?.signal })) {
+          if (!raw.prerelease) {
+            return toRelease(repo, raw)
+          }
+        }
+        return undefined
       }),
     },
     threads: {
@@ -902,6 +929,7 @@ function setupGitee({ options, instance, origin: context, fetcher, baseUrl }: Pr
         }, data)
       }),
       update: perKind({ issue: 'unverified', pull_request: true }, async (thread, input, options) => {
+        refuseBase(input.base, context)
         const ref = requireIssueOrPull(thread, context, 'update')
         const json = {
           title: input.title,

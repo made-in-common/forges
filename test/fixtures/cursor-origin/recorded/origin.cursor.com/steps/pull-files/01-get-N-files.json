@@ -8,7 +8,7 @@
     "headers": {
       "x-ratelimit-limit": "600",
       "x-ratelimit-remaining": "580",
-      "x-ratelimit-reset": "1796658115",
+      "x-ratelimit-reset": "1797282569",
       "x-ratelimit-resource": "core"
     },
     "body": {
@@ -20,7 +20,8 @@
           "deletions": 0,
           "changes": 1,
           "patch": "@@ -1,0 +1,1 @@\n+Added by the forges write recording on forges-fixtures/20261104184701-1.\n",
-          "previousFilename": ""
+          "previousFilename": "",
+          "patchTooLarge": false
         }
       ],
       "nextPageToken": "",

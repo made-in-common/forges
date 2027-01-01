@@ -7,7 +7,7 @@ import { fromBase64, toFileContent } from '../contents.ts'
 import { defineForgeProvider, perKind, supportOnly, verb } from '../define.ts'
 import { ForgeError, soleMergeMethod, toMergeError, UnsupportedOperationError } from '../errors.ts'
 import { createFetcher as createFetcherBase } from '../fetch.ts'
-import { forgeIterable, getManyConcurrently, hexColour, isFirstPage, iteratePages, phased, rateLimitPart, requireThread, resolveToken, summariseChecks, toWarning } from '../utils.ts'
+import { forgeIterable, getManyConcurrently, hexColour, isFirstPage, iteratePages, phased, rateLimitPart, refuseBase, requireThread, resolveToken, summariseChecks, toWarning } from '../utils.ts'
 import { createOriginAppCredentials } from './auth.ts'
 import { FORGE, isConversationComment, toBranch, toChangedFile, toCheck, toComment, toCommentEvent, toCommit, toLabel, toRepo, toReview, toReviewEvent, toTag, toThread, toTreeEntry } from './normalise.ts'
 import { cursorOriginWebhooks } from './webhooks.ts'
@@ -532,6 +532,7 @@ function setupOrigin({ options, baseUrl, instance, origin: context, fetcher, cre
       }),
       /** Labels have their own endpoint, so they are set before the edit, whose response includes them. */
       update: perKind(PULL, async (thread, input, options) => {
+        refuseBase(input.base, context)
         const ref = requireThread(thread, context)
         if (input.assignees) {
           throw new UnsupportedOperationError('Cursor Origin pull requests have no assignees', context)
@@ -690,6 +691,8 @@ function createFetcherFor(baseUrl: string, headers: Record<string, string>, opti
     headers,
     fetch: options.fetch,
     timeout: options.timeout,
+    maxRetryWait: options.maxRetryWait,
+    maxResponseBytes: options.maxResponseBytes,
     authHeaders,
     context: { forge: FORGE },
   })

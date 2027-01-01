@@ -11,33 +11,40 @@
           "name": "forgejo"
         },
         "kind": "pull_request",
-        "number": "15561",
-        "externalId": "8526005"
+        "number": "15728",
+        "externalId": "8703194"
       },
       "kind": "pull_request",
-      "title": "fix(api): return 422 when creating a team without units",
-      "body": "`POST /api/v1/orgs/{org}/teams` without `units` or `units_map` (and a non-admin permission) returned a 500 Internal Server Error. This is invalid input, so it now returns 422 Unprocessable Entity, as the swagger docs already state. A side effect: the error message is now shown to the user instead of being hidden behind a generic 500.\n\nFixes #15523\n\n## Checklist\n\nThe [contributor guide](https://forgejo.org/docs/next/contributor/) contains information that will be helpful to first time contributors. All work and communication must conform to Forgejo's [AI Agreement](https://codeberg.org/forgejo/governance/src/branch/main/AIAgreement.md). There also are a few [conditions for merging Pull Requests in Forgejo repositories](https://codeberg.org/forgejo/governance/src/branch/main/PullRequestsAgreement.md). You are also welcome to join the [Forgejo development chatroom](https://matrix.to/#/#forgejo-development:matrix.org).\n\n### Compliance\n\n- [x] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\n\n### Tests for Go changes\n\n- I added test coverage for Go changes...\n  - [ ] in their respective `*_test.go` for unit tests.\n  - [x] in the `tests/integration` directory if it involves interactions with a live Forgejo server.\n- I ran...\n  - [x] `make pr-go` before pushing\n\n### Documentation\n\n- [ ] I created a pull request [to the documentation](https://codeberg.org/forgejo/docs) to explain to Forgejo users how to use this change.\n- [x] I did not document these changes and I do not expect someone else to do it.\n\n### Release notes\n\n- [x] This change will be noticed by a Forgejo user or admin (feature, bug fix, performance, etc.). I suggest to include a release note for this change.\n- [ ] This change is not visible to a Forgejo user or admin (refactor, dependency upgrade, etc.). I think there is no need to add a release note for this change.",
+      "title": "fix: sort oauth2 providers properly for login page",
+      "body": "The list of configured providers was sorted on \"Name\", which is\nthe provider type name and something like \"openidconnect\" for all OIDC\nsources. The end result is a seemingly random order on the login page,\nand the order cannot be affected by the admin. I think we intended to\nsort on DisplayName instead, which is the thing actually shown on the\nlogin page.\n\nNo existing test coverage for this and the change is kinda trivial; I'm running this in prod. :)\n\nSigned-off-by: Jakob Borg <redacted@example.invalid>\n\n\n## Checklist\n\nThe [contributor guide](https://forgejo.org/docs/next/contributor/) contains information that will be helpful to first time contributors. All work and communication must conform to Forgejo's [AI Agreement](https://codeberg.org/forgejo/governance/src/branch/main/AIAgreement.md). There also are a few [conditions for merging Pull Requests in Forgejo repositories](https://codeberg.org/forgejo/governance/src/branch/main/PullRequestsAgreement.md). You are also welcome to join the [Forgejo development chatroom](https://matrix.to/#/#forgejo-development:matrix.org).\n\n### Compliance\n\n- [x] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\n\n### Tests for Go changes\n\n(can be removed for JavaScript changes)\n\n- I added test coverage for Go changes...\n  - [ ] in their respective `*_test.go` for unit tests.\n  - [ ] in the `tests/integration` directory if it involves interactions with a live Forgejo server.\n- I ran...\n  - [x] `make pr-go` before pushing\n\n### Tests for JavaScript changes\n\n(can be removed for Go changes)\n\n- I added test coverage for JavaScript changes...\n  - [ ] in `web_src/js/*.test.js` if it can be unit tested.\n  - [ ] in `tests/e2e/*.test.e2e.js` if it requires interactions with a live Forgejo server (see also the [developer guide for JavaScript testing](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/tests/e2e/README.md#end-to-end-tests)).\n\n### Documentation\n\n- [ ] I created a pull request [to the documentation](https://codeberg.org/forgejo/docs) to explain to Forgejo users how to use this change.\n- [x] I did not document these changes and I do not expect someone else to do it.\n\n### Release notes\n\n- [x] This change will be noticed by a Forgejo user or admin (feature, bug fix, performance, etc.). I suggest to include a release note for this change.\n- [ ] This change is not visible to a Forgejo user or admin (refactor, dependency upgrade, etc.). I think there is no need to add a release note for this change.\n\n*The decision if the pull request will be shown in the release notes is up to the mergers / release team.*\n\nThe content of the `release-notes/<pull request number>.md` file will serve as the basis for the release notes. If the file does not exist, the title of the pull request will be used instead.\n",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
       "author": {
         "forge": "forgejo",
         "instance": "codeberg.org",
-        "login": "pansay",
-        "id": "1712745",
-        "avatarUrl": "https://codeberg.org/avatars/04d51a8d753b6a85359b4210fb2b6f1e",
-        "url": "https://codeberg.org/pansay",
+        "login": "calmh",
+        "id": "147099",
+        "name": "Jakob Borg",
+        "avatarUrl": "https://codeberg.org/avatars/f1b13a58ce965bff81c3876fdcb46e2ba20d71cc8d05545b28dd868203ff82ea",
+        "url": "https://codeberg.org/calmh",
         "isBotHint": false
       },
       "assignees": [],
       "reviewers": [],
-      "labels": [],
-      "url": "https://codeberg.org/forgejo/forgejo/pulls/15561",
-      "createdAt": "<now>",
-      "updatedAt": "<now>",
-      "lastActivityAt": "<now>",
+      "labels": [
+        {
+          "name": "test/needed",
+          "colour": "5319e7",
+          "description": "test should be added"
+        }
+      ],
+      "url": "https://codeberg.org/forgejo/forgejo/pulls/15728",
+      "createdAt": "2026-12-20T08:25:09.000Z",
+      "updatedAt": "2026-12-20T08:51:03.000Z",
+      "lastActivityAt": "2026-12-20T08:51:03.000Z",
       "locked": false,
-      "commentCount": 2
+      "commentCount": 1
     },
     {
       "ref": {
@@ -50,23 +57,22 @@
           "name": "forgejo"
         },
         "kind": "pull_request",
-        "number": "15560",
-        "externalId": "8523818"
+        "number": "15727",
+        "externalId": "8702717"
       },
       "kind": "pull_request",
-      "title": "fix(ui): consistent spacing of checkbox descriptions in admin user settings",
-      "body": "The checkboxes in the admin user settings still used the legacy Fomantic markup, with the descriptions placed after the checkbox. They were spaced differently from the same options in the user's own profile settings (\"Hide email address\", \"Bot account\"), which already use the fieldset markup. They all now use the fieldset markup.\r\n\r\n| Before  | After  |\r\n|---------|---------|\r\n| ![admin-user-edit](/attachments/0a5f1e0a-a079-4053-bc98-632de14b8c18) | ![admin-user-edit](/attachments/7f225169-743a-4ae0-af7f-b17304434ec8) |\r\n\r\n## Checklist\r\n\r\nThe [contributor guide](https://forgejo.org/docs/next/contributor/) contains information that will be helpful to first time contributors. All work and communication must conform to Forgejo's [AI Agreement](https://codeberg.org/forgejo/governance/src/branch/main/AIAgreement.md). There also are a few [conditions for merging Pull Requests in Forgejo repositories](https://codeberg.org/forgejo/governance/src/branch/main/PullRequestsAgreement.md). You are also welcome to join the [Forgejo development chatroom](https://matrix.to/#/#forgejo-development:matrix.org).\r\n\r\n### Compliance\r\n\r\n- [X] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\r\n\r\n### Tests for Go changes\r\n\r\nThe `TestAdmin*` integration tests pass. Toggling every checkbox of another user by its label, saving and reloading keeps the values. The accessibility and form checks from `validate_form` pass for the page.\r\n\r\n### Documentation\r\n\r\n- [ ] I created a pull request [to the documentation](https://codeberg.org/forgejo/docs) to explain to Forgejo users how to use this change.\r\n- [X] I did not document these changes and I do not expect someone else to do it.\r\n\r\n### Release notes\r\n\r\n- [X] This change will be noticed by a Forgejo user or admin (feature, bug fix, performance, etc.). I suggest to include a release note for this change.\r\n- [ ] This change is not visible to a Forgejo user or admin (refactor, dependency upgrade, etc.). I think there is no need to add a release note for this change.",
+      "title": "fix: markdown frontmatter is barely visible, with table icon missing (#7335)",
+      "body": "## Checklist\r\n\r\nThe [contributor guide](https://forgejo.org/docs/next/contributor/) contains information that will be helpful to first time contributors. All work and communication must conform to Forgejo's [AI Agreement](https://codeberg.org/forgejo/governance/src/branch/main/AIAgreement.md). There also are a few [conditions for merging Pull Requests in Forgejo repositories](https://codeberg.org/forgejo/governance/src/branch/main/PullRequestsAgreement.md). You are also welcome to join the [Forgejo development chatroom](https://matrix.to/#/#forgejo-development:matrix.org).\r\n\r\n### Compliance\r\n\r\n- [x] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\r\n\r\n### Tests for Go changes\r\n\r\n(can be removed for JavaScript changes)\r\n\r\n- I added test coverage for Go changes...\r\n  - [x] in their respective `*_test.go` for unit tests.\r\n  - [ ] in the `tests/integration` directory if it involves interactions with a live Forgejo server.\r\n- I ran...\r\n  - [x] `make pr-go` before pushing\r\n\r\n### Tests for JavaScript changes\r\n\r\n(Not applicable)\r\n\r\n### Documentation\r\n\r\n- (Not applicable) I created a pull request [to the documentation](https://codeberg.org/forgejo/docs) to explain to Forgejo users how to use this change.\r\n- (Not applicable) I did not document these changes and I do not expect someone else to do it.\r\n\r\n### Release notes\r\n\r\n- [x] This change will be noticed by a Forgejo user or admin (feature, bug fix, performance, etc.). I suggest to include a release note for this change.\r\n- [ ] This change is not visible to a Forgejo user or admin (refactor, dependency upgrade, etc.). I think there is no need to add a release note for this change.\r\n\r\n*The decision if the pull request will be shown in the release notes is up to the mergers / release team.*\r\n\r\nThe content of the `release-notes/<pull request number>.md` file will serve as the basis for the release notes. If the file does not exist, the title of the pull request will be used instead.\r\n\r\n## Screenshots\r\n\r\nBefore:\r\n![image](/attachments/d41eacf9-f8d2-4f68-80d6-e9c745a0d8f1)\r\n\r\nAfter:\r\n![image](/attachments/e3270887-db76-4f0d-b0ad-7f1dcfde866c)",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
       "author": {
         "forge": "forgejo",
         "instance": "codeberg.org",
-        "login": "hloth",
-        "id": "514987",
-        "name": "Viktor Shchelochkov",
-        "avatarUrl": "https://codeberg.org/avatars/4ca3d6414ec856f53bccfee09dd215335a3ff455e768d53ac1effcd476d8bfd1",
-        "url": "https://codeberg.org/hloth",
+        "login": "omnivorous_narrator",
+        "id": "284931",
+        "avatarUrl": "https://codeberg.org/avatars/7dc7050ecbb144acb8dd2ad671cb998c48267068dbe27112705fcf8e4e4eaded",
+        "url": "https://codeberg.org/omnivorous_narrator",
         "isBotHint": false
       },
       "assignees": [],
@@ -78,10 +84,10 @@
           "description": "test should be added"
         }
       ],
-      "url": "https://codeberg.org/forgejo/forgejo/pulls/15560",
-      "createdAt": "2026-12-07T12:05:54.000Z",
-      "updatedAt": "2026-12-07T12:12:49.000Z",
-      "lastActivityAt": "2026-12-07T12:12:49.000Z",
+      "url": "https://codeberg.org/forgejo/forgejo/pulls/15727",
+      "createdAt": "2026-12-20T06:36:23.000Z",
+      "updatedAt": "2026-12-20T06:36:25.000Z",
+      "lastActivityAt": "2026-12-20T06:36:25.000Z",
       "locked": false,
       "commentCount": 0
     },
@@ -96,49 +102,54 @@
           "name": "forgejo"
         },
         "kind": "pull_request",
-        "number": "15559",
-        "externalId": "8523749"
+        "number": "15726",
+        "externalId": "8701721"
       },
       "kind": "pull_request",
-      "title": "fix(ui): consistent checkboxes in authentication source settings",
-      "body": "The checkboxes in the authentication source forms (new and edit, all source types) still used the legacy Fomantic markup. Descriptions like the one of \"Skip local 2FA\" had no gap to their label, and checkboxes such as \"Remove users from synchronized teams…\" had no spacing to the next field. Labels were also wrapped in `<strong>`, unlike checkboxes elsewhere in the admin area. They all now use the fieldset markup.\n\n| Before  | After  |\n|---------|---------|\n| ![edit-ldap](/attachments/84b20731-a731-4957-b286-823c10ab0a6b) | ![edit-ldap](/attachments/c7a70f3b-2c40-4489-bf41-8497ece6058d) |\n| ![edit-oauth2](/attachments/6194e17d-dfcb-460b-bda9-8dde09541615) | ![edit-oauth2](/attachments/7fa3cb83-7748-4f02-b942-7515f886a959) |\n| ![edit-smtp](/attachments/7e3d9c6a-d69c-45e5-882f-d2b3f31e2f29) | ![edit-smtp](/attachments/31d5d432-2a5d-4bd2-85af-a8d78cba5a4e) |\n| ![new-ldap](/attachments/44d69475-93de-402d-b429-e8022d4d2fac) | ![new-ldap](/attachments/b2bb25ec-dc28-4023-8056-fa93c26cbe27) |\n| ![new-oauth2](/attachments/069de5d3-538b-4f9c-89b0-b228cab6c98d) | ![new-oauth2](/attachments/2ee6dc09-36e8-48d0-b34f-ee1638c6b3fe) |\n| ![new-smtp](/attachments/6edef8f6-4d0e-40f2-a9b6-e08b27af9d8f) | ![new-smtp](/attachments/43785d2d-d537-48df-b613-5e58073c8e32) |\n\n## Checklist\n\nThe [contributor guide](https://forgejo.org/docs/next/contributor/) contains information that will be helpful to first time contributors. All work and communication must conform to Forgejo's [AI Agreement](https://codeberg.org/forgejo/governance/src/branch/main/AIAgreement.md). There also are a few [conditions for merging Pull Requests in Forgejo repositories](https://codeberg.org/forgejo/governance/src/branch/main/PullRequestsAgreement.md). You are also welcome to join the [Forgejo development chatroom](https://matrix.to/#/#forgejo-development:matrix.org).\n\n### Compliance\n\n- [X] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\n\n### Tests for Go changes\n\n`TestAdminAuthAllowUsernameChangeSetting` and `TestAdminAuthTrimSpace` pass. On an LDAP, SMTP and OAuth2 source, toggling every checkbox by its label, saving and reloading keeps the values; switching the type on the new form, the LDAP groups toggle and the paged search toggle still work. The accessibility and form checks from `validate_form` pass for the new and edit pages.\n\n### Documentation\n\n- [ ] I created a pull request [to the documentation](https://codeberg.org/forgejo/docs) to explain to Forgejo users how to use this change.\n- [X] I did not document these changes and I do not expect someone else to do it.\n\n### Release notes\n\n- [X] This change will be noticed by a Forgejo user or admin (feature, bug fix, performance, etc.). I suggest to include a release note for this change.\n- [ ] This change is not visible to a Forgejo user or admin (refactor, dependency upgrade, etc.). I think there is no need to add a release note for this change.\n",
+      "title": "fix(ci): fix TestRangeDiff w/ older git releases",
+      "body": "Fixes failures in the minimum git version testing in testing-integration.yml: https://codeberg.org/forgejo-integration/forgejo/actions/runs/19949/jobs/1/attempt/1#jobstep-5-8119\r\n\r\n```\r\n        range_diff_test.go:144: \r\n            \tError Trace:\t/workspace/***/forgejo/tests/integration/range_diff_test.go:144\r\n            \t            \t\t\t\t/workspace/***/forgejo/tests/integration/html_helper.go:35\r\n            \t            \t\t\t\t/workspace/***/forgejo/tests/integration/range_diff_test.go:136\r\n            \tError:      \tNot equal: \r\n            \t            \texpected: 1\r\n            \t            \tactual  : 0\r\n            \tTest:       \tTestRangeDiff/Display_Each_Commit_Modification_Type\r\n        range_diff_test.go:145: \r\n            \tError Trace:\t/workspace/***/forgejo/tests/integration/range_diff_test.go:145\r\n            \t            \t\t\t\t/workspace/***/forgejo/tests/integration/html_helper.go:35\r\n            \t            \t\t\t\t/workspace/***/forgejo/tests/integration/range_diff_test.go:136\r\n            \tError:      \tNot equal: \r\n            \t            \texpected: 1\r\n            \t            \tactual  : 0\r\n            \tTest:       \tTestRangeDiff/Display_Each_Commit_Modification_Type\r\n        range_diff_test.go:156: \r\n            \tError Trace:\t/workspace/***/forgejo/tests/integration/range_diff_test.go:156\r\n            \t            \t\t\t\t/workspace/***/forgejo/tests/integration/html_helper.go:35\r\n            \t            \t\t\t\t/workspace/***/forgejo/tests/integration/range_diff_test.go:148\r\n            \tError:      \tNot equal: \r\n            \t            \texpected: 1\r\n            \t            \tactual  : 0\r\n            \tTest:       \tTestRangeDiff/Display_Each_Commit_Modification_Type\r\n        range_diff_test.go:167: \r\n            \tError Trace:\t/workspace/***/forgejo/tests/integration/range_diff_test.go:167\r\n            \t            \t\t\t\t/workspace/***/forgejo/tests/integration/html_helper.go:35\r\n            \t            \t\t\t\t/workspace/***/forgejo/tests/integration/range_diff_test.go:159\r\n            \tError:      \tNot equal: \r\n            \t            \texpected: 1\r\n            \t            \tactual  : 0\r\n            \tTest:       \tTestRangeDiff/Display_Each_Commit_Modification_Type\r\n        range_diff_test.go:178: \r\n            \tError Trace:\t/workspace/***/forgejo/tests/integration/range_diff_test.go:178\r\n            \t            \t\t\t\t/workspace/***/forgejo/tests/integration/html_helper.go:35\r\n            \t            \t\t\t\t/workspace/***/forgejo/tests/integration/range_diff_test.go:170\r\n            \tError:      \tNot equal: \r\n            \t            \texpected: 1\r\n            \t            \tactual  : 0\r\n            \tTest:       \tTestRangeDiff/Display_Each_Commit_Modification_Type\r\n        range_diff_test.go:179: \r\n            \tError Trace:\t/workspace/***/forgejo/tests/integration/range_diff_test.go:179\r\n            \t            \t\t\t\t/workspace/***/forgejo/tests/integration/html_helper.go:35\r\n            \t            \t\t\t\t/workspace/***/forgejo/tests/integration/range_diff_test.go:170\r\n            \tError:      \tNot equal: \r\n            \t            \texpected: 1\r\n            \t            \tactual  : 0\r\n            \tTest:       \tTestRangeDiff/Display_Each_Commit_Modification_Type\r\n```\r\n\r\n### Compliance\r\n\r\n- [x] I confirm that I make this contribution in accordance with [Forgejo's AI Agreement](https://codeberg.org/forgejo/governance/src/commit/9084720dc6a7fbf1d3f358919d46bd6adfb55287/AIAgreement.md).\r\n\r\n### Tests for Go changes\r\n\r\n- I added test coverage for Go changes...\r\n  - [ ] in their respective `*_test.go` for unit tests.\r\n  - [ ] in the `tests/integration` directory if it involves interactions with a live Forgejo server.\r\n- I ran...\r\n  - [x] `make pr-go` before pushing\r\n\r\n### Documentation\r\n\r\n- [ ] I created a pull request [to the documentation](https://codeberg.org/forgejo/docs) to explain to Forgejo users how to use this change.\r\n- [x] I did not document these changes and I do not expect someone else to do it.\r\n\r\n### Release notes\r\n\r\n- [ ] This change will be noticed by a Forgejo user or admin (feature, bug fix, performance, etc.). I suggest to include a release note for this change.\r\n- [x] This change is not visible to a Forgejo user or admin (refactor, dependency upgrade, etc.). I think there is no need to add a release note for this change.\r\n\r\n",
       "state": "open",
       "stateRaw": "open",
       "isDraft": false,
       "author": {
         "forge": "forgejo",
         "instance": "codeberg.org",
-        "login": "hloth",
-        "id": "514987",
-        "name": "Viktor Shchelochkov",
-        "avatarUrl": "https://codeberg.org/avatars/4ca3d6414ec856f53bccfee09dd215335a3ff455e768d53ac1effcd476d8bfd1",
-        "url": "https://codeberg.org/hloth",
+        "login": "mfenniak",
+        "id": "222642",
+        "name": "Mathieu Fenniak",
+        "avatarUrl": "https://codeberg.org/avatars/561ee781e72bbbfd2865db7b4ba4fbf50f64da3d3cb0f4e1897b6da25224a2a7",
+        "url": "https://codeberg.org/mfenniak",
         "isBotHint": false
       },
       "assignees": [],
       "reviewers": [],
       "labels": [
         {
-          "name": "test/needed",
+          "name": "backport/v18.0/forgejo",
+          "colour": "bfe5bf",
+          "description": "Automated backport to v18.0"
+        },
+        {
+          "name": "test/not-needed",
           "colour": "5319e7",
-          "description": "test should be added"
+          "description": "no additional test is needed"
         }
       ],
-      "url": "https://codeberg.org/forgejo/forgejo/pulls/15559",
-      "createdAt": "2026-12-07T11:55:59.000Z",
-      "updatedAt": "2026-12-07T12:12:44.000Z",
-      "lastActivityAt": "2026-12-07T12:12:44.000Z",
+      "url": "https://codeberg.org/forgejo/forgejo/pulls/15726",
+      "createdAt": "2026-12-20T02:36:03.000Z",
+      "updatedAt": "2026-12-20T10:50:56.000Z",
+      "lastActivityAt": "2026-12-20T10:50:56.000Z",
       "locked": false,
       "commentCount": 0
     }
   ],
-  "total": 7076,
+  "total": 6120,
   "cursor": {
-    "nextUrl": "https://codeberg.org/api/v1/repos/issues/search?limit=3&owner=forgejo&page=2&q=fix&state=all"
+    "nextUrl": "https://codeberg.org/api/v1/repos/forgejo/forgejo/issues?limit=3&page=2&q=fix&state=all"
   },
   "rateLimit": {
     "limit": 2000,
-    "remaining": 1853,
+    "remaining": 1999,
     "resetAt": "<now>",
     "resource": "baseline"
   }

@@ -16,10 +16,10 @@
   "response": {
     "status": 200,
     "headers": {
-      "etag": "W/\"17203f89632f39e7a62206690fbdb356\"",
+      "etag": "W/\"bd7697db48043b59dee0e1fa891c80a2\"",
       "ratelimit-limit": "100",
-      "ratelimit-remaining": "88",
-      "ratelimit-reset": "1796658180",
+      "ratelimit-remaining": "93",
+      "ratelimit-reset": "1797282660",
       "ratelimit-name": "burst_traffic_per_user_free_plan"
     },
     "body": {
@@ -28,7 +28,7 @@
           "vulnerabilities": {
             "pageInfo": {
               "hasNextPage": true,
-              "endCursor": "eyJzZXZlcml0eSI6ImNyaXRpY2FsIiwidnVsbmVyYWJpbGl0eV9pZCI6IjQ2NDEyMzkyNyJ9"
+              "endCursor": "eyJzZXZlcml0eSI6ImNyaXRpY2FsIiwidnVsbmVyYWJpbGl0eV9pZCI6IjQ2ODQ5Nzk5OCJ9"
             },
             "nodes": []
           }

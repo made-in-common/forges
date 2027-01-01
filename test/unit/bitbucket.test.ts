@@ -414,6 +414,35 @@ describe('bitbucket thread updates', () => {
     expect(thread.state).toBe('open')
   })
 
+  it.each([
+    {},
+    { title: 'Cache compiled templates' },
+    { state: 'open' },
+  ] as const)('keeps the title and reviewers when retargeting a pull request with %o', async (input) => {
+    const { fetch, calls } = fixtureFetch('bitbucket', {
+      'PUT https://api.bitbucket.org/2.0/repositories/acme/widgets/pullrequests/31': {
+        status: 200,
+        body: { id: 31, state: 'OPEN', title: 'Cache compiled templates' },
+      },
+    })
+    const thread = await bitbucket({
+      auth: { type: 'token', token: 't' },
+      fetch,
+    }).threads.update(pull, { base: 'main', ...input })
+
+    expect(calls.map(call => call.method)).toEqual(['GET', 'PUT'])
+    expect(JSON.parse(calls[1]!.body!)).toEqual({
+      title: 'Cache compiled templates',
+      destination: {
+        branch: { name: 'main' },
+      },
+      reviewers: [
+        { uuid: '{33333333-0000-4000-8000-000000000003}' },
+      ],
+    })
+    expect(thread.state).toBe('open')
+  })
+
   it.each(['DECLINED', 'MERGED'])('refuses to reopen a %s pull request before it writes anything', async (state) => {
     const { fetch, calls } = fixtureFetch('bitbucket', {
       'GET https://api.bitbucket.org/2.0/repositories/acme/widgets/pullrequests/31': {
@@ -447,5 +476,50 @@ describe('bitbucket thread updates', () => {
 
     await expect(instance.threads.update(pull, { title: 'Retry uploads', ...input })).rejects.toThrow(message)
     expect(calls).toEqual([])
+  })
+})
+
+describe('bitbucket commits of files', () => {
+  // Without a fixture, the fetch rejects as it does when the network fails.
+  it.each(['server error', 'network failure'])('returns the commit it made when reading it back fails with a %s', async (failure) => {
+    const parent = 'a'.repeat(40)
+    const sha = 'b'.repeat(40)
+    const api = 'https://api.bitbucket.org/2.0/repositories/acme/widgets'
+    const { instance, calls } = provider(undefined, {
+      [`GET ${api}/refs/branches/main`]: {
+        status: 200,
+        body: {
+          name: 'main',
+          target: { hash: parent },
+        },
+      },
+      [`POST ${api}/src`]: {
+        status: 201,
+        headers: { location: `${api}/commit/${sha}` },
+      },
+      ...failure === 'server error'
+        ? {
+            [`GET ${api}/commit/${sha}`]: { status: 500, body: {} },
+          }
+        : {},
+    })
+
+    const commit = await instance.contents.commitFiles(repo, {
+      branch: 'main',
+      message: 'docs: update readme',
+      author: { name: 'Mona Lisa', email: 'octocat@example.com' },
+      changes: [
+        { path: 'README.md', content: '# widgets\n' },
+      ],
+    })
+
+    expect(commit).toMatchObject({
+      ref: { repo, sha },
+      sha,
+      message: 'docs: update readme',
+      author: { name: 'Mona Lisa', email: 'octocat@example.com' },
+      parents: [parent],
+    })
+    expect(calls.at(-1)!.url).toBe(`${api}/commit/${sha}`)
   })
 })

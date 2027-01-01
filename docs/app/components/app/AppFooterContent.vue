@@ -88,13 +88,13 @@ const links = [
 
         <div class="-ml-2 flex shrink-0 items-center gap-1 sm:ml-0">
           <ULink
-            to="https://github.com/danielroe/forges/blob/main/LICENCE"
+            to="https://github.com/made-in-common/forges/blob/main/LICENCE"
             class="inline-flex min-h-11 items-center px-2 text-xs text-muted hover:text-highlighted transition-colors"
           >
             MIT licence
           </ULink>
           <ULink
-            to="https://github.com/danielroe/forges"
+            to="https://github.com/made-in-common/forges"
             class="inline-flex min-h-11 items-center px-2 text-xs text-muted hover:text-highlighted transition-colors"
           >
             source

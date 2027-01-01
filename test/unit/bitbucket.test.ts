@@ -416,8 +416,9 @@ describe('bitbucket thread updates', () => {
 
   it.each([
     {},
+    { title: 'Cache compiled templates' },
     { state: 'open' },
-  ] as const)('keeps the title when retargeting a pull request with %o', async (input) => {
+  ] as const)('keeps the title and reviewers when retargeting a pull request with %o', async (input) => {
     const { fetch, calls } = fixtureFetch('bitbucket', {
       'PUT https://api.bitbucket.org/2.0/repositories/acme/widgets/pullrequests/31': {
         status: 200,
@@ -435,6 +436,9 @@ describe('bitbucket thread updates', () => {
       destination: {
         branch: { name: 'main' },
       },
+      reviewers: [
+        { uuid: '{33333333-0000-4000-8000-000000000003}' },
+      ],
     })
     expect(thread.state).toBe('open')
   })

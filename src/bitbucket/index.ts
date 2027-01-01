@@ -1022,7 +1022,7 @@ const BITBUCKET: ProviderDefinition<BitbucketOptions, undefined, true> = {
           if (input.assignees) {
             throw new UnsupportedOperationError('Bitbucket pull requests have no assignees', context)
           }
-          const edit = {
+          const edit: Partial<Pick<BitbucketPullRequest, 'title' | 'description' | 'destination' | 'reviewers'>> = {
             title: input.title,
             description: input.body,
             destination: input.base === undefined
@@ -1032,7 +1032,7 @@ const BITBUCKET: ProviderDefinition<BitbucketOptions, undefined, true> = {
                 },
           }
           const edits = Object.values(edit).some(value => value !== undefined)
-          if (input.state === 'open' || (edits && edit.title === undefined)) {
+          if (input.state === 'open' || input.base !== undefined || (edits && edit.title === undefined)) {
             const { data } = await fetcher.json<BitbucketPullRequest>(threadPath(ref), { signal: options?.signal })
             if (input.state === 'open' && data.state !== 'OPEN') {
               throw new UnsupportedOperationError(`Bitbucket cannot reopen a ${data.state.toLowerCase()} pull request`, context)
@@ -1041,6 +1041,8 @@ const BITBUCKET: ProviderDefinition<BitbucketOptions, undefined, true> = {
               return toPullThread(ref, data)
             }
             edit.title ??= data.title
+            // Bitbucket clears the reviewers that an edit leaves out.
+            edit.reviewers = data.reviewers?.map(({ uuid }) => ({ uuid }))
           }
           if (input.state !== 'closed') {
             return toPullThread(ref, (await fetcher.json<BitbucketPullRequest>(threadPath(ref), { method: 'PUT', json: edit, signal: options?.signal })).data)

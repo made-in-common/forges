@@ -798,9 +798,16 @@ function createProvider<TOptions extends ForgeOptionsBase, TState, HasWeb extend
       }
       return gate('repos.fork', spec.repos.fork?.support, spec.repos.fork?.run)(repo, options)
     }),
-    'ci.runsPage': (repo: RepoRef, query: CiRunQuery = {}) => query.workflow?.split('/').some(segment => segment === '' || segment === '.' || segment === '..')
-      ? Promise.reject(new TypeError(`\`${query.workflow}\` is not a workflow file: it has an empty, \`.\` or \`..\` segment`))
-      : listRuns(repo, query),
+    'ci.runsPage': (repo: RepoRef, query: CiRunQuery = {}) => {
+      if (query.workflow?.split('/').some(segment => segment === '' || segment === '.' || segment === '..')) {
+        return Promise.reject(new TypeError(`\`${query.workflow}\` is not a workflow file: it has an empty, \`.\` or \`..\` segment`))
+      }
+      // Forges answer an abbreviated sha with an empty list, which reads as a commit without runs.
+      if (query.sha !== undefined && !isSha(query.sha)) {
+        return Promise.reject(new TypeError('`sha` must be a full commit sha'))
+      }
+      return listRuns(repo, query)
+    },
     'repos.byOwnerPage': (owner: RepoRef, query: OwnerRepoQuery = {}) => nonEmptyPage(async (cursor) => {
       const page: Page<Repo> = await listOwnerRepos(owner, { ...query, cursor })
       return !query.visibility || query.visibility === 'all'

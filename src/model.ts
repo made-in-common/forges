@@ -862,6 +862,8 @@ export interface CiJob {
 /** Filters for `ci.runs()`. */
 export interface CiRunQuery extends PageOptions {
   branch?: string
+  /** The full commit sha to match against `CiRun.sha`. */
+  sha?: string
   /** The workflow file from its directory, such as `ci.yml` or `sub/ci.yml`, or a GitHub id. */
   workflow?: string
   /** Normalised state; forges that filter on their own names translate it. */

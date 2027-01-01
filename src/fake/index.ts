@@ -2323,7 +2323,7 @@ export function fake(options: FakeOptions = {}): FakeProvider {
           repoState(repo).runs
             .filter(item => !query.workflow || item.workflow === query.workflow)
             .map(item => item.run)
-            .filter(run => (!query.branch || run.branch === query.branch) && (!query.state || run.state === query.state))
+            .filter(run => (!query.sha || run.sha === query.sha) && (!query.branch || run.branch === query.branch) && (!query.state || run.state === query.state))
             .toReversed(),
           query,
         )),

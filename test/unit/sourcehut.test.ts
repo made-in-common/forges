@@ -537,10 +537,14 @@ describe('sourcehut', () => {
     expect(await new Response(await forge.ci.log(jobRef)).text()).toBe('the log')
   })
 
-  it('warns that builds have no workflow to filter by', async () => {
+  it('warns that builds cannot be filtered by commit or workflow', async () => {
     const { forge } = provider()
-    const page = await forge.ci.runs(repo, { workflow: 'ci.yml' }).page()
+    const page = await forge.ci.runs(repo, {
+      workflow: 'ci.yml',
+      sha: 'a'.repeat(40),
+    }).page()
 
+    expect(page.warnings?.map(warning => warning.message)).toContain('Sourcehut cannot filter builds by commit')
     expect(page.warnings?.map(warning => warning.message)).toContain('Sourcehut builds have manifests, not workflows; the workflow filter was ignored')
   })
 

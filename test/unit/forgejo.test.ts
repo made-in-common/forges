@@ -1221,7 +1221,7 @@ describe('forgejo actions', () => {
       workflow_id: 'test.yml',
       index_in_repo: id,
       prettyref,
-      commit_sha: 'c4a92ff',
+      commit_sha: 'a'.repeat(40),
       status,
       started: '1970-01-01T00:00:00Z',
       stopped: '2026-10-02T03:42:02Z',
@@ -1243,9 +1243,13 @@ describe('forgejo actions', () => {
       },
     })
 
-    const page = await provider.ci.runs(repo, { branch: 'main', state: 'failure' }).page()
+    const page = await provider.ci.runs(repo, {
+      branch: 'main',
+      sha: 'a'.repeat(40),
+      state: 'failure',
+    }).page()
 
-    expect(urls).toEqual(['https://git.example.org/api/v1/repos/acme/widgets/actions/runs?status=failure&status=cancelled&ref=refs%2Fheads%2Fmain&page=1&limit=50'])
+    expect(urls).toEqual([`https://git.example.org/api/v1/repos/acme/widgets/actions/runs?status=failure&status=cancelled&ref=refs%2Fheads%2Fmain&head_sha=${'a'.repeat(40)}&page=1&limit=50`])
     expect(page.items).toMatchObject([
       {
         number: '3',
@@ -1358,7 +1362,7 @@ describe('gitea actions', () => {
     run_number: id,
     event: 'push',
     head_branch: 'main',
-    head_sha: 'c4a92ff',
+    head_sha: 'a'.repeat(40),
     status,
     conclusion,
     started_at: zero,
@@ -1528,7 +1532,7 @@ describe('gitea actions', () => {
   it('reads one workflow\'s runs from its own listing on Gitea 1.27', async () => {
     const { provider, urls } = serve(new Map([
       [
-        'https://git.example.org/api/v1/repos/acme/widgets/actions/workflows/ci.yml/runs?status=failure&status=cancelled&branch=main&page=1&limit=50',
+        `https://git.example.org/api/v1/repos/acme/widgets/actions/workflows/ci.yml/runs?status=failure&status=cancelled&branch=main&head_sha=${'a'.repeat(40)}&page=1&limit=50`,
         {
           total_count: 1,
           workflow_runs: [
@@ -1538,7 +1542,12 @@ describe('gitea actions', () => {
       ],
     ]), '1.27.0')
 
-    const page = await provider.ci.runs(repo, { workflow: 'ci.yml', branch: 'main', state: 'failure' }).page()
+    const page = await provider.ci.runs(repo, {
+      workflow: 'ci.yml',
+      branch: 'main',
+      sha: 'a'.repeat(40),
+      state: 'failure',
+    }).page()
 
     expect(urls).toHaveLength(1)
     expect(page.items.map(item => [item.number, item.name])).toEqual([
@@ -1643,7 +1652,7 @@ describe('gitea actions', () => {
         name: 'ci.yml',
         number: '2',
         branch: 'main',
-        sha: 'c4a92ff',
+        sha: 'a'.repeat(40),
         state: 'pending',
         stateRaw: 'queued',
         startedAt: undefined,

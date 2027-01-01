@@ -4726,6 +4726,10 @@
         "branch": {
           "type": "string"
         },
+        "sha": {
+          "type": "string",
+          "description": "The full commit sha to match against `CiRun.sha`."
+        },
         "workflow": {
           "type": "string",
           "description": "The workflow file from its directory, such as `ci.yml` or `sub/ci.yml`, or a GitHub id."

@@ -1455,7 +1455,7 @@ const GITLAB: ProviderDefinition<GitLabOptions, undefined, true> = {
       },
       ci: {
         runsPage: verb(true, (repo, query = {}) => list(`${projectPath(repo)}/pipelines`, query, (raw: GitLabPipeline) => toPipeline(repo, raw), {
-          query: { ref: query.branch, status: PIPELINE_STATES[query.state ?? 'unknown'] },
+          query: { ref: query.branch, sha: query.sha, status: PIPELINE_STATES[query.state ?? 'unknown'] },
           warnings: query.workflow && isFirstPage(query.cursor)
             ? [
                 { code: 'filter_unsupported', message: 'GitLab pipelines have no workflow to filter by; the workflow filter was ignored' },

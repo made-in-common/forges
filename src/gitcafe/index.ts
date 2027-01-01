@@ -886,6 +886,7 @@ function setupGitCafe({ options, instance, origin: context, fetcher, baseUrl }: 
           : undefined
       }, {
         branch: query.branch,
+        commit: query.sha,
         status: query.state && query.state !== 'pending'
           ? 'completed'
           : undefined,

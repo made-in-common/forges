@@ -2506,6 +2506,7 @@ function setupGitHub(ctx: GitHubContext, profile: GitHubProfile): GitHubSpec {
     const result = await fetcher.page<GitHubWorkflowRun>(path, {
       query: {
         branch: query.branch,
+        head_sha: query.sha,
         status: query.state === 'pending'
           ? 'in_progress'
           : query.state === 'success'

@@ -34,7 +34,7 @@ import { CAPABILITY_TABLE } from './capability-table.ts'
 import { decodeText, isSha } from './contents.ts'
 import { ForgeError, NotFoundError, ReadOnlyError, UnsupportedOperationError, WebhookVerificationError } from './errors.ts'
 import { completeEvent } from './events.ts'
-import { createFetcher, createRequest } from './fetch.ts'
+import { createFetcher, createRequest, limitBody } from './fetch.ts'
 import { isUnsupported } from './model.ts'
 import { can, support } from './supports.ts'
 import { forgeIterable, isFirstPage, iteratePages, memo } from './utils.ts'
@@ -264,6 +264,8 @@ export interface ProviderSpec<TExtensions extends object = Record<never, never>>
     getJob?: Verb<CiApi['getJob']>
     /** The implementation of `provider.ci.log()`. */
     log?: Verb<CiApi['log']>
+    /** The implementation of `provider.ci.rerun()`. */
+    rerun?: Verb<CiApi['rerun']>
     /** The implementation of `provider.ci.rerunFailed()`. */
     rerunFailed?: Verb<CiApi['rerunFailed']>
   }
@@ -591,6 +593,8 @@ function createProvider<TOptions extends ForgeOptionsBase, TState, HasWeb extend
   const makeFetcher = (overrides: Partial<FetcherOptions> & { baseUrl: string }) => createFetcher({
     fetch: options.fetch,
     timeout: options.timeout,
+    maxRetryWait: options.maxRetryWait,
+    maxResponseBytes: options.maxResponseBytes,
     onRetry: options.onRetry,
     onRateLimit: 'authHeaders' in overrides || authHeaders
       ? options.onRateLimit
@@ -863,13 +867,13 @@ function createProvider<TOptions extends ForgeOptionsBase, TState, HasWeb extend
     'threads.subscribe': kindGate('threads.subscribe', subscriptions?.kinds, subscriptions?.run?.subscribe),
     'threads.unsubscribe': kindGate('threads.unsubscribe', subscriptions?.kinds, subscriptions?.run?.unsubscribe),
     'threads.approve': gate('threads.approve', approve?.support, approve?.run),
-    'releases.downloadAsset': async (ref: ReleaseAssetRef, options?: DownloadAssetOptions) => {
-      const stream: ReadableStream<Uint8Array> = await gate('releases.downloadAsset', spec.releases?.downloadAsset?.support, spec.releases?.downloadAsset?.run)(ref, options)
-      if (!options?.as || options.as === 'stream') {
+    'releases.downloadAsset': async (ref: ReleaseAssetRef, downloadOptions?: DownloadAssetOptions) => {
+      const stream: ReadableStream<Uint8Array> = await gate('releases.downloadAsset', spec.releases?.downloadAsset?.support, spec.releases?.downloadAsset?.run)(ref, downloadOptions)
+      if (!downloadOptions?.as || downloadOptions.as === 'stream') {
         return stream
       }
-      const bytes = new Uint8Array(await new Response(stream).arrayBuffer())
-      return options.as === 'text'
+      const bytes = new Uint8Array(await new Response(limitBody(stream, options.maxResponseBytes, origin)).arrayBuffer())
+      return downloadOptions.as === 'text'
         ? decodeText(bytes, `Release asset ${ref.id}`, origin)
         : bytes
     },

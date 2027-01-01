@@ -1077,6 +1077,7 @@ const GITLAB: ProviderDefinition<GitLabOptions, undefined, true> = {
         'users.sponsorable',
         'users.sponsorableMany',
         'threads.hideComment',
+        'ci.rerun',
       ],
       probeVersion: async () => (await fetcher.json<{ version?: string }>('/version')).data.version,
       web,

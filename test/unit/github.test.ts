@@ -1124,6 +1124,42 @@ describe('github repository and thread metadata', () => {
     expect(calls.map(call => call.url)).not.toContain('https://api.github.com/repos/acme/widgets/branches/release/v1/protection')
   })
 
+  it('reads no rulesets for a private repository on a plan without them', async () => {
+    const unprotected = {
+      status: 200,
+      body: {
+        name: 'main',
+        commit: {
+          sha: 'a'.repeat(40),
+        },
+        protected: false,
+        protection: {
+          enabled: false,
+          required_status_checks: { enforcement_level: 'off', contexts: [], checks: [] },
+        },
+      },
+    }
+    const { provider } = tokenProvider({
+      'GET https://api.github.com/repos/acme/widgets/branches/main': unprotected,
+      'GET https://api.github.com/repos/acme/widgets/rules/branches/main?per_page=100': {
+        status: 403,
+        body: { message: 'Upgrade to GitHub Pro or make this repository public to enable this feature.', status: '403' },
+      },
+    })
+
+    expect(await provider.repos.branchRules(repo, 'main')).toMatchObject({ requiredChecks: [], requiredApprovals: 0 })
+
+    const { provider: denied } = tokenProvider({
+      'GET https://api.github.com/repos/acme/widgets/branches/main': unprotected,
+      'GET https://api.github.com/repos/acme/widgets/rules/branches/main?per_page=100': {
+        status: 403,
+        body: { message: 'Resource not accessible by integration' },
+      },
+    })
+
+    await expect(denied.repos.branchRules(repo, 'main')).rejects.toBeInstanceOf(InsufficientScopeError)
+  })
+
   it('adds collaborators with the permission names GitHub accepts', async () => {
     const url = 'https://api.github.com/repos/acme/widgets/collaborators/octocat'
     const { fetch, calls } = fixtureFetch('github', {
@@ -2561,6 +2597,7 @@ describe('github checks and CI', () => {
       'ci.jobs',
       'ci.getJob',
       'ci.log',
+      'ci.rerun',
       'ci.rerunFailed',
     ] as const
 
@@ -2575,6 +2612,7 @@ describe('github checks and CI', () => {
       'ci.jobs': { actions: 'read' },
       'ci.getJob': { actions: 'read' },
       'ci.log': { actions: 'read' },
+      'ci.rerun': { actions: 'write' },
       'ci.rerunFailed': { actions: 'write' },
     })
   })
@@ -2659,6 +2697,20 @@ describe('github checks and CI', () => {
       await expect(provider.ci.runs(repo, { workflow }).page()).rejects.toThrow(TypeError)
     }
     expect(calls).toEqual([])
+  })
+
+  it('re-runs every job of a workflow run', async () => {
+    const { provider, calls } = tokenProvider()
+
+    await provider.ci.rerun({
+      forge: 'github',
+      instance: 'github.com',
+      repo,
+      id: '77',
+    })
+
+    expect(calls.map(call => `${call.method} ${call.url}`)).toEqual(['POST https://api.github.com/repos/acme/widgets/actions/runs/77/rerun'])
+    expect(github({}).can('ci.rerun')).toBe(false)
   })
 
   it('re-runs the failed jobs of a workflow run', async () => {
@@ -2800,6 +2852,30 @@ describe('github contents', () => {
     await expect(provider.contents.getFile(repo, 'assets/large.bin', { as: 'text' })).rejects.toBeInstanceOf(ContentNotTextError)
   })
 
+  it('rejects a directory or a submodule without reading a blob', async () => {
+    const { provider, calls } = tokenProvider({
+      'GET https://api.github.com/repos/acme/widgets/contents/docs?ref=main': contentsListing('docs/guide.md', 'docs/api/'),
+      'GET https://api.github.com/repos/acme/widgets/contents/vendor/lib?ref=main': {
+        status: 200,
+        body: {
+          type: 'submodule',
+          name: 'lib',
+          path: 'vendor/lib',
+          sha,
+          size: 0,
+        },
+      },
+    })
+
+    const directory = provider.contents.getFile(repo, 'docs', { ref: 'main' })
+    await expect(directory).rejects.toBeInstanceOf(NotFoundError)
+    await expect(directory).rejects.toThrow('docs is a directory, not a file')
+    const submodule = provider.contents.getFile(repo, 'vendor/lib', { ref: 'main' })
+    await expect(submodule).rejects.toBeInstanceOf(NotFoundError)
+    await expect(submodule).rejects.toThrow('vendor/lib is a submodule, not a file')
+    expect(calls.map(call => call.url)).not.toContainEqual(expect.stringContaining('/git/blobs/'))
+  })
+
   it('warns when the tree is truncated', async () => {
     const { provider } = tokenProvider()
 
@@ -2937,6 +3013,37 @@ describe('github contents', () => {
     expect(pages.splice(0)).toEqual(['100:null', '100:2', '100:3'])
     expect(await shas()).toEqual(all.map(commit => commit.sha).toReversed())
     expect(pages.splice(0)).toEqual(['null:null'])
+  })
+
+  it('reads the pages of a long comparison a few at a time', async () => {
+    const total = 1000
+    let inFlight = 0
+    let peak = 0
+    const provider = github({
+      auth: { type: 'token', token: 't' },
+      fetch: async (input) => {
+        const page = Number(new URL(String(input)).searchParams.get('page') ?? 1)
+        peak = Math.max(peak, ++inFlight)
+        // Even pages respond first, so the order of the commits can't come from the order of the responses.
+        await new Promise(resolve => setTimeout(resolve, 1 + page % 2 * 4))
+        inFlight--
+        return Response.json({
+          total_commits: total,
+          ahead_by: total,
+          behind_by: 0,
+          commits: Array.from({ length: 100 }, (_, index) => ({
+            sha: String((page - 1) * 100 + index + 1),
+            commit: { message: 'commit' },
+          })),
+          files: [],
+        })
+      },
+    })
+
+    const { commits } = await provider.contents.compare(repo, 'v1.0.0', 'main', { commitLimit: 800 })
+
+    expect(commits.map(commit => commit.sha)).toEqual(Array.from({ length: 800 }, (_, index) => String(total - index)))
+    expect(peak).toBe(4)
   })
 
   it('resolves a sha without a request and a branch with one', async () => {
@@ -3464,6 +3571,65 @@ describe('github checks, releases and security alerts', () => {
     expect(result?.ok && result.thread).toMatchObject({ authorAssociation: 'first_time_contributor', authorAssociationRaw: 'FIRST_TIME_CONTRIBUTOR' })
   })
 
+  it('reads batches of threads four at a time and returns them in input order', async () => {
+    const refs = Array.from({ length: 100 }, (_, index): ThreadRef => ({
+      ...pull,
+      number: String(index + 1),
+    }))
+    let requests = 0
+    let inFlight = 0
+    let mostInFlight = 0
+    const provider = github({
+      auth: { type: 'token', token: 't' },
+      fetch: async (_url, init) => {
+        const { variables } = JSON.parse(String(init?.body)) as { variables: Record<string, number> }
+        mostInFlight = Math.max(mostInFlight, ++inFlight)
+        // Earlier batches answer later, so that order cannot come from arrival.
+        await new Promise(resolve => setTimeout(resolve, 50 - 10 * requests++))
+        inFlight--
+        return Response.json({
+          data: Object.fromEntries(Array.from({ length: 20 }, (_, index) => [
+            `t${index}`,
+            {
+              issueOrPullRequest: { __typename: 'PullRequest', title: `Pull ${variables[`k${index}`]}`, state: 'OPEN' },
+            },
+          ])),
+        })
+      },
+    })
+    const results = await provider.threads.getMany(refs)
+
+    expect(results.map(result => result.ok && result.thread.title)).toEqual(refs.map(ref => `Pull ${ref.number}`))
+    expect(requests).toBe(5)
+    expect(mostInFlight).toBe(4)
+  })
+
+  it('rejects when one batch of threads is rate limited, and starts no further batches', async () => {
+    const refs = Array.from({ length: 120 }, (_, index): ThreadRef => ({
+      ...pull,
+      number: String(index + 1),
+    }))
+    let requests = 0
+    const provider = github({
+      auth: { type: 'token', token: 't' },
+      fetch: async () => {
+        const limited = ++requests === 2
+        await new Promise(resolve => setTimeout(resolve, limited ? 0 : 20))
+        return Response.json(limited
+          ? {
+              errors: [
+                { type: 'RATE_LIMITED', message: 'API rate limit exceeded for user ID 1.' },
+              ],
+            }
+          : { data: {} })
+      },
+    })
+
+    await expect(provider.threads.getMany(refs)).rejects.toMatchObject({ name: 'RateLimitedError' })
+    await new Promise(resolve => setTimeout(resolve, 40))
+    expect(requests).toBe(4)
+  })
+
   it('reports a token missing a GraphQL scope on every thread it could not read', async () => {
     const message = 'Your token has not been granted the required scopes to execute this query.'
     const provider = github({
@@ -3946,6 +4112,38 @@ describe('github normalisers', () => {
     expect([
       ...originsIn(normalised),
     ]).toEqual(['gitbucket git.example.com'])
+  })
+
+  it.each([
+    [
+      'closed without merging',
+      { state: 'closed', merged: false, merged_at: null },
+      undefined,
+    ],
+    [
+      'merged',
+      { state: 'closed', merged: true, merged_at: '2026-01-02T00:00:00Z' },
+      'abc',
+    ],
+  ])('report the merge commit of a pull request only once it is merged: %s', (_, state, expected) => {
+    const raw = {
+      ...body('thread-pull-42'),
+      ...state,
+      merge_commit_sha: 'abc',
+    }
+    const [event] = translateGitHubWebhook(origin, {
+      headers: { 'x-github-event': 'pull_request', 'x-github-delivery': 'id' },
+      body: JSON.stringify({
+        action: 'edited',
+        repository: body('repo-acme-widgets'),
+        pull_request: raw,
+      }),
+    })
+
+    for (const branches of [toThread(ref, raw).branches, event!.threadSnapshot!.branches]) {
+      expect(branches!.head.sha).toBe(HEAD)
+      expect(branches!.mergeCommitSha).toBe(expected)
+    }
   })
 })
 

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { BranchMovedError, NotFoundError, TokenRevokedError, UnsupportedOperationError } from '../../src/errors.ts'
 import { forgejo } from '../../src/forgejo/index.ts'
 import { gitea } from '../../src/gitea/index.ts'
@@ -200,6 +200,36 @@ describe('forgejo provider', () => {
       owner: 'acme',
       name: 'widgets',
     }, 'docs')).requiredChecks).toEqual([])
+  })
+
+  it('counts a skipped status as neutral, so it does not hide passing checks', async () => {
+    const { instance } = provider({
+      'GET https://codeberg.org/api/v1/repos/acme/widgets/commits/7b320e5cbee2734071e4310c1d9ae401d8f6cab5/status': {
+        status: 200,
+        body: {
+          state: 'success',
+          total_count: 2,
+          statuses: [
+            { id: 1, context: 'test', status: 'success' },
+            { id: 2, context: 'deploy', status: 'skipped' },
+          ],
+        },
+      },
+    })
+    const pull = await instance.threads.get({
+      forge: 'forgejo',
+      instance: 'codeberg.org',
+      repo: {
+        forge: 'forgejo',
+        instance: 'codeberg.org',
+        owner: 'acme',
+        name: 'widgets',
+      },
+      kind: 'pull_request',
+      number: '7',
+    })
+
+    expect(pull.checks).toEqual({ state: 'success', total: 2, failed: 0 })
   })
 
   it('updates a branch by the style it is given, and compares the head sha with a read first', async () => {
@@ -858,6 +888,108 @@ describe('forgejo label names', () => {
 
     await expect(provider.threads.addLabels!(thread, ['triage'])).rejects.toThrow('No label named triage in ada/widgets')
   })
+
+  function serveLists(lists: Record<string, Array<{ id: number, name: string }>>) {
+    const calls: string[] = []
+    const provider = forgejo({
+      auth: { type: 'token', token: 't' },
+      fetch: async (url, init) => {
+        const path = new URL(url).pathname.replace('/api/v1', '')
+        calls.push(init?.body
+          ? `${init.method} ${path} ${init.body as string}`
+          : path)
+        return !init?.method && !lists[path]
+          ? Response.json({ message: 'not found' }, { status: 404 })
+          : Response.json(lists[path] ?? [])
+      },
+    })
+    return { provider, calls }
+  }
+
+  it.each(['/repos/acme/widgets/labels', '/orgs/acme/labels'])('applies a label added to %s after an earlier write', async (path) => {
+    const lists: Record<string, Array<{ id: number, name: string }>> = {
+      '/repos/acme/widgets/labels': [
+        { id: 1, name: 'bug' },
+      ],
+      '/orgs/acme/labels': [
+        { id: 9, name: 'triage' },
+      ],
+    }
+    const { provider, calls } = serveLists(lists)
+    const { thread } = serve('acme')
+
+    await provider.threads.addLabels!(thread, ['bug', 'triage'])
+    lists[path]!.push({ id: 12, name: 'new' })
+    await provider.threads.addLabels!(thread, ['new'])
+
+    expect(calls.at(-1)).toBe('POST /repos/acme/widgets/issues/7/labels {"labels":[12]}')
+  })
+
+  it('applies a label added to an organisation list that another repository cached', async () => {
+    const lists = {
+      '/repos/acme/widgets/labels': [],
+      '/repos/acme/gadgets/labels': [],
+      '/orgs/acme/labels': [
+        { id: 9, name: 'triage' },
+      ],
+    }
+    const { provider, calls } = serveLists(lists)
+    const { thread } = serve('acme')
+
+    await provider.threads.addLabels!(thread, ['triage'])
+    lists['/orgs/acme/labels'].push({ id: 12, name: 'new' })
+    await provider.threads.addLabels!({
+      ...thread,
+      repo: { ...thread.repo, name: 'gadgets' },
+    }, ['new'])
+
+    expect(calls.at(-1)).toBe('POST /repos/acme/gadgets/issues/7/labels {"labels":[12]}')
+  })
+
+  it('reads each list again once for a name that no label has', async () => {
+    const { provider, calls } = serveLists({
+      '/repos/acme/widgets/labels': [
+        { id: 1, name: 'bug' },
+      ],
+    })
+    const { thread } = serve('acme')
+    const lists = ['/repos/acme/widgets/labels', '/orgs/acme/labels']
+
+    await expect(provider.threads.addLabels!(thread, ['nope'])).rejects.toThrow('No label named nope')
+    expect(calls).toEqual(lists)
+    await expect(provider.threads.addLabels!(thread, ['nope'])).rejects.toThrow('No label named nope')
+    expect(calls).toEqual([
+      ...lists,
+      ...lists,
+    ])
+  })
+
+  it('applies a recreated label by its new id once the cached one expires', async () => {
+    vi.useFakeTimers({
+      toFake: ['Date'],
+    })
+    try {
+      const lists = {
+        '/repos/acme/widgets/labels': [
+          { id: 1, name: 'bug' },
+        ],
+      }
+      const { provider, calls } = serveLists(lists)
+      const { thread } = serve('acme')
+
+      await provider.threads.addLabels!(thread, ['bug'])
+      lists['/repos/acme/widgets/labels'] = [
+        { id: 2, name: 'bug' },
+      ]
+      vi.setSystemTime(Date.now() + 600_001)
+      await provider.threads.addLabels!(thread, ['bug'])
+
+      expect(calls.at(-1)).toBe('POST /repos/acme/widgets/issues/7/labels {"labels":[2]}')
+    }
+    finally {
+      vi.useRealTimers()
+    }
+  })
 })
 
 describe('forgejo search filters', () => {
@@ -904,6 +1036,66 @@ describe('forgejo search filters', () => {
     const page = await provider.search.threads({ assignee: 'ada' }).page()
 
     expect(page.items.map(thread => thread.title)).toEqual(['By Grace'])
+  })
+})
+
+describe('forgejo repository-scoped search', () => {
+  const repo = {
+    forge: 'forgejo',
+    instance: 'codeberg.org',
+    owner: 'acme',
+    name: 'widgets',
+  }
+  const repository = {
+    id: 64021,
+    name: 'widgets',
+    full_name: 'acme/widgets',
+    owner: { id: 4001, login: 'acme' },
+  }
+  const widget = {
+    id: 1,
+    number: 1,
+    title: 'Widget issue',
+    state: 'open',
+    repository,
+  }
+  const other = {
+    id: 2,
+    number: 2,
+    title: 'Other repo issue',
+    state: 'open',
+    repository: {
+      ...repository,
+      id: 64022,
+      name: 'gadgets',
+      full_name: 'acme/gadgets',
+    },
+  }
+
+  it('takes the total and results from the repository-scoped issue listing', async () => {
+    const urls: string[] = []
+    const instance = forgejo({
+      auth: { type: 'token', token: 't' },
+      fetch: async (url) => {
+        urls.push(String(url))
+        if (String(url).includes('/repos/acme/widgets/issues')) {
+          return Response.json([widget], {
+            headers: { 'x-total-count': '1' },
+          })
+        }
+        return Response.json([widget, other], {
+          headers: { 'x-total-count': '2' },
+        })
+      },
+    })
+
+    const page = await instance.search.threads({ repo, state: 'open' }).page()
+
+    expect(page.items.map(thread => thread.title)).toEqual(['Widget issue'])
+    expect(page.total).toBe(1)
+    const requested = new URL(urls[0]!)
+    expect(requested.pathname).toBe('/api/v1/repos/acme/widgets/issues')
+    expect(requested.searchParams.get('state')).toBe('open')
   })
 })
 
@@ -963,6 +1155,7 @@ describe('forgejo actions', () => {
       jobs: true,
       getJob: 'emulated',
       log: true,
+      rerun: true,
       rerunFailed: false,
     })
     expect(ci({ baseUrl: 'https://git.example.org' })).toEqual({
@@ -971,6 +1164,7 @@ describe('forgejo actions', () => {
       jobs: false,
       getJob: false,
       log: false,
+      rerun: false,
       rerunFailed: false,
     })
     expect(ci({ baseUrl: 'https://git.example.org', instanceVersion: '15.0.2+gitea-1.22.0' })).toEqual({
@@ -979,6 +1173,7 @@ describe('forgejo actions', () => {
       jobs: false,
       getJob: false,
       log: false,
+      rerun: false,
       rerunFailed: false,
     })
     expect(ci({ baseUrl: 'https://git.example.org', instanceVersion: '16.0.0+gitea-1.22.0' })).toEqual({
@@ -987,6 +1182,7 @@ describe('forgejo actions', () => {
       jobs: true,
       getJob: 'emulated',
       log: true,
+      rerun: false,
       rerunFailed: false,
     })
     expect(forgejo({
@@ -997,8 +1193,25 @@ describe('forgejo actions', () => {
       jobs: true,
       getJob: 'emulated',
       log: true,
+      rerun: false,
       rerunFailed: false,
     })
+  })
+
+  it('re-runs a whole run on Codeberg and Forgejo 17', async () => {
+    const { fetch, calls } = fixtureFetch('forgejo')
+    const provider = forgejo({ auth, fetch })
+    const instance = 'codeberg.org'
+
+    await provider.ci.rerun({
+      forge: 'forgejo',
+      instance,
+      repo: { ...repo, instance },
+      id: '7',
+    })
+
+    expect(calls.map(call => `${call.method} ${call.url}`)).toEqual(['POST https://codeberg.org/api/v1/repos/acme/widgets/actions/runs/7/rerun'])
+    expect(forgejo({ auth, baseUrl: 'https://git.example.org', instanceVersion: '17.0.0' }).can('ci.rerun')).toBe(true)
   })
 
   it('pages runs explicitly and keeps the branch where Forgejo ignores `ref`', async () => {
@@ -1177,6 +1390,7 @@ describe('gitea actions', () => {
       jobs: true,
       getJob: true,
       log: true,
+      rerun: true,
       rerunFailed: true,
     })
     expect(ci({
@@ -1187,6 +1401,7 @@ describe('gitea actions', () => {
       jobs: true,
       getJob: true,
       log: false,
+      rerun: false,
       rerunFailed: false,
     })
     expect(ci({ auth, baseUrl: 'https://git.example.org' })).toEqual({
@@ -1195,6 +1410,7 @@ describe('gitea actions', () => {
       jobs: false,
       getJob: false,
       log: false,
+      rerun: false,
       rerunFailed: false,
     })
     expect(ci({ auth, baseUrl: 'https://git.example.org', instanceVersion: '1.24.7' })).toEqual({
@@ -1203,6 +1419,7 @@ describe('gitea actions', () => {
       jobs: false,
       getJob: false,
       log: true,
+      rerun: false,
       rerunFailed: false,
     })
     expect(ci({ auth, baseUrl: 'https://git.example.org', instanceVersion: '1.25.0' })).toEqual({
@@ -1211,6 +1428,7 @@ describe('gitea actions', () => {
       jobs: true,
       getJob: true,
       log: true,
+      rerun: false,
       rerunFailed: false,
     })
     expect(ci({ auth, baseUrl: 'https://git.example.org', instanceVersion: '1.26.0' })).toEqual({
@@ -1219,8 +1437,24 @@ describe('gitea actions', () => {
       jobs: true,
       getJob: true,
       log: true,
+      rerun: true,
       rerunFailed: true,
     })
+  })
+
+  it('re-runs a whole run', async () => {
+    const { fetch, calls } = fixtureFetch('gitea')
+    const provider = gitea({ auth, fetch })
+    const instance = 'gitea.com'
+
+    await provider.ci.rerun({
+      forge: 'gitea',
+      instance,
+      repo: { ...repo, instance },
+      id: '7',
+    })
+
+    expect(calls.map(call => `${call.method} ${call.url}`)).toEqual(['POST https://gitea.com/api/v1/repos/acme/widgets/actions/runs/7/rerun'])
   })
 
   it('re-runs the failed jobs of a run', async () => {
@@ -1781,6 +2015,52 @@ describe('forgejo organisation teams', () => {
       slug: '12',
     }).page()).rejects.toThrow(NotFoundError)
     expect(calls.map(call => new URL(call.url).pathname)).toEqual(['/api/v1/orgs/acme/teams'])
+  })
+
+  it('finds a team created, and one recreated, after an earlier read', async () => {
+    vi.useFakeTimers({
+      toFake: ['Date'],
+    })
+    try {
+      let teams = [
+        { id: 11, name: 'stewards' },
+      ]
+      const calls: string[] = []
+      const instance = forgejo({
+        auth: { type: 'token', token: 't' },
+        fetch: async (url) => {
+          const path = new URL(url).pathname.replace('/api/v1', '')
+          calls.push(path)
+          return Response.json(path === '/orgs/acme/teams'
+            ? teams
+            : [])
+        },
+      })
+      const members = (slug: string) => instance.orgs.teamMembers({
+        forge: 'forgejo',
+        instance: 'codeberg.org',
+        org,
+        slug,
+      }).page()
+
+      await members('stewards')
+      teams = [
+        { id: 21, name: 'stewards' },
+        { id: 12, name: 'core' },
+      ]
+      await members('core')
+      expect(calls.at(-1)).toBe('/teams/12/members')
+
+      teams = [
+        { id: 31, name: 'stewards' },
+      ]
+      vi.setSystemTime(Date.now() + 600_001)
+      await members('stewards')
+      expect(calls.at(-1)).toBe('/teams/31/members')
+    }
+    finally {
+      vi.useRealTimers()
+    }
   })
 
   it('reports organisation teams unsupported without a credential', () => {

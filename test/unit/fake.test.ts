@@ -758,6 +758,36 @@ describe('fake forge', () => {
       ['lint', 'pending'],
     ])
   })
+  it('re-runs every job even when the run passed', async () => {
+    const forge = fake({
+      seed: {
+        ...seed,
+        runs: [
+          {
+            repo: 'acme/widgets',
+            name: 'ci',
+            state: 'success',
+            jobs: [
+              { name: 'test', state: 'success' },
+              { name: 'lint', state: 'success' },
+            ],
+          },
+        ],
+      },
+    })
+    const repo = {
+      forge: 'fake',
+      instance: 'fake.test',
+      owner: 'acme',
+      name: 'widgets',
+    }
+    const [run] = (await forge.ci.runs(repo).page()).items
+
+    await forge.ci.rerun(run!.ref)
+
+    expect((await forge.ci.getRun(run!.ref)).state).toBe('pending')
+    expect((await forge.ci.jobs(run!.ref).page()).items.map(job => job.state)).toEqual(['pending', 'pending'])
+  })
   it('comments on a commit, edits, reads back and deletes the comment', async () => {
     const forge = fake({ seed })
     const repo = {

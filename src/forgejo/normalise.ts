@@ -551,7 +551,7 @@ export function toEvent(
   }
 }
 
-/** Commit status values. `warning` is informational and neither passes nor fails. */
+/** Commit status values. `warning` and `skipped` neither pass nor fail. */
 export function statusState(status: string): CheckState {
   switch (status) {
     case 'success':
@@ -562,6 +562,7 @@ export function statusState(status: string): CheckState {
     case 'pending':
       return 'pending'
     case 'warning':
+    case 'skipped':
       return 'neutral'
     default:
       return 'unknown'

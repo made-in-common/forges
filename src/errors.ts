@@ -138,6 +138,8 @@ const FORBIDDEN_PATTERNS: Array<[ForbiddenReason, RegExp]> = [
   ['sso_required', /SAML|single sign[- ]on|\bSSO\b|must be granted .* organization/i],
   ['resource_protected', /archived|read[- ]only|protected branch|repository has been disabled|is disabled/i],
   ['unknown', /contributor list is too large[^".]*/i],
+  // GitHub refuses to re-run a run that is unfinished or too old.
+  ['unknown', /workflow is already running|workflow run because it was created over a month ago/i],
 ]
 
 /**
@@ -185,6 +187,18 @@ export class ForgeTimeoutError extends ForgeError {
   constructor(message: string, timeout: number, context?: ForgeErrorContext, options?: ErrorOptions) {
     super(message, context, options)
     this.timeout = timeout
+  }
+}
+
+/** A response body was larger than `maxResponseBytes`. A write that rejects with it has usually been applied. */
+export class ResponseTooLargeError extends ForgeError {
+  override name = 'ResponseTooLargeError'
+  /** The limit that was exceeded, in bytes. */
+  readonly limit: number
+
+  constructor(message: string, limit: number, context?: ForgeErrorContext, options?: ErrorOptions) {
+    super(message, context, options)
+    this.limit = limit
   }
 }
 

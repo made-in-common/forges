@@ -1,9 +1,9 @@
 import type { ForgeErrorContext } from './errors.ts'
 import type { Fetcher, FetchResult, PaginateOptions } from './fetch.ts'
-import type { Actor, BaseOptions, ChecksSummary, CheckState, CommitCommentRef, Cursor, FileStatus, ForgeWarning, GetManyResult, ListOptions, MergeOptions, Milestone, NotificationSubject, Page, PageOptions, PullStats, RateLimit, RepoRef, ResolvedCommentRef, ResolvedThreadRef, Review, ReviewState, Thread, ThreadRef } from './model.ts'
+import type { Actor, BaseOptions, ChecksSummary, CheckState, CommitCommentRef, Cursor, FileStatus, ForgeWarning, GetManyResult, InstallationToken, ListOptions, MergeOptions, Milestone, NotificationSubject, Page, PageOptions, PullStats, RateLimit, RepoRef, ResolvedCommentRef, ResolvedThreadRef, Review, ReviewState, Thread, ThreadRef } from './model.ts'
 import type { ForgeIterable, MilestoneListOptions, TokenAuth } from './provider.ts'
 import { ForgeApiError, ForgeError, RateLimitedError, TokenRevokedError, UnresolvedThreadError, UnsupportedOperationError } from './errors.ts'
-import { rateLimitOf } from './fetch.ts'
+import { abortable, rateLimitOf } from './fetch.ts'
 import { isNamespaceRef, isResolvedThread, namespaceRef } from './model.ts'
 
 /**
@@ -207,6 +207,35 @@ export async function resolveToken(auth: TokenAuth): Promise<string> {
   return typeof auth.token === 'function'
     ? await auth.token()
     : auth.token
+}
+
+/** How long before it expires an app credential is renewed. */
+export const REFRESH_MARGIN_MS = 60_000
+
+/** Caches the token `exchange` returns for each installation, sharing an exchange in flight between concurrent callers. */
+export function installationTokens(
+  exchange: (installationId: string) => Promise<InstallationToken>,
+): (installationId: string, options?: BaseOptions) => Promise<InstallationToken> {
+  const tokens = new Map<string, InstallationToken>()
+  const exchanges = new Map<string, Promise<InstallationToken>>()
+
+  return async (installationId, options) => {
+    options?.signal?.throwIfAborted()
+    const cached = tokens.get(installationId)
+    if (cached && cached.expiresAt.getTime() > Date.now() + REFRESH_MARGIN_MS) {
+      return cached
+    }
+    let pending = exchanges.get(installationId)
+    if (!pending) {
+      // Not bound to one caller's signal: aborting stops only that caller's wait.
+      pending = exchange(installationId).then((token) => {
+        tokens.set(installationId, token)
+        return token
+      }).finally(() => exchanges.delete(installationId))
+      exchanges.set(installationId, pending)
+    }
+    return abortable(pending, options?.signal)
+  }
 }
 
 /**
@@ -478,17 +507,20 @@ export function memo<T>(load: () => Promise<T>, ttl?: number): () => Promise<T> 
   }
 }
 
-/** {@link memo} per key. */
-export function memoBy<K, T>(load: (key: K) => Promise<T>): (key: K) => Promise<T> {
+/** {@link memo} per key. `delete` forgets a key, so that the next call loads it again. */
+export function memoBy<K, T>(load: (key: K) => Promise<T>, ttl?: number): ((key: K) => Promise<T>) & Pick<Map<K, T>, 'has' | 'delete'> {
   const cache = new Map<K, () => Promise<T>>()
-  return (key) => {
+  return Object.assign((key: K) => {
     let entry = cache.get(key)
     if (!entry) {
-      entry = memo(() => load(key))
+      entry = memo(() => load(key), ttl)
       cache.set(key, entry)
     }
     return entry()
-  }
+  }, {
+    has: (key: K) => cache.has(key),
+    delete: (key: K) => cache.delete(key),
+  })
 }
 
 /**

@@ -1,8 +1,12 @@
 import type { ForgeRawRequestOptions, RawResponse } from '../../src/fetch.ts'
+import { generateKeyPairSync } from 'node:crypto'
 import { afterEach, describe, expect, expectTypeOf, it, vi } from 'vitest'
-import { AuthenticationRequiredError, ForbiddenError, ForgeApiError, ForgeNetworkError, InsufficientScopeError, RateLimitedError, ReadOnlyError } from '../../src/errors.ts'
+import { cursorOrigin } from '../../src/cursor-origin/index.ts'
+import { providersFromEnv } from '../../src/env.ts'
+import { AuthenticationRequiredError, ForbiddenError, ForgeApiError, ForgeNetworkError, InsufficientScopeError, RateLimitedError, ReadOnlyError, ResponseTooLargeError } from '../../src/errors.ts'
 import { createFetcher, createRequest, parseLinkHeader, rateLimitOf } from '../../src/fetch.ts'
 import { github } from '../../src/github/index.ts'
+import { tangled } from '../../src/tangled/index.ts'
 
 describe('parseLinkHeader', () => {
   it('parses multiple relations', () => {
@@ -1081,5 +1085,177 @@ describe('user agent', () => {
 
     expect(await sentUserAgent()).toBe('forges')
     expect(await sentUserAgent('my-app')).toBe('my-app')
+  })
+})
+
+describe('maxResponseBytes', () => {
+  /** Serves `chunks` without a `content-length`, and records the reason a reader cancels with. */
+  function chunked(chunks: string[], status = 200) {
+    const cancelled = vi.fn()
+    const pending = chunks.map(chunk => new TextEncoder().encode(chunk))
+    const body = new ReadableStream<Uint8Array<ArrayBuffer>>({
+      pull(controller) {
+        const chunk = pending.shift()
+        if (chunk) {
+          controller.enqueue(chunk)
+        }
+        else {
+          controller.close()
+        }
+      },
+      cancel: cancelled,
+    })
+    return {
+      cancelled,
+      fetch: async () => new Response(body, { status }),
+    }
+  }
+
+  const baseUrl = 'https://api.example'
+  const oversized = [
+    '["',
+    ...Array.from<string>({ length: 20 }).fill('aaaa'),
+    '"]',
+  ]
+
+  it('cancels a JSON body that passes the limit', async () => {
+    const { cancelled, fetch } = chunked(oversized)
+    const error = await createFetcher({ baseUrl, fetch, maxResponseBytes: 10 }).json('/thing').catch(error => error)
+
+    expect(error).toBeInstanceOf(ResponseTooLargeError)
+    expect(error).toMatchObject({ limit: 10, url: 'https://api.example/thing', method: 'GET' })
+    expect(cancelled).toHaveBeenCalledExactlyOnceWith(error)
+  })
+
+  it('reads a body of exactly the limit, counted in bytes', async () => {
+    const text = '["éé"]'
+
+    await expect(createFetcher({ baseUrl, fetch: chunked([text]).fetch, maxResponseBytes: 8 }).json('/thing')).resolves.toMatchObject({
+      data: ['éé'],
+    })
+    await expect(createFetcher({ baseUrl, fetch: chunked([text]).fetch, maxResponseBytes: 7 }).json('/thing')).rejects.toThrow(ResponseTooLargeError)
+  })
+
+  it('has no limit by default', async () => {
+    await expect(createFetcher({ baseUrl, fetch: chunked(oversized).fetch }).json('/thing')).resolves.toMatchObject({
+      data: [
+        'a'.repeat(80),
+      ],
+    })
+  })
+
+  it.each(['json', 'stream'] as const)('keeps the status of an oversized error body from %s()', async (method) => {
+    const { cancelled, fetch } = chunked(oversized, 429)
+
+    await expect(createFetcher({ baseUrl, fetch, maxResponseBytes: 10 })[method]('/thing')).rejects.toMatchObject({ name: 'RateLimitedError', status: 429, body: '' })
+    expect(cancelled).toHaveBeenCalledOnce()
+  })
+
+  it('keeps the headers and an empty body', async () => {
+    const link = '<https://api.example/things?page=2>; rel="next"'
+    const listing = createFetcher({
+      baseUrl,
+      fetch: async () => new Response('[1]', {
+        headers: { link },
+      }),
+      maxResponseBytes: 10,
+    })
+    const empty = createFetcher({
+      baseUrl,
+      fetch: async () => new Response(null, { status: 204 }),
+      maxResponseBytes: 10,
+    })
+
+    await expect(listing.page('/things')).resolves.toMatchObject({
+      data: [1],
+      cursor: { nextUrl: 'https://api.example/things?page=2' },
+    })
+    await expect(empty.json('/thing')).resolves.toMatchObject({ data: undefined })
+  })
+
+  it('does not limit a successful stream', async () => {
+    const streaming = createFetcher({ baseUrl, fetch: chunked(oversized).fetch, maxResponseBytes: 10 })
+
+    await expect(new Response((await streaming.stream('/logs')).body).text()).resolves.toHaveLength(84)
+  })
+
+  it('keeps the caller\'s abort reason when a read is aborted', async () => {
+    const controller = new AbortController()
+    const reason = new Error('no longer needed')
+    const fetcher = createFetcher({
+      baseUrl,
+      maxResponseBytes: 10,
+      fetch: async (_url, init) => new Response(new ReadableStream({
+        start: body => init!.signal!.addEventListener('abort', () => body.error(init!.signal!.reason)),
+      })),
+    })
+    const response = await fetcher.raw('/thing', { signal: controller.signal })
+    controller.abort(reason)
+
+    await expect(response.text()).rejects.toBe(reason)
+  })
+
+  it('covers the bytes that a provider reads itself', async () => {
+    const repo = {
+      forge: 'github',
+      instance: 'github.com',
+      owner: 'acme',
+      name: 'widgets',
+    } as const
+    const release = {
+      forge: 'github',
+      instance: 'github.com',
+      repo,
+      id: '1',
+    } as const
+    const asset = { ...release, release }
+    const provider = () => github({ fetch: chunked(oversized).fetch, maxResponseBytes: 10 })
+
+    await expect(provider().contents.getFile(repo, 'a.txt', { metadata: false })).rejects.toThrow(ResponseTooLargeError)
+    await expect(provider().releases.downloadAsset(asset, { as: 'text' })).rejects.toThrow(ResponseTooLargeError)
+    await expect(new Response(await provider().releases.downloadAsset(asset)).text()).resolves.toHaveLength(84)
+  })
+
+  it('covers the fetchers that exchange app credentials', async () => {
+    const pem = {
+      privateKeyEncoding: { type: 'pkcs8', format: 'pem' },
+      publicKeyEncoding: { type: 'spki', format: 'pem' },
+    } as const
+    const rsa = generateKeyPairSync('rsa', { modulusLength: 2048, ...pem }).privateKey
+    const ed25519 = generateKeyPairSync('ed25519', pem).privateKey
+    const app = { type: 'app', appId: '1', installationId: '2' } as const
+    const url = expect.stringContaining('/app/installations/2/access_tokens')
+
+    await expect(github({
+      auth: { ...app, privateKey: rsa },
+      fetch: chunked(oversized).fetch,
+      maxResponseBytes: 10,
+    }).request('GET', '/thing')).rejects.toMatchObject({ name: 'ResponseTooLargeError', url })
+    await expect(cursorOrigin({
+      auth: { ...app, privateKey: ed25519 },
+      fetch: chunked(oversized).fetch,
+      maxResponseBytes: 10,
+    }).request('GET', '/thing')).rejects.toMatchObject({ name: 'ResponseTooLargeError', url })
+  })
+
+  it('covers the fetcher of a Tangled OAuth session', async () => {
+    const auth = {
+      type: 'oauth',
+      did: 'did:plc:alice',
+      pds: 'https://pds.example.com',
+      fetch: chunked(oversized).fetch,
+    } as const
+    const provider = tangled({ auth, notificationsUrl: 'https://notifications.example.com', maxResponseBytes: 10 })
+
+    await expect(Array.fromAsync(provider.notifications.list())).rejects.toMatchObject({
+      name: 'ResponseTooLargeError',
+      url: expect.stringContaining('https://pds.example.com/xrpc/'),
+    })
+  })
+
+  it('reaches providers created from the environment', async () => {
+    const [entry] = providersFromEnv({ FORGES_GITHUB_TOKEN: 'secret' }, { fetch: chunked(oversized).fetch, maxResponseBytes: 10 })
+
+    await expect(entry!.provider!.request('GET', '/thing')).rejects.toThrow(ResponseTooLargeError)
   })
 })

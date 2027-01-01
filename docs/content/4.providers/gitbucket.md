@@ -193,6 +193,7 @@ GitBucket signs its deliveries like GitHub, with `X-Hub-Signature-256`, so `webh
 | `ci.jobs` | ∅ | ∅ |
 | `ci.getJob` | ∅ | ∅ |
 | `ci.log` | ∅ | ∅ |
+| `ci.rerun` | ∅ | ∅ |
 | `ci.rerunFailed` | ∅ | ∅ |
 | `contents.getFile` | ✅ | ✅ |
 | `contents.tree` | ❌ | ❌ |

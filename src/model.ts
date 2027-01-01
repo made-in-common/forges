@@ -12,7 +12,7 @@
 export type ForgeKind = KnownForgeKind | (string & {})
 
 /** The forges this package ships providers for. */
-export type KnownForgeKind = 'github' | 'gitlab' | 'bitbucket' | 'forgejo' | 'gitea' | 'tangled' | 'gitee' | 'azure-devops' | 'cursor-origin' | 'pushin' | 'cloudflare-artifacts' | 'sourcehut' | 'entire' | 'gitbucket' | 'gitcafe' | 'upstream'
+export type KnownForgeKind = 'github' | 'gitlab' | 'bitbucket' | 'forgejo' | 'gitea' | 'tangled' | 'gitee' | 'azure-devops' | 'cursor-origin' | 'pushin' | 'cloudflare-artifacts' | 'sourcehut' | 'entire' | 'gitbucket' | 'gitcafe' | 'upstream' | 'radicle'
 
 /**
  * Capability flag. Every value other than `false` and `'not_applicable'` means the
@@ -804,6 +804,11 @@ export interface CheckReportInput {
   url?: string
   /** The caller's own id for the check, where the forge stores one. */
   externalId?: string
+  /**
+   * The pull request to report the check on, for Azure DevOps, where a status on the commit doesn't count for the pull
+   * request. The sha must be the head of a push to it. Other forges ignore it.
+   */
+  thread?: ThreadRef
 }
 
 /** A CI run: a workflow run, a pipeline, or a build. */
@@ -1237,6 +1242,7 @@ export type ForgeWarningCode
     | 'discussion_unresolved'
     | 'feed_throttled'
     | 'files_approximate'
+    | 'files_truncated'
     | 'filter_unsupported'
     | 'index_possibly_stale'
     | 'insufficient_scope'

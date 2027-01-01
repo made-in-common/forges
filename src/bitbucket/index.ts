@@ -343,7 +343,20 @@ const BITBUCKET: ProviderDefinition<BitbucketOptions, undefined, true> = {
       if (!sha) {
         throw new ForgeError('Bitbucket did not say which commit it made', context)
       }
-      return toCommit(repo, (await fetcher.json<BitbucketCommitDetail>(`${repoPathOf(repo)}/commit/${sha}`, { signal })).data)
+      // The commit has landed, so a failed read must not reject: the caller would commit again.
+      const { data } = await fetcher.json<BitbucketCommitDetail>(`${repoPathOf(repo)}/commit/${sha}`, { signal }).catch(() => ({
+        data: {
+          hash: sha,
+          message: input.message,
+          author: input.author
+            ? { raw: `${input.author.name} <${input.author.email}>` }
+            : undefined,
+          parents: [
+            { hash: parent },
+          ],
+        },
+      }))
+      return toCommit(repo, data)
     }
 
     /** Bitbucket's source endpoints need an explicit commit or branch, so the main branch stands in. */

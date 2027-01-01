@@ -104,9 +104,15 @@ export interface AzureStatus {
   state: 'notSet' | 'pending' | 'succeeded' | 'failed' | 'error' | 'notApplicable'
   description?: string
   context: { name: string, genre?: string }
+  iterationId?: number
   targetUrl?: string
   creationDate?: string
   updatedDate?: string
+}
+
+export interface AzureIteration {
+  id: number
+  sourceRefCommit?: { commitId: string }
 }
 
 export interface AzurePolicyEvaluation {

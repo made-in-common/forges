@@ -804,6 +804,11 @@ export interface CheckReportInput {
   url?: string
   /** The caller's own id for the check, where the forge stores one. */
   externalId?: string
+  /**
+   * The pull request to report the check on, for Azure DevOps, where a status on the commit doesn't count for the pull
+   * request. The sha must be the head of a push to it. Other forges ignore it.
+   */
+  thread?: ThreadRef
 }
 
 /** A CI run: a workflow run, a pipeline, or a build. */

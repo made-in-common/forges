@@ -7,11 +7,25 @@ import { toDate } from '../utils.ts'
 import { refEvent } from '../webhooks.ts'
 import { FORGE, projectRef, toActor, toPullState, toPullThread, toRepoRef } from './normalise.ts'
 
-const PULL_KINDS: Record<string, EventKind> = {
-  'git.pullrequest.created': 'state_change',
-  'git.pullrequest.merged': 'state_change',
-  'git.pullrequest.updated': 'other',
-  'ms.vss-code.git-pullrequest-comment-event': 'comment',
+/** `merged` reports any merge attempt and `updated` any change, so only the pull request's status tells the outcome. */
+function pullChange(eventType: string, status: AzurePullRequest['status']): Pick<ForgeEventInput, 'kind' | 'action'> {
+  switch (eventType) {
+    case 'git.pullrequest.created':
+      return { kind: 'state_change', action: 'opened' }
+    case 'git.pullrequest.merged':
+      return status === 'completed'
+        ? { kind: 'state_change', action: 'merged' }
+        // Without an action, `completeEvent` would derive `merged` from the event's name.
+        : { kind: 'other', action: 'other' }
+    case 'git.pullrequest.updated':
+      return status === 'abandoned'
+        ? { kind: 'state_change', action: 'closed' }
+        : { kind: 'other' }
+    case 'ms.vss-code.git-pullrequest-comment-event':
+      return { kind: 'comment' }
+    default:
+      return { kind: 'other' }
+  }
 }
 
 export function translateAzureWebhook(instance: string, organization: string, delivery: WebhookDelivery): ForgeEventInput[] {
@@ -46,7 +60,7 @@ export function translateAzureWebhook(instance: string, organization: string, de
     const threadSnapshot = snapshotOfThread({ ...normalised, isDraft: pull.isDraft, labels: pull.labels && normalised.labels })
     const comment = resource.comment as AzureComment | undefined
     const actor = toActor(instance, comment?.author ?? pull.createdBy)
-    const kind = PULL_KINDS[event.eventType] ?? 'other'
+    const { kind, action } = pullChange(event.eventType, pull.status)
     const threadId = /\/threads\/(\d+)\/comments\/\d+$/.exec(comment?._links?.self?.href ?? '')?.[1]
     const commentRef = comment && threadId
       ? {
@@ -69,9 +83,7 @@ export function translateAzureWebhook(instance: string, organization: string, de
       {
         ...base,
         kind,
-        ...event.eventType === 'git.pullrequest.created'
-          ? { action: 'opened' }
-          : {},
+        action,
         ...detail
           ? { detail }
           : {},

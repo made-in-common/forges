@@ -84,6 +84,7 @@ const LEVELS: Record<string, RedeclaredSupport> = {
 
 /** Writes Upstream serves that no recording reaches yet; anonymous providers have none. */
 const UNVERIFIED_WRITES: Record<string, RedeclaredSupport> = {
+  'ci.rerun': 'unverified',
   'checks.rerun': 'unverified',
   'webhooks.redeliver': 'unverified',
   // Only for all notifications: Upstream has no endpoint that marks one repository's read.

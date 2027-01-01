@@ -268,7 +268,7 @@ function credentialCell({ required, credentials }: ForgeRequirements): string {
   const sets = credentials.map(({ fields }) => code(fields)).join(', or ')
   return required.length
     ? `${code(required)}, and ${sets}`
-    : sets
+    : sets || 'None'
 }
 
 function optionalCell({ credentials }: ForgeRequirements): string {
@@ -507,7 +507,12 @@ const TASKS: CredentialTask[] = [
     id: 'checks',
     group: 'Write',
     label: 'Report checks',
-    capabilities: ['checks.report', 'checks.rerun', 'ci.rerunFailed'],
+    capabilities: [
+      'checks.report',
+      'checks.rerun',
+      'ci.rerun',
+      'ci.rerunFailed',
+    ],
   },
   {
     id: 'push',

@@ -151,13 +151,14 @@ const ISSUE_AND_PULL = { issue: true, pull_request: true } as const
 /** Forgejo versions with the Actions runs API, and with run jobs and job logs. */
 const FORGEJO_ACTION_RUNS = '12.0'
 const FORGEJO_ACTION_JOBS = '16.0'
+const FORGEJO_RERUN = '17.0'
 
 /** Gitea versions with runs and their jobs, and with job logs. */
 const GITEA_ACTION_RUNS = '1.25'
 const GITEA_ACTION_LOGS = '1.24'
 
-/** Gitea version with re-running the failed jobs of a run. */
-const GITEA_RERUN_FAILED = '1.26'
+/** Gitea version with re-runs of whole runs and failed jobs. */
+const GITEA_RERUN = '1.26'
 
 /** Gitea version with replies to review comments. */
 const GITEA_REVIEW_REPLIES = '1.27'
@@ -184,6 +185,9 @@ const GITEA_LOCK_REASONS: Record<LockReason, string> = {
 
 /** Timelines send no usable count, so only a full page of an explicit size shows that another follows. */
 const TIMELINE_PAGE_SIZE = 50
+
+/** Label and team ids expire, as Gitea ignores the id of a label that was deleted and recreated, without an error. */
+const IDS_TTL_MS = 600_000
 
 /** Whether `user` has `login`, in any case; `true` when no login is wanted. Forgejo's issue search ignores `created_by` and `assigned_by`. */
 function sameLogin(user: ForgejoUser | null | undefined, login: string | undefined): boolean {
@@ -347,41 +351,45 @@ function setupForgejo({ options, origin, fetcher: baseFetcher, baseUrl }: Provid
     })
   }
 
+  /** Label ids by name. An organisation shares labels with its repositories; a user has none, and its `/orgs` route is a 404. */
   const labelIdsOf = memoBy(async (path: string) => {
     const map = new Map<string, number>()
-    for await (const label of fetcher.items<{ id: number, name: string }>(path, {
-      query: { limit: 50 },
-    })) {
-      map.set(label.name, label.id)
-    }
-    return map
-  })
-
-  /** Labels an organisation shares with its repositories; none for a user, whose `/orgs` route is a 404. */
-  const orgLabelIdsOf = memoBy(async (owner: string) => {
     try {
-      return await labelIdsOf(`/orgs/${encodeURIComponent(owner)}/labels`)
+      for await (const label of fetcher.items<{ id: number, name: string }>(path, {
+        query: { limit: 50 },
+      })) {
+        map.set(label.name, label.id)
+      }
     }
     catch (error) {
-      if (error instanceof NotFoundError) {
-        return new Map<string, number>()
+      if (!(error instanceof NotFoundError) || !path.startsWith('/orgs/')) {
+        throw error
       }
-      throw error
     }
-  })
+    return map
+  }, IDS_TTL_MS)
 
   async function resolveLabels(repo: RepoRef, names: string[]): Promise<number[]> {
-    const map = await labelIdsOf(`${repoPath(repo)}/labels`)
+    const paths = [`${repoPath(repo)}/labels`, `/orgs/${encodeURIComponent(repo.owner)}/labels`] as const
+    const cached = paths.some(path => labelIdsOf.has(path))
+    const map = await labelIdsOf(paths[0])
     const shared = names.some(name => !map.has(name))
-      ? await orgLabelIdsOf(repo.owner)
+      ? await labelIdsOf(paths[1])
       : undefined
-    return names.map((name) => {
+    const ids: number[] = []
+    for (const name of names) {
       const id = map.get(name) ?? shared?.get(name)
       if (id === undefined) {
+        // The label may be newer than a cached list. With both forgotten, the second try reads them and is the last.
+        if (cached) {
+          paths.forEach(path => labelIdsOf.delete(path))
+          return resolveLabels(repo, names)
+        }
         throw new UnsupportedOperationError(`No label named ${name} in ${repo.owner}/${repo.name}`, context)
       }
-      return id
-    })
+      ids.push(id)
+    }
+    return ids
   }
 
   async function notificationPage(listOptions: NotificationListOptions = {}): Promise<Page<Notification>> {
@@ -685,7 +693,10 @@ function setupForgejo({ options, origin, fetcher: baseFetcher, baseUrl }: Provid
     if (isFirstPage(query.cursor) && query.sort && query.sort !== 'relevance') {
       warnings.push({ code: 'sort_unsupported', message: `${profile.forge} searches issues newest first only` })
     }
-    const result = await fetcher.page<ForgejoIssue>('/repos/issues/search', {
+    const path = query.repo
+      ? `${repoPath(query.repo)}/issues`
+      : '/repos/issues/search'
+    const result = await fetcher.page<ForgejoIssue>(path, {
       query: {
         q: query.text,
         type: query.kind === 'pull_request'
@@ -698,7 +709,7 @@ function setupForgejo({ options, origin, fetcher: baseFetcher, baseUrl }: Provid
         created_by: query.author,
         assigned_by: query.assignee,
         since: query.since?.toISOString(),
-        owner: query.repo?.owner ?? query.owner,
+        owner: query.repo ? undefined : query.owner,
         limit: query.perPage,
       },
       cursor: query.cursor,
@@ -783,7 +794,18 @@ function setupForgejo({ options, origin, fetcher: baseFetcher, baseUrl }: Provid
       map.set(team.name.toLowerCase(), team.id)
     }
     return map
-  })
+  }, IDS_TTL_MS)
+
+  /** The id of a team by its slug, read again when a cached list lacks it. */
+  async function teamIdOf(org: string, slug: string): Promise<number | undefined> {
+    const cached = teamIdsOf.has(org)
+    const id = (await teamIdsOf(org)).get(slug.toLowerCase())
+    if (id === undefined && cached) {
+      teamIdsOf.delete(org)
+      return teamIdOf(org, slug)
+    }
+    return id
+  }
 
   /** One page of an Actions listing, read from `key` and continued from `total_count` when no `Link` header is sent. */
   async function actionsPage<T>(path: string, key: 'workflow_runs' | 'jobs', query: Record<string, string | number | undefined>, pageOptions: PageOptions): Promise<FetchResult<T[]>> {
@@ -832,7 +854,12 @@ function setupForgejo({ options, origin, fetcher: baseFetcher, baseUrl }: Provid
       const path = byWorkflow
         ? `${repoPath(repo)}/actions/workflows/${encodeURIComponent(workflow!)}/runs${statuses}`
         : `${repoPath(repo)}/actions/runs${statuses}`
-      const result = await actionsPage<GiteaActionRun>(path, 'workflow_runs', { branch: query.branch, page: 1, limit: query.perPage ?? 50 }, query)
+      const result = await actionsPage<GiteaActionRun>(path, 'workflow_runs', {
+        branch: query.branch,
+        head_sha: query.sha,
+        page: 1,
+        limit: query.perPage ?? 50,
+      }, query)
       return toPage(result, (raw) => {
         const run = toGiteaActionRun(repo, raw)
         return byWorkflow || !workflow || run.name === workflow
@@ -845,6 +872,7 @@ function setupForgejo({ options, origin, fetcher: baseFetcher, baseUrl }: Provid
       ref: query.branch
         ? `refs/heads/${query.branch}`
         : undefined,
+      head_sha: query.sha,
       workflow_id: query.workflow || undefined,
       page: 1,
       limit: query.perPage ?? 50,
@@ -1126,7 +1154,7 @@ function setupForgejo({ options, origin, fetcher: baseFetcher, baseUrl }: Provid
         (raw: ForgejoTeam) => toTeam(origin, teamOrg(org), raw),
       )),
       teamMembersPage: verb(!anonymous, async (team, listOptions = {}) => {
-        const id = team.id ?? (await teamIdsOf(team.org.owner)).get(team.slug.toLowerCase())
+        const id = team.id ?? await teamIdOf(team.org.owner, team.slug)
         if (id === undefined) {
           throw new NotFoundError(`${team.org.owner} has no team named ${team.slug}`, 404, '', context)
         }
@@ -1199,7 +1227,10 @@ function setupForgejo({ options, origin, fetcher: baseFetcher, baseUrl }: Provid
       log: verb(giteaAnonymous
         ? false
         : actions(FORGEJO_ACTION_JOBS, GITEA_ACTION_LOGS), async (ref, options) => (await fetcher.stream(`${repoPath(ref.repo)}/actions/jobs/${encodeURIComponent(ref.id)}/logs`, { signal: options?.signal })).body),
-      rerunFailed: verb(isGitea && released(GITEA_RERUN_FAILED), async (ref, options) => {
+      rerun: verb(actions(FORGEJO_RERUN, GITEA_RERUN), async (ref, options) => {
+        await fetcher.raw(`${repoPath(ref.repo)}/actions/runs/${encodeURIComponent(ref.id)}/rerun`, { method: 'POST', signal: options?.signal })
+      }),
+      rerunFailed: verb(isGitea && released(GITEA_RERUN), async (ref, options) => {
         await fetcher.raw(`${repoPath(ref.repo)}/actions/runs/${encodeURIComponent(ref.id)}/rerun-failed-jobs`, { method: 'POST', signal: options?.signal })
       }),
     },
@@ -1472,11 +1503,22 @@ function setupForgejo({ options, origin, fetcher: baseFetcher, baseUrl }: Provid
             signal: options?.signal,
           })
         }
+        // Forgejo and Gitea apply state first and reject base changes on closed pulls.
+        if (input.state === 'closed' && input.base !== undefined) {
+          await fetcher.raw(threadPath(ref), {
+            method: 'PATCH',
+            json: { base: input.base },
+            signal: options?.signal,
+          })
+        }
         const json = {
           title: input.title,
           body: input.body,
           state: input.state,
           assignees: input.assignees?.map(actorLogin),
+          base: input.state === 'closed'
+            ? undefined
+            : input.base,
           labels: pull ? labels : undefined,
         }
         const { data } = await fetcher.json<ForgejoIssue>(pull

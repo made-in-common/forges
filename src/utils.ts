@@ -196,6 +196,12 @@ export function requireIssueOrPull(ref: ThreadRef, context: ForgeErrorContext, v
   return thread as ResolvedThreadRef & { kind: 'issue' | 'pull_request' }
 }
 
+export function refuseBase(base: string | undefined, context: ForgeErrorContext): void {
+  if (base !== undefined) {
+    throw new UnsupportedOperationError(`${context.forge} cannot change the base branch of a pull request`, context)
+  }
+}
+
 /** The token in `auth`, read again on every call when it is a function. */
 export async function resolveToken(auth: TokenAuth): Promise<string> {
   return typeof auth.token === 'function'
@@ -502,17 +508,20 @@ export function memo<T>(load: () => Promise<T>, ttl?: number): () => Promise<T> 
   }
 }
 
-/** {@link memo} per key. */
-export function memoBy<K, T>(load: (key: K) => Promise<T>): (key: K) => Promise<T> {
+/** {@link memo} per key. `delete` forgets a key, so that the next call loads it again. */
+export function memoBy<K, T>(load: (key: K) => Promise<T>, ttl?: number): ((key: K) => Promise<T>) & Pick<Map<K, T>, 'has' | 'delete'> {
   const cache = new Map<K, () => Promise<T>>()
-  return (key) => {
+  return Object.assign((key: K) => {
     let entry = cache.get(key)
     if (!entry) {
-      entry = memo(() => load(key))
+      entry = memo(() => load(key), ttl)
       cache.set(key, entry)
     }
     return entry()
-  }
+  }, {
+    has: (key: K) => cache.has(key),
+    delete: (key: K) => cache.delete(key),
+  })
 }
 
 /**
@@ -541,4 +550,11 @@ export function syntheticReview(thread: ResolvedThreadRef, id: string, state: Re
 /** A label colour as six hex digits, with the `#` prefix the forge expects. `ededed` when none is given. */
 export function hexColour(colour: string | undefined, prefix: '#' | '' = ''): string {
   return `${prefix}${(colour ?? 'ededed').replace(/^#/, '')}`
+}
+
+/** Whether this runs in a browser page or worker, where CORS applies. */
+export function isBrowser(): boolean {
+  // Cloudflare Workers define `WorkerGlobalScope` too, and may lack `navigator`, which browser workers always have.
+  return 'document' in globalThis
+    || ('WorkerGlobalScope' in globalThis && ![undefined, 'Cloudflare-Workers'].includes(globalThis.navigator?.userAgent))
 }

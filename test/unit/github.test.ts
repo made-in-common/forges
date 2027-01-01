@@ -6,7 +6,7 @@ import type { CheckRef, ThreadRef } from '../../src/model.ts'
 import type { Fixture } from '../utils/fixtures.ts'
 import { generateKeyPairSync } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { describe, expect, expectTypeOf, it, vi } from 'vitest'
+import { afterEach, describe, expect, expectTypeOf, it, vi } from 'vitest'
 import { declaredCapabilities } from '../../src/capabilities.ts'
 import { BranchMovedError, ContentNotTextError, ForbiddenError, InsufficientScopeError, NotFoundError, ReadOnlyError, UnresolvedThreadError, UnsupportedOperationError } from '../../src/errors.ts'
 import { abortable } from '../../src/fetch.ts'
@@ -596,6 +596,39 @@ describe('github thread updates', () => {
     expect(thread.ref.kind).toBe('pull_request')
   })
 
+  it('retargets a pull request in one request', async () => {
+    const { provider, calls } = tokenProvider()
+    await provider.threads.update(pull, { base: 'main' })
+
+    expect(calls.map(call => `${call.method} ${call.url}`)).toEqual(['PATCH https://api.github.com/repos/acme/widgets/pulls/42'])
+    expect(JSON.parse(calls[0]!.body!)).toEqual({ base: 'main' })
+  })
+
+  it.each([
+    [
+      { labels: [] },
+      ['PATCH /repos/acme/widgets/pulls/42', 'PATCH /repos/acme/widgets/issues/42', 'GET /repos/acme/widgets/pulls/42'],
+    ],
+    [
+      { state: 'closed' as const },
+      ['PATCH /repos/acme/widgets/pulls/42', 'PATCH /repos/acme/widgets/pulls/42'],
+    ],
+  ])('changes the base in its own request before %o', async (input, requests) => {
+    const { provider, calls } = tokenProvider()
+    await provider.threads.update(pull, { base: 'main', ...input })
+
+    expect(calls.map(call => `${call.method} ${new URL(call.url).pathname}`)).toEqual(requests)
+    expect(JSON.parse(calls[0]!.body!)).toEqual({ base: 'main' })
+    expect(JSON.parse(calls[1]!.body!)).toEqual(input)
+  })
+
+  it('refuses a base on an issue before editing it', async () => {
+    const { provider, calls } = tokenProvider()
+
+    await expect(provider.threads.update({ ...pull, kind: 'issue' }, { title: 'New', base: 'main' })).rejects.toBeInstanceOf(UnsupportedOperationError)
+    expect(calls).toEqual([])
+  })
+
   it('lists comments since a time when upserting a comment with since', async () => {
     const marked = {
       id: 7,
@@ -1108,6 +1141,42 @@ describe('github repository and thread metadata', () => {
 
     expect(rules).toMatchObject({ branch: 'release/v1', requiredChecks: [], requiredApprovals: 0 })
     expect(calls.map(call => call.url)).not.toContain('https://api.github.com/repos/acme/widgets/branches/release/v1/protection')
+  })
+
+  it('reads no rulesets for a private repository on a plan without them', async () => {
+    const unprotected = {
+      status: 200,
+      body: {
+        name: 'main',
+        commit: {
+          sha: 'a'.repeat(40),
+        },
+        protected: false,
+        protection: {
+          enabled: false,
+          required_status_checks: { enforcement_level: 'off', contexts: [], checks: [] },
+        },
+      },
+    }
+    const { provider } = tokenProvider({
+      'GET https://api.github.com/repos/acme/widgets/branches/main': unprotected,
+      'GET https://api.github.com/repos/acme/widgets/rules/branches/main?per_page=100': {
+        status: 403,
+        body: { message: 'Upgrade to GitHub Pro or make this repository public to enable this feature.', status: '403' },
+      },
+    })
+
+    expect(await provider.repos.branchRules(repo, 'main')).toMatchObject({ requiredChecks: [], requiredApprovals: 0 })
+
+    const { provider: denied } = tokenProvider({
+      'GET https://api.github.com/repos/acme/widgets/branches/main': unprotected,
+      'GET https://api.github.com/repos/acme/widgets/rules/branches/main?per_page=100': {
+        status: 403,
+        body: { message: 'Resource not accessible by integration' },
+      },
+    })
+
+    await expect(denied.repos.branchRules(repo, 'main')).rejects.toBeInstanceOf(InsufficientScopeError)
   })
 
   it('adds collaborators with the permission names GitHub accepts', async () => {
@@ -2547,6 +2616,7 @@ describe('github checks and CI', () => {
       'ci.jobs',
       'ci.getJob',
       'ci.log',
+      'ci.rerun',
       'ci.rerunFailed',
     ] as const
 
@@ -2561,6 +2631,7 @@ describe('github checks and CI', () => {
       'ci.jobs': { actions: 'read' },
       'ci.getJob': { actions: 'read' },
       'ci.log': { actions: 'read' },
+      'ci.rerun': { actions: 'write' },
       'ci.rerunFailed': { actions: 'write' },
     })
   })
@@ -2606,7 +2677,7 @@ describe('github checks and CI', () => {
 
   it('reads the runs of one workflow from its own listing', async () => {
     const { provider, calls } = tokenProvider({
-      'GET https://api.github.com/repos/acme/widgets/actions/workflows/ci.yml/runs?branch=main': {
+      [`GET https://api.github.com/repos/acme/widgets/actions/workflows/ci.yml/runs?branch=main&head_sha=${'a'.repeat(40)}`]: {
         status: 200,
         body: {
           total_count: 1,
@@ -2624,9 +2695,13 @@ describe('github checks and CI', () => {
       },
     })
 
-    const page = await provider.ci.runs(repo, { workflow: 'ci.yml', branch: 'main' }).page()
+    const page = await provider.ci.runs(repo, {
+      workflow: 'ci.yml',
+      branch: 'main',
+      sha: 'a'.repeat(40),
+    }).page()
 
-    expect(calls.map(call => call.url)).toEqual(['https://api.github.com/repos/acme/widgets/actions/workflows/ci.yml/runs?branch=main'])
+    expect(calls.map(call => call.url)).toEqual([`https://api.github.com/repos/acme/widgets/actions/workflows/ci.yml/runs?branch=main&head_sha=${'a'.repeat(40)}`])
     expect(page.items.map(run => [run.ref.id, run.name])).toEqual([
       ['78', 'ci'],
     ])
@@ -2645,6 +2720,33 @@ describe('github checks and CI', () => {
       await expect(provider.ci.runs(repo, { workflow }).page()).rejects.toThrow(TypeError)
     }
     expect(calls).toEqual([])
+  })
+
+  it('refuses a commit that is not a full sha before any request', async () => {
+    const { provider, calls } = tokenProvider()
+
+    for (const sha of [
+      '',
+      'c4a92ff',
+      'main',
+    ]) {
+      await expect(provider.ci.runs(repo, { sha }).page()).rejects.toThrow(TypeError)
+    }
+    expect(calls).toEqual([])
+  })
+
+  it('re-runs every job of a workflow run', async () => {
+    const { provider, calls } = tokenProvider()
+
+    await provider.ci.rerun({
+      forge: 'github',
+      instance: 'github.com',
+      repo,
+      id: '77',
+    })
+
+    expect(calls.map(call => `${call.method} ${call.url}`)).toEqual(['POST https://api.github.com/repos/acme/widgets/actions/runs/77/rerun'])
+    expect(github({}).can('ci.rerun')).toBe(false)
   })
 
   it('re-runs the failed jobs of a workflow run', async () => {
@@ -2720,6 +2822,10 @@ describe('github repositories', () => {
 describe('github contents', () => {
   const sha = '6dcb09b5b57875f334f61aebed695e2e4193db5e'
 
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
   it('reads a text file and falls through to the blob endpoint for a large one', async () => {
     const { provider, calls } = tokenProvider()
 
@@ -2755,6 +2861,51 @@ describe('github contents', () => {
     expect(calls[0]!.authorization).toBe('Bearer t')
   })
 
+  it('ignores `metadata: false` in a browser with a credential', async () => {
+    vi.stubGlobal('document', {})
+    const { provider, calls } = tokenProvider()
+
+    const file = await provider.contents.getFile(repo, 'package.json', { ref: 'main', as: 'text', metadata: false })
+
+    expect(file).toMatchObject({ sha: 'aa1', content: '{"name":"widgets"}\n' })
+    expect(calls.map(call => new URL(call.url).host)).toEqual(['api.github.com'])
+  })
+
+  it('rejects a directory without metadata in a browser with a credential', async () => {
+    vi.stubGlobal('document', {})
+    const { provider } = tokenProvider({
+      'GET https://api.github.com/repos/acme/widgets/contents/docs': { status: 200, body: [] },
+    })
+
+    await expect(provider.contents.getFile(repo, 'docs', { metadata: false })).rejects.toBeInstanceOf(NotFoundError)
+  })
+
+  it('reads a file without metadata from the raw host in an anonymous browser, without a CORS preflight', async () => {
+    vi.stubGlobal('document', {})
+    const { fetch, calls } = fixtureFetch('github', {
+      'GET https://raw.githubusercontent.com/acme/widgets/HEAD/README.md': { status: 200, body: 'hi' },
+    })
+
+    const file = await github({ fetch, userAgent: 'my-app' }).contents.getFile(repo, 'README.md', { as: 'text', metadata: false })
+
+    expect(file.content).toBe('hi')
+    expect([
+      ...calls[0]!.headers.keys(),
+    ]).toEqual([])
+  })
+
+  it('reads a file without metadata from the raw host with the credential on Cloudflare Workers', async () => {
+    vi.stubGlobal('WorkerGlobalScope', class {})
+    vi.stubGlobal('navigator', { userAgent: 'Cloudflare-Workers' })
+    const { provider, calls } = tokenProvider({
+      'GET https://raw.githubusercontent.com/acme/widgets/HEAD/README.md': { status: 200, body: 'hi' },
+    })
+
+    await provider.contents.getFile(repo, 'README.md', { metadata: false })
+
+    expect(calls.map(call => new URL(call.url).host)).toEqual(['raw.githubusercontent.com'])
+  })
+
   it('reads a file without metadata from the contents API on GitHub Enterprise Server', async () => {
     const { fetch, calls } = fixtureFetch('github', {
       'GET https://ghe.example.com/api/v3/repos/acme/widgets/contents/package.json?ref=main': {
@@ -2784,6 +2935,30 @@ describe('github contents', () => {
     const { provider } = tokenProvider()
 
     await expect(provider.contents.getFile(repo, 'assets/large.bin', { as: 'text' })).rejects.toBeInstanceOf(ContentNotTextError)
+  })
+
+  it('rejects a directory or a submodule without reading a blob', async () => {
+    const { provider, calls } = tokenProvider({
+      'GET https://api.github.com/repos/acme/widgets/contents/docs?ref=main': contentsListing('docs/guide.md', 'docs/api/'),
+      'GET https://api.github.com/repos/acme/widgets/contents/vendor/lib?ref=main': {
+        status: 200,
+        body: {
+          type: 'submodule',
+          name: 'lib',
+          path: 'vendor/lib',
+          sha,
+          size: 0,
+        },
+      },
+    })
+
+    const directory = provider.contents.getFile(repo, 'docs', { ref: 'main' })
+    await expect(directory).rejects.toBeInstanceOf(NotFoundError)
+    await expect(directory).rejects.toThrow('docs is a directory, not a file')
+    const submodule = provider.contents.getFile(repo, 'vendor/lib', { ref: 'main' })
+    await expect(submodule).rejects.toBeInstanceOf(NotFoundError)
+    await expect(submodule).rejects.toThrow('vendor/lib is a submodule, not a file')
+    expect(calls.map(call => call.url)).not.toContainEqual(expect.stringContaining('/git/blobs/'))
   })
 
   it('warns when the tree is truncated', async () => {

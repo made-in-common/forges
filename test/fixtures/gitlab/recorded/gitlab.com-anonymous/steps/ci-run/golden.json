@@ -8,27 +8,27 @@
       "owner": "gitlab-org",
       "name": "cli"
     },
-    "id": "3198538964"
+    "id": "3270048509"
   },
-  "name": "merge_request_event",
+  "name": "schedule",
   "state": "success",
   "stateRaw": "success",
-  "number": "21509",
-  "eventRaw": "merge_request_event",
-  "branch": "refs/merge-requests/4751/merge",
-  "sha": "7925853e1668a4375b69d6861644742dab8cbb10",
-  "url": "https://gitlab.com/gitlab-org/cli/-/pipelines/3198538964",
+  "number": "22737",
+  "eventRaw": "schedule",
+  "branch": "main",
+  "sha": "2aa6d7483ba8eff6e4e665fe6c7361f270c46d5c",
+  "url": "https://gitlab.com/gitlab-org/cli/-/pipelines/3270048509",
   "actor": {
     "forge": "gitlab",
     "instance": "gitlab.com",
-    "login": "jeanvdw",
-    "id": "27487407",
-    "name": "Jean van der Walt",
-    "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/27487407/avatar.png?v=1797280420",
-    "url": "https://gitlab.com/jeanvdw",
+    "login": "jay_mccure",
+    "id": "11809982",
+    "name": "Jay McCure",
+    "avatarUrl": "https://gitlab.com/uploads/-/system/user/avatar/11809982/avatar.png?v=1798766003",
+    "url": "https://gitlab.com/jay_mccure",
     "isBotHint": false
   },
-  "createdAt": "<now>",
-  "startedAt": "<now>",
-  "completedAt": "<now>"
+  "createdAt": "2027-01-01T01:13:18.956Z",
+  "startedAt": "2027-01-01T01:13:20.963Z",
+  "completedAt": "2027-01-01T01:24:10.105Z"
 }

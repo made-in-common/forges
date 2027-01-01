@@ -7,6 +7,7 @@ import { CAPABILITY_TABLE } from '../capability-table.ts'
 import { defineForgeProvider } from '../define.ts'
 import { UnsupportedOperationError } from '../errors.ts'
 import { githubDefinition } from '../github/definition.ts'
+import { refuseBase } from '../utils.ts'
 import { labelWrites } from './labels.ts'
 import { commitsPage, threadsPage } from './lists.ts'
 import { mergePull } from './merge.ts'
@@ -51,6 +52,7 @@ const LEVELS: Record<string, RedeclaredSupport> = {
   'ci.jobs': 'not_applicable',
   'ci.getJob': 'not_applicable',
   'ci.log': 'not_applicable',
+  'ci.rerun': 'not_applicable',
   'ci.rerunFailed': 'not_applicable',
   'securityAlerts.list': 'not_applicable',
   'threads.requestReview': 'not_applicable',
@@ -168,9 +170,14 @@ function forGitBucket(spec: GitHubSpec, { fetcher, origin }: GitHubContext): Git
       },
       update: update && {
         ...update,
-        run: (ref, input, options) => input.labels || input.assignees
-          ? Promise.reject(new UnsupportedOperationError('GitBucket edits a pull request\'s title, body and state only; set labels with `setLabels()`', origin))
-          : update.run(ref, input, options),
+        run: async (ref, input, options) => {
+          // GitBucket's API overwrites the head commit with the tip of the new base.
+          refuseBase(input.base, origin)
+          if (input.labels || input.assignees) {
+            throw new UnsupportedOperationError('GitBucket edits a pull request\'s title, body and state only; set labels with `setLabels()`', origin)
+          }
+          return update.run(ref, input, options)
+        },
       },
       merge: merge && {
         ...merge,

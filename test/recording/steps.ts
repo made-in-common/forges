@@ -704,6 +704,8 @@ export const STEPS: Step[] = [
   {
     name: 'owner repos',
     verb: 'repos.byOwner',
+    /** A Radicle repository has delegates, which `user repos` reads, and no owner. */
+    when: provider => provider.forge !== 'radicle',
     run: (provider, manifest) => provider.repos.byOwner(namespaceOf(manifest.repo, manifest.repo.owner), {
       visibility: 'public',
       sort: 'updated',
@@ -777,6 +779,14 @@ export const STEPS: Step[] = [
       ...page,
       branch: need(context.repo?.defaultBranch, 'the default branch'),
       state: 'failure',
+    }).page(),
+  },
+  {
+    name: 'ci runs by commit',
+    verb: 'ci.runs',
+    run: (provider, manifest, context) => provider.ci.runs(manifest.repo, {
+      ...page,
+      sha: need(context.runs?.[0]?.sha, 'a CI run sha'),
     }).page(),
   },
   {
@@ -961,7 +971,13 @@ export const STEPS: Step[] = [
   {
     name: 'search repos',
     verb: 'search.repos',
-    run: (provider, manifest) => provider.search.repos({ text: manifest.repo.name, ...page }).page(),
+    /** Radicle searches display names, and its `name` is an id. */
+    run: (provider, manifest) => provider.search.repos({
+      text: provider.forge === 'radicle'
+        ? 'radicle-job'
+        : manifest.repo.name,
+      ...page,
+    }).page(),
   },
   {
     name: 'search commits',

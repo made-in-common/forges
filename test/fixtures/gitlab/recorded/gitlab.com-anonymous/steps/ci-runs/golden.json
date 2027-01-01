@@ -10,17 +10,17 @@
           "owner": "gitlab-org",
           "name": "cli"
         },
-        "id": "3198538964"
+        "id": "3270048509"
       },
-      "name": "merge_request_event",
+      "name": "schedule",
       "state": "success",
       "stateRaw": "success",
-      "number": "21509",
-      "eventRaw": "merge_request_event",
-      "branch": "refs/merge-requests/4751/merge",
-      "sha": "7925853e1668a4375b69d6861644742dab8cbb10",
-      "url": "https://gitlab.com/gitlab-org/cli/-/pipelines/3198538964",
-      "createdAt": "<now>"
+      "number": "22737",
+      "eventRaw": "schedule",
+      "branch": "main",
+      "sha": "2aa6d7483ba8eff6e4e665fe6c7361f270c46d5c",
+      "url": "https://gitlab.com/gitlab-org/cli/-/pipelines/3270048509",
+      "createdAt": "2027-01-01T01:13:18.956Z"
     },
     {
       "ref": {
@@ -32,17 +32,17 @@
           "owner": "gitlab-org",
           "name": "cli"
         },
-        "id": "3198523785"
+        "id": "3269437065"
       },
       "name": "duo_workflow",
       "state": "success",
       "stateRaw": "success",
-      "number": "21508",
+      "number": "22736",
       "eventRaw": "duo_workflow",
-      "branch": "refs/workloads/89fb9818e85",
-      "sha": "a43e15383fc5b9fb9a1bc1b1b192553192c3198f",
-      "url": "https://gitlab.com/gitlab-org/cli/-/pipelines/3198523785",
-      "createdAt": "<now>"
+      "branch": "refs/workloads/3e390bf74af",
+      "sha": "2aa6d7483ba8eff6e4e665fe6c7361f270c46d5c",
+      "url": "https://gitlab.com/gitlab-org/cli/-/pipelines/3269437065",
+      "createdAt": "2026-12-31T20:08:52.533Z"
     },
     {
       "ref": {
@@ -54,27 +54,27 @@
           "owner": "gitlab-org",
           "name": "cli"
         },
-        "id": "3198523702"
+        "id": "3269268551"
       },
-      "name": "merge_request_event",
+      "name": "duo_workflow",
       "state": "success",
       "stateRaw": "success",
-      "number": "21507",
-      "eventRaw": "merge_request_event",
-      "branch": "refs/merge-requests/4704/merge",
-      "sha": "ae3531e32e8429babf5349745ec3df327866ac46",
-      "url": "https://gitlab.com/gitlab-org/cli/-/pipelines/3198523702",
-      "createdAt": "<now>"
+      "number": "22735",
+      "eventRaw": "duo_workflow",
+      "branch": "refs/workloads/244cd60c1b7",
+      "sha": "2aa6d7483ba8eff6e4e665fe6c7361f270c46d5c",
+      "url": "https://gitlab.com/gitlab-org/cli/-/pipelines/3269268551",
+      "createdAt": "2026-12-31T19:15:13.130Z"
     }
   ],
   "cursor": {
     "nextUrl": "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/pipelines?id=gitlab-org%2Fcli&order_by=id&page=2&per_page=3&sort=desc",
-    "etag": "W/\"fdb80a847b4f36578f7ee2b5ed8198ed\""
+    "etag": "W/\"15c707ca5e434fbb64e04e5998f96a91\""
   },
-  "etag": "W/\"fdb80a847b4f36578f7ee2b5ed8198ed\"",
+  "etag": "W/\"15c707ca5e434fbb64e04e5998f96a91\"",
   "rateLimit": {
     "limit": 500,
-    "remaining": 451,
+    "remaining": 453,
     "resetAt": "<now>",
     "resource": "throttle_unauthenticated_api"
   }

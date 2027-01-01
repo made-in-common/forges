@@ -1077,6 +1077,7 @@ const GITLAB: ProviderDefinition<GitLabOptions, undefined, true> = {
         'users.sponsorable',
         'users.sponsorableMany',
         'threads.hideComment',
+        'ci.rerun',
       ],
       probeVersion: async () => (await fetcher.json<{ version?: string }>('/version')).data.version,
       web,
@@ -1454,7 +1455,7 @@ const GITLAB: ProviderDefinition<GitLabOptions, undefined, true> = {
       },
       ci: {
         runsPage: verb(true, (repo, query = {}) => list(`${projectPath(repo)}/pipelines`, query, (raw: GitLabPipeline) => toPipeline(repo, raw), {
-          query: { ref: query.branch, status: PIPELINE_STATES[query.state ?? 'unknown'] },
+          query: { ref: query.branch, sha: query.sha, status: PIPELINE_STATES[query.state ?? 'unknown'] },
           warnings: query.workflow && isFirstPage(query.cursor)
             ? [
                 { code: 'filter_unsupported', message: 'GitLab pipelines have no workflow to filter by; the workflow filter was ignored' },
@@ -1725,6 +1726,7 @@ const GITLAB: ProviderDefinition<GitLabOptions, undefined, true> = {
             json: {
               title: input.title,
               description: input.body,
+              target_branch: input.base,
               state_event: input.state && STATE_EVENTS[input.state],
               labels: input.labels?.join(','),
               assignee_ids: input.assignees && await Promise.all(input.assignees.map(userId)),

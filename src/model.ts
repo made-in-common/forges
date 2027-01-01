@@ -12,7 +12,7 @@
 export type ForgeKind = KnownForgeKind | (string & {})
 
 /** The forges this package ships providers for. */
-export type KnownForgeKind = 'github' | 'gitlab' | 'bitbucket' | 'forgejo' | 'gitea' | 'tangled' | 'gitee' | 'azure-devops' | 'cursor-origin' | 'pushin' | 'cloudflare-artifacts' | 'sourcehut' | 'entire' | 'gitbucket' | 'gitcafe' | 'upstream'
+export type KnownForgeKind = 'github' | 'gitlab' | 'bitbucket' | 'forgejo' | 'gitea' | 'tangled' | 'gitee' | 'azure-devops' | 'cursor-origin' | 'pushin' | 'cloudflare-artifacts' | 'sourcehut' | 'entire' | 'gitbucket' | 'gitcafe' | 'upstream' | 'radicle'
 
 /**
  * Capability flag. Every value other than `false` and `'not_applicable'` means the
@@ -804,6 +804,11 @@ export interface CheckReportInput {
   url?: string
   /** The caller's own id for the check, where the forge stores one. */
   externalId?: string
+  /**
+   * The pull request to report the check on, for Azure DevOps, where a status on the commit doesn't count for the pull
+   * request. The sha must be the head of a push to it. Other forges ignore it.
+   */
+  thread?: ThreadRef
 }
 
 /** A CI run: a workflow run, a pipeline, or a build. */
@@ -857,6 +862,8 @@ export interface CiJob {
 /** Filters for `ci.runs()`. */
 export interface CiRunQuery extends PageOptions {
   branch?: string
+  /** The full commit sha to match against `CiRun.sha`. */
+  sha?: string
   /** The workflow file from its directory, such as `ci.yml` or `sub/ci.yml`, or a GitHub id. */
   workflow?: string
   /** Normalised state; forges that filter on their own names translate it. */
@@ -1237,6 +1244,7 @@ export type ForgeWarningCode
     | 'discussion_unresolved'
     | 'feed_throttled'
     | 'files_approximate'
+    | 'files_truncated'
     | 'filter_unsupported'
     | 'index_possibly_stale'
     | 'insufficient_scope'
@@ -1923,6 +1931,8 @@ export interface ThreadInput {
 
 /** The fields that `threads.update()` changes. Fields left out stay as they are. */
 export interface ThreadUpdate {
+  /** The new target branch of a pull request. */
+  base?: string
   title?: string
   body?: string
   /** Closes or reopens the thread. To give a reason, use `threads.close()`. */

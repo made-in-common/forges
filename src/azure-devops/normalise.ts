@@ -446,7 +446,6 @@ export function toChangedFile(raw: AzureChange): ChangedFile {
 }
 
 export function toCommit(repo: RepoRef, raw: AzureCommit, files?: ChangedFile[]): Commit {
-  const counts = raw.changeCounts
   return {
     ref: {
       forge: FORGE,
@@ -468,11 +467,6 @@ export function toCommit(repo: RepoRef, raw: AzureCommit, files?: ChangedFile[])
     },
     parents: raw.parents ?? [],
     url: raw.remoteUrl,
-    ...counts
-      ? {
-          stats: { additions: counts.Add ?? 0, deletions: counts.Delete ?? 0 },
-        }
-      : {},
     ...files
       ? { files }
       : {},

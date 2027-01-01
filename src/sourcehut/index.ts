@@ -810,6 +810,11 @@ function setupSourcehut(ctx: ProviderContext<SourcehutOptions, undefined>): Prov
                     { code: 'filter_unsupported' as const, message: 'Sourcehut cannot filter builds by branch or state' },
                   ]
                 : [],
+              ...query.sha
+                ? [
+                    { code: 'filter_unsupported' as const, message: 'Sourcehut cannot filter builds by commit' },
+                  ]
+                : [],
               ...query.workflow
                 ? [
                     { code: 'filter_unsupported' as const, message: 'Sourcehut builds have manifests, not workflows; the workflow filter was ignored' },

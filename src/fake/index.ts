@@ -1418,6 +1418,27 @@ export function fake(options: FakeOptions = {}): FakeProvider {
     return found
   }
 
+  function rerun(ref: CiRunRef, failedOnly: boolean): void {
+    const state = runState(ref)
+    const jobs = failedOnly
+      ? state.jobs.filter(item => item.job.state === 'failure')
+      : state.jobs
+    if (failedOnly && !jobs.length) {
+      return
+    }
+    const pending = { state: 'pending', stateRaw: 'pending', completedAt: undefined } as const
+    for (const item of jobs) {
+      item.job = {
+        ...item.job,
+        ...pending,
+      }
+    }
+    state.run = {
+      ...state.run,
+      ...pending,
+    }
+  }
+
   const REVIEW_STATES: Record<ReviewEvent, ReviewState> = { approve: 'approved', request_changes: 'changes_requested', comment: 'commented' }
 
   function createReview(by: string, ref: ThreadRef, input: ReviewInput): Review {
@@ -1906,7 +1927,13 @@ export function fake(options: FakeOptions = {}): FakeProvider {
         }),
         update: perKind(kinds('threads.update', WRITABLE), async (ref, input) => {
           const thread = threadState(ref).thread
-          if (input.title !== undefined || input.body !== undefined) {
+          if (input.base !== undefined && (thread.state !== 'open' || input.base === thread.branches?.head.ref)) {
+            throw new ForgeApiError(`Cannot change the base of ${slugOf(ref.repo)}#${ref.number} to ${input.base}`, 422, '', origin)
+          }
+          if (input.title !== undefined || input.body !== undefined || input.base !== undefined) {
+            if (input.base !== undefined && thread.branches) {
+              thread.branches.base = { ref: input.base }
+            }
             thread.title = input.title ?? thread.title
             thread.body = input.body ?? thread.body
             record(by, ref, 'other', 'edited', 'edited the thread')
@@ -2296,7 +2323,7 @@ export function fake(options: FakeOptions = {}): FakeProvider {
           repoState(repo).runs
             .filter(item => !query.workflow || item.workflow === query.workflow)
             .map(item => item.run)
-            .filter(run => (!query.branch || run.branch === query.branch) && (!query.state || run.state === query.state))
+            .filter(run => (!query.sha || run.sha === query.sha) && (!query.branch || run.branch === query.branch) && (!query.state || run.state === query.state))
             .toReversed(),
           query,
         )),
@@ -2309,26 +2336,8 @@ export function fake(options: FakeOptions = {}): FakeProvider {
           }
           return new Blob([job.log]).stream()
         }),
-        rerunFailed: verb(support('ci.rerunFailed', true), async (ref) => {
-          const state = runState(ref)
-          const failed = state.jobs.filter(item => item.job.state === 'failure')
-          for (const item of failed) {
-            item.job = {
-              ...item.job,
-              state: 'pending',
-              stateRaw: 'pending',
-              completedAt: undefined,
-            }
-          }
-          if (failed.length) {
-            state.run = {
-              ...state.run,
-              state: 'pending',
-              stateRaw: 'pending',
-              completedAt: undefined,
-            }
-          }
-        }),
+        rerun: verb(support('ci.rerun', true), async ref => rerun(ref, false)),
+        rerunFailed: verb(support('ci.rerunFailed', true), async ref => rerun(ref, true)),
       },
       releases: {
         listPage: verb(support('releases.list', true), async (repo, listOptions = {}) => pageOf(repoState(repo).releases.toReversed(), listOptions)),

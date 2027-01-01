@@ -161,7 +161,9 @@ GitHub doesn't support replies to replies, so when you pass a reply to `replyToR
 
 ## Checks
 
-What `checks.report()` writes depends on your credential. With the credential of an app installation, it writes a check run, and with any other credential it writes a commit status. `checks.rerun()` re-requests a check run, so it can't re-run a commit status. Only the app that created a check run can re-request it, so for a check run that GitHub Actions created, `checks.rerun()` re-runs its job instead, which needs the `actions: write` permission on a GitHub App. A check run that another app created is rejected with a `ForbiddenError` whose `reason` is `not_owner`. Such a check run has `run`, the workflow run that it's a job of, so you can re-run every failed job of that run with `ci.rerunFailed(check.run)`.
+What `checks.report()` writes depends on your credential. With the credential of an app installation, it writes a check run, and with any other credential it writes a commit status. `checks.rerun()` re-requests a check run, so it can't re-run a commit status. Only the app that created a check run can re-request it, so for a check run that GitHub Actions created, `checks.rerun()` re-runs its job instead, which needs the `actions: write` permission on a GitHub App. A check run that another app created is rejected with a `ForbiddenError` whose `reason` is `not_owner`. Such a check run has `run`, the workflow run that it's a job of, so you can re-run every failed job of that run with `ci.rerunFailed(check.run)`. Use `ci.rerun(check.run)` to run every job again, including jobs that passed.
+
+`ci.runs(repo, { sha })` lists runs for one commit. You can combine it with `branch`, `state` or `workflow`.
 
 `ci.runs(repo, { workflow })` lists runs by file name, like `ci.yml`, or by numeric id. An unknown workflow rejects with `NotFoundError`.
 
@@ -181,7 +183,7 @@ With `kind: 'advisory'`, `securityAlerts.list()` lists the security advisories o
 
 Files over 1 MB are read through the Git blobs API, so the result of `contents.getFile()` has `encoding: 'none'` for them. When GitHub truncates a large tree, `contents.tree()` adds a `tree_truncated` warning to the result.
 
-On github.com, `contents.getFile()` with `metadata: false` reads the file from `raw.githubusercontent.com`, whose requests don't count towards the REST API rate limit. The result has no `sha` or `url`. That host caches a file for up to five minutes, so a read of a branch can lag behind a push to it. A commit sha as `ref` avoids that. It responds with 404 to a revoked or expired token too, so the read rejects with a `NotFoundError` rather than a `TokenRevokedError`. On GitHub Enterprise Server and `ghe.com`, `metadata: false` has no effect.
+On github.com, `contents.getFile()` with `metadata: false` reads the file from `raw.githubusercontent.com`, whose requests don't count towards the REST API rate limit. The result has no `sha` or `url`. That host caches a file for up to five minutes, so a read of a branch can lag behind a push to it. A commit sha as `ref` avoids that. It responds with 404 to a revoked or expired token too, so the read rejects with a `NotFoundError` rather than a `TokenRevokedError`. On GitHub Enterprise Server and `ghe.com`, `metadata: false` has no effect. The same goes for a provider with a credential in a browser, because `raw.githubusercontent.com` refuses the CORS preflight that the credential triggers.
 
 ## Comparisons
 
@@ -432,6 +434,7 @@ An organisation defines its issue types, and its repositories inherit them. `rep
 | `ci.jobs` | ✅ | ✅ | ✅ | ❌ | ✅ |
 | `ci.getJob` | ✅ | ✅ | ✅ | ❌ | ✅ |
 | `ci.log` | ✅ | ✅ | ✅ | ❌ | ❌ |
+| `ci.rerun` | ✅ | ✅ | ✅ | ❌ | ❌ |
 | `ci.rerunFailed` | ✅ | ✅ | ✅ | ❌ | ❌ |
 | `contents.getFile` | ✅ | ✅ | ✅ | ❌ | ✅ |
 | `contents.tree` | ✅ | ✅ | ✅ | ❌ | ✅ |

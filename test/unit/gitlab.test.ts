@@ -952,12 +952,16 @@ describe('gitlab merge methods', () => {
 
   it('warns that pipelines have no workflow to filter by', async () => {
     const { instance, calls } = provider({
-      [`GET ${P}/pipelines?ref=main`]: { status: 200, body: [] },
+      [`GET ${P}/pipelines?ref=main&sha=${'a'.repeat(40)}`]: { status: 200, body: [] },
     })
 
-    const page = await instance.ci.runs(repo, { branch: 'main', workflow: 'ci.yml' }).page()
+    const page = await instance.ci.runs(repo, {
+      branch: 'main',
+      sha: 'a'.repeat(40),
+      workflow: 'ci.yml',
+    }).page()
 
-    expect(calls.map(call => call.url)).toEqual([`${P}/pipelines?ref=main`])
+    expect(calls.map(call => call.url)).toEqual([`${P}/pipelines?ref=main&sha=${'a'.repeat(40)}`])
     expect(page.warnings?.map(warning => warning.code)).toEqual(['filter_unsupported'])
   })
 
@@ -1594,6 +1598,7 @@ describe('gitlab thread updates', () => {
   it('reopens, relabels and reassigns a merge request in one request', async () => {
     const { instance, calls } = provider()
     await instance.threads.update(mr, {
+      base: 'main',
       title: 'Retry uploads',
       state: 'open',
       labels: ['bug', 'ui'],
@@ -1610,11 +1615,28 @@ describe('gitlab thread updates', () => {
 
     expect(calls.map(call => `${call.method} ${call.url}`)).toEqual([`PUT ${P}/merge_requests/23`])
     expect(JSON.parse(calls[0]!.body!)).toEqual({
+      target_branch: 'main',
       title: 'Retry uploads',
       state_event: 'reopen',
       labels: 'bug,ui',
       assignee_ids: [42],
     })
+  })
+
+  it('rejects when GitLab leaves the target branch as it was', async () => {
+    const { instance } = provider({
+      [`PUT ${P}/merge_requests/23`]: {
+        status: 200,
+        body: {
+          iid: 23,
+          state: 'merged',
+          source_branch: 'topic',
+          target_branch: 'parent',
+        },
+      },
+    })
+
+    await expect(instance.threads.update(mr, { base: 'main' })).rejects.toThrow('left the base branch at parent')
   })
 
   it('clears labels and assignees with an empty string and an empty list', async () => {

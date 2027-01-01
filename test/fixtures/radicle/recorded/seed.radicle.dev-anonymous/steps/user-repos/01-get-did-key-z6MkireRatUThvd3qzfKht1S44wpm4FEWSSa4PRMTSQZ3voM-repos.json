@@ -1,0 +1,157 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://seed.radicle.dev/api/v1/delegates/did:key:z6MkireRatUThvd3qzfKht1S44wpm4FEWSSa4PRMTSQZ3voM/repos?show=all&page=0&perPage=3"
+  },
+  "response": {
+    "status": 200,
+    "headers": {},
+    "body": [
+      {
+        "payloads": {
+          "xyz.radicle.project": {
+            "data": {
+              "defaultBranch": "main",
+              "description": "Git libraries for Radicle",
+              "name": "radicle-git"
+            },
+            "meta": {
+              "head": "132b8d173584e3e8601b3e338985b9f1a0cf0d1a",
+              "issues": {
+                "open": 1,
+                "closed": 2
+              },
+              "patches": {
+                "open": 2,
+                "draft": 0,
+                "archived": 0,
+                "merged": 17
+              },
+              "releases": 0
+            }
+          }
+        },
+        "delegates": [
+          {
+            "id": "did:key:z6MkireRatUThvd3qzfKht1S44wpm4FEWSSa4PRMTSQZ3voM",
+            "alias": "fintohaps"
+          },
+          {
+            "id": "did:key:z6MkkPvBfjP4bQmco5Dm7UGsX2ruDBieEHi8n9DVJWX5sTEz",
+            "alias": "lorenz"
+          }
+        ],
+        "threshold": 1,
+        "visibility": {
+          "type": "public"
+        },
+        "rid": "rad:z6cFWeWpnZNHh9rUW8phgA3b5yGt",
+        "seeding": 20,
+        "refs": {
+          "tags": {},
+          "refs": {
+            "refs/heads/main": "132b8d173584e3e8601b3e338985b9f1a0cf0d1a"
+          }
+        }
+      },
+      {
+        "payloads": {
+          "xyz.radicle.project": {
+            "data": {
+              "defaultBranch": "main",
+              "description": "Radicle Infrastructure as Code (NixOS, OpenTofu, …)",
+              "name": "radicle-infra"
+            },
+            "meta": {
+              "head": "0d1302b5f05d5ccf6d162e6dd2b9270087a34378",
+              "issues": {
+                "open": 0,
+                "closed": 0
+              },
+              "patches": {
+                "open": 1,
+                "draft": 1,
+                "archived": 3,
+                "merged": 8
+              },
+              "releases": 0
+            }
+          }
+        },
+        "delegates": [
+          {
+            "id": "did:key:z6MkkPvBfjP4bQmco5Dm7UGsX2ruDBieEHi8n9DVJWX5sTEz",
+            "alias": "lorenz"
+          },
+          {
+            "id": "did:key:z6MkireRatUThvd3qzfKht1S44wpm4FEWSSa4PRMTSQZ3voM",
+            "alias": "fintohaps"
+          }
+        ],
+        "threshold": 1,
+        "visibility": {
+          "type": "public"
+        },
+        "rid": "rad:z254T5p17bdFPmzfDojsdjo4HjpoZ",
+        "seeding": 44,
+        "refs": {
+          "tags": {},
+          "refs": {
+            "refs/heads/main": "0d1302b5f05d5ccf6d162e6dd2b9270087a34378"
+          }
+        }
+      },
+      {
+        "payloads": {
+          "xyz.radicle.project": {
+            "data": {
+              "defaultBranch": "main",
+              "description": "Information and coordination regarding Radicle's participation in Google Summer of Code",
+              "name": "radicle-gsoc"
+            },
+            "meta": {
+              "head": "ee5b60b185635e2fab205288d3ba519550b51229",
+              "issues": {
+                "open": 0,
+                "closed": 0
+              },
+              "patches": {
+                "open": 1,
+                "draft": 0,
+                "archived": 0,
+                "merged": 0
+              },
+              "releases": 0
+            }
+          }
+        },
+        "delegates": [
+          {
+            "id": "did:key:z6MkireRatUThvd3qzfKht1S44wpm4FEWSSa4PRMTSQZ3voM",
+            "alias": "fintohaps"
+          },
+          {
+            "id": "did:key:z6MkkPvBfjP4bQmco5Dm7UGsX2ruDBieEHi8n9DVJWX5sTEz",
+            "alias": "lorenz"
+          },
+          {
+            "id": "did:key:z6MkwGoyYxt6A2VE3fvZyH2rgiWdsXHBeV7jm7GSByS2aagA",
+            "alias": "ade"
+          }
+        ],
+        "threshold": 1,
+        "visibility": {
+          "type": "public"
+        },
+        "rid": "rad:z34pjG7yEuR1m3MGkmQCFQa3mqD1u",
+        "seeding": 18,
+        "refs": {
+          "tags": {},
+          "refs": {
+            "refs/heads/main": "ee5b60b185635e2fab205288d3ba519550b51229"
+          }
+        }
+      }
+    ]
+  }
+}

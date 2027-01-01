@@ -154,7 +154,7 @@ import { perKind, supportOnly, verb } from '../define.ts'
 import { AuthenticationRequiredError, BranchMovedError, ForbiddenError, ForgeApiError, ForgeError, ForgeTimeoutError, InsufficientScopeError, MergeBlockedError, MergeConflictError, NotFoundError, RateLimitedError, ReadOnlyError, soleMergeMethod, toMergeError, UnsupportedOperationError } from '../errors.ts'
 import { anySignal, sleep } from '../fetch.ts'
 import { isNamespaceRef, isResolvedThread, reactionContent } from '../model.ts'
-import { actorLogin, createListing, degradesToWarning, forgeIterable, getManyConcurrently, hostOf, isFirstPage, iteratePages, mapConcurrent, memo, milestoneId, phased, rateLimitPart, requireIssueOrPull, requireThread, resolveToken, summariseChecks, teamOrg, toDate, toPage, toWarning, versionAtLeast } from '../utils.ts'
+import { actorLogin, createListing, degradesToWarning, forgeIterable, getManyConcurrently, hostOf, isBrowser, isFirstPage, iteratePages, mapConcurrent, memo, milestoneId, phased, rateLimitPart, requireIssueOrPull, requireThread, resolveToken, summariseChecks, teamOrg, toDate, toPage, toWarning, versionAtLeast } from '../utils.ts'
 import { nativeEventsFor } from '../webhooks.ts'
 import { createAppCredentials, createAuthHeaders, tokenKindOf } from './auth.ts'
 import { createGraphQLClient, graphqlError, graphqlOperations, graphqlUrl } from './graphql-client.ts'
@@ -1966,10 +1966,16 @@ function setupGitHub(ctx: GitHubContext, profile: GitHubProfile): GitHubSpec {
     }
   }
 
-  /** github.com serves file bytes from a CDN outside the REST API rate limit. */
-  const rawFetcher = host === 'api.github.com'
+  /**
+   * github.com serves file bytes from a CDN outside the REST API rate limit. It refuses every CORS preflight,
+   * so a browser can only use it without a credential or custom headers.
+   */
+  const rawFetcher = host === 'api.github.com' && (anonymous || !isBrowser())
     ? createFetcher({
         baseUrl: 'https://raw.githubusercontent.com',
+        headers: isBrowser()
+          ? {}
+          : ctx.headers,
         authHeaders: createAuthHeaders(options.auth, credentials),
       })
     : undefined
@@ -1981,10 +1987,16 @@ function setupGitHub(ctx: GitHubContext, profile: GitHubProfile): GitHubSpec {
       const bytes = new Uint8Array(await response.arrayBuffer())
       return toFileContent(bytes, { path, size: bytes.byteLength }, fileOptions, context)
     }
-    const { data } = await fetcher.json<GitHubContentFile>(`${repoPath(repo)}/contents/${encoded}`, {
+    const { data } = await fetcher.json<GitHubContentFile | GitHubContentFile[]>(`${repoPath(repo)}/contents/${encoded}`, {
       query: { ref: fileOptions.ref },
       signal: fileOptions.signal,
     })
+    // The contents API lists a directory, and answers a submodule with its commit, which has no blob to read.
+    if (Array.isArray(data) || data.type === 'submodule') {
+      throw new NotFoundError(`${path} is a ${Array.isArray(data)
+        ? 'directory'
+        : 'submodule'}, not a file`, 404, '', context)
+    }
     const file = {
       path: data.path,
       sha: data.sha,
@@ -2494,6 +2506,7 @@ function setupGitHub(ctx: GitHubContext, profile: GitHubProfile): GitHubSpec {
     const result = await fetcher.page<GitHubWorkflowRun>(path, {
       query: {
         branch: query.branch,
+        head_sha: query.sha,
         status: query.state === 'pending'
           ? 'in_progress'
           : query.state === 'success'
@@ -2570,6 +2583,9 @@ function setupGitHub(ctx: GitHubContext, profile: GitHubProfile): GitHubSpec {
       })),
       getJob: verb(true, getJob),
       log: verb(!anonymous, async (ref, options) => (await fetcher.stream(`${repoPath(ref.repo)}/actions/jobs/${encodeURIComponent(ref.id)}/logs`, { signal: options?.signal })).body),
+      rerun: verb(true, async (ref, options) => {
+        await fetcher.raw(`${repoPath(ref.repo)}/actions/runs/${encodeURIComponent(ref.id)}/rerun`, { method: 'POST', signal: options?.signal })
+      }),
       rerunFailed: verb(true, async (ref, options) => {
         await fetcher.raw(`${repoPath(ref.repo)}/actions/runs/${encodeURIComponent(ref.id)}/rerun-failed-jobs`, { method: 'POST', signal: options?.signal })
       }),
@@ -2799,7 +2815,13 @@ function setupGitHub(ctx: GitHubContext, profile: GitHubProfile): GitHubSpec {
           Array.fromAsync(fetcher.items<GitHubBranchRule>(`${repoPath(repo)}/rules/${branchPath}`, {
             query: { per_page: 100 },
             signal: options?.signal,
-          })),
+          })).catch((error: unknown) => {
+            // A private repository on a plan without rulesets can't have any, and GitHub refuses to list them.
+            if (error instanceof ForgeApiError && error.status === 403 && /make this repository public to enable this feature/i.test(error.body)) {
+              return []
+            }
+            throw error
+          }),
         ])
         const warnings: ForgeWarning[] = []
         let protection: GitHubBranchProtection | undefined
@@ -3053,7 +3075,7 @@ function setupGitHub(ctx: GitHubContext, profile: GitHubProfile): GitHubSpec {
         })
         return toThread(ref, { ...pull, labels: issue.labels, assignees: issue.assignees })
       }),
-      /** The pulls endpoint takes no labels or assignees, so a pull request with them is edited as an issue. */
+      /** Only the issues endpoint takes labels and assignees, and only the pulls endpoint takes a base. */
       update: perKind({ issue: true, pull_request: true, discussion: true }, async (thread, input, options) => {
         const ref = requireThread(thread, context)
         if (ref.kind === 'discussion') {
@@ -3069,14 +3091,27 @@ function setupGitHub(ctx: GitHubContext, profile: GitHubProfile): GitHubSpec {
           return (await import('./graphql.ts')).toDiscussionThread(ref, data.updateDiscussion.discussion)
         }
         const target = requireIssueOrPull(ref, context, 'update')
+        const viaIssue = target.kind === 'pull_request' && Boolean(input.labels || input.assignees)
+        // GitHub refuses a new base in the request that closes the pull request.
+        const baseFirst = input.base !== undefined && (viaIssue || input.state === 'closed')
+        if (baseFirst) {
+          await fetcher.raw(threadPath(target), {
+            method: 'PATCH',
+            json: { base: input.base },
+            signal: options?.signal,
+          })
+        }
         const json = {
           title: input.title,
           body: input.body,
           state: input.state,
           labels: input.labels,
           assignees: input.assignees?.map(actorLogin),
+          base: baseFirst
+            ? undefined
+            : input.base,
         }
-        if (target.kind === 'pull_request' && (input.labels || input.assignees)) {
+        if (viaIssue) {
           await issuePatch(target, json, 'update', options?.signal)
           return toThread(target, (await fetcher.json<GitHubIssue>(threadPath(target), { signal: options?.signal })).data)
         }
@@ -3311,6 +3346,7 @@ export function githubDefinition(profile: GitHubProfile): ProviderDefinition<Git
         fetch: options.fetch,
         timeout: options.timeout,
         maxRetryWait: options.maxRetryWait,
+        maxResponseBytes: options.maxResponseBytes,
         onRetry: options.onRetry,
         onRateLimit: options.onRateLimit,
         headers,

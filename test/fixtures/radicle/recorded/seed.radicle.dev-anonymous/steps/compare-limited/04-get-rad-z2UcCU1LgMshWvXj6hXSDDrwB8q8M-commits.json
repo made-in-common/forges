@@ -1,0 +1,97 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://seed.radicle.dev/api/v1/repos/rad:z2UcCU1LgMshWvXj6hXSDDrwB8q8M/commits?parent=0c0d4877593198faa22336a623adfe2b32d84ed1&page=0&perPage=5"
+  },
+  "response": {
+    "status": 200,
+    "headers": {},
+    "body": [
+      {
+        "id": "0c0d4877593198faa22336a623adfe2b32d84ed1",
+        "author": {
+          "name": "Lars Wirzenius",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "chore: update CHANGELOG for release",
+        "description": "",
+        "parents": [
+          "3c3a46c42b92adb51703850f1c56e519b7e66c03"
+        ],
+        "committer": {
+          "name": "Lars Wirzenius",
+          "email": "redacted@example.invalid",
+          "time": 1797583033
+        }
+      },
+      {
+        "id": "3c3a46c42b92adb51703850f1c56e519b7e66c03",
+        "author": {
+          "name": "Lars Wirzenius",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "chore: add Lars and Richard as crate owners on crates.io",
+        "description": "",
+        "parents": [
+          "2e6c3150b7c5e22663285ee81f0ee1d66726bc2a"
+        ],
+        "committer": {
+          "name": "Lars Wirzenius",
+          "email": "redacted@example.invalid",
+          "time": 1797416179
+        }
+      },
+      {
+        "id": "2e6c3150b7c5e22663285ee81f0ee1d66726bc2a",
+        "author": {
+          "name": "Rūdolfs Ošiņš",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "feat: keep the listing of job references between lookups",
+        "description": "Once the index knows every job, listing the job references takes most\nof a lookup, about 115 ms of 170 ms on heartwood. An application that\nlearns from its node when job references change only needs to list\nthem again then.",
+        "parents": [
+          "4f2d2c6f15b9493baeea14bc30df636549c4ae25"
+        ],
+        "committer": {
+          "name": "Rūdolfs Ošiņš",
+          "email": "redacted@example.invalid",
+          "time": 1797251126
+        }
+      },
+      {
+        "id": "4f2d2c6f15b9493baeea14bc30df636549c4ae25",
+        "author": {
+          "name": "Rūdolfs Ošiņš",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "feat(rad-job): find the job of a commit through the index",
+        "description": "So that `rad-job` does not evaluate every job of the repository. It\nkeeps no index, since each invocation does a single lookup.",
+        "parents": [
+          "3490f3ff11854b170fad38882e69feaf9213dc9b"
+        ],
+        "committer": {
+          "name": "Rūdolfs Ošiņš",
+          "email": "redacted@example.invalid",
+          "time": 1797251126
+        }
+      },
+      {
+        "id": "3490f3ff11854b170fad38882e69feaf9213dc9b",
+        "author": {
+          "name": "Rūdolfs Ošiņš",
+          "email": "redacted@example.invalid"
+        },
+        "summary": "feat: add an index of jobs by commit",
+        "description": "Finding the jobs of one commit evaluated every job of the repository,\nwhich gets slow on repositories that run CI on every commit.\n\nEvery lookup checks the job refs against the index, because most jobs\narrive by fetch, which does not go through this crate. Applications keep\nthe index themselves, so that the crate does not depend on SQLite.",
+        "parents": [
+          "29a277945e6e4bd067fff0b3bd6ee7f1e2a4acf9"
+        ],
+        "committer": {
+          "name": "Rūdolfs Ošiņš",
+          "email": "redacted@example.invalid",
+          "time": 1797245046
+        }
+      }
+    ]
+  }
+}

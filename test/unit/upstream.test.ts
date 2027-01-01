@@ -2,6 +2,7 @@ import type { FetchLike } from '../../src/fetch.ts'
 import type { WebhookDelivery } from '../../src/index.ts'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { declaredCapabilities } from '../../src/capabilities.ts'
 import { UnsupportedOperationError } from '../../src/errors.ts'
 import { upstream } from '../../src/upstream/index.ts'
 import { upstream as upstreamWeb } from '../../src/web/index.ts'
@@ -64,6 +65,15 @@ describe('upstream', () => {
     expect(forge.baseUrl).toBe('https://api.upstream.codes/api/v3')
     expect(forge.instance).toBe('upstream.codes')
     expect(forge.urlFor({ repo })).toBe('https://upstream.codes/coline/onset')
+  })
+
+  it('marks rerunning a workflow as unverified with a token', async () => {
+    const { forge, calls } = server()
+
+    expect(declaredCapabilities(forge).ci.rerun).toBe('unverified')
+    expect(upstream().support('ci.rerun')).toBe(false)
+    await forge.ci.rerun({ ...origin, repo, id: '7' })
+    expect(calls).toEqual(['https://upstream.codes/api/v3/repos/coline/onset/actions/runs/7/rerun'])
   })
 
   it('rejects what Upstream lacks without a request', async () => {

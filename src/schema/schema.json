@@ -225,6 +225,31 @@
         "description": "The bytes, as `application/octet-stream`."
       }
     },
+    "ci.rerun": {
+      "summary": "Re-runs every job of a finished CI run. Forges reject a run that is still going. A repeat can start another attempt.",
+      "write": true,
+      "account": false,
+      "params": [
+        {
+          "name": "ref",
+          "optional": false,
+          "schema": {
+            "$ref": "#/components/schemas/CiRunRef"
+          }
+        },
+        {
+          "name": "options",
+          "optional": true,
+          "options": true,
+          "schema": {
+            "$ref": "#/components/schemas/BaseOptions"
+          }
+        }
+      ],
+      "result": {
+        "type": "null"
+      }
+    },
     "ci.rerunFailed": {
       "summary": "Re-runs the jobs of a CI run that failed, and the jobs that depend on them. A repeat can start another attempt.",
       "write": true,
@@ -6834,6 +6859,10 @@
               "$ref": "#/components/schemas/Support",
               "description": "Support for `ci.log()`. `false` where job logs are not reachable over the API."
             },
+            "rerun": {
+              "$ref": "#/components/schemas/Support",
+              "description": "Support for `ci.rerun()`."
+            },
             "rerunFailed": {
               "$ref": "#/components/schemas/Support",
               "description": "Support for `ci.rerunFailed()`."
@@ -6845,6 +6874,7 @@
             "jobs",
             "getJob",
             "log",
+            "rerun",
             "rerunFailed"
           ]
         },

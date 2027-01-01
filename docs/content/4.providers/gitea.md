@@ -68,7 +68,7 @@ Because Gitea and Forgejo share an implementation, the following sections of the
 
 `checks.list()` reads commit statuses, and `checks.report()` writes them.
 
-The `ci` methods read Gitea Actions. Runs and their jobs need Gitea 1.25 or later, job logs need Gitea 1.24, and `ci.rerunFailed()` needs Gitea 1.26. gitea.com runs a recent build, so they work there out of the box. For a self-hosted instance, pass `instanceVersion` or call `refreshCapabilities()` first.
+The `ci` methods read Gitea Actions. Runs and their jobs need Gitea 1.25 or later, job logs need Gitea 1.24, and both `ci.rerun()` and `ci.rerunFailed()` need Gitea 1.26. gitea.com runs a recent build, so they work there out of the box. For a self-hosted instance, pass `instanceVersion` or call `refreshCapabilities()` first.
 
 Gitea 1.27 lists runs for one workflow directly. An unknown workflow gets you `NotFoundError`. Forgejo just shrugs and returns an empty page.
 
@@ -206,6 +206,7 @@ A label delivery doesn't say which labels were added or removed. When the set of
 | `ci.jobs` | ✅ | ✅ |
 | `ci.getJob` | ✅ | unverified |
 | `ci.log` | ✅ | ❌ |
+| `ci.rerun` | ✅ | ❌ |
 | `ci.rerunFailed` | ✅ | ❌ |
 | `contents.getFile` | ✅ | ✅ |
 | `contents.tree` | ✅ | ✅ |

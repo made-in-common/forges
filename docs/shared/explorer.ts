@@ -1217,6 +1217,11 @@ export const EXPLORER_OPERATIONS: ExplorerOperation[] = [
     fields: fields('runId'),
     args: ({ origin, value }) => `{ ${origin}, repo, run: { ${origin}, repo, id: ${value('runId')} }, id: '1' }`,
   }),
+  operation('ci.rerun', {
+    fields: fields('runId'),
+    args: repoChild('repo', 'runId'),
+    run: (p, input, { origin, repo }) => p.ci.rerun({ ...origin, repo, id: input.runId }),
+  }),
   operation('ci.rerunFailed', {
     fields: fields('runId'),
     args: repoChild('repo', 'runId'),

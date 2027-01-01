@@ -138,6 +138,8 @@ const FORBIDDEN_PATTERNS: Array<[ForbiddenReason, RegExp]> = [
   ['sso_required', /SAML|single sign[- ]on|\bSSO\b|must be granted .* organization/i],
   ['resource_protected', /archived|read[- ]only|protected branch|repository has been disabled|is disabled/i],
   ['unknown', /contributor list is too large[^".]*/i],
+  // GitHub refuses to re-run a run that is unfinished or too old.
+  ['unknown', /workflow is already running|workflow run because it was created over a month ago/i],
 ]
 
 /**

@@ -151,13 +151,14 @@ const ISSUE_AND_PULL = { issue: true, pull_request: true } as const
 /** Forgejo versions with the Actions runs API, and with run jobs and job logs. */
 const FORGEJO_ACTION_RUNS = '12.0'
 const FORGEJO_ACTION_JOBS = '16.0'
+const FORGEJO_RERUN = '17.0'
 
 /** Gitea versions with runs and their jobs, and with job logs. */
 const GITEA_ACTION_RUNS = '1.25'
 const GITEA_ACTION_LOGS = '1.24'
 
-/** Gitea version with re-running the failed jobs of a run. */
-const GITEA_RERUN_FAILED = '1.26'
+/** Gitea version with re-runs of whole runs and failed jobs. */
+const GITEA_RERUN = '1.26'
 
 /** Gitea version with replies to review comments. */
 const GITEA_REVIEW_REPLIES = '1.27'
@@ -1220,7 +1221,10 @@ function setupForgejo({ options, origin, fetcher: baseFetcher, baseUrl }: Provid
       log: verb(giteaAnonymous
         ? false
         : actions(FORGEJO_ACTION_JOBS, GITEA_ACTION_LOGS), async (ref, options) => (await fetcher.stream(`${repoPath(ref.repo)}/actions/jobs/${encodeURIComponent(ref.id)}/logs`, { signal: options?.signal })).body),
-      rerunFailed: verb(isGitea && released(GITEA_RERUN_FAILED), async (ref, options) => {
+      rerun: verb(actions(FORGEJO_RERUN, GITEA_RERUN), async (ref, options) => {
+        await fetcher.raw(`${repoPath(ref.repo)}/actions/runs/${encodeURIComponent(ref.id)}/rerun`, { method: 'POST', signal: options?.signal })
+      }),
+      rerunFailed: verb(isGitea && released(GITEA_RERUN), async (ref, options) => {
         await fetcher.raw(`${repoPath(ref.repo)}/actions/runs/${encodeURIComponent(ref.id)}/rerun-failed-jobs`, { method: 'POST', signal: options?.signal })
       }),
     },

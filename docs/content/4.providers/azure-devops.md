@@ -71,6 +71,12 @@ Azure DevOps addresses a revision as a branch, a tag or a commit, and the provid
 
 Azure DevOps has no `HEAD` revision, so `urlFor()` leaves the version off a file or raw URL whose `at` is omitted or `HEAD`, and the page shows the default branch.
 
+## Commits and comparisons
+
+Azure DevOps counts the changed files of a commit but not the lines, so commits have no `stats`.
+
+`commits.get()` and `contents.compare()` make a second request when a commit has more than 100 changes, or a comparison more than 1000. A comparison has no `commits`, only their number in `aheadBy`.
+
 ## Work items as issues
 
 `threads.create({ kind: 'issue' })` creates a work item of the type `Issue`. If your process template uses a different type, such as `Product Backlog Item`, set the `issueType` option. Every work item carries its type as `thread.issueType`, whose `id` and `name` are both the type's name. The tags of a work item are its labels, and `System.AssignedTo` is its single assignee.
@@ -101,7 +107,15 @@ Azure DevOps has votes instead of reviews, so the provider presents votes as rev
 
 ## Checks
 
-`threads.checks()` returns the statuses of a pull request and the evaluations of its branch policies in one list.
+`threads.checks()` returns the statuses of a pull request and the evaluations of its branch policies in one list. For a status that was posted more than once, it returns the latest one for the latest push. `checks.list()` also returns only the latest status of each check.
+
+`checks.report()` puts a status on the commit. Azure DevOps doesn't show that status on a pull request, and a branch policy can't require it. To report a check on a pull request instead, pass it as `thread`:
+
+```ts
+await provider.checks.report(repo, sha, { name: 'deploy', state: 'success', thread: pull.ref })
+```
+
+The `sha` must be the head of a push to the pull request, not the merge commit that Azure Pipelines builds, or the call rejects with `NotFoundError`. The status then belongs to that push, and `checks.list()` doesn't return it. A status check policy matches it by its genre, `forges` or your `externalId`, and its name.
 
 ## Webhooks
 
@@ -120,6 +134,17 @@ const events = await forge.webhooks.ingest({
 ```
 
 You manage service hook subscriptions at the level of the organization and not on a repository, so the management methods of `webhooks` aren't available.
+
+To learn how a pull request ends, subscribe to both of these service hook events:
+
+| Service hook event | Pull request status | `kind` | `action` |
+| --- | --- | --- | --- |
+| Pull request merge attempted (`git.pullrequest.merged`) | Completed | `state_change` | `merged` |
+| | Anything else, such as after a failed merge | `other` | `other` |
+| Pull request updated (`git.pullrequest.updated`) | Abandoned | `state_change` | `closed` |
+| | Anything else, including completed | `other` | `edited` |
+
+Make your `closed` handler safe to run more than once. Azure DevOps doesn't say what an update changed, so any later update to an abandoned pull request is reported as `closed` again.
 
 ## Organisation teams
 

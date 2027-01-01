@@ -1964,12 +1964,15 @@ function setupGitHub(ctx: GitHubContext, profile: GitHubProfile): GitHubSpec {
   }
 
   /**
-   * github.com serves file bytes from a CDN outside the REST API rate limit. It refuses the CORS
-   * preflight that a credential triggers, so a browser with one reads through the contents API.
+   * github.com serves file bytes from a CDN outside the REST API rate limit. It refuses every CORS preflight,
+   * so a browser can only use it without a credential or custom headers.
    */
   const rawFetcher = host === 'api.github.com' && (anonymous || !isBrowser())
     ? createFetcher({
         baseUrl: 'https://raw.githubusercontent.com',
+        headers: isBrowser()
+          ? {}
+          : ctx.headers,
         authHeaders: createAuthHeaders(options.auth, credentials),
       })
     : undefined

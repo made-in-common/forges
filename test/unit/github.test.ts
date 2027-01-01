@@ -2768,18 +2768,18 @@ describe('github contents', () => {
     await expect(provider.contents.getFile(repo, 'docs', { metadata: false })).rejects.toBeInstanceOf(NotFoundError)
   })
 
-  it('reads a file without metadata from the raw host in a browser without a credential', async () => {
+  it('reads a file without metadata from the raw host in an anonymous browser, without a CORS preflight', async () => {
     vi.stubGlobal('document', {})
     const { fetch, calls } = fixtureFetch('github', {
       'GET https://raw.githubusercontent.com/acme/widgets/HEAD/README.md': { status: 200, body: 'hi' },
     })
-    const provider = github({ fetch })
 
-    const file = await provider.contents.getFile(repo, 'README.md', { as: 'text', metadata: false })
+    const file = await github({ fetch, userAgent: 'my-app' }).contents.getFile(repo, 'README.md', { as: 'text', metadata: false })
 
     expect(file.content).toBe('hi')
-    expect(calls).toHaveLength(1)
-    expect(calls[0]!.authorization).toBeUndefined()
+    expect([
+      ...calls[0]!.headers.keys(),
+    ]).toEqual([])
   })
 
   it('reads a file without metadata from the raw host with the credential on Cloudflare Workers', async () => {

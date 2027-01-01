@@ -149,6 +149,10 @@ describe('fake forge', () => {
     await forge.threads.update(pull!.ref, { base: 'release' })
 
     expect((await forge.threads.get(pull!.ref)).branches?.base.ref).toBe('release')
+
+    await expect(forge.threads.update(pull!.ref, { base: pull!.branches!.head.ref })).rejects.toThrow('Cannot change the base')
+    await forge.threads.close(pull!.ref)
+    await expect(forge.threads.update(pull!.ref, { base: 'main' })).rejects.toThrow('Cannot change the base')
   })
 
   it('creates threads, merges pulls and reports checks', async () => {

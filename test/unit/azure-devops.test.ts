@@ -850,7 +850,7 @@ describe('azure devops webhooks', () => {
         eventType: 'build.complete',
         resource: {
           project: { id: 'p1' },
-          repository: { id: 'r1', name: 'MainRepo' },
+          repository: { id: 'r1', name: 'MainRepo', type: 'TfsGit' },
         },
       },
     ],
@@ -860,7 +860,7 @@ describe('azure devops webhooks', () => {
         eventType: 'build.complete',
         resource: {
           project: { id: 'p1', name: '' },
-          repository: { id: 'r1', name: 'MainRepo' },
+          repository: { id: 'r1', name: 'MainRepo', type: 'TfsGit' },
         },
       },
     ],
@@ -870,7 +870,7 @@ describe('azure devops webhooks', () => {
         eventType: 'build.complete',
         resource: {
           project: { id: 'p1', name: 'Widgets' },
-          repository: { id: 'r1' },
+          repository: { id: 'r1', type: 'TfsGit' },
         },
       },
     ],

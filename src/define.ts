@@ -1,6 +1,6 @@
 import type { CapabilityPath } from './capability-table.ts'
 import type { Fetcher, FetcherOptions } from './fetch.ts'
-import type { BaseOptions, Check, CiJobRef, CiRunQuery, Comment, CommentRef, CommitCommentRef, CommitFilesInput, CompareOptions, Comparison, Cursor, DownloadAssetOptions, EventFeedOptions, ForgeEventInput, ForgeInstance, ForgeKind, ForkOptions, Installation, ListOptions, Notification, NotificationListOptions, OwnerRepoQuery, Page, RateLimit, ReleaseAssetRef, Repo, RepoInput, RepoRef, ReviewRef, ReviewThread, ReviewThreadListOptions, SecurityAlertKind, SecurityAlertListOptions, Support, TextLimits, ThreadKind, ThreadQuery, ThreadRef, WebhookEventType } from './model.ts'
+import type { BaseOptions, Check, CiJobRef, CiRunQuery, Comment, CommentRef, CommitCommentRef, CommitFilesInput, CompareOptions, Comparison, Cursor, DownloadAssetOptions, EventFeedOptions, ForgeEventInput, ForgeInstance, ForgeKind, ForkOptions, Installation, ListOptions, Notification, NotificationListOptions, OwnerRepoQuery, Page, RateLimit, ReleaseAssetRef, Repo, RepoInput, RepoRef, ReviewRef, ReviewThread, ReviewThreadListOptions, SecurityAlertKind, SecurityAlertListOptions, Support, TextLimits, Thread, ThreadKind, ThreadQuery, ThreadRef, ThreadUpdate, WebhookEventType } from './model.ts'
 import type {
   AuthKind,
   ChecksApi,
@@ -32,7 +32,7 @@ import type { UrlTarget, WebLinks } from './web.ts'
 import { ALERT_KINDS, applyNotApplicable, capabilitiesOf, ciJobSupport, commitCommentSupport, getCommentKinds, getReviewSupport, KINDS, resolve, restrict, threadEventKinds, trackDeclared, WRITE_VERBS } from './capabilities.ts'
 import { CAPABILITY_TABLE } from './capability-table.ts'
 import { decodeText, isSha } from './contents.ts'
-import { NotFoundError, ReadOnlyError, UnsupportedOperationError, WebhookVerificationError } from './errors.ts'
+import { ForgeError, NotFoundError, ReadOnlyError, UnsupportedOperationError, WebhookVerificationError } from './errors.ts'
 import { completeEvent } from './events.ts'
 import { createFetcher, createRequest, limitBody } from './fetch.ts'
 import { isUnsupported } from './model.ts'
@@ -698,6 +698,7 @@ function createProvider<TOptions extends ForgeOptionsBase, TState, HasWeb extend
   const declaredInstallations = spec.installations
   const installationsSupported = () => Boolean(declaredInstallations?.run && !isUnsupported(resolve(declaredInstallations.support, env)))
 
+  const updateThread = kindGate('threads.update', spec.threads.update?.kinds, spec.threads.update?.run)
   const listThreads = kindGate('threads.list', spec.threads.listPage.kinds, spec.threads.listPage.run)
   const listOwnerRepos = gate('repos.byOwner', spec.repos.byOwnerPage?.support, spec.repos.byOwnerPage?.run)
   const listRuns = gate('ci.runs', spec.ci?.runsPage?.support, spec.ci?.runsPage?.run)
@@ -743,6 +744,17 @@ function createProvider<TOptions extends ForgeOptionsBase, TState, HasWeb extend
     'search.reposPage': search('reposPage'),
     'search.commitsPage': search('commitsPage'),
     'search.codePage': search('codePage'),
+    'threads.update': async (ref: ThreadRef, input: ThreadUpdate, options?: BaseOptions) => {
+      if (!flags.readOnly && input.base !== undefined && ref.kind !== 'pull_request') {
+        throw new UnsupportedOperationError('Only pull requests have a base branch', origin)
+      }
+      const thread: Thread = await updateThread(ref, input, options)
+      // Some forges ignore a new base, such as on a merged pull request, and still report success.
+      if (input.base !== undefined && thread.branches && thread.branches.base.ref !== input.base) {
+        throw new ForgeError(`${definition.forge} left the base branch at ${thread.branches.base.ref} instead of changing it to ${input.base}`, origin)
+      }
+      return thread
+    },
     'threads.listPage': async (repo: RepoRef, given: ThreadQuery = {}) => {
       if (given.state === 'merged' && given.kind && given.kind !== 'pull_request') {
         return { items: [] }

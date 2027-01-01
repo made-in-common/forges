@@ -3068,7 +3068,7 @@ function setupGitHub(ctx: GitHubContext, profile: GitHubProfile): GitHubSpec {
         })
         return toThread(ref, { ...pull, labels: issue.labels, assignees: issue.assignees })
       }),
-      /** The pulls endpoint takes no labels or assignees, so a pull request with them is edited as an issue. */
+      /** Only the issues endpoint takes labels and assignees, and only the pulls endpoint takes a base. */
       update: perKind({ issue: true, pull_request: true, discussion: true }, async (thread, input, options) => {
         const ref = requireThread(thread, context)
         if (ref.kind === 'discussion') {
@@ -3084,14 +3084,27 @@ function setupGitHub(ctx: GitHubContext, profile: GitHubProfile): GitHubSpec {
           return (await import('./graphql.ts')).toDiscussionThread(ref, data.updateDiscussion.discussion)
         }
         const target = requireIssueOrPull(ref, context, 'update')
+        const viaIssue = target.kind === 'pull_request' && Boolean(input.labels || input.assignees)
+        // GitHub refuses a new base in the request that closes the pull request.
+        const baseFirst = input.base !== undefined && (viaIssue || input.state === 'closed')
+        if (baseFirst) {
+          await fetcher.raw(threadPath(target), {
+            method: 'PATCH',
+            json: { base: input.base },
+            signal: options?.signal,
+          })
+        }
         const json = {
           title: input.title,
           body: input.body,
           state: input.state,
           labels: input.labels,
           assignees: input.assignees?.map(actorLogin),
+          base: baseFirst
+            ? undefined
+            : input.base,
         }
-        if (target.kind === 'pull_request' && (input.labels || input.assignees)) {
+        if (viaIssue) {
           await issuePatch(target, json, 'update', options?.signal)
           return toThread(target, (await fetcher.json<GitHubIssue>(threadPath(target), { signal: options?.signal })).data)
         }

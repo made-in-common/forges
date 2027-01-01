@@ -196,6 +196,12 @@ export function requireIssueOrPull(ref: ThreadRef, context: ForgeErrorContext, v
   return thread as ResolvedThreadRef & { kind: 'issue' | 'pull_request' }
 }
 
+export function refuseBase(base: string | undefined, context: ForgeErrorContext): void {
+  if (base !== undefined) {
+    throw new UnsupportedOperationError(`${context.forge} cannot change the base branch of a pull request`, context)
+  }
+}
+
 /** The token in `auth`, read again on every call when it is a function. */
 export async function resolveToken(auth: TokenAuth): Promise<string> {
   return typeof auth.token === 'function'

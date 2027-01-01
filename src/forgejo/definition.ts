@@ -1497,11 +1497,22 @@ function setupForgejo({ options, origin, fetcher: baseFetcher, baseUrl }: Provid
             signal: options?.signal,
           })
         }
+        // Forgejo and Gitea apply state first and reject base changes on closed pulls.
+        if (input.state === 'closed' && input.base !== undefined) {
+          await fetcher.raw(threadPath(ref), {
+            method: 'PATCH',
+            json: { base: input.base },
+            signal: options?.signal,
+          })
+        }
         const json = {
           title: input.title,
           body: input.body,
           state: input.state,
           assignees: input.assignees?.map(actorLogin),
+          base: input.state === 'closed'
+            ? undefined
+            : input.base,
           labels: pull ? labels : undefined,
         }
         const { data } = await fetcher.json<ForgejoIssue>(pull

@@ -10,7 +10,7 @@ import { defineForgeProvider, perKind, verb } from '../define.ts'
 import { BranchMovedError, ForgeApiError, ForgeError, NotFoundError, UnsupportedOperationError } from '../errors.ts'
 import { eventTime } from '../events.ts'
 import { isNamespaceRef } from '../model.ts'
-import { getManyConcurrently, memoBy, phased, requireIssueOrPull, resolveToken, toDate, toFileStatus } from '../utils.ts'
+import { getManyConcurrently, memoBy, phased, refuseBase, requireIssueOrPull, resolveToken, toDate, toFileStatus } from '../utils.ts'
 import { webUrlFor } from '../web.ts'
 import { approvalState, findingComment, flattenMessages, FORGE, identityActor, projectRef, pullRef, toApproval, toBranch, toChangedFile, toCodeReview, toCollaborator, toComment, toCommit, toCoreRepo, toIssue, toPull, toRepo, toReviewThread, toTreeEntry } from './normalise.ts'
 import { ENTIRE_WEB, HOST } from './web.ts'
@@ -693,6 +693,7 @@ function setupEntire({ options, instance, origin, fetcher, createFetcher, baseUr
   }
 
   async function update(thread: ThreadRef, input: ThreadUpdate, opts?: BaseOptions): Promise<Thread> {
+    refuseBase(input.base, origin)
     const ref = requireIssueOrPull(thread, origin, 'update')
     refuseLabels(input.labels)
     const assignees = input.assignees?.map(actorReference)

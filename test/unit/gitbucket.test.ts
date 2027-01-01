@@ -243,6 +243,7 @@ describe('gitbucket', () => {
       title: 'Fix',
       labels: ['bug'],
     })).rejects.toThrow(UnsupportedOperationError)
+    await expect(forge.threads.update(pull, { base: 'next' })).rejects.toThrow(UnsupportedOperationError)
     await expect(forge.threads.close(issue)).rejects.toThrow(UnsupportedOperationError)
     await expect(forge.threads.files(pull).page()).rejects.toThrow(UnsupportedOperationError)
     await expect(forge.contents.compare(repo, 'main', 'next')).rejects.toThrow('gitbucket does not support contents.compare')

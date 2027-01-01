@@ -880,11 +880,12 @@ function setupGitCafe({ options, instance, origin: context, fetcher, baseUrl }: 
       // GitCafe filters runs by whether they finished, not by how, so the outcome is matched on the page.
       runsPage: verb(true, (repo, query = {}) => listed(`${repoPath(repo)}/actions/runs`, query, (raw: GitCafeRun) => {
         const run = toRun(site, repo, raw)
-        return (!query.sha || run.sha === query.sha) && (!query.state || run.state === query.state) && (!query.workflow || workflowFile(raw) === query.workflow)
+        return (!query.state || run.state === query.state) && (!query.workflow || workflowFile(raw) === query.workflow)
           ? run
           : undefined
       }, {
         branch: query.branch,
+        commit: query.sha,
         status: query.state && query.state !== 'pending'
           ? 'completed'
           : undefined,

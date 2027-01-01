@@ -603,13 +603,24 @@ describe('gitcafe reads', () => {
       ...run('run_4', 'completed', 'success'),
       workflowPath: '.github/workflows/lint.yml',
       workflowName: 'lint',
-      headOid: 'b'.repeat(40),
     }
     const nested = {
       ...run('run_5', 'completed', 'success'),
       workflowPath: '.github/workflows/sub/ci.yml',
     }
-    const { forge: other } = provider({
+    const { forge: other, calls: otherCalls } = provider({
+      [`GET ${base}/actions/runs?commit=${'b'.repeat(40)}`]: {
+        status: 200,
+        body: {
+          items: [
+            {
+              ...lint,
+              headOid: 'b'.repeat(40),
+            },
+          ],
+          next: null,
+        },
+      },
       [`GET ${base}/actions/runs`]: {
         status: 200,
         body: {
@@ -629,6 +640,7 @@ describe('gitcafe reads', () => {
     }).page()
 
     expect(commit.items.map(item => item.ref.id)).toEqual(['run_4'])
+    expect(new URL(otherCalls.at(-1)!.url).search).toBe(`?commit=${'b'.repeat(40)}`)
     expect(ci.items.map(item => item.ref.id)).toEqual(['run_1'])
     expect(sub.items.map(item => item.ref.id)).toEqual(['run_5'])
   })

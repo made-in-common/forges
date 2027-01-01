@@ -952,12 +952,16 @@ describe('gitlab merge methods', () => {
 
   it('warns that pipelines have no workflow to filter by', async () => {
     const { instance, calls } = provider({
-      [`GET ${P}/pipelines?ref=main&sha=abc123`]: { status: 200, body: [] },
+      [`GET ${P}/pipelines?ref=main&sha=${'a'.repeat(40)}`]: { status: 200, body: [] },
     })
 
-    const page = await instance.ci.runs(repo, { branch: 'main', sha: 'abc123', workflow: 'ci.yml' }).page()
+    const page = await instance.ci.runs(repo, {
+      branch: 'main',
+      sha: 'a'.repeat(40),
+      workflow: 'ci.yml',
+    }).page()
 
-    expect(calls.map(call => call.url)).toEqual([`${P}/pipelines?ref=main&sha=abc123`])
+    expect(calls.map(call => call.url)).toEqual([`${P}/pipelines?ref=main&sha=${'a'.repeat(40)}`])
     expect(page.warnings?.map(warning => warning.code)).toEqual(['filter_unsupported'])
   })
 

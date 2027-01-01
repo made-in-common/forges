@@ -2623,7 +2623,7 @@ describe('github checks and CI', () => {
 
   it('reads the runs of one workflow from its own listing', async () => {
     const { provider, calls } = tokenProvider({
-      'GET https://api.github.com/repos/acme/widgets/actions/workflows/ci.yml/runs?branch=main&head_sha=abc123': {
+      [`GET https://api.github.com/repos/acme/widgets/actions/workflows/ci.yml/runs?branch=main&head_sha=${'a'.repeat(40)}`]: {
         status: 200,
         body: {
           total_count: 1,
@@ -2641,9 +2641,13 @@ describe('github checks and CI', () => {
       },
     })
 
-    const page = await provider.ci.runs(repo, { workflow: 'ci.yml', branch: 'main', sha: 'abc123' }).page()
+    const page = await provider.ci.runs(repo, {
+      workflow: 'ci.yml',
+      branch: 'main',
+      sha: 'a'.repeat(40),
+    }).page()
 
-    expect(calls.map(call => call.url)).toEqual(['https://api.github.com/repos/acme/widgets/actions/workflows/ci.yml/runs?branch=main&head_sha=abc123'])
+    expect(calls.map(call => call.url)).toEqual([`https://api.github.com/repos/acme/widgets/actions/workflows/ci.yml/runs?branch=main&head_sha=${'a'.repeat(40)}`])
     expect(page.items.map(run => [run.ref.id, run.name])).toEqual([
       ['78', 'ci'],
     ])
@@ -2660,6 +2664,19 @@ describe('github checks and CI', () => {
       'sub//ci.yml',
     ]) {
       await expect(provider.ci.runs(repo, { workflow }).page()).rejects.toThrow(TypeError)
+    }
+    expect(calls).toEqual([])
+  })
+
+  it('refuses a commit that is not a full sha before any request', async () => {
+    const { provider, calls } = tokenProvider()
+
+    for (const sha of [
+      '',
+      'c4a92ff',
+      'main',
+    ]) {
+      await expect(provider.ci.runs(repo, { sha }).page()).rejects.toThrow(TypeError)
     }
     expect(calls).toEqual([])
   })

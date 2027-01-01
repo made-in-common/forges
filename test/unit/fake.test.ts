@@ -651,7 +651,7 @@ describe('fake forge', () => {
             repo: 'acme/widgets',
             name: 'ci',
             workflow: 'ci.yml',
-            sha: 'abc123',
+            sha: 'a'.repeat(40),
           },
           { repo: 'acme/widgets', name: 'release' },
         ],
@@ -666,7 +666,9 @@ describe('fake forge', () => {
 
     const ci = await forge.ci.runs(repo, { workflow: 'ci.yml' }).page()
     const release = await forge.ci.runs(repo, { workflow: 'release' }).page()
-    const commit = await forge.ci.runs(repo, { sha: 'abc123' }).page()
+    const commit = await forge.ci.runs(repo, {
+      sha: 'a'.repeat(40),
+    }).page()
 
     expect(commit.items.map(run => run.name)).toEqual(['ci'])
     expect(ci.items.map(run => run.name)).toEqual(['ci'])

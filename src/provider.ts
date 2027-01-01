@@ -896,7 +896,7 @@ export interface CiApi {
   getJob: (ref: CiJobRef, options?: BaseOptions) => Promise<CiJob>
   /** The job's log as it arrives. */
   log: (ref: CiJobRef, options?: BaseOptions) => Promise<ReadableStream<Uint8Array>>
-  /** Re-runs every job of a CI run. A repeat can start another attempt. */
+  /** Re-runs every job of a finished CI run. Forges reject a run that is still going. A repeat can start another attempt. */
   rerun: (ref: CiRunRef, options?: BaseOptions) => Promise<void>
   /** Re-runs the jobs of a CI run that failed, and the jobs that depend on them. A repeat can start another attempt. */
   rerunFailed: (ref: CiRunRef, options?: BaseOptions) => Promise<void>

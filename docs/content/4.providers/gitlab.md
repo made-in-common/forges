@@ -99,7 +99,7 @@ GitLab reports the number of changed files on a single merge request, but not th
 
 ## Retrying pipelines
 
-`ci.rerunFailed()` retries the pipeline, so GitLab re-runs its canceled jobs as well as its failed ones. The jobs that `threads.checks()` returns have the pipeline in `run`. When the pipeline ran in a fork, their refs name the fork.
+`ci.rerunFailed()` retries the pipeline, so GitLab re-runs its canceled jobs as well as its failed ones. GitLab has no API to re-run the jobs that passed, so `ci.rerun()` isn't available. The jobs that `threads.checks()` returns have the pipeline in `run`. When the pipeline ran in a fork, their refs name the fork.
 
 GitLab pipelines have no workflow to pick, so `ci.runs()` ignores `workflow` and says so with a `filter_unsupported` warning on the first page.
 
@@ -263,7 +263,7 @@ GitLab has no teams, so a subgroup stands in for one. `orgs.teams()` reads `GET 
 | `ci.jobs` | ✅ | ✅ |
 | `ci.getJob` | ✅ | emulated |
 | `ci.log` | ✅ | ❌ |
-| `ci.rerun` | ❌ | ❌ |
+| `ci.rerun` | ∅ | ∅ |
 | `ci.rerunFailed` | ✅ | ❌ |
 | `contents.getFile` | ✅ | ✅ |
 | `contents.tree` | ✅ | ✅ |

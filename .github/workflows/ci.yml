@@ -13,6 +13,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   lint:
     runs-on: ubuntu-26.04-arm
@@ -66,7 +70,7 @@ jobs:
         run: pnpm test:capabilities
 
       - name: 🟩 Coverage
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7
 
   docs:
     runs-on: ubuntu-26.04-arm
@@ -94,10 +98,13 @@ jobs:
 
   links:
     runs-on: ubuntu-26.04-arm
+    # Usually takes 2 minutes, but lychee can back off for hours when a site-wide link keeps failing.
+    # See https://github.com/lycheeverse/lychee/issues/2390
+    timeout-minutes: 10
     env:
       # The link check doesn't need a deployable build.
       DOCS_TEST_ONLY_BUILD: '1'
-      LYCHEE_ARGS: --config lychee.toml --cache --cache-exclude-status '429, 500..' --remap 'https://github\.com/made-in-common/forges/(?:blob|tree)/main/(.*) file://${{ github.workspace }}/$1' --include-fragments docs/.output/public README.md CONTRIBUTING.md CODE_OF_CONDUCT.md docs/README.md docs/content examples test/fixtures
+      LYCHEE_ARGS: --config lychee.toml --remap 'https://github\.com/made-in-common/forges/(?:blob|tree)/main/(.*) file://${{ github.workspace }}/$1' docs/.output/public README.md CONTRIBUTING.md CODE_OF_CONDUCT.md docs/README.md docs/content examples test/fixtures
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7

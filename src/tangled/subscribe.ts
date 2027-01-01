@@ -14,11 +14,25 @@ export interface WebSocketLike {
 /** Opens a WebSocket for a URL, such as `url => new WebSocket(url)`. */
 export type WebSocketFactory = (url: string) => WebSocketLike
 
+/** A stream record that could not be translated into an event, as `onSkippedRecord` receives it. */
+export interface SkippedRecord {
+  /** The position after the record. */
+  cursor: string
+  /** Why the record could not be translated. */
+  error: unknown
+  /** The Jetstream message that carried the record. */
+  raw: unknown
+}
+
+/** How many commits may wait for translation before the stream stops accepting more. */
+const MAX_WAITING = 1000
+
 export interface JetstreamSubscriptionOptions extends StreamOptions {
   url: string
   collections: readonly string[]
   createWebSocket: WebSocketFactory
-  toEvent: (event: JetstreamCommitEvent) => Promise<ForgeEventInput | undefined>
+  toEvent: (event: JetstreamCommitEvent, signal?: AbortSignal) => Promise<ForgeEventInput | undefined>
+  onSkippedRecord?: (skipped: SkippedRecord) => void
   context: { forge: string, instance: string }
 }
 
@@ -52,6 +66,7 @@ export function subscribeJetstream(options: JetstreamSubscriptionOptions): Async
       const waiters: Array<(settled: Settled) => void> = []
       let lastCursor = options.cursor
       let finished = false
+      let waiting = 0
       let chain = Promise.resolve()
 
       function settle(settled: Settled): void {
@@ -70,6 +85,36 @@ export function subscribeJetstream(options: JetstreamSubscriptionOptions): Async
         }
       }
 
+      /** Ends the stream once the commits already waiting are delivered. */
+      function end(message: string, errorOptions?: ErrorOptions): void {
+        chain = chain.then(() => settle({
+          error: new StreamClosedError(message, lastCursor, options.context, errorOptions),
+        }))
+      }
+
+      async function deliver(message: JetstreamCommitEvent, cursor: string): Promise<void> {
+        if (finished) {
+          return
+        }
+        let event: ForgeEventInput | undefined
+        try {
+          event = await options.toEvent(message, options.signal)
+        }
+        catch (error) {
+          if (finished) {
+            return
+          }
+          options.onSkippedRecord?.({ cursor, error, raw: message })
+        }
+        lastCursor = cursor
+        if (event) {
+          settle({
+            done: false,
+            value: { event, cursor },
+          })
+        }
+      }
+
       const socket = options.createWebSocket(jetstreamUrl(options.url, options.collections, options.cursor))
 
       function stop(): void {
@@ -85,43 +130,46 @@ export function subscribeJetstream(options: JetstreamSubscriptionOptions): Async
       options.signal?.addEventListener('abort', stop, { once: true })
 
       socket.addEventListener('message', ({ data }) => {
-        chain = chain.then(async () => {
-          if (finished) {
-            return
-          }
-          const message = JSON.parse(String(data)) as JetstreamEvent
-          const cursor = String(message.time_us)
-          if (message.kind !== 'commit') {
+        if (finished) {
+          return
+        }
+        let message: JetstreamEvent
+        let cursor: string
+        try {
+          message = JSON.parse(String(data)) as JetstreamEvent
+          cursor = String(message.time_us)
+        }
+        catch (error) {
+          end('Failed to parse a stream message', { cause: error })
+          socket.close(1000)
+          return
+        }
+        if (message.kind !== 'commit') {
+          // Moving on while a commit waits would lose that commit on resume.
+          if (!waiting) {
             lastCursor = cursor
-            return
           }
-          const event = await options.toEvent(message)
-          lastCursor = cursor
-          if (event) {
-            settle({
-              done: false,
-              value: { event, cursor },
-            })
-          }
-        }).catch((error: unknown) => {
+          return
+        }
+        if (waiting >= MAX_WAITING) {
+          end(`Stream closed with ${MAX_WAITING} messages waiting; resume from the cursor`)
+          socket.close(1000)
+          return
+        }
+        waiting++
+        chain = chain.then(() => deliver(message, cursor)).catch((error: unknown) => {
           settle({
-            error: new StreamClosedError('Failed to translate a stream message', lastCursor, options.context, { cause: error }),
+            error: new StreamClosedError('`onSkippedRecord` threw', lastCursor, options.context, { cause: error }),
           })
-          socket.close(1011)
+          socket.close(1000)
+        }).finally(() => {
+          waiting--
         })
       })
-      socket.addEventListener('error', (event) => {
-        chain = chain.then(() => settle({
-          error: new StreamClosedError('Stream connection failed', lastCursor, options.context, { cause: event }),
-        }))
-      })
-      socket.addEventListener('close', ({ code, reason }) => {
-        chain = chain.then(() => settle({
-          error: new StreamClosedError(`Stream closed (${code ?? 'no code'}${reason
-            ? `: ${reason}`
-            : ''})`, lastCursor, options.context),
-        }))
-      })
+      socket.addEventListener('error', event => end('Stream connection failed', { cause: event }))
+      socket.addEventListener('close', ({ code, reason }) => end(`Stream closed (${code ?? 'no code'}${reason
+        ? `: ${reason}`
+        : ''})`))
 
       return {
         next(): Promise<IteratorResult<StreamItem>> {

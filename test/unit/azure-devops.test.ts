@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { azureDevOps } from '../../src/azure-devops/index.ts'
-import { NotFoundError } from '../../src/errors.ts'
-import { fixtureFetch, hangingFetch } from '../utils/fixtures.ts'
+import { NotFoundError, UnsupportedOperationError } from '../../src/errors.ts'
+import { fixtureFetch, hangingFetch, payloadFixture } from '../utils/fixtures.ts'
 
 const repo = {
   forge: 'azure-devops',
@@ -137,6 +137,128 @@ describe('azure devops', () => {
 
     expect(thread.checks).toBeUndefined()
     expect(calls.some(call => call.url.includes('/statuses') || call.url.includes('/policy/'))).toBe(false)
+  })
+
+  describe('checks reported on a pull request', () => {
+    const sha = 'a'.repeat(40)
+    const api = 'https://dev.azure.com/acme/Widgets/_apis/git/repositories/widgets'
+    const iterations = (...shas: string[]) => ({
+      [`GET ${api}/pullRequests/42/iterations?api-version=7.1`]: {
+        status: 200,
+        body: {
+          value: shas.map((commitId, index) => ({
+            id: index + 1,
+            sourceRefCommit: { commitId },
+          })),
+        },
+      },
+    })
+
+    it('posts to the pull request, on the latest iteration of the commit, and reads it back', async () => {
+      const posted: unknown[] = []
+      const { fetch } = fixtureFetch('azure-devops', iterations('b'.repeat(40), sha, sha, 'c'.repeat(40)))
+      const instance = azureDevOps({
+        auth: { type: 'token', token: 'pat' },
+        organization: 'acme',
+        fetch: async (url, init) => {
+          if (!url.startsWith(`${api}/pullRequests/42/statuses?`)) {
+            return fetch(url, init)
+          }
+          if (init?.method === 'POST') {
+            posted.push({
+              id: posted.length + 1,
+              ...JSON.parse(init.body as string),
+            })
+            return Response.json(posted.at(-1))
+          }
+          return Response.json({ value: posted })
+        },
+      })
+      const reported = await instance.checks.report({ ...repo, name: 'fork' }, sha, { name: 'deploy', state: 'success', thread: pull })
+
+      expect(posted).toEqual([
+        {
+          id: 1,
+          iterationId: 3,
+          state: 'succeeded',
+          context: { name: 'deploy', genre: 'forges' },
+        },
+      ])
+      expect((await instance.threads.checks(pull)).items).toContainEqual(reported)
+    })
+
+    it('posts nothing for a commit that is not the head of an iteration', async () => {
+      const { instance, calls } = provider(iterations('b'.repeat(40)))
+
+      await expect(instance.checks.report(repo, sha, { name: 'deploy', state: 'success', thread: pull })).rejects.toBeInstanceOf(NotFoundError)
+      expect(calls.some(call => call.method === 'POST')).toBe(false)
+    })
+
+    it('posts nothing for an issue', async () => {
+      const { instance, calls } = provider()
+
+      await expect(instance.checks.report(repo, sha, {
+        name: 'deploy',
+        state: 'success',
+        thread: { ...pull, kind: 'issue' },
+      })).rejects.toBeInstanceOf(UnsupportedOperationError)
+      expect(calls).toEqual([])
+    })
+
+    it('returns only the latest status of each context, from the latest push', async () => {
+      const status = (id: number, iterationId: number, state: string, genre = 'forges') => ({
+        id,
+        iterationId,
+        state,
+        context: { name: 'deploy', genre },
+      })
+      const { instance } = provider({
+        [`GET ${api}/pullRequests/42/statuses?api-version=7.1`]: {
+          status: 200,
+          body: {
+            value: [
+              status(4, 1, 'failed'),
+              status(3, 2, 'succeeded'),
+              status(1, 2, 'pending'),
+              status(2, 1, 'failed', 'other'),
+            ],
+          },
+        },
+      })
+      const { items } = await instance.threads.checks(pull)
+
+      expect(items.filter(check => check.ref.type === 'status').map(check => [check.name, check.state])).toEqual([
+        ['other/deploy', 'failure'],
+        ['forges/deploy', 'success'],
+      ])
+    })
+  })
+
+  it('returns only the latest status of each context of a commit', async () => {
+    const sha = 'a'.repeat(40)
+    const status = (id: number, state: string, genre = 'forges') => ({
+      id,
+      state,
+      context: { name: 'deploy', genre },
+    })
+    const { instance } = provider({
+      [`GET https://dev.azure.com/acme/Widgets/_apis/git/repositories/widgets/commits/${sha}/statuses?api-version=7.1`]: {
+        status: 200,
+        body: {
+          value: [
+            status(3, 'succeeded'),
+            status(1, 'pending'),
+            status(2, 'failed', 'other'),
+          ],
+        },
+      },
+    })
+    const { items } = await instance.checks.list(repo, sha)
+
+    expect(items.map(check => [check.name, check.state])).toEqual([
+      ['forges/deploy', 'success'],
+      ['other/deploy', 'failure'],
+    ])
   })
 
   it('closes a work item by moving it to its type\'s completed state', async () => {
@@ -339,8 +461,8 @@ describe('azure devops thread updates', () => {
 
     expect(calls.map(call => `${call.method} ${new URL(call.url).pathname.split('/pullRequests/')[1]}`)).toEqual([
       'GET 42/labels',
-      'DELETE 42/labels/l-1',
       'POST 42/labels',
+      'DELETE 42/labels/l-1',
       'PATCH 42',
     ])
     expect(JSON.parse(calls.at(-1)!.body!)).toEqual({ status: 'abandoned' })
@@ -387,7 +509,47 @@ describe('azure devops thread updates', () => {
       { name: 'ui' },
       { name: 'bug' },
     ])
-    expect(calls.map(call => `${call.method} ${new URL(call.url).pathname.split('/pullRequests/')[1]}`)).toEqual(['GET 42/labels', 'DELETE 42/labels/l-1', 'POST 42/labels'])
+    expect(calls.map(call => `${call.method} ${new URL(call.url).pathname.split('/pullRequests/')[1]}`)).toEqual(['GET 42/labels', 'POST 42/labels', 'DELETE 42/labels/l-1'])
+  })
+
+  it('keeps the old pull request labels when adding a new one is refused', async () => {
+    const { instance, calls } = provider({
+      [`GET ${A}/git/repositories/widgets/pullRequests/42/labels?api-version=7.1`]: {
+        status: 200,
+        body: {
+          value: [
+            { id: 'l-1', name: 'stale' },
+          ],
+        },
+      },
+      [`DELETE ${A}/git/repositories/widgets/pullRequests/42/labels/l-1?api-version=7.1`]: { status: 200, body: {} },
+      [`POST ${A}/git/repositories/widgets/pullRequests/42/labels?api-version=7.1`]: { status: 403, body: {} },
+    })
+
+    await expect(instance.threads.setLabels(pull, ['bug'])).rejects.toMatchObject({ status: 403 })
+    expect(calls.map(call => call.method)).toEqual(['GET', 'POST'])
+  })
+
+  it('keeps a pull request label that an add resolves to', async () => {
+    const { instance, calls } = provider({
+      [`GET ${A}/git/repositories/widgets/pullRequests/42/labels?api-version=7.1`]: {
+        status: 200,
+        body: {
+          value: [
+            { id: 'l-1', name: 'Bug' },
+          ],
+        },
+      },
+      [`POST ${A}/git/repositories/widgets/pullRequests/42/labels?api-version=7.1`]: {
+        status: 200,
+        body: { id: 'l-1', name: 'Bug' },
+      },
+    })
+
+    await expect(instance.threads.setLabels(pull, ['bug'])).resolves.toEqual([
+      { name: 'Bug' },
+    ])
+    expect(calls.map(call => call.method)).toEqual(['GET', 'POST'])
   })
 
   it('resolves a pull request state change with the pull request in the response', async () => {
@@ -551,5 +713,303 @@ describe('azure devops organisation teams', () => {
 
     expect(anonymous.can('orgs.teams')).toBe(false)
     expect(anonymous.can('orgs.teamMembers')).toBe(false)
+  })
+})
+
+describe('azure devops commits of files', () => {
+  it('returns the commit from the push, without a request after it', async () => {
+    const parent = 'a'.repeat(40)
+    const sha = 'b'.repeat(40)
+    const api = 'https://dev.azure.com/acme/Widgets/_apis/git/repositories/widgets'
+    const author = { name: 'Mona Lisa', email: 'octocat@example.com', date: '2026-01-02T03:04:05Z' }
+    const { instance, calls } = provider({
+      [`GET ${api}/items?scopePath=%2F&recursionLevel=oneLevel&versionDescriptor.version=${parent}&versionDescriptor.versionType=commit&api-version=7.1`]: {
+        status: 200,
+        body: { value: [] },
+      },
+      [`POST ${api}/pushes?api-version=7.1`]: {
+        status: 201,
+        body: {
+          commits: [
+            {
+              commitId: sha,
+              comment: 'docs: add readme',
+              author,
+              committer: author,
+              parents: [parent],
+            },
+          ],
+          repository: {
+            remoteUrl: 'https://acme@dev.azure.com/acme/Widgets/_git/widgets',
+            webUrl: 'https://dev.azure.com/acme/Widgets/_git/widgets',
+          },
+        },
+      },
+    })
+
+    const commit = await instance.contents.commitFiles(repo, {
+      branch: 'main',
+      expectedHead: parent,
+      message: 'docs: add readme',
+      changes: [
+        { path: 'README.md', content: '# widgets\n' },
+      ],
+    })
+
+    const signature = {
+      ...author,
+      date: new Date(author.date),
+    }
+    expect(commit).toMatchObject({
+      sha,
+      message: 'docs: add readme',
+      author: signature,
+      committer: signature,
+      parents: [parent],
+      url: `https://dev.azure.com/acme/Widgets/_git/widgets/commit/${sha}`,
+    })
+    expect(calls.map(call => call.method)).toEqual(['GET', 'POST'])
+  })
+})
+
+describe('azure devops pull request webhooks', () => {
+  function ingest(eventType: string, status: string) {
+    const { resource } = JSON.parse(payloadFixture('azure-devops', 'webhooks/pull-request-comment'))
+    return azureDevOps({ organization: 'acme', webhookSecret: 'user:pass' }).webhooks.ingest({
+      headers: { authorization: `Basic ${btoa('user:pass')}` },
+      body: JSON.stringify({
+        id: 'e1',
+        eventType,
+        resource: { ...resource.pullRequest, status },
+      }),
+    })
+  }
+
+  it.each([
+    [
+      'git.pullrequest.created',
+      'active',
+      'state_change',
+      'opened',
+      'open',
+    ],
+    [
+      'git.pullrequest.merged',
+      'completed',
+      'state_change',
+      'merged',
+      'merged',
+    ],
+    [
+      'git.pullrequest.updated',
+      'abandoned',
+      'state_change',
+      'closed',
+      'closed',
+    ],
+  ])('reports %s of an %s pull request as %s %s', async (eventType, status, kind, action, state) => {
+    expect(await ingest(eventType, status)).toMatchObject([
+      {
+        kind,
+        action,
+        detail: { type: 'state_change', state },
+      },
+    ])
+  })
+
+  it.each([
+    ['git.pullrequest.merged', 'active', 'other'],
+    ['git.pullrequest.merged', 'abandoned', 'other'],
+    ['git.pullrequest.updated', 'active', 'edited'],
+    ['git.pullrequest.updated', 'completed', 'edited'],
+  ])('reports no state change for %s of an %s pull request', async (eventType, status, action) => {
+    const [event] = await ingest(eventType, status)
+    expect(event).toMatchObject({ kind: 'other', action })
+    expect(event!.detail).toBeUndefined()
+  })
+})
+
+describe('azure devops commit listings', () => {
+  function commitServer(total: number) {
+    const shas = Array.from({ length: total }, (_, index) => index.toString(16).padStart(40, '0'))
+    const requests: URLSearchParams[] = []
+    const instance = azureDevOps({
+      auth: { type: 'token', token: 'pat' },
+      organization: 'acme',
+      fetch: async (url) => {
+        const { pathname, searchParams } = new URL(url)
+        requests.push(searchParams)
+        // An endless listing would hang the worker before the test could time out.
+        if (requests.length > 10) {
+          throw new Error('too many requests')
+        }
+        const isPull = pathname.includes('/pullRequests/')
+        const top = Number(searchParams.get('$top') ?? 100)
+        // As on dev.azure.com, pull request commits ignore `$skip` and the token holds more than an offset.
+        const start = isPull
+          ? Number(searchParams.get('continuationToken')?.split(':')[1] ?? 0)
+          : Number(searchParams.get('$skip') ?? 0)
+        const more = start + top < total
+        return Response.json({
+          value: shas.slice(start, start + top).map(commitId => ({ commitId })),
+        }, {
+          headers: isPull && more
+            ? { 'x-ms-continuationtoken': `head:${start + top}` }
+            : {},
+        })
+      },
+    })
+    return { instance, shas, requests }
+  }
+
+  it.each([
+    { perPage: undefined, total: 120, pages: 3 },
+    { perPage: 0, total: 120, pages: 3 },
+    { perPage: 2, total: 5, pages: 3 },
+    { perPage: 2, total: 4, pages: 3 },
+  ])('pages through every commit of a repository with perPage $perPage and $total commits', async ({ perPage, total, pages }) => {
+    const { instance, shas, requests } = commitServer(total)
+    const commits = await Array.fromAsync(instance.commits.list(repo, { perPage, path: 'src' }))
+
+    expect(commits.map(commit => commit.sha)).toEqual(shas)
+    expect(requests).toHaveLength(pages)
+    expect(requests.every(query => query.get('searchCriteria.itemPath') === 'src')).toBe(true)
+  })
+
+  it.each([
+    { perPage: undefined, total: 120, pages: 3 },
+    { perPage: 0, total: 120, pages: 3 },
+    { perPage: 2, total: 5, pages: 3 },
+    { perPage: 2, total: 4, pages: 2 },
+  ])('pages through every commit of a pull request with perPage $perPage and $total commits', async ({ perPage, total, pages }) => {
+    const { instance, shas, requests } = commitServer(total)
+    const commits = await Array.fromAsync(instance.threads.commits(pull, { perPage }))
+
+    expect(commits.map(commit => commit.sha)).toEqual(shas)
+    expect(requests).toHaveLength(pages)
+  })
+})
+
+describe('azure devops commits and comparisons', () => {
+  const sha = 'a'.repeat(40)
+  const added = (count: number) => Array.from({ length: count }, (_, index) => ({
+    changeType: 'add',
+    item: { path: `/${index}.md` },
+  }))
+  const answering = (body: unknown) => azureDevOps({
+    auth: { type: 'token', token: 'pat' },
+    organization: 'acme',
+    fetch: async () => Response.json(body),
+  })
+
+  it('leaves out stats, since Azure counts changed files and not lines', async () => {
+    const changeCounts = { Add: 2, Edit: 3, Delete: 1 }
+    const listed = await answering({
+      value: [
+        { commitId: sha, changeCounts },
+      ],
+    }).commits.list(repo).page()
+    const commit = await answering({
+      commitId: sha,
+      changeCounts,
+      changes: added(6),
+    }).commits.get({
+      forge: 'azure-devops',
+      instance: 'dev.azure.com',
+      repo,
+      sha,
+    })
+
+    expect(listed.items[0]).not.toHaveProperty('stats')
+    expect(commit).not.toHaveProperty('stats')
+  })
+
+  /** Sends as many of `changes` as the request asks for, and the counts of all of them. */
+  function changeServer(changes: Array<{ changeType: string, item: { path: string, isFolder?: boolean } }>, afterFirst?: () => void) {
+    const limits: number[] = []
+    const instance = azureDevOps({
+      auth: { type: 'token', token: 'pat' },
+      organization: 'acme',
+      fetch: async (url) => {
+        const { searchParams } = new URL(url)
+        const limit = Number(searchParams.get('changeCount') ?? searchParams.get('$top'))
+        limits.push(limit)
+        const response = Response.json({
+          commitId: sha,
+          changeCounts: { 'Add': changes.length - 1, 'Edit, Rename': 1 },
+          changes: changes.slice(0, limit),
+        })
+        if (limits.length === 1) {
+          afterFirst?.()
+        }
+        return response
+      },
+    })
+    return { instance, limits }
+  }
+  const folder = {
+    changeType: 'edit',
+    item: { path: '/docs', isFolder: true },
+  }
+
+  it.each([
+    {
+      files: 99,
+      limits: [100],
+    },
+    {
+      files: 165,
+      limits: [100, 166],
+    },
+  ])('reads all $files files of a commit', async ({ files, limits }) => {
+    const server = changeServer([
+      folder,
+      ...added(files),
+    ])
+    const commit = await server.instance.commits.get({
+      forge: 'azure-devops',
+      instance: 'dev.azure.com',
+      repo,
+      sha,
+    })
+
+    expect(commit.files).toHaveLength(files)
+    expect(server.limits).toEqual(limits)
+  })
+
+  it.each([
+    {
+      files: 999,
+      limits: [1000],
+    },
+    {
+      files: 1333,
+      limits: [1000, 1334],
+    },
+  ])('reads all $files files of a comparison', async ({ files, limits }) => {
+    const server = changeServer([
+      folder,
+      ...added(files),
+    ])
+    const comparison = await server.instance.contents.compare(repo, 'main', 'next')
+
+    expect(comparison.files).toHaveLength(files)
+    expect(server.limits).toEqual(limits)
+  })
+
+  it('reads every file of a comparison that grows between requests', async () => {
+    const changes = added(1334)
+    const server = changeServer(changes, () => changes.push(...added(166)))
+    const comparison = await server.instance.contents.compare(repo, 'main', 'next')
+
+    expect(comparison.files).toHaveLength(1500)
+    expect(server.limits).toEqual([1000, 1334, 1500])
+  })
+
+  it('reads a large comparison once when the caller wants no files', async () => {
+    const server = changeServer(added(1334))
+    await server.instance.contents.compare(repo, 'main', 'next', { files: false })
+
+    expect(server.limits).toEqual([1000])
   })
 })

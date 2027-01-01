@@ -14,6 +14,7 @@ import { github } from './github/index.ts'
 import { gitlab } from './gitlab/index.ts'
 import { createForges } from './provider.ts'
 import { pushin } from './pushin/index.ts'
+import { radicle } from './radicle/index.ts'
 import { sourcehut } from './sourcehut/index.ts'
 import { tangled } from './tangled/index.ts'
 import { upstream } from './upstream/index.ts'
@@ -35,6 +36,7 @@ const KINDS = [
   'GITBUCKET',
   'GITCAFE',
   'UPSTREAM',
+  'RADICLE',
 ] as const
 
 /** Field names, longest first so `INSTANCE_VERSION` is not read as `INSTANCE` with suffix `VERSION`. */
@@ -91,6 +93,13 @@ function parseRepo(value: string | undefined): { owner: string, name: string } |
 export interface FromEnvOptions {
   /** Passed to every provider, for tests and runtimes without a global `fetch`. */
   fetch?: FetchLike
+  /**
+   * Passed to every provider: the longest rate limit wait in milliseconds to sleep through, or `0` to never wait.
+   * @default 60000
+   */
+  maxRetryWait?: number
+  /** Passed to every provider: the largest response body to read into memory, in bytes after decompression. */
+  maxResponseBytes?: number
 }
 
 /**
@@ -132,6 +141,8 @@ function fromFields(kind: typeof KINDS[number], suffix: string, fields: Partial<
     ...options.fetch
       ? { fetch: options.fetch }
       : {},
+    maxRetryWait: options.maxRetryWait,
+    maxResponseBytes: options.maxResponseBytes,
     ...fields.BASE_URL
       ? { baseUrl: fields.BASE_URL }
       : {},
@@ -343,6 +354,13 @@ function fromFields(kind: typeof KINDS[number], suffix: string, fields: Partial<
             : {},
         }),
       }
+    case 'RADICLE':
+      return anonymous
+        ? {
+            ...entry,
+            provider: radicle(base),
+          }
+        : { ...entry, skipped: 'needs ENABLED, as a Radicle node takes no credentials' }
     default: {
       if (!fields.TOKEN && !anonymous) {
         return { ...entry, skipped: 'needs TOKEN, or ENABLED for anonymous reads' }

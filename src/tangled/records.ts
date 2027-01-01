@@ -42,7 +42,7 @@ import type {
   TicketRecord,
 } from './types.ts'
 import { NotFoundError, UnsupportedOperationError } from '../errors.ts'
-import { abortable } from '../fetch.ts'
+import { abortable, anySignal } from '../fetch.ts'
 import { degradesToWarning, isFirstPage, mapConcurrent, requireThread, toDate, toWarning } from '../utils.ts'
 import { atUri, parseAtUri } from './atproto.ts'
 import { knotOrigin } from './endpoint.ts'
@@ -88,6 +88,9 @@ const LABELS_TTL = 60_000
 
 /** How many versions of one ticket are read for its history. */
 const MAX_VERSIONS = 1000
+
+/** How long the lookups for one stream record may hold up the records behind it. */
+const STREAM_LOOKUP_TIMEOUT = 3000
 
 export type XrpcParams = Record<string, string | number | boolean | readonly string[] | undefined>
 
@@ -954,26 +957,34 @@ export function createTangledRecords({ options, instance, webUrl, context, atpro
       : undefined
   }
 
-  /** The event for one record, with the thread it is about where that thread can be read. */
-  async function recordEvent(activity: ActivityRecord, source: SourceKind, fallbackTime: Date, signal?: AbortSignal): Promise<ForgeEventInput> {
+  /**
+   * The event for one record, with the thread it is about where that thread can
+   * be read. Lookups that outlast `lookupSignal` count as failed; `signal` rejects.
+   */
+  async function recordEvent(activity: ActivityRecord, source: SourceKind, fallbackTime: Date, signal?: AbortSignal, lookupSignal = signal): Promise<ForgeEventInput> {
     const editor = (activity.record as { 'x-tngl-editor'?: string } | undefined)?.['x-tngl-editor']
     const [actor, read] = await Promise.all([
       editor
-        ? actorFor(editor, signal)
+        ? actorFor(editor, lookupSignal).catch((error: unknown) => {
+            if (signal?.aborted) {
+              throw error
+            }
+            return toActor(instance, { did: editor }, webUrl)
+          })
         : undefined,
       (async () => {
-        const ticket = await ticketOf(activity, signal)
+        const ticket = await ticketOf(activity, lookupSignal)
         if (!ticket) {
           return undefined
         }
-        const repo = await repoByDid(ticket.repo, signal)
+        const repo = await repoByDid(ticket.repo, lookupSignal)
         const record = activity.collection === COLLECTIONS.ticket && activity.record
           ? activity.record as TicketRecord
           : (await query<Listed<RecordResponse<TicketRecord>>>('org.tangled.track.getTickets', {
               uris: [
                 atUri(ticket.repo, COLLECTIONS.ticket, ticket.rkey),
               ],
-            }, signal)).items[0]?.value
+            }, lookupSignal)).items[0]?.value
         return record && {
           ref: toThreadRef(instance, repo.ref, ticket.rkey, ticketKind(record)),
           record,
@@ -988,15 +999,18 @@ export function createTangledRecords({ options, instance, webUrl, context, atpro
     return toActivityEvent(instance, activity, actor, read?.ref, source, fallbackTime, read?.record)
   }
 
-  function toStreamEvent(message: JetstreamCommitEvent): Promise<ForgeEventInput | undefined> {
+  async function toStreamEvent(message: JetstreamCommitEvent, signal?: AbortSignal): Promise<ForgeEventInput | undefined> {
     const { commit } = message
+    const timeout = AbortSignal.timeout(STREAM_LOOKUP_TIMEOUT)
     return recordEvent({
       uri: atUri(message.did, commit.collection, commit.rkey),
       collection: commit.collection,
       record: commit.record,
       operation: commit.operation,
       rev: commit.rev,
-    }, 'stream', new Date(message.time_us / 1000))
+    }, 'stream', new Date(message.time_us / 1000), signal, signal
+      ? anySignal([signal, timeout])
+      : timeout)
   }
 
   /** Waits until the index has a record version a knot or PDS wrote, so that a read after a write finds it. */

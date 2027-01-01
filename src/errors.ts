@@ -188,6 +188,18 @@ export class ForgeTimeoutError extends ForgeError {
   }
 }
 
+/** A response body was larger than `maxResponseBytes`. A write that rejects with it has usually been applied. */
+export class ResponseTooLargeError extends ForgeError {
+  override name = 'ResponseTooLargeError'
+  /** The limit that was exceeded, in bytes. */
+  readonly limit: number
+
+  constructor(message: string, limit: number, context?: ForgeErrorContext, options?: ErrorOptions) {
+    super(message, context, options)
+    this.limit = limit
+  }
+}
+
 /** A `sources.stream()` connection closed or failed. Resume from `cursor`. */
 export class StreamClosedError extends ForgeError {
   override name = 'StreamClosedError'

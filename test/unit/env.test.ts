@@ -1,6 +1,7 @@
 import { generateKeyPairSync } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 import { forgesFromEnv, providersFromEnv } from '../../src/env.ts'
+import { RateLimitedError } from '../../src/errors.ts'
 import { signDelivery } from '../../src/testing/index.ts'
 
 describe('providersFromEnv', () => {
@@ -63,6 +64,23 @@ describe('providersFromEnv', () => {
 
     expect(forges.providers.map(provider => provider.instance)).toEqual(['codeberg.org', 'gitlab.com'])
     expect(providersFromEnv({ FORGES_GITLAB_DEMO_REPO: 'acme/platform/widgets' })[0]!.demoRepo).toEqual({ owner: 'acme/platform', name: 'widgets' })
+  })
+
+  it('passes `maxRetryWait` to the provider, including 0', async () => {
+    let sent = 0
+    const [entry] = providersFromEnv({ FORGES_GITHUB_TOKEN: 'a' }, {
+      fetch: async () => {
+        sent++
+        return new Response('{}', {
+          status: 429,
+          headers: { 'retry-after': '1' },
+        })
+      },
+      maxRetryWait: 0,
+    })
+
+    await expect(entry!.provider!.request('GET', '/user')).rejects.toBeInstanceOf(RateLimitedError)
+    expect(sent).toBe(1)
   })
 
   it('passes `WEBHOOK_PUBLIC_KEY` to the provider that verifies deliveries', async () => {

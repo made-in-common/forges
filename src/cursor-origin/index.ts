@@ -690,6 +690,8 @@ function createFetcherFor(baseUrl: string, headers: Record<string, string>, opti
     headers,
     fetch: options.fetch,
     timeout: options.timeout,
+    maxRetryWait: options.maxRetryWait,
+    maxResponseBytes: options.maxResponseBytes,
     authHeaders,
     context: { forge: FORGE },
   })

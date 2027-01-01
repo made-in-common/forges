@@ -317,7 +317,17 @@ describe('azure devops thread updates', () => {
   })
 
   it('retargets a pull request with a full branch ref', async () => {
-    const { instance, calls } = provider()
+    const { instance, calls } = provider({
+      [`PATCH ${A}/git/repositories/widgets/pullRequests/42?api-version=7.1`]: {
+        status: 200,
+        body: {
+          pullRequestId: 42,
+          status: 'active',
+          sourceRefName: 'refs/heads/topic',
+          targetRefName: 'refs/heads/release/v1',
+        },
+      },
+    })
 
     await instance.threads.update(pull, { base: 'release/v1' })
 

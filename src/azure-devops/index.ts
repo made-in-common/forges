@@ -46,6 +46,17 @@ export interface AzureDevOpsOptions extends ForgeOptionsBase {
 
 const ISSUE_AND_PULL = { issue: true, pull_request: true } as const
 const PER_PAGE = 50
+
+/** Azure's paged endpoint for a commit's changes needs a sign-in, so past `limit` this asks again for all of them at once. */
+async function withAllChanges<T extends AzureCommit | AzureCommitDiffs>(read: (limit: number) => Promise<T>, limit: number): Promise<T> {
+  const data = await read(limit)
+  const total = Object.values(data.changeCounts ?? {}).reduce((sum, count) => sum + count, 0)
+  // A branch can move between requests, so the next answer can have more changes again.
+  return total > limit
+    ? withAllChanges(read, total)
+    : data
+}
+
 /** System work item types that are not issues: test management and code review records. */
 const NOT_ISSUES = [
   'Test Case',
@@ -870,16 +881,19 @@ function setupAzure({ options, instance, origin: context, fetcher, baseUrl }: Pr
           versionOf(base),
           versionOf(head),
         ]
-        const { data } = await fetcher.json<AzureCommitDiffs>(`${repoPath(repo)}/diffs/commits`, {
+        const read = async (limit: number) => (await fetcher.json<AzureCommitDiffs>(`${repoPath(repo)}/diffs/commits`, {
           query: {
             baseVersion: from.version,
             baseVersionType: from.type,
             targetVersion: to.version,
             targetVersionType: to.type,
-            $top: 1000,
+            $top: limit,
           },
           signal: options?.signal,
-        })
+        })).data
+        const data = options?.files === false
+          ? await read(1000)
+          : await withAllChanges(read, 1000)
         return {
           base,
           head,
@@ -923,10 +937,10 @@ function setupAzure({ options, instance, origin: context, fetcher, baseUrl }: Pr
         }
       }),
       get: verb(true, async ({ repo, sha }, options) => {
-        const { data } = await fetcher.json<AzureCommit>(`${repoPath(repo)}/commits/${sha}`, {
-          query: { changeCount: 100 },
+        const data = await withAllChanges(async limit => (await fetcher.json<AzureCommit>(`${repoPath(repo)}/commits/${sha}`, {
+          query: { changeCount: limit },
           signal: options?.signal,
-        })
+        })).data, 100)
         return toCommit(repo, data, (data.changes ?? []).filter(change => !change.item?.isFolder).map(toChangedFile))
       }),
     },

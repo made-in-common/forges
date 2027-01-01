@@ -37,7 +37,7 @@ import { completeEvent } from './events.ts'
 import { createFetcher, createRequest, limitBody } from './fetch.ts'
 import { isUnsupported } from './model.ts'
 import { can, support } from './supports.ts'
-import { forgeIterable, isFirstPage, iteratePages, memo } from './utils.ts'
+import { forgeIterable, isBrowser, isFirstPage, iteratePages, memo } from './utils.ts'
 import { parseReferences, parseWebUrl, referenceFor, resolveInstance, webUrlFor } from './web.ts'
 
 /** What support can depend on once the provider exists. */
@@ -556,10 +556,9 @@ function createProvider<TOptions extends ForgeOptionsBase, TState, HasWeb extend
   const { baseUrl, instance } = resolveInstance(definition, options)
   const origin = { forge: definition.forge, instance }
   // Browsers send their own user agent, and setting one can trigger a CORS preflight that some forges reject.
-  // Cloudflare Workers define `WorkerGlobalScope` but send none, and may lack `navigator`, which browser workers always have.
-  const browser = 'document' in globalThis
-    || ('WorkerGlobalScope' in globalThis && ![undefined, 'Cloudflare-Workers'].includes(globalThis.navigator?.userAgent))
-  const userAgent = options.userAgent ?? (browser ? undefined : 'forges')
+  const userAgent = options.userAgent ?? (isBrowser()
+    ? undefined
+    : 'forges')
   const headers = {
     ...definition.headers,
     ...userAgent

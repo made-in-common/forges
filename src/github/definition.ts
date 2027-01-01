@@ -154,7 +154,7 @@ import { perKind, supportOnly, verb } from '../define.ts'
 import { AuthenticationRequiredError, BranchMovedError, ForbiddenError, ForgeApiError, ForgeError, ForgeTimeoutError, InsufficientScopeError, MergeBlockedError, MergeConflictError, NotFoundError, RateLimitedError, ReadOnlyError, soleMergeMethod, toMergeError, UnsupportedOperationError } from '../errors.ts'
 import { anySignal, sleep } from '../fetch.ts'
 import { isNamespaceRef, isResolvedThread, reactionContent } from '../model.ts'
-import { actorLogin, createListing, degradesToWarning, forgeIterable, getManyConcurrently, hostOf, isFirstPage, iteratePages, mapConcurrent, memo, milestoneId, phased, rateLimitPart, requireIssueOrPull, requireThread, resolveToken, summariseChecks, teamOrg, toDate, toPage, toWarning, versionAtLeast } from '../utils.ts'
+import { actorLogin, createListing, degradesToWarning, forgeIterable, getManyConcurrently, hostOf, isBrowser, isFirstPage, iteratePages, mapConcurrent, memo, milestoneId, phased, rateLimitPart, requireIssueOrPull, requireThread, resolveToken, summariseChecks, teamOrg, toDate, toPage, toWarning, versionAtLeast } from '../utils.ts'
 import { nativeEventsFor } from '../webhooks.ts'
 import { createAppCredentials, createAuthHeaders, tokenKindOf } from './auth.ts'
 import { createGraphQLClient, graphqlError, graphqlOperations, graphqlUrl } from './graphql-client.ts'
@@ -1966,10 +1966,16 @@ function setupGitHub(ctx: GitHubContext, profile: GitHubProfile): GitHubSpec {
     }
   }
 
-  /** github.com serves file bytes from a CDN outside the REST API rate limit. */
-  const rawFetcher = host === 'api.github.com'
+  /**
+   * github.com serves file bytes from a CDN outside the REST API rate limit. It refuses every CORS preflight,
+   * so a browser can only use it without a credential or custom headers.
+   */
+  const rawFetcher = host === 'api.github.com' && (anonymous || !isBrowser())
     ? createFetcher({
         baseUrl: 'https://raw.githubusercontent.com',
+        headers: isBrowser()
+          ? {}
+          : ctx.headers,
         authHeaders: createAuthHeaders(options.auth, credentials),
       })
     : undefined

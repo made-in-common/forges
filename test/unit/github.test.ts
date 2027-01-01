@@ -6,7 +6,7 @@ import type { CheckRef, ThreadRef } from '../../src/model.ts'
 import type { Fixture } from '../utils/fixtures.ts'
 import { generateKeyPairSync } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { describe, expect, expectTypeOf, it, vi } from 'vitest'
+import { afterEach, describe, expect, expectTypeOf, it, vi } from 'vitest'
 import { declaredCapabilities } from '../../src/capabilities.ts'
 import { BranchMovedError, ContentNotTextError, ForbiddenError, InsufficientScopeError, NotFoundError, ReadOnlyError, UnresolvedThreadError, UnsupportedOperationError } from '../../src/errors.ts'
 import { abortable } from '../../src/fetch.ts'
@@ -2803,6 +2803,10 @@ describe('github repositories', () => {
 describe('github contents', () => {
   const sha = '6dcb09b5b57875f334f61aebed695e2e4193db5e'
 
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
   it('reads a text file and falls through to the blob endpoint for a large one', async () => {
     const { provider, calls } = tokenProvider()
 
@@ -2836,6 +2840,51 @@ describe('github contents', () => {
     })
     expect(calls).toHaveLength(1)
     expect(calls[0]!.authorization).toBe('Bearer t')
+  })
+
+  it('ignores `metadata: false` in a browser with a credential', async () => {
+    vi.stubGlobal('document', {})
+    const { provider, calls } = tokenProvider()
+
+    const file = await provider.contents.getFile(repo, 'package.json', { ref: 'main', as: 'text', metadata: false })
+
+    expect(file).toMatchObject({ sha: 'aa1', content: '{"name":"widgets"}\n' })
+    expect(calls.map(call => new URL(call.url).host)).toEqual(['api.github.com'])
+  })
+
+  it('rejects a directory without metadata in a browser with a credential', async () => {
+    vi.stubGlobal('document', {})
+    const { provider } = tokenProvider({
+      'GET https://api.github.com/repos/acme/widgets/contents/docs': { status: 200, body: [] },
+    })
+
+    await expect(provider.contents.getFile(repo, 'docs', { metadata: false })).rejects.toBeInstanceOf(NotFoundError)
+  })
+
+  it('reads a file without metadata from the raw host in an anonymous browser, without a CORS preflight', async () => {
+    vi.stubGlobal('document', {})
+    const { fetch, calls } = fixtureFetch('github', {
+      'GET https://raw.githubusercontent.com/acme/widgets/HEAD/README.md': { status: 200, body: 'hi' },
+    })
+
+    const file = await github({ fetch, userAgent: 'my-app' }).contents.getFile(repo, 'README.md', { as: 'text', metadata: false })
+
+    expect(file.content).toBe('hi')
+    expect([
+      ...calls[0]!.headers.keys(),
+    ]).toEqual([])
+  })
+
+  it('reads a file without metadata from the raw host with the credential on Cloudflare Workers', async () => {
+    vi.stubGlobal('WorkerGlobalScope', class {})
+    vi.stubGlobal('navigator', { userAgent: 'Cloudflare-Workers' })
+    const { provider, calls } = tokenProvider({
+      'GET https://raw.githubusercontent.com/acme/widgets/HEAD/README.md': { status: 200, body: 'hi' },
+    })
+
+    await provider.contents.getFile(repo, 'README.md', { metadata: false })
+
+    expect(calls.map(call => new URL(call.url).host)).toEqual(['raw.githubusercontent.com'])
   })
 
   it('reads a file without metadata from the contents API on GitHub Enterprise Server', async () => {

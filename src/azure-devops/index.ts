@@ -82,6 +82,14 @@ function itemVersion(ref: string): Record<string, string> {
   }
 }
 
+/** A repeated status is a new entry. A late result for an old push must not replace the one for a newer push. */
+function latestStatuses(statuses: AzureStatus[]): AzureStatus[] {
+  const latest = new Map(statuses
+    .toSorted((a, b) => (a.iterationId ?? 0) - (b.iterationId ?? 0) || a.id - b.id)
+    .map(raw => [`${raw.context.genre ?? ''}/${raw.context.name}`, raw]))
+  return Array.from(latest.values())
+}
+
 function setupAzure({ options, instance, origin: context, fetcher, baseUrl }: ProviderContext<AzureDevOpsOptions, undefined>): ProviderSpec & { web: WebLinks } {
   const enc = encodeURIComponent
   /** Pull request statuses, policy evaluations and WIQL queries redirect a request without credentials to sign in. */
@@ -277,12 +285,8 @@ function setupAzure({ options, instance, origin: context, fetcher, baseUrl }: Pr
         signal,
       }),
     ])
-    // A repeated status is a new entry. A late result for an old push must not replace the one for a newer push.
-    const latest = new Map(statuses.data.value
-      .toSorted((a, b) => (a.iterationId ?? 0) - (b.iterationId ?? 0) || a.id - b.id)
-      .map(raw => [`${raw.context.genre ?? ''}/${raw.context.name}`, raw]))
     return [
-      ...Array.from(latest.values(), raw => toStatusCheck(ref.repo, raw)),
+      ...latestStatuses(statuses.data.value).map(raw => toStatusCheck(ref.repo, raw)),
       ...evaluations.data.value.map(raw => toPolicyCheck(ref.repo, raw)),
     ]
   }
@@ -919,7 +923,7 @@ function setupAzure({ options, instance, origin: context, fetcher, baseUrl }: Pr
     },
     checks: {
       list: verb(true, async (repo, sha, options) => ({
-        items: (await fetcher.json<{ value: AzureStatus[] }>(`${repoPath(repo)}/commits/${sha}/statuses`, { signal: options?.signal })).data.value.map(raw => toStatusCheck(repo, raw)),
+        items: latestStatuses((await fetcher.json<{ value: AzureStatus[] }>(`${repoPath(repo)}/commits/${sha}/statuses`, { signal: options?.signal })).data.value).map(raw => toStatusCheck(repo, raw)),
       })),
       report: verb(true, async (repo, sha, input, options) => {
         const pull = input.thread && requireThread(input.thread, context)

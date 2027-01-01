@@ -234,6 +234,33 @@ describe('azure devops', () => {
     })
   })
 
+  it('returns only the latest status of each context of a commit', async () => {
+    const sha = 'a'.repeat(40)
+    const status = (id: number, state: string, genre = 'forges') => ({
+      id,
+      state,
+      context: { name: 'deploy', genre },
+    })
+    const { instance } = provider({
+      [`GET https://dev.azure.com/acme/Widgets/_apis/git/repositories/widgets/commits/${sha}/statuses?api-version=7.1`]: {
+        status: 200,
+        body: {
+          value: [
+            status(3, 'succeeded'),
+            status(1, 'pending'),
+            status(2, 'failed', 'other'),
+          ],
+        },
+      },
+    })
+    const { items } = await instance.checks.list(repo, sha)
+
+    expect(items.map(check => [check.name, check.state])).toEqual([
+      ['forges/deploy', 'success'],
+      ['other/deploy', 'failure'],
+    ])
+  })
+
   it('closes a work item by moving it to its type\'s completed state', async () => {
     const { instance, calls } = provider({
       'GET https://dev.azure.com/acme/Widgets/_apis/wit/workitems/101?api-version=7.1': {

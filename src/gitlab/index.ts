@@ -1077,6 +1077,7 @@ const GITLAB: ProviderDefinition<GitLabOptions, undefined, true> = {
         'users.sponsorable',
         'users.sponsorableMany',
         'threads.hideComment',
+        'ci.rerun',
       ],
       probeVersion: async () => (await fetcher.json<{ version?: string }>('/version')).data.version,
       web,
@@ -1725,6 +1726,7 @@ const GITLAB: ProviderDefinition<GitLabOptions, undefined, true> = {
             json: {
               title: input.title,
               description: input.body,
+              target_branch: input.base,
               state_event: input.state && STATE_EVENTS[input.state],
               labels: input.labels?.join(','),
               assignee_ids: input.assignees && await Promise.all(input.assignees.map(userId)),

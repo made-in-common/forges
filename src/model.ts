@@ -1931,6 +1931,8 @@ export interface ThreadInput {
 
 /** The fields that `threads.update()` changes. Fields left out stay as they are. */
 export interface ThreadUpdate {
+  /** The new target branch of a pull request. */
+  base?: string
   title?: string
   body?: string
   /** Closes or reopens the thread. To give a reason, use `threads.close()`. */

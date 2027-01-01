@@ -170,6 +170,7 @@ Links point to the Radicle explorer at `https://radicle.network/nodes/<host>/<ri
 | `ci.jobs` | ❌ | ❌ |
 | `ci.getJob` | ❌ | ❌ |
 | `ci.log` | ❌ | ❌ |
+| `ci.rerun` | ❌ | ❌ |
 | `ci.rerunFailed` | ❌ | ❌ |
 | `contents.getFile` | ✅ | ✅ |
 | `contents.tree` | ✅ | ✅ |

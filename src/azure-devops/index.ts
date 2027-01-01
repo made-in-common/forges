@@ -1161,7 +1161,14 @@ function setupAzure({ options, instance, origin: context, fetcher, baseUrl }: Pr
         if (input.labels) {
           await setPullLabels(ref, input.labels, options?.signal)
         }
-        const json = { title: input.title, description: input.body, status: input.state && PULL_STATUSES[input.state] }
+        const json = {
+          title: input.title,
+          description: input.body,
+          status: input.state && PULL_STATUSES[input.state],
+          targetRefName: input.base === undefined
+            ? undefined
+            : `refs/heads/${input.base}`,
+        }
         const edits = Object.values(json).some(value => value !== undefined)
         const { data } = await fetcher.json<AzurePullRequest>(pullPath(ref), edits
           ? { method: 'PATCH', json, signal: options?.signal }

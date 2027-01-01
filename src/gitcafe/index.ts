@@ -9,7 +9,7 @@ import { isSha, toFileContent } from '../contents.ts'
 import { defineForgeProvider, perKind, verb } from '../define.ts'
 import { MergeBlockedError, MergeConflictError, NotFoundError, UnsupportedOperationError } from '../errors.ts'
 import { eventTime } from '../events.ts'
-import { getManyConcurrently, hasEveryLabel, phased, rateLimitPart, requireIssueOrPull, resolveToken } from '../utils.ts'
+import { getManyConcurrently, hasEveryLabel, phased, rateLimitPart, refuseBase, requireIssueOrPull, resolveToken } from '../utils.ts'
 import { nativeEventsFor } from '../webhooks.ts'
 import { FORGE, REACTION_EMOJI, stripVariation, toBranch, toChangedFile, toCheck, toCollaborator, toCommit, toDelivery, toIssueComment, toIssueThread, toLabel, toMembers, toMilestone, toPullComment, toPullThread, toReactions, toRepo, toReview, toReviewComment, toReviewThreads, toRun, toStatusCheck, toTag, toTreeEntry, toUser, toWebhook, workflowFile } from './normalise.ts'
 import { GITCAFE_WEB } from './web.ts'
@@ -691,6 +691,7 @@ function setupGitCafe({ options, instance, origin: context, fetcher, baseUrl }: 
         return get(ref, writeOptions)
       }),
       update: perKind({ issue: 'unverified', pull_request: 'unverified' }, async (thread, input, writeOptions) => {
+        refuseBase(input.base, context)
         const ref = requireIssueOrPull(thread, context, 'update')
         if (input.title !== undefined || input.body !== undefined) {
           await write(ref, '', 'PATCH', { title: input.title, description: input.body }, writeOptions?.signal)

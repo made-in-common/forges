@@ -249,6 +249,7 @@ describe('read-only providers', () => {
     expect(forge.can('threads.subscribe', 'issue')).toBe(false)
     await expect(forge.threads.unsubscribe(issue)).rejects.toThrow(ReadOnlyError)
     await expect(forge.threads.close(issue)).rejects.toThrow(ReadOnlyError)
+    await expect(forge.threads.update(issue, { base: 'main' })).rejects.toThrow(ReadOnlyError)
     await expect(forge.threads.merge({ ...issue, kind: 'pull_request' })).rejects.toThrow(ReadOnlyError)
     await expect(forge.notifications.markRead({ forge: 'github', instance: 'github.com', id: '1' })).rejects.toBeInstanceOf(UnsupportedOperationError)
     await forge.repos.get(repo)

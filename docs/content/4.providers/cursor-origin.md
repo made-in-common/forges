@@ -189,6 +189,7 @@ Deliveries of `installation.*` events become `installation` events. You register
 | `ci.jobs` | ❌ | ❌ | ❌ | ❌ |
 | `ci.getJob` | ❌ | ❌ | ❌ | ❌ |
 | `ci.log` | ❌ | ❌ | ❌ | ❌ |
+| `ci.rerun` | ❌ | ❌ | ❌ | ❌ |
 | `ci.rerunFailed` | ❌ | ❌ | ❌ | ❌ |
 | `contents.getFile` | experimental | experimental | ❌ | ❌ |
 | `contents.tree` | experimental | experimental | ❌ | ❌ |

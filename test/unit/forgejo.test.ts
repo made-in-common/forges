@@ -1155,6 +1155,7 @@ describe('forgejo actions', () => {
       jobs: true,
       getJob: 'emulated',
       log: true,
+      rerun: true,
       rerunFailed: false,
     })
     expect(ci({ baseUrl: 'https://git.example.org' })).toEqual({
@@ -1163,6 +1164,7 @@ describe('forgejo actions', () => {
       jobs: false,
       getJob: false,
       log: false,
+      rerun: false,
       rerunFailed: false,
     })
     expect(ci({ baseUrl: 'https://git.example.org', instanceVersion: '15.0.2+gitea-1.22.0' })).toEqual({
@@ -1171,6 +1173,7 @@ describe('forgejo actions', () => {
       jobs: false,
       getJob: false,
       log: false,
+      rerun: false,
       rerunFailed: false,
     })
     expect(ci({ baseUrl: 'https://git.example.org', instanceVersion: '16.0.0+gitea-1.22.0' })).toEqual({
@@ -1179,6 +1182,7 @@ describe('forgejo actions', () => {
       jobs: true,
       getJob: 'emulated',
       log: true,
+      rerun: false,
       rerunFailed: false,
     })
     expect(forgejo({
@@ -1189,8 +1193,25 @@ describe('forgejo actions', () => {
       jobs: true,
       getJob: 'emulated',
       log: true,
+      rerun: false,
       rerunFailed: false,
     })
+  })
+
+  it('re-runs a whole run on Codeberg and Forgejo 17', async () => {
+    const { fetch, calls } = fixtureFetch('forgejo')
+    const provider = forgejo({ auth, fetch })
+    const instance = 'codeberg.org'
+
+    await provider.ci.rerun({
+      forge: 'forgejo',
+      instance,
+      repo: { ...repo, instance },
+      id: '7',
+    })
+
+    expect(calls.map(call => `${call.method} ${call.url}`)).toEqual(['POST https://codeberg.org/api/v1/repos/acme/widgets/actions/runs/7/rerun'])
+    expect(forgejo({ auth, baseUrl: 'https://git.example.org', instanceVersion: '17.0.0' }).can('ci.rerun')).toBe(true)
   })
 
   it('pages runs explicitly and keeps the branch where Forgejo ignores `ref`', async () => {
@@ -1373,6 +1394,7 @@ describe('gitea actions', () => {
       jobs: true,
       getJob: true,
       log: true,
+      rerun: true,
       rerunFailed: true,
     })
     expect(ci({
@@ -1383,6 +1405,7 @@ describe('gitea actions', () => {
       jobs: true,
       getJob: true,
       log: false,
+      rerun: false,
       rerunFailed: false,
     })
     expect(ci({ auth, baseUrl: 'https://git.example.org' })).toEqual({
@@ -1391,6 +1414,7 @@ describe('gitea actions', () => {
       jobs: false,
       getJob: false,
       log: false,
+      rerun: false,
       rerunFailed: false,
     })
     expect(ci({ auth, baseUrl: 'https://git.example.org', instanceVersion: '1.24.7' })).toEqual({
@@ -1399,6 +1423,7 @@ describe('gitea actions', () => {
       jobs: false,
       getJob: false,
       log: true,
+      rerun: false,
       rerunFailed: false,
     })
     expect(ci({ auth, baseUrl: 'https://git.example.org', instanceVersion: '1.25.0' })).toEqual({
@@ -1407,6 +1432,7 @@ describe('gitea actions', () => {
       jobs: true,
       getJob: true,
       log: true,
+      rerun: false,
       rerunFailed: false,
     })
     expect(ci({ auth, baseUrl: 'https://git.example.org', instanceVersion: '1.26.0' })).toEqual({
@@ -1415,8 +1441,24 @@ describe('gitea actions', () => {
       jobs: true,
       getJob: true,
       log: true,
+      rerun: true,
       rerunFailed: true,
     })
+  })
+
+  it('re-runs a whole run', async () => {
+    const { fetch, calls } = fixtureFetch('gitea')
+    const provider = gitea({ auth, fetch })
+    const instance = 'gitea.com'
+
+    await provider.ci.rerun({
+      forge: 'gitea',
+      instance,
+      repo: { ...repo, instance },
+      id: '7',
+    })
+
+    expect(calls.map(call => `${call.method} ${call.url}`)).toEqual(['POST https://gitea.com/api/v1/repos/acme/widgets/actions/runs/7/rerun'])
   })
 
   it('re-runs the failed jobs of a run', async () => {
@@ -1834,6 +1876,35 @@ describe('forgejo thread updates', () => {
     }).page()
 
     expect(new URL(calls[0]!.url).searchParams.get('since')).toBe('2026-03-01T12:00:00.000Z')
+  })
+
+  it('changes the base before closing a pull request', async () => {
+    const { instance, calls } = provider({
+      'PATCH https://codeberg.org/api/v1/repos/acme/widgets/pulls/7': {
+        status: 200,
+        body: { number: 7, state: 'closed' },
+      },
+    })
+    await instance.threads.update(thread('pull_request', '7'), { base: 'main', state: 'closed' })
+
+    expect(writes(calls).map(call => JSON.parse(call.body!))).toEqual([
+      { base: 'main' },
+      { state: 'closed' },
+    ])
+  })
+
+  it('changes the base and title in one edit', async () => {
+    const { instance, calls } = provider({
+      'PATCH https://codeberg.org/api/v1/repos/acme/widgets/pulls/7': {
+        status: 200,
+        body: { number: 7, state: 'open' },
+      },
+    })
+    await instance.threads.update(thread('pull_request', '7'), { base: 'main', title: 'Widgets' })
+
+    expect(writes(calls).map(call => JSON.parse(call.body!))).toEqual([
+      { base: 'main', title: 'Widgets' },
+    ])
   })
 
   it('closes, relabels and reassigns a pull request in one edit', async () => {

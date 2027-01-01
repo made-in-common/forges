@@ -596,6 +596,39 @@ describe('github thread updates', () => {
     expect(thread.ref.kind).toBe('pull_request')
   })
 
+  it('retargets a pull request in one request', async () => {
+    const { provider, calls } = tokenProvider()
+    await provider.threads.update(pull, { base: 'main' })
+
+    expect(calls.map(call => `${call.method} ${call.url}`)).toEqual(['PATCH https://api.github.com/repos/acme/widgets/pulls/42'])
+    expect(JSON.parse(calls[0]!.body!)).toEqual({ base: 'main' })
+  })
+
+  it.each([
+    [
+      { labels: [] },
+      ['PATCH /repos/acme/widgets/pulls/42', 'PATCH /repos/acme/widgets/issues/42', 'GET /repos/acme/widgets/pulls/42'],
+    ],
+    [
+      { state: 'closed' as const },
+      ['PATCH /repos/acme/widgets/pulls/42', 'PATCH /repos/acme/widgets/pulls/42'],
+    ],
+  ])('changes the base in its own request before %o', async (input, requests) => {
+    const { provider, calls } = tokenProvider()
+    await provider.threads.update(pull, { base: 'main', ...input })
+
+    expect(calls.map(call => `${call.method} ${new URL(call.url).pathname}`)).toEqual(requests)
+    expect(JSON.parse(calls[0]!.body!)).toEqual({ base: 'main' })
+    expect(JSON.parse(calls[1]!.body!)).toEqual(input)
+  })
+
+  it('refuses a base on an issue before editing it', async () => {
+    const { provider, calls } = tokenProvider()
+
+    await expect(provider.threads.update({ ...pull, kind: 'issue' }, { title: 'New', base: 'main' })).rejects.toBeInstanceOf(UnsupportedOperationError)
+    expect(calls).toEqual([])
+  })
+
   it('lists comments since a time when upserting a comment with since', async () => {
     const marked = {
       id: 7,
@@ -2564,6 +2597,7 @@ describe('github checks and CI', () => {
       'ci.jobs',
       'ci.getJob',
       'ci.log',
+      'ci.rerun',
       'ci.rerunFailed',
     ] as const
 
@@ -2578,6 +2612,7 @@ describe('github checks and CI', () => {
       'ci.jobs': { actions: 'read' },
       'ci.getJob': { actions: 'read' },
       'ci.log': { actions: 'read' },
+      'ci.rerun': { actions: 'write' },
       'ci.rerunFailed': { actions: 'write' },
     })
   })
@@ -2679,6 +2714,20 @@ describe('github checks and CI', () => {
       await expect(provider.ci.runs(repo, { sha }).page()).rejects.toThrow(TypeError)
     }
     expect(calls).toEqual([])
+  })
+
+  it('re-runs every job of a workflow run', async () => {
+    const { provider, calls } = tokenProvider()
+
+    await provider.ci.rerun({
+      forge: 'github',
+      instance: 'github.com',
+      repo,
+      id: '77',
+    })
+
+    expect(calls.map(call => `${call.method} ${call.url}`)).toEqual(['POST https://api.github.com/repos/acme/widgets/actions/runs/77/rerun'])
+    expect(github({}).can('ci.rerun')).toBe(false)
   })
 
   it('re-runs the failed jobs of a workflow run', async () => {

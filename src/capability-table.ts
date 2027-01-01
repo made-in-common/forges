@@ -192,6 +192,7 @@ const TABLE = [
   { capability: 'ci.jobs', listing: true },
   { capability: 'ci.getJob', spec: 'ci.getJob', derived: 'ciJob' },
   { capability: 'ci.log' },
+  { capability: 'ci.rerun', write: true },
   { capability: 'ci.rerunFailed', write: true },
   { capability: 'contents.getFile' },
   { capability: 'contents.tree', listing: true },

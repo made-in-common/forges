@@ -225,6 +225,31 @@
         "description": "The bytes, as `application/octet-stream`."
       }
     },
+    "ci.rerun": {
+      "summary": "Re-runs every job of a finished CI run. Forges reject a run that is still going. A repeat can start another attempt.",
+      "write": true,
+      "account": false,
+      "params": [
+        {
+          "name": "ref",
+          "optional": false,
+          "schema": {
+            "$ref": "#/components/schemas/CiRunRef"
+          }
+        },
+        {
+          "name": "options",
+          "optional": true,
+          "options": true,
+          "schema": {
+            "$ref": "#/components/schemas/BaseOptions"
+          }
+        }
+      ],
+      "result": {
+        "type": "null"
+      }
+    },
     "ci.rerunFailed": {
       "summary": "Re-runs the jobs of a CI run that failed, and the jobs that depend on them. A repeat can start another attempt.",
       "write": true,
@@ -3536,7 +3561,7 @@
       }
     },
     "threads.update": {
-      "summary": "Changes the title, body, state, labels or assignees of a thread. Fields left out stay as they are.\nThis is one request where the forge accepts every field together. Elsewhere it makes the same calls as\n`close()`, `setLabels()` and `setAssignees()`, so a failed call can leave earlier fields changed.\nA field the forge cannot set on this kind of thread throws `UnsupportedOperationError` before anything is written.",
+      "summary": "Changes the title, body, state, labels or assignees of a thread, or the base branch of a pull request.\nFields left out stay as they are.\nThis is one request where the forge accepts every field together. Elsewhere it makes the same calls as\n`close()`, `setLabels()` and `setAssignees()`, so a failed call can leave earlier fields changed.\nA field the forge cannot set on this kind of thread throws `UnsupportedOperationError` before anything is written.",
       "write": true,
       "account": false,
       "params": [
@@ -6838,6 +6863,10 @@
               "$ref": "#/components/schemas/Support",
               "description": "Support for `ci.log()`. `false` where job logs are not reachable over the API."
             },
+            "rerun": {
+              "$ref": "#/components/schemas/Support",
+              "description": "Support for `ci.rerun()`."
+            },
             "rerunFailed": {
               "$ref": "#/components/schemas/Support",
               "description": "Support for `ci.rerunFailed()`."
@@ -6849,6 +6878,7 @@
             "jobs",
             "getJob",
             "log",
+            "rerun",
             "rerunFailed"
           ]
         },
@@ -12430,6 +12460,10 @@
     "ThreadUpdate": {
       "type": "object",
       "properties": {
+        "base": {
+          "type": "string",
+          "description": "The new target branch of a pull request."
+        },
         "title": {
           "type": "string"
         },

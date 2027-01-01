@@ -7,7 +7,7 @@ import type { GiteeBranch, GiteeCheckRun, GiteeComment, GiteeCommit, GiteeCompar
 import { fromBase64, toFileContent } from '../contents.ts'
 import { defineForgeProvider, perKind, verb } from '../define.ts'
 import { ForgeError, MergeMethodRequiredError, NotFoundError, toMergeError, UnsupportedOperationError } from '../errors.ts'
-import { actorLogin, firstPageEtag, getManyConcurrently, hasEveryLabel, hexColour, isFirstPage, iteratePages, phased, rateLimitPart, requireIssueOrPull, requireThread, resolveToken, summariseChecks, toDate, toPage, toWarning, withEtag } from '../utils.ts'
+import { actorLogin, firstPageEtag, getManyConcurrently, hasEveryLabel, hexColour, isFirstPage, iteratePages, phased, rateLimitPart, refuseBase, requireIssueOrPull, requireThread, resolveToken, summariseChecks, toDate, toPage, toWarning, withEtag } from '../utils.ts'
 import { nativeEventsFor } from '../webhooks.ts'
 import { FORGE, isConversationComment, toActor, toBranch, toChangedFile, toCheck, toComment, toCommentEvent, toCommit, toIssueThread, toLabel, toLogEvent, toNotification, toPullThread, toRelease, toRepo, toRepoRef, toTag, toTreeEntry, toWebhook } from './normalise.ts'
 import { GITEE_WEB } from './web.ts'
@@ -929,6 +929,7 @@ function setupGitee({ options, instance, origin: context, fetcher, baseUrl }: Pr
         }, data)
       }),
       update: perKind({ issue: 'unverified', pull_request: true }, async (thread, input, options) => {
+        refuseBase(input.base, context)
         const ref = requireIssueOrPull(thread, context, 'update')
         const json = {
           title: input.title,

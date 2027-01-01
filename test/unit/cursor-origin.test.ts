@@ -339,6 +339,13 @@ describe('cursor origin thread updates', () => {
     expect(calls.map(call => `${call.method} ${call.path.replace(/^.*\/pulls\//, '')}`)).toEqual(['PUT 12/labels', 'GET 12'])
   })
 
+  it('refuses a new base before it changes labels', async () => {
+    const { instance, calls } = serve()
+
+    await expect(instance.threads.update(pull, { base: 'main', labels: [] })).rejects.toThrow(UnsupportedOperationError)
+    expect(calls).toEqual([])
+  })
+
   it('refuses assignees before it writes anything', async () => {
     const { instance, calls } = serve()
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { azureDevOps } from '../../src/azure-devops/index.ts'
-import { NotFoundError } from '../../src/errors.ts'
+import { NotFoundError, UnsupportedOperationError } from '../../src/errors.ts'
 import { fixtureFetch, hangingFetch, payloadFixture } from '../utils/fixtures.ts'
 
 const repo = {
@@ -137,6 +137,128 @@ describe('azure devops', () => {
 
     expect(thread.checks).toBeUndefined()
     expect(calls.some(call => call.url.includes('/statuses') || call.url.includes('/policy/'))).toBe(false)
+  })
+
+  describe('checks reported on a pull request', () => {
+    const sha = 'a'.repeat(40)
+    const api = 'https://dev.azure.com/acme/Widgets/_apis/git/repositories/widgets'
+    const iterations = (...shas: string[]) => ({
+      [`GET ${api}/pullRequests/42/iterations?api-version=7.1`]: {
+        status: 200,
+        body: {
+          value: shas.map((commitId, index) => ({
+            id: index + 1,
+            sourceRefCommit: { commitId },
+          })),
+        },
+      },
+    })
+
+    it('posts to the pull request, on the latest iteration of the commit, and reads it back', async () => {
+      const posted: unknown[] = []
+      const { fetch } = fixtureFetch('azure-devops', iterations('b'.repeat(40), sha, sha, 'c'.repeat(40)))
+      const instance = azureDevOps({
+        auth: { type: 'token', token: 'pat' },
+        organization: 'acme',
+        fetch: async (url, init) => {
+          if (!url.startsWith(`${api}/pullRequests/42/statuses?`)) {
+            return fetch(url, init)
+          }
+          if (init?.method === 'POST') {
+            posted.push({
+              id: posted.length + 1,
+              ...JSON.parse(init.body as string),
+            })
+            return Response.json(posted.at(-1))
+          }
+          return Response.json({ value: posted })
+        },
+      })
+      const reported = await instance.checks.report({ ...repo, name: 'fork' }, sha, { name: 'deploy', state: 'success', thread: pull })
+
+      expect(posted).toEqual([
+        {
+          id: 1,
+          iterationId: 3,
+          state: 'succeeded',
+          context: { name: 'deploy', genre: 'forges' },
+        },
+      ])
+      expect((await instance.threads.checks(pull)).items).toContainEqual(reported)
+    })
+
+    it('posts nothing for a commit that is not the head of an iteration', async () => {
+      const { instance, calls } = provider(iterations('b'.repeat(40)))
+
+      await expect(instance.checks.report(repo, sha, { name: 'deploy', state: 'success', thread: pull })).rejects.toBeInstanceOf(NotFoundError)
+      expect(calls.some(call => call.method === 'POST')).toBe(false)
+    })
+
+    it('posts nothing for an issue', async () => {
+      const { instance, calls } = provider()
+
+      await expect(instance.checks.report(repo, sha, {
+        name: 'deploy',
+        state: 'success',
+        thread: { ...pull, kind: 'issue' },
+      })).rejects.toBeInstanceOf(UnsupportedOperationError)
+      expect(calls).toEqual([])
+    })
+
+    it('returns only the latest status of each context, from the latest push', async () => {
+      const status = (id: number, iterationId: number, state: string, genre = 'forges') => ({
+        id,
+        iterationId,
+        state,
+        context: { name: 'deploy', genre },
+      })
+      const { instance } = provider({
+        [`GET ${api}/pullRequests/42/statuses?api-version=7.1`]: {
+          status: 200,
+          body: {
+            value: [
+              status(4, 1, 'failed'),
+              status(3, 2, 'succeeded'),
+              status(1, 2, 'pending'),
+              status(2, 1, 'failed', 'other'),
+            ],
+          },
+        },
+      })
+      const { items } = await instance.threads.checks(pull)
+
+      expect(items.filter(check => check.ref.type === 'status').map(check => [check.name, check.state])).toEqual([
+        ['other/deploy', 'failure'],
+        ['forges/deploy', 'success'],
+      ])
+    })
+  })
+
+  it('returns only the latest status of each context of a commit', async () => {
+    const sha = 'a'.repeat(40)
+    const status = (id: number, state: string, genre = 'forges') => ({
+      id,
+      state,
+      context: { name: 'deploy', genre },
+    })
+    const { instance } = provider({
+      [`GET https://dev.azure.com/acme/Widgets/_apis/git/repositories/widgets/commits/${sha}/statuses?api-version=7.1`]: {
+        status: 200,
+        body: {
+          value: [
+            status(3, 'succeeded'),
+            status(1, 'pending'),
+            status(2, 'failed', 'other'),
+          ],
+        },
+      },
+    })
+    const { items } = await instance.checks.list(repo, sha)
+
+    expect(items.map(check => [check.name, check.state])).toEqual([
+      ['forges/deploy', 'success'],
+      ['other/deploy', 'failure'],
+    ])
   })
 
   it('closes a work item by moving it to its type\'s completed state', async () => {
@@ -704,5 +826,66 @@ describe('azure devops pull request webhooks', () => {
     const [event] = await ingest(eventType, status)
     expect(event).toMatchObject({ kind: 'other', action })
     expect(event!.detail).toBeUndefined()
+  })
+})
+
+describe('azure devops commit listings', () => {
+  function commitServer(total: number) {
+    const shas = Array.from({ length: total }, (_, index) => index.toString(16).padStart(40, '0'))
+    const requests: URLSearchParams[] = []
+    const instance = azureDevOps({
+      auth: { type: 'token', token: 'pat' },
+      organization: 'acme',
+      fetch: async (url) => {
+        const { pathname, searchParams } = new URL(url)
+        requests.push(searchParams)
+        // An endless listing would hang the worker before the test could time out.
+        if (requests.length > 10) {
+          throw new Error('too many requests')
+        }
+        const isPull = pathname.includes('/pullRequests/')
+        const top = Number(searchParams.get('$top') ?? 100)
+        // As on dev.azure.com, pull request commits ignore `$skip` and the token holds more than an offset.
+        const start = isPull
+          ? Number(searchParams.get('continuationToken')?.split(':')[1] ?? 0)
+          : Number(searchParams.get('$skip') ?? 0)
+        const more = start + top < total
+        return Response.json({
+          value: shas.slice(start, start + top).map(commitId => ({ commitId })),
+        }, {
+          headers: isPull && more
+            ? { 'x-ms-continuationtoken': `head:${start + top}` }
+            : {},
+        })
+      },
+    })
+    return { instance, shas, requests }
+  }
+
+  it.each([
+    { perPage: undefined, total: 120, pages: 3 },
+    { perPage: 0, total: 120, pages: 3 },
+    { perPage: 2, total: 5, pages: 3 },
+    { perPage: 2, total: 4, pages: 3 },
+  ])('pages through every commit of a repository with perPage $perPage and $total commits', async ({ perPage, total, pages }) => {
+    const { instance, shas, requests } = commitServer(total)
+    const commits = await Array.fromAsync(instance.commits.list(repo, { perPage, path: 'src' }))
+
+    expect(commits.map(commit => commit.sha)).toEqual(shas)
+    expect(requests).toHaveLength(pages)
+    expect(requests.every(query => query.get('searchCriteria.itemPath') === 'src')).toBe(true)
+  })
+
+  it.each([
+    { perPage: undefined, total: 120, pages: 3 },
+    { perPage: 0, total: 120, pages: 3 },
+    { perPage: 2, total: 5, pages: 3 },
+    { perPage: 2, total: 4, pages: 2 },
+  ])('pages through every commit of a pull request with perPage $perPage and $total commits', async ({ perPage, total, pages }) => {
+    const { instance, shas, requests } = commitServer(total)
+    const commits = await Array.fromAsync(instance.threads.commits(pull, { perPage }))
+
+    expect(commits.map(commit => commit.sha)).toEqual(shas)
+    expect(requests).toHaveLength(pages)
   })
 })

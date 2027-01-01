@@ -51,8 +51,9 @@ const PER_PAGE = 50
 async function withAllChanges<T extends AzureCommit | AzureCommitDiffs>(read: (limit: number) => Promise<T>, limit: number): Promise<T> {
   const data = await read(limit)
   const total = Object.values(data.changeCounts ?? {}).reduce((sum, count) => sum + count, 0)
-  return total > (data.changes?.length ?? 0)
-    ? read(total)
+  // A branch can move between requests, so the next answer can have more changes again.
+  return total > limit
+    ? withAllChanges(read, total)
     : data
 }
 

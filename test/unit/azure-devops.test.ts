@@ -685,7 +685,7 @@ describe('azure devops commits and comparisons', () => {
   })
 
   /** Sends as many of `changes` as the request asks for, and the counts of all of them. */
-  function changeServer(changes: Array<{ changeType: string, item: { path: string, isFolder?: boolean } }>) {
+  function changeServer(changes: Array<{ changeType: string, item: { path: string, isFolder?: boolean } }>, afterFirst?: () => void) {
     const limits: number[] = []
     const instance = azureDevOps({
       auth: { type: 'token', token: 'pat' },
@@ -694,11 +694,15 @@ describe('azure devops commits and comparisons', () => {
         const { searchParams } = new URL(url)
         const limit = Number(searchParams.get('changeCount') ?? searchParams.get('$top'))
         limits.push(limit)
-        return Response.json({
+        const response = Response.json({
           commitId: sha,
           changeCounts: { 'Add': changes.length - 1, 'Edit, Rename': 1 },
           changes: changes.slice(0, limit),
         })
+        if (limits.length === 1) {
+          afterFirst?.()
+        }
+        return response
       },
     })
     return { instance, limits }
@@ -751,6 +755,15 @@ describe('azure devops commits and comparisons', () => {
 
     expect(comparison.files).toHaveLength(files)
     expect(server.limits).toEqual(limits)
+  })
+
+  it('reads every file of a comparison that grows between requests', async () => {
+    const changes = added(1334)
+    const server = changeServer(changes, () => changes.push(...added(166)))
+    const comparison = await server.instance.contents.compare(repo, 'main', 'next')
+
+    expect(comparison.files).toHaveLength(1500)
+    expect(server.limits).toEqual([1000, 1334, 1500])
   })
 
   it('reads a large comparison once when the caller wants no files', async () => {

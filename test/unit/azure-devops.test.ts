@@ -734,10 +734,49 @@ describe('azure devops webhooks', () => {
   })[0]
 
   it('reads the repository of a build.complete delivery whose project sits on the resource', () => {
-    expect(translate(JSON.parse(payloadFixture('azure-devops', 'webhooks/build-complete')))).toMatchObject({
+    const payload = JSON.parse(payloadFixture('azure-devops', 'webhooks/build-complete'))
+    expect(payload.resource.repository.type).toBe('TfsGit')
+    expect(translate(payload)).toMatchObject({
       kindRaw: 'build.complete',
       repo: widgets,
     })
+  })
+
+  it.each([
+    'GitHub',
+    'GitHubEnterprise',
+    'Bitbucket',
+    'TfsVersionControl',
+  ])(
+    'leaves repo unset for a build.complete delivery from a %s repository',
+    (type) => {
+      expect(translate({
+        id: 'e1',
+        eventType: 'build.complete',
+        resource: {
+          project: { id: 'p1', name: 'FabrikamFiberChat' },
+          repository: {
+            id: 'other-owner/widgets',
+            type,
+            name: 'widgets',
+          },
+        },
+      })?.repo).toBeUndefined()
+    },
+  )
+
+  it('leaves repo unset for a build.complete delivery whose repository omits type', () => {
+    expect(translate({
+      id: 'e1',
+      eventType: 'build.complete',
+      resource: {
+        project: { id: 'p1', name: 'FabrikamFiberChat' },
+        repository: {
+          id: 'a6a6a6a6-bbbb-cccc-dddd-e7e7e7e7e7e7',
+          name: 'MainRepo',
+        },
+      },
+    })?.repo).toBeUndefined()
   })
 
   it('reads the repository of a git.repo.deleted delivery with flat repository fields', () => {
@@ -748,7 +787,9 @@ describe('azure devops webhooks', () => {
   })
 
   it('keeps the nested repository of a pull request comment', () => {
-    expect(translate(JSON.parse(payloadFixture('azure-devops', 'webhooks/pull-request-comment')))).toMatchObject({
+    const payload = JSON.parse(payloadFixture('azure-devops', 'webhooks/pull-request-comment'))
+    expect(payload.resource.pullRequest.repository.type).toBeUndefined()
+    expect(translate(payload)).toMatchObject({
       repo: {
         forge: 'azure-devops',
         instance: 'dev.azure.com',
@@ -757,6 +798,49 @@ describe('azure devops webhooks', () => {
         externalId: 'a4c8e7d2-0000-4000-8000-0000000000aa',
       },
     })
+  })
+
+  it('keeps a git.push repository when type is absent', () => {
+    expect(translate({
+      id: 'e1',
+      eventType: 'git.push',
+      resource: {
+        refUpdates: [
+          { name: 'refs/heads/main', oldObjectId: 'a0a', newObjectId: 'b0b' },
+        ],
+        repository: {
+          id: 'r1',
+          name: 'widgets',
+          project: { id: 'p1', name: 'Widgets' },
+        },
+      },
+    })).toMatchObject({
+      repo: {
+        forge: 'azure-devops',
+        instance: 'dev.azure.com',
+        owner: 'acme/Widgets',
+        name: 'widgets',
+        externalId: 'r1',
+      },
+    })
+  })
+
+  it('leaves repo unset when a non-build event carries a non-TfsGit repository type', () => {
+    expect(translate({
+      id: 'e1',
+      eventType: 'git.push',
+      resource: {
+        refUpdates: [
+          { name: 'refs/heads/main', oldObjectId: 'a0a', newObjectId: 'b0b' },
+        ],
+        repository: {
+          id: 'other-owner/widgets',
+          type: 'GitHub',
+          name: 'widgets',
+          project: { id: 'p1', name: 'Widgets' },
+        },
+      },
+    })?.repo).toBeUndefined()
   })
 
   it.each([

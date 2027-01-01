@@ -28,23 +28,45 @@ function projectNameOf(value: unknown): string | undefined {
     : undefined
 }
 
+function repositoryTypeOf(value: unknown): string | undefined {
+  if (!value || typeof value !== 'object') {
+    return undefined
+  }
+  const type = (value as { type?: unknown }).type
+  return filled(type)
+    ? type
+    : undefined
+}
+
 /**
  * Reads a repository from a service hook resource.
  *
  * Pull requests, pushes and most repository events nest `repository.project`.
  * `build.complete` puts the project on the resource and a repository without
  * that nest, and `git.repo.deleted` uses flat `repositoryId` / `repositoryName`.
+ *
+ * Build repositories carry `type`. Only Azure Repos (`TfsGit`) becomes a
+ * `RepoRef`; GitHub, Bitbucket and other sources stay unset. Other events omit
+ * `type`, so they keep the previous behaviour unless a non-`TfsGit` type is
+ * present.
  */
 function repoFromAzureWebhook(
   instance: string,
   organization: string,
   resource: Record<string, unknown>,
   pull: AzurePullRequest | undefined,
+  eventType: string,
 ): RepoRef | undefined {
   if (!filled(organization)) {
     return undefined
   }
-  const nested = (pull?.repository ?? resource.repository) as Partial<AzureRepository> | undefined
+  const nested = (pull?.repository ?? resource.repository) as (Partial<AzureRepository> & { type?: unknown }) | undefined
+  const repositoryType = repositoryTypeOf(nested)
+  if (eventType === 'build.complete'
+    ? repositoryType !== 'TfsGit'
+    : repositoryType !== undefined && repositoryType !== 'TfsGit') {
+    return undefined
+  }
   const projectName = projectNameOf(nested?.project) ?? projectNameOf(resource.project)
   const name = filled(nested?.name)
     ? nested.name
@@ -75,7 +97,7 @@ export function translateAzureWebhook(instance: string, organization: string, de
   const pull = (resource.pullRequest ?? (event.eventType.startsWith('git.pullrequest')
     ? resource
     : undefined)) as AzurePullRequest | undefined
-  const repo = repoFromAzureWebhook(instance, organization, resource, pull)
+  const repo = repoFromAzureWebhook(instance, organization, resource, pull, event.eventType)
   const base = {
     forge: FORGE,
     instance,

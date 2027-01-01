@@ -1,0 +1,19 @@
+{
+  "id": "a0a0a0a0-bbbb-cccc-dddd-e1e1e1e1e1e1",
+  "eventType": "git.repo.deleted",
+  "publisherId": "tfs",
+  "message": {
+    "text": "Git repository c2c2c2c2-dddd-eeee-ffff-a3a3a3a3a3a3 was deleted."
+  },
+  "resource": {
+    "project": {
+      "id": "00aa00aa-bb11-cc22-dd33-44ee44ee44ee",
+      "name": "Contoso"
+    },
+    "repositoryId": "c2c2c2c2-dddd-eeee-ffff-a3a3a3a3a3a3",
+    "repositoryName": "Fabrikam-Fiber-Git",
+    "isHardDelete": false
+  },
+  "resourceVersion": "1.0-preview.1",
+  "createdDate": "2025-06-12T20:33:32.512Z"
+}

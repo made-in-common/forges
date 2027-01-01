@@ -14,16 +14,90 @@ const PULL_KINDS: Record<string, EventKind> = {
   'ms.vss-code.git-pullrequest-comment-event': 'comment',
 }
 
+function filled(value: unknown): value is string {
+  return typeof value === 'string' && value !== ''
+}
+
+function projectNameOf(value: unknown): string | undefined {
+  if (!value || typeof value !== 'object') {
+    return undefined
+  }
+  const name = (value as { name?: unknown }).name
+  return filled(name)
+    ? name
+    : undefined
+}
+
+function repositoryTypeOf(value: unknown): string | undefined {
+  if (!value || typeof value !== 'object') {
+    return undefined
+  }
+  const type = (value as { type?: unknown }).type
+  return filled(type)
+    ? type
+    : undefined
+}
+
+/**
+ * Reads a repository from a service hook resource.
+ *
+ * Pull requests, pushes and most repository events nest `repository.project`.
+ * `build.complete` puts the project on the resource and a repository without
+ * that nest, and `git.repo.deleted` uses flat `repositoryId` / `repositoryName`.
+ *
+ * Build repositories carry `type`. Only Azure Repos (`TfsGit`) becomes a
+ * `RepoRef`; GitHub, Bitbucket and other sources stay unset. Other events omit
+ * `type`, so they keep the previous behaviour unless a non-`TfsGit` type is
+ * present.
+ */
+function repoFromAzureWebhook(
+  instance: string,
+  organization: string,
+  resource: Record<string, unknown>,
+  pull: AzurePullRequest | undefined,
+  eventType: string,
+): RepoRef | undefined {
+  if (!filled(organization)) {
+    return undefined
+  }
+  const nested = (pull?.repository ?? resource.repository) as (Partial<AzureRepository> & { type?: unknown }) | undefined
+  const repositoryType = repositoryTypeOf(nested)
+  if (eventType === 'build.complete'
+    ? repositoryType !== 'TfsGit'
+    : repositoryType !== undefined && repositoryType !== 'TfsGit') {
+    return undefined
+  }
+  const projectName = projectNameOf(nested?.project) ?? projectNameOf(resource.project)
+  const name = filled(nested?.name)
+    ? nested.name
+    : filled(resource.repositoryName)
+      ? resource.repositoryName
+      : undefined
+  if (!projectName || !name) {
+    return undefined
+  }
+  const id = filled(nested?.id)
+    ? nested.id
+    : filled(resource.repositoryId)
+      ? resource.repositoryId
+      : undefined
+  const ref = toRepoRef(instance, organization, {
+    id: id ?? '',
+    name,
+    project: { id: '', name: projectName },
+  })
+  return id
+    ? ref
+    : { ...ref, externalId: undefined }
+}
+
 export function translateAzureWebhook(instance: string, organization: string, delivery: WebhookDelivery): ForgeEventInput[] {
   const event = JSON.parse(bodyText(delivery.body)) as AzureServiceHookEvent
   const resource = event.resource
   const pull = (resource.pullRequest ?? (event.eventType.startsWith('git.pullrequest')
     ? resource
     : undefined)) as AzurePullRequest | undefined
-  const repository = (pull?.repository ?? resource.repository) as AzureRepository | undefined
-  const repo: RepoRef | undefined = repository?.project
-    ? toRepoRef(instance, organization, repository)
-    : undefined
+  const repo = repoFromAzureWebhook(instance, organization, resource, pull, event.eventType)
   const base = {
     forge: FORGE,
     instance,
@@ -147,7 +221,7 @@ export function translateAzureWebhook(instance: string, organization: string, de
         detail: {
           type: 'repo_renamed',
           from: String((resource as { oldName?: string }).oldName ?? ''),
-          to: repository!.name,
+          to: repo.name,
         },
         summary: event.message?.text ?? 'Repository renamed',
       },

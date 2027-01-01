@@ -1,0 +1,24 @@
+{
+  "actor": {
+    "nickname": "ada",
+    "display_name": "Ada Lovelace",
+    "uuid": "{ada}"
+  },
+  "repository": {
+    "uuid": "{repo}",
+    "name": "Widgets App",
+    "full_name": "acme/widgets",
+    "slug": "widgets",
+    "workspace": { "slug": "acme" }
+  },
+  "changes": {
+    "name": {
+      "old": "Old Display Name",
+      "new": "Widgets App"
+    },
+    "full_name": {
+      "old": "acme/old-widgets",
+      "new": "acme/widgets"
+    }
+  }
+}

@@ -604,35 +604,22 @@ describe('github thread updates', () => {
     expect(JSON.parse(calls[0]!.body!)).toEqual({ base: 'main' })
   })
 
-  it('changes the base on the pull request and labels on the issue', async () => {
-    const { provider, calls } = tokenProvider({
-      'PATCH https://api.github.com/repos/acme/widgets/pulls/42': {
-        status: 200,
-        body: {
-          number: 42,
-          state: 'open',
-          base: { ref: 'main' },
-          head: { ref: 'topic' },
-        },
-      },
-    })
-    const thread = await provider.threads.update(pull, { base: 'main', labels: [] })
+  it.each([
+    [
+      { labels: [] },
+      ['PATCH /repos/acme/widgets/pulls/42', 'PATCH /repos/acme/widgets/issues/42', 'GET /repos/acme/widgets/pulls/42'],
+    ],
+    [
+      { state: 'closed' as const },
+      ['PATCH /repos/acme/widgets/pulls/42', 'PATCH /repos/acme/widgets/pulls/42'],
+    ],
+  ])('changes the base in its own request before %o', async (input, requests) => {
+    const { provider, calls } = tokenProvider()
+    await provider.threads.update(pull, { base: 'main', ...input })
 
-    expect(calls.map(call => call.method)).toEqual(['PATCH', 'PATCH'])
-    expect(calls.map(call => [
-      new URL(call.url).pathname,
-      JSON.parse(call.body!),
-    ])).toEqual([
-      [
-        '/repos/acme/widgets/issues/42',
-        { labels: [] },
-      ],
-      [
-        '/repos/acme/widgets/pulls/42',
-        { base: 'main' },
-      ],
-    ])
-    expect(thread.branches?.base.ref).toBe('main')
+    expect(calls.map(call => `${call.method} ${new URL(call.url).pathname}`)).toEqual(requests)
+    expect(JSON.parse(calls[0]!.body!)).toEqual({ base: 'main' })
+    expect(JSON.parse(calls[1]!.body!)).toEqual(input)
   })
 
   it('refuses a base on an issue before editing it', async () => {

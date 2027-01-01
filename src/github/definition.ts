@@ -3066,24 +3066,29 @@ function setupGitHub(ctx: GitHubContext, profile: GitHubProfile): GitHubSpec {
           return (await import('./graphql.ts')).toDiscussionThread(ref, data.updateDiscussion.discussion)
         }
         const target = requireIssueOrPull(ref, context, 'update')
-        const issue = {
-          labels: input.labels,
-          assignees: input.assignees?.map(actorLogin),
+        const viaIssue = target.kind === 'pull_request' && Boolean(input.labels || input.assignees)
+        // GitHub refuses a new base in the request that closes the pull request.
+        const baseFirst = input.base !== undefined && (viaIssue || input.state === 'closed')
+        if (baseFirst) {
+          await fetcher.raw(threadPath(target), {
+            method: 'PATCH',
+            json: { base: input.base },
+            signal: options?.signal,
+          })
         }
         const json = {
           title: input.title,
           body: input.body,
           state: input.state,
-          ...input.base === undefined
-            ? issue
-            : { base: input.base },
+          labels: input.labels,
+          assignees: input.assignees?.map(actorLogin),
+          base: baseFirst
+            ? undefined
+            : input.base,
         }
-        if (target.kind === 'pull_request' && (input.labels || input.assignees)) {
-          if (input.base === undefined) {
-            await issuePatch(target, json, 'update', options?.signal)
-            return toThread(target, (await fetcher.json<GitHubIssue>(threadPath(target), { signal: options?.signal })).data)
-          }
-          await issuePatch(target, issue, 'update', options?.signal)
+        if (viaIssue) {
+          await issuePatch(target, json, 'update', options?.signal)
+          return toThread(target, (await fetcher.json<GitHubIssue>(threadPath(target), { signal: options?.signal })).data)
         }
         const { data } = await fetcher.json<GitHubIssue>(threadPath(target), { method: 'PATCH', json, signal: options?.signal })
         return toThread(target, data)

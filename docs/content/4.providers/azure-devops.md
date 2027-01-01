@@ -129,6 +129,17 @@ const events = await forge.webhooks.ingest({
 
 You manage service hook subscriptions at the level of the organization and not on a repository, so the management methods of `webhooks` aren't available.
 
+To learn how a pull request ends, subscribe to both of these service hook events:
+
+| Service hook event | Pull request status | `kind` | `action` |
+| --- | --- | --- | --- |
+| Pull request merge attempted (`git.pullrequest.merged`) | Completed | `state_change` | `merged` |
+| | Anything else, such as after a failed merge | `other` | `other` |
+| Pull request updated (`git.pullrequest.updated`) | Abandoned | `state_change` | `closed` |
+| | Anything else, including completed | `other` | `edited` |
+
+Make your `closed` handler safe to run more than once. Azure DevOps doesn't say what an update changed, so any later update to an abandoned pull request is reported as `closed` again.
+
 ## Organisation teams
 
 Azure DevOps teams belong to a project rather than to the organization, so the organisation ref is a project namespace: `owner: 'organization/project'`. `orgs.teams()` reads the project's teams with `GET /{organization}/_apis/projects/{project}/teams`, and `orgs.teamMembers()` reads a team's members with `GET /{organization}/_apis/projects/{project}/teams/{team}/members`, addressing the team by `ref.id` when it is set and by its name otherwise. Both need a token with the `vso.project` scope, so `can('orgs.teams')` is `false` without a credential.

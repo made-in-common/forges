@@ -512,3 +512,10 @@ export function syntheticReview(thread: ResolvedThreadRef, id: string, state: Re
 export function hexColour(colour: string | undefined, prefix: '#' | '' = ''): string {
   return `${prefix}${(colour ?? 'ededed').replace(/^#/, '')}`
 }
+
+/** Whether this runs in a browser page or worker, where CORS applies. */
+export function isBrowser(): boolean {
+  // Cloudflare Workers define `WorkerGlobalScope` too, and may lack `navigator`, which browser workers always have.
+  return 'document' in globalThis
+    || ('WorkerGlobalScope' in globalThis && ![undefined, 'Cloudflare-Workers'].includes(globalThis.navigator?.userAgent))
+}

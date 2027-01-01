@@ -55,7 +55,7 @@ GitBucket has no GraphQL, no check runs, no Actions, no reviews, no reactions an
 
 Some operations that GitBucket does serve still aren't supported, because the provider couldn't do what they promise. They reject with `UnsupportedOperationError` before any request goes out as well, and this is what GitBucket's endpoints do with them:
 
-- `threads.setAssignees()` and `setMilestone()`, and `update()`, `close()` and `reopen()` on an issue, need GitBucket to edit an issue, which its API can't do. A pull request is different: `update()`, `close()` and `reopen()` work, for its title, body, base branch and state.
+- `threads.setAssignees()` and `setMilestone()`, and `update()`, `close()` and `reopen()` on an issue, need GitBucket to edit an issue, which its API can't do. A pull request is different: `update()`, `close()` and `reopen()` work, for its title, body and state. `update()` refuses a new `base`, because GitBucket's API then records the wrong head commit.
 - `threads.create()` of a pull request with `labels` or `assignees`, and `threads.update()` of a pull request with either: GitBucket can't set them as part of the change. Open or update the pull request without them, then set its labels with `setLabels()`.
 - `threads.deleteComment()`: GitBucket deletes the comment, but responds with the comment's id as the HTTP status code, so a deletion looks like a failed request.
 - `repos.collaborators()` and `repos.addCollaborator()`: GitBucket lists collaborators without a role, and fails with a `500` for the roles that GitHub has beyond read, write and admin.

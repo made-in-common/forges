@@ -58,7 +58,14 @@
     "branches": {
       "head": {
         "ref": "forges-fixtures/20261020100832-1",
-        "sha": "93fb898b1b0fc85d133a6d1572af176a2a06c5c5"
+        "sha": "93fb898b1b0fc85d133a6d1572af176a2a06c5c5",
+        "repo": {
+          "forge": "azure-devops",
+          "instance": "dev.azure.com",
+          "owner": "forges/forges-fixtures",
+          "name": "forges-fixtures",
+          "externalId": "c67c02dd-cbca-45aa-a679-021bd4d2c4a7"
+        }
       },
       "base": {
         "ref": "main",
@@ -133,7 +140,14 @@
     "branches": {
       "head": {
         "ref": "forges-fixtures/20261020100832-1",
-        "sha": "93fb898b1b0fc85d133a6d1572af176a2a06c5c5"
+        "sha": "93fb898b1b0fc85d133a6d1572af176a2a06c5c5",
+        "repo": {
+          "forge": "azure-devops",
+          "instance": "dev.azure.com",
+          "owner": "forges/forges-fixtures",
+          "name": "forges-fixtures",
+          "externalId": "c67c02dd-cbca-45aa-a679-021bd4d2c4a7"
+        }
       },
       "base": {
         "ref": "main",

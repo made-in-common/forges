@@ -136,7 +136,81 @@ describe('azure devops', () => {
     const thread = await azureDevOps({ organization: 'acme', fetch }).threads.get(pull)
 
     expect(thread.checks).toBeUndefined()
+    expect(thread.branches?.head.repo).toEqual({
+      forge: 'azure-devops',
+      instance: 'dev.azure.com',
+      owner: 'acme/Widgets',
+      name: 'widgets',
+      externalId: 'a4c8e7d2-0000-4000-8000-0000000000aa',
+    })
     expect(calls.some(call => call.url.includes('/statuses') || call.url.includes('/policy/'))).toBe(false)
+  })
+
+  it('reads the head branch repository of a fork from forkSource', async () => {
+    const { fetch } = fixtureFetch('azure-devops', {
+      'GET https://dev.azure.com/acme/Widgets/_apis/git/repositories/widgets/pullRequests/42?api-version=7.1': {
+        status: 200,
+        body: {
+          pullRequestId: 42,
+          status: 'active',
+          title: 'Fork change',
+          sourceRefName: 'refs/heads/feature',
+          targetRefName: 'refs/heads/main',
+          repository: {
+            id: 'a4c8e7d2-0000-4000-8000-0000000000aa',
+            name: 'widgets',
+            project: { id: 'b1f9e0c4-0000-4000-8000-000000000001', name: 'Widgets' },
+          },
+          forkSource: {
+            repository: {
+              id: 'f0f0f0f0-0000-4000-8000-000000000001',
+              name: 'widgets-fork',
+              project: { id: 'f0f0f0f0-0000-4000-8000-000000000002', name: 'Forks' },
+            },
+          },
+        },
+      },
+    })
+
+    const thread = await azureDevOps({ organization: 'acme', fetch }).threads.get(pull)
+
+    expect(thread.branches?.head.repo).toEqual({
+      forge: 'azure-devops',
+      instance: 'dev.azure.com',
+      owner: 'acme/Forks',
+      name: 'widgets-fork',
+      externalId: 'f0f0f0f0-0000-4000-8000-000000000001',
+    })
+    expect(thread.warnings).toBeUndefined()
+  })
+
+  it('leaves the head branch repository unset and warns when the fork repository is unreadable', async () => {
+    const { fetch } = fixtureFetch('azure-devops', {
+      'GET https://dev.azure.com/acme/Widgets/_apis/git/repositories/widgets/pullRequests/42?api-version=7.1': {
+        status: 200,
+        body: {
+          pullRequestId: 42,
+          status: 'active',
+          title: 'Fork change',
+          sourceRefName: 'refs/heads/feature',
+          targetRefName: 'refs/heads/main',
+          repository: {
+            id: 'a4c8e7d2-0000-4000-8000-0000000000aa',
+            name: 'widgets',
+            project: { id: 'b1f9e0c4-0000-4000-8000-000000000001', name: 'Widgets' },
+          },
+          forkSource: {},
+        },
+      },
+    })
+
+    const thread = await azureDevOps({ organization: 'acme', fetch }).threads.get(pull)
+
+    expect(thread.branches?.head.repo).toBeUndefined()
+    expect(thread.warnings).toContainEqual(expect.objectContaining({
+      code: 'record_unreachable',
+      subject: '42',
+    }))
   })
 
   describe('checks reported on a pull request', () => {

@@ -109,6 +109,28 @@ export function toPullState(status: AzurePullRequest['status']): ThreadState {
 export function toPullThread(ref: ResolvedThreadRef, raw: AzurePullRequest): Thread {
   const instance = ref.instance
   const state = toPullState(raw.status)
+  const forkRepo = raw.forkSource?.repository
+  let headRepo: RepoRef | undefined = ref.repo
+  let warnings: Thread['warnings']
+  if (raw.forkSource) {
+    if (forkRepo?.project) {
+      const separator = ref.repo.owner.indexOf('/')
+      const organization = separator < 0
+        ? ref.repo.owner
+        : ref.repo.owner.slice(0, separator)
+      headRepo = toRepoRef(instance, organization, forkRepo)
+    }
+    else {
+      headRepo = undefined
+      warnings = [
+        {
+          code: 'record_unreachable',
+          message: 'The fork repository could not be read; it may be private or deleted',
+          subject: String(raw.pullRequestId),
+        },
+      ]
+    }
+  }
   return {
     ref: {
       ...ref,
@@ -140,6 +162,9 @@ export function toPullThread(ref: ResolvedThreadRef, raw: AzurePullRequest): Thr
       head: {
         ref: branch(raw.sourceRefName),
         sha: raw.lastMergeSourceCommit?.commitId,
+        ...headRepo
+          ? { repo: headRepo }
+          : {},
       },
       base: {
         ref: branch(raw.targetRefName),
@@ -149,6 +174,9 @@ export function toPullThread(ref: ResolvedThreadRef, raw: AzurePullRequest): Thr
         ? raw.lastMergeCommit?.commitId
         : undefined,
     },
+    ...warnings
+      ? { warnings }
+      : {},
     raw,
   }
 }

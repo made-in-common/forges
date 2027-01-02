@@ -71,6 +71,8 @@ export interface AzurePullRequest {
   reviewers?: AzureReviewer[]
   labels?: Array<{ id?: string, name: string, active?: boolean }>
   repository: AzureRepository
+  /** Set when the source branch is in a fork. */
+  forkSource?: { repository?: AzureRepository }
   autoCompleteSetBy?: AzureIdentity
   _links?: { web?: { href: string } }
 }

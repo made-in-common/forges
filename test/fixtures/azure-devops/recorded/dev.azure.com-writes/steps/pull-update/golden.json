@@ -36,7 +36,13 @@
   "branches": {
     "head": {
       "ref": "forges-fixtures/20261012114218-1",
-      "sha": "bf3a8babc5124c0900994d84d3e8f790655ee1cf"
+      "sha": "bf3a8babc5124c0900994d84d3e8f790655ee1cf",
+      "repo": {
+        "forge": "azure-devops",
+        "instance": "dev.azure.com",
+        "owner": "forges/forges-fixtures",
+        "name": "forges-fixtures"
+      }
     },
     "base": {
       "ref": "main",

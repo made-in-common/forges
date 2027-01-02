@@ -1,5 +1,5 @@
 import type { FetcherOptions } from '../fetch.ts'
-import type { BaseOptions, InstallationToken } from '../model.ts'
+import type { BaseOptions, InstallationToken, InstallationTokenOptions } from '../model.ts'
 import type { AnonymousAuth, AppAuth, TokenAuth } from '../provider.ts'
 import type { GitHubInstallationToken } from './types.ts'
 import { signRs256Jwt } from '../crypto.ts'
@@ -52,7 +52,7 @@ export interface AppCredentials {
   appJwt: () => Promise<string>
   installationToken: (installationId: string, options?: BaseOptions) => Promise<string>
   /** The full token response, cached alongside the token. */
-  installationTokenDetails: (installationId: string, options?: BaseOptions) => Promise<InstallationToken>
+  installationTokenDetails: (installationId: string, options?: InstallationTokenOptions) => Promise<InstallationToken>
 }
 
 const JWT_LIFETIME_SECONDS = 540

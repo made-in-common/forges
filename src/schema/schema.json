@@ -918,7 +918,7 @@
           "optional": true,
           "options": true,
           "schema": {
-            "$ref": "#/components/schemas/BaseOptions"
+            "$ref": "#/components/schemas/InstallationTokenOptions"
           }
         }
       ],
@@ -7450,6 +7450,17 @@
       ],
       "description": "A short-lived token that acts as one app installation.",
       "x-forges-type": "InstallationToken"
+    },
+    "InstallationTokenOptions": {
+      "type": "object",
+      "properties": {
+        "minLifetime": {
+          "type": "number",
+          "description": "Refresh a cached token with this many milliseconds or less remaining. The minimum margin is 60 seconds."
+        }
+      },
+      "description": "Options for `installations.token()`.",
+      "x-forges-type": "InstallationTokenOptions"
     },
     "IssueType": {
       "type": "object",

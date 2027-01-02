@@ -1,5 +1,6 @@
 import type { ResolvedThreadRef } from '../../src/model.ts'
 import type { Fixture } from '../../src/testing/index.ts'
+import { Buffer } from 'node:buffer'
 import { generateKeyPairSync } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
@@ -178,14 +179,44 @@ describe('cursor origin app', () => {
       expect(fetch).toHaveBeenCalledTimes(1)
     })
 
-    it('exchanges again for a token about to expire', async () => {
-      const fetch = vi.fn(async () => issue(30_000))
+    it.each([undefined, 0, Number.NaN])('keeps the one-minute margin for minLifetime %s', async (minLifetime) => {
+      const fetch = vi.fn(async () => issue()).mockResolvedValueOnce(issue(30_000))
       const forge = cursorOrigin({ auth, fetch })
 
       await forge.installations.token('i_1')
-      await forge.installations.token('i_1')
+      await forge.installations.token('i_1', { minLifetime })
+      await forge.installations.token('i_1', { minLifetime })
 
       expect(fetch).toHaveBeenCalledTimes(2)
+    })
+
+    it('shares an early refresh with a fresh app JWT', async () => {
+      const fetch = vi.fn(async (_input: unknown, init?: RequestInit) => {
+        const payload = new Headers(init?.headers).get('authorization')!.split('.')[1]!
+        const { exp } = JSON.parse(Buffer.from(payload, 'base64url').toString())
+        return issue(exp * 1000 - Date.now())
+      })
+      const forge = cursorOrigin({ auth, fetch })
+
+      vi.useFakeTimers({
+        now: 0,
+        toFake: ['Date'],
+      })
+      try {
+        await forge.installations.token('i_1')
+        vi.setSystemTime(2 * 60_000)
+        const options = { minLifetime: 4 * 60_000 }
+        const [fresh] = await Promise.all([
+          forge.installations.token('i_1', options),
+          forge.installations.token('i_1', options),
+        ])
+        expect(fresh.expiresAt.getTime()).toBe(7 * 60_000)
+        await forge.installations.token('i_1', options)
+        expect(fetch).toHaveBeenCalledTimes(2)
+      }
+      finally {
+        vi.useRealTimers()
+      }
     })
 
     it('retries a failed shared exchange', async () => {

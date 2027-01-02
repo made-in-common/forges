@@ -1948,6 +1948,12 @@ export type GetManyResult
   = | { ok: true, ref: ThreadRef, thread: Thread }
     | { ok: false, ref: ThreadRef, warning: ForgeWarning }
 
+/** Options for `installations.token()`. */
+export interface InstallationTokenOptions extends BaseOptions {
+  /** Refresh a cached token with this many milliseconds or less remaining. The minimum margin is 60 seconds. */
+  minLifetime?: number
+}
+
 /** A short-lived token that acts as one app installation. */
 export interface InstallationToken {
   token: string
